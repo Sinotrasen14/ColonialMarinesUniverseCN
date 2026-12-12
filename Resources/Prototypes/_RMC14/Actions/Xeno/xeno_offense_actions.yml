@@ -600,7 +600,7 @@
   description: Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]
   components:
   - type: Action
-    useDelay: 10
+    useDelay: 8
   - type: ActionSharedCooldown
     id: ActionXenoSprayAcidBoiler
     ids:
@@ -615,7 +615,7 @@
   description: Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]
   components:
   - type: Action
-    useDelay: 10
+    useDelay: 8
 
 - type: entity
   parent: ActionXenoSprayAcidPraetorian
@@ -623,7 +623,7 @@
   name: Spray Acid (130)
   components:
   - type: Action
-    useDelay: 13
+    useDelay: 11
 
 - type: entity
   id: ActionXenoAcidBall
@@ -633,7 +633,7 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    useDelay: 18
+    useDelay: 16
   - type: Sprite
     layers:
     - sprite: _RMC14/Actions/xeno_actions.rsi
@@ -2018,7 +2018,7 @@
   components:
   - type: Action
     itemIconStyle: NoItem
-    useDelay: 11
+    useDelay: 9
   - type: Sprite
     layers:
     - sprite: _CM13/Actions/xeno_strain_actions.rsi
