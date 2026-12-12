@@ -4,6 +4,7 @@
   name: TPR23B手枪
   description: M4A3服务部手枪的现代化改型。TPR23B是LACN为节约成本而开发的。LACN没有像USCM那样采购新的随身武器，而是选择用批量生产的升级套件对现有M4A3进行改装。该武器使用M4A3弹匣。
   components:
+  - type: CMUAmmoCounter
   - type: Tag
     tags:
     - Sidearm

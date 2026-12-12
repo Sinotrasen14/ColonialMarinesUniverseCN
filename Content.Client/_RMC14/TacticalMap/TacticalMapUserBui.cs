@@ -39,6 +39,7 @@ public sealed partial class TacticalMapUserBui(EntityUid owner, Enum uiKey) : CM
         }
 
         Window = this.CreatePopOutableWindow<TacticalMapWindow>();
+        ConfigurePersonalSurveyButton(Window.OpenPersonalSurvey); // CMU14
 
         if (mapEntity != null)
         {
@@ -58,6 +59,8 @@ public sealed partial class TacticalMapUserBui(EntityUid owner, Enum uiKey) : CM
             EntMan.TryGetComponent(user.Map.Value, out AreaGridComponent? areaGrid))
         {
             Window.Wrapper.UpdateTexture((user.Map.Value, areaGrid));
+            if (IsPersonalGhostMap) // CMU14: show the observer only on their own map.
+                Window.Wrapper.Map.GhostLocator = (Owner, user.Map.Value);
         }
 
         try
@@ -267,6 +270,8 @@ public sealed partial class TacticalMapUserBui(EntityUid owner, Enum uiKey) : CM
         }
         // CMU14 End
 
+        Window.Wrapper.Map.CrewTile = EntMan.GetComponentOrNull<ActiveTacticalMapUserComponent>(Owner)?.VehicleBlip?.Indices; // CMU14
+        AddCrewBlip(ref blips, ref entityIds); // CMU14
         Window.Wrapper.UpdateBlips(blips, entityIds);
 
         int? localPlayerId = _player.LocalEntity != null
@@ -337,13 +342,18 @@ public sealed partial class TacticalMapUserBui(EntityUid owner, Enum uiKey) : CM
         var totalCount = user.SquadBlips.Count;
         var blips = new TacticalMapBlip[totalCount];
         var i = 0;
-        foreach (var (_, blip) in user.SquadBlips)
+        var entityIds = new int[totalCount]; // CMU14
+        // CMU14: foreach (var (_, blip) in user.SquadBlips)
+        foreach (var (id, blip) in user.SquadBlips)
         {
+            entityIds[i] = id; // CMU14
             blips[i] = blip;
             i++;
         }
 
-        Window.Wrapper.UpdateSquadBlips(blips);
+        // CMU14: Window.Wrapper.UpdateSquadBlips(blips);
+        AddCrewBlip(ref blips, ref entityIds);
+        Window.Wrapper.SquadMap.UpdateBlips(blips, entityIds);
 
         Window.Wrapper.SquadMap.Lines.Clear();
         Window.Wrapper.SquadMap.Lines.AddRange(user.SquadLines);

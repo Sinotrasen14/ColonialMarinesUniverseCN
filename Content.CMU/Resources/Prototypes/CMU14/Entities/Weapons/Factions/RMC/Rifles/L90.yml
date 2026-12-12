@@ -4,6 +4,7 @@
   name: L90突击步枪 # F9030A1 in CM13
   description: L90步枪，是皇家海军陆战队旧制式步枪的变体。
   components:
+  - type: CMUAmmoCounter
   - type: Sprite
     sprite: CMU14/Weapons/Guns/RMC/L90.rsi
     layers:
@@ -318,6 +319,7 @@
   name: L90/B“破门者”突击步枪
   description: 皇家海军陆战队旧制式步枪的变体，其击发机构经过大幅改装，增加了点射选项。附带内置下挂式霰弹枪。
   components:
+  - type: CMUAmmoCounter
   - type: Sprite
     sprite: CMU14/Weapons/Guns/RMC/L90B.rsi
     layers:
@@ -410,6 +412,66 @@
       rmc-aslot-barrel: 0.81, -0.0305
       rmc-aslot-rail: -0.15, 0.215
       rmc-aslot-underbarrel: 0.375, -0.335
+
+- type: entity
+  parent: AU14WeaponRifleL90B
+  id: CMUWeaponRifleWYL90A3B
+  name: L90A3/B Corporate Patrol Rifle
+  description: An upgraded version of the F9030A1, the 3WE's old service rifle before the L-23. Used by Weyland-Yutani to arm Corporate Security in frontier colonies guarding small scale facilities. It comes with a two-point sling and an integral underbarrel grenade launcher.
+  components:
+  - type: RMCSelectiveFire
+    baseFireModes:
+    - FullAuto
+    - Burst
+    - SemiAuto
+    recoilWielded: 3.4
+    recoilUnwielded: 4
+    scatterWielded: 4
+    scatterUnwielded: 20
+    baseFireRate: 4.5
+    burstScatterMult: 1
+    modifiers:
+      FullAuto:
+        fireDelay: 0
+        maxScatterModifier: 7
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 6
+      Burst:
+        fireDelay: 0.0799
+        maxScatterModifier: 10
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 3
+  - type: GunDamageModifier
+    multiplier: 1.3
+  - type: RMCWeaponDamageFalloff
+    falloffMultiplier: 1.25
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-barrel:
+        whitelist:
+          tags:
+          - RMCAttachmentBarrelCharger
+          - RMCAttachmentExtendedBarrel
+          - RMCAttachmentSuppressor
+          - RMCM5Bayonet
+      rmc-aslot-rail:
+        startingAttachable: AU14AttachmentTwoPointSling
+        whitelist:
+          tags:
+          - RMCAttachmentRailFlashlight
+          - RMCAttachmentMagneticHarness
+          - RMCAttachmentS5RedDotSight
+          - RMCAttachmentS6ReflexSight
+          - RMCAttachmentS84xTelescopicScope
+          - RMCAttachmentS42xTelescopicMiniscope
+      rmc-aslot-underbarrel:
+        locked: true
+        startingAttachable: RMCAttachmentU1GrenadeLauncher
+        whitelist:
+          tags:
+          - RMCAttachmentU1GrenadeLauncher
 
 - type: entity
   parent: AU14WeaponRifleL90B
@@ -545,6 +607,7 @@
   name: L90M 精确射手步枪
   description: L90M射手步枪，皇家海军陆战队旧制式步枪的变体。这一特定版本配备了定制枪托、可变倍率瞄准镜和更长的枪管。可靠且致命。
   components:
+  - type: CMUAmmoCounter
   - type: Sprite
     sprite: CMU14/Weapons/Guns/RMC/L90M.rsi
     layers:
@@ -793,6 +856,7 @@
   name: L90A2“突击队”PDW
   description: L90A2个人防卫武器，常见于三界帝国的军械库中。此版本采用缩短枪管与改进后的击发机构，可实现全自动与点射射击。使用10x20mm帕拉贝鲁姆弹。
   components:
+  - type: CMUAmmoCounter
   - type: Sprite
     sprite: CMU14/Weapons/Guns/RMC/L90A2.rsi
     layers:

@@ -4,6 +4,9 @@
   id: RMCWeaponRifleM54C2
   description: M41A脉冲步枪MK2的改装版本，经过重新设计以优化重量、操控性和精准度。可进行精准的两发点射。极为罕见，常为富有的私人军事公司所使用。
   components:
+  # cmu edit start: M41s have a built-in ammo counter
+  - type: CMUAmmoCounter
+  # cmu edit end
   - type: Sprite
     sprite: CMU14/Weapons/Guns/WY/m41a2.rsi
     layers:

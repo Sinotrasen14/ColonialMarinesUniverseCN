@@ -265,6 +265,13 @@ public sealed partial class ExplosionSystem
     ///     Find entities on a grid tile using the EntityLookupComponent and apply explosion effects.
     /// </summary>
     /// <returns>True if the underlying tile can be uprooted, false if the tile is blocked by a dense entity</returns>
+    internal bool CMUCanBlastTile(EntityUid grid, MapGridComponent component, Vector2i index)
+    {
+        var coords = _map.GridTileToLocal(grid, component, index);
+        var areas = EntityManager.System<Content.Shared._RMC14.Areas.AreaSystem>();
+        return !areas.CMUIsCasShelter(coords) && areas.CanCAS(coords);
+    }
+
     internal bool ExplodeTile(BroadphaseComponent lookup,
         Entity<MapGridComponent> grid,
         Vector2i tile,
@@ -276,7 +283,10 @@ public sealed partial class ExplosionSystem
         float? fireStacks,
         float? temperature,
         float currentIntensity,
-        EntityUid? cause)
+        EntityUid? cause,
+        EntityUid? sourceVehicle, // CMU14: preserve projectile attribution through queued processing.
+        Vector2? throwDirection, // RMC14
+        EntityUid? user) // RMC14
     {
         var size = grid.Comp.TileSize;
         var gridBox = new Box2(tile * size, (tile + 1) * size).Scale(0.9f);
@@ -307,7 +317,7 @@ public sealed partial class ExplosionSystem
             // process those entities
             foreach (var (uid, xform) in list)
             {
-                ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
+                ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, sourceVehicle, throwDirection, user); // CMU14, RMC14
             }
 
             // heat the atmosphere
@@ -327,7 +337,7 @@ public sealed partial class ExplosionSystem
             foreach (var entity in _anchored)
             {
                 processed.Add(entity);
-                ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause);
+                ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause, sourceVehicle, throwDirection, user); // CMU14, RMC14
                 tileBlocked |= IsBlockingTurf(entity);
             }
             _anchored.Clear();
@@ -354,7 +364,7 @@ public sealed partial class ExplosionSystem
             {
                 // Here we only throw, no dealing damage. Containers n such might drop their entities after being destroyed, but
                 // they should handle their own damage pass-through, with their own damage reduction calculation.
-                ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause);
+                ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause, sourceVehicle, throwDirection, user); // CMU14, RMC14
             }
 
             return !tileBlocked;
@@ -397,7 +407,10 @@ public sealed partial class ExplosionSystem
         HashSet<EntityUid> processed,
         string id,
         float? fireStacks,
-        EntityUid? cause)
+        EntityUid? cause,
+        EntityUid? sourceVehicle, // CMU14
+        Vector2? throwDirection, // RMC14
+        EntityUid? user) // RMC14
     {
         var gridBox = Box2.FromDimensions(tile * DefaultTileSize, new Vector2(DefaultTileSize, DefaultTileSize));
         var worldBox = spaceMatrix.TransformBox(gridBox);
@@ -415,7 +428,7 @@ public sealed partial class ExplosionSystem
             foreach (var (uid, xform) in state.Item1)
             {
                 processed.Add(uid);
-                ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
+                ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, sourceVehicle, throwDirection, user); // CMU14, RMC14
             }
 
             if (throwForce <= 0)
@@ -429,7 +442,7 @@ public sealed partial class ExplosionSystem
 
             foreach (var (uid, xform) in list)
             {
-                ProcessEntity(uid, epicenter, null, throwForce, id, xform, fireStacks, cause);
+                ProcessEntity(uid, epicenter, null, throwForce, id, xform, fireStacks, cause, sourceVehicle, throwDirection, user); // CMU14, RMC14
             }
         }
         finally
@@ -534,7 +547,10 @@ public sealed partial class ExplosionSystem
         string id,
         TransformComponent? xform,
         float? fireStacksOnIgnite,
-        EntityUid? cause)
+        EntityUid? cause,
+        EntityUid? sourceVehicle, // CMU14
+        Vector2? throwDirection, // RMC14
+        EntityUid? user) // RMC14
     {
         if (_deleteOnExplosionQuery.HasComp(uid))
         {
@@ -558,10 +574,15 @@ public sealed partial class ExplosionSystem
                 RaiseLocalEvent(entity, ref preparing);
                 // The tile spec already includes both universal explosion and all-damage
                 // modifiers. Applying the all-damage modifier again would scale the blast twice.
+                // cmu edit start: RMC14 attributes explosion damage to the user who caused it. Upstream also passes the
+                // exploding entity as the tool, but this fork applies armor to explosions and CMArmorSystem would then add
+                // the tool's armor piercing to the blast, so only the origin is changed. Without a user, the exploding
+                // entity stays the origin, as before.
                 var applied = _damageableSystem.TryChangeDamage(entity, preparing.Damage,
-                    damageable: damageable, origin: cause, impact: DamageImpact.Explosion, ignoreGlobalModifiers: true);
+                    damageable: damageable, origin: user ?? cause, impact: DamageImpact.Explosion, ignoreGlobalModifiers: true);
+                // cmu edit end
 
-                var received = new ExplosionReceivedEvent(id, epicenter, applied ?? new DamageSpecifier(), stateBeforeDamage);
+                var received = new ExplosionReceivedEvent(id, epicenter, applied ?? new DamageSpecifier(), stateBeforeDamage, sourceVehicle, throwDirection); // CMU14, RMC14
                 RaiseLocalEvent(entity, ref received);
 
                 if (_actorQuery.HasComp(entity))
@@ -598,7 +619,7 @@ public sealed partial class ExplosionSystem
             return;
 
         var pos = _transformSystem.GetWorldPosition(xform);
-        var dir = pos - epicenter.Position;
+        var dir = throwDirection ?? pos - epicenter.Position; // RMC14
         if (dir.IsLengthZero())
             dir = _robustRandom.NextVector2().Normalized();
         _throwingSystem.TryThrow(
@@ -837,10 +858,28 @@ sealed class Explosion
     public readonly EntityUid VisualEnt;
 
     public readonly EntityUid? Cause;
+    // CMU14 Begin
+    public readonly bool NonGibbing;
+    public readonly EntityUid? SourceVehicle; // Captured before projectile deletion.
+    // CMU14 End
+
+    // RMC14
+    /// <summary>
+    ///     Optional direction used instead of the vector from the epicenter for physics throwing.
+    /// </summary>
+    public readonly Vector2? ThrowDirection;
+
+    /// <summary>
+    ///     Optional user responsible for damage attribution.
+    /// </summary>
+    public readonly EntityUid? User;
+    // RMC14
 
     /// <summary>
     ///     Initialize a new instance for processing
     /// </summary>
+    private readonly bool _isCAS; // CMU14
+
     public Explosion(ExplosionSystem system,
         ExplosionPrototype explosionType,
         ExplosionSpaceTileFlood? spaceData,
@@ -855,12 +894,26 @@ sealed class Explosion
         IEntityManager entMan,
         EntityUid visualEnt,
         EntityUid? cause,
+        // CMU14 Begin
+        bool nonGibbing,
+        EntityUid? sourceVehicle,
+        bool isCAS,
+        // CMU14 End
+        Vector2? throwDirection, // RMC14
+        EntityUid? user, // RMC14
         SharedMapSystem mapSystem,
         DamageableSystem damageable,
         EntityQuery<TileHistoryComponent> historyQuery)
     {
         VisualEnt = visualEnt;
         Cause = cause;
+        // CMU14 Begin
+        _isCAS = isCAS;
+        NonGibbing = nonGibbing;
+        SourceVehicle = sourceVehicle;
+        // CMU14 End
+        ThrowDirection = throwDirection; // RMC14
+        User = user; // RMC14
         _system = system;
         _mapSystem = mapSystem;
         ExplosionType = explosionType;
@@ -990,6 +1043,9 @@ sealed class Explosion
     /// </summary>
     public int Process(int processingTarget)
     {
+        // CMU14 Begin
+        using var gibbingScope = _entMan.System<Content.Shared.Gibbing.GibbingSystem>().PreventGibbing(NonGibbing);
+        // CMU14 End
         // In case the explosion terminated early last tick due to exceeding the allocated processing time, use this
         // time to update the tiles.
         SetTiles();
@@ -1016,7 +1072,9 @@ sealed class Explosion
 
                 // damage entities on the tile. Also figures out whether there are any solid entities blocking the floor
                 // from being destroyed.
-                var canDamageFloor = _system.ExplodeTile(_currentLookup,
+                // CMU14: preserve shelter along the footprint and keep ordinary CAS from opening a roof.
+                var exposed = !_isCAS || _system.CMUCanBlastTile(currentGrid.Owner, currentGrid.Comp1, _currentEnumerator.Current);
+                var canDamageFloor = exposed && _system.ExplodeTile(_currentLookup,
                     (currentGrid.Owner, currentGrid.Comp1),
                     _currentEnumerator.Current,
                     _currentThrowForce,
@@ -1027,10 +1085,13 @@ sealed class Explosion
                     ExplosionType.FireStacks,
                     ExplosionType.Temperature,
                     _currentIntensity,
-                    Cause);
+                    Cause,
+                    SourceVehicle, // CMU14
+                    ThrowDirection, // RMC14
+                    User); // RMC14
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
-                if (canDamageFloor)
+                if (canDamageFloor && !_isCAS) // CMU14
                 {
                     var tileIndices = _currentEnumerator.Current;
                     var chunkIndices = SharedMapSystem.GetChunkIndices(tileIndices, TileSystem.ChunkSize);
@@ -1063,7 +1124,10 @@ sealed class Explosion
                     ProcessedEntities,
                     ExplosionType.ID,
                     ExplosionType.FireStacks,
-                    Cause);
+                    Cause,
+                    SourceVehicle, // CMU14
+                    ThrowDirection, // RMC14
+                    User); // RMC14
             }
 
             if (!MoveNext())
@@ -1101,10 +1165,17 @@ sealed class Explosion
 /// </summary>
 public sealed partial class QueuedExplosion(ExplosionPrototype proto)
 {
+    // CMU14 Begin
+    public bool NonGibbing;
+    // CMU14 End
     public MapCoordinates Epicenter;
     public ExplosionPrototype Proto = proto;
     public float TotalIntensity, Slope, MaxTileIntensity, TileBreakScale;
     public int MaxTileBreak;
     public bool CanCreateVacuum;
+    public bool IsCAS; // CMU14: retained after the in-flight entity expires.
     public EntityUid? Cause; // The entity that exploded, for logging purposes.
+    public EntityUid? SourceVehicle; // CMU14: immutable firing-vehicle attribution.
+    public Vector2? ThrowDirection; // RMC14
+    public EntityUid? User; // RMC14
 }

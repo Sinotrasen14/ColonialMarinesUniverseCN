@@ -1,8 +1,8 @@
 - type: entity
   parent: MarkerBase
   id: CMUSelfDestructWarheadExplosion
-  name: 爆炸性军舰自沉
-  suffix: CMU, WARSHIP SCUTTLE!!! MULTIZ
+  name: explosive Warship Scuttle
+  suffix: CM14, WARSHIP SCUTTLE!!! MULTIZ
   components:
   - type: OrbitalCannonExplosion
     multiZ: true
@@ -23,8 +23,8 @@
 - type: entity
   parent: CMUSelfDestructWarheadExplosion
   id: CMUSelfDestructScatterExplosion
-  name: 爆炸性战舰自沉碎片
-  suffix: CMU, WARSHIP SCUTTLE SCATTER! MULTIZ
+  name: explosive Warship Scuttle Fragment
+  suffix: CM14, WARSHIP SCUTTLE SCATTER! MULTIZ
   components:
   - type: OrbitalCannonExplosion
     multiZ: true

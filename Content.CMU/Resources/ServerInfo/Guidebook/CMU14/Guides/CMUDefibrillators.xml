@@ -1,84 +1,85 @@
 <Document>
-  # 除颤器
+  # Defibrillators
 
-  只要伤员的身体尚未彻底腐烂，除颤器就能通过电击使其起死回生。游戏中有两类除颤设备：多功能的手动[bold]Lifepak 15F 除颤监护仪[/bold]（兼具生命体征监护功能），以及便携傻瓜式的[bold]自动体外除颤器（AED）[/bold]（设备会自动分析并决策）。
+  A defibrillator shocks a patient who has died back to life, as long as their body can still be saved. There are two kinds: the manual [bold]Lifepak 15F[/bold], which is also a patient monitor, and the [bold]automated external defibrillator (AED)[/bold], which does the thinking for you.
 
   <Box>
     <GuideEntityEmbed Entity="AU14CMDefibrillator" Caption="Lifepak 15F"/>
     <GuideEntityEmbed Entity="RMCDefibrillatorCompact" Caption="AED"/>
   </Box>
 
-  ## 电击复苏原理
-  - 只有已经[bold]阵亡（心跳停止）[/bold]的伤员才能被电击复苏。身体已严重腐烂、彻底超出抢救时限，或身穿护甲的遗体无法被电击救活。
-  - 复苏电击能够瞬间清除大量的窒息伤与失血缺氧伤害。若电击后伤员的总伤害降至致命死亡阈值以下，他们就会以危重但有生命体征的状态恢复心跳。
-  - 在除颤之前，尽量先包扎止血并处理其他伤势，这样电击所需克服的生命负荷就会显著减少，复活成功率更高。
-  - 除颤电击本身会灼伤伤员（仅最低能量档位除外），释放的能量越高，造成的电击烧伤就越严重（详见下文）。
+  ## How a Shock Brings Someone Back
+  - Only a [bold]dead[/bold] patient can be shocked back. A rotten body, one that can't be revived, or one protected by armour that blocks the shock can't be saved.
+  - A revival shock heals suffocation and blood loss damage. If that brings the patient's total damage back under the point where they died, they come back in critical condition.
+  - Treat the patient's other injuries before shocking, so the shock has less damage to overcome.
+  - Shocking the patient also burns them, except at the lowest energy. How badly depends on the energy (see below).
 
-  ## Lifepak 15F 除颤监护仪
-  - 拿在手上使用即可开机；平时两块除颤电极板位于仪器顶部。
-  - 开机与调节能量档位需要至少具备基础医疗技能；实施电击除颤则必须由受训医护人员操作。
-  - 开机后手持设备点击伤员即可开始充电，充电伴随提示音，约耗时7.6秒；充电时电极板会自动从卡槽中弹出并握在手中。
-  - 放电前设备会语音警示“请离开伤员（Stand Clear）”。放电后若伤员心跳恢复，会提示“检查脉搏（Check Pulse）”；若未能救活，则会提示“检查伤员（Check Patient）”。
+  ## The Lifepak 15F
+  - Use it in your hand to switch it on. The paddles are docked on top of the unit.
+  - Switching it on or off and changing the energy need at least basic medical training. Delivering a shock needs a trained medic.
+  - With it switched on, click on a patient to start charging. The charge takes as long as the power-up tone, about 7.6 seconds. The paddles come off the unit while it charges.
+  - It says "stand clear" just before the shock. Afterwards it says "check for pulse" if the patient came back, or "check patient" if they didn't.
 
-  ### 设定除颤功率
-  Lifepak 的电击输出能量以焦耳（J）为单位计算。右键点击仪器选择 [bold]提高能量[/bold] 或 [bold]降低能量[/bold]，也可以在监护仪界面中直接点击调节。默认出厂初始档位为 150 J；检视仪器可查看当前设定。
+  ### Selecting the Energy
+  The Lifepak delivers a set amount of energy, measured in joules (J). Right-click it and choose [bold]Raise energy[/bold] or [bold]Lower energy[/bold], or use the energy keys on its monitor. It starts at 150 J. Examine it to see the current setting.
 
-  功率越大，清除的缺氧和失血伤害越多，复活伤员的几率也越高，但电击对身体造成的额外烧伤反噬也越大。各功率档位清除伤害与伴随损伤对照：
-  - [bold]50 J[/bold]：消除各项30点窒息与失血伤害，无电击烧伤。
-  - [bold]70 J[/bold]：消除各项37点，造成 5 点电击烧伤。
-  - [bold]100 J[/bold]：消除各项45点，造成 10 点电击烧伤。
-  - [bold]120 J[/bold]：消除各项60点，造成 18 点电击烧伤。
-  - [bold]150 J[/bold]：消除各项75点，造成 25 点电击烧伤。
-  - [bold]170 J[/bold]：消除各项90点，造成 25 点电击烧伤，并给胸部附加 5 点烧伤（轻微烧伤可用烧伤包治疗，有 10% 几率恶化为全层焦痂，需手术清创）。
-  - [bold]200 J[/bold]：消除各项115点，造成 25 点电击烧伤，并给胸部附加 10 点烧伤（有 25% 几率产生坏死焦痂，需手术清创）。
+  More energy can heal more suffocation and blood loss damage, but it burns the patient more. The shock never heals any other kind of damage, and it can't heal more than the patient has. A patient with little suffocation or blood loss damage gets nothing from a higher setting except the extra burns. For the Lifepak, each setting heals up to this much suffocation damage [bold]and[/bold] up to this much blood loss damage:
+  - [bold]50 J[/bold]: heals 30 of each. No burns.
+  - [bold]70 J[/bold]: heals 37 of each. Deals 5 shock damage.
+  - [bold]100 J[/bold]: heals 45 of each. Deals 10 shock damage.
+  - [bold]120 J[/bold]: heals 60 of each. Deals 18 shock damage.
+  - [bold]150 J[/bold]: heals 75 of each. Deals 25 shock damage.
+  - [bold]170 J[/bold]: heals 90 of each. Deals 25 shock damage, plus 5 burn damage to the chest. This leaves a small burn wound a burn kit can treat, with a 1 in 10 chance of a full-thickness burn (eschar), which has to be surgically debrided.
+  - [bold]200 J[/bold]: heals 115 of each. Deals 25 shock damage, plus 10 burn damage to the chest. There's also a 1 in 4 chance of a full-thickness burn (eschar), which has to be surgically debrided.
 
-  电击伤害属于烧伤，处理方式与常规烧伤完全相同。
+  Shock damage is a type of burn damage, treated like any other burn.
 
-  原则：尽量使用足以救活伤员的最低有效能量。在监护仪上按下 [bold]ANALYZE（分析）[/bold] 键，仪器会自动为你测算出最佳建议能量。
+  Use the lowest energy that will do the job. The monitor's ANALYZE key works this out for you. If a patient died mostly of other injuries, like gunshots or burns, treat those first: no energy setting will make up for them.
 
-  ## 自动体外除颤器（AED）
-  AED 体积小巧，便于携带且操作极简，全部电击参数均由设备内部算法自动决定，无法手动调节。
-  - 每次按下放电前，AED 都会先自动分析伤员的心律与生理状况。
-  - [bold]“建议除颤（Shock Advised）”[/bold]：伤员符合除颤条件。AED 会自动选用能救活伤员的最低能量充电，提示“请退后，正在放电（Stand Clear, Shocking）”并自动释放电击。随后提示“若无脉搏，请按分析键（If No Pulse, Press Analyze）”。
-  - AED 电击不会造成常规电击副损伤；只有当算法被迫采用170 J或200 J超高能量时，才会留下胸部外表烧伤（与Lifepak机制相同）。
-  - [bold]“不建议除颤（No Shock Advised）”[/bold]：AED 拒绝充电放电。这通常意味着伤员尚存活（有心跳），或是身体伤情已无可挽回（彻底不可逆死亡）。
+  ## The AED
+  The AED is small and simple, and chooses everything itself. It can't be adjusted by hand.
+  - Every time you start a shock, it first analyzes the patient.
+  - [bold]"Shock advised"[/bold]: the patient can be shocked back. The AED picks the lowest energy it expects to work, charges, says "stand clear, push to shock", then shocks. Afterwards it says "if no pulse, push analyze".
+  - An AED shock doesn't deal shock damage. It only leaves a chest burn if it has to pick 170 J or 200 J, the same as the Lifepak.
+  - [bold]"No shock advised"[/bold]: the AED won't charge at all. This happens if the patient is still alive, or if their body is too far gone to save.
 
-  ## Lifepak 可作为病人监护仪
-  Lifepak可以贴附导联连接到伤员身上，充当实时生命体征监护仪使用：
-  - [bold]贴附电极导联[/bold]：将Lifepak除颤器放置在伤员身旁地面，然后把仪器拖拽到伤员身上建立连接（需要基础医疗技能）。若仪器与伤员之间的距离超过2格，电极会自动脱落。再次拖拽仪器至伤员身上，或右键选择[bold]断开电极[/bold]即可取下导联。
-  - [bold]查看监护屏幕[/bold]：右键点击Lifepak并选择[bold]查看监护仪[/bold]（需要基础医疗技能）。
-  - [bold]必须保持开机[/bold]：若仪器关机，即便贴有电极，屏幕也将黑屏且无声音，关机还会强行取消正在进行的充电。
+  ## The Lifepak as a Patient Monitor
+  The Lifepak can be hooked up to a patient to watch their vitals.
+  - [bold]Attaching the leads[/bold]: set the Lifepak down next to the patient, then drag it onto them. This takes basic medical training. The leads pull off if the Lifepak is moved more than 2 tiles away. Drag it onto the patient again, or use [bold]Disconnect leads[/bold], to take them off.
+  - [bold]Viewing the screen[/bold]: right-click the Lifepak and choose [bold]View monitor[/bold]. This also takes basic medical training.
+  - [bold]It must be switched on[/bold]: switched off, the screen stays dark and it makes no sound, even with the leads on. Switching it off also cancels any charge.
 
-  ### 监护仪屏幕读数
-  - [bold]心电图（绿色）[/bold]：心脏电生理波形，每次心跳伴随一声提示音。
-  - [bold]脉搏波形（蓝色）[/bold]：手指末梢血管的脉搏波形。
-  - [bold]二氧化碳波形（黄色）[/bold]：呼吸气体代谢波形。
-  - [bold]心率（HR）[/bold]：显示每分钟心跳次数及当前心律名称。
-  - [bold]心脏器官状态[/bold]：心脏本身的健康评级（健康、挫伤、受损、衰竭或坏死）。
-  - [bold]血氧饱和度（SpO₂）[/bold]：动脉血氧百分比，窒息缺氧与失血时会显著下降。
-  - [bold]无创血压（NIBP）[/bold]：收缩压与舒张压数值。贴上导联时会自动测量一次，之后每2分钟自动重复一次，或点击NIBP键手动即时测量。大量失血时血压会急剧骤降。
-  - [bold]呼气末二氧化碳（EtCO₂）与呼吸频率（RR）[/bold]：呼出的CO₂浓度与每分钟呼吸次数。极低的EtCO₂通常表示血液循环极差或心跳停止。
-  - [bold]体温（TEMP）[/bold]：伤员当前体温。
-  - [bold]除颤功率[/bold]：当前设定的释放功率，以及电极板是否处于就绪蓄电状态。
+  ### The Screen
+  - [bold]ECG[/bold] (green): the heart's electrical rhythm. The monitor beeps with every heartbeat.
+  - [bold]Pleth[/bold] (blue): the pulse reaching the patient's finger.
+  - [bold]CO2[/bold] (yellow): their breathing.
+  - [bold]HR[/bold]: heart rate and the rhythm name.
+  - [bold]HEART[/bold]: the health of the heart itself, as a health analyzer shows it: healthy, bruised, damaged, failing or dead.
+  - [bold]SpO2[/bold]: how much oxygen is in the blood. It falls with suffocation and blood loss.
+  - [bold]NIBP[/bold]: blood pressure. It's taken when the leads go on, every 2 minutes after that, and whenever you press NIBP. It drops with blood loss.
+  - [bold]EtCO2 and RR[/bold]: exhaled CO2 and breathing rate. A low EtCO2 means blood isn't getting around the body well.
+  - [bold]TEMP[/bold]: body temperature.
+  - [bold]ENERGY[/bold]: the selected energy, and whether the paddles are armed.
+  - [bold]Code summary[/bold]: a timed log of everything that happens, including rhythm changes, analyses, charges, shocks, return of pulse (ROSC) and blood pressures.
 
-  ### 心律类型
-  - [bold]窦性心律（Sinus Rhythm）[/bold]：正常。
-  - [bold]窦性心动过速（Sinus Tachycardia）[/bold]：心跳过快（心率 \> 100 次/分）。
-  - [bold]窦性心动过缓（Sinus Bradycardia）[/bold]：心跳过慢（心率 \< 60 次/分）。
-  - [bold]心律不齐（Arrhythmia）[/bold]：心脏受损，节律紊乱不均。
-  - [bold]室颤（Ventricular Fibrillation / VF）[/bold]：心室颤动，失去有效泵血脉搏，但心脏仍有电活动，可通过电击恢复。[color=green]建议除颤[/color]。
-  - [bold]心脏停搏（Asystole）[/bold]：心电图平线，已无电活动。当前不符合除颤条件，需检查腐烂、复活时间已过等原因，无法直接电击复苏，必须先做心肺复苏（CPR）或用药抢救。[color=red]不建议除颤[/color]。
+  ### Rhythms
+  - [bold]Sinus rhythm[/bold]: normal.
+  - [bold]Sinus tachycardia[/bold]: a fast heart, over 100 beats a minute.
+  - [bold]Sinus bradycardia[/bold]: a slow heart, under 60.
+  - [bold]Irregular rhythm[/bold]: a damaged heart beating unevenly.
+  - [bold]Ventricular fibrillation (VF)[/bold]: no pulse, but the patient can still be shocked back. Shock advised.
+  - [bold]Asystole[/bold]: a flat line. The patient is too far gone to shock back. No shock advised.
 
-  ### 监护仪操作按键
-  - [bold]分析（ANALYZE）[/bold]：屏幕提示“正在分析”，3 秒后给出“建议除颤”或“不建议除颤”结论。若建议除颤，系统会自动选定能促成复苏的最低有效能量档位（若伤势极重则选定 200 J）。
-  - [bold]充电（CHARGE）与电击（SHOCK）[/bold]：直接通过贴在身上的监护导联电极放电，无需再手持仪器。点击“充电”，等待准备音与“请离开”提示后，点击“电击”放电。充入的电荷若在60秒内未使用会自动安全泄放。此操作必须由受训医护人员执行。
-  - [bold]功率调节（▲ / ▼）[/bold]：手动提升或降低放电功率。
-  - [bold]无创口血压（NIBP）[/bold]：立即启动一次充气测压。
-  - [bold]静音报警（SILENCE）[/bold]：暂时关闭报警蜂鸣声与心跳提示音，再次点击即可恢复。
-  - [bold]断开连接（DISCONNECT）[/bold]：解除伤员身上的电极连接。
+  ### Keys
+  - [bold]ANALYZE[/bold]: says "analyzing now", then after 3 seconds "shock advised" or "no shock advised". If a shock is advised, it selects the lowest energy expected to bring the patient back, or 200 J if even that might not be enough.
+  - [bold]CHARGE[/bold] and [bold]SHOCK[/bold]: shock the patient through the monitor leads, without holding the Lifepak. Press CHARGE, wait for "stand clear" and the ready tone, then press SHOCK. An unused charge is dumped after 60 seconds. These need a trained medic.
+  - [bold]ENERGY ▲ / ▼[/bold]: raise or lower the energy.
+  - [bold]NIBP[/bold]: take a blood pressure now.
+  - [bold]ALARMS[/bold]: turn the alarms and the heartbeat beep off. They stay off until someone presses it again.
+  - [bold]LEADS OFF[/bold]: disconnect the leads.
 
-  ### 报警音提示
-  - [bold]室颤（VF）[/bold]：急促连续的尖锐报警声。
-  - [bold]心脏停搏（Asystole）[/bold]：单调持续的长鸣平线音。
-  - [bold]低血氧 / 低血压[/bold]：间歇重复的警戒蜂鸣声。
+  ### Alarms
+  - [bold]VF[/bold]: a rapid repeating alarm.
+  - [bold]Asystole[/bold]: a continuous flatline tone.
+  - [bold]Low SpO2 or low blood pressure[/bold]: a repeating warning beep.
 </Document>

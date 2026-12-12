@@ -22,6 +22,8 @@ public static class GhostWarpGrouping
     public const string TabThreat = "Threat";
     public const string TabCursed = "Cursed";
     public const string TabApe = "APE";
+    public const string TabLasalle = "Lasalle"; // CMU14
+    public const string TabHostileWorkingJoe = "Hostile Working Joe"; // CMU14
     public const string TabLocations = "Locations";
     public const string TabOther = "Other";
 
@@ -67,6 +69,8 @@ public static class GhostWarpGrouping
         ["THREAT"] = TabThreat,
         ["CMUAPE"] = TabApe,
         ["CMUYautja"] = TabYautja,
+        ["CMULasalle"] = TabLasalle, // CMU14
+        ["CMUHostileWorkingJoe"] = TabHostileWorkingJoe, // CMU14
     };
 
     private static readonly string[] FactionPriority =
@@ -168,8 +172,8 @@ public static class GhostWarpGrouping
             TabOpfor => "OPF",
             TabYautja => "YAU",
             TabThirdParty => "3P",
-            TabSurvivors => "SURV",
-            TabWeYaPmc => "PMC",
+            TabSurvivors => "CIV",
+            TabWeYaPmc => "WEYU",
             TabTseRoyal => "TSE",
             TabCmbProvost => "CMB",
             TabCursed => "CUR",
@@ -200,6 +204,8 @@ public static class GhostWarpGrouping
             TabThreat => 12,
             TabCursed => 13,
             TabApe => 14,
+            TabLasalle => 15, // CMU14
+            TabHostileWorkingJoe => 16, // CMU14
             TabLocations => 98,
             TabOther => 99,
             _ => 50,
@@ -344,6 +350,10 @@ public static class GhostWarpGrouping
     {
         if (tab == TabSurvivors)
             return TabSurvivors;
+
+        // CMU14: single section for WeYa/PMC so job displayWeight orders the org chart instead of splitting it across weight bands
+        if (tab == TabWeYaPmc)
+            return SectionPersonnel;
 
         if (realDisplayWeight >= 10)
             return SectionHighCommand;

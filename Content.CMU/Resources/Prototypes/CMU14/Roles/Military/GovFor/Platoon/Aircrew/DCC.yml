@@ -101,8 +101,13 @@
     inverted: true
     traits:
     - Epilepsy
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUHardOfHearing
+    - CMUClaustrophobic
+    - CMUFearOfBlood
+    - CMUWeakThrow
     - NonResuscitable
-    - NoEnglish
     - CMUProstheticLeftArm
     - CMUProstheticRightArm
     - CMUProstheticLeftLeg
@@ -173,6 +178,7 @@
   - MasksRMCPVE
   - HeadwearRMCPVE
   - HelmetGarbsRMCPVE
+  - AccessoriesRMCPVE
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14

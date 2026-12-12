@@ -86,6 +86,13 @@
   description: 用于访问空间站上的各个摄像头。
   suffix: Almayer
   components:
+  # cmu edit start: typing sound when opened, like the other consoles
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: RMCKeyboardTyping
+      params:
+        volume: -1
+  # cmu edit end
   - type: Transform
     anchored: false
   - type: Physics

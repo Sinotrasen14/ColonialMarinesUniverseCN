@@ -38,6 +38,9 @@ cmu-antag-clf-saboteur-greeting = 殖民地解放阵线救了你，现在是偿�
 roles-antag-clf-sleeper-agent-name = CLF潜伏特工
 roles-antag-clf-sleeper-agent-objective = 从内部协助CLF叛乱分子。在不暴露身份的情况下破坏政府军的行动。
 clf-sleeper-agent-role-greeting = 你是安插在政府军内部的CLF潜伏特工。你已经爬到了一个受信任的位置。尽你所能帮助叛乱分子——泄露情报、破坏行动、误导你的部队。除非别无选择，否则不要暴露自己。
+cmu-antag-clf-sleeper-agent-command-name = { roles-antag-clf-sleeper-agent-name } (Command)
+cmu-clf-sleeper-fax-briefing = Intelligence confirms a sleeper operative is active in the area. Their cover is their lifeline. Do not seek them out or speculate over open channels. Keep pressure on the occupiers and their corporate patrons, and leave our comrade room to work. Remember Xibou. The colonies will not be silenced.
+cmu-clf-sleeper-fax-advisory = Counterintelligence assesses that a hostile asset is active in the area. Affiliation, identity and cover assignment remain unconfirmed. An operative may have access to personnel, communications or infrastructure. Review access and report suspicious activity through established channels. Exercise discretion: an indiscriminate investigation may compromise this advisory and disrupt operations. Treat this report as confidential. Do not distribute.
 
 roles-antag-clfveteran-name = CLF老兵
 roles-antag-clfveteran-objective = 如果你认为合适，重新点燃事业，或者平静地过你的新生活。
@@ -89,6 +92,8 @@ spy-role-greeting = 你是Laselle Bionational的企业间谍。窃取Weyland-Yut
 roles-antag-strikeorganizer-name = 罢工组织者
 roles-antag-strikeorganizer-objective = 让罢工请愿书获得签名并组织工人。
 strikeorganizer-role-greeting = 你是一名劳工组织者。让你的请愿书获得签名，召集工人，要求更好的条件和报酬，别让企业摆布你。
+roles-antag-strikeparticipant-name = Strike Participant
+roles-antag-strikeparticipant-objective = Stand with the strike: follow its stances and push its cause as far as it must go.
 
 cmu-antag-vigilante-name = 义警
 cmu-antag-vigilante-objective = 清理殖民地的犯罪分子。法律不会动手。
@@ -119,6 +124,59 @@ wanted-poster-verb-text = 打印通缉海报
 wanted-poster-printed = 已打印{$count}张通缉海报。
 wanted-poster-none = 没有可打印的活跃赏金。
 wanted-poster-content = {$name}被殖民地执法官局通缉。
+cmu-bounty-hunter-entry = - { $name }: { $bounty } credits ({ $reason })
+cmu-bounty-hunter-unknown-name = Unknown
+cmu-bounty-record-arsonist = The Arsonist (Unknown)
+cmu-bounty-reason-arsonist = Serial arson - colony infrastructure aflame
+cmu-bounty-record-cannibal = The Colony Cannibal (Unknown)
+cmu-bounty-reason-cannibal = Missing colonists - suspected cannibal
+cmu-bounty-record-clf-veteran = CLF Veteran (Unknown)
+cmu-bounty-reason-clf-veteran = Known CLF insurgent - armed and dangerous
+cmu-bounty-record-drug-dealer = Narcotics Dealer (Unknown)
+cmu-bounty-reason-drug-dealer = Distribution of controlled substances - wanted alive for prosecution
+cmu-bounty-record-fugitive = Fugitive (Unknown)
+cmu-bounty-reason-fugitive = Fugitive from justice
+cmu-bounty-record-laselle-operative = Laselle Operative (Unknown)
+cmu-bounty-reason-laselle-operative = Corporate espionage - theft of Weyland-Yutani research
+cmu-bounty-record-replicant = Synth Infiltrator (Unknown)
+cmu-bounty-reason-replicant = Malfunctioning synthetic infiltrator - assume no identity is genuine
+cmu-bounty-record-rogue-joe = Rogue Working Joe (Unknown)
+cmu-bounty-reason-rogue-joe = Rogue synthetic unit - malfunctioning, hostile, do not approach alone
+cmu-bounty-record-runaway-synth = Runaway Synthetic
+cmu-bounty-reason-runaway-synth = Defective Equipment
+cmu-bounty-record-saboteur = The Saboteur (Unknown)
+cmu-bounty-reason-saboteur = CLF sabotage - infrastructure attack
+cmu-bounty-record-serial-killer = Serial Killer (Unknown)
+cmu-bounty-reason-serial-killer = Wanted for multiple homicides - suspect at large
+cmu-bounty-record-wy-operative = WY Field Operative (Unknown)
+cmu-bounty-reason-wy-operative = Weyland-Yutani black operations - asset recovery
+
+cmu-bounty-record-none-found = none found
+cmu-bounty-record-initiator = HQ
+cmu-bounty-record-forensic-scanner = Forensic Scanner
+cmu-cmb-fax-bureau = Colonial Marshall Bureau
+cmu-cmb-fax-to = To:
+cmu-cmb-fax-recipient = CMB Office Staff
+cmu-cmb-fax-from = From:
+cmu-cmb-fax-sender = CMB Sectoral HQ
+cmu-cmb-fax-greeting = Sheriff,
+cmu-cmb-fax-signed = Signed,
+cmu-cmb-fax-signature = Regional HQ
+cmu-arsonist-fax-reported-title = Arson Reported
+cmu-arsonist-fax-reported-body = Multiple structure fires have broken out across the colony in circumstances suggesting arson. Evacuate the civilians and find whoever is holding the torch.
+cmu-arsonist-fax-bounty-title = Arson Bounty Posted
+cmu-arsonist-fax-bounty-body = The colony has burned enough. A bounty has been posted for the arsonist, and it rises with every new fire. Bring them in, or bring what is left of them.
+cmu-cannibal-fax-title = Missing Persons Alert
+cmu-cannibal-fax-body = This is disappearance number { $count } linked to cannibalism in your colony. Find whoever is eating the missing colonists. The bounty has been raised accordingly.
+cmu-corporate-agent-fax-title = Corporate Espionage Alert
+cmu-corporate-agent-fax-body = Our monitoring division has intercepted unauthorized Laselle Bionational transmissions originating from your colony. Corporate spies are stealing Weyland-Yutani research assets. Detain anyone found with WY research property; the bounty has been authorized.
+cmu-corporate-agent-exfil-fax-title = Exfiltration Confirmed
+cmu-corporate-agent-exfil-fax-body = Operative has exfiltrated { $count } high-value items from the colony. Payment authorized.
+cmu-replicant-fax-title = Synth Infiltration Alert
+cmu-replicant-fax-body = A synthetic unit of unknown provenance is believed to have reached your colony with falsified credentials. Intelligence suggests it is capable of assuming the likeness of colonists. A bounty has been posted; consult your Records Console for the case file.
+cmu-runaway-synth-fax-title = Fugitive Alert
+cmu-runaway-synth-fax-body = A runaway Synthetic has been detected at your colony. Witnesses described the individuals below; one of them is the synth. Match the descriptions to colonists by examination, and liquidate it for the $2800 bounty.
+cmu-runaway-synth-fax-list = Witness descriptions:
 
     赏金：${$bounty}，捕获后支付。
 
@@ -152,3 +210,4 @@ cmu-summary-header = {"["}bold][color=#d1b85d]殖民地地下世界：[/color][/
 cmu-summary-petition = 一份罢工请愿书收集了{$count}/{$goal}个签名。
 cmu-vigilante-empty = 黑帮在这座殖民地没有势力。睁大你的眼睛；渣滓总会爬出来的。
 cmu-vigilante-list = 这座殖民地中的黑帮成员：
+    Report sightings to your local Marshal's office.

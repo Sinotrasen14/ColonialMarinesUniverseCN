@@ -25,3 +25,6 @@ au-zlevel-toggles-no = 否
 au-zlevel-toggles-map-loaded = {$map}（已加载）
 au-zlevel-toggle-enabled = 已允许在 {$map} 上进行 Z 层建造。
 au-zlevel-toggle-disabled = 已禁止在 {$map} 上进行 Z 层建造。
+cmu-construction-step-condition-zdig-down-allowed = Digging down must be allowed here, or a dug level must already lie below.
+cmu-construction-step-condition-zfloor-would-be-supported = On an upper level, a floor over open air must rest on a support below, or reach a supported floor within its span.
+cmu-construction-step-condition-zstair-up-allowed = The destination must be within the construction height limit.

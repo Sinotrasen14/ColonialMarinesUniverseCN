@@ -4,6 +4,7 @@
   id: Stunbaton
   description: 一根用于使人丧失行动能力的电击棍。用它主动伤害他人被认为是不礼貌的。 | A stun baton for incapacitating people with. Actively harming with this is considered bad tone.
   components:
+  - type: CMUSynthBaton # CMU14
   - type: Sprite
     sprite: Objects/Weapons/Melee/stunbaton.rsi
     layers:

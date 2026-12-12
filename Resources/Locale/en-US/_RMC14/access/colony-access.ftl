@@ -9,6 +9,8 @@ rmc-access-colony-armory = 殖民地军械库
 
 au-access-prison = 监狱工作人员
 
-rmc-access-tsepa = TSEPA
+rmc-access-tsepa = NSPA
 rmc-access-tsepa-brig = TSEPA禁闭室
 rmc-access-tsepa-inspector = TSEPA督察
+# cmu edit start: TSEPA renamed to NSPA
+# cmu edit end

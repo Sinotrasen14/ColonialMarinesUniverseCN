@@ -4,6 +4,7 @@
   name: 战地记者夹克
   description: 为最时尚的战地记者准备的夹克
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Correspondent/brown.rsi
   - type: Clothing
@@ -135,6 +136,7 @@
   name: 实验服
   description: 一套可防止轻微化学品溢溅的防护服。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Labcoats/labcoat.rsi
   - type: Clothing

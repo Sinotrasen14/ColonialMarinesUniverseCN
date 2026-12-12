@@ -16,6 +16,7 @@
 
 - type: thirdParty
   id: CMUUSArmyReinforcements
+  allowSavedCharacters: true
   displayName: US Army Infantry Reinforcements
   partyspawn: CMUUSArmyReinforcementsSpawn
   entrymethod: shuttle
@@ -50,6 +51,7 @@
   id: CMUUSArmyCommanderReinforcementsGear
   equipment:
     id: AU14IDCardUSArmyCommander
+    belt: RMCMatebaBeltForeconFilled
     pocket1: RMCPouchCommand
   storage:
     pocket1: []

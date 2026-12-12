@@ -18,11 +18,15 @@ namespace Content.Shared.Damage.Systems;
 public sealed partial class DamageableSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedBodyPartHealthSystem _partHealth = default!; // CMU14
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private MobThresholdSystem _mobThreshold = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private SharedChemistryGuideDataSystem _chemistryGuideData = default!;
     [Dependency] private SharedExplosionSystem _explosion = default!;
+    // CMU14 Begin
+    [Dependency] private Content.Shared.Gibbing.GibbingSystem _gibbing = default!;
+    // CMU14 End
 
     // CMU14: wearable rad shielding, relayed to inventory on irradiation
     [Dependency] private InventorySystem _inventory = default!;
@@ -62,7 +66,9 @@ public sealed partial class DamageableSystem : EntitySystem
         DamageImpact impact = default,
         EntityUid? targetPartEntity = null,
         TargetBodyZone? targetZone = null,
-        bool bodyDamageOnly = false
+        // CMU14: bool bodyDamageOnly = false
+        bool bodyDamageOnly = false,
+        DamageSpecifier? limbInjury = null
     )
     {
         ent.Comp.Damage.GetDamagePerGroup(ProtoMan, ent.Comp.DamagePerGroup);
@@ -96,7 +102,8 @@ public sealed partial class DamageableSystem : EntitySystem
         // TODO DAMAGE
         // byref struct event.
         RaiseLocalEvent(ent, new DamageChangedEvent(ent.Comp, damageDelta, interruptsDoAfters, origin, tool, impact,
-            targetPartEntity, targetZone, bodyDamageOnly));
+            // CMU14: targetPartEntity, targetZone, bodyDamageOnly));
+            targetPartEntity, targetZone, bodyDamageOnly) { LimbInjury = limbInjury });
     }
 
     /// <summary>

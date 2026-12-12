@@ -7,25 +7,27 @@
     sprite: _RMC14/Structures/Vehicles/hardpoints/spptank.rsi
   - type: Item
     size: Large
-  - type: PowerLoaderGrabbable
+  - type: PowerLoaderGrabbable # CMU14: show the module in the clamp
+    virtualRight: CMUVirtualVehicleModuleRight
+    virtualLeft: CMUVirtualVehicleModuleLeft
 
 - type: entity
   parent: VehicleTankTurret
   id: VehicleSPPTankTurret
-  name: SPP坦克炮塔
-  description: 为SPP装甲配置的坦克炮塔。
+  name: UPP tank turret
+  description: A tank turret configured for UPP panzers.
   components:
   - type: HardpointState
   - type: ContainerContainer
     containers:
       turret-cannon: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       turret-launcher: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: HardpointIntegrity
     integrity: 450
   - type: Sprite
@@ -49,13 +51,15 @@
   - type: ItemSlots
     slots:
       turret-cannon:
-        startingItem: VehicleSPPTankP17702
+        # CMU14: startingItem: VehicleSPPTankP17702
+        startingItem: VehicleUPPTankP17702
         disableEject: true
         whitelist:
           components:
           - HardpointItem
       turret-launcher:
-        startingItem: VehicleSPPTankCupola
+        # CMU14: startingItem: VehicleSPPTankCupola
+        startingItem: VehicleUPPTankCupola
         disableEject: true
         whitelist:
           components:
@@ -78,16 +82,16 @@
 
 - type: entity
   parent: VehicleTankLTAAAPMinigun
-  id: VehicleSPPTankP17702
-  name: P-17702旋转机炮
-  description: 一个SPP旋转机炮坦克挂点。
+  id: VehicleUPPTankP17702
+  name: 20mm P-17702 rotary cannon
+  description: A 20mm UPP rotary cannon.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: RMCWeaponAccuracy
     modifiedAccuracyMultiplier: 4
   - type: HardpointIntegrity
@@ -125,18 +129,23 @@
     useAimDirection: true
     useContainerOwner: false
 
+# CMU14: preserve the old ID used by tests and external references after the UPP rename.
+- type: entity
+  parent: VehicleUPPTankP17702
+  id: VehicleSPPTankP17702
+
 - type: entity
   parent: VehicleTankLTBCannon
-  id: VehicleSPPTankRailgun
-  name: SPP轨道炮
-  description: SPP坦克炮塔的轨道炮挂点。
+  id: VehicleUPPTankRailgun
+  name: 37mm D-64TM-RGm 'Tunguska' Railgun
+  description: A 37mm hypervelocity railgun 'Tunguska', designed for UPP panzers.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: HardpointIntegrity
     integrity: 550
   - type: Sprite
@@ -167,19 +176,25 @@
     muzzleOffset: "0,-1"
     useAimDirection: true
     useContainerOwner: false
+  - type: BallisticAmmoProvider
+    cycleable: false
+    proto: CMUCartridgeLTBCannonHEAT_UPP
+    capacity: 1
+  - type: RefillableByBulletBox
+    bulletType: VehicleAmmoBox37mmCannon
 
 - type: entity
   parent: VehicleTankTowLauncher
-  id: VehicleSPPTankHJ35TLauncher
-  name: HJ35T发射器
-  description: 一种用于坦克炮塔的SPP反装甲发射器。
+  id: VehicleUPPTankHJ35TLauncher
+  name: 84mm HJ35T launcher
+  description: A UPP 84mm ATGM launcher mountable on tank turrets.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: HardpointIntegrity
     integrity: 500
   - type: Sprite
@@ -214,16 +229,16 @@
 
 - type: entity
   parent: VehicleTankM56Cupola
-  id: VehicleSPPTankCupola
-  name: T60P3M 顶置炮塔
-  description: 一种安装在SPP装甲上的顶置炮塔武器。
+  id: VehicleUPPTankCupola
+  name: 7.62mm T60P3M GPMG
+  description: A cupola-mounted UPP GPMG weapon fitted to UPP panzers, comes in 7.62x54mmR.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: HardpointIntegrity
     integrity: 350
   - type: Sprite
@@ -258,12 +273,23 @@
     muzzleOffset: "0,0"
     useAimDirection: true
     useContainerOwner: false
+  - type: BallisticAmmoProvider
+    cycleable: false
+    proto: CMUCartridgeCupolaTracer_UPP
+    capacity: 500
+  - type: VehicleHardpointAmmo
+    magazineSize: 500
+    maxStoredMagazines: 1
+  - type: GunFireArc
+    arc: 180
+  - type: RefillableByBulletBox
+    bulletType: VehicleAmmoBoxCupola_UPP
 
 - type: entity
   parent: VehicleTankArmorBallistic
-  id: VehicleSPPTankReactiveArmor
-  name: 反应装甲板
-  description: 用于SPP坦克的反应装甲板。
+  id: VehicleUPPTankReactiveArmor
+  name: 'FY-17 "Huanji" reactive armor plating'
+  description: Reactive armor plating for a UPP tank.
   components:
   - type: HardpointIntegrity
     integrity: 1000
@@ -278,16 +304,16 @@
 
 - type: entity
   parent: VehicleTankRocketLauncher
-  id: VehicleSPPTankRocketLauncher
-  name: SPP烟幕发射器
-  description: 用于SPP坦克的烟幕发射器支援附件。
+  id: VehicleUPPTankRocketLauncher
+  name: DM25 NMWA "Pokrov" smoke launcher
+  description: A smoke launcher support attachment for a UPP tank.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: HardpointIntegrity
     integrity: 100
   - type: Sprite
@@ -301,16 +327,16 @@
 
 - type: entity
   parent: VehicleTankFlareModule
-  id: VehicleSPPTankFlareModule
-  name: SPP照明弹模块
-  description: SPP坦克的照明弹发射器支援附件。
+  id: VehicleUPPTankFlareModule
+  name: DM26 Sigpat "Lux-Fackel" flare launcher
+  description: A DM26 flare launcher support attachment for a UPP tank.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: HardpointIntegrity
     integrity: 500
   - type: Sprite
@@ -324,9 +350,9 @@
 
 - type: entity
   parent: VehicleTankWarningArray
-  id: VehicleSPPTankWarningArray
-  name: SPP预警阵列
-  description: 用于SPP坦克支援槽位的集成武器传感器阵列。
+  id: VehicleUPPTankWarningArray
+  name: Type 96L "Erduo" warning array
+  description: An integrated weapons sensor array for UPP tank support slots.
   components:
   - type: HardpointIntegrity
     integrity: 250
@@ -341,9 +367,9 @@
 
 - type: entity
   parent: VehicleTankOverdriveEnhancer
-  id: VehicleSPPTankOverdriveEnhancer
-  name: SPP 超载增强器
-  description: 用于 SPP 坦克的超载增强器支援附件。
+  id: VehicleUPPTankOverdriveEnhancer
+  name: Type 5D "Xigai" overdrive enhancer
+  description: An overdrive enhancer support attachment for a UPP tank.
   components:
   - type: HardpointIntegrity
     integrity: 250
@@ -358,9 +384,9 @@
 
 - type: entity
   parent: VehicleTankArtilleryModule
-  id: VehicleSPPTankArtilleryModule
-  name: SPP火炮模块
-  description: SPP坦克的火炮支援模块。
+  id: VehicleUPPTankArtilleryModule
+  name: Type 11P "Yanjing" artillery module
+  description: An artillery support module for a UPP tank.
   components:
   - type: HardpointIntegrity
     integrity: 250

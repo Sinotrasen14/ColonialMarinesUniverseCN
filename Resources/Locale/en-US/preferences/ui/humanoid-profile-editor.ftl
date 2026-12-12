@@ -62,6 +62,7 @@ humanoid-profile-editor-allegiance-label = 效忠：
 humanoid-profile-editor-allegiance-none = 无
 humanoid-profile-editor-origin-label = 出身：
 humanoid-profile-editor-origin-none = 无
+humanoid-profile-editor-colony-jobs-tab = Colony Jobs
 # cmu edit start
 humanoid-profile-editor-character-description-tab = 角色档案
 # cmu edit end

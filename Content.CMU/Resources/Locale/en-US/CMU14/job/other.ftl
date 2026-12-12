@@ -78,6 +78,9 @@ au14-job-name-unisc-rifleman = UNISC 步枪手
 au14-job-name-unisc-corpsman = UNISC 卫生兵
 au14-job-name-unisc-hospital-corpsman = UNISC 医院卫生兵
 au14-unisc-description = 联合国星际空间军团人员（维和人员）。
+au14-job-name-unisc-platoon-operations-Commander = UNISC Platoon Operations Commander
+au14-job-name-unisc-combat-technician = UNISC Combat Technician
+cmu-ghost-role-description-unisc-operations-officer = Coordinate the UNISC platoon's peacekeeping operations and relay orders to its squad leaders.
 chat-radio-unisc = UNISOF
 
 rmc-squad-info-GROMCommandingOfficer = GROM 指挥官
@@ -85,6 +88,14 @@ rmc-squad-info-GROMCommandingOfficer = GROM 指挥官
 au14-uppgrom-description = 你是UPP精英GROM特种部队的成员。与你的小队一起生存并联系任何友方指挥部。
 
 au-14-job-name-papthirdparty-investigator = PaP 调查员
+au14-uppgrom-rru-greeting = You are a member of UPP's elite GROM special forces unit. You have recieved an emergency signal from the local Ambassador.
+
+    The local UPP ambassador has called in a rapid response unit.
+    Investigate the reason and follow their orders.
+    
+    Ensure the ambassadors safety at all costs!
+    You are allied to the UPP and neutral to other countries!
+au14-uppgrom-rru-description = You are a member of a UPP elite GROM Rapid Reponse Team! You have recieved an emergency signal from the local Ambassador.
 au-14-job-prefix-papthirdparty-investigator = Pap Inv
 au14-papthirdparty-description = 你是PaP调查组的成员。你被召唤到殖民地进行调查。你并不了解情况。去调查吧。
 
@@ -269,6 +280,8 @@ au14-job-name-wypmc-leader = PMC 队长
 au14-job-name-wypmc-smartgun-operator = PMC 智能枪操作员
 au14-job-name-wypmc-sniper = PMC 狙击手
 au14-job-name-wypmc-engineer = PMC 战斗工程师
+    Weyland-Yutani - building better worlds.
+au14-job-name-wypmc-medic = PMC Combat Lifesaver
 
 au14-job-name-ipie-lawyer = IPIE 律师
 au14-job-name-ipie-ppo = IPIE 个人保护官

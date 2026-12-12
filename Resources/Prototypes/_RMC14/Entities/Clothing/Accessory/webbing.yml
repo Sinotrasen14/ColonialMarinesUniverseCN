@@ -255,6 +255,7 @@
         - CMMagazinePistol
         - RMCMagazineRevolver
   - type: CMHolster
+    concealable: true # CMU14
     whitelist:
       tags:
       - Sidearm
@@ -287,6 +288,7 @@
           - CMMagazinePistol
           - RMCMagazineRevolver
     - type: CMHolster
+      concealable: true # CMU14: attached webbing supplies the uniform's holster.
       whitelist:
         tags:
         - Sidearm
@@ -656,7 +658,7 @@
     - id: CMWrench
     - id: RMCWelderIndustrial
     - id: CMCrowbar
-    - id: RMCCableCoil30
+    - id: CMUCableThinLVStack # CMU14: replaces RMCCableCoil30, thin LV cable
     - id: CMMultitool
 
 - type: entity
@@ -733,7 +735,7 @@
     - id: CMWelder
     - id: CMCrowbar
     - id: CMWirecutter
-    - id: RMCCableCoil30
+    - id: CMUCableThinLVStack # CMU14: replaces RMCCableCoil30, thin LV cable
     - id: CMMultitool
 
 - type: entity
@@ -954,6 +956,10 @@
         components:
         - CMSurgeryTool
     - type: FixedItemSizeStorage
+    # CMU14: allow changing the worn webbing draw method.
+    - type: RMCStorageEjectHand
+      state: Open
+    # CMU14 End
   - type: Storage
     maxItemSize: Small
     grid:
@@ -1011,6 +1017,10 @@
         components:
         - CMSurgeryTool
     - type: FixedItemSizeStorage
+    # CMU14: allow changing the worn webbing draw method.
+    - type: RMCStorageEjectHand
+      state: Open
+    # CMU14 End
   - type: Storage
     maxItemSize: Small
     grid:
@@ -1071,7 +1081,7 @@
     - id: CMWelder
     - id: CMCrowbar
     - id: CMWirecutter
-    - id: RMCCableCoil30
+    - id: CMUCableThinLVStack # CMU14: replaces RMCCableCoil30, thin LV cable
     - id: CMMultitool
 
 - type: entity

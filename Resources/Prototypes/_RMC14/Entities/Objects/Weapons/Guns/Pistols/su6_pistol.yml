@@ -4,6 +4,9 @@
   name: SU-6智能手枪
   description: SU-6智能手枪是一种基于敌我识别（IFF）的副武器，目前正在UNMC进行实地测试。使用改装的.45 ACP IFF子弹。能够进行点射。
   components:
+  # cmu edit start: built-in ammo counter
+  - type: CMUAmmoCounter
+  # cmu edit end
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Pistols/su6.rsi
     layers:
@@ -20,6 +23,7 @@
   - type: GunIFF
     enabled: true
     preventFriendlyFire: true # CMU14: block firing at friendlies like the smart-scope
+  - type: GunAimAssist # CMU14: toggle SGO aim assistance on this sidearm.
   - type: Gun
     shotsPerBurst: 3
     selectedMode: SemiAuto

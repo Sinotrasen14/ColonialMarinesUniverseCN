@@ -32,6 +32,7 @@
   name: 电击棒
   description: 一根用于使他人丧失行动能力的电击棒。
   components:
+  - type: CMUSynthBaton # CMU14
   - type: ItemToggleExaminableStatus
   - type: ItemToggleRequiresCharge
     requiredCharge: 50

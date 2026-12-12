@@ -5,6 +5,9 @@
   description: 一种老旧设计，却经受住了时间的考验。一份泄露且未加密的3D打印图样，再加上极其坚固且制造成本相当低廉的框架，确保这款武器在一个多世纪里始终是边缘殖民地和私人安保公司的主力装备。
   suffix: Filled
   components:
+  # cmu edit start: built-in ammo counter
+  - type: CMUAmmoCounter
+  # cmu edit end
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/SMGs/fp9000.rsi
     layers:

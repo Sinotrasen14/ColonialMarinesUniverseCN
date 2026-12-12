@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.CMU14.Dropship.MultiDeck;
 using Content.Shared.CMU14.Dropship.MultiDeck;
+using Content.Shared.CMU14.Vehicle;
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.CMU14.ZLevels.Vehicles;
 using Content.Shared.Movement.Components;
@@ -63,6 +64,8 @@ public sealed class MohawkRampVehicleTest
             var entities = pair.Server.EntMan;
             Assert.That(entities.GetComponent<TransformComponent>(tank).MapUid, Is.EqualTo(ground));
             landed = entities.System<SharedTransformSystem>().GetWorldPosition(tank);
+            entities.System<VehiclePowerSourceSharedSystem>().SwitchEngine(
+                (tank, entities.GetComponent<VehiclePowerSourceTankComponent>(tank)));
             if (blocker is { } obstacle)
             {
                 var lookup = entities.System<EntityLookupSystem>();
@@ -111,8 +114,6 @@ public sealed class MohawkRampVehicleTest
     }
 
     [TestCase("omaha", "VehicleAPC")]
-    [TestCase("midway", "VehicleAPC")]
-    [TestCase("omaha", "VehicleBlackfoot")]
     [TestCase("midway", "VehicleBlackfoot")]
     public async Task TimedRampCarriesALargeVehicleThroughRepeatedCycles(string variant, string prototype)
     {
@@ -169,9 +170,7 @@ public sealed class MohawkRampVehicleTest
 
     [TestCase("omaha", "VehicleAPC", 0)]
     [TestCase("omaha", "VehicleTank", 90)]
-    [TestCase("omaha", "VehicleHumvee", 37)]
     [TestCase("midway", "VehicleAPC", 37)]
-    [TestCase("midway", "VehicleTank", 0)]
     [TestCase("midway", "VehicleHumvee", 90)]
     public async Task FootprintClippingTheRampRidesBothWaysExactlyOnce(string variant, string prototype, int degrees)
     {

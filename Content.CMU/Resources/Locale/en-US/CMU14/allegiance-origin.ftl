@@ -36,7 +36,6 @@ origin-ua-argentina-name = 美利坚合众国 - 阿根廷
 origin-ua-argentina-description = 出生于阿根廷，美利坚合众国的一部分。
 origin-ua-artificial-womb-name = 美利坚合众国 - 人工子宫
 origin-ua-artificial-womb-description = 你是在人工子宫中为军事服务而培育的。作为一名人工子宫士兵，你必须拥有一件2010年前生产的武器，或以该武器创造者的名字作为你的姓氏。人工子宫士兵的姓氏不得包含数字或符号，且必须是单个词。
-
 # Origins - Three World Empire
 origin-twe-japan-name = 三界帝国 - 日本
 origin-twe-japan-description = 出生于日本，三界帝国的核心成员。
@@ -54,6 +53,16 @@ origin-twe-other-name = 三界帝国 - 其他
 origin-twe-other-description = 来自三界帝国境内的其他地方。
 origin-twe-tian-name = 三界帝国 - 天
 origin-twe-tian-description = 在三界帝国世界天长大。
+origin-platoon-denied-default = Your character's origin can't serve in this platoon.
+origin-platoon-denied-swapped = You are joining as {$name} instead.
+origin-platoon-denied-no-character = None of your other characters can take this job, so you stay in the lobby.
+origin-ua-artificial-womb-platoon-denied = Artificial Womb (A.W.) characters can't be played in any platoon but the USCM.
+allegiance-prodigy-name = Prodigy Corporation
+allegiance-prodigy-description = Prodigy Corporation. A private contractor that offers its security forces to whichever faction aligns best with their endeavours.
+origin-twe-uk-name = TWE - United Kingdom
+origin-twe-uk-description = Born in the United Kingdom, a core member of the Three World Empire.
+origin-twe-newzealand-name = TWE - New Zealand
+origin-twe-newzealand-description = Born in New Zealand, a core member of the Three World Empire.
 
 origin-twe-netherlands-name = 三界帝国 - 荷兰
 origin-twe-netherlands-description = 出生于荷兰，三界帝国的成员。

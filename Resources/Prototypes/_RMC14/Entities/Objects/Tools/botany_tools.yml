@@ -36,6 +36,10 @@
   name: 手斧
   description: 一把锋利的手斧，常用于劈开物品，无论是木材还是其他物体。常见于伐木工、侦察兵和掠夺者手中。
   components:
+  - type: MeleeWeapon # CMU14: improvised melee damage.
+    damage:
+      types:
+        Slash: 26
   - type: Sprite
     sprite: _RMC14/Objects/Tools/Hydroponics/hatchet.rsi
     state: icon

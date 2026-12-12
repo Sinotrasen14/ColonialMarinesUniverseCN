@@ -11,15 +11,19 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
+using Robust.Shared.Spawners; // CMU14
 
 namespace Content.IntegrationTests.CMU14.ZLevels.Ordnance;
 
 [TestFixture]
 public sealed class CMUDropshipBreachTest
 {
+    private const int Plate = 3;
+
+    [TestCase(0)]
     [TestCase(1)]
-    [TestCase(3)]
-    public async Task PenetratingImpactCarvesPassableMarkedCeilings(int penetration)
+    [TestCase(2)]
+    public async Task BreachOpensOnlyItsOwnLevelWithinRadius(int radius)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -48,7 +52,11 @@ public sealed class CMUDropshipBreachTest
                         continue;
 
                     grids[depth] = map.CreateGridEntity(mapIds[depth]);
-                    map.SetTile(grids[depth], Vector2i.Zero, new Tile(tileDefinitions["Plating"].TileId));
+                    for (var x = -Plate; x <= Plate; x++)
+                    {
+                        for (var y = -Plate; y <= Plate; y++)
+                            map.SetTile(grids[depth], new Vector2i(x, y), new Tile(tileDefinitions["Plating"].TileId));
+                    }
                 }
 
                 Assert.That(zLevels.TryAddMapsIntoZNetwork(network, new Dictionary<EntityUid, int>
@@ -60,26 +68,79 @@ public sealed class CMUDropshipBreachTest
                     [maps[4]] = 4,
                 }), Is.True);
 
-                var openingPosition = new Vector2(0.5f, 0.5f);
-                breaches.CarvePenetrationPath(new MapCoordinates(openingPosition, mapIds[0]), penetration);
+                var center = new Vector2(0.5f, 0.5f);
+                breaches.CarveBreach(new MapCoordinates(center, mapIds[1]), radius);
 
                 for (var depth = 1; depth < maps.Length; depth++)
                 {
-                    var coordinates = new MapCoordinates(openingPosition, mapIds[depth]);
-                    var markerCount = 0;
-                    var markers = entMan.EntityQueryEnumerator<DropshipZLevelBreachComponent, TransformComponent>();
-                    while (markers.MoveNext(out _, out _, out var markerTransform))
+                    for (var x = -Plate; x <= Plate; x++)
                     {
-                        var markerCoordinates = transform.ToMapCoordinates(markerTransform.Coordinates);
-                        if (markerCoordinates.MapId == mapIds[depth] && markerCoordinates.Position == openingPosition)
-                            markerCount++;
+                        for (var y = -Plate; y <= Plate; y++)
+                        {
+                            var withinRadius = radius > 0 && depth == 1 && Math.Abs(x) <= radius && Math.Abs(y) <= radius;
+                            var coordinates = new MapCoordinates(center + new Vector2(x, y), mapIds[depth]);
+                            Assert.That(
+                                ordnance.IsOpening(coordinates),
+                                Is.EqualTo(withinRadius),
+                                $"Tile ({x}, {y}) at depth {depth} should be {(withinRadius ? "open" : "intact")}");
+                        }
                     }
+                }
 
-                    Assert.That(
-                        ordnance.IsOpening(coordinates),
-                        Is.EqualTo(depth <= penetration),
-                        $"Expected ceiling at depth {depth} to be {(depth <= penetration ? "open" : "intact")}");
-                    Assert.That(markerCount, Is.EqualTo(depth <= penetration ? 1 : 0));
+                // CMU14: a second impact across the same opening must not produce more debris.
+                breaches.CarveBreach(new MapCoordinates(center, mapIds[1]), radius);
+                var markerCount = 0;
+                var markers = entMan.EntityQueryEnumerator<DropshipZLevelBreachComponent, TransformComponent>();
+                // CMU14: check the effect's position and lifetime as well as its level.
+                // while (markers.MoveNext(out _, out _, out var markerTransform))
+                while (markers.MoveNext(out var marker, out _, out var markerTransform))
+                {
+                    var markerCoordinates = transform.ToMapCoordinates(markerTransform.Coordinates);
+                    if (!mapIds.Contains(markerCoordinates.MapId))
+                        continue;
+
+                    Assert.That(markerCoordinates, Is.EqualTo(new MapCoordinates(center, mapIds[1])));
+                    Assert.That(entMan.GetComponent<TimedDespawnComponent>(marker).Lifetime, Is.Positive);
+                    markerCount++;
+                }
+
+                // CMU14: a single plume replaces the old grid of tunnel markers.
+                // var expectedMarkers = radius == 0 ? 0 : (2 * radius + 1) * (2 * radius + 1);
+                var expectedMarkers = radius == 0 ? 0 : 1;
+                Assert.That(markerCount, Is.EqualTo(expectedMarkers));
+
+                if (radius == 1)
+                {
+                    var east = new Vector2i(1, 0);
+                    var before = map.GetTileRef(grids[1].Owner, grids[1].Comp, east).Tile;
+                    breaches.CarveBreach(new MapCoordinates(center + Vector2.UnitX, mapIds[1]), 1);
+                    var after = map.GetTileRef(grids[1].Owner, grids[1].Comp, east).Tile;
+                    Assert.That(after.TypeId, Is.EqualTo(tileDefinitions["CMUTornRoof"].TileId));
+                    Assert.That(before.Variant / 3, Is.Not.EqualTo(4));
+                    Assert.That(after.Variant / 3, Is.EqualTo(4), "the second hit must remove the old rim");
+                    Assert.That(ordnance.IsOpening(new MapCoordinates(center + Vector2.UnitX * 2, mapIds[1])), Is.True);
+                    Assert.That(ordnance.IsOpening(new MapCoordinates(center + Vector2.UnitX * 3, mapIds[1])), Is.False);
+                    map.SetTile(grids[1], east, new Tile(tileDefinitions["Plating"].TileId));
+                    Assert.That(ordnance.IsOpening(new MapCoordinates(center + Vector2.UnitX, mapIds[1])), Is.False);
+
+                    // At an outside corner the footprint must clip to this roof. Both lower wall
+                    // supports preserve the diagonal. Repair must also clear the projected daylight.
+                    grids[0] = map.CreateGridEntity(mapIds[0]);
+                    var corner = new Vector2i(-Plate, -Plate);
+                    for (var x = 0; x <= 1; x++)
+                    for (var y = 0; y <= 1; y++)
+                        map.SetTile(grids[0], corner + new Vector2i(x, y), new Tile(tileDefinitions["Plating"].TileId));
+                    var cornerCenter = (Vector2)corner + center;
+                    entMan.SpawnEntity("WallSolid", new MapCoordinates(cornerCenter + Vector2.UnitX, mapIds[0]));
+                    entMan.SpawnEntity("WallSolid", new MapCoordinates(cornerCenter + Vector2.UnitY, mapIds[0]));
+                    breaches.CarveBreach(new MapCoordinates(cornerCenter, mapIds[1]), 1);
+                    Assert.That(map.GetTileRef(grids[1].Owner, grids[1].Comp, corner).Tile.TypeId, Is.EqualTo(tileDefinitions["CMUTornRoof"].TileId));
+                    Assert.That(map.GetTileRef(grids[1].Owner, grids[1].Comp, corner + Vector2i.One).Tile.TypeId, Is.EqualTo(tileDefinitions["Plating"].TileId));
+                    Assert.That(map.GetTileRef(grids[1].Owner, grids[1].Comp, corner - Vector2i.One).Tile.IsEmpty, Is.True);
+                    var shadows = entMan.GetComponent<CMUBreachShadowsComponent>(grids[1]);
+                    Assert.That(shadows.Shadows.ContainsKey(corner), Is.True);
+                    map.SetTile(grids[1], corner, new Tile(tileDefinitions["Plating"].TileId));
+                    Assert.That(shadows.Shadows.ContainsKey(corner), Is.False);
                 }
             }
             finally

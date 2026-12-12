@@ -2,6 +2,8 @@
   id: CMUPlanetLament
   name: LV-376 "Ulixes"
   components:
+  - type: CMUColonyLanguage
+    defaultLanguage: English
   - type: RMCPlanetMapPrototype
     votename: "Barker's Lament"
     mapId: CMULV376BarkersLament
@@ -19,9 +21,8 @@
     platoonsOpfor:
     - UPP
     - HAZOPS
-    - ProdigySF
     defaultgovfor: WEYU
-    defaultopfor: ProdigySF
+    defaultopfor: UPP
     govforinship: false
     opforinship: true
     daycycleenabled: true
@@ -63,6 +64,7 @@
     - BiomorphsThreatCF
     - TribalsThreatCF
     - ApeThreatCF
+    - CMUThreatWorkingJoesShipment
     joboverrides:
       AU14JobLEOBase: AU14JobCivilianCMBDeputy
       AU14JobLEOLeaderBase: AU14JobCivilianCMBMarshal
@@ -124,7 +126,8 @@
 
             # Security/LEO
             AU14JobCivilianCMBMarshal: [1, 1]
-            AU14JobCivilianCMBDeputy: [5, 5]
+            AU14JobCivilianCMBDeputy: [4, 4]
+            AU14JobCivilianCMBDetective: [1, 1]
 
             # Engineering/Logi
             AU14JobCivilianForeman: [1, 1]

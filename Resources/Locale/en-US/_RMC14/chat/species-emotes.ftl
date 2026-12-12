@@ -9,6 +9,8 @@ rmc-emote-meow = 喵喵叫。
 rmc-emote-mew = 咪咪叫。
 rmc-emote-growl = 发出低吼。
 rmc-emote-purr = 发出呼噜声。
+rmc-emote-name-giant-lizard-flick-tongue = Flick tongue
+rmc-emote-giant-lizard-flick-tongue = flicks its tongue.
 
 rmc-emote-name-bark = 犬吠
 rmc-emote-name-snarl = 龇牙

@@ -11,6 +11,24 @@ cmu-guide-entry-rules-force-on-force = 武力对抗规则
 cmu-guide-entry-rules-distress-signal = 遇险信号规则
 cmu-guide-entry-rules-colony-fall = 殖民地沦陷规则
 cmu-guide-entry-rules-prometheus = 普罗米修斯规则
+cmu-guidebook-history-back = Back
+cmu-guidebook-history-forward = Forward
+cmu-guide-entry-yautja-honor-code = Yautja Honor Code
+cmu-guide-entry-yautja-honor-code-prey = Prey
+cmu-guide-entry-yautja-honor-code-prey-caveats = Prey Caveats
+cmu-guide-entry-yautja-honor-code-trophies = Trophies and Prey Welfare
+cmu-guide-entry-yautja-honor-code-weapons = Weapons and Tools
+cmu-guide-entry-yautja-honor-code-hunting-grounds = The Hunting Grounds
+cmu-guide-entry-yautja-honor-code-preserve = The Hunting Preserve
+cmu-guide-entry-yautja-honor-code-blooded = Other Blooded
+cmu-guide-entry-yautja-honor-code-youngbloods = Youngbloods
+cmu-guide-entry-yautja-honor-code-thralls = Thralls
+cmu-guide-entry-yautja-honor-code-gear-recovery = Gear Recovery
+cmu-guide-entry-yautja-honor-code-lodges = Lodges
+cmu-guide-entry-yautja-honor-code-hellhounds = Hellhounds
+cmu-guide-entry-yautja-honor-code-ancients = Ancient's Privilege
+cmu-guide-entry-yautja-honor-code-gamemodes = Game Modes
+cmu-guide-entry-yautja-honor-code-spirit = Spirit of the Whitelist
 
 # Standard Operating Procedure
 cmu-guide-entry-sop = 军事标准作战程序
@@ -40,6 +58,7 @@ cmu-guide-entry-ucmj-minor = 轻微罪行
 cmu-guide-entry-ucmj-major = 重大罪行
 cmu-guide-entry-ucmj-capital = 死刑罪行
 cmu-guide-entry-ucmj-precautionary = 预防性指控
+cmu-guide-entry-ucmj-battlefield-executions = Battlefield Executions
 
 # Colonial Civil Code
 cmu-guide-entry-cclaw = 殖民地民法典
@@ -132,7 +151,6 @@ cmu-guide-entry-meds-suffocation = 窒息伤药物
 cmu-guide-entry-meds-pain = 止痛药物
 cmu-guide-entry-meds-organs = 器官与骨骼药物
 cmu-guide-entry-meds-other = 其他药物
-
 cmu-guide-entry-cooking = 烹饪
 cmu-guide-entry-lore = 背景设定
 cmu-guide-entry-lore-quickstart = 从这里开始
@@ -210,3 +228,14 @@ cmu-guide-entry-lore-ua-politics = 政治
 cmu-guide-entry-overwatch = Overwatch
 cmu-guide-entry-fob-security = 前进基地安全小队
 cmu-guide-entry-skills = 技能
+cmu-guide-entry-research-synthesizer = The Chemical Synthesizer
+cmu-guide-entry-cas = Dropships and CAS
+cmu-guide-entry-eng-construction-ugv = Construction UGV
+cmu-guide-entry-eng-planted-flags = Planted Flags
+cmu-guide-entry-grand-machine = The Grand Machine
+cmu-guide-entry-grand-machine-ew-joe = Early Warning Joes
+cmu-guide-entry-grand-machine-hijacked-joe = Hijacked Joes
+cmu-guide-entry-grand-machine-countering = Fighting the Grand Machine
+cmu-guide-entry-meds-cryogenic = Cryogenic Medicines and Recipes
+cmu-guide-entry-lore-loc-charons-crucible = Charon's Crucible (LV-376)
+cmu-guide-entry-rank-equivalencies = Rank Equivalencies

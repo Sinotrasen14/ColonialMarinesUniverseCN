@@ -139,6 +139,11 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
 
         _criminalRecords.TryChangeStatus(key.Value, msg.Status, reason, officer); // cmu edit
 
+        // CMU14 Begin: booking Detained rolls the cuffed prisoner's prints into their record
+        if (msg.Status == SecurityStatus.Detained)
+            CMUFilePrintsOnBooking(ent, key.Value, msg.Actor);
+        // CMU14 End
+
         // CMU14: the status strings use {$job}; leaving it out logged an unknown-variable error.
         (string, object)[] args;
         if (reason != null)
@@ -307,7 +312,9 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
         key = null;
         mob = null;
 
-        if (!_access.IsAllowed(user, ent))
+        // CMU14: orbital records tablets only support lookups.
+        // if (!_access.IsAllowed(user, ent))
+        if (ent.Comp.CMUReadOnly || !_access.IsAllowed(user, ent))
         {
             _popup.PopupEntity(Loc.GetString("criminal-records-permission-denied"), ent, user);
             return false;

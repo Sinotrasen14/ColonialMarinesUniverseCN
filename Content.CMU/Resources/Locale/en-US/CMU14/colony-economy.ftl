@@ -153,3 +153,21 @@ cmu-budget-footer = 拨款会将资金从殖民地预算转入指定部门的预
 # Cash vendor front
 cmu-cash-vendor-credit = 余额
 cmu-cash-vendor-other = 其他
+cmu-budget-withdrawal-allowance = Cash allowance: { $remaining } / { $limit }
+cmu-budget-withdrawal-reset = Allowance resets in { $minutes }m { $seconds }s.
+cmu-budget-withdrawal-ready = The full cash allowance is available.
+    [one] 1 DEPARTMENT
+   *[other] { $count } DEPARTMENTS
+}
+cmu-budget-garrisons = Garrisons
+cmu-budget-garrisons-hint = Garrisons can pay the colony from their Liaison Office, but the colony decides whether to pay them back. Uses the amount above.
+cmu-budget-pay-garrison = PAY
+cmu-budget-transfer-treasury = TREASURY → DEPT
+cmu-budget-transfer-asrs = ASRS → DEPT
+cmu-budget-asrs-balance = Colony ASRS available: { $amount }
+cmu-colony-department-truck-access-denied = This truck is restricted to colony engineering and logistics personnel.
+# CMU14: industry trade tax
+admin-console-trade-tax-section = -- Parcel Sales Tax --
+admin-console-current-trade-tax = Current Parcel Sales Tax: { $percent }%
+admin-console-trade-tax-description = Taken from what the drone pays for a parcel sold on a trade platform. That share goes to the colony budget, the rest to the seller.
+admin-console-trade-tax-announcement = Colony parcel sales tax has been set to { $percent }%. That share of every parcel sold on a trade platform goes to the colony.

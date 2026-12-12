@@ -1,3 +1,4 @@
+using System.Linq; // CMU14
 using Content.Server.Chat.Systems;
 using Content.Server.Popups;
 using Content.Shared.CMU14.Xenomorphs.Pathogen; // CMU14
@@ -7,6 +8,7 @@ using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Eye;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Watch;
+using Content.Shared.Mobs; // CMU edit
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Popups;
@@ -38,6 +40,7 @@ public sealed partial class XenoWatchSystem : SharedXenoWatchSystem
 
         SubscribeLocalEvent<XenoWatchedComponent, ComponentRemove>(OnWatchedRemove);
         SubscribeLocalEvent<XenoWatchedComponent, EntityTerminatingEvent>(OnWatchedRemove);
+        SubscribeLocalEvent<XenoWatchedComponent, MobStateChangedEvent>(OnWatchedMobStateChanged); // CMU edit
 
         SubscribeLocalEvent<XenoWatchingComponent, ComponentRemove>(OnWatchingRemove);
         SubscribeLocalEvent<XenoWatchingComponent, EntityTerminatingEvent>(OnWatchingRemove);
@@ -46,18 +49,38 @@ public sealed partial class XenoWatchSystem : SharedXenoWatchSystem
         SubscribeLocalEvent<ExpandICChatRecipientsEvent>(OnExpandRecipients);
 
         InitializeCMUWendigoPack(); // CMU14
+        InitializeCMUWatchWindow(); // CMU14
     }
 
     private void OnWatchedRemove<T>(Entity<XenoWatchedComponent> ent, ref T args)
     {
-        foreach (var watching in ent.Comp.Watching)
+        // CMU14: foreach (var watching in ent.Comp.Watching)
+        foreach (var watching in ent.Comp.Watching.ToArray())
         {
             if (TerminatingOrDeleted(watching))
                 continue;
 
-            RemCompDeferred<XenoWatchingComponent>(watching);
+            // CMU14: RemCompDeferred<XenoWatchingComponent>(watching);
+            // Unwatch also releases the mirrored queen or Overmind eye.
+            if (!TryComp(watching, out XenoWatchingComponent? link) || link.Watching != ent.Owner)
+                continue;
+
+            if (TryComp(watching, out ActorComponent? actor))
+                Unwatch(watching, actor.PlayerSession);
+            else
+                RemoveWatcher(watching, watching: link);
         }
     }
+
+    // CMU edit start
+    private void OnWatchedMobStateChanged(Entity<XenoWatchedComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Dead)
+            return;
+
+        OnWatchedRemove(ent, ref args);
+    }
+    // CMU edit end
 
     private void OnWatchingRemove<T>(Entity<XenoWatchingComponent> ent, ref T args)
     {
@@ -143,6 +166,7 @@ public sealed partial class XenoWatchSystem : SharedXenoWatchSystem
         }
 
         _ui.SetUiState(ent.Owner, XenoWatchUIKey.Key, new XenoWatchBuiState(xenos, hive.Comp.BurrowedLarva));
+        SendCMUWatchState(ent); // CMU14: richer watch window state
     }
 
     // CMU14: tactical maps may expose watch targets only to their living queen.
@@ -227,7 +251,8 @@ public sealed partial class XenoWatchSystem : SharedXenoWatchSystem
         if (TryComp(watching.Watching, out XenoWatchedComponent? watched))
         {
             watched.Watching.Remove(toRemove);
-            if (watched.Watching.Count == 0)
+            // CMU14: if (watched.Watching.Count == 0)
+            if (watched.Watching.Count == 0 && !TerminatingOrDeleted(watching.Watching.Value) && watched.Running)
                 RemCompDeferred<XenoWatchedComponent>(watching.Watching.Value);
         }
 
@@ -237,10 +262,8 @@ public sealed partial class XenoWatchSystem : SharedXenoWatchSystem
 
     private bool HasQueenPopup(EntityUid xeno)
     {
-        // CMU14: pathogens have no queen; their hive persists through the core
-        if (HasComp<CMUPathogenHiveMemberComponent>(xeno))
-            return true;
-
+        // CMU14: pathogens have no queen, their Overmind is the evolution granter that keeps the hivemind up,
+        // so watching follows the same rule as hivemind chat.
         if (_xenoEvolution.HasLiving<XenoEvolutionGranterComponent>(1, null, _hive.GetHive(xeno)))
             return true;
 

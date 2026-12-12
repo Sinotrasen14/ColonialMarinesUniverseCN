@@ -1,11 +1,17 @@
 - type: entity
   parent: [ClothingOuterStorageBase, RMCAllowSuitStorageClothingExternalWebbing]
   id: AU14CWPSBomber
-  name: CWPS 飞行员夹克
-  description: 殖民荒野保护服务部护林员使用的轰炸机夹克。
+  name: CWPS Bomber Jacket
+  description: A bomber jacket used by the rangers of the Colonial Wilderness Preservation Service. Kevlar padding sewn into the lining helps turn aside knife attacks.
   components:
+  - type: CMUConcealsHolsters
   - type: Sprite
     sprite: CMU14/Clothing/CWPS/bomberjacket.rsi
+  - type: CMArmor # same protection as the CMB deputy jacket
+    melee: 30
+    bullet: 15
+    bio: 10
+    explosionArmor: 10
   - type: Storage
     maxItemSize: Small
     grid:

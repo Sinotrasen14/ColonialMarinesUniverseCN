@@ -25,6 +25,7 @@
   roundProfiles:
   - AU14RoundJobProfileMilitaryBase
   roundComponents:
+  - type: CMUUndercoverIdentity
   - type: AU14CallToAttentionAbility
   - type: AU14CallsignRole
     suffix: OPS
@@ -65,22 +66,16 @@
   - !type:TraitsRequirement
     inverted: true
     traits:
-    - SocialAnxiety
-    - SocialAnxietyHeavy
-    - FrontalLisp
     - NonResuscitable
     - Epilepsy
-    - NoEnglish
-    - CMUProstheticLeftArm
-    - CMUProstheticRightArm
-    - CMUProstheticLeftLeg
-    - CMUProstheticRightLeg
-    - SlowRunner
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUClaustrophobic
+    - CMUFearOfBlood
     - Anemic
     - Asthmatic
     - CMUAlcoholic
     - CMUDrugAddict
-    - CMUBadLeg
   ranks:
     RMCRankCivilian: []
   chevrons:
@@ -142,6 +137,7 @@
   - MasksRMCPVE
   - HeadwearRMCPVE
   - HelmetGarbsRMCPVE
+  - AccessoriesRMCPVE
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14

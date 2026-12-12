@@ -1,8 +1,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionReaperRevive
-  name: 复活异形
-  description: 花费500点肉体复活一名蜂巢姐妹。在死亡后三分钟内开始，然后引导两分钟。一旦复活被接受，即使在新鲜度窗口期过后也可以完成。开始充能时会消耗肉体和十分钟冷却时间，即使被中断。
+  name: Reanimate Xeno
+  description: Spend 500 flesh to revive a hive sister, excluding Queens. Begin within three minutes of death, then channel for two minutes. An accepted reanimation can finish after the freshness window expires. Flesh and the ten-minute cooldown shared by all Reapers are consumed when charging begins, even if interrupted.
   components:
   - type: Action
     itemIconStyle: NoItem

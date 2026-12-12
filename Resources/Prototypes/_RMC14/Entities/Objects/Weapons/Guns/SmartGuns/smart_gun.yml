@@ -5,6 +5,9 @@
   name: M56B智能枪
   description: 智能枪系统中的实际枪械。本质上是一挺重型、可移动的机枪。
   components:
+  # cmu edit start: built-in ammo counter
+  - type: CMUAmmoCounter
+  # cmu edit end
   - type: Wieldable
   - type: Item
     size: Huge

@@ -5,12 +5,16 @@
   description: "一种较老旧的轻型坦克，为美洲合众国的所有地面部队制造。尽管因美国陆军和CCAF认为其过时而正在逐步淘汰，朗斯特里特仍继续在殖民地星区的USCM和LACN分遣队中服役。"
   components:
   - type: TankCookOff # CMU14
+  - type: CMUVehicleBlastPenetration # CMU14: AP ordnance replicates inside the crew cabin; grenades and plain mortars can't breach tank armour.
+    extraIntensities:
+      RMCMortar: 0
   - type: RMCNightVisionVisible # CMU14
     priority: -2
   - type: Vehicle
     movementKind: Grid
     transferDamage: false
   - type: VehicleOperatorDamage
+    ignoreOwnProjectiles: true
   - type: VehicleMaintenance
   - type: Clickable
   - type: Tag
@@ -63,11 +67,6 @@
         pitch: 0.6
   - type: VehicleSound
     crashSound: /Audio/_RMC14/Effects/metal_crash.ogg
-    runningSound:
-      path: /Audio/_RMC14/Vehicle/tank_engine_loop.wav
-      params:
-        volume: -6
-    runningSoundCooldown: 3.38
     hornSound: /Audio/_RMC14/Vehicle/honk_2_truck.ogg
     hornCooldown: 1
     collisionSound:
@@ -78,6 +77,37 @@
     collisionSoundCooldown: 1.5
     collisionSoundMinSpeed: 2.5
     mobCollisionSound: /Audio/_RMC14/Xeno/alien_claw_block.ogg
+
+  - type: CMUVehicleEngineSound
+    startSound:
+      path: /Audio/_RMC14/Vehicle/crooner__helicopter-turbine_tank_startup.ogg
+      params:
+        maxDistance: 12
+        volume: -2
+    idleSound:
+      path: /Audio/_RMC14/Vehicle/tank_engine_loop.wav
+      params:
+        volume: -2
+        maxDistance: 10
+    driveSound:
+      path: /Audio/_RMC14/Vehicle/tank_driving.ogg
+      params:
+        volume: 2
+        maxDistance: 12
+    revSound:
+      path: /Audio/_RMC14/Vehicle/tank_driving.ogg
+      params:
+        maxDistance: 12
+    stallSound:
+      path: /Audio/_RMC14/Vehicle/crooner__helicopter-turbine_tank_shutdown.ogg
+      params:
+        maxDistance: 12
+    offSound:
+      path: /Audio/_RMC14/Vehicle/crooner__helicopter-turbine_tank_shutdown.ogg
+      params:
+        volume : -2
+        maxDistance: 12
+
   - type: VehicleSpotlight
     radius: 8
     energy: 3
@@ -164,6 +194,13 @@
         type: VehicleWeaponsBoundUserInterface
   - type: VehicleWeapons
   - type: VehicleHardpointVisuals
+  - type: VehiclePowerSourceTank
+  - type: VehiclePowerSourceDrain
+  # CMU14: fuel drain follows the current mover and gear.
+  - type: VehiclePowerSourceStates
+  - type: VehicleMovementMode
+  - type: VehicleMovementModeModifiers
+  - type: VehicleMovementSpeedGear
   - type: InputMover
   - type: ItemSlots
     slots:
@@ -761,7 +798,7 @@
         showEnts: false
         occludes: true
   - type: HardpointIntegrity
-    integrity: 1000
+    integrity: 700
   - type: VehicleWheelSlots
     slots:
     - wheel-1

@@ -1,3 +1,5 @@
+using Content.Shared.CMU14.Allegiance;
+using Content.Shared._RMC14.EntityPreset;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 using Robust.Shared.Utility;
@@ -56,6 +58,10 @@ public sealed partial class ThirdPartyPrototype : IPrototype, IInheritingPrototy
     [DataField]
     public bool GhostsCallable { get; private set; }
 
+    /// <summary>Offer saved identities for this party's organic human call-in raffle roles.</summary>
+    [DataField]
+    public bool AllowSavedCharacters { get; private set; }
+
     [DataField("minplayers")]
     public int MinPlayers { get; private set; }
 
@@ -68,6 +74,13 @@ public sealed partial class ThirdPartyPrototype : IPrototype, IInheritingPrototy
     [DataField]
     public List<string> WhitelistedPlatoons { get; private set; } = new();
 
+    /// <summary>
+    ///     Allegiance this party fights for. In Force on Force a party whose allegiance matches
+    ///     a side's platoon is tagged with that side, so identification treats it as a teammate.
+    /// </summary>
+    [DataField("allegiance")]
+    public ProtoId<AllegiancePrototype>? Allegiance { get; private set; }
+
     [DataField("roundstart", required: false)]
     public bool RoundStart { get; private set; }
 
@@ -77,11 +90,51 @@ public sealed partial class ThirdPartyPrototype : IPrototype, IInheritingPrototy
     [DataField]
     public bool AnnounceAsSurvivors { get; private set; }
 
+    /// <summary>Fits the roster to the announced body budget. Matching nightmare markers replace up to half its members.</summary>
+    [DataField]
+    public string? SurvivorReplacementGroup { get; private set; }
+
+    /// <summary>Communications issued when this party is summoned by a platoon.</summary>
+    [DataField]
+    public ThirdPartyCallerCommunications? CallerCommunications { get; private set; }
+
+    /// <summary>
+    /// Whether the party's members also speak the colony's language (the planet's <c>CMUColonyLanguage</c>).
+    /// Their own default language stays. Set on civilian parties.
+    /// </summary>
+    [DataField]
+    public bool SpeaksColonyLanguage { get; private set; }
+
+    /// <summary>
+    /// Whether the party's members also speak the languages of the faction that called them in from a console
+    /// (the ambassador console's <c>languages</c>).
+    /// </summary>
+    [DataField]
+    public bool SpeaksCallerLanguage { get; private set; }
+
+    /// <summary>
+    /// With <see cref="SpeaksCallerLanguage"/>, the caller's first language also becomes the members' default.
+    /// </summary>
+    [DataField]
+    public bool DefaultsToCallerLanguage { get; private set; }
+
     [DataField("partyspawn", required: true)]
     public ProtoId<PartySpawnPrototype> PartySpawn { get; private set; }
 
+    /// <summary>
+    ///     Pocket money rolled for each member when the body spawns: one bill from this preset, placed in a
+    ///     pocket or the back storage. Null for parties whose role presets already carry bills or who arrive with nothing.
+    /// </summary>
+    [DataField]
+    public EntProtoId<EntityPresetComponent>? StartingCash { get; private set; } = "CMUStartingCashPreset";
+
     [DataField("announcearrival")]
-    public string? AnnounceArrival { get; private set; } = "A responding force has made their entrance into the conflict zone.";
+    public string? AnnounceArrival { get; private set; } = "A responding force has made their entrance into the conflict.";
+
+    // optional header for the arrival line instead of the plain announcement wrap,
+    // e.g. Dutch's Dozen uses cmss13's "Intercepted Transmission:"
+    [DataField("announcearrivaltitle")]
+    public LocId? AnnounceArrivalTitle { get; private set; }
 
     /// <summary>
     ///     Announced when a scheduled party goes ready and starts gathering ghost volunteers,
@@ -92,4 +145,10 @@ public sealed partial class ThirdPartyPrototype : IPrototype, IInheritingPrototy
 
     [IdDataField]
     public string ID { get; private set; } = default!;
+}
+
+public enum ThirdPartyCallerCommunications
+{
+    Announcements,
+    Intelligence,
 }

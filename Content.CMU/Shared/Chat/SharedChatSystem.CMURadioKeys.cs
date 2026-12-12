@@ -1,4 +1,5 @@
 using System.Collections.Frozen;
+using Content.Shared.CMU14.Radio;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 
@@ -34,11 +35,23 @@ public abstract partial class SharedChatSystem
         string lookupKey,
         RadioChannelPrototype fallback)
     {
+        EncryptionKeyHolderComponent? keys = null;
+        if (TryComp(source, out WearingHeadsetComponent? wearing))
+            TryComp(wearing.Headset, out keys);
+
+        // :h is Hivemind's key, so the engine's default-channel branch never runs.
+        // Prefer the worn headset, then the default granted by an accessory earpiece.
+        if (lookupKey[1] == DefaultChannelKey)
+        {
+            var defaultChannel = keys?.DefaultChannel ?? CompOrNull<AccessoryRadioWearerComponent>(source)?.DefaultChannel;
+            if (defaultChannel != null && ProtoMan.TryIndex<RadioChannelPrototype>(defaultChannel, out var defaultProto))
+                return defaultProto;
+        }
+
         if (!_cmuSharedRadioKeys.TryGetValue(lookupKey, out var candidates))
             return fallback;
 
-        if (TryComp(source, out WearingHeadsetComponent? wearing) &&
-            TryComp(wearing.Headset, out EncryptionKeyHolderComponent? keys))
+        if (keys != null)
         {
             foreach (var candidate in candidates)
             {

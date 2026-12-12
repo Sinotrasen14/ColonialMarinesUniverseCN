@@ -161,6 +161,39 @@
       amount: 1
 
 - type: entity
+  parent: RMCCrateBase
+  id: CMUCrateM2CorporateSecurityVest
+  name: M2 Corporate Security vest crate
+  description: A crate containing one M2 Corporate Security vest.
+  components:
+  - type: StorageFill
+    contents:
+    - id: AU14M2CorpSecurityVest
+      amount: 1
+
+- type: entity
+  parent: RMCCrateBase
+  id: CMUCrateM2A1BCorporateSecurityVest
+  name: M2A1-B Corporate Security vest crate
+  description: A crate containing one M2A1-B Corporate Security vest.
+  components:
+  - type: StorageFill
+    contents:
+    - id: AU14M2A1BSecOffVest
+      amount: 1
+
+- type: entity
+  parent: RMCCrateBase
+  id: CMUCrateM2CRH
+  name: M2 CRH crate
+  description: A crate containing one M2 CRH.
+  components:
+  - type: StorageFill
+    contents:
+    - id: AU14WYCSORiotHelmet
+      amount: 1
+
+- type: entity
   parent: RMCCrateScience
   id: CMUCrateRadsuit
   name: radiation suit crate
@@ -253,6 +286,20 @@
       amount: 4
 
 - type: entity
+  parent: CMUCrateHazardGear
+  id: CMUCrateHazardGearMilitary
+  description: A crate that contains two firesuits, a pressure suit and four inflatable doors.
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMUSuitFirefighter
+      amount: 2
+    - id: CMUSuitEVA
+      amount: 1
+    - id: CMUInflatableDoorFolded1
+      amount: 4
+
+- type: entity
   parent: RMCCrateAmmo
   id: CMUCrateFirefightingArmor
   name: firefighting armor crate
@@ -282,17 +329,15 @@
   parent: RMCCrateConstruction
   id: CMUCrateEngineeringWiring
   name: power and alarm wiring crate
-  description: A crate that contains HV, MV and APC cable coils, two colony-spec cable coils, power control modules and alarm, firelock and atmos computer electronics.
+  description: A crate that contains thin HV, MV and APC cable coils, power control modules and alarm, firelock and atmos computer electronics.
   components:
   - type: StorageFill
     contents:
-    - id: CableHVStack
+    - id: CMUCableThinHVStack
       amount: 1
-    - id: CableMVStack
+    - id: CMUCableThinMVStack
       amount: 1
-    - id: CableApcStack
-      amount: 2
-    - id: RMCCableCoil
+    - id: CMUCableThinLVStack
       amount: 2
     - id: CMAPCElectronics
       amount: 2
@@ -344,7 +389,7 @@
       amount: 1
     - id: CMSheetPhoron
       amount: 1
-    - id: CableApcStack
+    - id: CMUCableThinLVStack
       amount: 2
     - id: CMAPCElectronics
       amount: 1

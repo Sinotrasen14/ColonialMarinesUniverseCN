@@ -26,6 +26,9 @@ fax-machine-ui-paper-not-inserted = 无纸
 fax-machine-chat-notify = “{$faxReceiver}”收到了来自“{$fax}”传真机的新传真消息
 
 fax-machine-printed-paper-name = 打印的纸张
+# CMU14
+fax-machine-chat-notify-teleport-header = Teleport:{" "}
+
 
 fax-machine-sender-info =
     ─────────────────────────────────────

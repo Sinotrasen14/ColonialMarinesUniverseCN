@@ -1,10 +1,10 @@
 # Over-the-top variant of MeleeDebugGib. Admin/debug spawn only.
 - type: entity
-  name: 棒击最大肢解
+  name: bang stick maximum gibber
   parent: MeleeDebugGib
   id: MeleeDebugGibInsane
-  description: 打得真他妈的狠
-  suffix: DEBUG, CMU
+  description: hit REALLY hard ye
+  suffix: DEBUG, CM14
   components:
   - type: InsaneGib
     splatModifier: 25
@@ -77,11 +77,11 @@
 
 # Get their attention with this one. Doesn't harm, but does thunder across the entire map.
 - type: entity
-  name: 宙斯棒
+  name: zeus stick
   parent: BaseItem
   id: CMUDebugLightningStick
-  description: 无害的雷击
-  suffix: DEBUG, CMU
+  description: harmless thunder strike ye
+  suffix: DEBUG, CM14
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/debug.rsi
@@ -92,7 +92,7 @@
   - type: DebugLightning
 
 - type: entity
-  name: 宙斯门栓
+  name: zeus bolt
   parent: Lightning
   id: CMUDebugLightningBolt
   categories: [ HideSpawnMenu ]
@@ -103,9 +103,21 @@
 - type: entity
   parent: HolofanProjector
   id: HolofanProjectorDebug
-  name: 全息风扇投影仪（调试）
-  description: 具有无限次数的调试版本。
+  name: holofan projector (debug)
+  description: Debug version with infinite charges.
   components:
   - type: HolosignProjector
     signProto: HoloFan
     chargeUse: 0
+
+# inhaleAmount 0 means the smokable solution never drains, so the
+# cigar never reaches Burnt. Water spray still snuffs it, though.
+- type: entity
+  name: the one
+  parent: RMCShioCigar
+  id: CMUDebugEternalCigar
+  description: this is the one.
+  suffix: DEBUG, CM14
+  components:
+  - type: Smokable
+    inhaleAmount: 0

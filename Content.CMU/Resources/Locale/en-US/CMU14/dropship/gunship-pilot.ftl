@@ -144,3 +144,10 @@ cmu-tactical-land-rotate-right = 向右旋转
 cmu-tactical-land-heading = 航向：{ $degrees }°
 cmu-tactical-land-confirm-hover = 悬停
 cmu-tactical-land-confirm-land = 着陆
+# Dropship nav console alarm toggles
+cmu-gunship-firearm-header = Firearm
+cmu-gunship-firearm-enabled = Enabled
+cmu-gunship-firearm-disabled = Disabled
+cmu-dropship-master-alarm-header = Master Alarm
+cmu-dropship-master-alarm-mute = Mute Alarm
+cmu-dropship-master-alarm-unmute = Unmute Alarm

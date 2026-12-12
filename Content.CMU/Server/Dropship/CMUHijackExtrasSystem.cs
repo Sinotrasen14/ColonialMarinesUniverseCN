@@ -1,4 +1,5 @@
 using Content.Server.GameTicking;
+using Content.Server.CMU14.RoundStatistics;
 using Content.Server.Ghost;
 using Content.Server.Mind;
 using Content.Server.Popups;
@@ -65,6 +66,7 @@ public sealed partial class CMUHijackExtrasSystem : EntitySystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private RMCCameraShakeSystem _rmcCameraShake = default!;
     [Dependency] private RMCPlanetSystem _rmcPlanet = default!;
+    [Dependency] private CMURoundStatisticsSystem _roundStats = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
     [Dependency] private CMUSharedZLevelsSystem _zLevels = default!;
@@ -126,7 +128,14 @@ public sealed partial class CMUHijackExtrasSystem : EntitySystem
         var originalXenos = new List<(EntityUid Uid, XenoComponent Xeno, TransformComponent Transform)>();
         var xenos = EntityQueryEnumerator<XenoComponent, MobStateComponent, TransformComponent>();
         while (xenos.MoveNext(out var xeno, out var comp, out _, out var xform))
+        {
             originalXenos.Add((xeno, comp, xform));
+
+            // Rejoining one player can choose another body before its turn in the cleanup loop.
+            if ((ev.Dropship == null || xform.GridUid != ev.Dropship) && _rmcPlanet.IsOnPlanetLevel(xform) &&
+                !_mobState.IsDead(xeno) && !HasComp<CMUWendigoLabMadeComponent>(xeno))
+                EnsureComp<BurrowedLarvaSpawnBlockedComponent>(xeno);
+        }
 
         // Rejoining can spawn a burrowed larva immediately. Only process the original bodies.
         foreach (var (xeno, comp, xform) in originalXenos)
@@ -296,6 +305,7 @@ public sealed partial class CMUHijackExtrasSystem : EntitySystem
         if (ev.Handled || HasActiveDistressRule() || _gameTicker.RunLevel != GameRunLevel.InRound)
             return;
 
+        _roundStats.RecordHijackDeclined();
         _gameTicker.EndRound(Loc.GetString("cmu-distress-signal-minorxenovictory-no-hijack"));
         ev.Handled = true;
     }

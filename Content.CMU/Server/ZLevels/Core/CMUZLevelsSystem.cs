@@ -1,7 +1,9 @@
 using System.Linq;
 using Content.Server.GameTicking;
 using Content.Server.CMU14.ZLevels.Lighting;
+using Content.Server.CMU14.ZLevels.Weather;
 using Content.Server.Station.Systems;
+using Content.Shared.CMU14.ZLevelBuilding;
 using Content.Shared.CMU14.ZLevels.Core;
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
@@ -23,6 +25,7 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
     [Dependency] private StationSystem _station = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private CMUZLevelAmbientLightSystem _ambientLight = default!;
+    [Dependency] private CMUZLevelWeatherSystem _weather = default!;
 
     public CMUZLevelOpeningCache OpeningCache => _zOpeningCache;
 
@@ -35,6 +38,7 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
         InitializeActivation();
         InitializeTopology();
         InitializeSupportActivation();
+        InitializeMovementDeckQueries();
 
         SubscribeLocalEvent<ExpandPvsEvent>(OnExpandOverheadEntityPvs);
 
@@ -80,6 +84,10 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
 
     private void OnGameMapLoad(PostGameMapLoad ev)
     {
+        // Every level a game map authors is marked, single-z maps included. Runtime levels never are.
+        if (_map.TryGetMap(ev.Map, out var authoredMain))
+            EnsureComp<ZAuthoredLevelComponent>(authoredMain.Value);
+
         if (ev.GameMap.MapsAbove.Count == 0 && ev.GameMap.MapsBelow.Count == 0)
             return;
 
@@ -117,6 +125,7 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
 
             Log.Info($"Created map {mapEnt.Value.Comp.MapId} for Station zNetwork at level {mapDepth}");
             EntityManager.AddComponents(mapEnt.Value, ev.GameMap.ZLevelsComponentOverrides);
+            EnsureComp<ZAuthoredLevelComponent>(mapEnt.Value);
             AddZLevelGridsToStations(grids, stationsById, stations);
             _meta.SetEntityName(mapEnt.Value, $"{ev.GameMap.MapName} [{mapDepth}]");
             dict.Add(mapEnt.Value, mapDepth);
@@ -135,6 +144,7 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
 
             Log.Info($"Created map {mapEnt.Value.Comp.MapId} for Station zNetwork at level {mapDepth}");
             EntityManager.AddComponents(mapEnt.Value, ev.GameMap.ZLevelsComponentOverrides);
+            EnsureComp<ZAuthoredLevelComponent>(mapEnt.Value);
             AddZLevelGridsToStations(grids, stationsById, stations);
             _meta.SetEntityName(mapEnt.Value, $"{ev.GameMap.MapName} [{mapDepth}]");
             dict.Add(mapEnt.Value, mapDepth);
@@ -149,6 +159,7 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
             if (mapDepth != 0)
             {
                 _ambientLight.FollowMap(map, mainMap);
+                _weather.FollowMap(map, mainMap);
                 _map.InitializeMap(Comp<MapComponent>(map).MapId);
             }
         }

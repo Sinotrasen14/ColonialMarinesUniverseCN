@@ -32,6 +32,12 @@ au14-loadout-group-corporate-outerwear = 企业外衣
 au14-loadout-group-corporate-jumpsuit = 企业制服
 au14-loadout-group-corporate-footwear = 企业鞋类
 au14-loadout-group-corporate-headwear = 企业头饰
+au14-loadout-group-medical-jumpsuit = Medical uniforms
+au14-loadout-group-medical-hat = Medical headwear
+au14-loadout-group-medical-jacket = Medical jackets
+cmu-loadout-group-research-labcoat = Labcoat
+
+au14-loadout-group-corporate-armor = Corporate Armor
 
 au14-loadout-group-military-hats = 军用帽子
 au14-loadout-group-military-jumpsuit = 军用作训服
@@ -48,3 +54,14 @@ cmu-loadout-group-aegis-stamp = AEGIS 军备印章
 cmu-loadout-group-provost-stamp = 宪兵印章
 cmu-loadout-group-corporate-skirts = 公司裙子
 cmu-loadout-group-surgical-webbing = 手术战术背心
+cmu-loadout-group-detective-uniform = Plain clothes
+cmu-loadout-group-detective-tie = Ties
+cmu-loadout-group-detective-coat = Coats and jackets
+cmu-loadout-group-detective-hat = Hats
+cmu-loadout-group-detective-glasses = Glasses
+cmu-loadout-group-detective-satchel = Satchels
+cmu-loadout-group-detective-sidearm = Sidearm
+cmu-loadout-group-marshal-sidearm = Sidearm
+cmu-loadout-group-nspa-inspector-sidearm = Sidearm
+cmu-global-loadout-button = Global loadout
+cmu-loadout-group-glasses-strap = Glasses Strap

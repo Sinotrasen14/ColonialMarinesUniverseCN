@@ -8,12 +8,16 @@ game-ticker-delay-start = 回合开始已延迟{$seconds}秒。
 game-ticker-pause-start = 回合开始已暂停。
 game-ticker-pause-start-resumed = 回合开始倒计时现已恢复。
 game-ticker-player-join-game-message = 欢迎来到CMU！如果你是第一次游玩，请务必阅读游戏规则，也欢迎在LOOC（本地OOC）或OOC（通常仅在回合间隔开放）中提问求助。
+# cmu edit start
+# cmu edit end
 # The lobby title, shown as a heading beside SERVER INFO. Rendered as plain text, so do NOT add
 # markup tags here - they would show literally. Everything else is sent as structured fields
 # (GetRoundInfoFields in GameTicker.Lobby.cs) and drawn as a real table by the lobby's ServerInfo
 # control, so it stays aligned at any panel width. Headings are the lobby-info-* keys below.
 game-ticker-get-info-text = 殖民陆战队宇宙
 game-ticker-get-info-preround-text = 殖民陆战队宇宙
+# cmu edit start
+# cmu edit end
 
 # Column headings for the lobby round-info table.
 lobby-info-govfor-ship = GOVFOR飞船

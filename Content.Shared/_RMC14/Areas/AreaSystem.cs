@@ -58,6 +58,9 @@ public sealed partial class AreaSystem : EntitySystem
         _minimapColorQuery = GetEntityQuery<MinimapColorComponent>();
         _xenoConstruct = GetEntityQuery<XenoConstructComponent>();
 
+        // CMU14: ceiling tier queries; see AreaSystem.CMUCeiling.cs.
+        CMUInitializeCeiling();
+
         SubscribeLocalEvent<AreaGridComponent, MapInitEvent>(OnAreaGridMapInit);
         // CMU14: normalize gameplay permissions after map initialization, preserving editor/save defaults.
         // SubscribeLocalEvent<AreaComponent, ComponentInit>(OnAreaInit);
@@ -228,94 +231,126 @@ public sealed partial class AreaSystem : EntitySystem
 
     public bool CanCAS(EntityCoordinates coordinates)
     {
-        if (!TryGetArea(coordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(coordinates, r => !r.Comp.CanCAS))
-            return false;
-
-        return area.Value.Comp.CAS;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // if (!TryGetArea(coordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(coordinates, r => !r.Comp.CanCAS))
+        //     return false;
+        //
+        // return area.Value.Comp.CAS;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(coordinates, a => a.CAS, r => !r.Comp.CanCAS, CMUTierBlocksCAS, CMUZColumnRule.OpenSky, out _);
+        // cmu edit end
     }
 
     public bool CanMortarFire(EntityCoordinates coordinates)
     {
-        if (!TryGetArea(coordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(coordinates, r => !r.Comp.CanMortarFire))
-            return false;
-
-        return area.Value.Comp.MortarFire;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // if (!TryGetArea(coordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(coordinates, r => !r.Comp.CanMortarFire))
+        //     return false;
+        //
+        // return area.Value.Comp.MortarFire;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(coordinates, a => a.MortarFire, r => !r.Comp.CanMortarFire, CMUTierBlocksDrops, CMUZColumnRule.Column, out _);
+        // cmu edit end
     }
 
     public bool CanMortarPlacement(EntityCoordinates coordinates)
     {
-        if (!TryGetArea(coordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(coordinates, r => !r.Comp.CanMortarPlace))
-            return false;
-
-        return area.Value.Comp.MortarPlacement;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // if (!TryGetArea(coordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(coordinates, r => !r.Comp.CanMortarPlace))
+        //     return false;
+        //
+        // return area.Value.Comp.MortarPlacement;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(coordinates, a => a.MortarPlacement, r => !r.Comp.CanMortarPlace, CMUTierBlocksLightSupport, CMUZColumnRule.OpenSky, out _);
+        // cmu edit end
     }
 
     public bool CanOrbitalBombard(EntityCoordinates coordinates, out bool roofed)
     {
-        roofed = false;
-        if (!TryGetArea(coordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(coordinates, r => !r.Comp.CanOrbitalBombard))
-        {
-            roofed = true;
-            return false;
-        }
-
-        return area.Value.Comp.OB;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // roofed = false;
+        // if (!TryGetArea(coordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(coordinates, r => !r.Comp.CanOrbitalBombard))
+        // {
+        //     roofed = true;
+        //     return false;
+        // }
+        //
+        // return area.Value.Comp.OB;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(coordinates, a => a.OB, r => !r.Comp.CanOrbitalBombard, CMUTierBlocksOrbitalBombardment, CMUZColumnRule.Column, out roofed);
+        // cmu edit end
     }
 
     public bool CanFulton(EntityCoordinates coordinates)
     {
-        if (!TryGetArea(coordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(coordinates, r => !r.Comp.CanFulton))
-            return false;
-
-        return area.Value.Comp.Fulton;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // if (!TryGetArea(coordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(coordinates, r => !r.Comp.CanFulton))
+        //     return false;
+        //
+        // return area.Value.Comp.Fulton;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(coordinates, a => a.Fulton, r => !r.Comp.CanFulton, CMUTierBlocksDrops, CMUZColumnRule.OpenSky, out _);
+        // cmu edit end
     }
 
     public bool CanLase(EntityCoordinates coordinates)
     {
-        if (!TryGetArea(coordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(coordinates, r => !r.Comp.CanLase))
-            return false;
-
-        return area.Value.Comp.Lasing;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // if (!TryGetArea(coordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(coordinates, r => !r.Comp.CanLase))
+        //     return false;
+        //
+        // return area.Value.Comp.Lasing;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(coordinates, a => a.Lasing, r => !r.Comp.CanLase, CMUTierBlocksLightSupport, CMUZColumnRule.OpenSky, out _);
+        // cmu edit end
     }
 
     public bool CanMedevac(EntityCoordinates coordinates)
     {
-        if (!TryGetArea(coordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(coordinates, r => !r.Comp.CanMedevac))
-            return false;
-
-        return area.Value.Comp.Medevac;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // if (!TryGetArea(coordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(coordinates, r => !r.Comp.CanMedevac))
+        //     return false;
+        //
+        // return area.Value.Comp.Medevac;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(coordinates, a => a.Medevac, r => !r.Comp.CanMedevac, CMUTierBlocksLightSupport, CMUZColumnRule.OpenSky, out _);
+        // cmu edit end
     }
 
     public bool CanParadrop(EntityCoordinates coordinates)
     {
-        if (!TryGetArea(coordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(coordinates, r => !r.Comp.CanParadrop))
-            return false;
-
-        return area.Value.Comp.Paradropping;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // if (!TryGetArea(coordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(coordinates, r => !r.Comp.CanParadrop))
+        //     return false;
+        //
+        // return area.Value.Comp.Paradropping;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(coordinates, a => a.Paradropping, r => !r.Comp.CanParadrop, CMUTierBlocksLightSupport, CMUZColumnRule.OpenSky, out _);
+        // cmu edit end
     }
 
     private bool IsRoofed(EntityCoordinates coordinates, Predicate<Entity<RoofingEntityComponent>> predicate)
@@ -336,24 +371,25 @@ public sealed partial class AreaSystem : EntitySystem
         return false;
     }
 
-    private bool IsRoofed(MapCoordinates mapCoordinates, Predicate<Entity<RoofingEntityComponent>> predicate)
-    {
-        var roofs = EntityQueryEnumerator<RoofingEntityComponent>();
-        while (roofs.MoveNext(out var uid, out var roof))
-        {
-            if (!predicate((uid, roof)))
-                continue;
-
-            var distance = (mapCoordinates.Position - _transform.ToMapCoordinates(uid.ToCoordinates()).Position).Length();
-
-            if (distance <= roof.Range)
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
+    // CMU14: unused since CanSupplyDrop moved to the EntityCoordinates path.
+    // private bool IsRoofed(MapCoordinates mapCoordinates, Predicate<Entity<RoofingEntityComponent>> predicate)
+    // {
+    //     var roofs = EntityQueryEnumerator<RoofingEntityComponent>();
+    //     while (roofs.MoveNext(out var uid, out var roof))
+    //     {
+    //         if (!predicate((uid, roof)))
+    //             continue;
+    //
+    //         var distance = (mapCoordinates.Position - _transform.ToMapCoordinates(uid.ToCoordinates()).Position).Length();
+    //
+    //         if (distance <= roof.Range)
+    //         {
+    //             return true;
+    //         }
+    //     }
+    //
+    //     return false;
+    // }
 
     public bool CanResinPopup(Entity<MapGridComponent, AreaGridComponent?> grid, Vector2i indices, EntityUid? user, bool popup = true)
     {
@@ -383,13 +419,17 @@ public sealed partial class AreaSystem : EntitySystem
 
     public bool CanSupplyDrop(MapCoordinates mapCoordinates)
     {
-        if (!TryGetArea(mapCoordinates, out var area, out _))
-            return false;
-
-        if (IsRoofed(mapCoordinates, r => !r.Comp.CanSupplyDrop))
-            return false;
-
-        return area.Value.Comp.SupplyDrop;
+        // CMU14: no graded area means geometry sets the tier; the tier tightens every aerial action.
+        // if (!TryGetArea(mapCoordinates, out var area, out _))
+        //     return false;
+        //
+        // if (IsRoofed(mapCoordinates, r => !r.Comp.CanSupplyDrop))
+        //     return false;
+        //
+        // return area.Value.Comp.SupplyDrop;
+        // cmu edit start: z-network maps read the level stack (see AreaSystem.CMUCeiling.cs)
+        return CMUAreaPermits(_transform.ToCoordinates(mapCoordinates), a => a.SupplyDrop, r => !r.Comp.CanSupplyDrop, CMUTierBlocksDrops, CMUZColumnRule.OpenSky, out _);
+        // cmu edit end
     }
 
     public void TrySetCanOrbitalBombardRoofing(Entity<RoofingEntityComponent?> roofing, bool ob)
@@ -437,8 +477,14 @@ public sealed partial class AreaSystem : EntitySystem
                     var found = false;
                     var invincibleWall = false;
                     var xenoConstruct = false;
+                    var tacMapHidden = false; // cmu edit
                     while (anchoredEnumerator.MoveNext(out var anchored))
                     {
+                        // cmu edit start: some edge-of-map walls are left off the tacmap
+                        if (HasComp<CMUTacticalMapHiddenComponent>(anchored))
+                            tacMapHidden = true;
+                        // cmu edit end
+
                         if (_minimapColorQuery.TryComp(anchored, out var minimapColor))
                         {
                             areaGrid.Colors[pos] = minimapColor.Color;
@@ -471,6 +517,14 @@ public sealed partial class AreaSystem : EntitySystem
 
                     if (areaOccupied != null)
                         areasOccupied[area] = areaOccupied.Value;
+
+                    // cmu edit start
+                    if (tacMapHidden)
+                    {
+                        areaGrid.Colors.Remove(pos);
+                        continue;
+                    }
+                    // cmu edit end
 
                     if (found)
                         continue;

@@ -4,6 +4,8 @@
   name: LPO80焚烧装置
   description: 一种老旧但有效的轻型战斗焚烧装置，官方作为反工事工具服役，但实际中用于近距离战斗，以逼出敌方战斗人员。
   components:
+  - type: RMCFlamerAmmoProvider # CMU14
+    streamRange: 0
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Flamethrower/lpo80.rsi
   - type: Item
@@ -51,6 +53,8 @@
   name: LPO80-T 焚烧器单元
   description: 一台老旧但有效的轻型战斗焚烧器，官方服役用途是作为反工事工具，但实际上被用于近距离战斗中，以逼出敌方战斗人员。这一台似乎经过翻新，以适配某些燃料箱。
   components:
+  - type: RMCFlamerAmmoProvider # CMU14
+    streamRange: 0
   - type: Corrodible
     isCorrodible: false
   - type: GunUserWhitelist # CMU14
@@ -144,6 +148,9 @@
         reagents:
         - ReagentId: RMCNapalmUT
           Quantity: 250
+  - type: RMCFlamerTank # CMU14: specialist LPO80-T tanks may fire blue fire
+    allowBlueFire: true
+    coneMaxWidth: 5 # CMU14: specialist tanks get the widest flame cone
   - type: SolutionContainerVisuals
     maxFillLevels: 2
     fillBaseName: flametank_strip
@@ -175,6 +182,9 @@
         reagents:
         - ReagentId: RMCNapalmX
           Quantity: 250
+  - type: RMCFlamerTank # CMU14: specialist LPO80-T tanks may fire blue fire
+    allowBlueFire: true
+    coneMaxWidth: 5 # CMU14: specialist tanks get the widest flame cone
   - type: SolutionContainerVisuals
     maxFillLevels: 2
     fillBaseName: flametank_strip
@@ -206,6 +216,9 @@
         reagents:
         - ReagentId: RMCNapalmB
           Quantity: 250
+  - type: RMCFlamerTank # CMU14: specialist LPO80-T tanks may fire blue fire
+    allowBlueFire: true
+    coneMaxWidth: 5 # CMU14: specialist tanks get the widest flame cone
   - type: SolutionContainerVisuals
     maxFillLevels: 2
     fillBaseName: flametank_strip

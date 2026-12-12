@@ -1,7 +1,7 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: VehicleCartridgeLTBCannon
-  name: 炮弹（LTB火炮，碎甲弹）
+  name: cartridge (86mm M342 HESH)
   components:
   - type: Sprite
     sprite: CMU14/Structures/vehicles/ammo/vehicles.rsi
@@ -22,7 +22,7 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: VehicleCartridgeAceAutocannon
-  name: 炮弹（ACE自动炮）
+  name: cartridge (ACE autocannon)
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
@@ -30,13 +30,14 @@
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
   - type: CartridgeAmmo
+    deleteOnSpawn: false
     proto: RMCProjectileAceAutocannonFlak
     muzzleFlash: MuzzleFlashEffectVehicleOver
 
 - type: entity
   parent: CMBaseCartridgeRifle
   id: VehicleCartridgeElectrolaser
-  name: 移动电源（电激光器）
+  name: Power Bank (Electrolaser)
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
@@ -44,27 +45,24 @@
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
   - type: CartridgeAmmo
+    deleteOnSpawn: true
     proto: RMCProjectileElectrolaser
     muzzleFlash: MuzzleFlashEffectVehicleOver
 
 - type: entity
   parent: CMBaseCartridgeRifle
   id: VehicleCartridgeDragonFlame
-  name: 弹药筒（龙焰）
+  name: cartridge (DRGN flame)
   components:
-  - type: Sprite
-    sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
-    layers:
-    - state: base
-      map: ["enum.AmmoVisualLayers.Base"]
   - type: CartridgeAmmo
+    deleteOnSpawn: true
     proto: VehicleProjectileDragonFlame
     muzzleFlash: MuzzleFlashEffectVehicleOver
 
 - type: entity
   parent: CMBaseCartridgeRifle
   id: VehicleCartridgeTankFlamer
-  name: 弹药筒（坦克喷火器）
+  name: cartridge (tank flamer)
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
@@ -72,22 +70,24 @@
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
   - type: CartridgeAmmo
+    deleteOnSpawn: true
     proto: VehicleProjectileTankFlamer
     muzzleFlash: MuzzleFlashEffectVehicleOver
 
 - type: entity
   parent: CMCartridge10x20mmAP
   id: VehicleCartridgeLTAAAP
-  name: 弹药筒（10x20mm-APC）
+  name: cartridge (20x125mm-APC)
   components:
   - type: CartridgeAmmo
+    deleteOnSpawn: false
     proto: VehicleBulletLTAAAP
 
 # Projectiles
 - type: entity
   id: VehicleLTBCannonImpact
-  name: LTB碎甲弹火炮命中
-  categories: [HideSpawnMenu]
+  name: 86mm M342 HESH cannon impact
+  categories: [ HideSpawnMenu ]
   components:
   - type: TriggerOnSpawn
   - type: ExplodeOnTrigger
@@ -110,15 +110,15 @@
 - type: entity
   parent: RMCBaseBullet
   id: RMCProjectileAceAutocannonFlak
-  name: ACE高射炮弹
-  categories: [HideSpawnMenu]
+  name: ACE flak round
+  categories: [ HideSpawnMenu ]
   components:
   - type: ContainerContainer
     containers:
       cluster-payload: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Projectiles/bullet_projectiles.rsi
     drawdepth: Effects
@@ -166,8 +166,8 @@
 - type: entity
   parent: RMCBaseBullet
   id: RMCProjectileElectrolaser
-  name: 电激光射弹
-  categories: [HideSpawnMenu]
+  name: Electrolaser Projectile
+  categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
     sprite: Structures/Power/Generation/Tesla/energy_miniball.rsi
@@ -204,11 +204,12 @@
   - type: CMArmorPiercing
     amount: 15
   - type: IgnorePredictionHide
+
 - type: entity
   parent: RMCBaseBullet
   id: VehicleProjectileDragonFlame
-  name: 龙焰喷射
-  categories: [HideSpawnMenu]
+  name: DRGN flame jet
+  categories: [ HideSpawnMenu ]
   components:
   - type: DeleteOnFixedDistanceStop
   - type: TriggerOnCollide
@@ -224,12 +225,19 @@
       shader: unshaded
   - type: Projectile
     deleteOnCollide: true
-    impactEffect:
+    impactEffect: null
     forceSound: true
     damage:
       types:
         Heat: 30
-    soundHit:
+    soundHit: null
+  # CMU14 start: the DRGN fans four flame shards around its main jet (the hardpoint's CMUCenteredProjectileSpread
+  # keeps this jet, and its burst, in the middle of the fan).
+  - type: ProjectileSpread
+    proto: VehicleProjectileDragonFlameShard
+    count: 5
+    spread: 40
+  # CMU14 end
   - type: TriggerOnFixedDistanceStop
     delay: 0
   - type: DeleteOnTrigger
@@ -242,7 +250,8 @@
   - type: Fixtures
     fixtures:
       projectile:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.15,-0.45,0.15,0.15"
         hard: false
         mask:
@@ -252,9 +261,10 @@
 - type: entity
   parent: Bullet10x20mmAP
   id: VehicleBulletLTAAAP
-  name: 子弹（10x20mm-APC）
-  categories: [HideSpawnMenu]
+  name: bullet (20x105mm-APC)
+  categories: [ HideSpawnMenu ]
   components:
+  - type: PreventCollideWithDead # CMU14: corpses must not absorb the tank minigun's following shots.
   - type: Projectile
     damage:
       types:
@@ -264,8 +274,8 @@
 
 - type: entity
   id: VehicleDragonFlameImpact
-  name: 龙焰冲击
-  categories: [HideSpawnMenu]
+  name: DRGN flame impact
+  categories: [ HideSpawnMenu ]
   components:
   - type: TriggerOnSpawn
   - type: SpawnOnTrigger
@@ -274,13 +284,13 @@
   - type: TileFireOnTrigger
     range: 1
     spawn: RMCTileFireBlue
-    sound:
+    sound: null
 
 - type: entity
   parent: RMCBaseBullet
   id: VehicleProjectileDragonFlameShard
-  name: DRGN 火焰喷射
-  categories: [HideSpawnMenu]
+  name: DRGN flame jet
+  categories: [ HideSpawnMenu ]
   components:
   - type: IgniteOnProjectileHit
   - type: RMCFireProjectile
@@ -292,12 +302,12 @@
       shader: unshaded
   - type: Projectile
     deleteOnCollide: true
-    impactEffect:
+    impactEffect: null
     forceSound: true
     damage:
       types:
-        Heat: 30
-    soundHit:
+        Heat: 12 # CMU14: fan shards; several can hit one target at close range
+    soundHit: null
   - type: TriggerOnFixedDistanceStop
     delay: 0
   - type: DeleteOnTrigger
@@ -308,7 +318,8 @@
   - type: Fixtures
     fixtures:
       projectile:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.15,-0.45,0.15,0.15"
         hard: false
         mask:
@@ -318,8 +329,8 @@
 - type: entity
   parent: RMCBaseBullet
   id: VehicleProjectileTankFlamer
-  name: 坦克喷火器喷气机
-  categories: [HideSpawnMenu]
+  name: tank flamer jet
+  categories: [ HideSpawnMenu ]
   components:
   - type: IgniteOnProjectileHit
   - type: RMCFireProjectile
@@ -347,7 +358,8 @@
   - type: Fixtures
     fixtures:
       projectile:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.15,-0.45,0.15,0.15"
         hard: false
         mask:
@@ -356,8 +368,8 @@
 
 - type: entity
   id: VehicleTankFlamerImpact
-  name: 坦克喷火器冲击
-  categories: [HideSpawnMenu]
+  name: tank flamer impact
+  categories: [ HideSpawnMenu ]
   components:
   - type: TriggerOnSpawn
   - type: SpawnOnTrigger
@@ -366,3 +378,4 @@
   - type: TileFireOnTrigger
     range: 2
     spawn: RMCTileFireBlue
+

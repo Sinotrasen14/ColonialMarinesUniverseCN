@@ -20,31 +20,34 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmo
   id: RMCDropshipAttachmentAmmoGAU
-  name: PGU-100多用途30毫米弹药箱
-  description: "一箱装满PGU-100 30毫米多用途弹药的弹药箱，专为穿透轻型（非加固）结构而设计，同时可撕碎步兵、IAV、LAV、IMV和MRAP。可在广阔区域内用于对付4级及更高级别的外星虫族侵扰，也符合允许用于对抗4级及更高级别叛乱势力的武器装备规定。然而，它缺乏穿甲能力，因此需要使用反坦克30毫米弹药。可装入GAU-21 30毫米机炮。"
+  name: PGU-100 Multi-Purpose 30mm ammo crate
+  description: "A crate full of PGU-100 30mm Multi-Purpose ammo designed to penetrate light (non reinforced) structures, as well as shred infantry, IAVs, LAVs, IMVs, and MRAPs. Works in large areas for use on Class 4 and superior alien insectoid infestations, as well as fitting within the armaments allowed for use against a tier 4 insurgency as well as higher tiers. However, it lacks armor penetrating capabilities, for which Anti-Tank 30mm ammo is needed. Can be loaded into the GAU-21 30mm cannon."
   components:
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 1 z-level.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: Sprite
     layers:
     - state: 30mm_crate_10
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill"]
   - type: DropshipAmmo
     ammoType: 30mm_crate
     rounds: 400
     maxRounds: 400
     roundsPerShot: 40
     fireMissionDelay: 1
+    #cmu start
+    # zLevelPenetration: 1 # CMU14: no penetration.
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
+    #cmu end
     damage:
       types:
         Blunt: 35
         Slash: 35
         Piercing: 35
     armorPiercing: 10
-    zLevelPenetration: 1
-    applyEffectsOnPenetrationLevels: true
     weapon: RMCDropshipAttachmentGau21Cannon
     soundCockpit: /Audio/_RMC14/Dropship/gau_incockpit.ogg
     soundGround: /Audio/_RMC14/Dropship/gau.ogg
@@ -61,17 +64,17 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoGAU
   id: RMCDropshipAttachmentAmmoGAUAP
-  name: PGU-105 30毫米反坦克弹药箱
-  description: "一整箱PGU-105特种30毫米APFSDS钛钨合金穿甲弹，专为在近距离空中支援中对抗同级和接近同级的装甲运兵车、步兵战车和主战坦克而制造。当从GAU-21发射时，它设计为可击穿最高相当于1350毫米轧制均质装甲的厚度。然而，它对软目标的效能要低得多，这种情况下建议使用30毫米普通弹。警告：如果运输机未以所需速度拉起，弹药脱落的弹托可能有害。请查阅手册第3574页，该手册可在任何AEGIS商店订购。可装填至GAU-21 30毫米机炮。"
+  name: PGU-105 30mm Anti-tank ammo crate
+  description: "A crate full of PGU-105 Specialized 30mm APFSDS Titanium-Tungsten alloy penetrators, made for countering peer and near peer APCs, IFVs, and MBTs in CAS support. It is designed to penetrate up to the equivalent 1350mm of RHA when launched from a GAU-21. It is much less effective against soft targets however, in which case 30mm ball ammunition is recommended. WARNING: discarding petals from the ammunition can be harmful if the dropship does not pull out at the needed speeds. Please consult page 3574 of the manual, available for order at any AEGIS store. Can be loaded into the GAU-21 30mm cannon."
   components:
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: Sprite
     layers:
     - state: 30mm_crate_hv_10
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill" ]
   - type: DropshipAmmo
     ammoType: 30mm_crate_hv
     bulletSpread: 4
@@ -83,8 +86,10 @@
     armorPiercing: 40
     travelTime: 6
     #cmu start
-    zLevelPenetration: 2
-    applyEffectsOnPenetrationLevels: true
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
   - type: DropshipFabricatorPrintable
     category: Ammo
@@ -92,7 +97,7 @@
 
 - type: entity
   id: RMCEffectExplosionParticle
-  name: 爆炸
+  name: explosion
   components:
   - type: Transform
     anchored: true
@@ -115,22 +120,28 @@
   abstract: true
   parent: RMCDropshipAttachmentAmmo
   id: RMCDropshipAttachmentAmmoRocket
-  name: 抽象火箭
+  name: abstract rocket
   components:
+  # CMU14 Begin: show the rocket in the clamp
+  - type: PowerLoaderGrabbable
+    virtualRight: CMUVirtualDropshipRocketRight
+    virtualLeft: CMUVirtualDropshipRocketLeft
+  # CMU14 End
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: Sprite
     sprite: _RMC14/Objects/dropship_ammo_64.rsi
     offset: 0.5, 0.5
     layers:
     - state: single
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill"]
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.49, -0.49, 1.49, 0.49"
         density: 100
         mask:
@@ -146,8 +157,10 @@
     travelTime: 6
     fireMissionDelay: 3
     #cmu start
-    zLevelPenetration: 2
-    applyEffectsOnPenetrationLevels: true
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
     weapon: RMCDropshipAttachmentGuidedMissileLauncher
     soundCockpit: /Audio/_RMC14/Effects/rocketpod_fire.ogg
@@ -157,18 +170,20 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoRocket
   id: RMCDropshipAttachmentAmmoRocketWidowmaker
-  name: AIM-224A“寡妇制造者”
-  description: AIM-224A导弹是最新空对空导弹技术的改装型。由于对其制导战斗部的改进使其无法被干扰，进而造就了其高击杀率，因此被众多运输机飞行员起了“寡妇制造者”的绰号。它不太适合对地轰炸，但其高速使其能迅速抵达目标。由于运输机弹药短缺，这一枚已被改装为自由落体炸弹。可装入LAU-444制导导弹发射器。
+  name: AIM-224A 'Widowmaker'
+  description: The AIM-224A missile is a retrofit of the latest in air-to-air missile technology. Earning the nickname of 'Widowmaker' from various dropship pilots after improvements to its guidance warhead prevents it from being jammed leading to its high kill rate. Not well suited for ground bombardment but its high velocity makes it reach its target quickly. This one has been modified to be a free-fall bomb as a result of dropship ammo shortages. Can be loaded into the LAU-444 Guided Missile Launcher.
   components:
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: DropshipAmmo
     travelTime: 3
     #cmu start
-    zLevelPenetration: 2
-    applyEffectsOnPenetrationLevels: true
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
     explosion:
       type: CMUCASMunition # CMU14: FLOW-09 was the RMC default; identical but for its tank blast multiplier.
@@ -182,22 +197,24 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoRocket
   id: RMCDropshipAttachmentAmmoRocketKeeper
-  name: GBU-67“看守者II”
-  description: GBU-67“看守者II”是激光制导武器系列中的最新型号，该系列的历史可追溯至20世纪。其绰号源自“和平看守者”的缩写，而“和平看守者”则来自开发其制导系统的项目，以及它在维和冲突中的多种用途。其战斗部旨在摧毁装甲目标。可装入LAU-444制导导弹发射器。
+  name: GBU-67 'Keeper II'
+  description: The GBU-67 'Keeper II' is the latest in a generation of laser guided weaponry that spans all the way back to the 20th century. Earning its nickname from a shortening of 'Peacekeeper' which comes from the program that developed its guidance system and the various uses of it during peacekeeping conflicts. Its payload is designed to devastate armored targets. Can be loaded into the LAU-444 Guided Missile Launcher.
   components:
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: Sprite
     layers:
     - state: paveway
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill"]
   - type: DropshipAmmo
     travelTime: 2
     #cmu start
-    zLevelPenetration: 2
-    applyEffectsOnPenetrationLevels: true
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
     explosion:
       type: CMUCASMunition # CMU14: FLOW-09 was the RMC default; identical but for its tank blast multiplier.
@@ -211,22 +228,24 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoRocket
   id: RMCDropshipAttachmentAmmoRocketNapalm
-  name: AGM-99“凝固汽油弹”
-  description: AGM-99 '凝固汽油弹' 是一种燃烧导弹，用于将特定目标区域长时间变成巨大的火球。
+  name: AGM-99 'Napalm'
+  description: The AGM-99 'Napalm' is an incendiary missile used to turn specific targeted areas into giant balls of fire for a long time.
   components:
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: Sprite
     layers:
     - state: napalm
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill"]
   - type: DropshipAmmo # TODO RMC14 not usable in fire mission, only direct bombardment
     travelTime: 6
     #cmu start
-    zLevelPenetration: 2
-    applyEffectsOnPenetrationLevels: true
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
     fireMissionDelay: null
     explosion:
@@ -245,22 +264,24 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoRocket
   id: RMCDropshipAttachmentAmmoRocketHarpoon
-  name: AGM-184“鱼叉 II”
-  description: AGM-184“鱼叉 II”是一种反舰导弹，设计用于以低爆炸威力产生的巨大冲击波有效击沉敌舰。该型号经过改装以使用地面信号，可被视为传统弹药的低成本替代品。可装入 LAU-444 制导导弹发射器。
+  name: AGM-184 'Harpoon II'
+  description: The AGM-184 Harpoon II is an Anti-Ship Missile, designed and used to effectively take down enemy ships with a huge blast wave with low explosive power. This one is modified to use ground signals and can be seen as a cheaper alternative to conventional ordnance. Can be loaded into the LAU-444 Guided Missile Launcher.
   components:
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: Sprite
     layers:
     - state: harpoon
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill"]
   - type: DropshipAmmo
     travelTime: 5
     #cmu start
-    zLevelPenetration: 2
-    applyEffectsOnPenetrationLevels: true
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
     explosion:
       type: CMUCASMunition # CMU14: FLOW-09 was the RMC default; identical but for its tank blast multiplier.
@@ -274,22 +295,24 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoRocket
   id: RMCDropshipAttachmentAmmoRocketThermobaric
-  name: BLU-200“龙息”
-  description: BLU-200“龙息”是一种温压燃料空气炸弹。气溶胶化的燃料混合物被点燃时会形成真空，对其路径上的人员造成严重伤害。
+  name: BLU-200 'Dragon's Breath'
+  description: The BLU-200 'Dragon's Breath' is a thermobaric fuel-air bomb. The aerosolized fuel mixture creates a vacuum when ignited causing serious damage to those in its way.
   components:
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: Sprite
     layers:
     - state: fatty
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill"]
   - type: DropshipAmmo
     travelTime: 5
     #cmu start
-    zLevelPenetration: 2
-    applyEffectsOnPenetrationLevels: true
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
     implosion:
       pullRange: 5.5
@@ -309,22 +332,25 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoRocket
   id: RMCDropshipAttachmentAmmoRocketBanshee
-  name: AGM-227“女妖”
-  description: AGM-227导弹是经过全面改造的运输机队对抗任何机动或装甲地面目标的中坚力量。它因在即将命中目标前突然发出的哀嚎而获得了“女妖”的绰号。可用于清理大片区域。可装载到LAU-444制导导弹发射器中。
+  name: AGM-227 'Banshee'
+  description: The AGM-227 missile is a mainstay of the overhauled dropship fleet against any mobile or armored ground targets. It's earned the nickname of 'Banshee' from the sudden wail that it emits right before hitting a target. Useful to clear out large areas. Can be loaded into the LAU-444 Guided Missile Launcher.
   components:
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: Sprite
     layers:
     - state: banshee
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill"]
   - type: DropshipAmmo
+    markerDuration: 8
     travelTime: 6
     #cmu start
-    zLevelPenetration: 2
-    applyEffectsOnPenetrationLevels: true
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
     explosion:
       type: CMUCASMunition # CMU14: FLOW-09 was the RMC default; identical but for its tank blast multiplier.
@@ -338,7 +364,7 @@
       ordinalRange: 3
   - type: DropshipFabricatorPrintable
     category: Ammo
-    cost: 500
+    cost: 900
 
 - type: entity
   abstract: true
@@ -351,7 +377,7 @@
       map: [ "enum.DropshipAmmoVisuals.Fill" ]
   #cmu start
   - type: RMCGenericExamine
-    message: It can penetrate 1 z-level.
+    message: Strikes the first exposed surface.
   #cmu end
   - type: DropshipAmmo
     rounds: 6
@@ -361,8 +387,9 @@
     travelTime: 8
     fireMissionDelay: 2
     #cmu start
-    zLevelPenetration: 1
-    applyEffectsOnPenetrationLevels: true
+    # zLevelPenetration: 1 # CMU14: no penetration.
+    # CMU14: per-level effects removed with the field; a munition never detonates below its target.
+    # applyEffectsOnPenetrationLevels: true
     #cmu end
     weapon: RMCDropshipAttachmentRocketPod
     soundCockpit: /Audio/_RMC14/Effects/rocketpod_fire.ogg
@@ -371,9 +398,9 @@
 
 - type: entity
   parent: RMCDropshipAttachmentAmmoMiniRocket
-  id: RMCDropshipAttachmentAmmoRocketMiniMike
-  name: AGR-59“迷你迈克”
-  description: AGR-59“迷你迈克”迷你火箭是一种廉价高效的远程投送仇恨手段。尽管火箭缺乏制导组件，但能以弹药数量弥补。可装填至LAU-229火箭巢。
+  id: RMCDropshipAttachmentAmmoRocketMiniMike # CMU14
+  name: AGR-59 'Mini-Mike'
+  description: The AGR-59 'Mini-Mike' minirocket is a cheap and efficient means of putting hate down range. Though rockets lack a guidance package, it makes up for it in ammunition count. Can be loaded into the LAU-229 Rocket Pod.
   components:
   - type: DropshipAmmo
     ammoType: minirocket
@@ -391,29 +418,192 @@
 
 - type: entity
   parent: RMCDropshipAttachmentAmmoRocketMiniMike
-  id: RMCDropshipAttachmentAmmoRocketMiniMikeIncendiary
-  name: AGR-59-I“迷你迈克”
-  description: AGR-59-I“迷你迈克”燃烧迷你火箭是一种廉价而高效的手段，既能将仇恨倾泻到远处，又能把他们点燃！尽管火箭缺乏制导组件，但它以弹药数量弥补了这一点。可装入 LAU-229 火箭吊舱。
+  id: RMCDropshipAttachmentAmmoRocketMiniMikeIncendiary # CMU14
+  name: AGR-59-I 'Mini-Mike'
+  description: The AGR-59-I 'Mini-Mike' incendiary minirocket is a cheap and efficient means of putting hate down range AND setting them on fire! Though rockets lack a guidance package, it makes up for it in ammunition count. Can be loaded into the LAU-229 Rocket Pod.
   components:
   - type: Sprite
     layers:
     - state: minirocket_inc_6
-      map: ["enum.DropshipAmmoVisuals.Fill"]
+      map: [ "enum.DropshipAmmoVisuals.Fill" ]
   - type: DropshipAmmo
+    # CMU14: a three-shot pod with a bounded fire patch.
+    rounds: 3
+    maxRounds: 3
     ammoType: minirocket_inc
     fire:
-      type: RMCTileFireMiniMike
+      type: CMUTileFireCASIncendiary
       range: 1
-      cardinalRange: 2
+      cardinalRange: 1
+      ordinalRange: 1
   - type: DropshipFabricatorPrintable
     category: Ammo
-    cost: 700
+    cost: 700 # CMU14
+
+- type: entity
+  parent: RMCDropshipAttachmentAmmoRocketMiniMike
+  id: RMCDropshipAttachmentAmmoRocketMiniMikeHEAT # CMU14
+  name: AGR-59-H 'Mini-Mike'
+  description: The AGR-59-H 'Mini-Mike' HEAT minirocket is a cheap and efficient means of putting hate down range AND piercing through hard objects! Though rockets lack a guidance package, it makes up for it in ammunition count. Can be loaded into the LAU-229 Rocket Pod.
+  components:
+  - type: Sprite
+    layers:
+    - state: minirocket_heat_6
+      map: [ "enum.DropshipAmmoVisuals.Fill" ]
+  #cmu start
+  - type: RMCGenericExamine
+    message: Strikes the first exposed surface.
+  #cmu end
+  - type: DropshipAmmo
+    ammoType: minirocket_heat
+    # CMU14: zLevelPenetration: 2
+    zLevelPenetration: 0
+    explosion:
+      total: 500
+      slope: 5.5
+      max: 40
+    impactEffects: # CMU14
+    - CMUCasFalloutArmor
+  - type: DropshipFabricatorPrintable
+    category: Ammo
+    cost: 600
+
+- type: entity
+  parent: RMCDropshipAttachmentAmmoRocketMiniMike
+  id: RMCDropshipAttachmentAmmoRocketMiniMikeThermobaric # CMU14
+  name: AGR-59-P 'Mini-Mike'
+  description: The AGR-59-P 'Mini-Mike' pressure minirocket is a cheap and efficient means of putting hate down range AND pulling in enemies! Though rockets lack a guidance package, it makes up for it in ammunition count. Can be loaded into the LAU-229 Rocket Pod.
+  components:
+  - type: Sprite
+    layers:
+    - state: minirocket_blu_6
+      map: [ "enum.DropshipAmmoVisuals.Fill" ]
+  - type: DropshipAmmo
+    ammoType: minirocket_blu
+    explosion:
+      type: CMUCASMunition # CMU14
+      total: 300
+      slope: 8 # CMU14
+      max: 25
+    implosion:
+      pullRange: 4
+      pullDistance: 2.5
+      pullSpeed: 16
+    impactEffects: # CMU14
+    - CMUCasFalloutMiniMikeResin
+  - type: DropshipFabricatorPrintable
+    category: Ammo
+    cost: 750
+
+- type: entity
+  parent: RMCDropshipAttachmentAmmoRocketMiniMike
+  id: RMCDropshipAttachmentAmmoRocketMiniMikeFlare # CMU14
+  name: AGR-59-F 'Mini-Mike'
+  description: The AGR-59-F 'Mini-Mike' flare minirocket is a cheap and efficient means of lighting up an area! Though rockets lack a guidance package, it makes up for it in ammunition count. Can be loaded into the LAU-229 Rocket Pod.
+  components:
+  - type: Sprite
+    layers:
+    - state: minirocket_flir_6
+      map: [ "enum.DropshipAmmoVisuals.Fill" ]
+  - type: DropshipAmmo
+    ammoType: minirocket_flir
+    explosion:
+      total: 1
+      slope: 1
+      max: 1
+    impactEffects:
+    - AU14FlareExplosionProofRocket
+    - CMUCasFalloutFlare # CMU14
+  - type: DropshipFabricatorPrintable
+    category: Ammo
+    cost: 250
+
+- type: entity
+  parent: RMCDropshipAttachmentAmmoRocketMiniMike
+  id: RMCDropshipAttachmentAmmoRocketMiniMikeSmoke # CMU14
+  name: AGR-59-WP 'Mini-Mike'
+  description: The AGR-59-WP 'Mini-Mike' white-phosphorus smoke minirocket is a cheap and efficient means of creating smoke screens, to cover infantry movement! Though rockets lack a guidance package, it makes up for it in ammunition count. Can be loaded into the LAU-229 Rocket Pod.
+  components:
+  - type: Sprite
+    layers:
+    - state: minirocket_smk_6
+      map: [ "enum.DropshipAmmoVisuals.Fill" ]
+  - type: DropshipAmmo
+    ammoType: minirocket_smk
+    travelTime: 4
+    explosion:
+      total: 1
+      slope: 1
+      max: 1
+    impactEffects:
+    - RMCSmokeExplosionProofMiniRocket
+    - CMUCasFalloutObscurant # CMU14
+    # CMU14: smoke screen without the phosphorus tile fire.
+  - type: DropshipFabricatorPrintable
+    category: Ammo
+    cost: 600
+
+- type: entity
+  parent: RMCDropshipAttachmentAmmoRocketMiniMike
+  id: RMCDropshipAttachmentAmmoRocketMiniMikeClusterIncendiary # CMU14
+  name: AGR-59-CI 'Mini-Mike'
+  description: The AGR-59-CI 'Mini-Mike' cluster incendiary minirocket is a cheap and efficient means of putting hate down range multiple times AND setting them on fire! It releases 2 mini-rockets per shot. Though rockets lack a guidance package, it makes up for it in ammunition count. Can be loaded into the LAU-229 Rocket Pod.
+  components:
+  - type: Sprite
+    layers:
+    - state: minirocket_ci_6
+      map: [ "enum.DropshipAmmoVisuals.Fill" ]
+  - type: DropshipAmmo
+    ammoType: minirocket_ci
+    rounds: 6
+    maxRounds: 6
+    roundsPerShot: 2
+    bulletSpread: 1
+    markerDuration: 8
+    explosion:
+      total: 50
+      slope: 6
+      max: 5.5
+    impactEffects:
+    - RMCEffectExplosionParticle
+    - RMCSmokeExplosionProofSmall
+    fire:
+      type: CMUTileFireCASIncendiary
+      range: 0
+      cardinalRange: 0
+  - type: DropshipFabricatorPrintable
+    category: Ammo
+    cost: 750
+
+- type: entity
+  parent: RMCDropshipAttachmentAmmoRocketMiniMike
+  id: RMCDropshipAttachmentAmmoRocketMiniMikeWeedKiller # CMU14
+  name: AGR-59-WK 'Mini-Mike'
+  description: The AGR-59-WK 'Mini-Mike' weed killer minirocket is a cheap and efficient means of deploying weed killer over an overgrown area! Though rockets lack a guidance package, it makes up for it in ammunition count. Can be loaded into the LAU-229 Rocket Pod.
+  components:
+  - type: Sprite
+    layers:
+    - state: minirocket_wk_6
+      map: [ "enum.DropshipAmmoVisuals.Fill" ]
+  - type: DropshipAmmo
+    ammoType: minirocket_wk
+    travelTime: 1.5
+    explosion:
+      total: 1
+      slope: 1
+      max: 1
+    impactEffects:
+    - AU14WeedKillerExplosionProofRocket
+    - CMUCasFalloutWeedKiller # CMU14
+  - type: DropshipFabricatorPrintable
+    category: Ammo
+    cost: 450 # CMU14
 
 - type: entity
   parent: RMCDropshipAttachmentBase
   id: RMCDropshipAttachmentAmmoLaunchableSentry
-  name: A/C-49-P 空投哨戒炮
-  description: 一种全向哨戒炮，能够防御区域，抵御轻装甲敌方入侵。可装载至 LAG-14 内置哨戒炮发射器中。
+  name: A/C-49-P Air Deployable Sentry
+  description: An omni-directional sentry, capable of defending an area from lightly armored hostile incursion. Can be loaded into the LAG-14 Internal Sentry Launcher.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/dropship_ammo.rsi
@@ -432,3 +622,10 @@
     category: Ammo
     cost: 400
 
+- type: entity
+  parent: RMCSmokeExplosionProof
+  id: RMCSmokeExplosionProofMiniRocket
+  components:
+  - type: EvenSmoke
+    spawn: RMCSmoke
+    range: 2

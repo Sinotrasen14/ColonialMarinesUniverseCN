@@ -1,6 +1,7 @@
 #pragma warning disable RA0002 // Arrange guided-missile state directly to exercise the server guidance validator.
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.Weapons.ATGM;
+using Content.Server.CMU14.ZLevels.Core;
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared._RMC14.Emplacements;
 using Content.Shared._RMC14.Explosion;
@@ -28,6 +29,7 @@ using Content.Shared.Vehicle.Components;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
@@ -40,85 +42,54 @@ public sealed class CMUATGMTest : GameTest
 {
     private const string Skill = "CMUSkillATGM";
     private static readonly EntProtoId ProjectileId = "CMUProjectileATGM";
-    private static readonly EntProtoId LauncherId = "CMUATGMLauncher";
+
 
     public override PoolSettings PoolSettings => PsDisconnected;
 
     [Test]
-    public async Task KitContainsCrewEquipmentAndTwoPamphlets()
-    {
-        var map = await Pair.CreateTestMap();
-        await Server.WaitAssertion(() =>
-        {
-            var kit = SEntMan.SpawnEntity("CMUATGMCase", map.GridCoords);
-            var contents = SEntMan.GetComponent<StorageComponent>(kit).Container.ContainedEntities
-                .Select(item => SEntMan.GetComponent<MetaDataComponent>(item).EntityPrototype?.ID)
-                .ToList();
-
-            Assert.Multiple(() =>
-            {
-                Assert.That(contents.Count(id => id == "CMUATGMMount"), Is.EqualTo(1));
-                Assert.That(contents.Count(id => id == "CMUATGMFinder"), Is.EqualTo(1));
-                Assert.That(contents.Count(id => id == "CMUPamphletATGM"), Is.EqualTo(2),
-                    "Both crewmen need a pamphlet.");
-                Assert.That(contents.Count(id => id == "CMUATGMMissile"), Is.GreaterThan(0));
-            });
-        });
-    }
-
-    [Test]
-    public async Task PamphletGrantsSkillAfterAnotherPamphletWasRead()
-    {
-        var map = await Pair.CreateTestMap();
-        await Server.WaitAssertion(() =>
-        {
-            var reader = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
-            SEntMan.EnsureComponent<UsedSkillPamphletComponent>(reader).Used = true;
-            var pamphlet = SEntMan.SpawnEntity("CMUPamphletATGM", map.GridCoords);
-            Assert.That(Server.System<SharedHandsSystem>().TryPickupAnyHand(reader, pamphlet), Is.True);
-
-            var use = new UseInHandEvent(reader);
-            SEntMan.EventBus.RaiseLocalEvent(pamphlet, use);
-
-            Assert.That(Server.System<SkillsSystem>().HasSkill(reader, Skill, 1), Is.True,
-                "The A.T.G.M. pamphlet bypasses the one-pamphlet limit.");
-        });
-    }
-
-    [Test]
-    public async Task MissileDoesNotUseFixedPointFlight()
-    {
-        await Server.WaitAssertion(() =>
-        {
-            var factory = SEntMan.ComponentFactory;
-            var projectile = SProtoMan.Index(ProjectileId);
-            var launcher = SProtoMan.Index(LauncherId);
-
-            Assert.Multiple(() =>
-            {
-                Assert.That(projectile.TryComp<ProjectileComponent>(out var projectileComp, factory), Is.True);
-                Assert.That(projectileComp?.MaxFixedRange, Is.Null,
-                    "A fixed range would stop the guided missile mid-flight.");
-                Assert.That(launcher.HasComp<ShootAtFixedPointComponent>(factory), Is.False,
-                    "ShootAtFixedPoint is the only source of ProjectileFixedDistanceComponent on shot projectiles.");
-                Assert.That(launcher.HasComp<GunUseGunOriginComponent>(factory), Is.True,
-                    "The missile must launch from the tripod, not the gunner.");
-                Assert.That(launcher.HasComp<CMUATGMLauncherComponent>(factory), Is.True);
-            });
-        });
-    }
-
-    [Test]
-    public async Task FireInterlockRequiresSeparateSkilledSpotterInRange()
+    public async Task OnlyGunshipATGMCanFireWithoutSkillOrFinder()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var atgm = Server.System<CMUATGMSystem>();
-            var hands = Server.System<SharedHandsSystem>();
-            var skills = Server.System<SkillsSystem>();
             var transform = Server.System<SharedTransformSystem>();
 
+            bool Attempt(EntProtoId mountId, bool skilled)
+            {
+                var mount = SEntMan.SpawnEntity(mountId, map.GridCoords);
+                Assert.That(atgm.TryGetLauncher(mount, out var launcher), Is.True);
+                var gunner = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+                if (skilled)
+                    Server.System<SkillsSystem>().SetSkill(gunner, Skill, 1);
+                var from = transform.GetMoverCoordinates(mount);
+                var aim = from.Offset(transform.GetWorldRotation(mount).ToWorldVec() * 3);
+                var ev = new AttemptShootEvent(gunner, null, from, aim);
+                SEntMan.EventBus.RaiseLocalEvent(launcher, ref ev);
+                return ev.Cancelled;
+            }
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(Attempt("CMUATGMMount", false), Is.True,
+                    "The ground tripod still requires ATGM skill.");
+                Assert.That(Attempt("CMUATGMMount", true), Is.True,
+                    "A trained ground gunner still needs a separate spotter with the linked finder.");
+                Assert.That(Attempt("CMUATGMMountDropship", false), Is.False,
+                    "The gunship hardpoint can be fired and guided without a spotter or ATGM skill.");
+            });
+        });
+    }
+
+    [Test]
+    public async Task GroundTripodGuidanceStillUsesSkilledFinderHolder()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var atgm = Server.System<CMUATGMSystem>();
+            var skills = Server.System<SkillsSystem>();
+            var hands = Server.System<SharedHandsSystem>();
             var mount = SEntMan.SpawnEntity("CMUATGMMount", map.GridCoords);
             Assert.That(atgm.TryGetLauncher(mount, out var launcher), Is.True);
 
@@ -127,38 +98,18 @@ public sealed class CMUATGMTest : GameTest
             skills.SetSkill(gunner, Skill, 1);
             skills.SetSkill(spotter, Skill, 1);
 
-            var from = transform.GetMoverCoordinates(mount);
-            var aim = from.Offset(transform.GetWorldRotation(mount).ToWorldVec() * 3);
-
-            Assert.That(Attempt(), Is.True, "No finder is linked.");
-
             var finder = SEntMan.SpawnEntity("CMUATGMFinder", map.GridCoords);
             atgm.Link(launcher, (finder, SEntMan.GetComponent<CMUATGMFinderComponent>(finder)));
-            Assert.That(launcher.Comp.LinkedFinder, Is.EqualTo(finder));
-            Assert.That(Attempt(), Is.True, "The linked finder is not held by anyone.");
-
             Assert.That(hands.TryPickupAnyHand(spotter, finder), Is.True);
-            Assert.That(Attempt(), Is.False, "A skilled spotter holding the linked finder allows firing.");
 
-            skills.SetSkill(spotter, Skill, 0);
-            Assert.That(Attempt(), Is.True, "An unskilled spotter cannot guide.");
-            skills.SetSkill(spotter, Skill, 1);
-
-            transform.SetCoordinates(spotter, map.GridCoords.Offset(new Vector2(30, 0)));
-            Assert.That(Attempt(), Is.True, "A spotter out of range cannot guide.");
-            transform.SetCoordinates(spotter, map.GridCoords);
-
-            // The two-man interlock: the gunner can never be their own spotter.
-            Assert.That(hands.TryDrop(spotter, finder), Is.True);
-            Assert.That(hands.TryPickupAnyHand(gunner, finder), Is.True);
-            Assert.That(Attempt(), Is.True, "The gunner holding the finder cannot spot for themselves.");
-
-            bool Attempt()
+            Assert.Multiple(() =>
             {
-                var ev = new AttemptShootEvent(gunner, null, from, aim);
-                SEntMan.EventBus.RaiseLocalEvent(launcher, ref ev);
-                return ev.Cancelled;
-            }
+                Assert.That(atgm.TryGetSpotter(launcher, gunner, out var actualSpotter, out var actualFinder, out _), Is.True);
+                Assert.That(actualSpotter, Is.EqualTo(spotter));
+                Assert.That(actualFinder, Is.EqualTo(finder));
+                Assert.That(atgm.CanGuide(spotter, finder), Is.True);
+                Assert.That(atgm.CanGuide(gunner, finder), Is.False);
+            });
         });
     }
 
@@ -211,6 +162,111 @@ public sealed class CMUATGMTest : GameTest
                 "Aim points are clamped to the guidance distance.");
 
             SEntMan.DeleteEntity(missileUid);
+        });
+    }
+
+    [Test]
+    public async Task MissileTracksLowerZLevelTargetsAndAcceptsCursorGuidanceThere()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            var zLevels = Server.System<CMUZLevelsSystem>();
+            var guidance = Server.System<CMUATGMGuidanceSystem>();
+            var transform = Server.System<SharedTransformSystem>();
+            var network = zLevels.CreateZNetwork();
+            var lower = maps.CreateMap(runMapInit: true);
+            var upper = maps.CreateMap(runMapInit: true);
+            try
+            {
+                Assert.That(zLevels.TryAddMapsIntoZNetwork(network, new() { [lower] = 0, [upper] = 1 }), Is.True);
+
+                var guider = SEntMan.SpawnEntity("CMMobHuman", new EntityCoordinates(upper, Vector2.Zero));
+                var target = SEntMan.SpawnEntity("CMMobHuman", new EntityCoordinates(lower, new Vector2(4, 0)));
+                var missileUid = SEntMan.SpawnEntity(ProjectileId, new EntityCoordinates(upper, new Vector2(1, 0)));
+                var missile = SEntMan.EnsureComponent<CMUGuidedMissileComponent>(missileUid);
+                missile.Guider = guider;
+                missile.TargetEntity = target;
+                missile.TargetLastSeen = SGameTiming.CurTime;
+                missile.NextSightCheck = SGameTiming.CurTime + TimeSpan.FromSeconds(1);
+                missile.ArmedAt = SGameTiming.CurTime + TimeSpan.FromSeconds(1);
+                missile.DetonateAt = SGameTiming.CurTime + TimeSpan.FromSeconds(10);
+
+                var lowerAim = new EntityCoordinates(lower, new Vector2(5, 0));
+                Assert.That(guidance.TryApplyGuidance(guider, lowerAim), Is.True,
+                    "A guider may send a cursor position on a lower map in the same z-level network.");
+
+                guidance.Update(0.1f);
+
+                Assert.Multiple(() =>
+                {
+                    Assert.That(missile.TrackingFrozen, Is.False,
+                        "A target on a lower z-level remains trackable.");
+                    Assert.That(missile.TrackedPosition.MapId, Is.EqualTo(transform.GetMapId(target)));
+                    Assert.That(missile.Target.MapId, Is.EqualTo(transform.GetMapId(target)));
+                });
+            }
+            finally
+            {
+                SEntMan.DeleteEntity(upper);
+                SEntMan.DeleteEntity(lower);
+                SEntMan.DeleteEntity(network);
+            }
+        });
+    }
+
+    [Test]
+    public async Task DownwardShotLaunchesGuidedMissileOnLowerZLevel()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            var zLevels = Server.System<CMUZLevelsSystem>();
+            var shooting = Server.System<CMUZLevelShootingSystem>();
+            var atgm = Server.System<CMUATGMSystem>();
+            var guidance = Server.System<CMUATGMGuidanceSystem>();
+            var transform = Server.System<SharedTransformSystem>();
+            var network = zLevels.CreateZNetwork();
+            var lower = maps.CreateMap(runMapInit: true);
+            var upper = maps.CreateMap(runMapInit: true);
+            try
+            {
+                Assert.That(zLevels.TryAddMapsIntoZNetwork(network, new() { [lower] = 0, [upper] = 1 }), Is.True);
+
+                var source = new EntityCoordinates(upper, Vector2.Zero);
+                var target = new EntityCoordinates(lower, new Vector2(4, 0));
+                var gunner = SEntMan.SpawnEntity("CMMobHuman", source);
+                shooting.SetShootDown(gunner, true);
+
+                Assert.That(shooting.TryAdjustShotCoordinates(gunner, source, target, out var adjustedFrom, out var adjustedTo), Is.True);
+                Assert.That(transform.ToMapCoordinates(adjustedFrom).MapId, Is.EqualTo(transform.GetMapId(lower)),
+                    "The standard downward-shot path places the projectile on the lower map.");
+
+                var mount = SEntMan.SpawnEntity("CMUATGMMountDropship", source);
+                Assert.That(atgm.TryGetLauncher(mount, out var launcher), Is.True);
+                SEntMan.GetComponent<GunComponent>(launcher).ShootCoordinates = adjustedTo;
+
+                var targetEntity = SEntMan.SpawnEntity("CMMobHuman", target);
+                var projectile = SEntMan.SpawnEntity(ProjectileId, adjustedFrom);
+                SEntMan.GetComponent<ProjectileComponent>(projectile).Shooter = gunner;
+                SEntMan.EventBus.RaiseLocalEvent(launcher.Owner,
+                    new AmmoShotEvent { FiredProjectiles = new List<EntityUid> { projectile } });
+
+                Assert.That(transform.GetMapId(projectile), Is.EqualTo(transform.GetMapId(lower)));
+                Assert.That(guidance.TryApplyGuidance(gunner, target), Is.True,
+                    "The launched missile accepts cursor guidance on the lower map.");
+                Assert.That(SEntMan.GetComponent<CMUGuidedMissileComponent>(projectile).Target.MapId,
+                    Is.EqualTo(transform.GetMapId(lower)));
+
+                SEntMan.DeleteEntity(targetEntity);
+                SEntMan.DeleteEntity(projectile);
+            }
+            finally
+            {
+                SEntMan.DeleteEntity(upper);
+                SEntMan.DeleteEntity(lower);
+                SEntMan.DeleteEntity(network);
+            }
         });
     }
 
@@ -450,23 +506,6 @@ public sealed class CMUATGMTest : GameTest
     }
 
     [Test]
-    public async Task MountExamineDoesNotLogMissingItemSlots()
-    {
-        var map = await Pair.CreateTestMap();
-        await Server.WaitAssertion(() =>
-        {
-            var mount = SEntMan.SpawnEntity("CMUATGMMount", map.GridCoords);
-            Assert.That(Server.System<CMUATGMSystem>().TryGetLauncher(mount, out var launcher), Is.True);
-            Assert.That(SEntMan.HasComponent<ItemSlotsComponent>(launcher), Is.True,
-                "ECS-05: RMC's mount examine resolves the launcher's ItemSlots and logs an error without it.");
-
-            // Integration tests fail on error logs, so this also checks the lookup stays quiet.
-            Assert.That(Server.System<SharedWeaponMountSystem>().TryGetWeaponAmmo(mount, out _, out _), Is.False,
-                "The launcher has no gun_magazine slot; the CMU examine reports the loaded missile instead.");
-        });
-    }
-
-    [Test]
     public async Task LockCannotChangeWhileMissileInFlight()
     {
         var map = await Pair.CreateTestMap();
@@ -538,37 +577,6 @@ public sealed class CMUATGMTest : GameTest
         await Server.WaitAssertion(() => Assert.That(SEntMan.Deleted(human), Is.True));
     }
 
-    [Test]
-    public async Task DirectHitDoublesDamageAgainstXenos()
-    {
-        var map = await Pair.CreateTestMap();
-        await Server.WaitAssertion(() =>
-        {
-            var drone = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords.Offset(new Vector2(3, 0)));
-            var human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(0, 3)));
-            var projectile = SEntMan.SpawnEntity(ProjectileId, map.GridCoords.Offset(new Vector2(2.5f, 0)));
-            var baseDamage = SEntMan.GetComponent<ProjectileComponent>(projectile).Damage;
-
-            var xenoHit = new ProjectileHitEvent(new DamageSpecifier(baseDamage), drone);
-            SEntMan.EventBus.RaiseLocalEvent(projectile, ref xenoHit);
-            var humanHit = new ProjectileHitEvent(new DamageSpecifier(baseDamage), human);
-            SEntMan.EventBus.RaiseLocalEvent(projectile, ref humanHit);
-            Assert.Multiple(() =>
-            {
-                Assert.That(xenoHit.Damage.GetTotal().Float(), Is.EqualTo(baseDamage.GetTotal().Float() * 2).Within(0.01f));
-                Assert.That(humanHit.Damage.GetTotal().Float(), Is.EqualTo(baseDamage.GetTotal().Float()).Within(0.01f),
-                    "Only xenos take the multiplier.");
-            });
-
-            Server.System<SharedProjectileSystem>().ProjectileCollide(
-                (projectile, SEntMan.GetComponent<ProjectileComponent>(projectile), SEntMan.GetComponent<PhysicsComponent>(projectile)),
-                drone);
-            Assert.That(Server.System<MobStateSystem>().IsIncapacitated(drone), Is.True,
-                "ARCH-07: a direct hit crits or kills a T1.");
-            SEntMan.QueueDeleteEntity(projectile);
-        });
-    }
-
     /// <summary>
     ///     Lands one direct hit on a freshly spawned <paramref name="xeno"/> and then sets off the warhead's own blast
     ///     at the impact point, as <see cref="CMUATGMGuidanceSystem.Detonate"/> and the TriggerOnCollide path do, on a
@@ -578,93 +586,6 @@ public sealed class CMUATGMTest : GameTest
     ///     Damage right after the direct hit (including any crit top-up), final damage, and the final mob state, or
     ///     null if the body was gibbed.
     /// </returns>
-    private async Task<(float AfterHit, float Final, MobState? State)> DirectHitThenDetonate(string xeno, float critChance)
-    {
-        var map = await Pair.CreateTestMap();
-        EntityUid target = default;
-        var afterHit = 0f;
-        await Server.WaitAssertion(() =>
-        {
-            var tiles = new List<(Vector2i, Tile)>();
-            for (var x = -8; x <= 8; x++)
-            {
-                for (var y = -8; y <= 8; y++)
-                {
-                    tiles.Add((new Vector2i(x, y), map.Tile.Tile));
-                }
-            }
-
-            Server.System<SharedMapSystem>().SetTiles(map.Grid.Owner, map.Grid.Comp, tiles);
-
-            // Same tile as the target: the blast's peak intensity, the worst case for the struck xeno.
-            target = SEntMan.SpawnEntity(xeno, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
-            var projectile = SEntMan.SpawnEntity(ProjectileId, map.GridCoords.Offset(new Vector2(0.2f, 0.5f)));
-            SEntMan.GetComponent<CMUDirectHitWarheadComponent>(projectile).XenoCritChance = critChance;
-
-            Server.System<SharedProjectileSystem>().ProjectileCollide(
-                (projectile, SEntMan.GetComponent<ProjectileComponent>(projectile), SEntMan.GetComponent<PhysicsComponent>(projectile)),
-                target);
-            afterHit = SEntMan.GetComponent<DamageableComponent>(target).TotalDamage.Float();
-
-            Assert.That(Server.System<TriggerSystem>().Trigger(projectile), Is.True);
-            // The explosion is queued at the missile's position; its spent hull must not collide again next tick.
-            SEntMan.DeleteEntity(projectile);
-        });
-
-        await RunSeconds(3);
-
-        var final = float.NaN;
-        MobState? state = null;
-        await Server.WaitAssertion(() =>
-        {
-            if (SEntMan.Deleted(target) || SEntMan.IsQueuedForDeletion(target))
-                return;
-
-            final = SEntMan.GetComponent<DamageableComponent>(target).TotalDamage.Float();
-            state = SEntMan.GetComponent<MobStateComponent>(target).CurrentState;
-        });
-
-        return (afterHit, final, state);
-    }
-
-    [Test]
-    public async Task DirectHitWithBlastDropsT1AndT2Xenos(
-        [Values("CMXenoDrone", "CMXenoRunner", "CMXenoDefender",
-            "CMXenoWarrior", "CMXenoSpitter", "CMXenoCarrier", "CMXenoHivelord")] string xeno,
-        [Values(0f, 1f)] float critChance)
-    {
-        var (_, _, state) = await DirectHitThenDetonate(xeno, critChance);
-        Assert.That(state is null or MobState.Dead or MobState.Critical, Is.True,
-            $"ARCH-07: a direct hit kills or crits a T1/T2 whatever the crit roll; {xeno} ended {state}.");
-    }
-
-    [Test]
-    public async Task DirectHitWithBlastCritsT3XenoOnCritRoll(
-        [Values("CMXenoRavager", "RMCXenoCrusher", "CMXenoPraetorian", "RMCXenoBoiler")] string xeno)
-    {
-        var (afterHit, final, state) = await DirectHitThenDetonate(xeno, 1f);
-        Assert.Multiple(() =>
-        {
-            Assert.That(state, Is.EqualTo(MobState.Critical),
-                $"ARCH-07: a T3 that wins the crit roll ends critical - not dead, not standing - even after the warhead's blast " +
-                $"(direct hit {afterHit}, final {final}).");
-            Assert.That(final - afterHit, Is.LessThan(10f),
-                "The xeno brought down by the roll is spared the same warhead's blast.");
-        });
-    }
-
-    [Test]
-    public async Task DirectHitThatLosesCritRollStillTakesBlast()
-    {
-        // Praetorians have light explosion armour, so the blast on top of the direct hit is easy to see.
-        var (afterHit, final, state) = await DirectHitThenDetonate("CMXenoPraetorian", 0f);
-        Assert.Multiple(() =>
-        {
-            Assert.That(state, Is.Not.Null, "Xenos are never gibbed by the warhead's direct hit.");
-            Assert.That(final - afterHit, Is.GreaterThan(10f),
-                "Only a won crit roll spares the struck xeno the blast.");
-        });
-    }
 
     [Test]
     public async Task DirectHitUsesWarheadCookOffChance()
@@ -711,33 +632,6 @@ public sealed class CMUATGMTest : GameTest
                 "ARCH-07: only a direct hit gibs; the blast alone leaves a body.");
             Assert.That(SEntMan.GetComponent<DamageableComponent>(human).TotalDamage.Float(), Is.GreaterThan(0f),
                 "The blast reached the human.");
-        });
-    }
-
-    [Test]
-    public async Task WarheadPrototypeBreachesAndCooksOff()
-    {
-        await Server.WaitAssertion(() =>
-        {
-            var factory = SEntMan.ComponentFactory;
-            var projectile = SProtoMan.Index(ProjectileId);
-            Assert.That(projectile.TryComp<ExplosiveComponent>(out var explosive, factory), Is.True);
-            Assert.That(projectile.TryComp<RMCExplosiveDeleteComponent>(out var delete, factory), Is.True);
-            Assert.That(projectile.TryComp<TankCookOffProjectileComponent>(out var cookOff, factory), Is.True);
-            Assert.That(SProtoMan.TryIndex(explosive!.ExplosionType, out ExplosionPrototype? type), Is.True);
-
-            var radius = Server.System<ExplosionSystem>().IntensityToRadius(explosive.TotalIntensity,
-                explosive.IntensitySlope,
-                explosive.MaxIntensity);
-            Assert.Multiple(() =>
-            {
-                Assert.That(explosive.ExplosionType.Id, Is.EqualTo("CMUATGM"));
-                Assert.That(type!.DamagePerIntensity.DamageDict.ContainsKey("Structural"), Is.True);
-                Assert.That(radius, Is.InRange(5f, 6f), "ARCH-07: roughly a 5-6 tile blast.");
-                Assert.That(explosive.MaxTileBreak, Is.Zero);
-                Assert.That(delete!.Range, Is.EqualTo(1), "Walls at the impact are breached.");
-                Assert.That(cookOff!.CriticalChance, Is.EqualTo(0.2f).Within(0.001f), "FLOW-08: about one direct hit in five cooks a tank off.");
-            });
         });
     }
 

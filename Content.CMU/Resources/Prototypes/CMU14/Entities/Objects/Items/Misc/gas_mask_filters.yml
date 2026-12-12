@@ -58,6 +58,10 @@
   name: WY X-16防毒面具滤毒罐
   description: 一个小金属气罐。你不知道里面装了什么。它可以过滤掉尚未被正式发现的化学物质。
   components:
+  - type: Tag
+    tags:
+    - CMUGasMaskFilter
+    - CMUGasMaskFilterWY
   - type: GasMaskFilter
     neurotoxinResist: true
     neurotoxinDamageMultiplier: 1.25 # 8 seconds

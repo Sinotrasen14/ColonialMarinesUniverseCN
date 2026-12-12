@@ -1,9 +1,12 @@
 // ReSharper disable CheckNamespace
 
+using Content.Shared._RMC14.Chat;
 using Content.Shared._RMC14.ShakeStun;
 using Content.Shared._RMC14.Xenonids.Construction.Nest;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Robust.Shared.Player;
 using Robust.Shared.Random;
 
 namespace Content.Shared._RMC14.Xenonids.Parasite;
@@ -11,6 +14,33 @@ namespace Content.Shared._RMC14.Xenonids.Parasite;
 // CMU14: how long a parasite holds on to a face, and shaking it loose.
 public abstract partial class SharedXenoParasiteSystem
 {
+    /// <summary>
+    /// Neomorph infections produce raspy breathing after stage one, before the late burst symptoms.
+    /// Ordinary xenonid embryos do not produce this diagnostic clue.
+    /// </summary>
+    public bool HasNeomorphBreathingSymptoms(EntityUid patient)
+    {
+        return TryComp<VictimInfectedComponent>(patient, out var infected)
+            && infected.NeomorphSymptomStage >= 2;
+    }
+
+    [Dependency] private Content.Shared.CMU14.Xenomorphs.Pathogen.CMUNeoHeadgearSystem _neoHeadgear = default!;
+    [Dependency] private SharedCMChatSystem _cmuChat = default!;
+    [Dependency] private ActionBlockerSystem _cmuActionBlocker = default!;
+
+    private void CMUUpdateNeomorphSymptom(Entity<VictimInfectedComponent> patient, TimeSpan now)
+    {
+        if (patient.Comp.NeomorphSymptomStage < 1 || patient.Comp.IsBursting ||
+            now < patient.Comp.NextNeomorphSymptom || !HasComp<ActorComponent>(patient) ||
+            !_cmuActionBlocker.CanConsciouslyPerformAction(patient))
+            return;
+
+        patient.Comp.NextNeomorphSymptom = now + TimeSpan.FromMinutes(1);
+        var message = Loc.GetString("cmu-neomorph-infection-symptom");
+        _popup.PopupEntity(message, patient, patient, PopupType.MediumCaution);
+        _cmuChat.ChatMessageToOne(message, patient);
+    }
+
     private void CMUInitialize()
     {
         SubscribeLocalEvent<InfectableComponent, InteractHandEvent>(CMUOnInfectableInteractHand,
@@ -65,6 +95,9 @@ public abstract partial class SharedXenoParasiteSystem
     /// </summary>
     private void CMUOnInfectableInteractHand(Entity<InfectableComponent> ent, ref InteractHandEvent args)
     {
+        if (!args.Handled && _neoHeadgear.TryStart(args.User, ent.Owner))
+            args.Handled = true;
+
         if (args.Handled || args.User == args.Target || !ent.Comp.BeingInfected)
             return;
 

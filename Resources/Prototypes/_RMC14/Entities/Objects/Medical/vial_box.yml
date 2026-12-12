@@ -4,6 +4,9 @@
   description: 不使用时用来存放易碎小瓶的地方。
   id: RMCVialBox
   components:
+  - type: Tag
+    tags:
+    - VialBox
   - type: Sprite
     sprite: _RMC14/Objects/Storage/vial_box.rsi
     layers:

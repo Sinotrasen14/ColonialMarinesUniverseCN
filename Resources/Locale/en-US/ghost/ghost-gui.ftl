@@ -32,7 +32,9 @@ ghost-target-window-tab-yautja = Yautja
 ghost-target-window-tab-third-party = 第三方
 # CMU14: survivors are shown as civilians.
 ghost-target-window-tab-survivors = 平民
-ghost-target-window-tab-weya-pmc = WeYu/PMC
+ghost-target-window-tab-weya-pmc = WeYu
+# cmu edit start: shortened tab labels
+# cmu edit end
 ghost-target-window-tab-clf = CLF
 # cmu edit start: lore names
 ghost-target-window-tab-spp = UPP
@@ -63,6 +65,8 @@ ghost-target-window-subtab-leaders = 领袖
 ghost-target-window-subtab-members = 成员
 ghost-target-window-subtab-summoners = 召唤者
 ghost-target-window-subtab-warp-points = 传送点
+# cmu edit start: shortened tab labels
+# cmu edit end
 
 ghost-roles-window-title = 威胁与第三方
 ghost-roles-window-available-button = 可用（{$rolesCount}）

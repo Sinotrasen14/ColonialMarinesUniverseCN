@@ -8,6 +8,7 @@ using Content.Client.CMU14.ZLevels.Culling;
 using Content.Shared.CMU14.ZLevels.Core;
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
+using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Maps;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -81,6 +82,18 @@ public sealed partial class ScalingViewport
     /// <summary>Allows focused camera feeds to render depth passes without distance blur.</summary>
     public bool ApplyZLevelBlur { get; set; } = true;
 
+    /// <summary>
+    /// CAS target and mortar camera feeds blur lower levels by <see cref="CMUZLevelsCVars.OrdnanceCameraBlurStrength"/>
+    /// instead of the general z-level blur strength.
+    /// </summary>
+    public bool UseOrdnanceCameraBlur { get; set; }
+
+    internal float GetZLevelBlurStrength()
+        => GetZLevelBlurStrength(_cfg, UseOrdnanceCameraBlur);
+
+    internal static float GetZLevelBlurStrength(IConfigurationManager cfg, bool ordnanceCamera)
+        => cfg.GetCVar(ordnanceCamera ? CMUZLevelsCVars.OrdnanceCameraBlurStrength : CMUZLevelsCVars.BlurStrength);
+
     private bool TryFindEmptyTiles(
         EntityUid mapUid,
         IClydeViewport viewport,
@@ -150,6 +163,7 @@ public sealed partial class ScalingViewport
 
         using var renderState = new CMUZViewportRenderState(viewport);
         _zEye.ApplyZLevelBlur = ApplyZLevelBlur;
+        _zEye.UseOrdnanceCameraBlur = UseOrdnanceCameraBlur;
         viewport.ClearColor = Color.Black;
         ClearZLevelCompositeState();
         _zRenderPlan.Reset(LowerRenderGracePending());
@@ -187,6 +201,7 @@ public sealed partial class ScalingViewport
         }
 
         var fallbackEye = _eye;
+        _zEye.SourceEye = fallbackEye;
 
         using var zRenderProfile = _prof.Group("CMU Z Render");
 
@@ -372,6 +387,12 @@ public sealed partial class ScalingViewport
         if (_zRenderDiagnostics)
             LastZRenderDebugStats.LowestDepth = lowestDepth;
 
+        // Level drawn last onto the viewport; a stair preview is composited separately.
+        var finalDepth = (zLevelViewer.LookUp && _zLevels.TryMapOffset(viewXform.MapUid.Value, 1, out _, out _)) ? 1 : 0;
+
+        // Blind viewers must not see the level above through the separate composites.
+        var viewerBlind = _entityManager.TryGetComponent(viewEntity, out BlindableComponent? blindable) && blindable.IsBlind;
+
         //From the lowest depth to the highest, render each level
         using (var passProfile = _prof.Group("CMU Z Render Passes"))
         {
@@ -395,6 +416,7 @@ public sealed partial class ScalingViewport
                     _zEye.Scale = fallbackEye.Scale;
                     _zEye.VisualZOffset = Vector2.Zero;
                     _zEye.BlurCurrentLevel = zLevelViewer.LookUp;
+                    _zEye.IsFinalPass = finalDepth == 0;
                     _zEye.ConfigureVisibleEntityIndicators(false, _zOpeningBounds);
                     viewport.Eye = _zEye;
                 }
@@ -435,12 +457,16 @@ public sealed partial class ScalingViewport
                     _zEye.Scale = fallbackEye.Scale;
                     _zEye.VisualZOffset = offset;
                     _zEye.BlurCurrentLevel = false;
+                    _zEye.IsFinalPass = depth == finalDepth;
                     _zEye.ConfigureVisibleEntityIndicators(
                         _cfg.GetCVar(CMUZLevelsCVars.VisibleEntityIndicators) && depth == 1 && !separateStairPreview,
                         _zOpeningBounds);
 
                     if (separateStairPreview)
                     {
+                        if (viewerBlind)
+                            continue;
+
                         var stairPreviewStart = _zRenderDiagnostics ? Stopwatch.GetTimestamp() : 0;
                         if (RenderStairPreviewComposite(viewport, _zEye) && _zRenderDiagnostics)
                             LastZRenderDebugStats.StairPreviewCompositesRendered++;
@@ -482,7 +508,7 @@ public sealed partial class ScalingViewport
 
         // AU14 (building overhaul): stage 1 of the look-up cycle. When the viewer toggled faint mode, is not
         // already looking up and is not under a ceiling, ghost the level directly above at low alpha.
-        if (lookUp == 0 && zLevelViewer.FaintUp)
+        if (lookUp == 0 && zLevelViewer.FaintUp && !viewerBlind)
             RenderFaintUpperComposite(viewport, fallbackEye, viewXform, lowestDepth, weatherSourceMapId);
 
         if (_zRenderDiagnostics)
@@ -599,7 +625,7 @@ public sealed partial class ScalingViewport
         // aperture, plus one for texture filtering; repeated lower passes accumulate this support.
         var pixels = 1f;
         if (_cfg.GetCVar(CMUZLevelsCVars.BlurEnabled))
-            pixels += Math.Clamp(_cfg.GetCVar(CMUZLevelsCVars.BlurStrength), 0f, 2f);
+            pixels += Math.Clamp(GetZLevelBlurStrength(), 0f, 2f);
 
         var origin = viewport.LocalToWorld(Vector2.Zero).Position;
         var xStep = viewport.LocalToWorld(Vector2.UnitX).Position - origin;
@@ -793,6 +819,7 @@ public sealed partial class ScalingViewport
 
     private static void CopyZEye(ZEye target, ZEye source)
     {
+        target.SourceEye = source.SourceEye;
         target.LowestDepth = source.LowestDepth;
         target.Depth = source.Depth;
         target.HighestDepth = source.HighestDepth;
@@ -806,7 +833,9 @@ public sealed partial class ScalingViewport
         target.Scale = source.Scale;
         target.VisualZOffset = source.VisualZOffset;
         target.BlurCurrentLevel = source.BlurCurrentLevel;
+        target.IsFinalPass = source.IsFinalPass;
         target.ApplyZLevelBlur = source.ApplyZLevelBlur;
+        target.UseOrdnanceCameraBlur = source.UseOrdnanceCameraBlur;
     }
 
     private void DrawZLevelComposites(IRenderHandle handle, UIBox2i drawBox)
@@ -877,6 +906,7 @@ public sealed partial class ScalingViewport
         _zEye.Scale = fallbackEye.Scale;
         _zEye.VisualZOffset = offset;
         _zEye.BlurCurrentLevel = false;
+        _zEye.IsFinalPass = false;
         _zEye.ConfigureVisibleEntityIndicators(false, _zOpeningBounds);
 
         _stairPreviewViewport.Eye = _zEye;
@@ -1079,6 +1109,7 @@ public sealed partial class ScalingViewport
 
     private void ClearZLevelCompositeState()
     {
+        _zEye.BaseMapId = MapId.Nullspace;
         _drawStairPreviewComposite = false;
         _drawFaintUpperComposite = false; // AU14: faint upper ghost is re-decided every frame
     }
@@ -1231,6 +1262,7 @@ public sealed partial class ScalingViewport
     {
         private readonly List<Box2> _visibleEntityIndicatorBounds = new();
 
+        public Robust.Shared.Graphics.IEye? SourceEye;
         public int LowestDepth;
         public int Depth;
         public int HighestDepth;
@@ -1238,7 +1270,10 @@ public sealed partial class ScalingViewport
         public MapId WeatherSourceMapId;
         public Vector2 VisualZOffset;
         public bool BlurCurrentLevel;
+        /// <summary>Last pass drawn onto the viewport.</summary>
+        public bool IsFinalPass;
         public bool ApplyZLevelBlur = true;
+        public bool UseOrdnanceCameraBlur;
 
         public IReadOnlyList<Box2> VisibleEntityIndicatorBounds => _visibleEntityIndicatorBounds;
         public bool DrawVisibleEntityIndicators { get; private set; }

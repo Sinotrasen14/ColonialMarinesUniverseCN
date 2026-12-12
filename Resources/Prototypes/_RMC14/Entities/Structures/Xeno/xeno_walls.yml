@@ -4,6 +4,7 @@
   name: 树脂墙
   description: 奇怪的黏液凝固成了一堵墙。
   components:
+  - type: CMUVehicleStickyResin # CMU14
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/xeno_resin_wall.rsi
   - type: Icon
@@ -93,6 +94,8 @@
   name: 厚树脂墙
   description: 奇怪的黏液凝固成了一堵厚墙。
   components:
+  - type: CMUVehicleStickyResin # CMU14
+    chance: 0.6
   - type: VehicleReinforcedObstacle
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/xeno_resin_wall.rsi

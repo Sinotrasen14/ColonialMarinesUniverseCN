@@ -5,6 +5,9 @@
   roundForce: CCA
   roundRole: CivilianAmbassadorCCA
   roundComponents:
+  - type: CMUExtraLanguages # the ambassador's own allegiance languages, on top of the colony's
+    languages:
+    - Swahili
   - type: AU14CallsignRole
     exempt: true
   - type: Skills
@@ -50,6 +53,7 @@
   - AUPrisonStaff
   access:
   - AU14AccessColonyAmbassador
+  - AU14AccessAmbassadorCCA
   roleWeight: 0.25
 
 - type: startingGear
@@ -87,13 +91,16 @@
   groups:
   - CivSatchelAU14
   - CMUCorporateSkirts
+  - CivFootwearAU14
+  - CivHatsAU14
+  - CivGlassesAU14
+  - CivJumpsuitAU14
+  - CivJacketAU14
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14
   - SmokablesRMC
-  - EyewearRMC
   - MasksRMC
-  - HeadwearCLFAU14
 
 # ├──[ CLF ]─────────────────────────────────────────────────────────┤
 
@@ -104,6 +111,9 @@
   roundForce: ICSC
   roundRole: CivilianAmbassadorICSC
   roundComponents:
+  - type: CMUExtraLanguages # the ambassador's own allegiance languages, on top of the colony's
+    languages:
+    - French
   - type: AU14CallsignRole
     exempt: true
   - type: Skills
@@ -149,6 +159,7 @@
   - AUPrisonStaff
   access:
   - AU14AccessColonyAmbassador
+  - AU14AccessAmbassadorICSC
   roleWeight: 0.25
 
 - type: startingGear
@@ -188,13 +199,16 @@
   groups:
   - CivSatchelAU14
   - CMUCorporateSkirts
+  - CivFootwearAU14
+  - CivHatsAU14
+  - CivGlassesAU14
+  - CivJumpsuitAU14
+  - CivJacketAU14
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14
   - SmokablesRMC
-  - EyewearRMC
   - MasksRMC
-  - HeadwearCLFAU14
 
 - type: job
   parent: CMJobBase
@@ -203,6 +217,10 @@
   roundForce: TWE
   roundRole: CivilianAmbassadorTWE
   roundComponents:
+  - type: CMUExtraLanguages # the ambassador's own allegiance languages, on top of the colony's
+    languages:
+    - English
+    - Japanese
   - type: AU14CallsignRole
     exempt: true
   - type: Skills
@@ -248,6 +266,7 @@
   - AUPrisonStaff
   access:
   - AU14AccessColonyAmbassador
+  - AU14AccessAmbassadorTWE
   roleWeight: 0.25
 
 - type: startingGear
@@ -285,13 +304,16 @@
   groups:
   - CivSatchelAU14
   - CMUCorporateSkirts
+  - CivFootwearAU14
+  - CivHatsAU14
+  - CivGlassesAU14
+  - CivJumpsuitAU14
+  - CivJacketAU14
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14
   - SmokablesRMC
-  - EyewearRMC
   - MasksRMC
-  - HeadwearCLFAU14
 
 - type: job
   parent: CMJobBase
@@ -300,6 +322,10 @@
   roundForce: UA
   roundRole: CivilianAmbassadorUA
   roundComponents:
+  - type: CMUExtraLanguages # the ambassador's own allegiance languages, on top of the colony's
+    languages:
+    - English
+    - Spanish
   - type: AU14CallsignRole
     exempt: true
   - type: Skills
@@ -346,6 +372,7 @@
   - AUPrisonStaff
   access:
   - AU14AccessColonyAmbassador
+  - AU14AccessAmbassadorUA
   roleWeight: 0.25
 
 - type: startingGear
@@ -383,13 +410,17 @@
   groups:
   - CivSatchelAU14
   - CMUCorporateSkirts
+  - CivFootwearAU14
+  - CivHatsAU14
+  - CivGlassesAU14
+  - CivJumpsuitAU14
+  - CivJacketAU14
+  - RecruiterPatchesAU14
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14
   - SmokablesRMC
-  - EyewearRMC
   - MasksRMC
-  - HeadwearCLFAU14
 
 - type: job
   parent: CMJobBase
@@ -398,6 +429,10 @@
   roundForce: UPP
   roundRole: CivilianAmbassadorUPP
   roundComponents:
+  - type: CMUExtraLanguages # the ambassador's own allegiance languages, on top of the colony's
+    languages:
+    - Mandarin
+    - Russian
   - type: AU14CallsignRole
     exempt: true
   - type: Skills
@@ -443,6 +478,7 @@
   - AUPrisonStaff
   access:
   - AU14AccessColonyAmbassador
+  - AU14AccessAmbassadorUPP
   roleWeight: 0.25
 
 - type: startingGear
@@ -480,10 +516,13 @@
   groups:
   - CivSatchelAU14
   - CMUCorporateSkirts
+  - CivFootwearAU14
+  - CivHatsAU14
+  - CivGlassesAU14
+  - CivJumpsuitAU14
+  - CivJacketAU14
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14
   - SmokablesRMC
-  - EyewearRMC
   - MasksRMC
-  - HeadwearCLFAU14

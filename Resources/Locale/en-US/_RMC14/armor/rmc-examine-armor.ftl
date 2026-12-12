@@ -21,6 +21,7 @@ rmc-armor-zone-left-leg = 左腿
 rmc-armor-zone-right-leg = 右腿
 rmc-armor-zone-left-foot = 左脚
 rmc-armor-zone-right-foot = 右脚
+rmc-examine-armor-xeno-piercing = - [color=lightblue]{$armor}[/color] [color=yellow]armor piercing[/color]
 
 rmc-adjustable-armor-set = 调整护甲数值
 rmc-adjustable-armor-examine = 它拥有：

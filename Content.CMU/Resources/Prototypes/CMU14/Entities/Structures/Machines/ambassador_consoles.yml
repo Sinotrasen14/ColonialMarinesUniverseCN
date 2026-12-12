@@ -6,8 +6,8 @@
   abstract: true
   parent: RMCCommunicationsConsoleBase
   id: AU14AmbassadorConsoleBase
-  name: 大使控制台
-  description: 一个用于外交职能和第三方通信的控制台。
+  name: ambassador console
+  description: A console for diplomatic functions and third party communication.
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -19,8 +19,8 @@
   - type: ActivatableUI
     key: enum.AmbassadorConsoleUi.Key
   - type: AmbassadorConsole
-    budget: 500
-    replenishAmount: 10
+    budget: 1000
+    replenishAmount: 0 # no passive income: budget comes from city income, missions and cash
     replenishInterval: 60
   - type: UserInterface
     interfaces:
@@ -28,6 +28,12 @@
         type: AmbassadorConsoleBui
       enum.AmbassadorThirdPartyUi.Key:
         type: AmbassadorThirdPartyBui
+      enum.CMUContractsUi.Key:
+        type: CMUContractsBui
+      enum.AmbassadorWorldMapUi.Key: # RUMC: the window of the world map
+        type: AmbassadorWorldMapBui
+      enum.AmbassadorMotherUi.Key: # RUMC: the window of the exchange with the mother faction
+        type: AmbassadorMotherBui
   - type: ItemSlots
     slots:
       CashSlot:
@@ -37,6 +43,8 @@
   - type: ContainerContainer
     containers:
       CashSlot: !type:ContainerSlot {}
+  - type: CMUContractsConsole
+    side: Ambassador
   - type: ActivatableUIRequiresAccess
   - type: AccessReader
     access: [["AU14AccessColonyAmbassador"]]
@@ -45,87 +53,158 @@
 - type: entity
   id: AU14AmbassadorConsoleUPP
   parent: AU14AmbassadorConsoleBase
-  name: UPP外交控制台
-  description: 一个进步人民联盟的外交控制台。可以请求GROM特种部队或BEAR私人军事公司的支援。
+  name: UPP diplomatic console
+  description: A Union of Progressive Peoples diplomatic console. Can request GROM, BEAR, Liquidators, MSS, Militsiya or civilian support.
   suffix: UPP, GROM, BEAR
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
     state: terminal1_old
+  # Only the UPP ambassador can use it.
+  - type: AccessReader
+    access: [["AU14AccessAmbassadorUPP"]]
   - type: AmbassadorConsole
     factionName: UPP
-    budget: 500
-    replenishAmount: 10
+    languages: # the faction's own; callers' parties that speak their caller's language learn these
+    - Mandarin
+    - Russian
+    budget: 1000
+    replenishAmount: 0 # no passive income: budget comes from city income, missions and cash
     replenishInterval: 60
     callableParties:
-      UPPGROM: 11000
-      UPPGROMAlt: 9000
-      UPPGROMAlt2: 7000
-      CHTORM_PMC_BEAR: 11000
-      GROZA_PMC_BEAR: 9000
+      UPPGROMRRUTeam: 6000
+      UPPGROMRRUSquad: 7000
       SKALA_PMC_BEAR: 7000
-      Liquidators: 7000 #only flamethrowers
+      GROZA_PMC_BEAR: 9000
+      CHTORM_PMC_BEAR: 11000
+      Liquidators: 7000
+      MSSOperationalGroup: 7000
+      CMUUPPMilitsiya: 4950 # same as the CMB investigation party on the colony admin console
       Migrant_UPP: 1000 #They don’t speak English.
+      CMUEmbassyStaff: 2000
+      CMUUnionOrganisers: 2000
 
 
-# UA Ambassador Console - Can call in US Army
+# UA Ambassador Console
 - type: entity
   id: AU14AmbassadorConsoleUA
   parent: AU14AmbassadorConsoleBase
-  name: 乌克兰外交控制台
-  description: 一个联合美洲外交控制台。可以请求美国陆军或VAI支援。
+  name: UA diplomatic console
+  description: A United Americas diplomatic console. Can request Marine Security Guard, CMB, VAI or civilian support.
   suffix: UA, Army
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
     state: terminal1_old
+  # Only the UA ambassador can use it.
+  - type: AccessReader
+    access: [["AU14AccessAmbassadorUA"]]
   - type: AmbassadorConsole
     factionName: United Americas
-    budget: 500
-    replenishAmount: 10
+    languages: # the faction's own; callers' parties that speak their caller's language learn these
+    - English
+    - Spanish
+    budget: 1000
+    replenishAmount: 0 # no passive income: budget comes from city income, missions and cash
     replenishInterval: 60
     callableParties:
       MarineSecurityGuard: 2000
       VAISP: 7000
       VAIPO: 9000
+      CMBInvestigationParty: 3000
+      CMUCMBTacticalTeam: 9000
+      MigratingCivs: 1000
+      CMUEmbassyStaff: 2000
+      CMUArchaeologyTeam: 2500
+      CMUFEMAResponseTeam: 3000
 
 # TWE Ambassador Console - Three World Empire
 - type: entity
   id: AU14AmbassadorConsoleTWE
   parent: AU14AmbassadorConsoleBase
-  name: TWE外交控制台
-  description: 一个三界帝国（Three World Empire）外交控制台。可请求NSPA或皇家海军陆战队的支援。
+  name: TWE diplomatic console
+  description: A Three World Empire diplomatic console. Can request Royal Marines, SAS, NSPA or civilian support.
   suffix: TWE, PMC
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
     state: terminal1_old
+  # Only the TWE ambassador can use it.
+  - type: AccessReader
+    access: [["AU14AccessAmbassadorTWE"]]
   - type: AmbassadorConsole
     factionName: Three World Empire
-    budget: 500
-    replenishAmount: 10
+    languages: # the faction's own; callers' parties that speak their caller's language learn these
+    - English
+    - Japanese
+    budget: 1000
+    replenishAmount: 0 # no passive income: budget comes from city income, missions and cash
     replenishInterval: 60
     callableParties:
       RMCRRT: 11000
       SAS: 9000
       NSPAInvestigationParty: 7000
+      CMUNSPATacticalTeam: 9000
+      MigratingCivs: 1000
+      CMUEmbassyStaff: 2000
+      CMUArchaeologyTeam: 2500
 
 # Independent Systems Ambassador Console
 - type: entity
   id: AU14AmbassadorConsoleIS
   parent: AU14AmbassadorConsoleBase
-  name: 国际通信系统外交控制台
-  description: 一个独立核心星系殖民地外交控制台。
+  name: ICSC diplomatic console
+  description: An Independent Core System Colonies diplomatic console.
   suffix: ICSC, PMC
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
     state: terminal1_old
+  # Only the ICSC ambassador can use it.
+  - type: AccessReader
+    access: [["AU14AccessAmbassadorICSC"]]
   - type: AmbassadorConsole
     factionName: Independent Core System Colonies
-    budget: 500
-    replenishAmount: 10
+    languages: # the faction's own; callers' parties that speak their caller's language learn these
+    - French
+    - English
+    budget: 1000
+    replenishAmount: 0 # no passive income: budget comes from city income, missions and cash
     replenishInterval: 60
     callableParties:
-      Freelancers: 7000
+      Freelancers: 20000
+      MissionariesParty: 1500
+      ReturningCivs: 1500
+      NewsCrewThirdParty: 1500
+      MigratingCivs: 1000
+      CMUEmbassyStaff: 2000
+      CMUTradeDelegation: 2500
 
+# Central Confederation of Africa Console
+- type: entity
+  id: AU14AmbassadorConsoleCCA
+  parent: AU14AmbassadorConsoleBase
+  name: CCA diplomatic console
+  description: A Central Confederation of Africa diplomatic console. Can request freelancers or civilian support.
+  suffix: CCA, PMC
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    state: terminal1_old
+  - type: AccessReader
+    access: [["AU14AccessAmbassadorCCA"]]
+  - type: AmbassadorConsole
+    factionName: Central Confederation of Africa
+    languages: # the faction's own; callers' parties that speak their caller's language learn these
+    - Swahili
+    - English
+    budget: 1000
+    replenishAmount: 0 # no passive income: budget comes from city income, missions and cash
+    replenishInterval: 60
+    callableParties:
+      Freelancers: 4500
+      MissionariesParty: 1500
+      MigratingCivs: 1000
+      CMUEmbassyStaff: 2000
+      CMUTradeDelegation: 2500
+      CMUUnionOrganisers: 2000

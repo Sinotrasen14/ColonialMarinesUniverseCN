@@ -80,6 +80,8 @@
   name: "温迪戈"
   description: "一个高大、苍白、外形酷似人类却令人不安的生物。它的背上烙着“维兰德-汤谷”的标记。"
   components:
+  - type: CMUXenoSpecies # CMU14: keeps the watch window from mixing species
+    species: Wendigo
   # Body and damage (from CMXenoBase).
   - type: ZombieImmune
   - type: BodyZoneTargeting
@@ -253,7 +255,7 @@
       enum.CMSurgeryUIKey.Key:
         type: CMSurgeryBui
       enum.XenoWatchUIKey.Key:
-        type: XenoWatchBui
+        type: CMUXenoWatchBui
       enum.DialogUiKey.Key:
         type: DialogBui
       enum.WendigoVoiceUiKey.Key:

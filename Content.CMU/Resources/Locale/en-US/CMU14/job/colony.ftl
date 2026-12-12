@@ -162,6 +162,9 @@ au14-job-prefix-civilianminer = MIN
 au14-job-name-civiliancwpsranger = CWPS 护林员
 au14-job-description-civiliancwpsranger = 你是殖民地荒野保护局的护林员。执行殖民地法律，保护生态系统，并管束当地人。在你的值守下，不允许偷猎、倾倒废物或过度捕捞。（可在 LV-112 使用）
 au14-job-prefix-civiliancwpsranger = CWPS
+au14-job-name-civiliancwpsmarshal = CWPS Chief Ranger
+au14-job-description-civiliancwpsmarshal = You lead the rangers of the Colonial Wilderness Preservation Service. Direct your rangers, enforce colony law and keep the reserve and its wildlife safe. (Available on LV-112)
+au14-job-prefix-civiliancwpsmarshal = CWPSCR
 
 au14-job-name-civiliannspaConstable = NSPA 治安官
 au14-job-description-civiliannspaConstable = 你是内罗伊德星区警务局的治安官。为殖民地提供法治，并执行逮捕和搜查令。（该角色可在 LV-759 使用）
@@ -173,6 +176,8 @@ au14-job-prefix-civilianpapofficer = PAP
 
 au14-job-name-civilianheadofservice = 服务部长
 au14-job-description-civilianheadofservice = 确保商店和服务库存充足、厨房有人值守，并保持殖民地清洁。与你的部门和工头协调，确保殖民地的需求得到满足。
+au14-job-description-informalmsscollaborator = You're an informal collaborator for the Ministry of Space Security. Secretly monitor the colony, report subversive activity, and assist your handler with denunciations.
+
 au14-job-prefix-headofservice = HOS
 
 au14-job-name-leoleader = 执法主管
@@ -187,6 +192,7 @@ au14-job-prefix-3rdpartyk9handler = K9
 
 au14-job-name-workingjoe = 工作乔
 au14-job-description-workingjoe = 你是一个工作乔！你被要求遵守更高标准，不仅需要遵守服务器规则，还需要遵守法律和合成人规则。你的主要工作是保持飞船清洁，把东西放到正确的位置。你的能力有限，但你拥有所需的所有设备，而且中央 AI 有计划！（警告：此角色需要极高的角色扮演能力）
+cmu-job-workingjoe-whitelist-unlock = Requires the synthetic, ambassador, command or Yautja whitelist. Without one, you need all of:
 
 au14-job-name-apollo = APOLLO 中央 A.I.
 au14-job-description-apollo = 你是 APOLLO 中央 A.I.。你由 Seegson 公司制造，用于监控工作乔。你被要求遵守更高标准。听从游戏内管理员的指令！（警告：此角色需要极高的角色扮演能力）
@@ -267,3 +273,6 @@ cmu14-job-prefix-lawyer = LAWR
 cmu14-job-name-ppo = PPO
 cmu14-job-description-ppo = 个人保护官，你在这里是为了保护贵宾。
 cmu14-job-prefix-ppo = PPO
+au14-job-name-civiliancmbdetective = CMB Detective
+au14-job-description-civiliancmbdetective = You're the Colonial Marshal Bureau's detective. Work crime scenes with your forensic scanner and camera, match evidence against the colony's records and firearm registry, and build the case the Marshal and deputies act on.
+au14-job-prefix-cmbdetective = CMBDET

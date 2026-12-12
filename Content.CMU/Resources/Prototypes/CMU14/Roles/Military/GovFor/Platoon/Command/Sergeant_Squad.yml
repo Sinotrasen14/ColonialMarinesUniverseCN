@@ -5,7 +5,7 @@
   name: au14-job-name-govforsquadsergeant
   description: au14-job-description-govforsquadsergeant
   icon: "AU14JobIconSquadSgt"
-  spawnMenuRoleName: cmu-spawn-role-squad-leader-govfor 
+  spawnMenuRoleName: cmu-spawn-role-squad-leader-govfor
   startingGear: AU14GearGOVFORSquadSergeant
   dummyStartingGear: AU14GearGOVFORSquadSergeantDummy
   playTimeTracker: AU14JobGOVFORSquadSergeant
@@ -14,6 +14,8 @@
   overwatchSortPriority: -5
   canBeAntag: false
   displayWeight: 5
+  access:
+  - CMUAccessMohawkRamp
   accessGroups:
   - AU14GovforFTL
 
@@ -76,7 +78,12 @@
     - FrontalLisp
     - NonResuscitable
     - Epilepsy
-    - NoEnglish
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUHardOfHearing
+    - CMUClaustrophobic
+    - CMUFearOfBlood
+    - CMUWeakThrow
     - CMUProstheticLeftArm
     - CMUProstheticRightArm
     - CMUProstheticLeftLeg
@@ -150,6 +157,7 @@
   - MasksRMCPVE
   - HeadwearRMCPVE
   - HelmetGarbsRMCPVE
+  - AccessoriesRMCPVE
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14
@@ -199,7 +207,7 @@
   parent: AU14JobSquadSergeantBase
   id: AU14JobGOVFORSquadSergeantCMBCIU
   roundForce: CMBCIU
-  name: cmu-job-name-team-leader 
+  name: cmu-job-name-team-leader
   spawnMenuRoleName: Squad Leader (CMBCIU)
   overwatchRoleName: Squad Leader
   ranks:

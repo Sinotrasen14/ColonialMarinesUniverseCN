@@ -1,8 +1,12 @@
 - type: entity
   parent: BaseWeaponBatterySmall
   id: RMCWeaponTaser
-  name: 射弹瘫痪枪
-  description: 一种先进的瘫痪装置，能够发射电离电球。用于非致命制伏。发射8次后需要充能。
+  # cmu edit start
+  # name: Projectile Disabler Gun
+  name: Projectile Taser
+  # cmu edit end
+  # description: An advanced stun device capable of firing balls of ionized electricity. Used for nonlethal takedowns. Requires recharge after 8 shots. # CMU14: wired probes
+  description: Fires a wired probe that bites into the target and trails a conductive wire back to the gun. Hold the trigger to send current down the wire; the longer it's held, the harder it hits. Alt-click to reel the wire in. # CMU14: wired probes
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Energy/taser.rsi
@@ -14,7 +18,7 @@
       shader: unshaded
   - type: Item
     size: Normal
-    shape:      # needed to disable the parent's weird shape
+    shape: null # needed to disable the parent's weird shape
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/taser.ogg
@@ -23,8 +27,10 @@
     maxCharge: 500
     startingCharge: 500
   - type: BatteryAmmoProvider
-    proto: RMCProjectileTaser
+    # proto: RMCProjectileTaser # CMU14: wired probes
+    proto: CMUProjectileTaserProbe # CMU14: wired probes
     fireCost: 100
+  - type: CMUTetherTaser # CMU14: hold the trigger to shock through the probe's wire
   - type: MagazineVisuals
     magState: mag
     steps: 5

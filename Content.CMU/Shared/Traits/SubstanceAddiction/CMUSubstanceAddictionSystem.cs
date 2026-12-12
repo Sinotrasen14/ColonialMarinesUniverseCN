@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.Body;
+using Content.Shared._RMC14.Synth;
 using Content.Shared._RMC14.Chemistry.Reagent;
 using Content.Shared.Alert;
 using Content.Shared.Body.Components;
@@ -7,6 +8,7 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.CMU14.Chemistry.Effects;
 using Content.Shared.Jittering;
+using Content.Shared.Nutrition;
 using Content.Shared.Popups;
 using Robust.Shared.Network;
 using Robust.Shared.Random;
@@ -31,6 +33,22 @@ public sealed partial class CMUSubstanceAddictionSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<CMUSubstanceAddictionComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<CMUSubstanceAddictionComponent, CureChemicalAddictionEvent>(OnCure);
+        SubscribeLocalEvent<CMUSubstanceAddictionComponent, IngestingEvent>(OnIngesting);
+    }
+
+    /// <summary>
+    ///     Drinking or eating the substance satisfies the craving straight away. Drinks are digested in the stomach,
+    ///     so many never show up in the bloodstream for the regular check to find.
+    /// </summary>
+    private void OnIngesting(Entity<CMUSubstanceAddictionComponent> ent, ref IngestingEvent args)
+    {
+        if (!Contains(ent.Comp, args.Split))
+            return;
+
+        var wasCraving = ent.Comp.Craving;
+        ResetCraving(ent);
+        if (wasCraving && !_net.IsClient)
+            _popup.PopupEntity(Loc.GetString(ent.Comp.SatisfiedMessage), ent, ent, PopupType.Medium);
     }
 
     private void OnStartup(Entity<CMUSubstanceAddictionComponent> ent, ref ComponentStartup args)
@@ -42,6 +60,12 @@ public sealed partial class CMUSubstanceAddictionSystem : EntitySystem
     {
         _alerts.ClearAlert(ent.Owner, ent.Comp.CravingAlert);
         RemCompDeferred<CMUSubstanceAddictionComponent>(ent);
+    }
+
+    /// <summary>Eases a craving as if they'd just had their fix, without the substance itself.</summary>
+    public void EaseCraving(Entity<CMUSubstanceAddictionComponent> ent)
+    {
+        ResetCraving(ent);
     }
 
     private void ResetCraving(Entity<CMUSubstanceAddictionComponent> ent)
@@ -95,6 +119,15 @@ public sealed partial class CMUSubstanceAddictionSystem : EntitySystem
                 continue;
 
             comp.NextCheck = time + comp.TimeBetweenChecks;
+
+            // synthetic bodies don't metabolize, so the craving could never be met (BUG-1500)
+            if (HasComp<SynthComponent>(uid))
+            {
+                _alerts.ClearAlert(uid, comp.CravingAlert);
+                RemCompDeferred<CMUSubstanceAddictionComponent>(uid);
+                continue;
+            }
+
             var ent = (uid, comp);
 
             if (HasSubstance(ent))

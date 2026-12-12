@@ -54,3 +54,15 @@ rmc-xeno-tracker-target-HiveCore = 虫巢核心
 rmc-xeno-ui-ovi-needed-label = [bold][color=red]女王必须待在它的\n产卵器中，你才能获得点数！[/color][/bold]
 rmc-xeno-ui-evolution-points = 进化点数：{ $points } / { $maxPoints }
 rmc-ui-xeno-strain-confirm = 确认
+# CMU14: pathogen hive tracker tab
+rmc-xeno-tracker-target-Overmind = Overmind
+# CMU14
+rmc-xeno-hive-leader-none = There are no Xenomorph leaders. Overwatch a Xenomorph to make it a leader.
+rmc-xeno-hive-leader-max-promoted = You can't have more than { $max } promoted leaders.
+rmc-xeno-hive-leader-demote-user = You've demoted { $target } from Hive Leader.
+rmc-xeno-hive-leader-demote-target = { $name } has demoted you from Hive Leader. Your leadership rights and abilities have waned.
+rmc-xeno-hive-leader-promote-user = You've selected { $target } as a Hive Leader.
+rmc-xeno-hive-leader-promote-target = { $name } has selected you as a Hive Leader. The other Xenomorphs must listen to you. You will also act as a beacon for the Queen's pheromones.
+rmc-xeno-hive-leader-watch-title = Watch with leader?
+rmc-xeno-hive-leader-watch-confirm = Target
+# CMU14: Removes the useless '/n' linebreak to stop it from cutting the text off at "their". It works functionally like a line break anyways without it.

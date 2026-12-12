@@ -9,7 +9,7 @@
     - id: CMWirecutter
     - id: CMWrench
     - id: CMCrowbar
-    - id: RMCCableCoil30
+    - id: CMUCableThinLVStack
     - id: RMCPowerCellHigh
     - id: CMWelderSmall
     - id: CMMultitool
@@ -17,8 +17,9 @@
 - type: entity
   parent: RMCPouchGeneral
   id: AU14PouchPoliceEquipmentSupportSynth
-  name: 警用装备包
-  description: 一个用于携带警用装备的通用袋。
+  suffix: Synth
+  name: police equipment pouch
+  description: A general-purpose pouch used to carry police equipment.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/soctools.rsi

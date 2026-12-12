@@ -248,6 +248,7 @@
   name: 宪兵长勤务夹克
   description: 一种海军勤务夹克，供海军舰船上的宪兵人员使用。讽刺的是，大多数舰船要求其宪兵部门穿戴全套护甲，导致值班宪兵几乎不穿这种夹克。在那些想莫名其妙闻起来像甜甜圈的人中非常受欢迎。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/cmp.rsi
   - type: Clothing
@@ -260,6 +261,7 @@
   name: 军事看守制服夹克
   description: 一种海军陆战队制服夹克，被采用供海军舰船上的军事看守使用。讽刺的是，大多数舰船要求其宪兵部门穿戴全套护甲，导致值班看守几乎不穿这种夹克。它是整夜盯着一组监视器、任由烟蒂在身边堆积时的首选夹克。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/warden.rsi
   - type: Clothing
@@ -274,6 +276,7 @@
   name: 宪兵勤务夹克
   description: 一种被采用供海军陆战队舰艇上的宪兵人员使用的陆战队勤务夹克。讽刺的是，大多数舰艇要求其宪兵部门使用全套护甲，导致值班宪兵几乎不使用这种夹克。这种变体也提供给普通陆战队员，前提是他们愿意承受这份耻辱。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/mp.rsi
   - type: Clothing
@@ -286,6 +289,7 @@
   name: 后勤军官夹克
   description: UNMC人员穿着的绿色夹克。背面印有联合国旗帜。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/qm.rsi
   - type: Clothing
@@ -296,6 +300,7 @@
   name: mess technician jacket
   description: 闻起来有香草味。象征着声望与权力，虽然有点浮夸。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/chef.rsi
   - type: Clothing
@@ -308,6 +313,7 @@
   name: 辅助支援军官夹克
   description: 一件舒适的背心，适合那些需要长时间盯着成排数字、检查从刀具到鱼雷乃至整艘运输舰等装备的军官。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/aso/jungle.rsi
   - type: Clothing
@@ -328,6 +334,7 @@
   name: 辅助支援官黑色夹克
   description: 由希望在看文书时也显得时尚的辅助支援官穿着的黑色夹克。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/aso/black.rsi
   - type: Clothing
@@ -340,6 +347,7 @@
   name: 辅助支援官白色夹克
   description: 一件白色夹克，供希望在看文件时显得时髦的军官穿着。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/aso/white.rsi
   - type: Clothing
@@ -352,6 +360,7 @@
   name: 辅助支援官黑色外套
   description: 一件非常适合在较冷天气里整理文件的黑色外套。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/aso/black_alt.rsi
   - type: Clothing
@@ -397,6 +406,7 @@
   name: 海军陆战队军官礼服夹克
   description: 联合国海军陆战队指挥官穿着的礼服夹克。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/CO/jacket.rsi
   - type: Clothing
@@ -428,6 +438,7 @@
   name: 棕色飞行员夹克
   description: 一件穿旧的皮质飞行员夹克。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/CO/bomber.rsi
   - type: Clothing
@@ -445,6 +456,7 @@
   name: 红色飞行员夹克
   description: 一件穿旧的皮革飞行员夹克。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/bomber_red.rsi
   - type: Clothing
@@ -559,6 +571,7 @@
   id: CMCoatOfficer
   abstract: true
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/officer.rsi
   - type: Clothing
@@ -726,6 +739,7 @@
   name: 绿色防风夹克
   description: 一件绿色防风夹克。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Windbreakers/windbreaker.rsi
     layers:
@@ -823,6 +837,7 @@
   name: 深蓝色破旧派克大衣
   description: 一件破旧的蓝色派克大衣，已经风光不再了……
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/hobocoat_blue.rsi
   - type: Clothing
@@ -833,6 +848,7 @@
   name: 深绿色破旧派克大衣
   description: 一件破旧的深绿色派克大衣，早已风光不再……
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/hobocoat_green.rsi
   - type: Clothing
@@ -843,6 +859,7 @@
   name: 深棕色破旧涤纶夹克
   description: 一件破旧的棕色涤纶夹克，已经风光不再……
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/hobocoat_brown.rsi
   - type: Clothing
@@ -853,6 +870,7 @@
   name: 深蓝色破旧涤纶夹克
   description: 一件破旧的蓝色涤纶夹克，已不复往日光彩……
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/hobocoat_dark_blue.rsi
   - type: Clothing
@@ -863,6 +881,7 @@
   name: 深红色破旧涤纶夹克
   description: 一件破旧的蓝色涤纶夹克，已经风光不再……
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/hobocoat_red.rsi
   - type: Clothing
@@ -916,6 +935,7 @@
   name: 棕色WEYA外套
   description: 一件长而结实的外套，背面印有公司标志。在讲究实用而非外观的殖民地上很受欢迎。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/ChancesClaim/brown_iconcoat.rsi
   - type: Clothing
@@ -926,6 +946,7 @@
   name: WEYA雨衣
   description: 一件亮黄色的雨衣，上面带有公司标志。确实很俗艳，但挡雨效果很好。通常分发给降雨频繁的边境殖民地。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/ChancesClaim/yellow_raincoat.rsi
   - type: Clothing
@@ -936,6 +957,7 @@
   name: 雪地服
   description: 一件标准雪地服。可以保护穿戴者抵御极寒。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Snowsuits/normal.rsi
   - type: Clothing
@@ -976,6 +998,7 @@
   name: CMB副警长派克大衣
   description: 一套为 CMB 的需求量身定制的雪地服。它能保护穿着者免受极寒侵袭。背面刻有醒目的“DEPUTY”字样，在外环代表着正义、权威与保护。
   components:
+  - type: CMUConcealsHolsters # CMU14
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Snowsuits/cmb.rsi
   - type: Clothing

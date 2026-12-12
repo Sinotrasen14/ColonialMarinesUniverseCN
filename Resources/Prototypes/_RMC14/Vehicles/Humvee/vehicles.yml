@@ -1,15 +1,17 @@
 - type: entity
   id: VehicleHumveeBase # CMU14
   abstract: true
-  name: 悍马
-  description: 一款为巡逻和支援任务配备的快速装甲多用途车辆。
+  name: humvee
+  description: A fast armored utility vehicle outfitted for patrols and support.
   components:
   - type: RMCNightVisionVisible # CMU14
     priority: -2
+  - type: CMUVehicleBlastPenetration # CMU14: heavy ordnance replicates inside the cabin; grenades can't breach the armour.
   - type: Vehicle
     movementKind: Grid
     transferDamage: false
   - type: VehicleOperatorDamage
+  - type: CMUVehiclePermanentWreck
   - type: Clickable
   - type: RMCIgnoreGhostInteractionLimits
   - type: RequireProjectileTarget
@@ -72,7 +74,8 @@
   - type: Fixtures
     fixtures:
       world:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: -0.65,-1.2,0.65,1.2
         density: 1000
         mask:
@@ -83,7 +86,8 @@
         layer:
         - LargeMobLayer
       mob:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: -0.65,-1.2,0.65,1.2
         density: 1000
         mask:
@@ -97,24 +101,24 @@
     drawdepth: Mobs
     sprite: _RMC14/Structures/Vehicles/humvee.rsi
     layers:
-    - map: [base]
+    - map: [ base ]
       state: humvee_base
-    - map: [damaged_frame]
+    - map: [ damaged_frame ]
       state: damaged_frame
       visible: false
-    - map: [primary]
+    - map: [ primary ]
       state: PRIMARY
       visible: false
-    - map: [secondary]
+    - map: [ secondary ]
       state: SECONDARY
       visible: false
-    - map: [support]
+    - map: [ support ]
       state: ATTACH
       visible: false
-    - map: [support-2]
+    - map: [ support-2 ]
       state: ATTACH
       visible: false
-    - map: [rmc-wheels]
+    - map: [ rmc-wheels ]
       state: wheels_1
   - type: SpriteMovement
     movementLayers:
@@ -214,26 +218,30 @@
 - type: entity
   parent: VehicleHumveeBase
   id: VehicleHumvee
+  # cmu edit start: lore name, from the vehicle vendor entry; wording adapted from the M540-B prop
+  name: M2420 JTMV Armed
+  description: An M2420 Joint Tactical Mobility Vehicle. A lightly armored utility vehicle mounting a weapons turret for patrols and fire support.
+  # cmu edit end
   components:
   - type: HardpointState
   - type: ContainerContainer
     containers:
       wheel-1: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       turret: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       roof: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       front: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: VehicleWheelSlots
     slots:
     - wheel-1
@@ -251,6 +259,12 @@
         whitelist:
           components:
           - HardpointItem
+      wheel-1:
+        startingItem: VehicleHumveeWheel
+        disableEject: true
+        whitelist:
+          components:
+          - VehicleWheelItem
   - type: Damageable
     damageModifierSet: VehicleFrameHumvee
   - type: Injurable
@@ -259,26 +273,29 @@
     maxIntegrity: 1000
     bypassEntryOnZero: true
     integrity: 1000
+
 - type: entity
   parent: VehicleHumveeBase
   id: VehicleHumveeMedical # CMU14
-  name: 悍马（医疗）
-  description: 一辆配置为医疗用途、用于野战检伤分类的悍马。
+  # cmu edit start: lore name, from the vehicle vendor entry; wording adapted from the M540-B prop
+  name: M2421 JTMV Ambulance
+  description: An M2421 JTMV Ambulance. A lightly armored medical evacuation vehicle outfitted for field triage.
+  # cmu edit end
   components:
   - type: ContainerContainer
     containers:
       roof: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       front: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       wheel-1: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: HardpointState
   - type: VehicleWheelSlots
     slots:
@@ -298,18 +315,18 @@
   - type: Sprite
     sprite: _RMC14/Structures/Vehicles/humvee_medical.rsi
     layers:
-    - map: [base]
+    - map: [ base ]
       state: humvee_base
-    - map: [damaged_frame]
+    - map: [ damaged_frame ]
       state: damaged_frame
       visible: false
-    - map: [support]
+    - map: [ support ]
       state: ATTACH
       visible: false
-    - map: [support-2]
+    - map: [ support-2 ]
       state: ATTACH
       visible: false
-    - map: [rmc-wheels]
+    - map: [ rmc-wheels ]
       state: wheels_1
   - type: HardpointSlots
     vehicleFamily: Humvee
@@ -356,23 +373,25 @@
 - type: entity
   parent: VehicleHumveeBase
   id: VehicleHumveeTransport
-  name: 悍马（运输型）
-  description: 一辆用于运送乘客的运输型悍马。
+  # cmu edit start: lore name, from the vehicle vendor entry; wording adapted from the M540-B prop
+  name: M2422 JTMV Transport
+  description: An M2422 JTMV Transport. A lightly armored personnel vehicle configured for moving troops.
+  # cmu edit end
   components:
   - type: ContainerContainer
     containers:
       roof: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       front: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       wheel-1: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: HardpointState
   - type: VehicleWheelSlots
     slots:
@@ -392,18 +411,18 @@
   - type: Sprite
     sprite: _RMC14/Structures/Vehicles/humvee_transport.rsi
     layers:
-    - map: [base]
+    - map: [ base ]
       state: humvee_base
-    - map: [damaged_frame]
+    - map: [ damaged_frame ]
       state: damaged_frame
       visible: false
-    - map: [support]
+    - map: [ support ]
       state: ATTACH
       visible: false
-    - map: [support-2]
+    - map: [ support-2 ]
       state: ATTACH
       visible: false
-    - map: [rmc-wheels]
+    - map: [ rmc-wheels ]
       state: wheels_1
   - type: HardpointSlots
     vehicleFamily: Humvee
@@ -450,28 +469,30 @@
 - type: entity
   parent: VehicleHumveeBase
   id: VehicleHumveeARC
-  name: 悍马（ARC）
-  description: 配置为ARC内饰布局的悍马。
+  # cmu edit start: lore name and description from the RMCPropTyrargoVehicleHumvee prop
+  name: M540-B Armored Recon Carrier
+  description: An M540-B Armored Recon Carrier. A lightly armored reconnaissance and intelligence vehicle.
+  # cmu edit end
   components:
   - type: HardpointState
   - type: ContainerContainer
     containers:
       wheel-1: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       turret: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       roof: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
       front: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: VehicleWheelSlots
     slots:
     - wheel-1
@@ -489,6 +510,12 @@
         whitelist:
           components:
           - HardpointItem
+      wheel-1:
+        startingItem: RMCAPCWheel
+        disableEject: true
+        whitelist:
+          components:
+          - VehicleWheelItem
   - type: Damageable
     damageModifierSet: VehicleFrameARC
   - type: Injurable

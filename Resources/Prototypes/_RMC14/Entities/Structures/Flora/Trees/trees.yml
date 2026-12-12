@@ -1,9 +1,11 @@
 - type: entity
   id: RMCBaseTree
-  description: 是的，这是一棵树。
+  description: Yep, it's a tree.
   abstract: true
   components:
   - type: ResinClearable # CMU14
+  - type: TreeTappable # CMU14
+  - type: TreeFellable # CMU14: an axe knocks firewood off it
   - type: SpriteFade
   - type: Clickable
   - type: OreVein
@@ -25,7 +27,8 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.35,-0.4,0.35,0.4"
         density: 1000
         layer:
@@ -45,12 +48,20 @@
           variation: 0.05
   - type: Destructible
     thresholds:
-    - trigger: !type:DamageTrigger
+    - trigger:
+        !type:DamageTrigger
         damage: 1250
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger: !type:DamageTrigger
+        # CMU14: the fibers of the bark and of the branches (the first threshold is the one that is run: it destroys the tree).
+        - !type:SpawnEntitiesBehavior
+          spawn:
+            RUMCPlantFiber1:
+              min: 5
+              max: 6
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
         damage: 1250
       behaviors:
       - !type:PlaySoundBehavior
@@ -60,7 +71,7 @@
             volume: 5
             variation: 0.05
       - !type:DoActsBehavior
-        acts: ["Destruction"]
+        acts: [ "Destruction" ]
   - type: RMCMesonsNonviewable
 
   - type: VehicleSmashable
@@ -79,19 +90,22 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.1,-0.3,0.1,0.3"
         density: 4000
         layer:
         - WallLayer
   - type: Destructible
     thresholds:
-    - trigger: !type:DamageTrigger
+    - trigger:
+        !type:DamageTrigger
         damage: 4500
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger: !type:DamageTrigger
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
         damage: 50
       behaviors:
       - !type:PlaySoundBehavior
@@ -105,14 +119,20 @@
           RMCStump1:
             min: 1
             max: 1
+          # CMU14: the fibers of the bark and of the branches
+          RUMCPlantFiber1:
+            min: 5
+            max: 6
         offset: 0
       - !type:DoActsBehavior
-        acts: ["Destruction"]
+        acts: [ "Destruction" ]
 - type: ore
   id: OreWood
-  oreEntity: Log
+  # CMU14: oreEntity: Log
+  oreEntity: RUMCWoodLog # CMU14: a heavy log, not the tower-cap one
   minOreYield: 1
-  maxOreYield: 6
+  # CMU14: maxOreYield: 6
+  maxOreYield: 3 # CMU14: a heavy log is worth more than a tower-cap one
 
 - type: entity
   parent: RMCBaseTree
@@ -125,7 +145,8 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.18,-0.35,0.18,0.35"
         density: 2000
         layer:
@@ -142,19 +163,22 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.1,-0.35,0.1,0.35"
         density: 3500
         layer:
         - WallLayer
   - type: Destructible
     thresholds:
-    - trigger: !type:DamageTrigger
+    - trigger:
+        !type:DamageTrigger
         damage: 400
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger: !type:DamageTrigger
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
         damage: 50
       behaviors:
       - !type:PlaySoundBehavior
@@ -168,16 +192,20 @@
           RMCStump2:
             min: 1
             max: 1
+          # CMU14: the fibers of the bark and of the branches
+          RUMCPlantFiber1:
+            min: 5
+            max: 6
         offset: 0
       - !type:DoActsBehavior
-        acts: ["Destruction"]
+        acts: [ "Destruction" ]
 
 - type: entity
   parent: RMCBaseTree
   id: RMCBaseTreeAlien
   abstract: true
-  name: 奇怪的树
-  description: 某种奇异的异星树木。它渗出病态的黄色树液。
+  name: strange tree
+  description: Some kind of bizarre alien tree. It oozes with a sickly yellow sap.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Flora/flora_treealien.rsi
@@ -185,19 +213,22 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.1,-0.3,0.1,0.3"
         density: 4000
         layer:
         - WallLayer
   - type: Destructible
     thresholds:
-    - trigger: !type:DamageTrigger
+    - trigger:
+        !type:DamageTrigger
         damage: 400
       behaviors:
-      - !type:DoActsBehavior
-        acts: ["Destruction"]
-    - trigger: !type:DamageTrigger
+        - !type:DoActsBehavior
+          acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
         damage: 50
       behaviors:
       - !type:PlaySoundBehavior
@@ -211,9 +242,13 @@
           RMCStump3:
             min: 1
             max: 1
+          # CMU14: the fibers of the bark and of the branches
+          RUMCPlantFiber1:
+            min: 5
+            max: 6
         offset: 0
       - !type:DoActsBehavior
-        acts: ["Destruction"]
+        acts: [ "Destruction" ]
 
 - type: entity
   parent: RMCBaseTree
@@ -228,7 +263,8 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.15,-1.15,0.35,-0.3"
         density: 1000
         layer:
@@ -238,7 +274,7 @@
   parent: RMCBaseTree
   id: RMCFloraTree01
   suffix: RMCFloraTree01
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: tree01
@@ -247,7 +283,7 @@
   parent: RMCBaseTree
   id: RMCFloraTree02
   suffix: RMCFloraTree02
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: tree02
@@ -256,7 +292,7 @@
   parent: RMCBaseTree
   id: RMCFloraTree03
   suffix: RMCFloraTree03
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: tree03
@@ -265,7 +301,7 @@
   parent: RMCBaseTree
   id: RMCFloraTree04
   suffix: RMCFloraTree04
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: tree04
@@ -274,7 +310,7 @@
   parent: RMCBaseTree
   id: RMCFloraTree05
   suffix: RMCFloraTree05
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: tree05
@@ -283,7 +319,7 @@
   parent: RMCBaseTree
   id: RMCFloraTree06
   suffix: RMCFloraTree06
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: tree06
@@ -292,7 +328,7 @@
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow01
   suffix: RMCFloraTreeSnow01
-  name: 雪树
+  name: snowy tree
   components:
   - type: Sprite
     state: treesnow01
@@ -301,7 +337,7 @@
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow02
   suffix: RMCFloraTreeSnow02
-  name: 雪树
+  name: snowy tree
   components:
   - type: Sprite
     state: treesnow02
@@ -310,7 +346,7 @@
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow03
   suffix: RMCFloraTreeSnow03
-  name: 雪树
+  name: snowy tree
   components:
   - type: Sprite
     state: treesnow03
@@ -319,7 +355,7 @@
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow04
   suffix: RMCFloraTreeSnow04
-  name: 雪树
+  name: snowy tree
   components:
   - type: Sprite
     state: treesnow04
@@ -328,7 +364,7 @@
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow05
   suffix: RMCFloraTreeSnow05
-  name: 雪树
+  name: snowy tree
   components:
   - type: Sprite
     state: treesnow05
@@ -337,7 +373,7 @@
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeSnow06
   suffix: RMCFloraTreeSnow06
-  name: 雪树
+  name: snowy tree
   components:
   - type: Sprite
     state: treesnow06
@@ -346,7 +382,7 @@
   parent: RMCBaseTreeSnow
   id: RMCFloraTreeStump
   suffix: RMCFloraTreeStump
-  name: 树桩
+  name: tree stump
   components:
   - type: Sprite
     state: treestump
@@ -355,7 +391,7 @@
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge01
   suffix: RMCFloraTreeLarge01
-  name: 大树
+  name: large tree
   components:
   - type: Sprite
     state: treelarge01
@@ -364,7 +400,7 @@
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge02
   suffix: RMCFloraTreeLarge02
-  name: 大树
+  name: large tree
   components:
   - type: Sprite
     state: treelarge02
@@ -373,7 +409,7 @@
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge03
   suffix: RMCFloraTreeLarge03
-  name: 大树
+  name: large tree
   components:
   - type: Sprite
     state: treelarge03
@@ -382,7 +418,7 @@
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge04
   suffix: RMCFloraTreeLarge04
-  name: 大树
+  name: large tree
   components:
   - type: Sprite
     state: treelarge04
@@ -391,7 +427,7 @@
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge05
   suffix: RMCFloraTreeLarge05
-  name: 大树
+  name: large tree
   components:
   - type: Sprite
     state: treelarge05
@@ -400,7 +436,7 @@
   parent: RMCBaseTreeLarge
   id: RMCFloraTreeLarge06
   suffix: RMCFloraTreeLarge06
-  name: 大树
+  name: large tree
   components:
   - type: Sprite
     state: treelarge06
@@ -409,7 +445,7 @@
   parent: RMCBaseTreeConifer
   id: RMCFloraTreeConifer01
   suffix: RMCFloraTreeConifer01
-  name: 覆雪的针叶树
+  name: snowy conifer
   components:
   - type: Sprite
     state: treeconifer01
@@ -418,7 +454,7 @@
   parent: RMCBaseTreeConifer
   id: RMCFloraTreeConifer02
   suffix: RMCFloraTreeConifer02
-  name: 覆雪的针叶树
+  name: snowy conifer
   components:
   - type: Sprite
     state: treeconifer02
@@ -427,7 +463,7 @@
   parent: RMCBaseTreeConifer
   id: RMCFloraTreeConifer03
   suffix: RMCFloraTreeConifer03
-  name: 覆雪针叶树
+  name: snowy conifer
   components:
   - type: Sprite
     state: treeconifer03
@@ -436,7 +472,7 @@
   parent: RMCBaseTreeConifer
   id: RMCFloraTreeStumpConifer
   suffix: RMCFloraTreeStumpConifer
-  name: 树桩
+  name: tree stump
   components:
   - type: Sprite
     state: treestumpconifer
@@ -453,7 +489,7 @@
   parent: RMCBaseTreeTyrargo
   id: RMCFloraTreeTyrargo01
   suffix: RMCFloraTreeTyrargo01
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: treetyrargo01
@@ -462,7 +498,7 @@
   parent: RMCBaseTreeTyrargo
   id: RMCFloraTreeTyrargo02
   suffix: RMCFloraTreeTyrargo02
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: treetyrargo02
@@ -471,7 +507,7 @@
   parent: RMCBaseTreeTyrargo
   id: RMCFloraTreeTyrargo03
   suffix: RMCFloraTreeTyrargo03
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: treetyrargo03
@@ -480,7 +516,7 @@
   parent: RMCBaseTreeTyrargo
   id: RMCFloraTreeTyrargoBald01
   suffix: RMCFloraTreeTyrargoBald01
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: treetyrargo_bald01
@@ -489,7 +525,7 @@
   parent: RMCBaseTreeTyrargo
   id: RMCFloraTreeTyrargoDead01
   suffix: RMCFloraTreeTyrargoDead01
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: treetyrargo_dead01
@@ -498,7 +534,7 @@
   parent: RMCBaseTreeTyrargo
   id: RMCFloraTreeTyrargoDead02
   suffix: RMCFloraTreeTyrargoDead02
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: treetyrargo_dead02
@@ -507,7 +543,7 @@
   parent: RMCBaseTreeTyrargo
   id: RMCFloraTreeTyrargoDead03
   suffix: RMCFloraTreeTyrargoDead03
-  name: 树
+  name: tree
   components:
   - type: Sprite
     state: treetyrargo_dead03
@@ -516,7 +552,7 @@
   parent: RMCBaseTreeSnow
   id: RMCFloraTyrargoDeadTree01
   suffix: RMCFloraTyrargoDeadTree01
-  name: 枯树
+  name: dead tree
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Flora/Trees/flora_trees_tyrargodead.rsi
@@ -558,7 +594,7 @@
   parent: RMCFloraTyrargoDeadTree01
   id: RMCFloraTyrargoTreeStump01
   suffix: RMCFloraTyrargoTreeStump01
-  name: 树桩
+  name: tree stump
   components:
   - type: Sprite
     state: tyrargo_treestump01

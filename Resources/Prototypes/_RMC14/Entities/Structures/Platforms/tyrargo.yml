@@ -19,6 +19,9 @@
   suffix: Tyrargo
   description: 一块坚实、荒凉的岩石。看起来你可以费些力气爬上去。它已被摧毁。
   components:
+  # CMU14: fallback for wreckage placed directly on a map.
+  - type: RMCRepairableReplace
+    prototype: RMCPlatformTyrargoRock
   - type: Sprite
     state: tyrargo_rock_platform_broken
   - type: Construction
