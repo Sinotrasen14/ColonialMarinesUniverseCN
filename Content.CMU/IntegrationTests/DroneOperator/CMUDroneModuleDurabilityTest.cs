@@ -65,7 +65,7 @@ public sealed class CMUDroneModuleDurabilityTest : GameTest
 
             var hit = new DamageSpecifier();
             hit.DamageDict["Blunt"] = 20;
-            var applied = Server.System<DamageableSystem>().TryChangeDamage(drone, hit, ignoreResistances: true);
+            var applied = Server.System<DamageableSystem>().TryChangeDamage(drone, hit);
             Assert.That(applied, Is.Not.Null);
             Assert.That(applied!.GetTotal(), Is.EqualTo(FixedPoint2.New(16)));
 
@@ -86,7 +86,7 @@ public sealed class CMUDroneModuleDurabilityTest : GameTest
 
             var hit = new DamageSpecifier();
             hit.DamageDict["Blunt"] = 20;
-            var applied = Server.System<DamageableSystem>().TryChangeDamage(drone, hit, ignoreResistances: true);
+            var applied = Server.System<DamageableSystem>().TryChangeDamage(drone, hit);
             Assert.That(applied, Is.Not.Null);
             Assert.That(applied!.GetTotal(), Is.EqualTo(FixedPoint2.New(20)));
         });
