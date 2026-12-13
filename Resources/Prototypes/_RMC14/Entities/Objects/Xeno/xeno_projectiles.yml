@@ -65,6 +65,18 @@
 
 - type: entity
   parent: XenoSpitProjectile
+  id: XenoSpitProjectileSpitter
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 22
+  - type: ProjectileMaxRange
+    max: 8
+
+- type: entity
+  parent: XenoSpitProjectile
   id: XenoChargedSpitProjectile
   categories: [ HideSpawnMenu ]
   components:
