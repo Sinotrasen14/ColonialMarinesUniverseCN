@@ -27,8 +27,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      450: Critical
-      550: Dead
+      475: Critical
+      575: Dead
   - type: Xeno
     role: CMXenoBull
     actionIds:
@@ -65,8 +65,8 @@
         volume: -2
   - type: CMUXenoBullCharge
   - type: CMArmor
-    xenoArmor: 15
-    frontalArmor: 15
+    xenoArmor: 17
+    frontalArmor: 17
     explosionArmor: 40
   - type: XenoClaws
     clawType: Sharp
