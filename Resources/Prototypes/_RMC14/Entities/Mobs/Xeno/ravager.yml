@@ -182,21 +182,22 @@
     leapSound: /Audio/_RMC14/Xeno/alien_pounce.ogg
     destroyObjects: true
   - type: XenoEmpower
+    cooldownDuration: 16
     damageIncreasePer:
       types:
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.7
+        Blunt: 0.77
+        Slash: 0.77
+        Piercing: 0.77
     damageTailIncreasePer:
       types:
-        Blunt: 0.85
-        Slash: 0.85
-        Piercing: 0.85
+        Blunt: 0.94
+        Slash: 0.94
+        Piercing: 0.94
     leapDamage:
       types:
-        Blunt: 16
-        Slash: 16
-        Piercing: 16
+        Blunt: 17.5
+        Slash: 17.5
+        Piercing: 17.5
   - type: VehicleDamageMultiplier
     multiplier: 4
   - type: XenoScissorCut
@@ -207,7 +208,7 @@
     damage:
       types:
         # Slash: 75 # CMU14 previous damage
-        Slash: 65 # CMU14
+        Slash: 71.5 # CMU14
   - type: PlasmaFrenzy
   - type: XenoEvolution
     strains:
