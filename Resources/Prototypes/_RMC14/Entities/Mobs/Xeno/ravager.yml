@@ -268,13 +268,13 @@
   - type: XenoEviscerate
     damageAtRageLevels:
     - types:
-        Blunt: 1.7
-        Slash: 1.7
-        Piercing: 1.7
+        Blunt: 2
+        Slash: 2
+        Piercing: 2
     - types:
-        Blunt: 3.4
-        Slash: 3.4
-        Piercing: 3.4
+        Blunt: 4
+        Slash: 4
+        Piercing: 4
     - types:
         Blunt: 9
         Slash: 9
@@ -371,24 +371,24 @@
     attackRate: 0.9
     damage:
       types:
-        Blunt: 12.5
-        Slash: 12.5
-        Piercing: 12.5
+        Blunt: 13
+        Slash: 13
+        Piercing: 13
   - type: XenoTailStab
     tailDamage:
       types:
-        Blunt: 16.5
-        Slash: 16.5
-        Piercing: 16.5
+        Blunt: 17
+        Slash: 17
+        Piercing: 17
   - type: XenoClaws
     clawType: VerySharp
   - type: XenoSpikeShield
     shieldDuration: 3
     spikeDamage:
       types:
-        Blunt: 6.5
-        Slash: 6.5
-        Piercing: 6.5
+        Blunt: 7
+        Slash: 7
+        Piercing: 7
   - type: XenoSpikeShed
     shardDamage:
       types:
