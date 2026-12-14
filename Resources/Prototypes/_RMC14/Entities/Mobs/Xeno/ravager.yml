@@ -382,12 +382,14 @@
   - type: XenoClaws
     clawType: VerySharp
   - type: XenoSpikeShield
+    shieldDuration: 3
     spikeDamage:
       types:
         Blunt: 6.2
         Slash: 6.2
         Piercing: 6.2
   - type: XenoSpikeShed
+    shardLockDuration: 31
     shardDamage:
       types:
         Blunt: 7
