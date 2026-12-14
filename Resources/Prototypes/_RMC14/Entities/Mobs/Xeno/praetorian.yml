@@ -292,7 +292,7 @@
     description: rmc-xeno-dancer-description
     popup: rmc-xeno-dancer-popup
   - type: CMArmor
-    xenoArmor: 20
+    xenoArmor: 25
   - type: XenoClaws
     clawType: Sharp
   - type: XenoFinesse
@@ -301,9 +301,9 @@
   - type: XenoImpale
     damage:
       types:
-        Blunt: 20
-        Slash: 20
-        Piercing: 20
+        Blunt: 21
+        Slash: 21
+        Piercing: 23
   - type: XenoTailTrip
     # CMU14 cmss13 pred slow timing
     yautjaSlow:
