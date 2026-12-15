@@ -41,8 +41,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      550: Critical
-      650: Dead
+      500: Critical
+      600: Dead
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -242,8 +242,8 @@
     message: cm-xeno-death-queen
     color: "#921992"
   - type: XenoMaturing
-    critThreshold: 1350
-    deadThreshold: 1500
+    critThreshold: 1200
+    deadThreshold: 1300
     addComponents:
     - type: XenoScreech
     - type: XenoQueenSpit

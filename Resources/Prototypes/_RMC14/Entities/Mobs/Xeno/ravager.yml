@@ -43,8 +43,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      670: Critical
-      770: Dead
+      650: Critical
+      750: Dead
   - type: Xeno
     role: CMXenoRavager
     actionIds:
@@ -97,15 +97,15 @@
     attackRate: 1.05
     damage:
       types:
-        Blunt: 16
-        Slash: 16
-        Piercing: 16
+        Blunt: 15.5 # CMU14
+        Slash: 15.5 # CMU14
+        Piercing: 15.5 # CMU14
   - type: XenoTailStab
     tailDamage:
       types:
-        Blunt: 19
-        Slash: 19
-        Piercing: 19
+        Blunt: 18.5 # CMU14
+        Slash: 18.5 # CMU14
+        Piercing: 18.5 # CMU14
   - type: Tackle
     max: 5
     chance: 0.35
@@ -185,19 +185,19 @@
     cooldownDuration: 16
     damageIncreasePer:
       types:
-        Blunt: 0.77
-        Slash: 0.77
-        Piercing: 0.77
+        Blunt: 0.72 # CMU14
+        Slash: 0.72 # CMU14
+        Piercing: 0.72 # CMU14
     damageTailIncreasePer:
       types:
-        Blunt: 0.94
-        Slash: 0.94
-        Piercing: 0.94
+        Blunt: 0.87 # CMU14
+        Slash: 0.87 # CMU14
+        Piercing: 0.87 # CMU14
     leapDamage:
       types:
-        Blunt: 18
-        Slash: 18
-        Piercing: 18
+        Blunt: 17 # CMU14
+        Slash: 17 # CMU14
+        Piercing: 17 # CMU14
   - type: VehicleDamageMultiplier
     multiplier: 4
   - type: XenoScissorCut
@@ -208,7 +208,7 @@
     damage:
       types:
         # Slash: 75 # CMU14 previous damage
-        Slash: 71.5 # CMU14
+        Slash: 65 # CMU14
   - type: PlasmaFrenzy
   - type: XenoEvolution
     strains:
@@ -237,8 +237,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      610: Critical
-      710: Dead
+      590: Critical
+      690: Dead
   - type: CMArmor
     xenoArmor: 30
     explosionArmor: 80
@@ -292,8 +292,8 @@
   - type: XenoFling # TODO RMC14 target head
     range: 2
     enragedRange: 1
-    healAmount: 105 # CMU14 modified
-    enragedHealAmount: 138 # CMU14 modified
+    healAmount: 100 # CMU14 modified
+    enragedHealAmount: 130 # CMU14 modified
     enragedHealThreshold: 3 # CMU14
     paralyzeTime: 0
     slowTime: 0
@@ -301,9 +301,9 @@
     throwSpeed: 12
     damage:
       types:
-        Blunt: 7
-        Slash: 7
-        Piercing: 7
+        Blunt: 6.7 # CMU14
+        Slash: 6.7 # CMU14
+        Piercing: 6.7 # CMU14
   - type: XenoHidden
   - type: RMCActionOrder
     id: RMCXenoRavagerBerserker
@@ -331,8 +331,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      670: Critical
-      770: Dead
+      650: Critical
+      750: Dead
   - type: CMArmor
     xenoArmor: 35
     explosionArmor: 100
