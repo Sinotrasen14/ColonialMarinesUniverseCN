@@ -275,7 +275,7 @@ public sealed partial class HiveBoonSystem : EntitySystem
     {
         using (args.PushGroup(nameof(HivePylonComponent)))
         {
-            var msg = $"[color=cyan]This will grant the hive 1 royal resin every {(int)_royalResinEvery.TotalMinutes} minutes, allowing the Queen to obtain buffs![/color]";
+            var msg = $"[color=cyan]This will grant the hive {CMUPylonResinGain} royal resin every {(int)_royalResinEvery.TotalMinutes} minutes, allowing the Queen to obtain buffs![/color]";
             args.PushMarkup(msg);
         }
     }
@@ -568,10 +568,10 @@ public sealed partial class HiveBoonSystem : EntitySystem
             return;
 
         var boons = EnsureBoons(hive);
-        if (boons.Comp.RoyalResin < boonComp.Cost)
+        if (boons.Comp.RoyalResin < CMUBoonCost(boonComp)) // CMU14
         {
             var msg = Loc.GetString("rmc-boon-not-enough-royal-resin",
-                ("cost", boonComp.Cost),
+                ("cost", CMUBoonCost(boonComp)), // CMU14
                 ("current", boons.Comp.RoyalResin));
             _popup.PopupCursor(msg, manage, PopupType.MediumCaution);
             return;
@@ -671,7 +671,7 @@ public sealed partial class HiveBoonSystem : EntitySystem
             return;
 
         boons.Comp.UsedAt[boonProto.ID] = time;
-        boons.Comp.RoyalResin = Math.Max(0, boons.Comp.RoyalResin - boonComp.Cost);
+        boons.Comp.RoyalResin = Math.Max(0, boons.Comp.RoyalResin - CMUBoonCost(boonComp)); // CMU14
 
         var boonEnt = Spawn(boonProto.ID, MapCoordinates.Nullspace);
         _hive.SetSameHive(manage.Owner, boonEnt);
@@ -746,8 +746,7 @@ public sealed partial class HiveBoonSystem : EntitySystem
                 if (_hive.GetHive(uid) is not { } hive)
                     continue;
 
-                var boons = EnsureBoons(hive);
-                boons.Comp.RoyalResin = Math.Clamp(boons.Comp.RoyalResin + 1, 0, boons.Comp.RoyalResinMax);
+                CMUAddRoyalResin(hive, CMUPylonResinGainFor(hive)); // CMU14: resin is counted in hundredths
             }
         }
         catch (Exception e)

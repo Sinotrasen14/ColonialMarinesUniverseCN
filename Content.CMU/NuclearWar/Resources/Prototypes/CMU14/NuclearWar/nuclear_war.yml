@@ -1,0 +1,182 @@
+- type: gamePreset
+  id: NuclearWar
+  alias: [nuclearwar, nw]
+  name: cmu-nw-title
+  description: cmu-nw-description
+  showInVote: true
+  allowDiggingDown: false
+  requiresGovforVote: true
+  dropshipFabricatorStartingPoints: 12000
+  supportedPlanets:
+  - CMUPlanetSolarisRidge
+  - CMUPlanetHybrisaProsperaSmall
+  rules:
+  - PlatoonSpawn
+  - RemoveAllJobs
+  - AddGovfor
+  - AddGovforAuxiliaryStaffDistress
+  - CMUNuclearWarRule
+
+- type: entity
+  id: CMUNuclearWarRule
+  parent: BaseGameRule
+  components:
+  # Keep voting without the standard AuVoteRule's population-dependent bioscan.
+  - type: AuVoteRule
+  - type: CMUNuclearWarRule
+
+- type: entity
+  id: CMUNuclearStation
+  abstract: true
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: TacticalMapTracked
+  - type: TacticalMapAlwaysVisible
+    visibleToXenos: true
+  - type: CMUNuclearMarker
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+  - type: UserInterface
+    interfaces:
+      enum.CMUNuclearUi.Bomb:
+        type: CMUNuclearBombBui
+      enum.CMUNuclearUi.Printer:
+        type: CMUNuclearPrinterBui
+
+- type: entity
+  parent: CMUNuclearStation
+  id: CMUNuclearTarget
+  name: 核弹
+  description: 异形以外的任何人都可空手打开控制面板：插入红、绿、蓝三张磁盘后可解除固定并拖到目标位置，重新固定、关闭保险后启动十分钟倒计时。异形可空手持续干扰 5 秒拆除核弹，停止倒计时。
+  components:
+  - type: CMUNuclearTarget
+  # Static while anchored. Unanchoring makes the body dynamic so it can be pulled into position.
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.45
+        density: 255
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+  - type: Pullable
+  - type: TileFrictionModifier
+    modifier: 0.4
+  - type: Sprite
+    sprite: Objects/Devices/nuke.rsi
+    layers:
+    - state: nuclearbomb_base
+    - state: nuclearbomb_deployed_unlit
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+      state: nuke_off
+
+# Disk generators run off the area's equipment power, like TGMC's. Power loss stops the running segment.
+- type: entity
+  parent: CMUNuclearStation
+  id: CMUNuclearPrinterBase
+  abstract: true
+  components:
+  - type: ApcPowerReceiver
+    powerLoad: 300
+    needsPower: true
+  - type: RMCPowerReceiver
+    idleLoad: 300
+    activeLoad: 300
+    channel: Equipment
+
+- type: entity
+  parent: CMUNuclearPrinterBase
+  id: CMUNuclearPrinterRed
+  name: 红色磁盘打印机
+  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。政府军通过终端界面继续运行程序并打印磁盘。异形可打断当前阶段。
+  components:
+  - type: CMUNuclearPrinter
+    channel: Red
+  - type: CMUNuclearMarker
+    tint: "#FF6868"
+  - type: Sprite
+    sprite: _RMC14/Structures/hybrisa_computer_props.rsi
+    state: mapping_comp
+    color: "#FF6868"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+      state: red_disk_off
+
+- type: entity
+  parent: RMCDisk
+  id: CMUNuclearDiskRed
+  name: 红色授权磁盘
+  description: 运送至核弹，在核弹控制面板中插入对应颜色的槽位。
+  components:
+  - type: Sprite
+    state: nucleardisk
+    color: "#FF6868"
+
+- type: entity
+  parent: CMUNuclearPrinterBase
+  id: CMUNuclearPrinterGreen
+  name: 绿色磁盘打印机
+  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。政府军通过终端界面继续运行程序并打印磁盘。异形可打断当前阶段。
+  components:
+  - type: CMUNuclearPrinter
+    channel: Green
+  - type: CMUNuclearMarker
+    tint: "#64FF97"
+  - type: Sprite
+    sprite: _RMC14/Structures/hybrisa_computer_props.rsi
+    state: mapping_comp
+    color: "#64FF97"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+      state: green_disk_off
+
+- type: entity
+  parent: RMCDisk
+  id: CMUNuclearDiskGreen
+  name: 绿色授权磁盘
+  description: 运送至核弹，在核弹控制面板中插入对应颜色的槽位。
+  components:
+  - type: Sprite
+    state: nucleardisk
+    color: "#64FF97"
+
+- type: entity
+  parent: CMUNuclearPrinterBase
+  id: CMUNuclearPrinterBlue
+  name: 蓝色磁盘打印机
+  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。政府军通过终端界面继续运行程序并打印磁盘。异形可打断当前阶段。
+  components:
+  - type: CMUNuclearPrinter
+    channel: Blue
+  - type: CMUNuclearMarker
+    tint: "#64ACFF"
+  - type: Sprite
+    sprite: _RMC14/Structures/hybrisa_computer_props.rsi
+    state: mapping_comp
+    color: "#64ACFF"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+      state: blue_disk_off
+
+- type: entity
+  parent: RMCDisk
+  id: CMUNuclearDiskBlue
+  name: 蓝色授权磁盘
+  description: 运送至核弹，在核弹控制面板中插入对应颜色的槽位。
+  components:
+  - type: Sprite
+    state: nucleardisk
+    color: "#64ACFF"

@@ -1112,6 +1112,8 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
         burstComp.BurstsFromBack = ent.Comp.BurstsFromBack;
         Dirty(ent.Owner, burstComp);
         _appearance.SetData(ent.Owner, BurstVisuals.Visuals, VictimBurstState.Burst);
+        var cmuBurst = new Content.Shared.CMU14.Xenomorphs.Hive.CMULarvaBurstEvent(ent.Owner, ent.Comp.Hive); // CMU14
+        RaiseLocalEvent(ref cmuBurst); // CMU14
 
         if (TryComp(ent.Owner, out MobStateComponent? mobState))
             _mobState.UpdateMobState(ent.Owner, mobState);

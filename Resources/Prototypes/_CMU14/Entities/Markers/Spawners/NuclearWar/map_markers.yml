@@ -1,0 +1,10 @@
+# External map editors index entities under this prototype subtree.
+- type: entity
+  parent: MarkerBase
+  id: CMUNuclearPrinterSpawnPoint
+  name: 核战磁盘打印机生成点
+  description: 在 Solaris Ridge 地表放置至少三个不同位置的标记。核战开局随机选出三处，分别生成红、绿、蓝磁盘打印机。
+  components:
+  - type: CMUNuclearPrinterSpawnPoint
+  - type: Sprite
+    state: blue

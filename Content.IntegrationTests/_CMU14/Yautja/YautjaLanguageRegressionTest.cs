@@ -88,7 +88,7 @@ public sealed class YautjaLanguageRegressionTest
             {
                 LoadConfigAndUserData = false,
                 LoadContentResources = true,
-                MountOptions = new Robust.Shared.MountOptions(dirMounts: ["../../Content.CMU/Resources"], zipMounts: []),
+                MountOptions = new Robust.Shared.MountOptions(dirMounts: ["../../Content.CMU/Resources", "../../Content.CMU/NuclearWar/Resources"], zipMounts: []), // CMU14
             },
             ContentAssemblies =
             [

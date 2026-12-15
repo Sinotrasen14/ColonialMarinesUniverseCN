@@ -209,6 +209,13 @@ public sealed partial class CMURoundStatisticsSystem : EntitySystem
             _ => CMURoundStatisticsWinner.Unknown,
         };
 
+    public void RecordNuclearWar(CMURoundStatisticsWinner winner, string source)
+    {
+        TrySetPendingOutcome(winner, winner == CMURoundStatisticsWinner.Draw
+            ? CMURoundStatisticsOutcome.Stalemate
+            : CMURoundStatisticsOutcome.ObjectiveVictory, source);
+    }
+
     private void TrySetPendingOutcome(PendingRoundOutcome outcome)
     {
         _pendingOutcome ??= outcome;
@@ -575,6 +582,7 @@ public sealed partial class CMURoundStatisticsSystem : EntitySystem
 
         return presetId switch
         {
+            AuRoundSystem.NuclearPreset => CMURoundStatisticsPreset.NuclearWar,
             DistressSignalPreset => CMURoundStatisticsPreset.DistressSignal,
             InsurgencyPreset => CMURoundStatisticsPreset.Insurgency,
             ColonyFallPreset => CMURoundStatisticsPreset.ColonyFall,

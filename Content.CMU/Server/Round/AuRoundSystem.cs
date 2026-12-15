@@ -34,6 +34,8 @@ namespace Content.Server.CMU14.Round
     public sealed partial class AuRoundSystem : EntitySystem
     {
         internal const string DistressSignalPresetId = "DistressSignal";
+        internal const string NuclearPreset = Content.Shared.CMU14.NuclearWar.NuclearRules.Preset;
+        private bool UsesDistressRoster => _selectedPreset?.ID is DistressSignalPresetId or NuclearPreset;
 
         /// <summary>Distress Signal only schedules more than one survivor group above this many players.</summary>
         internal const int DistressSignalMultipleSurvivorGroupsMinPlayers = 100;
@@ -53,6 +55,7 @@ namespace Content.Server.CMU14.Round
         private static readonly HashSet<string> PostRoundstartThreatVotePresets = new(StringComparer.OrdinalIgnoreCase)
         {
             "DistressSignal",
+            NuclearPreset,
             "ColonyFall",
         };
 
@@ -421,9 +424,10 @@ namespace Content.Server.CMU14.Round
         private void PreselectThirdParties()
         {
             if (_state.DistressSignalThirdPartiesLocked &&
-                _selectedPreset?.ID.Equals(DistressSignalPresetId, StringComparison.OrdinalIgnoreCase) == true)
+                UsesDistressRoster)
             {
-                FillLockedDistressSignalThirdPartiesForSelectedThreat();
+                if (_selectedPreset?.ID != NuclearPreset)
+                    FillLockedDistressSignalThirdPartiesForSelectedThreat();
                 _sawmill.Debug(
                     $"[AuRoundSystem] Keeping pre-round Distress Signal third-party selection: selected={
                         _selectedThirdParties.Count}, survivors={_state.DistressSignalSurvivorCount}, fillCompleted={
@@ -755,7 +759,7 @@ namespace Content.Server.CMU14.Round
             if (_state.DistressSignalThirdPartiesLocked && (!revalidate || _state.LockedSurvivorSlots.Count > 0))
                 return true;
 
-            if (_selectedPreset?.ID.Equals(DistressSignalPresetId, StringComparison.OrdinalIgnoreCase) != true ||
+            if (!UsesDistressRoster ||
                 _selectedPlanet == null)
             {
                 return false;
@@ -771,6 +775,8 @@ namespace Content.Server.CMU14.Round
 
             foreach (var threatId in _selectedPlanet.AllowedThreats)
             {
+                if (_selectedPreset?.ID == NuclearPreset && threatId.Id != "XenoThreat")
+                    continue;
                 if (!_prototypeManager.TryIndex(threatId, out ThreatPrototype? threat) ||
                     !ThreatVoteSelection.IsThreatAllowed(
                         threat,
@@ -851,7 +857,10 @@ namespace Content.Server.CMU14.Round
                 out var additionalBodyCount,
                 DistressSignalRandomThirdPartyShare));
 
-            RollRareThirdPartyArrivals(candidates, selected);
+            if (_selectedPreset?.ID != NuclearPreset)
+                RollRareThirdPartyArrivals(candidates, selected);
+            else
+                selected.RemoveAll(party => !party.RoundStart || !party.AnnounceAsSurvivors);
 
             SetSelectedThirdPartiesInSpawnOrder(selected);
             // Lock zero as well: a later ready-up must not turn an announced empty roster into a deployment.
@@ -1446,7 +1455,8 @@ namespace Content.Server.CMU14.Round
 
         public void StartThreatWinConditions(ThreatPrototype threat)
         {
-            StartThreatWinConditions(threat.WinConditions, $"threat '{threat.ID}'");
+            if (_selectedPreset?.ID != NuclearPreset)
+                StartThreatWinConditions(threat.WinConditions, $"threat '{threat.ID}'");
         }
 
         public void StartThreatWinConditions(IReadOnlyList<string> winConditions, string source)

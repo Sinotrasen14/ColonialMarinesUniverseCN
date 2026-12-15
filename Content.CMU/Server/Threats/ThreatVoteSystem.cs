@@ -271,6 +271,8 @@ public sealed partial class ThreatVoteSystem : EntitySystem
 
         foreach (ProtoId<ThreatPrototype> threatId in planet.AllowedThreats)
         {
+            if (presetId == AuRoundSystem.NuclearPreset && threatId.Id != "XenoThreat")
+                continue;
             if (!_prototype.TryIndex(threatId, out ThreatPrototype? threatProto)
                 || !CanVoteForThreat(threatProto)
                 || !ThreatVoteSelection.IsThreatAllowed(threatProto, presetId, govforId, opforId, playerCount)

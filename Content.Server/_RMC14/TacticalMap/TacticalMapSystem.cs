@@ -1519,6 +1519,17 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
         }
         // CMU14 End
 
+        // CMU14: shared mission markers must survive the single-faction routing below.
+        if (TryComp(ent.Owner, out Content.Shared.CMU14.NuclearWar.CMUNuclearMarkerComponent? marker))
+        {
+            var objective = new TacticalMapBlip(indices, icon, marker.Tint, status, null, false);
+            tacticalMap.GovforBlips[ent.Owner.Id] = objective;
+            tacticalMap.XenoBlips[ent.Owner.Id] = objective;
+            tacticalMap.MapDirty = true;
+            return;
+        }
+        // CMU14 end
+
         // Xeno categories keep existing behavior
         if (!placed && _xenoMapTrackedQuery.HasComp(ent)) // CMU14
         {

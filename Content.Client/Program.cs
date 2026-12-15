@@ -11,7 +11,7 @@ namespace Content.Client
             ContentStart.StartLibrary(args, new GameControllerOptions
             {
                 MountOptions = new MountOptions(
-                    dirMounts: new List<string> { "../../Content.CMU/Resources" },
+                    dirMounts: new List<string> { "../../Content.CMU/Resources", "../../Content.CMU/NuclearWar/Resources" }, // CMU14
                     zipMounts: new List<string>()),
             });
         }

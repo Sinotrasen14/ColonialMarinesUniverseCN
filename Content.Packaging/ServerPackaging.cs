@@ -233,6 +233,13 @@ public static class ServerPackaging
             new HashSet<string>(),
             cancel: cancel);
 
+        // CMU14: package the same resources that the development host mounts.
+        await RobustSharedPackaging.DoResourceCopy(
+            Path.Combine(contentDir, "Content.CMU", "NuclearWar", "Resources"),
+            inputPassResources,
+            new HashSet<string>(),
+            cancel: cancel);
+
         if (hybridAcz)
         {
             inputPassCore.InjectFileFromDisk("Content.Client.zip", Path.Combine("release", "SS14.Client.zip"));

@@ -624,6 +624,10 @@ public sealed partial class TacticalMapControl : TextureRect
             if (blip.CMUFobLabel is { } label)
                 DrawLabelAtPosition(handle, label, position - new Vector2(0, 12 * overlayScale), overlayScale, false);
             float scaledBlipSize = GetScaledBlipSize(overlayScale);
+            // CMU14: draw nuclear objectives above the opaque default blip background.
+            if (_entityManager.System<CMU14.NuclearWar.NuclearHudSystem>()
+                .DrawMapBlip(handle, system, blip, position, scaledBlipSize, UIScale, curTime))
+                continue;
             position -= new Vector2(scaledBlipSize / 2); // CMU14: keep the icon center fixed as its size changes.
             UIBox2 rect = UIBox2.FromDimensions(position, new Vector2(scaledBlipSize, scaledBlipSize));
 

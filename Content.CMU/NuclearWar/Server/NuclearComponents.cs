@@ -1,0 +1,126 @@
+using Content.Shared.CMU14.NuclearWar;
+using Content.Shared.CMU14.RoundStatistics;
+using Content.Shared.Tools;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server.CMU14.NuclearWar;
+
+[RegisterComponent]
+public sealed partial class CMUNuclearWarRuleComponent : Component
+{
+    public readonly List<EntityUid> Printers = new();
+    public EntityUid? Target;
+    public TimeSpan? Deadline;
+    public TimeSpan NextUpdate;
+    public bool HadMarines;
+    public bool HadXenos;
+    public readonly NuclearHiveCycle Cycle = new();
+    public int FinalRevision;
+    public bool Hijacked;
+    /// <summary>Surface reactors the hive can corrupt, counted at setup.</summary>
+    public int Reactors;
+    /// <summary>Fractional passive and reactor income carried between seconds.</summary>
+    public double PendingResin;
+
+    public CMURoundStatisticsWinner? CheckElimination(bool marines, bool xenos)
+    {
+        HadMarines |= marines;
+        HadXenos |= xenos;
+        if (HadXenos && !xenos)
+            return HadMarines && !marines ? CMURoundStatisticsWinner.Draw : CMURoundStatisticsWinner.Govfor;
+
+        // A running final objective survives its defenders until the hive reverses it.
+        if (HadMarines && !marines && Deadline == null)
+            return CMURoundStatisticsWinner.Xeno;
+
+        return null;
+    }
+
+    public bool TryReverse(TimeSpan now, int revision)
+    {
+        if (Deadline is not { } end || now >= end || revision != FinalRevision)
+            return false;
+
+        Deadline = null;
+        FinalRevision++;
+        return true;
+    }
+    public bool Finished;
+}
+
+[RegisterComponent]
+public sealed partial class CMUNuclearPrinterComponent : Component
+{
+    [DataField(required: true)] public string Channel = default!;
+    private static readonly (ProtoId<ToolQualityPrototype> Quality, string Hint)[] Repairs =
+    [
+        ("Welding", "cmu-nw-repair-weld"),
+        ("Screwing", "cmu-nw-repair-screw"),
+        ("Anchoring", "cmu-nw-repair-wrench"),
+    ];
+
+    private int _repairStep;
+    public bool Broken => _repairStep < Repairs.Length;
+    public ProtoId<ToolQualityPrototype> RequiredTool => Repairs[_repairStep].Quality;
+    public string RepairHint => Repairs[_repairStep].Hint;
+
+    public bool CompleteRepairStep(int revision)
+    {
+        if (!Broken || revision != Revision)
+            return false;
+
+        _repairStep++;
+        Revision++;
+        return true;
+    }
+
+    public int Completed;
+    public int Revision;
+    public TimeSpan? StageEnd;
+    public EntityUid? Disk;
+    public bool Submitted;
+    public bool Printed;
+
+    public float Progress(TimeSpan now)
+    {
+        var fraction = StageEnd is { } end
+            ? Math.Clamp(1 - (end - now).TotalSeconds / NuclearRules.StageSeconds, 0, 1)
+            : 0;
+        return (float) ((Completed + fraction) / NuclearRules.Stages);
+    }
+
+    public int CompleteStageAndGetReward(TimeSpan now)
+    {
+        if (StageEnd is not { } end || now < end || Completed >= NuclearRules.Stages)
+            return 0;
+
+        Completed++;
+        Revision++;
+        StageEnd = null;
+        return Completed == NuclearRules.Stages ? 2000 : 1000;
+    }
+
+    /// <summary>Power loss drops the running segment but, unlike a xeno, leaves the repairs intact.</summary>
+    public bool AbortStage()
+    {
+        if (StageEnd == null)
+            return false;
+
+        StageEnd = null;
+        Revision++;
+        return true;
+    }
+
+    public void Interrupt()
+    {
+        StageEnd = null;
+        _repairStep = 0;
+        Revision++;
+    }
+}
+
+[RegisterComponent]
+public sealed partial class CMUNuclearTargetComponent : Component
+{
+    public bool Safety = true;
+}
