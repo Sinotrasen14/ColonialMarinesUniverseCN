@@ -1,6 +1,5 @@
 using System.Numerics;
 using Content.Shared.StatusEffectNew;
-using Content.Shared.CMU14.DroneOperator;
 using Content.Shared.CMU14.Medical.Core;
 using Content.Shared.CMU14.Medical.Anatomy.BodyParts;
 using Content.Shared.CMU14.Medical.Anatomy.BodyParts.Events;
@@ -110,16 +109,6 @@ public sealed partial class BodyPartSeveranceSystem : EntitySystem
 
         if (!HasComp<CMUHumanMedicalComponent>(args.Body))
         {
-            return;
-        }
-
-        if (!args.Surgical
-            && args.Type is not (BodyPartType.Head or BodyPartType.Torso)
-            && TryComp<CMUDroneAndroidComponent>(args.Body, out var drone)
-            && drone.LimbSeveranceChanceMultiplier < 1f
-            && !_random.Prob(Math.Clamp(drone.LimbSeveranceChanceMultiplier, 0f, 1f)))
-        {
-            args.Cancelled = true;
             return;
         }
 

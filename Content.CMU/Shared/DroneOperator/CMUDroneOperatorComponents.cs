@@ -115,12 +115,6 @@ public sealed partial class CMUDroneAndroidComponent : Component
     [DataField]
     public float FollowCloseRange = 1f;
 
-    [DataField]
-    public float LimbSeveranceChanceMultiplier = 1f;
-
-    [DataField]
-    public bool AddedMachineGripFromModule;
-
     public ContainerSlot? ModuleContainer;
 
     public EntityUid? InstalledModule;
@@ -212,15 +206,6 @@ public sealed partial class CMUDroneModuleComponent : Component
 
     [DataField]
     public Dictionary<EntProtoId<SkillDefinitionComponent>, int> Skills = new();
-
-    [DataField]
-    public float DamageReceivedMultiplier = 1f;
-
-    [DataField]
-    public float SeveranceChanceMultiplier = 1f;
-
-    [DataField]
-    public bool MachineGrip;
 }
 
 [RegisterComponent]

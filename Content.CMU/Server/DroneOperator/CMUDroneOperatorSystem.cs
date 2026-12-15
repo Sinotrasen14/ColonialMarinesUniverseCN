@@ -14,7 +14,6 @@ using Content.Server._RMC14.Humanoid.Markings;
 using Content.Shared.CMU14.DroneOperator;
 using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Warlock;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
-using Content.Shared._RMC14.Damage;
 using Content.Shared._RMC14.Humanoid.Markings;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Synth;
@@ -25,12 +24,10 @@ using Content.Shared.Actions;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
 using Content.Shared.Coordinates;
-using Content.Shared.CMU14.Combat.Grip;
 using Content.Shared.Dataset;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Drunk;
-using Content.Shared.FixedPoint;
 using Content.Shared.Ghost;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Hands;
@@ -101,7 +98,6 @@ public sealed partial class CMUDroneOperatorSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedToolSystem _tool = default!;
-    [Dependency] private SharedRMCDamageableSystem _rmcDamageable = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private CMUXenoWarlockSystem _warlockParticles = default!;
     [Dependency] private CMUSharedZLevelsSystem _zLevels = default!;
@@ -772,7 +768,6 @@ public sealed partial class CMUDroneOperatorSystem : EntitySystem
             user);
 
         RefreshDroneSkills(drone);
-        RefreshDroneModuleBenefits(drone);
     }
 
     private void UninstallDroneModule(
@@ -797,46 +792,7 @@ public sealed partial class CMUDroneOperatorSystem : EntitySystem
             drone.Comp.InstalledModule = null;
 
         RefreshDroneSkills(drone);
-        RefreshDroneModuleBenefits(drone);
         _hands.PickupOrDrop(user, module, dropNear: true);
-    }
-
-    private void RefreshDroneModuleBenefits(Entity<CMUDroneAndroidComponent> drone)
-    {
-        var damageReceivedMultiplier = 1f;
-        var machineGrip = false;
-        drone.Comp.LimbSeveranceChanceMultiplier = 1f;
-
-        if (TryGetInstalledDroneModule(drone, out var module))
-        {
-            damageReceivedMultiplier = Math.Clamp(module.Comp.DamageReceivedMultiplier, 0f, 1f);
-            drone.Comp.LimbSeveranceChanceMultiplier =
-                Math.Clamp(module.Comp.SeveranceChanceMultiplier, 0f, 1f);
-            machineGrip = module.Comp.MachineGrip;
-        }
-
-        _rmcDamageable.SetDamageReceivedMultiplier(drone.Owner, FixedPoint2.New(damageReceivedMultiplier));
-        RefreshDroneMachineGrip(drone, machineGrip);
-    }
-
-    private void RefreshDroneMachineGrip(Entity<CMUDroneAndroidComponent> drone, bool enabled)
-    {
-        if (!enabled)
-        {
-            if (drone.Comp.AddedMachineGripFromModule)
-            {
-                RemComp<CMUMachineGripComponent>(drone);
-                drone.Comp.AddedMachineGripFromModule = false;
-            }
-
-            return;
-        }
-
-        if (HasComp<CMUMachineGripComponent>(drone))
-            return;
-
-        AddComp<CMUMachineGripComponent>(drone);
-        drone.Comp.AddedMachineGripFromModule = true;
     }
 
     private ContainerSlot EnsureModuleContainer(Entity<CMUDroneAndroidComponent> drone)
