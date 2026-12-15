@@ -28,6 +28,7 @@
   roundProfiles:
   - AU14RoundJobProfileMilitaryBase
   roundComponents:
+  - type: CMUMutinyLoyalist # command and MPs side with command in a mutiny
   - type: AU14CallsignRole
     suffix: "6"
     commandElement: true
@@ -36,10 +37,18 @@
   - type: ANPRCRadioUser
   - type: ANPRCCryptoAuthority
   - type: Skills
-    preset: AU14SkillPresetPlatoonCommander
+    preset: CMUSkillPresetPlatoonCommanderBattalion
   - type: JobPrefix
     prefix: au14-job-prefix-govforplatco
   - type: AU14SilenceOrderAbility
+  - type: CMUBuildOrderAbility
+    options:
+    - CMBarricadeMetal
+    - CMBarricadeBurn
+    - CMBarricadeBrute
+    - CMBarricadeExplosive
+    - CMBarricadeFolding
+    - CMBarricadeSandbag
   - type: AU14CallToAttentionAbility
     canCall: false
     attentionFocusPriority: 300
@@ -73,18 +82,16 @@
   - !type:TraitsRequirement
     inverted: true
     traits:
-    - SocialAnxiety
-    - SocialAnxietyHeavy
-    - FrontalLisp
     - NonResuscitable
     - Epilepsy
-    - NoEnglish
-    - SlowRunner
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUClaustrophobic
+    - CMUFearOfBlood
     - Anemic
     - Asthmatic
     - CMUAlcoholic
     - CMUDrugAddict
-    - CMUBadLeg
   ranks:
     RMCRankCivilian: []
   chevrons:
@@ -133,6 +140,7 @@
     ears: AU14HeadsetGovforCommand
     pocket1: AU14StampCO
   inhand:
+    - CMUKitPlatoonCommander
     - AU14TabletGovfor
   storage:
     back:
@@ -145,6 +153,7 @@
     ears: AU14HeadsetOpforCommand
     pocket1: AU14StampCO
   inhand:
+    - CMUKitPlatoonCommander
     - AU14TabletOpfor
   storage:
     back:
@@ -159,11 +168,13 @@
   - MasksRMCPVE
   - HeadwearRMCPVE
   - HelmetGarbsRMCPVE
+  - AccessoriesRMCPVE
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14
   - SmokablesRMC
   - GOVFORPlatCOSidearmBeltAU14
+  - CMUForceWeylandResetKeyCommand # EW Joe RB-40
 
 - type: startingGear
   id: AU14GearGOVFORPlatCoDummy

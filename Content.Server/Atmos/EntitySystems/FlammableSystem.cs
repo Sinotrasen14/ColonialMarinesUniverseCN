@@ -6,6 +6,8 @@ using Content.Server.Temperature.Systems;
 using Content.Shared._RMC14.Atmos;
 using Content.Shared._RMC14.Water;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Heatshield;
+using Content.Shared.Mobs.Systems;
 using Content.Shared._RMC14.Xenonids.Projectile.Spit;
 using Content.Shared.CMU14.Yautja;
 using Content.Shared.ActionBlocker;
@@ -60,6 +62,7 @@ namespace Content.Server.Atmos.EntitySystems
         [Dependency] private SharedRMCFlammableSystem _rmcFlammable = default!;
         [Dependency] private RMCWaterSystem _rmcWater = default!;
         [Dependency] private XenoSpitSystem _xenoSpit = default!;
+        [Dependency] private MobStateSystem _mobState = default!;
         [Dependency] private IGameTiming _timing = default!;
 
         [Dependency] private EntityQuery<InventoryComponent> _inventoryQuery = default!;
@@ -95,7 +98,8 @@ namespace Content.Server.Atmos.EntitySystems
             SubscribeLocalEvent<FlammableComponent, MapInitEvent>(OnMapInit);
             // CMU14: components gained mid-cycle join the live snapshot without waiting for a rebuild.
             SubscribeLocalEvent<FlammableComponent, ComponentInit>(OnFlammableInit);
-            SubscribeLocalEvent<FlammableComponent, InteractUsingEvent>(OnInteractUsing);
+            // CMU14: a lit welder on a damaged cade is a repair, not a lighter. without the order the cade just caught fire
+            SubscribeLocalEvent<FlammableComponent, InteractUsingEvent>(OnInteractUsing, after: [typeof(Content.Shared._RMC14.Repairable.RMCRepairableSystem)]);
             SubscribeLocalEvent<FlammableComponent, StartCollideEvent>(OnCollide);
             SubscribeLocalEvent<FlammableComponent, IsHotEvent>(OnIsHot);
             SubscribeLocalEvent<FlammableComponent, TileFireEvent>(OnTileFire);
@@ -701,6 +705,10 @@ namespace Content.Server.Atmos.EntitySystems
                 return;
             }
 
+            // Fire from the Heatshield's Fuel Jump or Fire Sweep never hurts corpses.
+            if (HasComp<HeatshieldBurnComponent>(uid) && _mobState.IsDead(uid))
+                return;
+
             if (!TryComp<OnFireComponent>(uid, out var rmcFire) ||
                 rmcFire.Intensity <= 0 ||
                 rmcFire.Duration <= 0)
@@ -713,11 +721,14 @@ namespace Content.Server.Atmos.EntitySystems
             }
 
             var damage = HasComp<XenoComponent>(uid)
-                ? rmcFire.Intensity * (flammable.FireStacks / rmcFire.Duration * 0.2 + 0.8) * protectionMultiplier * flammable.Damage / 2
+                ? XenoBurnTickScale(rmcFire.Intensity, flammable.FireStacks, rmcFire.Duration) * protectionMultiplier * flammable.Damage / 2 // CMU14
                 : rmcFire.Intensity / 5f * flammable.Damage;
 
-            if (_steppingOnFireQuery.HasComp(uid))
-                damage *= 2;
+            // CMU14: the direct-hit reduction lasts for this continuous contact with fire.
+            // if (_steppingOnFireQuery.HasComp(uid))
+            //     damage *= 2;
+            if (_steppingOnFireQuery.TryComp(uid, out var stepping))
+                damage *= 2f * stepping.StandingDamageScale;
 
             var immunity = new RMCGetFireImmunityEvent(null);
             RaiseLocalEvent(uid, ref immunity);
@@ -731,6 +742,22 @@ namespace Content.Server.Atmos.EntitySystems
             // CMU14: fire growth and synthetic resistance.
             _rmcFlammable.DamageFromFire(uid, damage, interruptsDoAfters: false, origin: uid);
         }
+
+        // CMU14 start
+        /// <summary>
+        /// Smallest fire duration the xeno burn tick divides by. The RMC formula scales with
+        /// <c>stacks / duration</c>, so a very short-burning fuel (procgen Oxidizing blends reach a duration of 2)
+        /// multiplied xeno burn damage several times over instead of simply burning out sooner. Napalm UT is 20,
+        /// so stock fuels at or above this floor are unaffected.
+        /// </summary>
+        public const int MinBurnTickDuration = 10;
+
+        /// <summary>The scalar part of the xeno burn tick, before protection and the flammable's damage.</summary>
+        internal static double XenoBurnTickScale(int intensity, float fireStacks, int duration)
+        {
+            return intensity * (fireStacks / Math.Max(duration, MinBurnTickDuration) * 0.2 + 0.8);
+        }
+        // CMU14 end
 
         // CMU14 method
         private void WarnInvalidFire(EntityUid uid, FlammableComponent flammable, string stage, float value)

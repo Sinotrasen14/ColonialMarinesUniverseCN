@@ -1,8 +1,8 @@
 - type: entity
   parent: CMUMobCarpBase
   id: CMUMobCarpInvasive
-  name: 入侵鲤鱼
-  suffix: CMU
+  name: invasive carp
+  suffix: CM14
   components:
   - type: CombatMode
     canDisarm: true
@@ -162,8 +162,8 @@
       tags:
       - RMCSynthGrabbable
   - type: GhostRole
-    name: 入侵鲤鱼
-    description: 一种入侵性鱼类。它们已经适应了上下坡都要捕猎的生活。
+    name: Invasive Carp
+    description: An invasive species of fish. They are adapted to hunt up hill both ways
     rules: Hunt tall prey to satiate your hunger. Small animals are your bait to catch the larger prey. If you're well-fed... maintain a sustainable hunting ground but be sure to share with the others.
     prob: 1
   - type: GhostTakeoverAvailable
@@ -171,7 +171,7 @@
 - type: entity
   parent: ActionXenoRam
   id: ActionCarpRam
-  name: 公羊
+  name: Ram
   components:
   - type: XenoActionPlasma
     cost: 0
@@ -179,4 +179,4 @@
 - type: entity
   parent: ActionXenoTailLash
   id: ActionCarpTailLash
-  name: 尾鞭
+  name: Tail Lash

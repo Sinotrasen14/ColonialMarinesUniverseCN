@@ -88,8 +88,10 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         PlatoonJobClasses.ToFrozenDictionary(v => v, v => v.ToString());
 
     // Round-robin rotation indices for squads per side
-    private readonly string[] _govforSquads = { "SquadGovfor", "SquadGovforBravo", "SquadGovforCharlie" };
-    private readonly string[] _opforSquads = { "SquadOpfor", "SquadOpforBravo", "SquadOpforCharlie" };
+    // cmu edit start: shared with the lobby squad preference, which maps squads across sides by index
+    private readonly string[] _govforSquads = Content.Shared.CMU14.Squads.Preference.CMUPlatoonSquads.Govfor;
+    private readonly string[] _opforSquads = Content.Shared.CMU14.Squads.Preference.CMUPlatoonSquads.Opfor;
+    // cmu edit end
     // cmu edit start: replaced by CMUPickSquad
     // private int _govforNextSquadIndex;
     // private int _opforNextSquadIndex;
@@ -122,6 +124,9 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         "AuxTech",
         "CombatCorrespondent",
         "DroneOperator",
+        // cmu edit start: mortar operator joins the auxiliary squad
+        "MortarOperator",
+        // cmu edit end
         "EngineeringTech",
         "IntelOfficer",
         "JuniorOfficer",
@@ -284,20 +289,19 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         if (prototype?.ID is { } id)
             (loadoutKey, loadoutProto) = LoadoutSystem.GetJobLoadoutInfo(id, _prototypeManager);
 
-        // Need to get the loadout up-front to handle names if we use an entity spawn override.
+        // CMU14 Begin: the lobby stores selections under the concrete job key. Older profiles can use the shared job.
+        if (prototype?.UseLoadoutOfJob is { } sharedJob && profile != null &&
+            (loadoutProto == null || loadoutKey == null || !profile.Loadouts.ContainsKey(loadoutKey)) &&
+            _prototypeManager.TryIndex(sharedJob, out var usedPrototype))
+        {
+            var (sharedKey, sharedProto) = LoadoutSystem.GetJobLoadoutInfo(usedPrototype.ID, _prototypeManager);
+            if (sharedProto != null)
+                (loadoutKey, loadoutProto) = (sharedKey, sharedProto);
+        }
+
         if (loadoutProto != null && loadoutKey != null)
             loadout = profile?.GetLoadoutOrDefault(loadoutKey, _actors.GetSession(entity), profile.Species, EntityManager, _prototypeManager);
-
-        // RMC14 UseLoadoutOfJob
-        if (prototype?.UseLoadoutOfJob != null && _prototypeManager.Resolve(prototype.UseLoadoutOfJob, out var usedPrototype))
-        {
-            var (newKey, newProto) = LoadoutSystem.GetJobLoadoutInfo(usedPrototype.ID, _prototypeManager);
-            if (newProto != null && newKey != null && profile != null)
-            {
-                loadout = profile.GetLoadoutOrDefault(newKey, _actors.GetSession(entity), profile.Species, EntityManager, _prototypeManager);
-                loadoutProto = newProto;
-            }
-        }
+        // CMU14 End
 
         // Spawn a custom JobEntity (e.g. Working Joe, rAI), this skips a lot of the humanoid stuff
         // Only apply player profile when UsePlayerProfile: true (default)
@@ -334,6 +338,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             }
 
             DoJobSpecials(job, jobEntity);
+            EquipGlobalLoadout(jobEntity, profile); // CMU14: apply after the job has equipped its storage.
             if (loadout != null && loadoutProto != null)
                 ApplyRoleLoadoutEffects(jobEntity, loadout, loadoutProto);
 
@@ -470,6 +475,9 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             SetPdaAndIdCardDataWithSplitJob(entity.Value, metaDataEntity.EntityName, prototype, originalPrototype ?? prototype, station);
 
         DoJobSpecials(job, entity.Value);
+        ApplySyntheticGeneration(entity.Value, prototype, profile); // CMU14: job setup must not overwrite generation mechanics.
+
+        EquipGlobalLoadout(entity.Value, profile); // CMU14: apply once, after job gear and specials.
 
         // Job profiles establish the base skill preset, so loadout upgrades must run afterwards.
         if (loadout != null && loadoutProto != null)
@@ -508,17 +516,19 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             protoId = team == "govfor" ? "SquadGovforIntel" : "SquadOpforIntel";
         else
         {
-            // cmu edit start: one squad leader per squad, special roles spread evenly, riflemen fill the smallest squad
-            var candidates = team == "govfor" ? _govforSquads : _opforSquads;
-            var isSergeant = IsSquadLeaderRole(originalPrototype, originalJobId);
-
-            // Squad preference is no longer offered, so it is ignored here.
-            protoId = CMUPickSquad(candidates, job, originalPrototype, originalJobId, isSergeant);
-            // cmu edit end
-
-            // cmu edit start: reserved Foxtrot squad slots
+            // cmu edit start: the Foxtrot squad opt-in wins first; otherwise one squad leader per squad,
+            // special roles spread evenly, riflemen fill the smallest squad, each honoring the squad preference
+            // where it keeps the platoon organized
             if (CMUTryPickFoxtrotSquad(station, originalJobId, profile, out var foxtrotSquad))
+            {
                 protoId = foxtrotSquad;
+            }
+            else
+            {
+                var candidates = team == "govfor" ? _govforSquads : _opforSquads;
+                var isSergeant = IsSquadLeaderRole(originalPrototype, originalJobId);
+                protoId = CMUPickSquad(candidates, job, originalPrototype, originalJobId, isSergeant, profile);
+            }
             // cmu edit end
         }
 
@@ -743,7 +753,10 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
     }
 
     // cmu edit start: the job, so traits it leaves off aren't listed
-    private void BakeCharacterDescription(EntityUid uid, HumanoidCharacterProfile profile, string? job = null)
+    // CMU14: call-ins keep the traits of their assigned role.
+    // private void BakeCharacterDescription(EntityUid uid, HumanoidCharacterProfile profile, string? job = null)
+    private void BakeCharacterDescription(EntityUid uid, HumanoidCharacterProfile profile, string? job = null,
+        IEnumerable<ProtoId<TraitPrototype>>? appliedTraits = null)
     // cmu edit end
     {
         var comp = AddComp<CharacterDescriptionComponent>(uid);
@@ -763,7 +776,9 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         // cmu edit end
         comp.HideMetaInformation = profile.HideMetaInformation;
 
-        foreach (var traitId in profile.TraitPreferences)
+        // CMU14: describe only traits applied to this body.
+        // foreach (var traitId in profile.TraitPreferences)
+        foreach (var traitId in appliedTraits ?? profile.TraitPreferences)
         {
             if (!_prototypeManager.TryIndex(traitId, out TraitPrototype? traitProto))
                 continue;
@@ -875,7 +890,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         _cmuIdBloodType.Stamp(cardId, entity); // CMU14: print the blood type on the ID
 
         // Respect cards with a prototype-defined title (e.g. fixed-role/faction IDs).
-        if (card.JobTitle == null)
+        if (card.JobTitle == null && !HasClfCoverId(cardId, jobPrototype)) // CMU14
         {
             _cardSystem.TryChangeJobTitle(cardId, jobPrototype.LocalizedName, card);
 
@@ -921,7 +936,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         // Set name and (unless fixed by prototype) job title/icon from the selected job.
         _cardSystem.TryChangeFullName(cardId, characterName, card);
         _cmuIdBloodType.Stamp(cardId, entity); // CMU14: print the blood type on the ID
-        if (card.JobTitle == null)
+        if (card.JobTitle == null && !HasClfCoverId(cardId, accessJobPrototype)) // CMU14
         {
             _cardSystem.TryChangeJobTitle(cardId, titleJobPrototype.LocalizedName, card);
             if (_prototypeManager.TryIndex(titleJobPrototype.Icon, out var jobIcon))

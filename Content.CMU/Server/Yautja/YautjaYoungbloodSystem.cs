@@ -51,6 +51,7 @@ public sealed partial class YautjaYoungbloodSystem : EntitySystem
         "AU14JobGOVFORSquadSergeant",
         "AU14JobGOVFORRadioTelephoneOperator",
         "CMUJobGOVFORDroneOperator",
+        "CMUJobGOVFORMortarOperator",
         "CMJobRifleman",
         "CMJobHospitalCorpsman",
         "CMJobCombatTech",
@@ -66,6 +67,7 @@ public sealed partial class YautjaYoungbloodSystem : EntitySystem
         "CMJobXenoBoiler",
         "CMJobXenoBurrower",
         "CMJobXenoCarrier",
+        "CMJobXenoReaper",
         "CMJobXenoCrusher",
         "CMJobXenoDefender",
         "CMJobXenoDrone",
@@ -211,10 +213,8 @@ public sealed partial class YautjaYoungbloodSystem : EntitySystem
         if (_prototype.TryIndex<JobPrototype>(YoungbloodJob, out var job))
             _stationSpawning.EquipStartingGear(ent.Owner, job.StartingGear, raiseEvent: false);
 
-        var mask = Spawn("CMUYautjaMask", Transform(ent).Coordinates);
-        if (!_inventory.TryEquip(ent.Owner, mask, "mask", silent: true, force: true))
-            QueueDel(mask);
-
+        // CMU14: youngbloods are unblooded and wear no clan mask, so none is spawned here. A mask equipped later must
+        // come from the player, not from spawn initialisation.
         var yautja = EnsureComp<YautjaComponent>(ent.Owner);
         yautja.ClanRank = YautjaRank.YoungBlood;
         Dirty(ent.Owner, yautja);

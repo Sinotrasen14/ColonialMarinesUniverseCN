@@ -3,6 +3,7 @@ cmd-whitelistadd-help = 用法：whitelistadd <username or User ID>
 cmd-whitelistadd-existing = {$username}已在白名单中！
 cmd-whitelistadd-added = {$username}已加入白名单
 cmd-whitelistadd-not-found = 找不到'{$username}'
+cmd-whitelistadd-desc = Adds the player with the given username to the server whitelist.
 cmd-whitelistadd-arg-player = [player]
 
 cmd-whitelistremove-desc = 将指定用户名的玩家从服务器白名单中移除。
@@ -27,6 +28,7 @@ panic-bunker-account-denied = 我们正处于"恐慌地堡"模式，不符合特
 panic-bunker-account-denied-reason = 我们正处于"恐慌地堡"模式，不符合特定要求的新连接暂时不被接受。我们很快就会恢复，请访问我们的Discord获取更多信息。要求："{$reason}"
 panic-bunker-account-reason-account = 你的账号太新了。账号创建时间必须超过{$minutes}分钟！
 panic-bunker-account-reason-overall = 总游戏时长必须超过{$minutes}分钟！
+# CMU14: capacity message
 
 whitelist-playtime = 你的游戏时长不足以加入此服务器。你需要至少{$minutes}分钟的游戏时长才能加入此服务器。
 whitelist-player-count = 此服务器目前不接受玩家。请稍后再试。

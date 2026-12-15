@@ -28,6 +28,12 @@
     state: window
   - type: DamageMultiplierFlags
     flags: Breaching
+  # cmu edit start: upstream adds this to CMWindowDirectional; this fork keeps window damage components on the base.
+  - type: ExplosionResistance
+    worn: false
+    damageCoefficientOverrides:
+      RMCMortarFrag: 10
+  # cmu edit end
   - type: RMCBruteStructureDamageMultiplier
     multiplier: 10
   - type: Damageable
@@ -80,6 +86,7 @@
   name: 加固窗户
   description: 一扇用支撑杆加固的玻璃窗。看起来相当坚固。可能需要猛击几下才能将其打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     state: rwindow
   - type: Icon

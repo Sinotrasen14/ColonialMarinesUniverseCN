@@ -2,6 +2,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.CMU14.Dropship.TacticalLand;
 using Content.Server.CMU14.Dropship.MultiDeck; // CMU14
+using Content.Shared.CMU14.Dropship.DirectFire; // CMU14
+using Content.Shared.CMU14.Dropship.Exchange; // CMU14
+using Content.Shared.CMU14.Dropship.GunshipControls; // CMU14
 using Content.Shared.CMU14.Dropship.MultiDeck; // CMU14
 using Content.Shared.CMU14.Dropship.Integrity;
 using Content.Server._RMC14.GameStates;
@@ -145,12 +148,15 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             {
                 subs.Event<DropshipLockdownMsg>(OnDropshipNavigationLockdownMsg);
                 subs.Event<DropshipRemoteControlToggleMsg>(OnDropshipRemoteControlToggleMsg);
+                subs.Event<GunshipFirearmToggleMsg>(OnGunshipFirearmToggleMsg); // CMU14
                 subs.Event<DropshipLaunchAlarmToggleMsg>(OnDropshipLaunchAlarmToggleMsg);
+                subs.Event<DropshipMasterAlarmToggleMsg>(OnDropshipMasterAlarmToggleMsg); // CMU14
                 subs.Event<DropshipWithdrawReturnMsg>(OnDropshipWithdrawReturn);
             });
 
         SubscribeLocalEvent<WithdrawFactionHijackLockEvent>(OnWithdrawHijackLock);
         SubscribeLocalEvent<Content.Shared._RMC14.WeedKiller.WeedKillerDeployAttemptEvent>(OnForceOnForceWeedKillerAttempt);
+        SubscribeLocalEvent<FTLComponent, ComponentRemove>(OnOpeningFlightRemoved); // CMU14
 
         Subs.CVar(_config, RMCCVars.RMCLandingZonePrimaryAutoMinutes, v => _lzPrimaryAutoDelay = TimeSpan.FromMinutes(v), true);
         Subs.CVar(_config, RMCCVars.RMCDropshipFlyByTimeSeconds, v => _flyByTime = TimeSpan.FromSeconds(v), true);
@@ -409,6 +415,31 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         RefreshUI();
     }
 
+    // CMU14 method: gunship pilot firearm fire-control toggle
+    private void OnGunshipFirearmToggleMsg(Entity<DropshipNavigationComputerComponent> ent, ref GunshipFirearmToggleMsg args)
+    {
+        if (!TryComp(ent, out GunshipControlsComponent? gunship))
+            return;
+
+        gunship.Armed = !gunship.Armed;
+        // CMU14: the component carries no auto state, clients read the toggle from the BUI refresh
+        // Dirty(ent, gunship);
+        RefreshUI();
+    }
+
+    // CMU14 method: mute-only toggle for the automatic damage alarms, same flag as the gunship pilot action.
+    private void OnDropshipMasterAlarmToggleMsg(Entity<DropshipNavigationComputerComponent> ent, ref DropshipMasterAlarmToggleMsg args)
+    {
+        if (!TryGetGridDropship(ent, out var dropship)
+            || !TryComp(dropship, out DropshipIntegrityComponent? integrity))
+            return;
+
+        integrity.MasterAlarmSilenced = !integrity.MasterAlarmSilenced;
+        Dirty(dropship, integrity);
+        _tacticalLand.UpdateGunshipAlarmAudio((dropship.Owner, integrity));
+        RefreshUI();
+    }
+
     private void OnNavigationLockout(Entity<DropshipNavigationComputerComponent> ent, ref DropshipLockoutDoAfterEvent args)
     {
         ent.Comp.LockedOutUntil = _timing.CurTime + ent.Comp.LockoutDuration;
@@ -460,7 +491,11 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         // Hospital leases retain ownership until occupants and belongings are safely
         // unloaded. Their recovery path must survive generic third-party retirement.
         if (HasComp<Content.Server.CMU14.Hospital.HospitalTransportShuttleComponent>(dropship)) return;
-        if (_dropshipReusable) { RefreshUI(); return; }
+        // CMU14: if (_dropshipReusable) { RefreshUI(); return; }
+        if (_dropshipReusable && !returnDestination.RetireOnReturn) { RefreshUI(); return; }
+
+        if (returnDestination.RetireOnReturn) // CMU14
+            RetireOnboardSurvivorRoles(dropship, returnDestination);
 
         EnsureComp<ThirdPartyDropshipReturnedComponent>(dropship);
         EnsureComp<PreventFTLComponent>(dropship);
@@ -545,7 +580,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     }
 
     // CMU14 method: validate and place the deck assembly before committing flight.
-    public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false)
+    // CMU14: public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false)
+    public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false, bool fleetTransfer = false)
     {
         // CMU14: Force on Force roles, hijacking, announcements and identification.
         if (!hijack && user is { } actor && !CanUseNavigation(computer, actor))
@@ -601,7 +637,9 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         }
 
         var dropshipId = Transform(computer).GridUid;
-        if (!TryComp(dropshipId, out ShuttleComponent? shuttleComp))
+        // CMU14: if (!TryComp(dropshipId, out ShuttleComponent? shuttleComp))
+        if (!TryComp(dropshipId, out ShuttleComponent? shuttleComp) ||
+            HasComp<MapComponent>(dropshipId)) // CMU14: saved terrain can have Shuttle, but cannot fly.
         {
             Log.Warning($"Tried to launch {ToPrettyString(computer)} outside of a shuttle.");
             return false;
@@ -682,7 +720,20 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             return false;
 
         var newDestination = CompOrNull<DropshipDestinationComponent>(destination);
-        if (dropship.Destination == destination)
+        // CMU14: initial parking can itself target a planetary pad.
+        var openingDeparture = hijack || fleetTransfer ? null : GetOpeningDeparture(computer, dropship, destination);
+        var previousDestination = dropship.Destination; // CMU14: retain the current pad if FTL setup refuses.
+        var flyBy = previousDestination == destination;
+        // CMU14: two crews may have selected the same free pad before either clicked Launch.
+        if (openingDeparture != null && newDestination?.Ship is { } reservedBy &&
+            reservedBy != dropshipId && !TerminatingOrDeleted(reservedBy))
+        {
+            if (user is { } pilot)
+                _popup.PopupEntity(Loc.GetString("cmu-fof-launch-pad-taken"), computer, pilot);
+            return false;
+        }
+
+        if (flyBy) // CMU14: if (dropship.Destination == destination)
         {
             if (user != null && !_skills.HasSkill(user.Value, computer.Comp.Skill, computer.Comp.FlyBySkillLevel))
             {
@@ -691,24 +742,15 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 return false;
             }
 
-            EnsureComp<DropshipInFlyByComponent>(dropshipId.Value);
+            // CMU14: EnsureComp<DropshipInFlyByComponent>(dropshipId.Value); moved after FTL accepts.
         }
         else if (!hijack && newDestination != null && newDestination.Ship != null)
         {
             Log.Warning($"{ToPrettyString(user)} tried to launch to occupied dropship destination {ToPrettyString(destination)}");
         }
 
-        if (TryComp(dropship.Destination, out DropshipDestinationComponent? oldDestination))
-        {
-            oldDestination.Ship = null;
-            Dirty(dropship.Destination.Value, oldDestination);
-        }
-
-        if (newDestination != null)
-        {
-            newDestination.Ship = dropshipId;
-            Dirty(destination, newDestination);
-        }
+        // CMU14: reserve the pads and apply the calculated recharge only after successful setup.
+        var rechargeTime = dropship.RechargeTime;
 
         if (hyperspaceTime == null)
         {
@@ -720,7 +762,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             {
                 var hasSkill = user != null && _skills.HasSkill(user.Value, computer.Comp.Skill, computer.Comp.MultiplierSkillLevel);
                 var rechargeMultiplier = hasSkill ? computer.Comp.SkillRechargeMultiplier : 1f;
-                var flyBy = dropship.Destination == destination;
+                // CMU14: var flyBy = dropship.Destination == destination;
                 if (flyBy)
                 {
                     hyperspaceTime = (float)_flyByTime.TotalSeconds;
@@ -734,7 +776,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                         hyperspaceTime *= computer.Comp.SkillTravelMultiplier;
                 }
 
-                dropship.RechargeTime = TimeSpan.FromSeconds(_config.GetCVar(CCVars.FTLCooldown) * rechargeMultiplier);
+                // CMU14: dropship.RechargeTime = TimeSpan.FromSeconds(_config.GetCVar(CCVars.FTLCooldown) * rechargeMultiplier);
+                rechargeTime = TimeSpan.FromSeconds(_config.GetCVar(CCVars.FTLCooldown) * rechargeMultiplier);
 
                 foreach (var point in dropship.AttachmentPoints)
                 {
@@ -752,7 +795,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                             }
 
                             if (TryComp(contained, out DropshipRechargeMultiplierComponent? rechargeMult))
-                                dropship.RechargeTime *= rechargeMult.Multiplier;
+                                rechargeTime *= rechargeMult.Multiplier; // CMU14: dropship.RechargeTime *= rechargeMult.Multiplier;
                         }
                     }
                 }
@@ -764,29 +807,54 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         dropship.Destination = destination;
         Dirty(dropshipId.Value, dropship);
 
-        if (TryComp(dropshipId, out PhysicsComponent? physics))
-            _physics.SetLocalCenter(dropshipId.Value, physics, Vector2.Zero);
-
         if (newDestination is { } landingDestination)
             destCoords = destCoords.Offset(landingDestination.LandingOffset);
 
+        // CMU14: match every queued flight to the same departure.
+        if (openingDeparture is { } deadline)
+            startupTime = (float) (deadline - _timing.CurTime).TotalSeconds;
+
+        _shuttle.FTLToCoordinates(dropshipId.Value, shuttleComp, destCoords, rotation, startupTime: startupTime, hyperspaceTime: hyperspaceTime);
+        // CMU14: startup events read Destination synchronously. Undo that preview on refusal.
+        if (!TryComp<FTLComponent>(dropshipId, out var flight) || flight.State != FTLState.Starting)
+        {
+            SetDropshipDestination(dropshipId.Value, previousDestination);
+            if (user is { } pilot)
+                _popup.PopupEntity(Loc.GetString("cmu-dropship-launch-refused"), computer, pilot);
+            return false;
+        }
+
+        // CMU14: commit the route once setup succeeds.
+        // if (TryComp(dropship.Destination, out DropshipDestinationComponent? oldDestination)) // CMU14
+        if (TryComp(previousDestination, out DropshipDestinationComponent? oldDestination) && oldDestination.Ship == dropshipId)
+        {
+            oldDestination.Ship = null;
+            // Dirty(dropship.Destination.Value, oldDestination); // CMU14
+            Dirty(previousDestination.Value, oldDestination);
+        }
+        if (newDestination != null)
+        {
+            newDestination.Ship = dropshipId;
+            Dirty(destination, newDestination);
+        }
+        if (flyBy)
+            EnsureComp<DropshipInFlyByComponent>(dropshipId.Value);
+        dropship.RechargeTime = rechargeTime;
+        Dirty(dropshipId.Value, dropship);
+
+        if (TryComp(dropshipId, out PhysicsComponent? physics))
+            _physics.SetLocalCenter(dropshipId.Value, physics, Vector2.Zero);
         if (hijack)
         {
             var hijackFlight = new DropshipHijackFlightEvent();
             RaiseLocalEvent(dropshipId.Value, ref hijackFlight);
         }
 
-        RemComp<Content.Server.CMU14.ForceOnForce.ForceOnForceLaunchComponent>(dropshipId.Value);
-        var coordinated = TryGetForceOnForceLaunchWindow(computer, destination, hijack,
-            out var opposingFaction, out var departureAt, out var newLaunchWindow);
-        if (coordinated)
-            startupTime = (float) (departureAt - _timing.CurTime).TotalSeconds;
-
-        _shuttle.FTLToCoordinates(dropshipId.Value, shuttleComp, destCoords, rotation, startupTime: startupTime, hyperspaceTime: hyperspaceTime);
-        if (coordinated)
-            FinishForceOnForceLaunchWindow(dropshipId.Value, departureAt, opposingFaction, newLaunchWindow);
+        if (openingDeparture is { } departure)
+            QueueOpeningDeparture(dropshipId.Value, flight, departure, previousDestination);
         if (reroutingFromTacticalHover)
             _tacticalLand.EndTacticalHoverForReroute(dropshipId.Value);
+        RefreshUI(); // CMU14: publish committed pad reservations and the opening countdown.
         ResetThirdPartyAutoReturnCountdown(dropshipId.Value);
 
         if (hijack)
@@ -901,6 +969,14 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         if (!_ui.IsUiOpen(computer.Owner, DropshipNavigationUiKey.Key))
             return;
 
+        // CMU14: pilots can see the same clock while selecting a pad or designating a hover.
+        var departure = _openingDeparture > _timing.CurTime && IsDeploymentConsole(computer) ? _openingDeparture : null;
+        if (computer.Comp.OpeningDeparture != departure)
+        {
+            computer.Comp.OpeningDeparture = departure;
+            Dirty(computer);
+        }
+
         if (_tacticalLand.TryRefreshActiveSessionUi(computer))
             return;
 
@@ -909,6 +985,9 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
 
         var doorLockStatus = GetDoorLockStatus(grid);
         var tacticalHoverActive = HasComp<DropshipTacticalHoverComponent>(grid);
+        TryComp(computer, out GunshipControlsComponent? gunshipControls); // CMU14: firearm toggle state
+        TryComp(grid, out DropshipIntegrityComponent? shipIntegrity); // CMU14: master alarm mute state
+        TryComp(grid, out CMUDropshipMohawkExchangeComponent? mohawkExchange); // CMU14: gunship-for-mohawk exchange offer
 
         if (tacticalHoverActive ||
             !TryComp(grid, out FTLComponent? ftl) ||
@@ -984,7 +1063,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 var destination = new Destination(
                     netDestination,
                     Name(uid),
-                    comp.Ship != null,
+                    comp.Ship is { } occupant && !TerminatingOrDeleted(occupant), // CMU14: comp.Ship != null,
                     HasComp<PrimaryLandingZoneComponent>(uid)
                 );
                 destinations.Add(destination);
@@ -1004,7 +1083,9 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                                     (HasComp<RMCPlanetComponent>(gridXform.MapUid.Value) || HasComp<RMCPlanetComponent>(grid));
             }
 
-            var state = new DropshipNavigationDestinationsBuiState(flyBy, destinations, doorLockStatus, computer.Comp.RemoteControl, canTacticalLand, computer.Comp.LaunchAlarmStatus, canWithdrawReturn, tacticalHoverActive);
+            // CMU14: the exchange is only offered while parked on the round-start pad
+            var canExchangeMohawk = mohawkExchange is { Parked: true, Departing: false } && !tacticalHoverActive;
+            var state = new DropshipNavigationDestinationsBuiState(flyBy, destinations, doorLockStatus, computer.Comp.RemoteControl, canTacticalLand, computer.Comp.LaunchAlarmStatus, canWithdrawReturn, tacticalHoverActive, gunshipControls != null, gunshipControls?.Armed ?? false, shipIntegrity != null, shipIntegrity?.MasterAlarmSilenced ?? false, canExchangeMohawk, mohawkExchange?.Pending ?? false); // CMU14: firearm + alarm + exchange state
             _ui.SetUiState(computer.Owner, DropshipNavigationUiKey.Key, state);
             return;
         }
@@ -1022,7 +1103,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 departureName = Name(departureUid);
         }
 
-        var travelState = new DropshipNavigationTravellingBuiState(ftl.State, ftl.StateTime, destinationName, departureName, doorLockStatus, computer.Comp.RemoteControl, computer.Comp.LaunchAlarmStatus);
+        var travelState = new DropshipNavigationTravellingBuiState(ftl.State, ftl.StateTime, destinationName, departureName, doorLockStatus, computer.Comp.RemoteControl, computer.Comp.LaunchAlarmStatus, shipIntegrity != null, shipIntegrity?.MasterAlarmSilenced ?? false); // CMU14: alarm state
+        travelState.CanCancelFlyby = dropship != null && CanCancelFlyby(dropship, ftl); // CMU14
         _ui.SetUiState(computer.Owner, DropshipNavigationUiKey.Key, travelState);
     }
 
@@ -1125,7 +1207,9 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
 
     protected override bool IsShuttle(EntityUid dropship)
     {
-        return HasComp<ShuttleComponent>(dropship);
+        // CMU14: planet maps may retain Shuttle from their saved grid physics.
+        // return HasComp<ShuttleComponent>(dropship);
+        return HasComp<ShuttleComponent>(dropship) && !HasComp<MapComponent>(dropship);
     }
 
     protected override bool IsInFTL(EntityUid dropship)
@@ -1703,6 +1787,10 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
 
     private void OnWithdrawHijackLock(ref WithdrawFactionHijackLockEvent ev)
     {
+        // CMU14: the FOB pilot keeps boarding/hijacking contested, including stale withdrawal events.
+        if (!_withdrawConsole.IsProtectedWithdrawalAllowed())
+            return;
+
         var query = EntityQueryEnumerator<DropshipNavigationComputerComponent, WhitelistedShuttleComponent>();
         while (query.MoveNext(out var uid, out var nav, out var ws))
         {

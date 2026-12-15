@@ -86,6 +86,8 @@ public sealed partial class QueenEyeSystem : EntitySystem
         SubscribeLocalEvent<QueenEyeComponent, MoveEvent>(OnQueenEyeMove);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
+
+        InitializeZLevels();
     }
 
     private void OnQueenEyeActionMapInit(Entity<QueenEyeActionComponent> ent, ref MapInitEvent args)
@@ -137,6 +139,8 @@ public sealed partial class QueenEyeSystem : EntitySystem
         _eye.SetTarget(ent, ent.Comp.Eye, eye);
         _eye.SetDrawFov(ent, false);
         _mover.SetRelay(ent, ent.Comp.Eye.Value);
+
+        AddQueenEyeZLevelActions(ent);
     }
 
     private void OnQueenEyeActionGetVisMask(Entity<QueenEyeActionComponent> ent, ref GetVisMaskEvent args)
@@ -168,7 +172,10 @@ public sealed partial class QueenEyeSystem : EntitySystem
         if (ent.Comp.Eye is not { } eye)
             return;
 
-        RemCompDeferred<XenoWatchingComponent>(eye);
+        // CMU14: RemCompDeferred<XenoWatchingComponent>(eye);
+        _xenoWatch.ClearEyeWatch(eye);
+        if (!TerminatingOrDeleted(eye))
+            _eye.SetTarget(ent, eye);
     }
 
     private void OnQueenEyeOvipositorChanged(Entity<QueenEyeActionComponent> ent, ref XenoOvipositorChangedEvent args)
@@ -443,6 +450,8 @@ public sealed partial class QueenEyeSystem : EntitySystem
 
     private bool RemoveQueenEye(Entity<QueenEyeActionComponent> ent)
     {
+        RemoveQueenEyeZLevelActions(ent);
+
         if (ent.Comp.Eye == null)
             return false;
 
@@ -535,8 +544,7 @@ public sealed partial class QueenEyeSystem : EntitySystem
 
     public bool CanSeeTarget(Entity<QueenEyeActionComponent?> queen, EntityCoordinates target)
     {
-        if (!Resolve(queen, ref queen.Comp, false) ||
-            queen.Comp.Eye == null)
+        if (!IsMovingRemoteEye(queen.Owner)) // CMU14: applies to both remote-eye forms
         {
             return false;
         }

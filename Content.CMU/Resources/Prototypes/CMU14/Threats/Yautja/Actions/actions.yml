@@ -9,6 +9,15 @@
 
 - type: entity
   parent: CMUYautjaActionBase
+  id: CMUYautjaVoiceActionBase
+  abstract: true
+  components:
+  - type: Action
+    checkCanInteract: false
+    checkConsciousness: false
+
+- type: entity
+  parent: CMUYautjaActionBase
   id: CMUActionYautjaOpenTacticalMap
   name: Open Hunting Map
   description: Track fellow hunters and prey recently caught in a hunting trap.
@@ -331,24 +340,6 @@
   description: Trigger your thrall's self-destruct.
 - type: entity
   parent: CMUYautjaActionBase
-  id: CMUActionYautjaRecall
-  components:
-  - type: Action
-    useDelay: 5
-  - type: Sprite
-    layers:
-    - sprite: CMU14/Yautja/actions.rsi
-      state: smartdisc_framed
-      map: [enum.ActionVisuals.Icon]
-  - type: InstantAction
-    event: !type:Content.Shared.CMU14.Yautja.YautjaRecallActionEvent
-  - type: YautjaPowerAction
-    cost: 0
-
-  name: Recall Gear
-  description: Recall your deployed Yautja gear.
-- type: entity
-  parent: CMUYautjaActionBase
   id: CMUActionYautjaSelfDestruct
   components:
   - type: Action
@@ -476,10 +467,9 @@
   name: Toggle Chain Gauntlet
   description: Toggle your chain gauntlet.
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaVoiceClick
   components:
-  - type: Action
   - type: Sprite
     layers:
     - sprite: CMU14/Yautja/actions.rsi
@@ -488,10 +478,9 @@
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Yautja.YautjaVoiceClickActionEvent
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaVoiceRoar
   components:
-  - type: Action
   - type: Sprite
     layers:
     - sprite: CMU14/Yautja/actions.rsi
@@ -500,10 +489,9 @@
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Yautja.YautjaVoiceRoarActionEvent
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaVoiceLaugh
   components:
-  - type: Action
   - type: Sprite
     layers:
     - sprite: CMU14/Yautja/actions.rsi
@@ -512,10 +500,9 @@
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Yautja.YautjaVoiceLaughActionEvent
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaVoiceGrowl
   components:
-  - type: Action
   - type: Sprite
     layers:
     - sprite: CMU14/Yautja/actions.rsi
@@ -524,10 +511,9 @@
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Yautja.YautjaVoiceGrowlActionEvent
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaVoicePain
   components:
-  - type: Action
   - type: Sprite
     layers:
     - sprite: CMU14/Yautja/actions.rsi
@@ -536,10 +522,9 @@
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Yautja.YautjaVoicePainActionEvent
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaVoiceDistract
   components:
-  - type: Action
   - type: Sprite
     layers:
     - texture: Interface/Emotes/click.png
@@ -547,10 +532,9 @@
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Yautja.YautjaVoiceDistractActionEvent
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaVoiceDeathCry
   components:
-  - type: Action
   - type: Sprite
     layers:
     - sprite: CMU14/Yautja/actions.rsi
@@ -559,10 +543,9 @@
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Yautja.YautjaVoiceDeathCryActionEvent
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaVoiceDeathLaugh
   components:
-  - type: Action
   - type: Sprite
     layers:
     - sprite: CMU14/Yautja/actions.rsi
@@ -774,12 +757,11 @@
       state: bracer_framed
       map: [enum.ActionVisuals.Icon]
 - type: entity
-  parent: CMUYautjaActionBase
+  parent: CMUYautjaVoiceActionBase
   id: CMUActionYautjaAudioPanel
   name: Audio Panel
   description: Open the Yautja audio panel.
   components:
-  - type: Action
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Yautja.YautjaAudioPanelActionEvent
   - type: YautjaPowerAction
@@ -826,6 +808,24 @@
       map: [enum.ActionVisuals.Icon]
 - type: entity
   parent: CMUYautjaActionBase
+  id: CMUActionYautjaLeap
+  name: Leap
+  description: Leap to a target location.
+  components:
+  - type: Action
+    useDelay: 5
+  - type: TargetAction
+    range: 7
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:Content.Shared.CMU14.Yautja.YautjaLeapActionEvent
+  - type: Sprite
+    layers:
+    - sprite: CMU14/Yautja/actions.rsi
+      state: leap_framed
+      map: [enum.ActionVisuals.Icon]
+
+- type: entity
   id: CMUActionYautjaButcher
   name: Butcher
   description: Butcher a corpse you're standing next to for its tasty meats.
@@ -979,3 +979,17 @@
     - sprite: CMU14/Yautja/actions.rsi
       state: mark_for_hunt_framed
       map: [enum.ActionVisuals.Icon]
+
+# cmss13 observer "Join the Hunt", handed to whitelisted ghosts while a hunt is on
+- type: entity
+  id: CMUActionYautjaJoinHunt
+  components:
+  - type: Action
+    checkCanInteract: false
+  - type: Sprite
+    layers:
+    - sprite: CMU14/Yautja/mask.rsi
+      state: icon
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:YautjaJoinHuntActionEvent

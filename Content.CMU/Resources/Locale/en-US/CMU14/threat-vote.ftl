@@ -15,5 +15,7 @@ au14-threat-vote-colony-fall-observer-warning = 威胁预计在约 {$min} 至 {$
 au14-threat-vote-observer-notice = 威胁投票选中了 {$threat}。你的投票计为感兴趣。你可以在“威胁与第三方”中撤回；加入其他角色会移除你的兴趣。
 au14-threat-vote-opted-out-return-to-lobby = "威胁投票选中了 {$threat}，但该威胁在你的偏好设置中已禁用。你已被送回大厅，可以自由加入进行中游戏（JIP）。"
 au14-threat-not-selected-return-to-lobby = "你未被选为本轮威胁。你已被送回大厅，可以自由加入进行中游戏（JIP）。"
+cmu-threat-working-joes-name = Working Joes
+cmu-threat-vote-working-joes = Working Joes Shipment
 
 cmu-threat-marker-shortfall-announcement = {$kind} 生成点不足：行星 '{$planet}' 上的 '{$source}' 拥有的生成标记少于所需身体数量（{$short}）。本轮继续；没有标记的身体将不会生成。

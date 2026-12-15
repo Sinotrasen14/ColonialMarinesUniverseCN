@@ -4,6 +4,9 @@
   name: M13自动手枪
   description: M13自动手枪，一种紧凑、射速快的副武器，专为近距离防御设计。它配备40发弹匣，强调射速而非精度，能在短距离交战中提供有效的压制火力。
   components:
+  # cmu edit start: built-in ammo counter
+  - type: CMUAmmoCounter
+  # cmu edit end
   - type: Tag
     tags:
     - Sidearm

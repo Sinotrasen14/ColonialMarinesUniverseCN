@@ -40,6 +40,9 @@ cmu-medical-surgery-close-up-button = 缝合
 cmu-medical-surgery-continue-button = 继续手术
 cmu-medical-surgery-abandon-button = 放弃手术
 cmu-medical-surgery-actions-heading = 操作
+cmu-medical-surgery-elapsed-seconds = { $seconds }s
+cmu-medical-surgery-elapsed-minutes = { $minutes }m
+cmu-medical-surgery-elapsed-hours = { $hours }h{ $minutes }m
 
 # ---- Per-part section labels -----------------------------------------
 
@@ -68,7 +71,6 @@ cmu-medical-surgery-condition-in-progress = 手术进行中
 cmu-medical-surgery-condition-missing = 已断离
 
 # ---- BUI category headers ---------------------------------------------
-
 cmu-medical-surgery-category-fracture = 骨折
 cmu-medical-surgery-category-bleed = 内出血
 cmu-medical-surgery-category-burn = 烧伤
@@ -82,6 +84,12 @@ cmu-medical-surgery-category-parasite = 摘除寄生虫
 cmu-medical-surgery-category-close_up = 缝合
 cmu-medical-surgery-category-general = 其他
 cmu-medical-surgery-category-yautja_medicomp = Yautja 医疗包
+cmu-medical-fracture-severity-none = none
+cmu-medical-fracture-severity-hairline = hairline
+cmu-medical-fracture-severity-simple = simple
+cmu-medical-fracture-severity-compound = compound
+cmu-medical-fracture-severity-shattered = shattered
+cmu-medical-surgery-category-stump = Stump Care
 
 # ---- Examine surface (CMUSurgeryStateExamineSystem) ------------------
 
@@ -212,7 +220,6 @@ cmu-medical-surgery-step-prep-reattach-socket-label = 准备再接槽位
 cmu-medical-surgery-step-debride-eschar-label = 清除焦痂
 
 # ---- Surgery names ---------------------------------------------------
-
 cmu-medical-surgery-name-set-fracture = 骨折复位
 cmu-medical-surgery-name-stop-internal-bleeding = 止住内出血
 cmu-medical-surgery-name-remove-liver = 摘除肝脏
@@ -237,6 +244,20 @@ cmu-medical-surgery-name-remove-limb = 截除肢体
 cmu-medical-surgery-name-reattach-limb = 再接肢体
 cmu-medical-surgery-name-remove-larva = 摘除异形幼虫
 cmu-medical-surgery-name-debride-eschar = 清除焦痂
+cmu-medical-surgery-step-clamp-stump-artery-label = Clamp Stump Artery
+cmu-medical-surgery-step-cauterize-stump-label = Cauterize Stump
+cmu-medical-surgery-step-stabilize-wounds-label = Stabilize wounds
+cmu-medical-surgery-step-tend-wounds-label = Tend wounds
+cmu-medical-surgery-step-clamp-wounds-label = Clamp wounds
+cmu-medical-surgery-step-extract-parasite-label = Extract Parasite
+cmu-medical-surgery-step-cut-chassis-label = Cut Chassis Open
+cmu-medical-surgery-step-strip-wiring-label = Strip Damaged Wiring
+cmu-medical-surgery-step-reattach-synth-limb-label = Reattach Synth Limb
+cmu-medical-surgery-step-weld-chassis-label = Weld Chassis Shut
+cmu-medical-surgery-name-close-stump = Close Stump
+cmu-medical-surgery-name-tend-wounds = Tend wounds
+cmu-medical-surgery-name-parasite-extraction = Parasite Extraction
+cmu-medical-surgery-name-reattach-synth-limb = Reattach Synth Limb
 
 # ---- Autodoc ---------------------------------------------------------
 
@@ -376,7 +397,7 @@ cmu-body-scanner-part-cast = 已石膏固定
 cmu-body-scanner-part-tourniquet = 已使用止血带
 cmu-body-scanner-part-flesh-infection = 局部感染
 cmu-body-scanner-part-missing-limb = 缺失 / 断离肢体
-cmu-body-scanner-line-organ = { $organ }：{ $stage }（{ $current } / { $max }）
+cmu-body-scanner-line-organ = { $organ }: { $stage } ({ $current } / { $max })
 cmu-body-scanner-line-missing-organ = { $part } 中缺失 { $organ }
 cmu-body-scanner-title-state = 状态
 cmu-body-scanner-title-damage = 损伤
@@ -393,7 +414,7 @@ cmu-body-scanner-detail-flesh-infection-systemic = 全身性
 cmu-body-scanner-detail-parasite = 胸腔内的胚胎，{ $final } 的第 { $stage } 阶段
 cmu-body-scanner-detail-heart-active = { $bpm } bpm
 cmu-body-scanner-detail-no-data = 无可用诊断数据。
-cmu-body-scanner-detail-organ = { $stage }（{ $current } / { $max }）
+cmu-body-scanner-detail-organ = { $stage } ({ $current } / { $max })
 cmu-body-scanner-detail-missing-organ = 在 { $part } 中
 cmu-body-scanner-signal-heart-stopped = 心脏：未检测到活动
 cmu-body-scanner-signal-organ-damage = { $organ }：{ $stage } 器官损伤
@@ -465,3 +486,7 @@ cmu-limb-printer-slot-metal = 金属板
 cmu-autodoc-regenerate-limb-surgery = 再生肢体
 
 cmu-body-scanner-calibration-elsewhere = 你的活动校准属于另一次扫描仪访问。其倒计时仍在继续。
+
+cmu-surgery-tool-bone-graft = a bone graft
+cmu-surgery-tool-organ-clamp = an organ clamp
+cmu-surgery-tool-fix-o-vein = a Fix-O-Vein

@@ -91,9 +91,23 @@ public sealed partial class RMCConstructionSystem : EntitySystem
         if (_net.IsClient)
             return;
 
+        // CMU14 Begin: Del and Spawn below mutate the table this enumerates,
+        // which throws mid-enumeration; snapshot the uids first.
+        var toReplace = new List<EntityUid>();
         var query = EntityQueryEnumerator<RMCReplaceOnHijackLandComponent>();
-        while (query.MoveNext(out var uid, out var comp))
+        // CMU14
+        while (query.MoveNext(out var uid, out _))
         {
+            toReplace.Add(uid);
+        }
+
+        foreach (var uid in toReplace)
+        {
+            if (TerminatingOrDeleted(uid)
+                || !TryComp(uid, out RMCReplaceOnHijackLandComponent? comp))
+                continue;
+        // CMU14 End
+
             if (!TryComp(uid, out TransformComponent? xform)
                 || !_zLevels.IsSameZNetwork(xform.MapUid, ev.Map)) // CMU14
                 continue;
@@ -149,6 +163,12 @@ public sealed partial class RMCConstructionSystem : EntitySystem
 
         var direction = transform.LocalRotation.GetCardinalDir();
         var coordinates = transform.Coordinates;
+        // CMU14: some builds go on the tile in front of the user
+        if (proto.CMUBuildInFront && transform.GridUid is { } buildGrid && TryComp(buildGrid, out MapGridComponent? buildGridComp))
+        {
+            var front = _map.LocalToTile(buildGrid, buildGridComp, coordinates) + direction.ToIntVec();
+            coordinates = _map.GridTileToLocal(buildGrid, buildGridComp, front);
+        }
 
         if (!proto.IgnoreBuildRestrictions && !CanBuildAt(coordinates, proto.Prototype, out var popup, direction: direction, collision: proto.RestrictedCollisionGroup, user: user))
         {

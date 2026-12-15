@@ -1,5 +1,6 @@
 cmu-job-name-pathogen-bloodburster = 爆血体
 cmu-job-description-pathogen-bloodburster = 一个刚撕开活体宿主钻出来的、长着锋利爪子的小型恐怖存在。快速进化并加入你的姐妹们。
+cmu-job-name-pathogen-aberration-bloodburster = Aberration Bloodburster
 
 cmu-job-name-pathogen-sprinter = 疾行者
 cmu-job-description-pathogen-sprinter = 一个速度极快的四足恐怖存在。快速进化为新形态或枯萎体。
@@ -43,6 +44,8 @@ cmu14-overmind-no-core-initial = 主脑已经苏醒，但感知不到枯萎核�
 cmu14-overmind-no-core-warning-2min = 主脑变得虚弱——没有枯萎核心将它束缚在这个世界上。还剩2分钟。
 cmu14-overmind-no-core-warning-1min = 主脑正在消逝。如果没有枯萎核心，只剩1分钟它就会消失。
 cmu14-overmind-no-core-died = 主脑，无束缚且漂泊，溶解了。枯萎核心的缺失已经夺走了它。
+cmu14-overmind-hijack-needs-core = Bring a blight core aboard before launching. We will die if all our cores are left on the planet.
+cmu14-overmind-wounded-form = We must recover from our wounds before we can take physical form.
 
 cmu-job-name-pathogen-haze = 雾霭
 cmu-job-description-pathogen-haze = 汇流的一个支援型菌株，治疗伤口和传播孢子并重。

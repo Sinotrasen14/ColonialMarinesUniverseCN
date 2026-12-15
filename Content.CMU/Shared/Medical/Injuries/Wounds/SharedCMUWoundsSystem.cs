@@ -48,6 +48,9 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
     [Dependency] protected CMUWoundLedgerSystem WoundLedger = default!;
     [Dependency] protected DamageableSystem Damageable = default!;
     [Dependency] protected INetManager Net = default!;
+
+    private readonly List<EntityUid> _expiredSuppressions = new();
+    private TimeSpan _nextSuppressionCheck;
     [Dependency] protected RMCUnrevivableSystem Unrevivable = default!;
 
     private static readonly ProtoId<DamageGroupPrototype> BruteGroup = "Brute";
@@ -307,7 +310,8 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
         // a different source means the patient has developed a new active IB.
         if (TryComp<CMUInternalBleedingSuppressedComponent>(part, out var suppressed))
         {
-            if (IsSuppressedBleedSourceMatch(suppressed.Source, source)
+            if ((suppressed.ExpiresAt is not { } expires || Timing.CurTime < expires)
+                && IsSuppressedBleedSourceMatch(suppressed.Source, source)
                 && maxRate <= suppressed.BloodlossPerSecond + 0.001f)
             {
                 if (HasComp<InternalBleedingComponent>(part))
@@ -387,6 +391,17 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
                 maxRate = existing.BloodlossPerSecond;
                 source = existing.Source;
             }
+        }
+
+        // Drug suppression hides the active bleed, but does not treat its persistent source.
+        // Include it even at expiry so recomputation can restore it before removing the suppression.
+        if (TryComp<CMUInternalBleedingSuppressedComponent>(part, out var suppressed)
+            && suppressed.ExpiresAt != null
+            && IsPersistentSeedSource(suppressed.Source)
+            && suppressed.BloodlossPerSecond > maxRate)
+        {
+            maxRate = suppressed.BloodlossPerSecond;
+            source = suppressed.Source;
         }
     }
 
@@ -510,6 +525,67 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
         ClearInternalBleed(part, true);
     }
 
+    /// <summary>
+    ///     Holds a limb's internal bleed back for a while without treating it, the way a clotting drug does. Calling it
+    ///     again pushes the end back. Once it runs out the bleed comes back as it was, unless it was clamped for good.
+    /// </summary>
+    public void SuppressInternalBleedFor(EntityUid part, TimeSpan duration)
+    {
+        if (Net.IsClient || IsSynthOwned(part))
+            return;
+
+        part = GetBleedSite(part);
+        var expires = Timing.CurTime + duration;
+        if (TryComp<CMUInternalBleedingSuppressedComponent>(part, out var suppressed))
+        {
+            // A surgical clamp already holds it for good.
+            if (suppressed.ExpiresAt is not { } current)
+                return;
+
+            if (!HasComp<InternalBleedingComponent>(part))
+            {
+                if (expires > current)
+                    suppressed.ExpiresAt = expires;
+                return;
+            }
+        }
+
+        if (!TryComp<InternalBleedingComponent>(part, out var existing))
+            return;
+
+        suppressed = EnsureComp<CMUInternalBleedingSuppressedComponent>(part);
+        suppressed.Source = existing.Source;
+        suppressed.BloodlossPerSecond = existing.BloodlossPerSecond;
+        suppressed.ExpiresAt = expires;
+
+        RemComp<InternalBleedingComponent>(part);
+        RaiseInternalBleedingChanged(part, true);
+    }
+
+    /// <summary>
+    ///     Lets internal bleeds held back by a drug start again once it has worn off.
+    /// </summary>
+    protected void ExpireInternalBleedSuppression()
+    {
+        var now = Timing.CurTime;
+        if (now < _nextSuppressionCheck)
+            return;
+
+        _nextSuppressionCheck = now + TimeSpan.FromSeconds(1);
+        _expiredSuppressions.Clear();
+        var query = EntityQueryEnumerator<CMUInternalBleedingSuppressedComponent>();
+        while (query.MoveNext(out var uid, out var suppressed))
+        {
+            if (suppressed.ExpiresAt is { } expires && now >= expires)
+                _expiredSuppressions.Add(uid);
+        }
+
+        foreach (var part in _expiredSuppressions)
+        {
+            RecomputeInternalBleed(part);
+        }
+    }
+
     private void ClearInternalBleed(EntityUid part, bool suppressCurrentSource)
     {
         RemComp<CMUSurgicalInternalBleedingComponent>(part);
@@ -523,6 +599,7 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
                 var suppressed = EnsureComp<CMUInternalBleedingSuppressedComponent>(part);
                 suppressed.Source = existing.Source;
                 suppressed.BloodlossPerSecond = existing.BloodlossPerSecond;
+                suppressed.ExpiresAt = null;
             }
             else
             {
@@ -532,6 +609,7 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
                     var suppressed = EnsureComp<CMUInternalBleedingSuppressedComponent>(part);
                     suppressed.Source = source;
                     suppressed.BloodlossPerSecond = rate;
+                    suppressed.ExpiresAt = null;
                 }
             }
         }
@@ -879,6 +957,23 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
         return ((primary | secondary) & mechanismMask) != WoundMechanismFlags.None;
     }
 
+    public bool HasActiveSurfaceBleeding(EntityUid part)
+    {
+        if (!TryComp<BodyPartWoundComponent>(part, out var wounds))
+            return false;
+        if (wounds.ExternalBleeding != ExternalBleedTier.None)
+            return true;
+
+        foreach (var entry in wounds.Entries)
+        {
+            var wound = entry.Wound;
+            if (!wound.Treated && wound.Bloodloss > 0f &&
+                (wound.StopBleedAt == null || wound.StopBleedAt > Timing.CurTime))
+                return true;
+        }
+        return false;
+    }
+
     /// <summary>
     ///     Permanently controls surface bleeding without marking wound rows treated.
     ///     The external tier is an independent source even when every wound row has been dressed.
@@ -1015,13 +1110,26 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
         }
         finally
         {
-            foreach (var wounds in _dueExternalBleeds)
-                if (wounds.ScheduleChanged != null && !MetaData(wounds.ScheduledOwner).EntityPaused) ScheduleWounds(wounds);
-            foreach (var bleeding in _dueInternalBleeds)
-                if (bleeding.ScheduleChanged != null && !MetaData(bleeding.ScheduledOwner).EntityPaused) ScheduleInternalBleed(bleeding);
-            _dueExternalBleeds.Clear();
-            _dueInternalBleeds.Clear();
-            _updatingWoundSchedules = false;
+            // One bad entry here must not leave the guard set, or every later scan returns early.
+            try
+            {
+                foreach (var wounds in _dueExternalBleeds)
+                    if (wounds.ScheduleChanged != null
+                        && !TerminatingOrDeleted(wounds.ScheduledOwner)
+                        && !MetaData(wounds.ScheduledOwner).EntityPaused)
+                        ScheduleWounds(wounds);
+                foreach (var bleeding in _dueInternalBleeds)
+                    if (bleeding.ScheduleChanged != null
+                        && !TerminatingOrDeleted(bleeding.ScheduledOwner)
+                        && !MetaData(bleeding.ScheduledOwner).EntityPaused)
+                        ScheduleInternalBleed(bleeding);
+            }
+            finally
+            {
+                _dueExternalBleeds.Clear();
+                _dueInternalBleeds.Clear();
+                _updatingWoundSchedules = false;
+            }
         }
     }
 

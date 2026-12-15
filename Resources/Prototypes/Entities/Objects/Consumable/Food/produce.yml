@@ -2600,7 +2600,9 @@
   name: 棉铃 | cotton boll
   description: 蛾类最爱的零食，和它们一样毛茸茸的。 | Moth people's favorite snack, and just as fluffy as them.
   id: CottonBol
-  parent: [FoodProduceBase, BaseSlicingRefinableFood]
+  # CMU14: fiber processing accepts slicing tools without requiring a food utensil.
+  # parent: [FoodProduceBase, BaseSlicingRefinableFood]
+  parent: [FoodProduceBase, BaseSlicingRefinable]
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/cotton.rsi

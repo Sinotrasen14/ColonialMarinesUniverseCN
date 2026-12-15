@@ -86,6 +86,19 @@ cmu-asrs-boot-manifest = ASRS/88 装载控制
 cmu-asrs-boot-ready = ASRS/88 装载控制
     所有系统正常 // 装载舱就绪
 cmu-asrs-idle = ASRS 装载舱 // 待机
+cmu-asrs-category-faction-requisitions = Faction Requisitions
+cmu-asrs-category-faction-specialist-ammo = Faction Specialist Ammo
+    CARGO: { $weight } WT
+    SHIPMENTS: { $crates }
+    {"["}01] POLLING STORAGE BUS...
+    {"["}02] WAITING FOR BAY TELEMETRY
+    {"["}OK] STORAGE BUS
+    {"["}03] HOMING CRANE SERVOS...
+    {"["}OK] CRANE DATUM
+    {"["}04] ZEROING CARGO SCALES...
+    {"["}OK] WEIGHT CELLS
+    {"["}05] MOUNTING MANIFEST VOLUME...
+    ALL SYSTEMS NOMINAL // LOAD BAY READY
     ═══════════════════════════════════
     起重机位置 { $position } // 等待清单
     存储总线安静 // 平台监控活动

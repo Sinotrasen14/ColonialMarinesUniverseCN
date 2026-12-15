@@ -9,12 +9,13 @@ cmu-cmd-client-memory-help = 用法：
 cmu-cmd-client-memory-baseline = 客户端内存基线已在 tick { $tick } 捕获。
 cmu-cmd-client-memory-unknown-mode = 未知模式“{ $mode }”。
 cmu-cmd-client-memory-title = == CMU 客户端计数 ==
-cmu-cmd-client-memory-tick = Tick：{ $tick }
+cmu-cmd-client-memory-tick = Tick: { $tick }
 cmu-cmd-client-memory-sandbox-note = 内容沙盒省略了运行时内存、GC、进程和 ThreadPool 计数器。
 cmu-cmd-client-memory-counts = 实体：{ $entities }{ $entityDelta } | 组件：{ $components }{ $componentDelta }
 cmu-cmd-client-memory-top-components = 组件排行
 cmu-cmd-client-memory-top-prototypes = 原型排行
 cmu-cmd-client-memory-maps = 地图
+    Use baseline, wait while counts grow, then diff.
 cmu-cmd-client-memory-section = == { $title } ==
 cmu-cmd-client-memory-none =   无
 cmu-cmd-client-memory-row = { $index }. { $key } 计数={ $count }{ $delta }
@@ -50,6 +51,7 @@ cmu-cmd-medical-perf-internals =   可见的附着 CMU 内部结构：{ $count }
 cmu-cmd-medical-perf-status-candidates =   状态图标候选：{ $count }
 cmu-cmd-medical-perf-health-candidates =   健康条候选：{ $count }
 cmu-cmd-medical-perf-marine-candidates =   海军陆战队员图标候选：{ $count }
-
 cmu-cmd-server-perf-pvs-written = PVS 阶段窗口已写入 cmu.server-performance sawmill。
 cmu-cmd-server-perf-physics-written = 物理控制器窗口和物体普查已写入 cmu.server-performance sawmill。
+cmu-cmd-server-perf-window-written = Server performance window written to the cmu.server-performance sawmill.
+cmu-cmd-server-perf-window-unavailable = Enable cmu.server_performance.window_enabled and the performance monitor, then allow a measurement window to accumulate.

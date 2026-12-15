@@ -91,14 +91,16 @@
     pocket1: AU14PouchToolsFilledComtech
     pocket2: AU14PouchIFAKFill
     back: AU14MolleSatchel
-    ears: AU14CMBHeadset
+    ears: CMUHeadsetUNISC
     gloves: AU14PVEHandsInsulatedBlackMarine
     suitstorage: RMCWeaponRifleM54CMK1
   storage:
+    outerClothing:
+    - CMMagazineRifleM54CMK1AP
+    - CMMagazineRifleM54CMK1AP 
     back:
     - BedrollFolded
     - CMMRE
-    - CMEncryptionKeyUNISC
 
 - type: playTimeTracker
   id: AU14JobUNISCRifleman

@@ -11,8 +11,8 @@
 - type: entity
   parent: VehicleHumveeHardpointBase
   id: VehicleHumveeWheel # CMU14
-  name: 悍马车轮
-  description: 加固型悍马车轮。
+  name: M1531-W2 humvee wheel
+  description: A reinforced humvee wheel.
   components:
   - type: Sprite
     state: tires
@@ -31,8 +31,8 @@
 - type: entity
   parent: VehicleHumveeHardpointBase
   id: VehicleHumveeTurret
-  name: 悍马炮塔
-  description: 车顶安装的悍马炮塔。
+  name: humvee turret
+  description: A roof-mounted humvee turret.
   components:
   - type: Sprite
     state: humveeturret
@@ -48,7 +48,8 @@
   - type: VehicleTurret
     rotateToCursor: true
     stabilizedRotation: false
-    rotationSpeed: 180
+    # CMU14: rotationSpeed: 180
+    rotationSpeed: 90
     showOverlay: true
     useDirectionalOffsets: true
     overlayRsi: _RMC14/Structures/Vehicles/humvee.rsi
@@ -91,8 +92,8 @@
 - type: entity
   parent: VehicleHumveeTurret
   id: VehicleHumveeTurretArmed
-  name: 悍马炮塔
-  description: 一个安装在车顶的悍马炮塔，已预先配备其火炮。
+  name: humvee turret
+  description: A roof-mounted humvee turret pre-fitted with its cannon.
   components:
   - type: ItemSlots
     slots:
@@ -111,9 +112,12 @@
 - type: entity
   parent: VehicleHumveeTurret
   id: VehicleHumveeARCTurret
-  name: 悍马炮塔
-  description: 一个车顶安装的悍马炮塔，已预装其ARC加农炮。
+  name: humvee turret
+  description: A roof-mounted humvee turret pre-fitted with its ARC cannon.
   components:
+  # CMU14: keep the ARC variant's original handling.
+  - type: VehicleTurret
+    rotationSpeed: 180
   - type: ItemSlots
     slots:
       turret-cannon:
@@ -130,16 +134,21 @@
 
 - type: entity
   parent: VehicleHumveeHardpointBase
-  id: VehicleHumveeCannon
-  name: 悍马机炮
-  description: 用于悍马挂载点的固定前向机炮。
+  # CMU14: id: VehicleHumveeCannon
+  # Only the standard Humvee inherits the heat cycle defined in CMU content.
+  id: CMUVehicleHumveeCannonBase
+  abstract: true
+  # CMU14: name: humvee cannon
+  # CMU14: description: A fixed forward cannon for a humvee hardpoint.
+  name: 10mm M56V humvee GPMG
+  description: A fixed forward GPMG supplied from 10x28mm cupola ammo bins.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     state: humveecannon
   - type: HardpointItem
@@ -175,7 +184,7 @@
     accuracyMultiplierUnwielded: 5
   - type: BallisticAmmoProvider
     cycleable: false
-    proto: VehicleCartridgeRERotaryCannon10x50mm
+    proto: VehicleCartridgeSentry10x28mm
     capacity: 500
   - type: VehicleHardpointAmmo
     magazineSize: 500
@@ -183,7 +192,7 @@
   - type: GunFireArc
     arc: 180
   - type: RefillableByBulletBox
-    bulletType: VehicleAmmoBoxRERotaryCannon
+    bulletType: VehicleAmmoBoxCupola
   - type: GunMuzzleOffset
     offset: "0,-0.8"
     muzzleOffset: "0,0"
@@ -193,17 +202,18 @@
     vehicleState: humveecannon_0
 
 - type: entity
-  parent: VehicleHumveeCannon
+  # CMU14: parent: VehicleHumveeCannon
+  parent: CMUVehicleHumveeCannonBase
   id: VehicleHumveeARCCannon
-  name: ARC 机炮
-  description: 一种为 ARC 悍马车炮塔配置的点射机炮。
+  name: 20mm RE700V-B humvee-mounted
+  description: A burst-fire cannon configured for an ARC humvee turret.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: HardpointIntegrity
     integrity: 125
   - type: Gun
@@ -213,19 +223,27 @@
     selectedMode: Burst
     availableModes:
     - Burst
+  - type: BallisticAmmoProvider
+    cycleable: false
+    proto: VehicleCartridgeRERotaryCannon20x102mm
+    capacity: 500
+  - type: RefillableByBulletBox
+    bulletType: VehicleAmmoBoxRERotaryCannon
 
 - type: entity
   parent: VehicleHumveeHardpointBase
   id: VehicleHumveeLauncher
-  name: 悍马发射器
-  description: 悍马的发射器挂载点。
+  # CMU14: name: humvee launcher
+  # CMU14: description: A launcher hardpoint for a humvee.
+  name: M271A1 humvee grenade launcher
+  description: A six-shot grenade launcher for a humvee, supplied from vehicle grenade launcher ammo crates.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     state: humveelauncher
   - type: HardpointItem
@@ -276,8 +294,8 @@
 - type: entity
   parent: VehicleHumveeHardpointBase
   id: VehicleHumveeSnowplow
-  name: 悍马雪犁
-  description: 用于悍马的加固型雪犁附件。
+  name: M16B2 humvee snowplow
+  description: A reinforced plow attachment for a humvee.
   components:
   - type: Sprite
     state: snowplow
@@ -301,8 +319,8 @@
 - type: entity
   parent: VehicleHumveeHardpointBase
   id: VehicleHumveeOverlight
-  name: 悍马顶灯
-  description: 悍马的车顶灯阵列。
+  name: AN/VSS-9 humvee overlight
+  description: An overlight array for a humvee.
   components:
   - type: Sprite
     state: overlight
@@ -323,8 +341,8 @@
 - type: entity
   parent: VehicleHumveeHardpointBase
   id: VehicleHumveeHatch
-  name: 悍马舱门
-  description: 一种用于悍马的舱门总成。
+  name: humvee hatch
+  description: A hatch assembly for a humvee.
   components:
   - type: Sprite
     state: humveehatch

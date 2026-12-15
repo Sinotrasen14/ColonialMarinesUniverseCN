@@ -1,8 +1,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankFlamer # CMU14
-  name: 坦克喷火器
-  description: 坦克上安装的喷火器挂载点。
+  name: M4A3R3 flamethrower
+  description: A tank-mounted M4A3R3 flamethrower hardpoint.
   components:
   - type: Sprite
     state: flamer
@@ -37,7 +37,8 @@
     selectedMode: FullAuto
     availableModes:
     - FullAuto
-    soundGunshot: /Audio/_RMC14/Weapons/Guns/Flamer/gun_flamethrower2.ogg
+    soundGunshot:
+      collection: RMCFlamerShoot
     cameraRecoilScalar: 0
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 4
@@ -50,10 +51,13 @@
         - ReagentId: RMCNapalmUTTank
           Quantity: 100
   - type: RMCFlamerAmmoProvider
+  - type: CMUFlamerZFalloff # CMU14
+    falloffPerLevel: 0.45
   - type: RMCFlamerTank
     maxIntensity: 30
     maxDuration: 20
     maxRange: 9
+    coneMaxWidth: 5 # CMU14: vehicle flamer projects its full reach (default) in the widest cone
     reagentWhitelist:
     - RMCNapalmUTTank
   - type: RMCFlushableSolution
@@ -79,15 +83,15 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankGrenadeLauncher # CMU14
-  name: 坦克榴弹发射器
-  description: 坦克上的榴弹发射器挂载点。
+  name: 30mm M95C grenade launcher
+  description: A 30x71mm tank-mounted cupola M95 GL, fires semi-auto. Produced by Armat Battlefield Systems.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     state: glauncher
   - type: HardpointItem
@@ -161,15 +165,15 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankTowLauncher # CMU14
-  name: 坦克陶式导弹发射器
-  description: 坦克上安装的陶式导弹发射器挂载点。
+  name: 84mm MSS 2.4 AC 'Lanca' ATGM launcher
+  description: A tank-mounted 84mm ATGM launcher hardpoint, developed in the southern hemisphere of Earth UA.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     state: tow_launcher
   - type: HardpointItem
@@ -239,15 +243,18 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankM56Cupola # CMU14
-  name: M56炮塔
-  description: 一个安装在指挥塔上的武器挂点。
+  name: 10mm M56C cupola-mounted GPMG
+  description: A 10x28mm cupola-mounted vehicle version of M56 smartgun, comes with IFF.
   components:
+  # cmu edit start: caseless
+  - type: CMUCaselessGun
+  # cmu edit end
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     state: m56_cupola
   - type: HardpointItem
@@ -316,15 +323,15 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankRERE700 # CMU14
-  name: RE700 炮塔
-  description: 一个安装在炮塔顶部的双管武器挂点。集成的敌我识别组件似乎缺失。
+  name: 10mm M56C-2R twin-linked GPMG
+  description: A 10x28mm dual-barrel cupola-mounted GPMG, spun off the good old m56, albeit in a twin-barrel configuration. The integrated IFF component is missing from the newer variants, a cost-cutting measure.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     state: re700_cupola
   - type: HardpointItem
@@ -365,7 +372,7 @@
     accuracyMultiplierUnwielded: 5
   - type: BallisticAmmoProvider
     cycleable: false
-    proto: VehicleCartridgeSentry10x50mm
+    proto: VehicleCartridgeSentry10x28mm
     capacity: 500
   - type: VehicleHardpointAmmo
     magazineSize: 500
@@ -391,15 +398,15 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankCupolaTWE # CMU14
-  name: 不当的 L98 10x28mm 车体通用机枪
-  description: 帝国在动力炮塔中装备的车体机枪。结构紧凑，配有集成液冷，装甲车体可抵御轻武器。然而，其水平回转角仅限于前向扇区，垂直回转角不超过23度。所安装的武器是标准10x28mm脉冲式通用机枪的重枪管型号。该武器由Weyland Yutani根据Armat的许可制造。
+  name: 10mm L98 Hull GPMG
+  description: Imperial implementation of a 10x28mm hull machine gun in a powered cupola. Compact with integrated liquid cooling, and armored hull proofed to small arms. However, its angle of horizontal traverse is limited to the front arc, and its vertical no more than 23 degrees. The mounted weapon is a heavy barreled variant of the regular 10x28mm pulse-action general purpose machine gun. It is built under license from Armat by Weyland Yutani.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     sprite: CMU14/Structures/vehicles/fv150/icons.rsi
     state: mounted_cupola
@@ -444,7 +451,7 @@
     accuracyMultiplierUnwielded: 5
   - type: BallisticAmmoProvider
     cycleable: false
-    proto: VehicleCartridgeSentry10x50mm
+    proto: VehicleCartridgeSentry10x28mm
     capacity: 500
   - type: VehicleHardpointAmmo
     magazineSize: 500

@@ -10,6 +10,7 @@
   description: A high-value weapons cache accessible only with INSFOR operational funds.
   suffix: INSFOR, Objective Points
   components:
+  - type: CMUVendGunsOnSafety
   - type: Pullable
   - type: Sprite
     sprite: CMU14/Structures/Vendors/genericweaponrack.rsi
@@ -112,6 +113,9 @@
         points: 5
     - name: Special Weapons
       entries:
+      - id: CMStunbaton
+        amount: 3
+        points: 1
       - id: RMCWeaponLauncherHJRA12
         amount: 1
         points: 10
@@ -333,6 +337,9 @@
       - id: AU14IEDLarge
         amount: 3
         points: 15
+      - id: CMULungeMine
+        amount: 2
+        points: 20
     - name: Protective Equipment
       entries:
       - id: CMUArmorProdigyFlakVestAlt
@@ -394,8 +401,8 @@
     - name: Special Equipment
       entries:
       - id: CMUFlareJeepDropCLF
-        amount: 1
-        points: 200
+        amount: 2
+        points: 100
       - id: CMUDeployableZLevelLadder
         amount: 2
         points: 10
@@ -619,7 +626,7 @@
     layers:
     - state: inkgon
   - type: Storage
-    maxItemSize: Normal
+    maxItemSize: Tiny # only holds ink cartridges; Normal made bags refuse the gun
     grid:
     - 0,0,1,1
     whitelist:

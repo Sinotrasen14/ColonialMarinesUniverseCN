@@ -41,6 +41,8 @@
   - type: DamageMultiplierFlags
     flags: Breaching
   - type: RMCMesonsNonviewable
+  - type: XenoWeedable # CMU14: weeds grow over windows like cmss13
+    spawn: CMUXenoWeedsWindow # CMU14
 
 - type: entity
   abstract: true
@@ -62,6 +64,10 @@
     damageModifierSet: StructuralMarine
   - type: Injurable
     damageContainer: StructuralMarine
+  - type: ExplosionResistance
+    worn: false
+    damageCoefficientOverrides:
+      RMCMortarFrag: 10
   - type: XenoToggleChargingDamage
     stageLoss: 2
     damage:
@@ -78,6 +84,7 @@
   name: 船体窗
   description: 一扇墙框内带有特殊杆状矩阵的玻璃窗。这一扇由异域材料制成，用以防止船体破损。无法从这里穿过。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
 #cmu edit start: breakable once a hijacked dropship crashes into the ship
   - type: CMUCrashBreakableHull
 #cmu edit end
@@ -102,6 +109,7 @@
   name: 船体窗
   description: 一扇玻璃窗，墙框内嵌有特殊的杆状矩阵。这一扇由奇异材料制成，用于防止船体破损。这里无法通过。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
 #cmu edit start: breakable once a hijacked dropship crashes into the ship
   - type: CMUCrashBreakableHull
 #cmu edit end
@@ -124,6 +132,7 @@
   name: 船体窗
   description: 一扇玻璃窗，壁框内嵌有特殊的杆状矩阵。这一扇由奇异材料制成，用于防止船体破损。无法从这里通过。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
 #cmu edit start: breakable once a hijacked dropship crashes into the ship
   - type: CMUCrashBreakableHull
 #cmu edit end
@@ -215,6 +224,7 @@
   name: 船体窗
   description: 一扇超强化窗户，旨在确保研究区域安全。这一扇由异星材料制成，以防止船体破裂。无法从这里通过。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Corrodible
     isCorrodible: false
   - type: Sprite
@@ -236,6 +246,7 @@
   name: 加固窗
   description: 一扇玻璃窗，墙框内带有特殊的杆状矩阵。它看起来相当坚固。可能需要几次重击才能将其打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/white_reinforced_window.rsi
     state: white_rwindow0
@@ -351,6 +362,7 @@
   name: 强化窗
   description: 一扇墙框内带有特殊杆状矩阵的玻璃窗。它看起来相当坚固。可能需要几下重击才能将其打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/colony_rwindow.rsi
     state: col_rwindow0
@@ -426,6 +438,7 @@
   name: 强化窗
   description: 一扇嵌在墙框里的玻璃窗，内部带有特殊的杆状矩阵。它看起来相当坚固。可能需要重击几下才能打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/colony_rwindow.rsi
     state: col_rwindow0
@@ -534,6 +547,7 @@
   name: 加固窗
   description: 一扇墙框内嵌有特殊杆状矩阵的玻璃窗。它看起来相当坚固。可能要重重击打几下才能将它打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/wood_rwindow.rsi
     state: wood_rwindow0
@@ -589,6 +603,7 @@
   name: 加固窗
   description: 一扇嵌在墙框里的玻璃窗，内部有特殊的杆状阵列。它看起来相当坚固。可能要重重击打几下才能打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/ai_rwindow.rsi
     state: ai_rwindow0

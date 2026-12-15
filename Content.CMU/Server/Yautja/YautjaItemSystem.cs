@@ -103,6 +103,7 @@ public sealed partial class YautjaItemSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<YautjaCleanerComponent, AfterInteractEvent>(OnCleanerAfterInteract);
+        SubscribeLocalEvent<ItemComponent, GetVerbsEvent<UtilityVerb>>(OnItemGetCleanerVerbs);
         SubscribeLocalEvent<YautjaCleanerComponent, YautjaCleanserDoAfterEvent>(OnCleanserDoAfter);
         SubscribeLocalEvent<YautjaDissolvingComponent, BeforeMeltedEvent>(OnCleanserBeforeMelted);
         SubscribeLocalEvent<YautjaScalableRepairComponent, ExaminedEvent>(OnScalableRepairExamined);
@@ -202,6 +203,27 @@ public sealed partial class YautjaItemSystem : EntitySystem
             return;
 
         args.Handled = TryStartCleanser(cleaner, args.User, target, args.CanReach);
+    }
+
+    // bags, belts and quivers take the vial on click instead of letting AfterInteract run, so give them a verb
+    private void OnItemGetCleanerVerbs(Entity<ItemComponent> ent, ref GetVerbsEvent<UtilityVerb> args)
+    {
+        if (!args.CanAccess ||
+            !args.CanInteract ||
+            args.Using is not { } used ||
+            !TryComp(used, out YautjaCleanerComponent? cleaner))
+        {
+            return;
+        }
+
+        var user = args.User;
+        var target = ent.Owner;
+        args.Verbs.Add(new UtilityVerb
+        {
+            Text = Loc.GetString("cmu-yautja-cleanser-verb"),
+            Priority = -1,
+            Act = () => TryStartCleanser((used, cleaner), user, target, true),
+        });
     }
 
     private bool TryStartCleanser(Entity<YautjaCleanerComponent> cleaner, EntityUid user, EntityUid target, bool canReach)
@@ -1224,7 +1246,7 @@ public sealed partial class YautjaItemSystem : EntitySystem
         if (!_actionBlocker.CanConsciouslyPerformAction(user))
             return;
 
-        if (!HasComp<HumanoidProfileComponent>(user) || !CanUseYautjaTech(user))
+        if (!HasComp<HumanoidProfileComponent>(user))
         {
             _popup.PopupEntity(Loc.GetString("cmu-yautja-falcon-drone-denied"), user, user, PopupType.SmallCaution);
             return;
@@ -1266,13 +1288,16 @@ public sealed partial class YautjaItemSystem : EntitySystem
         _actions.AddAction(user, ref controller.RecallAction, controller.RecallActionId);
 
         _transform.AttachToGridOrMap(deployed);
+        EntityManager.System<CMUYautjaEffectsSystem>().Motion(deployed, CMUYautjaEffect.FalconDeploy,
+            CMUYautjaPresentation.FalconDuration, user);
         EnsureComp<InputMoverComponent>(deployed);
         _mover.SetRelay(user, deployed);
         var interactionRelay = EnsureComp<InteractionRelayComponent>(user);
         _interaction.SetRelay(user, deployed, interactionRelay);
         if (eye != null && TryComp(user, out ActorComponent? actor) && actor.PlayerSession != null)
             _eye.SetTarget(user, deployed, eye);
-        _audio.PlayPvs(drone.Comp.DeploySound, deployed);
+        // cmss13 deploys the falcon silently, so only the pilot hears it go up
+        _audio.PlayEntity(drone.Comp.DeploySound, user, deployed);
         _popup.PopupEntity(Loc.GetString("cmu-yautja-falcon-drone-deployed"), user, user);
     }
 
@@ -1301,6 +1326,7 @@ public sealed partial class YautjaItemSystem : EntitySystem
             return;
 
         args.Handled = true;
+        EntityManager.System<CMUYautjaEffectsSystem>().Recall(CMUYautjaEffect.FalconRecall, ent.Comp.Drone, ent);
         CleanupFalconController(ent.Owner, ent.Comp, deleteDrone: true, restoreEye: true);
         _popup.PopupEntity(Loc.GetString("cmu-yautja-falcon-drone-recalled"), args.Performer, args.Performer);
     }

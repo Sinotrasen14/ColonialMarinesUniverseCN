@@ -260,6 +260,11 @@ namespace Content.Client.LateJoin
                         if (!JobMatchesFilter(_factionFilter, jobId))
                             continue;
 
+                        // CMU14: the ancient slot is staff/ancients only, don't dangle it at everyone else
+                        if (jobId == "CMUYautjaAncient" &&
+                            !_entitySystem.GetEntitySystem<Content.Client.CMU14.Yautja.Lobby.YautjaHuntLobbySystem>().AncientSlotAllowed)
+                            continue;
+
                         if (!stationAvailable.ContainsKey(jobId))
                             continue;
 
@@ -369,7 +374,7 @@ namespace Content.Client.LateJoin
                                 HorizontalAlignment = HAlignment.Right,
                             });
                         }
-                        else if (value == 0)
+                        else if (value == 0 && !CmuJobOpenAtZero(prototype.ID)) // CMU14: leaders skip the hunter cap
                         {
                             jobButton.Disabled = true;
                         }
@@ -395,7 +400,7 @@ namespace Content.Client.LateJoin
 
         public static bool JobMatchesFilter(string? factionFilter, string jobId)
         {
-            return factionFilter is not ("hunt" or "hunters") || jobId == "CMUYautjaHunter";
+            return factionFilter is not ("hunt" or "hunters") || jobId is "CMUYautjaHunter" or "CMUYautjaAncient" or "CMUYautjaStranded"; // CMU14
         }
 
         private void JobsAvailableUpdated(IReadOnlyDictionary<NetEntity, Dictionary<ProtoId<JobPrototype>, int?>> updatedJobs)
@@ -417,7 +422,7 @@ namespace Content.Client.LateJoin
                                 if (matchingJobButton.Amount != updatedJobValue)
                                 {
                                     matchingJobButton.RefreshLabel(updatedJobValue);
-                                    matchingJobButton.Disabled |= matchingJobButton.Amount == 0;
+                                    matchingJobButton.Disabled |= matchingJobButton.Amount == 0 && !CmuJobOpenAtZero(existingJobEntry.Key); // CMU14: leaders skip the hunter cap
                                 }
                             }
                         }

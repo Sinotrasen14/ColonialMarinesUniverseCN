@@ -46,6 +46,10 @@
         amount: 20
     - name: Headgear
       entries:
+      - id: AU14UPPConscriptHelmetmask
+        amount: 40
+      - id: ArmorHelmetSPP
+        amount: 2
       - id: AU14UPPNavalInfantryHelmet
         amount: 40
       - id: AU14UPPPatrolCap
@@ -320,8 +324,12 @@
         amount: 1
       - id: RMCPowerCellHigh
         amount: 5
-      - id: RMCCableCoil
-        amount: 15
+      - id: CMUCableThinHVStack
+        amount: 5
+      - id: CMUCableThinMVStack
+        amount: 5
+      - id: CMUCableThinLVStack
+        amount: 5
     - name: Flares and lights
       entries:
       - id: RMCBoxFlashlights
@@ -375,6 +383,8 @@
         amount: 3
       - id: AU14GuidebookSOP
         amount: 3
+      - id: CMURiotBaton
+        amount: 5
 
 - type: entity
   parent: ColMarTechBase
@@ -398,6 +408,10 @@
     - AU14JobOPFOROfficerMedical
     - AU14JobOPFORAuxSupportSynth
     sections:
+    - name: cmu-vendor-section-pressurized-canisters
+      entries:
+      - id: RMCPouchReagentCanister
+        amount: 1
     - name: Essential Equipment
       takeAll: CMUEssentialEquipment
       entries:
@@ -540,6 +554,14 @@
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
   - type: CMAutomatedVendor
     sections:
+    - name: cmu-vendor-advanced-gunship-crew-hud
+      choices: { CMUPlatoonAirCrewGunshipHUD: 1 }
+      entries:
+      - id: CMUVisorGunshipCrewAdvanced
+    - name: cmu-vendor-basic-gunship-crew-huds
+      entries:
+      - id: CMUVisorGunshipCrew
+        amount: 5
     - name: Fatigues
       choices: { CMUPlatoonAirCrewFatigues: 1 }
       entries:
@@ -562,6 +584,7 @@
     - name: Headgear
       choices: { CMUPlatoonAirCrewHeadgear: 1 }
       entries:
+      - id: AU14UPPPilot
       - id: AU14JungleM50Helmet
       - id: AU14CamoM50Helmet
       - id: AU14UPPPatrolCap
@@ -584,6 +607,7 @@
     - name: Flight Mask
       choices: { CMUPlatoonAirCrewFlightMask: 1 }
       entries:
+      - id: AU14MaskUPPPilotOxygen
       - id: AU14MaskUSASFPilotOxygen
     - name: Webbings
       choices: { CMUPlatoonAirCrewWebbings: 1 }
@@ -765,7 +789,11 @@
       - id: RuMCHeadBeretMarien
         amount: 5
       - id: RuMCUPPNavalInfantryCapUshankaCommander
-        amount: 10
+        amount: 5
+      - id: CMHeadCapSPPPeaked
+        amount: 5
+      - id: RMCHeadCapSPPPolKomWhite
+        amount: 2
     - name: Pouches
       entries:
       - id: AU14PouchCommandFill
@@ -835,10 +863,6 @@
       - id: AU14ArmorSmartGunDesertCombatHarnessUPP
       - id: RuMCUPPPouchDrum
       - id: RMCScabbardMacheteSGFilled
-    - name: au14-vendor-section-headgear
-      choices: { CMHelmet: 1 }
-      entries:
-      - id: RuMCUPPNavalInfantryHeavyHelmet2
     - name: Firearm System
       choices: { CMUPlatoonMG: 1 }
       entries:
@@ -924,7 +948,7 @@
     - name: Apparel
       choices: { CMHat: 1 }
       entries:
-      - id: RuMCHeadBeretMarien
+      - id: AU14UPPPeakedSL
     - name: Squad Leader Essentials
       takeAll: CMStandard
       entries:
@@ -1013,8 +1037,9 @@
     Standard issue across the frontier where threats can appear without warning.
     Engineered to arm personnel in seconds following cryogenic hypersleep or emergency mobilization.
 
-    For immediate combat readiness: select a primary weapon kit and a sidearm.
+    For immediate combat readiness: select a primary weapon and a sidearm.
   components:
+  - type: CMUVendGunsOnSafety
   - type: AccessReader
     access: [ [ "AU14AccessGovforSquad" ], [ "AU14AccessOpforSquad" ] ]
   - type: Sprite
@@ -1024,27 +1049,34 @@
     - name: Weapons
       choices: { CMUPrimaryWeapon: 1 }
       entries:
-      - id: AU14KitWeaponAG80
-      - id: AU14KitWeaponType64
+      - id: AU14WeaponRifleAG80
+      - id: RMCWeaponSMGType64
     - name: Weapon Ammunition
       entries:
       - id: AU14MagazineRifleAG80
-        amount: 60
+        amount: 120
       - id: RMCMagazineSMGType64
-        amount: 60
+        amount: 120
     - name: Handguns
       choices: { CMUHandgunsWeapon: 1 }
       entries:
-      - id: AU14KitWeaponType74
-      - id: AU14KitWeaponType73
+      - id: RMCWeaponPistolT74
+      - id: RMCWeaponPistolT73
     - name: Handgun Ammunition
       entries:
       - id: RMCMagazinePistolT73
-        amount: 60
-    - name: Attachments
-      choices: { CMUAttachmentsVendor: 1 }
+        amount: 120
+    - name: Unrestricted Attachments
       entries:
+      - id: RMCAttachmentRailFlashlight
+        maxPerUser: 1
       - id: RMCAttachmentTwoPointSling
+        maxPerUser: 1
+    - name: Special Ammunition
+      choices: { CMUSpecialAmmo: 2 }
+      entries:
+      - id: AU14MagazineRifleAG80Ext
+      - id: AU14MagazineRifleAG80AP
 
 - type: entity
   parent: AU14SpecVend
@@ -1057,6 +1089,7 @@
 
     Special weapons protocol: one weapon system of choice with a full ammunition loadout and explosives.
   components:
+  - type: CMUVendGunsOnSafety
   - type: CMAutomatedVendor
     sections:
     - name: Weapons Specialist Sets
@@ -1088,7 +1121,7 @@
         givePrefix: au14-job-prefix-govforspecialist-heavyantitankUPP
         isAppendSquadRoleName: false
         isAppendPrefix: true
-      - id: AU14KitUPPMarksmanType88
+      - id: CMUSVAROGCaseUPPSpec
         giveSquadRoleName: au14-job-name-govforspecialist-marksmanUPP
         givePrefix: au14-job-prefix-govforspecialist-marksmanUPP
         isAppendSquadRoleName: false
@@ -1106,6 +1139,7 @@
   name: UPP aircrew weapons rack
   description: An automated rack hooked up to a small storage of aircrew weapons.
   components:
+  - type: CMUVendGunsOnSafety
   - type: AccessReader
     access: [ [ "AU14AccessGovforPilot" ], [ "AU14AccessOpforPilot" ] ]
   - type: Sprite
@@ -1150,6 +1184,8 @@
       entries:
       - id: AU14CaseSentry
       - id: AU14CaseSentryFlamer
+      - id: CMUConstructionRobotVendorKit
+      - id: CMUPlantedFlagUPP
       - id: RMCM271A2BruteLauncherRigFilled
     - name: Sentry Gun Upgrade Kit
       entries:
@@ -1204,7 +1240,11 @@
         points: 1
     - name: Engineering Supplies
       entries:
-      - id: RMCCableCoil
+      - id: CMUCableThinHVStack
+        points: 1
+      - id: CMUCableThinMVStack
+        points: 1
+      - id: CMUCableThinLVStack
         points: 1
       - id: CMFoldingBarricadesMB6x3
         name: MB-6 folding barricade x3
@@ -1281,7 +1321,7 @@
       takeAll: CMStandard
       entries:
       - id: CMGlassesSecurity
-      - id: CMBeltSecurityMPFilled
+      - id: AU14BeltSecurityFilled
       - id: RMCBoxZiptie
       - id: AU14GuidebookLawMarine
       - id: AU14GuidebookSOP
@@ -1324,6 +1364,8 @@
       - id: RuMCUPPPouchIFAKFill
       - id: RuMCUPPPouchMagazinePistol
       - id: RuMCUPPPouchPistolAlt
+      - id: RuMCUPPPouchShotgunLarge
+      - id: AU14PouchPoliceEquipmentMP
     - name: Record Keeping
       takeAll: CMRecordKeeping
       entries:
@@ -1331,10 +1373,15 @@
       - id: RMCUniversalRecorder
       - id: CMHandLabeler
       - id: RMCDigitalClock
+      - id: CMUPhotoCamera
     - name: Inmate Restraining Gear
       entries:
       - id: AU14ClothingOuterStraitjacket
         amount: 5 # TODO: bandaid - remove after mappers have placed this
+    - name: Armbands
+      entries: 
+      - id: RMCMPArmband
+        amount: 5
 
 - type: entity
   parent: ColMarTechCargo
@@ -1342,6 +1389,7 @@
   name: UPP automated requisitions vendor
   description: An automated supply rack hooked up to a big storage of various firearms, ammunitions, explosives, load carrying equipment and other miscellaneous items.
   components:
+  - type: CMUVendGunsOnSafety
   - type: CMURequisitionsVendor
   - type: AccessReader
     access: [ ["AU14AccessGovforReq"] ]
@@ -1369,6 +1417,8 @@
         amount: 10
     - name: special issue firearms
       entries:
+      - id: AU14KitUPPMarksmanType88
+        amount: 1
       - id: RMCWeaponRifleType71
         amount: 6
       - id: RMCWeaponRifleType71C
@@ -1395,6 +1445,8 @@
         amount: 40
       - id: AU14MagazineRifleAG80
         amount: 200
+      - id: CMU14MagazineRifleAG80Rubber
+        amount: 20
       - id: AU14MagazineRifleAG80AP
         amount: 10
       - id: AU14MagazineRifleAG80Ext
@@ -1481,6 +1533,8 @@
         amount: 5
       - id: RuMCBoxBulletsPistol762x25mm
         amount: 5
+      - id: CMU14BoxBulletsRifleAG80Rubber
+        amount: 5
       #RuMCBoxBulletsRifleAG80AP
       #RuMCBoxBulletsRifle10x24mmAP
       #RuMCBoxBulletsRifleType71AP
@@ -1523,6 +1577,14 @@
     - name: Barrel Attachments
       entries:
       - id: RMCAttachmentExtendedBarrel
+        amount: 10
+      - id: RMCAttachmentSuppressorCompact
+        amount: 5
+      - id: RMCAttachmentSuppressor
+        amount: 5
+      - id: RMCAttachmentRecoilCompensator
+        amount: 6
+      - id: RMCAttachmentExtendedCompensator
         amount: 5
     - name: Rail Attachments
       entries:
@@ -1533,17 +1595,37 @@
       - id: RMCAttachmentRailFlashlight
         amount: 25
       - id: RMCAttachmentS42xTelescopicMiniscope
-        amount: 2
+        amount: 4
+      - id: RMCAttachmentS6ReflexSight
+        amount: 10
+      - id: RMCAttachmentS5MicroRedDotSight
+        amount: 7
+      - id: RMCAttachmentS5RedDotSight
+        amount: 10
+      - id: RMCAttachmentS84xTelescopicScope
+        amount: 3
     - name: Underbarrel Attachments
       entries:
       - id: RMCAttachmentFlashlightGrip
         amount: 15
       - id: RMCAttachmentVerticalGrip
-        amount: 5
+        amount: 15
       - id: RMCAttachmentBipod
-        amount: 5
+        amount: 8
       - id: RMCAttachmentUnderbarrelExtinguisher
-        amount: 5
+        amount: 10
+      - id: RMCAttachmentU7UnderbarrelShotgun
+        amount: 6
+      - id: RMCAttachmentAngledGrip
+        amount: 10
+      - id: RMCAttachmentGyroscopicStabilizer
+        amount: 6
+      - id: RMCAttachmentBurstFireAssembly
+        amount: 6
+      - id: RMCAttachmentLaserSight
+        amount: 8
+      - id: RMCAttachmentMiniFlamethrower
+        amount: 6
     - name: Load Bearing Equipment
       entries:
       - id: RMCOuterClothingExternalWebbingBlack
@@ -1567,7 +1649,7 @@
       - id: RuMCUPPNavalInfantryHeavyHelmet
         amount: 2
       - id: RuMCUPPNavalInfantryHeavyHelmet2
-        amount: 4
+        amount: 2
     - name: Devices
       entries:
       - id: AU14PowerCellSmartgunUPP
@@ -1762,7 +1844,11 @@
       - id: RMCPouchElectronics
     - name: Engineering Supplies
       entries:
-      - id: RMCCableCoil
+      - id: CMUCableThinHVStack
+        points: 1
+      - id: CMUCableThinMVStack
+        points: 1
+      - id: CMUCableThinLVStack
         points: 1
       - id: AU14MaintenanceJack
         points: 2

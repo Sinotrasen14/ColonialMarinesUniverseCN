@@ -103,6 +103,9 @@
   name: L6型战斗手套
   description: 皇家皇冠海军陆战队使用的标准配发战术手套。
   components:
+  - type: CMArmor # CMU14: issued L6 gloves share the platoon pattern
+    melee: 5
+    bullet: 0
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Hands/Gloves/royal_marine.rsi
   - type: Clothing
@@ -117,3 +120,10 @@
     sprite: _RMC14/Objects/Clothing/Hands/Gloves/cbrn.rsi
   - type: Clothing
     sprite: _RMC14/Objects/Clothing/Hands/Gloves/cbrn.rsi
+  - type: CMArmor # CMU14: cmss13 armor_bio GIGAHIGHPLUS, the gloves had no bio at all
+    # CMU14    melee: 40
+    # CMU14    bullet: 40
+    melee: 5
+    bullet: 0
+    bio: 10
+    explosionArmor: 20

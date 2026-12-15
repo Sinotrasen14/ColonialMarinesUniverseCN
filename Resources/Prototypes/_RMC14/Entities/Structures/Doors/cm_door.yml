@@ -148,6 +148,13 @@
     damageModifierSet: CMU14StructuralMarine
   - type: Injurable
     damageContainer: StructuralMarine
+  - type: ExplosionResistance
+    worn: false
+    damageCoefficientOverrides:
+      RMCMortarFrag: 15
+  - type: RMCExplosionResistanceWhenNotCollidable
+    modifiers:
+      RMCMortarFrag: 0.5
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger

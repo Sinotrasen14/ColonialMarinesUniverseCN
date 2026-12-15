@@ -3,34 +3,30 @@ ent-AU14MobK9 = 合成K9
   .desc = 由互洛因生产的合成狗。无特殊挽具装备的标准型号。
 
 ent-AU14MobK9GhostRole = 合成K9
-  .desc = 由互洛因生产的合成狗。无特殊挽具装备的标准型号。
   .suffix = 幽灵角色
-
 ent-AU14MobK9GhostRoleGOVFOR = 合成K9
-  .desc = 由互洛因生产的合成狗。无特殊挽具装备的标准型号。
   .suffix = GOVFOR，幽灵角色
-
 ent-AU14MobK9MP = 宪兵K9
   .desc = 由互洛因生产的合成狗，配备宪兵挽具。
-
 ent-AU14MobK9MPGhostRole = 宪兵K9
-  .desc = 由互洛因生产的合成狗，配备宪兵挽具。
   .suffix = 宪兵，幽灵角色
-
 ent-AU14MobK9MPGhostRoleGOVFOR = 宪兵K9
-  .desc = 由互洛因生产的合成狗，配备宪兵挽具。
   .suffix = 宪兵，GOVFOR
-
 ent-AU14MobK9BagMedic = 搜救K9
   .desc = 由互洛因生产的合成狗，配备用于携带医疗物资的挽具。
-
 ent-AU14MobK9BagMedicGhostRole = 搜救K9
-  .desc = 由互洛因生产的合成狗，配备用于携带医疗物资的挽具。
   .suffix = 搜救，幽灵角色
-
 ent-AU14MobK9BagMedicGhostRoleGOVFOR = 搜救K9
-  .desc = 由互洛因生产的合成狗，配备用于携带医疗物资的挽具。
   .suffix = 搜救，GOVFOR
+  .desc = A Hyperdyne-produced synthetic dog. Standard model without special harness gear.
+  .suffix = Ghost Role
+  .suffix = GOVFOR, Ghost Role
+  .desc = A Hyperdyne-produced synthetic dog in a military police harness.
+  .suffix = MP, Ghost Role
+  .suffix = MP, GOVFOR
+  .desc = A Hyperdyne-produced synthetic dog in a harness for carrying medical supplies.
+  .suffix = S&R, Ghost Role
+  .suffix = S&R, GOVFOR
 
 # K9 Dog Actions
 ent-RMCActionK9ArmGrab = 咬住手臂

@@ -61,6 +61,8 @@ rmc-squad-info-FORECONCommandingOfficer = 指挥官
 
 rmc-squad-info-InspectorTSEPA = TSEPA督察
 rmc-squad-info-SeniorConstableTSEPA = TSEPA高级警员
+# cmu edit start: TSEPA renamed to NSPA
+# cmu edit end
 
 rmc-squad-info-PrimaryLandingZone = 主着陆区
 

@@ -2,14 +2,18 @@
 - type: entity
   parent: AU14EncryptionKey
   id: AU14EncryptionKeyOpfor
-  name: 敌方加密密钥
-  description: 一个用于在假想敌频道上通信的加密密钥，会自动分配正确的频道。
+  name: OPFOR encryption key
+  description: An encryption key automatically assigned an OPFOR squad channel, with access to OPFOR medical.
+  components:
+  - type: EncryptionKey
+    channels:
+    - CMURadioOpforMedical
 
 - type: entity
   parent: AU14EncryptionKeyOpfor
   id: AU14EncryptionKeyOpforBravo
-  name: 敌方布拉沃加密密钥
-  description: 一个用于在假想敌布拉沃频道上通信的加密密钥。
+  name: OPFOR Bravo encryption key
+  description: An encryption key used to communicate on the OPFOR Bravo channel.
   components:
   - type: EncryptionKey
     channels:
@@ -19,8 +23,8 @@
 - type: entity
   parent: AU14EncryptionKeyOpfor
   id: AU14EncryptionKeyOpforCharlie
-  name: 敌军查理加密密钥
-  description: 一个用于在假想敌查理频道上通信的加密密钥。
+  name: OPFOR Charlie encryption key
+  description: An encryption key used to communicate on the OPFOR Charlie channel.
   components:
   - type: EncryptionKey
     channels:
@@ -30,8 +34,8 @@
 - type: entity
   parent: AU14EncryptionKeyOpfor
   id: AU14EncryptionKeyOpforCommand
-  name: 敌方指挥部加密密钥
-  description: 一条用于在所有可用敌军频道上通信的加密密钥。
+  name: OPFOR Command encryption key
+  description: An encryption key used to communicate on all available OPFOR channels.
   components:
   - type: EncryptionKey
     channels:
@@ -48,8 +52,8 @@
 - type: entity
   parent: AU14EncryptionKeyOpfor
   id: AU14EncryptionKeyOpforCommandOnly
-  name: 敌方指挥部专用加密密钥
-  description: 一个用于在敌方指挥部频道上通信的加密密钥。
+  name: OPFOR Command-only encryption key
+  description: An encryption key used to communicate on the OPFOR Command channels.
   components:
   - type: EncryptionKey
     channels:
@@ -59,13 +63,23 @@
 - type: entity
   parent: AU14EncryptionKeyOpfor
   id: AU14EncryptionKeyOpforIntel
-  name: 敌方情报加密密钥
-  description: 一个用于在假想敌情报频道上通信的加密密钥。
+  name: OPFOR Intel encryption key
+  description: An encryption key used to communicate on the OPFOR Intel channel.
   components:
   - type: EncryptionKey
     channels:
     - radioOpforIntel
     defaultChannel: radioOpforIntel
+
+- type: entity
+  parent: AU14EncryptionKeyOpfor
+  id: CMUEncryptionKeyOpforMedical
+  name: OPFOR medical encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - CMURadioOpforMedical
+    defaultChannel: CMURadioOpforMedical
 
 - type: entity
   parent: AU14EncryptionKeyOpfor
@@ -81,8 +95,8 @@
 - type: entity
   parent: AU14EncryptionKeyOpfor
   id: AU14EncryptionKeyOpforJTAC
-  name: 敌方JTAC加密密钥
-  description: 一个用于在假想敌ATC频道上通信的加密密钥。
+  name: OPFOR JTAC encryption key
+  description: An encryption key used to communicate on the OPFOR ATC channel.
   components:
   - type: EncryptionKey
     channels:
@@ -91,7 +105,7 @@
 - type: entity
   parent: AU14EncryptionKeyOpfor
   id: AU14EncryptionKeyOpforMILP
-  name: 敌方 MP 加密密钥
+  name: OPFOR MP encryption key
   components:
   - type: EncryptionKey
     channels:
@@ -101,8 +115,8 @@
 - type: entity
   parent: AU14HeadsetMilitaryBase
   id: AU14HeadsetOpforMarine
-  name: 敌方小队无线电耳机
-  description: 这是供OPFOR人员通过无线电进行通信使用的。
+  name: OPFOR section radio headset
+  description: This is used by OPFOR personnel to communicate on the radio.
   components:
   - type: Sprite
     state: generic_headset
@@ -110,6 +124,7 @@
     containers:
       key_slots:
       - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
   - type: GrantSquadLeaderTracker
     defaultMode: SquadLeader
     trackerModes:
@@ -122,8 +137,8 @@
 - type: entity
   parent: AU14HeadsetOpforMarine
   id: AU14HeadsetOpforCommand
-  name: 敌军指挥部无线电耳机
-  description: 这是供敌方指挥部成员通过无线电进行通信使用的。
+  name: OPFOR Command radio headset
+  description: This is used by OPFOR command members to communicate on the radio.
   components:
   - type: Sprite
     state: mco_headset
@@ -131,6 +146,7 @@
     containers:
       key_slots:
       - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
       - AU14EncryptionKeyOpforCommand
       - AU14EncryptionKeyOpforBravo
       - AU14EncryptionKeyOpforCharlie
@@ -144,75 +160,81 @@
 - type: entity
   parent: AU14HeadsetOpforMarine
   id: AU14HeadsetOpforMarineSL
-  name: 敌方队长无线电耳机
-  description: 这是供OPFOR班长在无线电上通信用途的。
+  name: OPFOR SL radio headset
+  description: This is used by OPFOR section leaders to communicate on the radio.
   components:
   - type: ContainerFill
     containers:
       key_slots: # no command key, SLs talk to command through the RTO's manpack
       - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
       - AU14EncryptionKeyOpforJTAC
 
 - type: entity
   parent: AU14HeadsetOpforMarine
   id: AU14HeadsetOpforMarineFTL
-  name: 敌方前线指挥官无线电耳机
-  description: 这是供敌方火力小组组长通过无线电进行通信使用的。
+  name: OPFOR FTL radio headset
+  description: This is used by OPFOR fireteam leaders to communicate on the radio.
   components:
   - type: ContainerFill
     containers:
       key_slots:
       - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
       - AU14EncryptionKeyOpforJTAC
       - AU14EncryptionKeyOpforIntel
 
 - type: entity
   parent: AU14HeadsetOpforMarine
   id: CMU14HeadsetOpforJTAC
-  name: 敌军联合终端攻击控制员无线电耳机
-  description: 这是敌方人员用于通过无线电进行通信的设备，包括JTAC频道。
+  name: OPFOR JTAC radio headset
+  description: This is used by OPFOR personnel to communicate on the radio, including the JTAC channel.
   components:
   - type: ContainerFill
     containers:
       key_slots:
       - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
       - AU14EncryptionKeyOpforJTAC
 
 - type: entity
   parent: AU14HeadsetOpforMarine
   id: CMUHeadsetOpforMarineAuxiliary
-  name: 敌方小队辅助无线电耳机
-  description: 这是供敌军小队医务兵和工程师在无线电上通信使用的，包括辅助频道。
+  name: OPFOR squad auxiliary radio headset
+  description: This is used by OPFOR squad corpsmen and engineers to communicate on the radio, including the auxiliary channel.
   components:
   - type: ContainerFill
     containers:
       key_slots:
       - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
       - AU14EncryptionKeyOpforIntel
 
 - type: entity
   parent: AU14HeadsetOpforMarine
   id: CMUHeadsetOpforDroneOperator
-  name: 敌方无人机操作员无线电耳机
-  description: 这是敌方无人机操作员用来通过无线电进行通信的设备，包括JTAC和辅助频道。
+  name: OPFOR drone operator radio headset
+  description: This is used by OPFOR drone operators to communicate on the radio, including the JTAC and auxiliary channels.
   components:
   - type: ContainerFill
     containers:
       key_slots:
       - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
       - AU14EncryptionKeyOpforJTAC
       - AU14EncryptionKeyOpforIntel
 
 - type: entity
   parent: AU14HeadsetOpforMarine
   id: AU14HeadsetOpforAuxiliary
-  name: 敌方辅助支援无线电耳机
-  description: 这是敌方辅助支援人员用来通过无线电进行通信的。
+  name: OPFOR Auxiliary support radio headset
+  description: This is used by OPFOR auxiliary support personnel to communicate on the radio.
   components:
   - type: ContainerFill
     containers:
       key_slots:
       - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
       - AU14EncryptionKeyOpforCommandOnly
       - AU14EncryptionKeyOpforIntel
   - type: RMCStaticDefaultChannel
@@ -220,15 +242,46 @@
     defaultChannel: radioOpforCommand
 
 - type: entity
-  parent: AU14HeadsetOpforMarine
-  id: AU14HeadsetOpforMarineMP
-  name: 敌方宪兵无线电耳机
-  description: 这是敌方宪兵用来通过无线电通信的。
+  parent: AU14HeadsetOpforAuxiliary
+  id: CMUHeadsetOpforDoctor
+  name: OPFOR medical headset
   components:
   - type: ContainerFill
     containers:
       key_slots:
       - AU14EncryptionKeyOpfor
+      - AU14EncryptionKeyOpforCommandOnly
+      - AU14EncryptionKeyOpforIntel
+      - CMUEncryptionKeyOpforMedical
+
+- type: entity
+  parent: AU14HeadsetOpforCommand
+  id: CMUHeadsetOpforMedicalCommand
+  name: OPFOR medical command headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - AU14EncryptionKeyOpfor
+      - AU14EncryptionKeyOpforCommand
+      - AU14EncryptionKeyOpforBravo
+      - AU14EncryptionKeyOpforCharlie
+      - AU14EncryptionKeyOpforIntel
+      - AU14EncryptionKeyOpforJTAC
+      - AU14EncryptionKeyOpforMILP
+      - CMUEncryptionKeyOpforMedical
+
+- type: entity
+  parent: AU14HeadsetOpforMarine
+  id: AU14HeadsetOpforMarineMP
+  name: OPFOR MP radio headset
+  description: This is used by OPFOR military police to communicate on the radio.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - AU14EncryptionKeyOpfor
+      - CMUEncryptionKeyOpforMedical
       - AU14EncryptionKeyOpforCommand
 #     - AU14EncryptionKeyOpforCommandOnly
       - AU14EncryptionKeyOpforMILP
@@ -237,12 +290,28 @@
     defaultChannel: radioOpforCommand
 
 - type: entity
+  parent: CMHeadsetHighCommand
+  id: CMUHeadsetOpforHighCommand
+  name: OPFOR high command headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - CMEncryptionKeyCommon
+      - RMCEncryptionKeySeniorCommand
+      - RMCEncryptionKeyHighCommand
+      - CMUEncryptionKeyOpforMedical
+
+- type: entity
   parent: RMCBaseUniformAccessory
   id: AU14OPFORIOHeadset
-  name: 假想敌情报耳机
-  description: 情报人员使用的小型隐蔽式耳机。佩戴时几乎不可见，可 discreetly 夹在制服上，这款内置摄像头，可用于远程观察。
+  name: OPFOR Intel earpiece
+  description: A concealable radio with a built-in camera for remote viewing. Wear it in your ear or clip it to your uniform to use intelligence comms.
   suffix: OPFOR, IO
   components:
+  - type: Clothing
+    slots:
+    - ears
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/headsets.rsi
     state: cmb_headset
@@ -268,6 +337,7 @@
     - radioOpforBravo
     - radioOpforCommand
     - radioOpforIntel
+    - CMURadioOpforMedical
     - radioOpforVictor
     - radioOpforJTAC
     - radioOpforMILP

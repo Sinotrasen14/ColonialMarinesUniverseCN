@@ -4,6 +4,8 @@
   name: 蜂巢核心
   description: 一团巨大、不断搏动的物质堆。它看起来充满了生机。
   components:
+  - type: CMUThreatStructure # CMU14: a core is worth more to the Early Warning Joe's Purge the Nest
+    weight: 3 # CMU14
   - type: Transform
     anchored: true
   - type: Physics
@@ -146,6 +148,8 @@
     xenoDamage:
       types:
         Slash: 25
+  - type: DamageMultiplierFlags
+    flags: Pylon
   - type: HiveLesserSpawner
   - type: HivePylon
   - type: XenoWeedsSpreading

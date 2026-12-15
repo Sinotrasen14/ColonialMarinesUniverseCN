@@ -67,6 +67,14 @@ cmu-robotic-limb-repair-brute-finish-others = { THE($user) }用{ THE($tool) }修
 cmu-robotic-limb-repair-burn-finish-self = 你用{ THE($tool) }修复了你{ $limb }上烧焦的线路。
 cmu-robotic-limb-repair-burn-finish-user = 你用{ THE($tool) }修复了{ THE($target) }的{ $limb }上烧焦的线路。
 cmu-robotic-limb-repair-burn-finish-others = { THE($user) }用{ THE($tool) }修复了{ THE($target) }的{ $limb }上烧焦的线路。
+cmu-robotic-limb-sided = { $side } { $type }
+cmu-robotic-limb-side-left = left
+cmu-robotic-limb-side-right = right
+cmu-robotic-limb-type-arm = arm
+cmu-robotic-limb-type-hand = hand
+cmu-robotic-limb-type-leg = leg
+cmu-robotic-limb-type-foot = foot
+cmu-robotic-limb-type-limb = limb
 
 cmu-wound-arterial-spray = 血从你的{$part}喷出来，热血喷涌！
 cmu-wound-arterial-spray-stump = 血从你原本的{ $limb }断肢处喷出！
@@ -84,6 +92,7 @@ cmu-wound-stump-limb = { $symmetry ->
 
 # Internal bleeding and shrapnel reminders (CMUInternalBleedPainSystem, CMUShrapnelMovePainSystem)
 cmu-internal-bleed-pain = You feel a stabbing pain in your {$part}!
+cmu-internal-bleed-cough = *You cough up some blood*
 cmu-shrapnel-move-pain = You feel shrapnel digging into your {$part} as you move.
 cmu-body-part-name = { $side ->
         [left] left { $type }
@@ -93,3 +102,5 @@ cmu-body-part-name = { $side ->
            *[other] { $type }
         }
     }
+
+cmu-body-part-picker-title = Bandage

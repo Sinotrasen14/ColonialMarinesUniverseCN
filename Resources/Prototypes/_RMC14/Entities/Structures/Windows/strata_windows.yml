@@ -96,6 +96,7 @@
   name: 加固窗
   description: 一扇玻璃窗。透过它看时，光线折射异常。它看起来相当坚固。可能需要重重敲几下才能将其打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/strata_window.rsi
     state: strata_window0

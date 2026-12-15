@@ -102,11 +102,18 @@
   name: 生的人肉 | raw human meat
   description: 恶心。 | Gross.
   components:
+  # CMU14: a carved slab can be cooked whole or sliced before cooking.
+  - type: CMUHumanMeat
+  - type: Construction
+    graph: CMUHumanSteak
+    node: start
+    defaultTarget: steak
   - type: Sprite
     state: plain
   - type: ToolRefinable
     refineResult:
-    - id: FoodMeatCutlet
+    # CMU14: - id: FoodMeatCutlet
+    - id: CMUHumanMeatCutlet
       amount: 5
   - type: Item
     storedOffset: -2,1

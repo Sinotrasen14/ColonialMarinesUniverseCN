@@ -15,3 +15,12 @@ cmu-drugaddict-shake = 你冒起冷汗，双手开始颤抖。
 cmu-drugaddict-satisfied = 快感袭来，颤抖终于停止了。
 cmu-alert-drugcraving-name = 药物渴望
 cmu-alert-drugcraving-desc = 你需要来一剂。太空毒品、兴奋剂或阿片类止痛药都行。
+
+cmu-trait-caffeineaddict-name = Caffeine Addict
+cmu-trait-caffeineaddict-desc = You run on coffee, tea and cola, and your body won't let you forget it. Go too long without caffeine and you'll start craving it; if you don't get any, your hands will begin shaking until you have some.
+cmu-caffeineaddict-onset = You could really go for a coffee right now.
+cmu-caffeineaddict-craving = You need caffeine. Your head is pounding.
+cmu-caffeineaddict-shake = Your hands jitter and your head throbs without caffeine.
+cmu-caffeineaddict-satisfied = The caffeine kicks in and your head clears.
+cmu-alert-caffeinecraving-name = Caffeine Craving
+cmu-alert-caffeinecraving-desc = You need caffeine. Coffee, tea, cola or an energy drink will do.

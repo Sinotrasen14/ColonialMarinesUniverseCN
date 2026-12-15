@@ -1,49 +1,103 @@
-# CI
+# CM14 CI
 
-`workflows/ci.yml` is the normal build and test pipeline for pull requests,
-merge queues, and pushes to master/staging/stable. Keep `Required Checks` as
-the aggregate merge gate.
+<!-- CMU14: document the current CI workflow and its companion workflows. -->
+[CI](workflows/ci.yml) runs on pushes and pull requests targeting `master`,
+`staging`, or `stable`, and on merge queue entries. New revisions supersede
+active runs for the same non-draft PR. A newer push to `master` cancels its
+predecessor. Staging, stable and merge queue runs remain independent.
 
-- Build the YAML linter project and its dependencies once. This includes the
-  client, server, shared code, unit tests, and integration tests without building
-  unrelated tools, benchmarks, or the engine's separate test suites.
-- Run unit tests on the build runner. Share compiled output with the prototype
-  validator and parallel integration jobs; share client/server output in one
-  runtime artifact.
-- Run attribution, map, and RSI validation together when relevant assets change.
-  Both `Resources/` and `Content.CMU/Resources/` are covered.
-- Run CMU chemistry, medical, ship, spatial, and diagnostic tests in separate
-  groups. The `CMU14.` filters cover both `CMU14` and `_CMU14` namespaces.
-  Namespace filters end in a dot to avoid running similarly named root fixtures
-  twice.
+A PR changing only Markdown files at the repository root or directly under
+`Docs/` checks line endings and reports Required Checks without compiling or
+starting test runners. Build compares the tested merge against its first parent
+and considers both sides of renames. Missing or empty diffs run the full suite.
+Pushes and merge queue entries always take the full path.
 
-Integration tests use four NUnit workers per process, configured in
-`Content.IntegrationTests/AssemblyInfo.cs`. The camera-network, condition-driven
-surgery, field-mixing, wound-foundation, organ-damage, and heart-physiology
-fixtures also allow their methods and parameterized cases to run concurrently.
-These fixtures keep their server/pair and mutable state local to each test.
-Existing non-parallel fixtures remain isolated. Keep this bounded: unrestricted parallel serialization initialization
-has a known JIT contention problem. `NUnit.NumberOfTestWorkers` can override the
-default when comparing concurrency settings. The existing `DOTNET_PROCESSOR_COUNT=1`
-workaround remains in CI to serialize the engine's PLINQ prototype loading; the
-explicit NUnit worker limit still permits test concurrency. Test result artifacts include TRX
-timings, and a test that stops progressing for five minutes aborts its test host.
+## Checks
 
-Normal CI sets `NUnit.ExplicitMode=None` for unit and integration tests. Timing
-benchmarks are explicitly selected experiments; deterministic allocation,
-cache, scheduling, and networking regressions still run in normal CI, including
-`Tests.Performance` in the diagnostic group. See [the test audit](CI-test-audit.md)
-for the group-by-group decisions.
+| Job | What it does |
+| --- | --- |
+| Build | Checks source and engine pins, compiles once, and publishes the test plan and binaries. |
+| Validation | Starts alongside gameplay after Build. Runs the YAML linter first, then checks the CI tooling, unit tests, and assets. |
+| Gameplay shards | Restore the integration assembly and runtime after Build. Each shard reports its own test failures. |
+| Required Checks | Verifies job results and fresh evidence for every planned test group. |
 
-The following workflows are manual (`workflow_dispatch`):
+The gameplay planner splits long groups using recorded fixture timings.
+The serial gameplay group uses two fixture partitions when enough work is
+available. Each partition still uses one NUnit worker. Broad change hints
+skip the extra priority test process unless a fixture previously failed. The mapping and diagnostics group also covers
+new tests outside the named groups in [the shard catalog](../Tools/_CMU14/ci-shards.json).
 
-- `build-test-debug.yml`: full test suite, including bulk entity/component
-  sweeps, localization policy tests, and upstream content freezes. Those checks
-  are omitted from normal PR CI. Explicit benchmarks still require a separate,
-  explicit test selection; running the full suite does not enable them.
-- `build-map-renderer.yml`: build and run the development map renderer.
-- `test-packaging.yml`: produce client and Windows server test packages.
+## PR runner use
 
-Publishing, changelog generation, path labels, map checks, and RSI previews keep
-their existing workflows. There is no periodic full-suite rerun or separate
-CRLF, submodule-policy, PR-template, changelog-edit, or source-branch policy gate.
+An ordinary successful PR update uses four non-integration jobs: Build, Validation, Required
+Checks, and Labels. The gameplay matrix can start as soon as the binaries are ready.
+Queued shards check the YAML step on admission before downloading the runtime. Active
+gameplay checks once a minute while the linter is pending. A confirmed YAML failure stops
+gameplay and skips the remaining validation steps.
+A failing preflight stops the gameplay matrix before it requests workers.
+Opening an issue allocates no runner for label maintenance. Changes to the label
+definitions on master sync them repository-wide, and maintainers can also
+dispatch Labels manually.
+
+[Labels](workflows/labels.yml) uses CI's requested event to run default-branch
+scripts. It checks the PR number, source repository, branch, commit and state
+against GitHub before updating metadata. Only data from the PR is fetched for
+sprite diffs and advisory comments. Test merge updates share that runner.
+Closing a PR supersedes its active CI run. The close event itself starts no
+tests, and Labels only needs a runner for test merge cleanup.
+
+The Rust map rules run in Validation for ready PRs targeting master. Changed
+maps on drafts use the path-filtered job in Nightly Integration Tests. To check
+both map trees manually, dispatch that workflow with `maps_only` enabled.
+
+## Nightly integration tests
+
+[Nightly Integration Tests](workflows/build-test-debug.yml) runs daily at 03:00 UTC
+and can be dispatched manually. The full post-map-init sweep loads game maps, grids,
+and shuttles. It shares the nightly runner with entity sweeps, localization, and
+antagonist ghost-role tests. Both workflows use [one shared filter](../Tools/_CMU14/nightly-filter.txt).
+Regular CI excludes that filter from every gameplay shard, including the catch-all.
+
+Nightly also checks every map against the engine's map schema. Regular CI uses
+the tested event diff, including newly added and renamed maps. It scans all maps
+on master pushes so changes from a cancelled predecessor remain covered. It
+also scans all maps if the diff is unavailable or validation inputs change.
+
+## Gameplay capacity
+
+<!-- CMU14: cap concurrent jobs independently of the number of test groups. -->
+One CI run uses up to eight gameplay runners at once. When more groups are
+queued, a measured group under ten minutes can share a runner with one other
+group. The pair must fit a 20-minute estimate without increasing the predicted
+finish time. Failed, unmeasured and split groups stay separate. Each group
+keeps its own filters, test results and coverage checks.
+Multiple CI runs share the runner pool. With the optional
+`CMU_GAMEPLAY_RUNNER=cmu-gameplay-14` setting, gameplay uses the dedicated
+pool with the same per-run limit.
+
+Measure queue delay from Build completion to runner assignment. Each shard's
+runner timeout starts after assignment. Paired groups share the 30-minute execution budget.
+
+Open the failing job for logs and artifacts. Gameplay checkpoint artifacts
+preserve progress for long-running shards if the final log is unavailable.
+
+<!-- CMU14: Required Checks is the CI verdict. -->
+If infrastructure fails, rerun the failed jobs manually in GitHub Actions.
+Required Checks verifies fresh passing evidence for each rerun shard.
+
+## Releases
+
+<!-- CMU14: one production dispatch and one test merge dispatch. -->
+[Publish](workflows/publish.yml) builds the client and both server platforms
+in parallel. Public builds prepare the SDK and optional audio during source
+checkout. Clean releases cache NuGet packages. Both release workflows build
+the packaging tool with the same release and platform flags as the content.
+Use `dry_run` to verify all three packages without updating the
+CDN, changelog or test merge labels. The optional [Changelog](workflows/update-changelog.yml)
+runs alongside packaging and posts its own Discord update after committing changes.
+
+[Publish Test Merge](workflows/publish-test-merge.yml) resolves the PRs and
+builds the same three platforms in parallel. The final runner reads the merged
+engine pin and verified packages using trusted release tools. It updates labels
+and announces the merged PRs only after the CDN confirms publication. Neither
+publisher needs to rebuild successful platforms to retry an upload.

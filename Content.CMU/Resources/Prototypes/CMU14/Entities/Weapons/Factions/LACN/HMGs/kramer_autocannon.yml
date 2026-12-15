@@ -41,7 +41,7 @@
     canRotateWithoutTool: true
     mountOnDeploy: false
     mountExclusionAreaSize: 0
-    barricadeExclusionAreaSize: 2
+    barricadeExclusionAreaSize: 0
     assembleDelay: 3
     undeploySound: null
     acidableWhileUndeployed: true
@@ -56,6 +56,7 @@
   name: 克雷默自动炮
   description: Kramer 30毫米自动加农炮的上半部分。没有三脚架就没多大用处。
   components:
+  - type: CMUAmmoCounter
   - type: MagazineVisuals
     magState: mag
     steps: 5

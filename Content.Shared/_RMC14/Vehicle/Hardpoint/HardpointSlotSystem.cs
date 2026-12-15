@@ -15,6 +15,8 @@ using Content.Shared.Vehicle;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
+using Content.Shared._RMC14.Power;
+using Content.Shared.CMU14.Vehicle;
 
 namespace Content.Shared._RMC14.Vehicle;
 
@@ -91,7 +93,7 @@ public sealed partial class HardpointSlotSystem : EntitySystem
         if (_rmcVehicles.TryFindEntryPoint(ent.Owner, args.User, out _))
             return;
 
-        args.Handled = TryOpenHardpointUi(ent, args.User); // no powerloader needed
+        args.Handled = true; // no powerloader needed
     }
 
     private void OnSlotsActivateInWorld(Entity<HardpointSlotsComponent> ent, ref ActivateInWorldEvent args) // CMU14 Method
@@ -247,6 +249,15 @@ public sealed partial class HardpointSlotSystem : EntitySystem
             return;
         }
 
+        if(HasComp<RMCFusionCellComponent>(args.Used))
+            if(TryComp(ent.Owner, out VehiclePowerSourceTankComponent? our_fueltank))
+            {
+                var ev = new VehicleRefuelAttemptEvent(args.User, args.Used);
+                RaiseLocalEvent(our_fueltank.Owner, ref ev);
+                args.Handled = true;
+                return;
+            }
+
         if (HasComp<HardpointItemComponent>(args.Used) &&
             HasComp<VehicleTurretAttachmentComponent>(args.Used))
         {
@@ -286,8 +297,14 @@ public sealed partial class HardpointSlotSystem : EntitySystem
         var state = EnsureState(ent.Owner);
         CleanupStaleInsertTracking(ent.Owner, state, "interact-using");
 
+        // CMU14: a shape-matching part must say why it refuses to fit
         if (!_hardpoints.TryFindEmptyInstallLocation(ent.Owner, ent.Comp, used, out var targetLocation))
+        {
+            if (_hardpoints.TryFindIncompatibleEmptyLocation(ent.Owner, ent.Comp, used, out _))
+                _popup.PopupEntity(Loc.GetString("cmu-hardpoint-incompatible", ("item", used)), ent.Owner, user);
+
             return false;
+        }
 
         if (targetLocation.Definition.InsertDelay <= 0f)
         {

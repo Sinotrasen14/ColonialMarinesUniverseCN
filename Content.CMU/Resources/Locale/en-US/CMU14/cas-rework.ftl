@@ -1,0 +1,10 @@
+cmu-tile-torn-roof = Torn roof lattice
+cmu-cas-pass-limit = Select at most two mounts and one firing step per mount. A roof breacher needs a pass of its own.
+cmu-cas-pass-cooling = The aircraft is circling for another pass.
+cmu-cas-new-mark = A fresh ground designation is required for another pass.
+cmu-cas-blocked-core = 近距空中支援（母巢核心防护）
+cmu-cas-blocked-pylon = 近距空中支援（虫巢塔防护）
+cmu-cas-blocked-cover = 近距空中支援（受遮蔽物保护）
+cmu-m90-flyby-manual = Flyby fire requires a gunner. Select a ground flare and aim a Squall burst.
+cmu-cas-weapon-preview = Release: { $rounds } rounds · Spread setting: { $spread } tiles · Ground warning: { $warning } s
+cmu-cas-roof-preview = Roof only · Up to 3 × 3 tiles · One layer

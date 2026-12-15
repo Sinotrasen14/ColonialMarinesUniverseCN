@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared.CMU14.Pulling;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
@@ -6,6 +7,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Maps;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Stunnable;
 using Robust.Shared.Map;
@@ -33,6 +35,7 @@ public sealed partial class CMUZeroGSpaceSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitions = default!;
     [Dependency] private SharedGravitySystem _gravity = default!;
+    [Dependency] private CMUXenoCorpseDragSystem _corpseDrag = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -121,6 +124,11 @@ public sealed partial class CMUZeroGSpaceSystem : EntitySystem
         {
             args.SpeedMultiplier *= Math.Min(1f, speed.WalkSpeedModifier);
         }
+        else if (TryComp<PullerComponent>(ent, out var puller) && puller.Pulling is { } target)
+        {
+            // Upright zero-g movement bypasses the ground speed modifiers used above.
+            args.SpeedMultiplier *= _corpseDrag.GetCorpseDragMultiplier(target);
+        }
     }
 
     private void OnXenoProofDamage(Entity<CMUXenoProofComponent> ent, ref BeforeDamageChangedEvent args)
@@ -177,7 +185,8 @@ public sealed partial class CMUZeroGSpaceSystem : EntitySystem
     /// <summary>True if these coordinates are bare space, with no floor or open-air tile at all.</summary>
     public bool IsSpaceAt(MapCoordinates coordinates)
     {
-        return GetTileAt(coordinates) is not { } definition || definition.ID == SpaceTile;
+        return (GetTileAt(coordinates) is not { } definition || definition.ID == SpaceTile)
+               && !_zLevels.TryGetStairEnvironment(coordinates, out _);
     }
 
     /// <summary>
@@ -186,7 +195,8 @@ public sealed partial class CMUZeroGSpaceSystem : EntitySystem
     /// </summary>
     public bool IsExposedToSpaceAt(MapCoordinates coordinates)
     {
-        return GetTileAt(coordinates) is not { } definition || definition.ID == SpaceTile || definition.MapAtmosphere;
+        return (GetTileAt(coordinates) is not { } definition || definition.ID == SpaceTile || definition.MapAtmosphere)
+               && !_zLevels.TryGetStairEnvironment(coordinates, out _);
     }
 
     /// <summary>The tile at these coordinates, or null if there's none there.</summary>

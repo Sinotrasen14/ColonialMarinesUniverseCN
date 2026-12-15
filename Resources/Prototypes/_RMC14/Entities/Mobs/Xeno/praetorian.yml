@@ -11,6 +11,11 @@
   name: 禁卫军 | Praetorian
   description: 一头巨大、森然逼近的野兽般外星生物。 | A huge, looming beast of an alien.
   components:
+  - type: FiremanCarriable # CMU14: Yautja can aggressively grab, carry and throw this caste
+    canThrow: true
+    carrierWhitelist:
+      components:
+      - Yautja
   - type: GhostRole
     name: cmu-job-name-xeno-unknown
   - type: Sprite
@@ -202,6 +207,7 @@
     - ActionXenoDevolve
   - type: XenoStrain
     name: rmc-xeno-valkyrie-name
+    baseCaste: CMXenoPraetorian # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-valkyrie-description
     popup: rmc-xeno-valkyrie-popup
   - type: XenoPheromones
@@ -245,6 +251,9 @@
     - type: RMCSuperSlowdown
     - type: RMCRooted
   - type: XenoHighGallop
+    # CMU14 cmss13 pred slow timing
+    yautjaSlow:
+      effect: 2.5
   - type: XenoHidden
   - type: AcidTrap
   - type: RMCActionOrder
@@ -270,6 +279,7 @@
     - ActionXenoDevolve
   - type: XenoStrain
     name: rmc-xeno-dancer-name
+    baseCaste: CMXenoPraetorian # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-dancer-description
     popup: rmc-xeno-dancer-popup
   - type: CMArmor
@@ -286,6 +296,9 @@
         Slash: 20
         Piercing: 20
   - type: XenoTailTrip
+    # CMU14 cmss13 pred slow timing
+    yautjaSlow:
+      effect: 0.3
   - type: XenoHidden
   - type: RMCActionOrder
     id: RMCXenoPraetorianDancer
@@ -319,6 +332,7 @@
     - ActionXenoDevolve
   - type: XenoStrain
     name: rmc-xeno-vanguard-name
+    baseCaste: CMXenoPraetorian # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-vanguard-description
     popup: rmc-xeno-vanguard-popup
   - type: XenoClaws
@@ -376,6 +390,7 @@
         Piercing: 10
   - type: XenoStrain
     name: rmc-xeno-oppressor-name
+    baseCaste: CMXenoPraetorian # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-oppressor-description
     popup: rmc-xeno-oppressor-popup
   - type: MovementSpeedModifier
@@ -405,7 +420,14 @@
   - type: XenoHook
   - type: XenoTailSeize
   - type: XenoAbduct
+    # CMU14 cmss13 pred slow timing
+    yautjaSlow:
+      ticks: 1
+      effect: 2.5
   - type: XenoTailLash
+    # CMU14 cmss13 pred slow timing
+    yautjaSlow:
+      effect: 2.5
   - type: XenoDislocate
     damage:
       types:

@@ -48,6 +48,7 @@
   name: 军用级窗户
   description: 一扇玻璃窗。透过它看去，光线会不正常地折射。它看起来相当坚固。可能需要几次有力的击打才能将其打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/spp_window.rsi
     state: uppwall_window0

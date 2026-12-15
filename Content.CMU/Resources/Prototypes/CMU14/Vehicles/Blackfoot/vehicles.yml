@@ -6,6 +6,8 @@
   components:
   - type: RMCNightVisionVisible
     priority: -2
+  # heavy ordnance replicates inside the cabin; grenades can't breach the armour.
+  - type: CMUVehicleBlastPenetration
   - type: Vehicle
     movementKind: Grid
     transferDamage: false
@@ -137,16 +139,9 @@
     - 0,-1
     takeoffDuration: 23.66
     landingDuration: 19
-  - type: BlackfootFuelPower
-    fuel: 600
-    maxFuel: 600
-    battery: 600
-    maxBattery: 600
-    idleFuelDrain: 0.5
-    vtolFuelDrain: 3
-    flightFuelDrain: 1
-    sensorBatteryDrain: 1
-    minimumTakeoffFuel: 30
+  - type: VehiclePowerSourceTank
+  - type: VehiclePowerSourceDrain
+  - type: VehiclePowerSourceStates
   - type: BlackfootTow
     canTow: false
     canBeTowed: true
@@ -204,6 +199,7 @@
   - type: HardpointIntegrity
     maxIntegrity: 500
     bypassEntryOnZero: true
+  - type: CMUBlackfootDestruction
   - type: VehicleEnter
     interiorPath: /Maps/CMU14/Vehicles/Blackfoot/blackfoot.yml
     enterDoAfter: 1

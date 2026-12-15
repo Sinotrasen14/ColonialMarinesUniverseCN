@@ -25,6 +25,7 @@
   roundProfiles:
   - AU14RoundJobProfileMilitaryBase
   roundComponents:
+  - type: CMUMutinyLoyalist # command and MPs side with command in a mutiny
   - type: AU14CallToAttentionAbility
   - type: AU14CallsignRole
     suffix: OPS
@@ -57,12 +58,13 @@
     inverted: true
     traits:
     - Epilepsy
-    - NoEnglish
-    - SlowRunner
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUClaustrophobic
+    - CMUFearOfBlood
     - Anemic
     - CMUAlcoholic
     - CMUDrugAddict
-    - CMUBadLeg
   ranks:
     RMCRankCivilian: []
   chevrons:
@@ -165,6 +167,7 @@
   - MasksRMCPVE
   - HeadwearRMCPVE
   - HelmetGarbsRMCPVE
+  - AccessoriesRMCPVE
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14

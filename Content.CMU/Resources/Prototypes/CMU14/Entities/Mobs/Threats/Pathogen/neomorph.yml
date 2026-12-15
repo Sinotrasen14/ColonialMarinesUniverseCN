@@ -5,6 +5,11 @@
   name: 异形
   description: 一只光滑迅捷、长着利爪的外星生物。
   components:
+  - type: FiremanCarriable
+    canThrow: true
+    carrierWhitelist:
+      components:
+      - Yautja
   - type: GhostRole
     name: cmu-job-name-pathogen-neomorph
   - type: Sprite
@@ -12,13 +17,31 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      375: Critical
-      475: Dead
+      425: Critical
+      525: Dead
     stateAlertDict:
       Alive: XenoHealth
       Critical: XenoCrit
       Dead: XenoDead
     displayDamageInAlert: true
+  - type: DrawableSolution  
+    solution: blood  
+  - type: Solution  
+    id: blood  
+    solution:  
+      maxVol: 600
+      reagents:  
+      - ReagentId: CMUPathogenMycohemolymph  
+        Quantity: 300  
+      - ReagentId: CMUPathogenSporoplasm  
+        Quantity: 300  
+  - type: SolutionRegeneration  
+    generated:  
+      reagents:  
+      - ReagentId: CMUPathogenMycohemolymph  
+        Quantity: 1  
+      - ReagentId: CMUPathogenSporoplasm  
+        Quantity: 1
   - type: Xeno
     role: CMU14JobPathogenNeomorph
     tier: 2
@@ -42,7 +65,7 @@
   - type: TunnelRenamer
   - type: XenoBurrow
   - type: XenoConstruction
-    buildDelay: 1
+    buildDelay: 2
     canBuild:
     - CMU14XenoMyceliumWall
     - CMU14XenoMyceliumMembrane
@@ -71,9 +94,9 @@
     targetCameraShakeStrength: 1
     damage:
       types:
-        Blunt: 13.33
-        Slash: 13.33
-        Piercing: 13.34
+        Blunt: 16.66
+        Slash: 16.67
+        Piercing: 16.67
   - type: XenoRegen
     healOffWeeds: true
     restHealMultiplier: 1.0
@@ -139,7 +162,11 @@
     xenoArmor: 10
   - type: XenoClaws
     clawType: Sharp
+  - type: CMUNeoCapture
+    struggleSpeed: 0.25
+    struggleDuration: 2
   - type: Tackle
+    marineStunDuration: 5
     min: 2
     max: 6
     chance: 0.35
@@ -163,6 +190,7 @@
     name: cmu-job-name-pathogen-neomorph
   - type: Speech
     speechSounds: Pathogen
+  - type: CMUXenoZJump
 
 - type: entity
   parent: CMU14XenoNeomorphBase

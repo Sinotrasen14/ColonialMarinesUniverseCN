@@ -1,8 +1,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankLTBCannon # CMU14
-  name: "LTB 86毫米坦克炮"
-  description: 轻型坦克火炮挂载点。
+  name: 86mm M32B1 LTB cannon
+  description: A light tank cannon barrel, takes 86mm shells, designed specifically for M34A2 Longstreet.
   components:
   - type: ContainerContainer
     containers:
@@ -73,9 +73,12 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankLTAAAPMinigun
-  name: "LTAA AP 20毫米旋转炮"
-  description: "轻型防空旋转炮挂载点。"
+  name: 20mm M238E rotary cannon
+  description: A light anti-air LTAA AP rotary cannon hardpoint, extended length variant.
   components:
+  # cmu edit start: caseless
+  - type: CMUCaselessGun
+  # cmu edit end
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -165,8 +168,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankAceAutocannon # CMU14
-  name: "AC3-E 30毫米自动炮"
-  description: "AC3-E 30毫米自动炮挂载点。"
+  name: 30mm XM317 autocannon
+  description: A 30mm AC3-E autocannon, designated XM317. Still undergoes testing.
   components:
   - type: ContainerContainer
     containers:
@@ -242,8 +245,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankAutocannonTWE # CMU14
-  name: "L26A2 45毫米自动炮"
-  description: Tosubishi重工业制造公司为FV150制造的主炮。其高射速与多用途弹药对步兵、建筑和中型装甲具有停止作用。谨慎使用甚至能使坦克失能。
+  name: 45mm L26A2 autocannon
+  description: Tosubishi Heavy Industrial Manufacturing main gun for the FV150. Its rapid fire rate and multipurpose ammunition offers stopping power against infantry, structures, and medium armor. Careful use can even disable tanks.
   components:
   - type: ContainerContainer
     containers:
@@ -320,8 +323,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankHeavyElectrolaserTWE # CMU14
-  name: "L215A1 重型电激光炮"
-  description: 由托苏比希重工业制造公司制造的一款实验性原型机。一门电弧放电式电击激光辅助炮，目前正在进行实地测试。理论上，只要为其供能，它就具有无限的射击潜力。
+  name: 20MW L215A1 heavy electrolaser
+  description: An experimental prototype made by Tosubishi Heavy Industrial Manufacturing. An arcing electroshock laser assisted cannon, currently going through field testing. Theoretically it has limitless firing potential, as long as it is powered.
   components:
   - type: ContainerContainer
     containers:
@@ -396,8 +399,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankDragonFlamer # CMU14
-  name: "DRG-NF 火焰喷射器"
-  description: "DRG-NF 火焰喷射器挂载点。"
+  name: DRG-NF flamethrower
+  description: A DRG-NF flamethrower hardpoint.
   components:
   - type: ContainerContainer
     containers:
@@ -444,6 +447,7 @@
     accuracyMultiplier: 4
     accuracyMultiplierUnwielded: 4
   - type: ShootAtFixedPoint
+  - type: CMUCenteredProjectileSpread # CMU14: the main DRGN jet flies down the middle of its shard fan
   - type: BallisticAmmoProvider
     cycleable: false
     proto: VehicleCartridgeDragonFlame

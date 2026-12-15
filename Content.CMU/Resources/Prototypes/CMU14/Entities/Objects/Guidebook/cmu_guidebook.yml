@@ -6,8 +6,10 @@
   text: "/ServerInfo/Guidebook/CMU14/CMUGuidebook.xml"
   children:
   - AU14Comms
+  - CMUGuideCAS
   - CMUGuideOverwatch
   - CMUGuideShipWeapons
+  - CMUGuideMohawkM90
   - CMUGuideFOBSecurity
   - CMUGuideSkills
   - CMUGuideMortar
@@ -15,15 +17,61 @@
   - CMUGuideMedical
   - CMUGuideLawEnforcement
   - CMUGuideEngineering
+  - CMUGuideIndustry
   - CMUGuideIntelObjectives
   - CMUResearchIndex
-  - CMUGuideRoleRider
   - CMUChemicals
   - CMUGuideCooking
   - RMCGuideXenonidRoles
   - RMCGuideXenonidStructures
   - RMCGuideXenonidMap
   - CMUGuideLore
+  - CMUGuideRankEquivalencies
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideGrandMachine
+  name: cmu-guide-entry-grand-machine
+  priority: 7
+  text: "/ServerInfo/Guidebook/CMU14/GrandMachine/CMUGrandMachine.xml"
+  children:
+  - CMUGuideGrandMachineEWJoe
+  - CMUGuideGrandMachineHijackedJoe
+  - CMUGuideGrandMachineCountering
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideGrandMachineEWJoe
+  name: cmu-guide-entry-grand-machine-ew-joe
+  priority: 0
+  text: "/ServerInfo/Guidebook/CMU14/GrandMachine/CMUGrandMachineEWJoe.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideGrandMachineHijackedJoe
+  name: cmu-guide-entry-grand-machine-hijacked-joe
+  priority: 1
+  text: "/ServerInfo/Guidebook/CMU14/GrandMachine/CMUGrandMachineHijackedJoe.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideGrandMachineCountering
+  name: cmu-guide-entry-grand-machine-countering
+  priority: 2
+  text: "/ServerInfo/Guidebook/CMU14/GrandMachine/CMUGrandMachineCountering.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideCAS
+  name: cmu-guide-entry-cas
+  priority: 2
+  text: "/ServerInfo/Guidebook/CMU14/Guides/CMUCAS.xml"
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideMohawkM90
+  name: cmu-guide-entry-mohawk-m90
+  priority: 2
+  text: "/ServerInfo/Guidebook/CMU14/Guides/CMUMohawkM90.xml"
 
 - type: guideEntry
   parent: RMC
@@ -87,11 +135,13 @@
   children:
   - CMUGuideEngGear
   - CMUGuideEngConstruction
+  - CMUGuideEngConstructionUGV
   - CMUGuideEngPower
   - CMUGuideEngAtmos
   - CMUGuideEngHazards
   - CMUGuideEngFortify
   - CMUGuideEngSentries
+  - CMUGuideEngPlantedFlags
   - CMUGuideEngBreach
   - CMUGuideEngVehicles
   - CMUGuideEngSynths
@@ -110,6 +160,13 @@
   name: cmu-guide-entry-eng-construction
   priority: 1
   text: "/ServerInfo/Guidebook/CMU14/Guides/CMUEngConstruction.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideEngConstructionUGV
+  name: cmu-guide-entry-eng-construction-ugv
+  priority: 1
+  text: "/ServerInfo/Guidebook/CMU14/Guides/CMUConstructionUGV.xml"
 
 - type: guideEntry
   parent: RMC
@@ -145,6 +202,13 @@
   name: cmu-guide-entry-eng-sentries
   priority: 6
   text: "/ServerInfo/Guidebook/CMU14/Guides/CMUEngSentries.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideEngPlantedFlags
+  name: cmu-guide-entry-eng-planted-flags
+  priority: 6
+  text: "/ServerInfo/Guidebook/CMU14/Guides/CMUEngPlantedFlags.xml"
 
 - type: guideEntry
   parent: RMC
@@ -384,6 +448,7 @@
   - CMUGuideMedsSuffocation
   - CMUGuideMedsPain
   - CMUGuideMedsOrgans
+  - CMUGuideMedsCryogenic
   - CMUGuideMedsOther
 
 - type: guideEntry
@@ -432,8 +497,15 @@
   parent: RMC
   id: CMUGuideMedsOther
   name: cmu-guide-entry-meds-other
-  priority: 6
+  priority: 7
   text: "/ServerInfo/Guidebook/CMU14/Medical/Medications/CMUMedsOther.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideMedsCryogenic
+  name: cmu-guide-entry-meds-cryogenic
+  priority: 6
+  text: "/ServerInfo/Guidebook/CMU14/Medical/Medications/CMUMedsCryogenic.xml"
 
 - type: guideEntry
   parent: RMC
@@ -495,6 +567,7 @@
   - CMUGuideLoreBiomorphs
   - CMUGuideLoreApes
   - CMUGuideLoreTribals
+  - CMUGuideGrandMachine
 
 - type: guideEntry
   parent: RMC
@@ -790,6 +863,9 @@
   priority: 8
   text: "/ServerInfo/Guidebook/CMU14/Guides/CMUCooking.xml"
   filterEnabled: True
+  # RMC's recipe pages, food and (under it) drinks, so they're with the rest of the cooking guide.
+  children:
+  - RMCGuideFood
 
 - type: guideEntry
   parent: RMC
@@ -921,6 +997,13 @@
 
 - type: guideEntry
   parent: RMC
+  id: CMUGuideLoreLocCharonsCrucible
+  name: cmu-guide-entry-lore-loc-charons-crucible
+  priority: 0
+  text: "/ServerInfo/Guidebook/CMU14/Lore/Locations/CMULoreLocCharonsCrucible.xml"
+
+- type: guideEntry
+  parent: RMC
   id: CMUGuideLoreLocCorsatStation
   name: cmu-guide-entry-lore-loc-corsat-station
   priority: 0
@@ -1006,6 +1089,7 @@
   - CMUGuideLoreLocBarkersLament
   - CMUGuideLoreLocBosenmoriBasho
   - CMUGuideLoreLocChancesClaim
+  - CMUGuideLoreLocCharonsCrucible
   - CMUGuideLoreLocCorsatStation
   - CMUGuideLoreLocFiorina
   - CMUGuideLoreLocFlight
@@ -1101,3 +1185,10 @@
   name: cmu-guide-entry-skills
   priority: 2
   text: "/ServerInfo/Guidebook/CMU14/Guides/CMUSkills.xml"
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideRankEquivalencies
+  name: cmu-guide-entry-rank-equivalencies
+  priority: 1
+  text: "/ServerInfo/Guidebook/CMU14/Guides/RankEquivalencies.xml"

@@ -2,6 +2,8 @@
   id: AuPlanetShivasSnowball
   name: Shivas' Snowball
   components:
+  - type: CMUColonyLanguage
+    defaultLanguage: English
   - type: RMCPlanetMapPrototype
     votename: "Shivas' Snowball"
     mapId: auShivas
@@ -16,16 +18,17 @@
     - RMC
     - CMBCIU
     - HAZOPS
+    - ProdigySF
     platoonsOpfor:
     - LACN
     - UPP
-    - ProdigySF
     defaultgovfor: USCM
     defaultopfor: UPP
     govforinship: true
     opforinship: true
     daycycleenabled: false
     thirdpartyinterval: 1800
+    roundstartthirdpartiesonground: true # round-start survivors start at the map's third-party markers
     thirdparties:
     - FreeCompanyRaiders
     - ProdigySurvLarge
@@ -87,7 +90,7 @@
   - /Maps/CMU14/Planets/ShivasSnowball/ShivasSnowballMultiZ3.yml
 
   minPlayers: 0
-  maxPlayers: 200
+  maxPlayers: 500
   maxRandomOffset: 0
   randomRotation: false
   stations:

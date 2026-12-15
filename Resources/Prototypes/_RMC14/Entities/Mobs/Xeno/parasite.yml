@@ -10,6 +10,7 @@
   - type: GuideHelp
     guides:
     - RMCGuideRoleParasite
+  - type: RMCAnimalPrey
   - type: GhostRole
     name: cm-job-name-xeno-parasite
     prob: 0
@@ -22,6 +23,7 @@
     carrierWhitelist:
       components:
       - Synth
+      - Yautja # CMU14: Yautja may carry this caste too - CM-SS13's grab gate reaches MOB_SIZE_XENO (mob_grab.dm:82-89).
   - type: MobState
     allowedStates:
     - Alive
@@ -183,6 +185,7 @@
     - ActionXenoZoom
   - type: XenoStrain
     name: rmc-xeno-watcher-name
+    baseCaste: CMXenoParasite # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-watcher-description
     popup: rmc-xeno-watcher-popup
   - type: XenoZoom

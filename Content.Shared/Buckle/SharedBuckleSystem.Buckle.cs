@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._RMC14.Buckle;
+using Content.Shared._RMC14.Emplacements; // CMU14
 using Content.Shared._RMC14.Movement;
 using Content.Shared._RMC14.Standing;
 using Content.Shared._RMC14.Xenonids;
@@ -14,6 +15,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Events;
+using Content.Shared.Movement.Systems; // CMU14
 using Content.Shared.Popups;
 using Content.Shared.Pulling.Events;
 using Content.Shared.Standing;
@@ -57,6 +59,7 @@ public abstract partial class SharedBuckleSystem
 
         SubscribeLocalEvent<BuckleComponent, InsertIntoEntityStorageAttemptEvent>(OnBuckleInsertIntoEntityStorageAttempt);
 
+        SubscribeLocalEvent<BuckleComponent, AttemptMobCollideEvent>(OnMobCollide); // CMU14
         SubscribeLocalEvent<BuckleComponent, PreventCollideEvent>(OnBucklePreventCollide);
         SubscribeLocalEvent<BuckleComponent, DownAttemptEvent>(OnBuckleDownAttempt);
         SubscribeLocalEvent<BuckleComponent, StandAttemptEvent>(OnBuckleStandAttempt);
@@ -68,6 +71,13 @@ public abstract partial class SharedBuckleSystem
         {
             BuckleDoafterEarly((uid, comp), ev.Event, ev);
         });
+    }
+
+    // CMU14: Apply the buckle veto on the authoritative server and predicting client.
+    private void OnMobCollide(Entity<BuckleComponent> ent, ref AttemptMobCollideEvent args)
+    {
+        if (ent.Comp.Buckled)
+            args.Cancelled = true;
     }
 
     private void OnBuckleComponentShutdown(Entity<BuckleComponent> ent, ref ComponentShutdown args)
@@ -569,7 +579,9 @@ public abstract partial class SharedBuckleSystem
 
         if (user != null)
         {
-            if (!_interaction.InRangeUnobstructed(user.Value, strap.Owner, buckle.Comp.Range, popup: popup))
+            // CMU14: an operator can leave their mount even when its door offset obstructs reach.
+            var leavingWeaponMount = user.Value == buckle.Owner && HasComp<WeaponMountComponent>(strap.Owner);
+            if (!leavingWeaponMount && !_interaction.InRangeUnobstructed(user.Value, strap.Owner, buckle.Comp.Range, popup: popup))
                 return false;
 
             if (user.Value != buckle.Owner && !ActionBlocker.CanComplexInteract(user.Value))

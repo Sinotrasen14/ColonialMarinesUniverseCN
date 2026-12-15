@@ -7,3 +7,4 @@ construction-presenter-tool-step = 使用{LOC($tool)}。
 construction-presenter-material-step = 添加{$amount}x {LOC($material)}。
 construction-presenter-arbitrary-step = 添加{LOC($name)}。
 construction-presenter-temperature-step = 加热至{$temperature}。
+# CMU14: The construction guide already translates the step name.

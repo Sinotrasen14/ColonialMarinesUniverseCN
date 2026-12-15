@@ -1,7 +1,7 @@
 - type: entity
   id: RMCASRSAccount
-  name: ASRS账户
-  categories: [HideSpawnMenu]
+  name: ASRS account
+  categories: [ HideSpawnMenu ]
   components:
   - type: RequisitionsAccount
     randomCrates:
@@ -42,10 +42,10 @@
       - RMCCrateFoodDonuts
 
 - type: entity
-  parent: [CMBaseStructureCorrodible, CMCargoCatalog]
+  parent: [ CMBaseStructureCorrodible, CMCargoCatalog ]
   id: CMASRSConsole
-  name: 自动化仓储检索系统控制台
-  description: 自动化仓储检索系统的控制台。
+  name: ASRS console
+  description: A console for the Automated Storage Retrieval System.
   suffix: Requisitions
   components:
   - type: ItemSlots
@@ -67,7 +67,8 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.25,-0.35,0.25,0.35"
         density: 190
         mask:
@@ -83,7 +84,7 @@
     key: enum.RequisitionsUIKey.Key
   - type: ActivatableUIRequiresAccess
   - type: AccessReader
-    access: [["CMAccessRequisitions"]]
+    access: [ [ "CMAccessRequisitions" ] ]
   - type: UserInterface
     interfaces:
       enum.RequisitionsUIKey.Key:
@@ -105,7 +106,7 @@
     - OrderSender
   - type: GuideHelp
     guides:
-    - Cargo
+    - RMCRequisitions # CMU14: the base SS14 Cargo guide does not match CMU; link the requisitions guide
   - type: CargoSellBlacklist
   - type: ApcPowerReceiver
     powerLoad: 0
@@ -123,12 +124,12 @@
     containers:
       board: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
       ItemCabinet: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: Corrodible
     isCorrodible: false
   - type: InteractedBlacklist
@@ -138,7 +139,7 @@
   - type: RMCMesonsNonviewable
 
 - type: entity
-  parent: CMASRSConsole
+  parent: [ CMASRSConsole, CMUASRSVehicleGoodies ] # cmu edit: vehicle tabs, which the colony ASRS doesn't get
   id: CMASRSConsolePowered
   suffix: Powered
   components:
@@ -146,12 +147,12 @@
     containers:
       board: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
       ItemCabinet: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: ApcPowerReceiver
     powerLoad: 0
     needsPower: false # intentionally!
@@ -159,7 +160,7 @@
 
 - type: entity
   id: CMCargoElevator
-  name: 载货电梯
+  name: cargo elevator
   suffix: Lowered, Requisitions
   placement:
     mode: SnapgridCenter
@@ -173,13 +174,14 @@
     drawdepth: LowFloors
     layers:
     - state: supply_elevator_lowered
-      map: ["enum.RequisitionsElevatorLayers.Base"]
+      map: [ "enum.RequisitionsElevatorLayers.Base" ]
   - type: Physics
     bodyType: static
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-2.3,-2.3,2.3,2.3"
         layer:
         - WallLayer
@@ -202,8 +204,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: CMRailing
-  name: 可伸缩栏杆
-  description: 看起来这不容易打开。
+  name: retractable railing
+  description: That looks like it doesn't open easily.
   suffix: Raised
   components:
   - type: Transform
@@ -214,13 +216,14 @@
     offset: 0,0.5
     layers:
     - state: raised
-      map: ["enum.RequisitionsRailingLayers.Base"]
+      map: [ "enum.RequisitionsRailingLayers.Base" ]
     noRot: true
   - type: Physics
   - type: Fixtures
     fixtures:
       fix1:
-        shape: !type:PhysShapeAabb
+        shape:
+          !type:PhysShapeAabb
           bounds: "-0.5,-0.5,0.5,-0.3"
         layer:
         - TableLayer
@@ -235,7 +238,7 @@
 
 - type: entity
   id: CMGear
-  name: 齿轮
+  name: gear
   description: ""
   placement:
     mode: SnapgridCenter
@@ -248,54 +251,54 @@
     sprite: _RMC14/Structures/gear.rsi
     layers:
     - state: base
-      map: ["enum.RequisitionsGearLayers.Base"]
+      map: [ "enum.RequisitionsGearLayers.Base" ]
   - type: RequisitionsGear
   - type: CargoSellBlacklist
 
 - type: entity
-  parent: [CMASRSConsole]
+  parent: [ CMASRSConsole, CMUASRSVehicleGoodies ] # cmu edit: vehicle tabs, which the colony ASRS doesn't get
   id: CMASRSConsoleGovfor
-  name: ASRS 控制台（Govfor）
+  name: ASRS console (Govfor)
   components:
   - type: ContainerContainer
     containers:
       board: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
       ItemCabinet: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: AccessReader
-    access: [["AU14AccessGovforCommand"], ["AU14AccessGovforReq"]]
+    access: [ [ "AU14AccessGovforCommand" ], [ "AU14AccessGovforReq" ] ]
   - type: RequisitionsComputer
     faction: govfor
 
 - type: entity
-  parent: [CMASRSConsole]
+  parent: [ CMASRSConsole, CMUASRSVehicleGoodies ] # cmu edit: vehicle tabs, which the colony ASRS doesn't get
   id: CMASRSConsoleOpfor
-  name: ASRS 控制台（假想敌）
+  name: ASRS console (Opfor)
   components:
   - type: ContainerContainer
     containers:
       board: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
       ItemCabinet: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: AccessReader
-    access: [["AU14AccessOpforCommand"], ["AU14AccessOpforReq"]]
+    access: [ [ "AU14AccessOpforCommand" ], [ "AU14AccessOpforReq" ] ]
   - type: RequisitionsComputer
     faction: opfor
 
 - type: entity
   parent: CMCargoElevator
   id: CMCargoElevatorGovfor
-  name: 货运电梯（Govfor）
+  name: cargo elevator (Govfor)
   components:
   - type: RequisitionsElevator
     faction: govfor
@@ -303,35 +306,35 @@
 - type: entity
   parent: CMCargoElevator
   id: CMCargoElevatorOpfor
-  name: 货梯（敌军）
+  name: cargo elevator (Opfor)
   components:
   - type: RequisitionsElevator
     faction: opfor
 
 - type: entity
-  parent: [ CMASRSConsole, CMUASRSColonyJeepKits ] # CMU14: colony jeep kits
+  parent: [ CMASRSConsole, CMUASRSColonyJeepKits ]
   id: CMASRSConsoleColony
-  name: ASRS 控制台（殖民地）
+  name: ASRS console (Colony)
   components:
   - type: ContainerContainer
     containers:
       board: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
       ItemCabinet: !type:ContainerSlot
-        ent:
-        showEnts: false
-        occludes: true
+        ent: null
+        showEnts: False
+        occludes: True
   - type: AccessReader
-    access: [["CMAccessRequisitions"], ["CMAccessColonyCommand"]]
+    access: [ [ "CMAccessRequisitions" ], [ "CMAccessColonyCommand" ] ]
   - type: RequisitionsComputer
     faction: colony
 
 - type: entity
   parent: CMCargoElevator
   id: CMCargoElevatorColony
-  name: 货运电梯（殖民地）
+  name: cargo elevator (Colony)
   components:
   - type: RequisitionsElevator
     faction: colony

@@ -10,6 +10,11 @@
   name: 公牛
   description: 一种沉重的冲锋异形，会进行凶猛的向前突进。
   components:
+  - type: FiremanCarriable
+    canThrow: true
+    carrierWhitelist:
+      components:
+      - Yautja
   - type: GhostRole
     name: cmu-job-name-xeno-unknown
   - type: Sprite

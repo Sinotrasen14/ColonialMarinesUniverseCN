@@ -29,9 +29,13 @@ public sealed partial class ANPRCRangeSystem : EntitySystem
     public const float PartialSignalRange = 45f;
 
     private const float StationaryVelocityThresholdSquared = 0.01f;
+    private readonly Dictionary<ProtoId<RadioChannelPrototype>, HashSet<EntityUid>> _channelAnchors = new();
+    private readonly Dictionary<EntityUid, HashSet<ProtoId<RadioChannelPrototype>>> _anchorChannels = new();
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<ANPRCRelayAnchorComponent, ComponentStartup>(OnAnchorStartup);
+        SubscribeLocalEvent<ANPRCRelayAnchorComponent, ComponentShutdown>(OnAnchorShutdown);
         SubscribeLocalEvent<RadioSendAttemptEvent>(
             OnSendAttempt,
             after: [typeof(RMCTelephoneSystem), typeof(JammerSystem)]);
@@ -39,6 +43,38 @@ public sealed partial class ANPRCRangeSystem : EntitySystem
         SubscribeLocalEvent<RadioReceiveAttemptEvent>(
             OnReceiveAttempt,
             after: [typeof(RMCTelephoneSystem), typeof(JammerSystem)]);
+    }
+
+    private void OnAnchorStartup(Entity<ANPRCRelayAnchorComponent> ent, ref ComponentStartup args) => RefreshAnchorChannels(ent);
+
+    private void OnAnchorShutdown(Entity<ANPRCRelayAnchorComponent> ent, ref ComponentShutdown args) => RemoveAnchorChannels(ent);
+
+    private void RemoveAnchorChannels(EntityUid uid)
+    {
+        if (!_anchorChannels.Remove(uid, out var channels))
+            return;
+        foreach (var channel in channels)
+        {
+            var anchors = _channelAnchors[channel];
+            anchors.Remove(uid);
+            if (anchors.Count == 0)
+                _channelAnchors.Remove(channel);
+        }
+    }
+
+    /// <summary>Publish channel changes after configuring a pack, keying a mast, or changing a tap.</summary>
+    public void RefreshAnchorChannels(Entity<ANPRCRelayAnchorComponent> ent)
+    {
+        RemoveAnchorChannels(ent);
+        if (ent.Comp.LifeStage >= ComponentLifeStage.Stopping || TerminatingOrDeleted(ent))
+            return;
+        _anchorChannels[ent] = new(ent.Comp.Channels);
+        foreach (var channel in ent.Comp.Channels)
+        {
+            if (!_channelAnchors.TryGetValue(channel, out var anchors))
+                _channelAnchors[channel] = anchors = new();
+            anchors.Add(ent);
+        }
     }
 
     private void OnSendAttempt(ref RadioSendAttemptEvent args)
@@ -83,7 +119,18 @@ public sealed partial class ANPRCRangeSystem : EntitySystem
         // only combat nets are relay-gated, support and civilian channels keep stock
         // behavior. gated nets with no live anchor on the map are dead air, not unlimited
         if (!args.Channel.AnchorGated)
+        {
+            // CMU14: a live pack carrying an ungated net (Lasalle) stands in for the comms
+            // tower for anyone in its range. stock tower behaviour otherwise
+            if (args.Cancelled &&
+                GetRangeTier(args.RadioSource, args.Channel.ID, out _) != ANPRCRangeTier.OutOfRange &&
+                _garble.GetJamIntensity(args.RadioSource) == RadioJamIntensity.None)
+            {
+                args.Cancelled = false;
+            }
+
             return;
+        }
 
         var tier = GetRangeTier(args.RadioSource, args.Channel.ID, out var quality);
 
@@ -159,7 +206,16 @@ public sealed partial class ANPRCRangeSystem : EntitySystem
         }
 
         if (!args.Channel.AnchorGated)
+        {
+            // CMU14: as above, a live pack carrying an ungated net covers listeners in its range
+            if (args.Cancelled &&
+                GetRangeTier(args.RadioReceiver, args.Channel.ID, out _) != ANPRCRangeTier.OutOfRange)
+            {
+                args.Cancelled = false;
+            }
+
             return;
+        }
 
         // observers hear everything regardless of coverage. the telephone system may
         // already have cancelled this receive for want of a comms tower, so un-cancel
@@ -201,10 +257,15 @@ public sealed partial class ANPRCRangeSystem : EntitySystem
 
         var bestTier = ANPRCRangeTier.OutOfRange;
         var bestQuality = 0f;
-        var query = EntityQueryEnumerator<ANPRCRelayAnchorComponent, TransformComponent>();
-
-        while (query.MoveNext(out var anchorUid, out var anchor, out var anchorXform))
+        quality = 0f;
+        if (!_channelAnchors.TryGetValue(channel, out var candidates))
+            return bestTier;
+        foreach (var anchorUid in candidates)
         {
+            // Membership is indexed, but position, power, range and topology remain live.
+            if (!TryComp(anchorUid, out ANPRCRelayAnchorComponent? anchor) ||
+                !TryComp(anchorUid, out TransformComponent? anchorXform))
+                continue;
             if (!InVerticalReach(anchorXform.MapID, entityMap, anchor.LevelReach))
                 continue;
 

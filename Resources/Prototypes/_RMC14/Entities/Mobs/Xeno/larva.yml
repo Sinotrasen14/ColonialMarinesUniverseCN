@@ -11,6 +11,7 @@
     - RMCGuideRoleDrone
   - type: GhostRole
     name: cmu-job-name-xeno-unknown
+  - type: RMCAnimalPrey
   - type: Sprite
     sprite: CMU14/Mobs/Xenos/Larva/larva.rsi # AU14-Edit
     layers:
@@ -25,6 +26,7 @@
     carrierWhitelist:
       components:
       - Synth
+      - Yautja # CMU14: Yautja may carry this caste too - CM-SS13's grab gate reaches MOB_SIZE_XENO (mob_grab.dm:82-89).
   - type: MobState
     allowedStates:
     - Alive

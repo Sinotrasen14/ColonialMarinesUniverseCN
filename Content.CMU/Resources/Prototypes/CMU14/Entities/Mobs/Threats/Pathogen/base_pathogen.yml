@@ -11,7 +11,18 @@
   name: 病原体生物
   description: 菌丝汇流的一种生物。
   components:
+  - type: CMUXenoSpecies # CMU14: keeps the watch window from mixing species
+    species: Neomorph
   - type: CMUPathogenHiveMember
+  # The overmind is this hive's queen, track it by default
+  - type: HiveTracker
+    mode: Overmind
+    trackerModes:
+    - Queen
+    - HiveLeader
+    - Tunnel
+    - HiveCore
+    - Overmind
   - type: TacticalMapLiveUpdateOnOvi
     enabled: false
   - type: NpcFactionMember # overrides the RMCXeno inherited from the xeno mob base
@@ -47,7 +58,7 @@
       enum.XenoDevolveUIKey.Key:
         type: XenoDevolveBui
       enum.XenoWatchUIKey.Key:
-        type: XenoWatchBui
+        type: CMUXenoWatchBui # CMU14: richer watch window ported from DwarfMarineCorps
       enum.XenoChooseStructureUI.Key:
         type: XenoChooseStructureBui
       enum.XenoPheromonesUI.Key:
@@ -67,6 +78,8 @@
       enum.XenoParasiteGhostUI.Key:
         type: XenoParasiteGhostBui
         requireInputValidation: false
+        # Ghost claim prompts must survive the ghost standing inside a wall; the default 2 range closes them.
+        interactionRange: 0
       enum.DialogUiKey.Key:
         type: DialogBui
       enum.BlightCoreUiKey.Vote:

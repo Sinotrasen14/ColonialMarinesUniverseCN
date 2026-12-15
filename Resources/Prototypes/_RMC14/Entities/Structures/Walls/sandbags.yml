@@ -74,9 +74,14 @@
         - BarricadeImpassable
         # CMU14 end
         - BulletImpassable
-  - type: BarricadeBlock
-    bidirectional: true
-    blocking: 75
+  # CMU14: removed, inherits blocking from the base barricade
+  # - type: BarricadeBlock
+  #   bidirectional: true
+  #   blocking: 75
+  # CMU14 end
+  - type: DirectionalBulletBlocker
+    frontBlockAngle: 180
+    blockChance: 0.55
   - type: Appearance
   - type: Flamability
     chance: 0.3
@@ -91,6 +96,12 @@
   name: HESCO防爆墙
   description: 沙袋墙。比临时沙袋路障提供更好的防护，但需要专用设备来搭建。
   components:
+  # CMU14: match the all-angle cover of the kit-built AU14HescoShortComplete.
+  - type: BarricadeBlock
+    blocking: 75
+  - type: DirectionalBulletBlocker
+    frontBlockAngle: 360
+    blockChance: 1
   - type: BarricadeSandbag
   - type: Climbable
   - type: MeleeSound

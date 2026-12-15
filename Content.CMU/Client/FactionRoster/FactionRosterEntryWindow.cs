@@ -18,7 +18,8 @@ public sealed class FactionRosterEntryWindow : DefaultWindow
     private readonly RosterFonts _fonts = new();
     private readonly BoxContainer _body;
 
-    public FactionRosterEntryWindow(FactionRosterEntry entry)
+    /// <param name="onPrint">Prints the file; left out where the window can't print, like from a records console.</param>
+    public FactionRosterEntryWindow(FactionRosterEntry entry, Action? onPrint = null)
     {
         Title = entry.Name;
         MinSize = new Vector2(440, 480);
@@ -35,7 +36,23 @@ public sealed class FactionRosterEntryWindow : DefaultWindow
             _fonts.Small, CrtTerminalPalette.Accent);
         job.ClipText = true;
         titles.AddChild(job);
-        header.AddChild(titles);
+        var headerRow = RosterUi.Row();
+        headerRow.AddChild(titles);
+        if (onPrint != null)
+        {
+            var print = new Button
+            {
+                Text = Loc.GetString("faction-roster-dossier-print"),
+                VerticalAlignment = VAlignment.Center,
+                MinWidth = 90,
+            };
+            CmuButtonStyles.Apply(print, CmuButtonStyles.Variant.Neutral);
+            print.Label.FontOverride = _fonts.Small;
+            print.OnPressed += _ => onPrint();
+            headerRow.AddChild(print);
+        }
+
+        header.AddChild(headerRow);
         root.AddChild(header);
 
         var scroll = new ScrollContainer { VerticalExpand = true, HScrollEnabled = false };
@@ -56,9 +73,6 @@ public sealed class FactionRosterEntryWindow : DefaultWindow
         var stats = Section("faction-roster-dossier-statistics");
         Stat(stats, "detailed-examine-age", entry.Age > 0 ? entry.Age.ToString() : null, "detailed-examine-age-tooltip");
         Stat(stats, "detailed-examine-height", entry.Height, "detailed-examine-height-tooltip");
-        Stat(stats, "detailed-examine-weight",
-            entry.Weight > 0 ? Loc.GetString("detailed-examine-weight-value", ("weight", entry.Weight)) : null,
-            "detailed-examine-weight-tooltip");
         Stat(stats, "detailed-examine-build", entry.Build, "detailed-examine-build-tooltip");
         Stat(stats, "detailed-examine-skin-tone", entry.SkinToneName, "detailed-examine-skin-tone-tooltip");
         Stat(stats, "detailed-examine-hair-color", entry.HairColorName, "detailed-examine-hair-color-tooltip");

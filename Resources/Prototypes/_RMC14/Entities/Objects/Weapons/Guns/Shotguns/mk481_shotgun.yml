@@ -4,6 +4,8 @@
   name: MK481重型霰弹枪
   description: 笨重的 MK481 被许多人称为“扫帚柄”，是 USCMC 武器库中一件陈旧的遗物。其泵动式系统可装填标准 12 号霰弹或 18.5 毫米高散布震荡榴弹。
   components:
+  - type: Corrodible  #CMU14 adds type: Corrodible
+    isCorrodible: false #CMU14, sets 'iscorrodible' to false, as it is a specialist weapon on CMU
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Shotguns/mk481/mk481_inhands.rsi
     layers:

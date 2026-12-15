@@ -5,131 +5,131 @@ namespace Content.Shared.CMU14.Medical.Injuries.Wounds;
 
 public static class WoundSizeProfile
 {
-    private readonly record struct WoundStage(float Threshold, string Name);
+    private readonly record struct WoundStage(float Threshold, string LocId);
 
     private static readonly WoundStage[] CutSmallStages =
     {
-        new(20f, "严重撕裂伤"),
-        new(10f, "撕裂伤"),
-        new(5f, "割伤"),
-        new(2f, "割伤愈合中"),
-        new(0f, "小血痂"),
+        new(20f, "cmu-wound-stage-cutsmall-0"),
+        new(10f, "cmu-wound-stage-cutsmall-1"),
+        new(5f, "cmu-wound-stage-cutsmall-2"),
+        new(2f, "cmu-wound-stage-cutsmall-3"),
+        new(0f, "cmu-wound-stage-cutsmall-4"),
     };
 
     private static readonly WoundStage[] CutDeepStages =
     {
-        new(25f, "严重深层撕裂伤"),
-        new(20f, "深层撕裂伤"),
-        new(15f, "深层割伤"),
-        new(8f, "结痂割伤"),
-        new(2f, "血痂"),
-        new(0f, "新生皮肤"),
+        new(25f, "cmu-wound-stage-cutdeep-0"),
+        new(20f, "cmu-wound-stage-cutdeep-1"),
+        new(15f, "cmu-wound-stage-cutdeep-2"),
+        new(8f, "cmu-wound-stage-cutdeep-3"),
+        new(2f, "cmu-wound-stage-cutdeep-4"),
+        new(0f, "cmu-wound-stage-cutdeep-5"),
     };
 
     private static readonly WoundStage[] CutFleshStages =
     {
-        new(35f, "严重撕裂伤"),
-        new(30f, "严重创伤"),
-        new(25f, "创伤"),
-        new(15f, "浸血血块"),
-        new(5f, "大面积结痂"),
-        new(0f, "新生皮肤"),
+        new(35f, "cmu-wound-stage-cutflesh-0"),
+        new(30f, "cmu-wound-stage-cutflesh-1"),
+        new(25f, "cmu-wound-stage-cutflesh-2"),
+        new(15f, "cmu-wound-stage-cutflesh-3"),
+        new(5f, "cmu-wound-stage-cutflesh-4"),
+        new(0f, "cmu-wound-stage-cutflesh-5"),
     };
 
     private static readonly WoundStage[] CutGapingStages =
     {
-        new(50f, "开裂伤口"),
-        new(25f, "浸血大血块"),
-        new(15f, "大血块"),
-        new(5f, "红肿小疤痕"),
-        new(0f, "平直小疤痕"),
+        new(50f, "cmu-wound-stage-cutgaping-0"),
+        new(25f, "cmu-wound-stage-cutgaping-1"),
+        new(15f, "cmu-wound-stage-cutgaping-2"),
+        new(5f, "cmu-wound-stage-cutgaping-3"),
+        new(0f, "cmu-wound-stage-cutgaping-4"),
     };
 
     private static readonly WoundStage[] CutGapingBigStages =
     {
-        new(60f, "巨大开裂伤口"),
-        new(40f, "裂口伤口愈合中"),
-        new(10f, "红肿大疤"),
-        new(0f, "平直大疤"),
+        new(60f, "cmu-wound-stage-cutgapingbig-0"),
+        new(40f, "cmu-wound-stage-cutgapingbig-1"),
+        new(10f, "cmu-wound-stage-cutgapingbig-2"),
+        new(0f, "cmu-wound-stage-cutgapingbig-3"),
     };
 
     private static readonly WoundStage[] CutMassiveStages =
     {
-        new(70f, "巨大创口"),
-        new(50f, "巨大创口愈合中"),
-        new(10f, "红肿大疤"),
-        new(0f, "锯齿状大疤"),
+        new(70f, "cmu-wound-stage-cutmassive-0"),
+        new(50f, "cmu-wound-stage-cutmassive-1"),
+        new(10f, "cmu-wound-stage-cutmassive-2"),
+        new(0f, "cmu-wound-stage-cutmassive-3"),
     };
 
     private static readonly WoundStage[] BruiseStages =
     {
-        new(80f, "骇人挫伤"),
-        new(50f, "巨大挫伤"),
-        new(30f, "大面积挫伤"),
-        new(20f, "中度挫伤"),
-        new(10f, "轻度挫伤"),
-        new(5f, "微度挫伤"),
-        new(0f, "淤青消退中"),
+        new(80f, "cmu-wound-stage-bruise-0"),
+        new(50f, "cmu-wound-stage-bruise-1"),
+        new(30f, "cmu-wound-stage-bruise-2"),
+        new(20f, "cmu-wound-stage-bruise-3"),
+        new(10f, "cmu-wound-stage-bruise-4"),
+        new(5f, "cmu-wound-stage-bruise-5"),
+        new(0f, "cmu-wound-stage-bruise-6"),
     };
 
     private static readonly WoundStage[] BurnModerateStages =
     {
-        new(10f, "裂口烧伤"),
-        new(5f, "中度烧伤"),
-        new(2f, "中度烧伤愈合中"),
-        new(0f, "新生皮肤"),
+        new(10f, "cmu-wound-stage-burnmoderate-0"),
+        new(5f, "cmu-wound-stage-burnmoderate-1"),
+        new(2f, "cmu-wound-stage-burnmoderate-2"),
+        new(0f, "cmu-wound-stage-burnmoderate-3"),
     };
 
     private static readonly WoundStage[] BurnLargeStages =
     {
-        new(20f, "裂口烧伤"),
-        new(15f, "大面积烧伤"),
-        new(5f, "大面积烧伤愈合中"),
-        new(0f, "新生皮肤"),
+        new(20f, "cmu-wound-stage-burnlarge-0"),
+        new(15f, "cmu-wound-stage-burnlarge-1"),
+        new(5f, "cmu-wound-stage-burnlarge-2"),
+        new(0f, "cmu-wound-stage-burnlarge-3"),
     };
 
     private static readonly WoundStage[] BurnSevereStages =
     {
-        new(35f, "重度撕裂烧伤"),
-        new(30f, "重度烧伤"),
-        new(10f, "重度烧伤愈合中"),
-        new(0f, "大烧伤疤痕"),
+        new(35f, "cmu-wound-stage-burnsevere-0"),
+        new(30f, "cmu-wound-stage-burnsevere-1"),
+        new(10f, "cmu-wound-stage-burnsevere-2"),
+        new(0f, "cmu-wound-stage-burnsevere-3"),
     };
 
     private static readonly WoundStage[] BurnDeepStages =
     {
-        new(45f, "裂口深层烧伤"),
-        new(40f, "深层烧伤"),
-        new(15f, "深层烧伤愈合中"),
-        new(0f, "大烧伤疤痕"),
+        new(45f, "cmu-wound-stage-burndeep-0"),
+        new(40f, "cmu-wound-stage-burndeep-1"),
+        new(15f, "cmu-wound-stage-burndeep-2"),
+        new(0f, "cmu-wound-stage-burndeep-3"),
     };
 
     private static readonly WoundStage[] BurnCarbonisedStages =
     {
-        new(50f, "炭化创面"),
-        new(20f, "炭化创面愈合中"),
-        new(0f, "大烧伤疤痕"),
+        new(50f, "cmu-wound-stage-burncarbonised-0"),
+        new(20f, "cmu-wound-stage-burncarbonised-1"),
+        new(0f, "cmu-wound-stage-burncarbonised-2"),
     };
 
     private static readonly WoundStage[] InternalBleedingStages =
     {
-        new(0f, "动脉挫伤出血"),
+        new(0f, "cmu-wound-stage-internalbleeding-0"),
     };
 
     private static readonly WoundStage[] LostLimbSmallStages =
     {
-        new(40f, "撕裂残肢"),
-        new(30f, "出血断肢"),
-        new(15f, "已结痂断肢"),
-        new(0f, "留疤断肢"),
+        new(40f, "cmu-wound-stage-lostlimbsmall-0"),
+        new(30f, "cmu-wound-stage-lostlimbsmall-1"),
+        new(15f, "cmu-wound-stage-lostlimbsmall-2"),
+        new(0f, "cmu-wound-stage-lostlimbsmall-3"),
     };
 
     private static readonly WoundStage[] LostLimbStages =
     {
-        new(65f, "撕裂残肢"),
-        new(50f, "出血断肢"),
-        new(25f, "已结痂断肢"),
-        new(0f, "留疤断肢"),
+        new(65f, "cmu-wound-stage-lostlimb-0"),
+        new(50f, "cmu-wound-stage-lostlimb-1"),
+        new(25f, "cmu-wound-stage-lostlimb-2"),
+        new(0f, "cmu-wound-stage-lostlimb-3"),
     };
 
     public static WoundSize FromDamage(float damage)
@@ -194,24 +194,24 @@ public static class WoundSizeProfile
         return StageName(damage, Stages(size));
     }
 
-    public static string TierName(WoundSize size) => size switch
+    public static string TierName(WoundSize size) => Loc.GetString(size switch
     {
-        WoundSize.CutSmall => "浅割伤",
-        WoundSize.CutDeep => "深割伤",
-        WoundSize.CutFlesh => "创伤",
-        WoundSize.CutGaping => "裂开创口",
-        WoundSize.CutGapingBig => "大裂口",
-        WoundSize.CutMassive => "巨大伤口",
-        WoundSize.Bruise => "淤青",
-        WoundSize.BurnModerate => "中度烧伤",
-        WoundSize.BurnLarge => "大面积烧伤",
-        WoundSize.BurnSevere => "重度烧伤",
-        WoundSize.BurnDeep => "深层烧伤",
-        WoundSize.BurnCarbonised => "碳化创面",
-        WoundSize.InternalBleeding => "动脉挫伤",
-        WoundSize.LostLimbSmall or WoundSize.LostLimb => "断肢",
-        _ => "创口",
-    };
+        WoundSize.CutSmall => "cmu-wound-tier-cutsmall",
+        WoundSize.CutDeep => "cmu-wound-tier-cutdeep",
+        WoundSize.CutFlesh => "cmu-wound-tier-cutflesh",
+        WoundSize.CutGaping => "cmu-wound-tier-cutgaping",
+        WoundSize.CutGapingBig => "cmu-wound-tier-cutgapingbig",
+        WoundSize.CutMassive => "cmu-wound-tier-cutmassive",
+        WoundSize.Bruise => "cmu-wound-tier-bruise",
+        WoundSize.BurnModerate => "cmu-wound-tier-burnmoderate",
+        WoundSize.BurnLarge => "cmu-wound-tier-burnlarge",
+        WoundSize.BurnSevere => "cmu-wound-tier-burnsevere",
+        WoundSize.BurnDeep => "cmu-wound-tier-burndeep",
+        WoundSize.BurnCarbonised => "cmu-wound-tier-burncarbonised",
+        WoundSize.InternalBleeding => "cmu-wound-tier-internalbleeding",
+        WoundSize.LostLimbSmall or WoundSize.LostLimb => "cmu-wound-tier-stump",
+        _ => "cmu-wound-tier-default",
+    });
 
     public static int SeverityRank(WoundSize size, float damage = 0f)
     {
@@ -315,9 +315,9 @@ public static class WoundSizeProfile
         foreach (var stage in stages)
         {
             if (damage >= stage.Threshold)
-                return stage.Name;
+                return Loc.GetString(stage.LocId);
         }
 
-        return stages[^1].Name;
+        return Loc.GetString(stages[^1].LocId);
     }
 }

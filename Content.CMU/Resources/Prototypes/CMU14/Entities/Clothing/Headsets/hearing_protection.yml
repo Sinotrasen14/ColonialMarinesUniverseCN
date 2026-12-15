@@ -1,5 +1,26 @@
 - type: entity
   parent: RMCHeadUNMCHeadset
   id: CMUHeadElectronicHearingProtection
-  name: 电子听力保护
-  description: 头戴式电子听力保护装置。它能让安静的声音和说话声通过，同时压制枪声和爆炸声。可单独佩戴，也可夹在头盔上。
+  name: electronic hearing protection
+  description: Over-ear electronic hearing protection. It lets quiet sounds and voices through while clamping down on gunfire and explosions. Can be worn on its own or clipped onto a helmet.
+  components:
+  # A crate of ten costs 110 on requisitions; the headset's inherited price let it sell back for more.
+  - type: StaticPrice
+    price: 3
+
+- type: entity
+  parent: CMUHeadElectronicHearingProtection
+  id: CMUYautjaPreyHearingProtection
+  suffix: Yautja Prey
+  components:
+  - type: Clothing
+    slots:
+    - HEAD
+    - EARS
+    clothingVisuals:
+      ears:
+      - sprite: _RMC14/Objects/Clothing/Head/Hats/unmc_headset.rsi
+        state: equipped-HELMET
+      ears2:
+      - sprite: _RMC14/Objects/Clothing/Head/Hats/unmc_headset.rsi
+        state: equipped-HELMET

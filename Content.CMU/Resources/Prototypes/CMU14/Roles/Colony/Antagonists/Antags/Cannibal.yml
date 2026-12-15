@@ -16,6 +16,7 @@
     RMCSkillMeleeWeapons: 1
   components:
   - type: Cannibal
+  - type: CMUHeartyAppetite
   - type: SynthGunAccess
   mindRoles:
   - MindRoleCannibal
@@ -55,6 +56,8 @@
   id: CannibalRole
   name: roles-antag-cannibal-name
   setPreference: true
+  blacklistedGamemodes:
+  - DistressSignal
   objective: roles-antag-cannibal-objective
 
 - type: startingGear

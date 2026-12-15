@@ -172,3 +172,7 @@ cmu-vehicle-supply-lift-raising = 正在升起
 cmu-vehicle-supply-lift-preparing = 正在准备
 cmu-vehicle-supply-copies-expanded = 副本 v
 cmu-vehicle-supply-copies-collapsed = 副本 >
+rmc-vehicle-weapons-ui-fuel-plain = FUEL { $fuel_level }
+rmc-vehicle-weapons-ui-gear-shift = GEAR { $gear_level }
+cmu-vehicle-weapons-ui-stabilization-on = STBL ENGD
+cmu-vehicle-weapons-ui-stabilization-off = STBL

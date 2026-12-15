@@ -8,7 +8,7 @@
   - MobFlammable
   - BaseSlicingRefinable
   abstract: true
-  suffix: CMU
+  suffix: CM14
   components:
   - type: MobState
   - type: Pullable
@@ -208,8 +208,8 @@
   - CMUMobCarpBase
   - StripableInventoryBase
   id: CMUMobSmallHostCarp
-  name: 鲤鱼
-  suffix: CMU, Small Host
+  name: carp
+  suffix: CM14, Small Host
   components:
   - type: Internals
   - type: Inventory
@@ -247,7 +247,7 @@
 - type: inventoryTemplate
   id: carp
   slots:
-  - name: 面具
+  - name: mask
     slotTexture: mask
     slotFlags: MASK
     uiWindowPos: 0,1
@@ -260,8 +260,8 @@
 - type: entity
   parent: CMSpawnMobMonkey
   id: CMUSpawnMobCarp
-  name: 小型宿主生成器
-  suffix: CMU
+  name: Small host spawner
+  suffix: CM14
   components:
   - type: Sprite
     layers:
@@ -275,7 +275,7 @@
 
 - type: palette
   id: CMUCarpColors
-  name: 鲤鱼颜色
+  name: CarpColors
   colors:
     CopperA: "#645437"
     CopperB: "#786843"

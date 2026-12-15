@@ -34,10 +34,21 @@
   id: RMCPhotocopier
   name: 复印机
   components:
+  # CMU14: paper and photo copying with a toner pool, CM-SS13 numbers
+  - type: CMUPhotocopier
   - type: Sprite
     sprite: _RMC14/Structures/Machines/photocopier.rsi
     drawdepth: Objects
-    state: bigscanner
+    layers:
+    - state: bigscanner
+      map: ["enum.CMUPhotocopierVisuals.Copying"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUPhotocopierVisuals.Copying:
+        enum.CMUPhotocopierVisuals.Copying:
+          True: { state: bigscannercopying }
+          False: { state: bigscanner }
   - type: Icon
     sprite: _RMC14/Structures/Machines/photocopier.rsi
     state: bigscanner
@@ -64,10 +75,23 @@
   name: We-Yu复印机
   description: 一台用于复印……你知道的，照片的复印机！也可用于在纸上复印文件。这一特定型号由We-Yu制造，机身比你在小公司看到的普通复印机更现代、更坚固。它采用纸张打印领域的一些最先进技术，例如更节省碳粉以及更高的打印能力。这一切使其成为需要为日常工作打印大量文书的消费者中的最爱。
   components:
+  # CMU14: the Pro model ships the big toner drum
+  - type: CMUPhotocopier
+    toner: 180
+    tonerMax: 180
   - type: Sprite
     sprite: _RMC14/Structures/Machines/photocopier.rsi
     drawdepth: Objects
-    state: bigscannerpro
+    layers:
+    - state: bigscannerpro
+      map: ["enum.CMUPhotocopierVisuals.Copying"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUPhotocopierVisuals.Copying:
+        enum.CMUPhotocopierVisuals.Copying:
+          True: { state: bigscannerprocopying }
+          False: { state: bigscannerpro }
   - type: Icon
     sprite: _RMC14/Structures/Machines/photocopier.rsi
     state: bigscannerpro

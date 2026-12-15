@@ -34,3 +34,10 @@ rmc-hands-emotes-get-closer = 靠近一些。
 rmc-patting-success-generic = 你拍了拍{$target}的背。
 rmc-patting-success-generic-others = {$user}拍了拍{$target}的背。
 rmc-patting-success-generic-target = {$user}拍了拍你的背。
+
+# CMU14
+rmc-hands-emotes-handshake-attempt-self = You extend your hand out for a handshake from {$target}.
+rmc-hands-emotes-handshake-attempt = {$ent} extends {POSS-ADJ($ent)} hand out for a handshake from {$target}.
+rmc-hands-emotes-handshake-self = You shake {$target}'s hand!
+rmc-hands-emotes-handshake = {$ent} shakes {$target}'s hand!
+rmc-hands-emotes-handshake-perform = Perform a handshake

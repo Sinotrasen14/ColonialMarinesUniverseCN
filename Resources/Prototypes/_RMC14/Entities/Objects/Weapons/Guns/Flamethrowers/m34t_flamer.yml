@@ -4,6 +4,8 @@
   name: M240-T 焚化器              #cmu14
   description: M240-T 型号是 M240 焚化器单元的改进版本，能够散布更多种类的燃料。                                                                                     #cmu14
   components:
+  - type: RMCFlamerAmmoProvider # CMU14
+    streamRange: 0
   # CMU14: no flat use delay, cadence is ShootUseDelay plus WieldDelay
   #- type: UseDelay
   #  delay: 3
@@ -84,6 +86,8 @@
     maxIntensity: 80
     maxRange: 5
     maxDuration: 24
+    allowBlueFire: true # CMU14: specialist M240-T tanks (and their B/X/EX/custom children) may fire blue fire
+    coneMaxWidth: 5 # CMU14: specialist tanks get the widest flame cone
   - type: Tag
     tags:
     - RMCTankFlamerLarge

@@ -31,6 +31,24 @@
       Critical: XenoCrit
       Dead: XenoDead
     displayDamageInAlert: true
+  - type: DrawableSolution
+    solution: blood
+  - type: Solution
+    id: blood
+    solution:
+      maxVol: 600
+      reagents:
+      - ReagentId: CMUPathogenRoyalMycohemolymph
+        Quantity: 300
+      - ReagentId: CMUPathogenSporoplasmMycotoxin
+        Quantity: 300
+  - type: SolutionRegeneration  
+    generated:  
+      reagents:  
+      - ReagentId: CMUPathogenRoyalMycohemolymph  
+        Quantity: 1  
+      - ReagentId: CMUPathogenSporoplasmMycotoxin
+        Quantity: 1
   - type: XenoHeavy
   - type: CMUXenoMycotoxinInject
     plasmaCost: 150
@@ -39,6 +57,7 @@
   - type: Xeno
     role: CMU14JobPathogenMatriarch
     tier: 4
+    watchWindowKing: true # CMU14: Neomorph "king" bar and top-of-list sorting
     hudOffset: -0.1, 0.25
     emoteSounds: Pathogen
     actionIds:
@@ -116,7 +135,11 @@
   - type: CMArmor
     explosionArmor: 50
     xenoArmor: 25
+  - type: CMUNeoCapture
+    struggleSpeed: 0.45
+    struggleDuration: 1.5
   - type: Tackle
+    marineStunDuration: 6
     min: 2
     max: 5
     chance: 0.45

@@ -4,6 +4,7 @@
 ## In-game construction menu editor (world right-click > Construction)
 
 verb-categories-construction = 建造
+## Construction menu editor
 
 construction-category-au14-custom = 自定义
 
@@ -98,7 +99,7 @@ construction-selector-title = 选择一个实体
 construction-selector-search = 搜索实体…
 construction-selector-select = 选择
 
-## Utilities → Admin Tools
+## Admin Tools
 
 gmod-construction-menu-admin-tools = 管理工具
 gmod-construction-menu-items-editor = 建造物品编辑器
@@ -141,8 +142,8 @@ construction-db-preview-kind-mass-tiles = 批量地砖
 gmod-construction-menu-insfor = INSFOR
 gmod-construction-menu-insfor-editor = INSFOR 编辑器
 gmod-construction-menu-insfor-custom-editor = 自定义 INSFOR 编辑器
-
 ## In-menu detail panel: Change Recipe / Remove Item (admins; works for vanilla recipes too)
+## Staff actions for the selected recipe
 
 gmod-construction-menu-change-recipe = 更改配方
 gmod-construction-menu-remove-item = 移除物品
@@ -256,7 +257,7 @@ au14-toolperm-ckey-placeholder = ckey...
 au14-toolperm-grant = 授予
 au14-toolperm-users-header = 拥有权限的用户（点击 ckey 展开）
 au14-toolperm-none = 尚无人拥有工具授权。
-au14-toolperm-user-header = { $ckey }（{ $count }）
+au14-toolperm-user-header = { $ckey } ({ $count })
 au14-toolperm-remove = 移除
 au14-toolperm-tool-construction = 建造物品编辑器
 au14-toolperm-tool-mass = 批量实体编辑器

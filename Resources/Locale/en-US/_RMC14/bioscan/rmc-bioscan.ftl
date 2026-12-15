@@ -1,4 +1,5 @@
 rmc-bioscan-ares-announcement = [color=white][font size=16][bold]APOLLO MK.II - 生物扫描状态[/bold][/font][/color][color=red][font size=14][bold]
+# CMU14
     {$message}[/bold][/font][/color]
 
 rmc-bioscan-ares = 生物扫描完成。

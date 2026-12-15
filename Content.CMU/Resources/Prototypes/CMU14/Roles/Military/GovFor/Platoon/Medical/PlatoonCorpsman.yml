@@ -5,7 +5,7 @@
   name: au14-job-name-govforplatooncorpsman
   description: au14-job-description-govforplatooncorpsman
   icon: "AU14JobIconCorpsman"
-  spawnMenuRoleName: cmu-spawn-role-hospital-corpsman-govfor 
+  spawnMenuRoleName: cmu-spawn-role-hospital-corpsman-govfor
   startingGear: AU14GearGOVFORPlatoonCorpsman
   dummyStartingGear: AU14GearGOVFORCorpsmanDummy
   playTimeTracker: AU14JobGOVFORPlatoonCorpsman
@@ -100,8 +100,13 @@
     inverted: true
     traits:
     - Epilepsy
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUHardOfHearing
+    - CMUClaustrophobic
+    - CMUFearOfBlood
+    - CMUWeakThrow
     - NonResuscitable
-    - NoEnglish
     - CMUProstheticLeftArm
     - CMUProstheticRightArm
     - CMUProstheticLeftLeg
@@ -164,6 +169,7 @@
   - MasksRMCPVE
   - HeadwearRMCPVE
   - HelmetGarbsRMCPVE
+  - AccessoriesRMCPVE
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14

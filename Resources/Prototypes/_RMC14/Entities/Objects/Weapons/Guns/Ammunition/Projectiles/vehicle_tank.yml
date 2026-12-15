@@ -1,15 +1,15 @@
 - type: entity
   parent: RMCProjectileRocket84mm
   id: RMCProjectileLTBCannon
-  name: LTB碎甲炮弹
-  categories: [HideSpawnMenu]
+  name: 86mm M342 HESH cannon shell
+  categories: [ HideSpawnMenu ]
   components:
   - type: ContainerContainer
     containers:
       cluster-payload: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: DeleteOnFixedDistanceStop
   - type: TriggerOnCollide
     fixtureID: projectile

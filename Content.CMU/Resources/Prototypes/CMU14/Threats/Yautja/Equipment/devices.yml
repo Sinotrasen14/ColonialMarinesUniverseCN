@@ -1,9 +1,15 @@
 - type: entity
   parent: CMHandsBlackMarine
   id: CMUYautjaBracer
-  name: 狩猎护腕
-  description: 一台沉重的腕部微电脑，内嵌着异星狩猎工具。
+  name: hunting bracer
+  description: A heavy wrist computer packed with alien hunting tools.
   components:
+  - type: CMArmor
+    melee: 40
+    bullet: 40
+  - type: GuideHelp
+    guides:
+    - AU14YautjaHonorCode
   - type: Insulated
     coefficient: 0
   - type: Sprite
@@ -12,12 +18,22 @@
   - type: Clothing
     sprite: CMU14/Yautja/bracer.rsi
   - type: YautjaTechItem
+    blockUse: false
+  - type: CMUYautjaExperiment
+  - type: SolutionContainerManager
+    solutions:
+      cmuExperiment:
+        maxVol: 30
+  - type: Speech
   - type: YautjaBracer
     cloakOpacity: 0
     cloakMovingOpacity: 0.035
     charge: 3000
     maxCharge: 3000
-    regen: 60
+    regen: 100
+    # CMU14: CM-SS13 hunter bracers shock a non-Yautja wearer with prob(4) per process tick whether or
+    # not they are cloaked (yaut_bracers.dm:392-400); the thrall bracer keeps only the cloak-gated 2%.
+    nonYautjaShockChance: 0.04
     stabilisingCrystalPrototype: CMUYautjaAutoInjector
     humanStabilisingCrystalPrototype: CMUYautjaThrallAutoInjector
     healingCapsulePrototype: CMUYautjaHealingGel
@@ -29,8 +45,16 @@
     huntingTrapCost: 200
     huntingTrapCooldown: 60
   - type: YautjaGearContainer
+    actionWhitelist:
+    - WristBlades
+    - Caster
+    - Scimitar
+    - Shield
+    - ChainGauntlet
   - type: UserInterface
     interfaces:
+      enum.CMUYautjaExperimentUiKey.Key:
+        type: CMUYautjaExperimentBui
       enum.YautjaBracerUIKey.Key:
         type: YautjaBracerBui
       enum.YautjaMarkUIKey.Key:
@@ -140,12 +164,12 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBadBloodBracer
-  name: 搜刮来的狩猎护腕
-  description: 一只磨损严重且维护粗糙的狩猎护腕。其武器挂舱已被破坏，但在主电路上粗暴地接入了一部通讯器。
+  name: scavenged hunting bracer
+  description: A worn hunting bracer, crudely maintained. Its weapon bay has been damaged. A communicator has been wired
+    directly into the bracer.
   components:
   - type: YautjaBadBloodGearChoice
   - type: YautjaBracer
-    enableRecall: false
     enableRaiseThrall: true
     maxRaiseThrall: 3
     cloakDuration: 20
@@ -190,10 +214,13 @@
 - type: entity
   parent: CMHandsBlackMarine
   id: CMUYautjaThrallBracer
-  name: 侍从护腕
-  description: 一对奇特的异星护腕，已针对人类生理结构进行了调整适配。
+  name: thrall bracers
+  description: A pair of strange alien bracers, adapted for human biology.
   suffix: Yautja, Thrall
   components:
+  - type: CMArmor
+    melee: 40
+    bullet: 40
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
     state: bracer
@@ -215,8 +242,8 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBloodedThrallBracer
-  name: 授血侍从护腕
-  description: 一对奇特的异星护腕，已针对人类生理结构进行了调整适配，且包含更多扩展功能。
+  name: blooded thrall bracers
+  description: A pair of strange alien bracers, adapted for human biology. These contain additional features.
   suffix: Yautja, Thrall, Blooded
   components:
   - type: Sprite
@@ -238,8 +265,8 @@
 - type: entity
   parent: BaseStorageItem
   id: CMUYautjaThrallGearBox
-  name: 异星收纳匣
-  description: 一个刻有奇异符文的箱子。
+  name: alien box
+  description: A strange, runed box.
   suffix: Yautja, Thrall, Filled
   components:
   - type: Sprite
@@ -262,8 +289,8 @@
   parent: [CMBaseMask, CMUBaseGasMaskFilterSlot]
   id: CMUYautjaMaskBase
   abstract: true
-  name: 生化面具
-  description: 带有内置战术目镜的异星狩猎面具。
+  name: bio-mask
+  description: An alien hunting mask with a built-in tactical visor.
   components:
   - type: Sprite
     sprite: CMU14/Yautja/mask.rsi
@@ -290,7 +317,10 @@
     zoomOffset: 14
   - type: ParasiteResistance
     maxCount: 12
+  # sealed like any gas mask, so neomorph spores and popper infections get the same block chance
   - type: MycotoxinProtection
+  # cmss13 yaut_mask.dm has BLOCKGASEFFECT, chem smoke and nerve gas don't get through
+  - type: GasBlock
   - type: EyeProtection
     protectionTime: 20
   - type: PressureProtection
@@ -316,11 +346,12 @@
   parent: CMUYautjaMaskBase
   id: CMUYautjaMaskFunctionalBase
   abstract: true
-  name: 部族面具
-  description: 设计精美的金属面具，既华丽庄严又具备完备的实战功能。
+  name: clan mask
+  description: A beautifully designed metallic face mask, both ornate and functional.
   components:
   - type: YautjaMask
-    requiresYautjaWearer: true
+    # humans can run the visor too, still off a worn bracer
+    allowAnyWearer: true
     drain: 3
     drainEvery: 2
     zoomLevel: 1.6
@@ -328,6 +359,9 @@
   - type: ParasiteResistance
     maxCount: 100
   - type: IngestionBlocker
+    # Yautja masks are worn by default and do not have a pull-down state. Keep
+    # the food/drink interaction available while the mask's sealed systems are
+    # represented by its dedicated Yautja visor logic.
     enabled: false
   - type: ShowHealthBars
     damageContainers:
@@ -346,6 +380,8 @@
   - type: StaticPrice
     price: 100
 
+# CMU14: regular biomasks retain the current frontline balance. Special unarmored
+# masks inherit the functional base without inheriting this armor component.
 - type: entity
   parent: CMUYautjaMaskFunctionalBase
   id: CMUYautjaMask
@@ -361,8 +397,8 @@
 - type: entity
   parent: IDCardStandard
   id: CMUYautjaBracerIdChip
-  name: 护腕身份芯片
-  description: 嵌入在部族护腕内部的精密密匙芯片。
+  name: bracer ID chip
+  description: A complex cypher chip embedded within a set of clan bracers.
   components:
   - type: Sprite
     sprite: CMU14/HunterShip/obj/items/radio.rsi
@@ -386,8 +422,8 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaMaskOrnament
-  name: 面具饰物
-  description: 用于装点面具的华丽饰物。
+  name: Mask Ornament
+  description: An ornate addition to your mask.
   components:
   - type: Sprite
     sprite: Objects/Misc/guardian_info.rsi
@@ -402,8 +438,8 @@
 - type: entity
   parent: BaseStorageItem
   id: CMUYautjaCloakPack
-  name: 隐形力场束具
-  description: 专为耶特查猎手的光学迷彩调校的紧凑型力场束具。
+  name: cloaking field harness
+  description: A compact field harness tuned for Yautja optical camouflage.
   components:
   - type: Sprite
     sprite: CMU14/Yautja/cape_full.rsi
@@ -443,8 +479,8 @@
 - type: entity
   parent: CMUYautjaCloakPack
   id: CMUYautjaBadBloodCloakPack
-  name: 仪式隐形束具
-  description: 配有紧凑型隐形力场发生器的仪式披风。
+  name: ceremonial cloaking harness
+  description: A ceremonial cape fitted with a compact cloaking field generator.
   components:
   - type: Sprite
     sprite: CMU14/Yautja/cape_ceremonial.rsi
@@ -461,8 +497,8 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaSmartDisc
-  name: 智能飞盘
-  description: 一件奇特的异星高科技造物。边缘布满锯齿状的旋转利刃与奇异铭文。
+  name: smart-disc
+  description: A strange piece of alien technology. It has many jagged, whirring blades and bizarre writing.
   components:
   - type: Sprite
     sprite: CMU14/Yautja/smart_disc.rsi
@@ -473,7 +509,7 @@
     sprite: CMU14/Yautja/smart_disc.rsi
     size: Tiny
   - type: ItemThrowRange
-    range: 12
+    range: 14
   - type: YautjaTechItem
     damageMultiplier: 1
     blockPickup: false
@@ -500,8 +536,8 @@
     spinVelocity: 24
     maxHits: 8
     hitRange: 1
-    hitDelay: 1
-    activeTime: 30
+    hitDelay: 2
+    activeTime: 16
     retargetDelay: 0.35
   - type: Corrodible
     isCorrodible: false
@@ -515,6 +551,11 @@
         - ItemMask
         restitution: 0.3
         friction: 0.2
+      shootable: # layer is set to BulletImpassable while the disc is hunting
+        shape: !type:PhysShapeCircle
+          radius: 0.2
+        density: 0
+        hard: true
   - type: EmbeddableProjectile
     embedOnThrow: false
     sound: /Audio/Weapons/star_hit.ogg
@@ -524,21 +565,17 @@
       types:
         Slash: 12.5
         Piercing: 12.5
-  - type: StaminaDamageOnCollide
-    damage: 25
-  - type: StaminaDamageOnEmbed
-    damage: 0
-  - type: YautjaRecallable
 
   - type: MeleeWeapon
+    wideAttackAllowed: false
     damage:
       types:
         Slash: 15
 - type: entity
   parent: BaseWeaponBattery
   id: CMUYautjaPlasmaCaster
-  name: 等离子肩炮
-  description: 威力巨大的肩扛式高能等离子武器。
+  name: plasma caster
+  description: A powerful, shoulder-mounted energy weapon.
   components:
   - type: Sprite
     sprite: CMU14/Yautja/plasma_caster.rsi
@@ -558,7 +595,7 @@
   - type: Gun
     projectileSpeed: 28
     fireRate: 1.666667
-    resetOnHandSelected: false
+    resetOnHandSelected: false # CMU14: switching hands must not restart the caster's cooldown.
     minAngle: 10
     maxAngle: 10
     selectedMode: SemiAuto
@@ -613,8 +650,8 @@
 - type: entity
   parent: [BaseItem, RMCBaseMeleeWeapon]
   id: CMUYautjaWristBlades
-  name: 腕刃
-  description: 从金属臂铠中延伸出的巨大锯齿利刃。
+  name: wrist blade
+  description: A huge, serrated blade extending from metal gauntlets.
   components:
   - type: Tool
     qualities:
@@ -630,6 +667,7 @@
     speedModifier: 1.5
     pryPowered: true
   - type: MeleeWeapon
+    wideAttackAllowed: false
     wideAnimationRotation: -135
     attackRate: 2
     damage:
@@ -641,13 +679,6 @@
       collection: CMUYautjaWristBladesMiss
     soundHitNonLiving:
       collection: CMUYautjaWristBladesHitDirt
-  - type: MeleeDamageMultiplier
-    multiplier: 0
-    whitelist:
-      components:
-      - Xeno
-  - type: CMArmorPiercing
-    amount: 0
   - type: DamageOtherOnHit
     damage:
       types:
@@ -661,14 +692,15 @@
       penetration: Low
   - type: DisarmMalus
     malus: 0.225
+  - type: YautjaHumanMelee
   - type: YautjaStoredGear
     kind: WristBlades
 
 - type: entity
   parent: [BaseItem, RMCBaseMeleeWeapon]
   id: CMUYautjaScimitar
-  name: 腕式弯刀
-  description: 从金属臂铠中延伸出的巨大锯齿利刃。
+  name: wrist scimitar
+  description: A huge, serrated blade extending from metal gauntlets.
   components:
   - type: Tool
     qualities:
@@ -684,6 +716,7 @@
     speedModifier: 1.5
     pryPowered: true
   - type: MeleeWeapon
+    wideAttackAllowed: false
     wideAnimationRotation: -135
     attackRate: 1
     damage:
@@ -695,13 +728,6 @@
       collection: CMUYautjaSwordMiss
     soundHitNonLiving:
       collection: CMUYautjaSwordHitDirt
-  - type: MeleeDamageMultiplier
-    multiplier: 0
-    whitelist:
-      components:
-      - Xeno
-  - type: CMArmorPiercing
-    amount: 0
   - type: DamageOtherOnHit
     damage:
       types:
@@ -716,6 +742,7 @@
       penetration: Low
   - type: DisarmMalus
     malus: 0.45
+  - type: YautjaHumanMelee
   - type: YautjaStoredGear
     kind: Scimitar
 
@@ -724,8 +751,9 @@
 - type: entity
   parent: [BaseItem, RMCBaseMeleeWeapon]
   id: CMUYautjaChainGauntlet
-  name: 锁链臂铠
-  description: 由异星合金打造的臂铠，缠绕其上的锁链提供了能兼顾一定攻击范围的功能，为肉搏战而设计。
+  name: chain gauntlet
+  description: Gauntlets made out of alien alloy, chains wrapped around it imply this was made for hand to hand combat,
+    with some range.
   components:
   - type: Sprite
     sprite: CMU14/Yautja/chain_gauntlet.rsi
@@ -736,19 +764,14 @@
   - type: YautjaTechItem
   - type: YautjaChainGauntlet
   - type: MeleeWeapon
+    wideAttackAllowed: false
+    heldAltDisarm: true # right click shoves so the throw finisher is reachable
     attackRate: 1
     damage:
       types:
         Blunt: 20
     soundHit:
       collection: CMUYautjaChainGauntletHit
-  - type: MeleeDamageMultiplier
-    multiplier: 0
-    whitelist:
-      components:
-      - Xeno
-  - type: CMArmorPiercing
-    amount: 0
   - type: StaminaDamageOnHit
     damage: 15
   - type: DamageImpactProfile
@@ -758,14 +781,17 @@
       energy: Medium
   - type: DisarmMalus
     malus: 0.2
+  # still sharp + edged in cm, chain_gauntlets never overrides what it gets from the wristblade base
+  - type: YautjaHumanMelee
   - type: YautjaStoredGear
     kind: ChainGauntlet
 
 - type: entity
   parent: BaseItem
   id: CMUYautjaBracerShield
-  name: 护腕折叠盾
-  description: 由同心环状金属合金板构成的盾牌。层层圆盘可折叠收缩以便贴腕收纳，展开时仍能提供卓越的防护。
+  name: bracer shield
+  description: A shield made of concentric metal alloy plates. The plates fold into one another for compact storage
+    while still providing superior protection.
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer_shield.rsi
@@ -808,6 +834,8 @@
     kind: Shield
 
   - type: YautjaShieldBash
+  - type: YautjaShieldHeldPrefix
+    readied: ready
   - type: YautjaSourceShieldBlock
     shieldType: Directional
     readiedBlock: VeryHigh
@@ -816,8 +844,8 @@
 - type: entity
   parent: CMUpgradedTraumaKit1
   id: CMUYautjaAdvancedBruisePack
-  name: 耶特查高级创伤包
-  description: 一种能迅速封闭恶性撕裂伤的紧凑型异星药包。
+  name: predator advanced trauma pack
+  description: A compact alien poultice for closing savage wounds.
   suffix: Yautja
   components:
   - type: Stack
@@ -845,8 +873,8 @@
 - type: entity
   parent: CMUpgradedBurnKit1
   id: CMUYautjaAdvancedOintment
-  name: 耶特查高级药膏
-  description: 一种冰凉的异星软膏，用于封闭烧伤与腐蚀性损伤。
+  name: predator advanced ointment
+  description: A cool alien salve for sealing burns and caustic injuries.
   suffix: Yautja
   components:
   - type: Stack
@@ -874,8 +902,8 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaHealingGel
-  name: 治愈凝胶胶囊
-  description: 用于给治疗枪补充凝胶弹药。
+  name: healing gel capsule
+  description: Used for reloading the healing gun.
   suffix: Yautja
   components:
   - type: Sprite
@@ -894,8 +922,8 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaStabilizerGel
-  name: 稳定凝胶
-  description: 一种速效凝固的异星凝胶，能在失血与休克濒死之际争取宝贵的抢救时间。
+  name: stabilizer gel
+  description: A fast-setting alien gel for buying time through shock and blood loss.
   suffix: Yautja
   components:
   - type: Stack
@@ -916,7 +944,7 @@
 
 - type: stack
   id: CMUYautjaStabilizerGel
-  name: 稳定凝胶
+  name: stabilizer gel
   icon: {sprite: "/Textures/CMU14/Yautja/medical.rsi", state: stabilizer_gel}
   spawn: CMUYautjaStabilizerGel
   maxCount: 6
@@ -924,8 +952,8 @@
 - type: entity
   parent: CMHemostatPredator
   id: CMUYautjaWoundClamp
-  name: 创口缝合夹
-  description: 一种用于强行封闭灾难性大出血的掠食者外科缝合夹。
+  name: wound clamp
+  description: A predator surgical clamp made to seal catastrophic bleeding.
   components:
   - type: Sprite
     sprite: CMU14/Yautja/medical.rsi
@@ -942,11 +970,10 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaHealingGun
-  name: 治疗枪
-  description: 一种用于紧急快速施治的紧凑型异星注射施药器。
+  name: healing gun
+  description: A compact alien applicator for rapid emergency treatment.
   suffix: Yautja
   components:
-  - type: YautjaRecallable
   - type: Sprite
     sprite: CMU14/Yautja/medical.rsi
     state: healing_gun
@@ -990,8 +1017,8 @@
 - type: entity
   parent: CMHealthAnalyzer
   id: CMUYautjaAlienHealthAnalyzer
-  name: 异星健康分析仪
-  description: 专为异星生理机制与战场伤情分诊校准的生物扫描仪。
+  name: alien health analyzer
+  description: A bio-scanner tuned for alien physiology and battlefield triage.
   suffix: Yautja
   components:
   - type: Sprite
@@ -1007,8 +1034,8 @@
 - type: entity
   parent: CMAutoInjector
   id: CMUYautjaAutoInjector
-  name: 奇特晶体
-  description: 一颗散发着微光的奇特晶体，一端带有尖刺。
+  name: unusual crystal
+  description: A strange glowing crystal with a spike at one end.
   suffix: Yautja
   components:
   - type: Sprite
@@ -1053,8 +1080,8 @@
 - type: entity
   parent: BaseStorageItem
   id: CMUYautjaHerbalCase
-  name: 药草匣
-  description: 一个塞满了耶特查创伤药包和烧伤药膏的随身小匣。
+  name: herbs case
+  description: A small case packed with Yautja trauma poultices and burn salves.
   suffix: Yautja, Filled
   components:
   - type: Storage
@@ -1109,8 +1136,8 @@
 - type: entity
   parent: BaseStorageItem
   id: CMUYautjaMedicomp
-  name: 急救医疗盒
-  description: 一套集成了异星医疗工具与特效药剂的综合急救套件。
+  name: medicomp
+  description: A complex kit of alien tools and medicines.
   suffix: Yautja
   components:
   - type: Sprite
@@ -1129,7 +1156,13 @@
     sprite: CMU14/Yautja/yautja_items.rsi
   - type: YautjaTechItem
   - type: Storage
-    maxItemSize: Normal
+    # CMU14: the medicomp is itself a storage, and SharedStorageSystem refuses to insert a storage whose own
+    # maxItemSize is >= the receiving storage's, reporting comp-storage-too-big ("Too big!"). With Normal
+    # here it could never go into the hunting pouch, which is also Normal - the item's own `size: Small` is
+    # irrelevant to that check. CM-SS13 has no nested-storage rule at all: it compares only the item's weight
+    # class (medicomp w_class = SIZE_MEDIUM) against the pouch's max_w_class = SIZE_MEDIUM, so the medicomp is
+    # meant to fit. Small keeps the guard from firing and still covers everything the whitelist below admits.
+    maxItemSize: Small
     grid:
     - 0,0,23,3
     whitelist:
@@ -1160,8 +1193,8 @@
 - type: entity
   parent: ColMarTechBase
   id: CMUYautjaLoadoutVendor
-  name: 耶特查狩猎装备架
-  description: 用于挑选狩猎装备的陈列架。
+  name: Yautja Hunting Gear Rack
+  description: A gear rack for hunting.
   suffix: Yautja, Event
   components:
   - type: Sprite
@@ -1177,22 +1210,9 @@
   - type: Icon
     sprite: CMU14/HunterShip/obj/items/hunter/pred_vendor.rsi
     state: pred_vendor_left
+  # no GenericVisualizer here, YautjaGearRackClientSystem draws the rack layers itself every frame. a visualizer
+  # setting pred_vendor_left on a pair it had already swapped to the merged rsi just logged a missing state
   - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.YautjaGearRackVisuals.State:
-        enum.VendingMachineVisualLayers.Base:
-          Left: {state: pred_vendor_left}
-          LeftCentre: {state: pred_vendor_lcenter}
-          Centre: {state: pred_vendor_centre}
-          RightCentre: {state: pred_vendor_rcentre}
-          Right: {state: pred_vendor_right}
-        enum.VendingMachineVisualLayers.BaseUnshaded:
-          Left: {state: pred_vendor_left}
-          LeftCentre: {state: pred_vendor_lcenter}
-          Centre: {state: pred_vendor_centre}
-          RightCentre: {state: pred_vendor_rcentre}
-          Right: {state: pred_vendor_right}
   - type: YautjaGearRack
   - type: RemoveComponents
     components:
@@ -1200,163 +1220,167 @@
   - type: CMAutomatedVendor
     uiStyle: Yautja
     sections:
-    - name: 核心狩猎必需品
+    - name: Essential Hunting Supplies
       entries:
       - id: CMUYautjaHuntingEquipmentBundle
-        name: 狩猎装备包
+        name: Hunting Equipment
         choices: {CMUYautjaEssentials: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaArmorBundle
-        name: 护甲包
+        name: Armor
         choices: {CMUYautjaArmor: 1}
         maxPerUser: 1
         mandatory: true
-    - name: 主手武器（单选）
+    - name: Main Weapons (CHOOSE 1)
       choices: {CMUYautjaPrimary: 1}
       entries:
       - id: CMUYautjaClanSword
-        name: 首选猎剑
+        name: The Primary Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaRendingSword
-        name: 撕裂猎剑
+        name: The Rending Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaPiercingSword
-        name: 穿刺猎剑
+        name: The Piercing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSeveringSword
-        name: 斩截猎剑
+        name: The Severing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCruelStaff
-        name: 塔鲁兰战杖
+        name: The Taruulan Staff
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainwhip
-        name: 碎甲锁链鞭
+        name: The Sundering Chain-Whip
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDualWarScythe
-        name: 劈裂战镰
+        name: The Cleaving War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDoubleWarScythe
-        name: 撕扯战镰
+        name: The Ripping War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCombistick
-        name: 战术复合长矛
+        name: The Adaptive Combi-Stick
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarAxe
-        name: 屠戮战斧
+        name: The Butchering War Axe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarGlaive
-        name: 重装战戟
+        name: The Lumbering Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCleavingGlaive
-        name: 威严战戟
+        name: The Imposing Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaLongaxe
-        name: 粉碎长柄斧
+        name: The Crushing Longaxe
         maxPerUser: 1
         recommended: true
-    - name: 护腕挂件
+    - name: Bracer Attachments
       entries:
       - id: CMUYautjaWristBladesBundle
-        name: 双联腕刃包
+        name: Wrist Blades
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBracerShieldAttachment
-        name: 折叠小圆盾
+        name: The Compact Shield
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaFearsomeScimitarsBundle
-        name: “可怖弯刀”挂件包
+        name: The Fearsome Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSkeweringScimitarsBundle
-        name: “贯刺弯刀”挂件包
+        name: The Skewering Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainGauntletsBundle
-        name: “锁链臂铠”套件包
+        name: The Chain Gauntlets
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
-    - name: 辅助支援装备（双选）
+    - name: Support Equipment (CHOOSE 2)
       choices: {CMUYautjaSupport: 2}
       entries:
       - id: CMUYautjaFalconDrone
-        name: 疾影侦察无人机
+        name: The Agile Drone
         maxPerUser: 1
       - id: CMUYautjaClanShield
-        name: 坚毅之盾
+        name: The Steadfast Shield
         maxPerUser: 1
       - id: CMUYautjaHeavyClanArmor
-        name: 森严重型板甲
+        name: The Formidable Plate Armor
         maxPerUser: 1
         replaceSlot: OUTERCLOTHING
       - id: CMUYautjaSpikeLauncher
-        name: 疾风骨针发射器
+        name: The Fleeting Spike Launcher
         maxPerUser: 1
       - id: CMUYautjaSmartDisc
-        name: 涤罪智能飞盘
+        name: The Purifying Smart-Disc
         maxPerUser: 1
-    - name: 远程装备（单选）
+    - name: Ranged Equipment (CHOOSE 1)
       choices: {CMUYautjaRanged: 1}
       entries:
       - id: CMUYautjaPlasmaPistol
-        name: 迅捷等离子手枪
+        name: The Swift Plasma Pistol
         maxPerUser: 1
       - id: CMUYautjaQuiverStrapFilled
-        name: 强劲狩猎战弓
+        name: The Firm Bow
         maxPerUser: 1
-    - name: 服饰配件（单选）
+    - name: Clothing Accessory (CHOOSE 1)
       choices: {CMUYautjaAccessory: 1}
       entries:
       - id: CMUYautjaCapeQuarter
-        name: 四分之一短披风
+        name: Quarter-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeThird
-        name: 三分之一披风
+        name: Third-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeHalf
-        name: 半肩披风
+        name: Half-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapePoncho
-        name: 斗篷披肩
+        name: Poncho
         maxPerUser: 1
         replaceSlot: back
-    - name: 备用补给装备
+      - id: CMUYautjaCapeBoneThird
+        name: Bone Third-Cape
+        maxPerUser: 1
+        replaceSlot: back
+    - name: Spare Equipment
       entries:
       - id: CMUYautjaFalconDrone
-        name: 猎鹰无人机
+        name: Falcon Drone
         points: 20
         maxPerUser: 10
       - id: CMUYautjaHuntingTrap
-        name: 狩猎陷阱
+        name: Hunting Trap
         points: 10
         maxPerUser: 10
       - id: CMUYautjaArrow
-        name: 箭矢 - 爆炸箭
+        name: Arrow - Explosive
         points: 10
         maxPerUser: 10
       - id: CMUYautjaSnareArrow
-        name: 箭矢 - 绊网箭
+        name: Arrow - Snare
         points: 15
         maxPerUser: 10
       - id: CMUFieldOxygenTankFilled # thin and toxic air worlds, refill at the ship's oxygen canister
@@ -1366,7 +1390,7 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBracerRetro
-  name: 复古部族护腕
+  name: retro clan bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1383,7 +1407,7 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBracerEbony
-  name: 黑檀部族护腕
+  name: ebony clan bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1400,7 +1424,7 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBracerSilver
-  name: 白银部族护腕
+  name: silver clan bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1417,7 +1441,7 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBracerBronze
-  name: 青铜部族护腕
+  name: bronze clan bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1434,7 +1458,7 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBracerCrimson
-  name: 猩红部族护腕
+  name: crimson clan bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1451,7 +1475,7 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBracerBone
-  name: 骸骨部族护腕
+  name: bone clan bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1468,7 +1492,7 @@
 - type: entity
   parent: CMUYautjaBracer
   id: CMUYautjaBracerLegacyDragon
-  name: 巨龙传承护腕
+  name: dragon legacy bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1485,7 +1509,7 @@
 - type: entity
   parent: CMUYautjaBracerLegacyDragon
   id: CMUYautjaBracerLegacySwamp
-  name: 沼泽传承护腕
+  name: swamp legacy bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1502,7 +1526,7 @@
 - type: entity
   parent: CMUYautjaBracerLegacyDragon
   id: CMUYautjaBracerLegacyEnforcer
-  name: 执法者传承护腕
+  name: enforcer legacy bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1519,7 +1543,7 @@
 - type: entity
   parent: CMUYautjaBracerLegacyDragon
   id: CMUYautjaBracerLegacyCollector
-  name: 收集者传承护腕
+  name: collector legacy bracers
   components:
   - type: Sprite
     sprite: CMU14/Yautja/bracer.rsi
@@ -1600,25 +1624,29 @@
 - type: entity
   parent: ClothingEyesBase
   id: CMUYautjaNightVisionGlasses
-  name: 生化面具夜视仪
-  description: 由生化面具投射生成的战术视野覆层，用于微光环境。
+  name: bio-mask nightvision
+  description: A vision overlay generated by the Bio-Mask. Used for low-light conditions.
   components:
   - type: Item
     storedRotation: 0
   - type: Sprite
-    sprite: CMU14/HunterShip/obj/items/hunter/pred_gear.rsi
-    state: visor_nvg
+    sprite: CMU14/Yautja/visor.rsi
+    state: icon
   - type: Clothing
-    sprite: CMU14/HunterShip/obj/items/hunter/pred_gear.rsi
+    sprite: CMU14/Yautja/visor.rsi
   - type: NightVisionItem
     actionId:
     toggleable: false
     slotFlags: EYES
     defaultState: Full
     green: false
+    # Preserve master's highlighting while the generated visor owns night vision.
     overlay: true
     blockScopes: true
     ignoreUserOnlyHalf: true
+    # the client reapplies night vision on every parent change (buckling to a chair is one) and without this it
+    # switched FOV back on over the visor, so you lost the view until you cycled the mask
+    experimentalMesonFov: true
   - type: YautjaMaskVisorGlasses
   - type: Unremoveable
 
@@ -1626,8 +1654,8 @@
   parent: CMUYautjaMask
   id: CMUYautjaMaskScalable
   suffix: Scalable
-  name: 部族面具
-  description: 设计精美的金属面具，既华丽庄严又具备完备的实战功能。
+  name: clan mask
+  description: A beautifully designed metallic face mask, both ornate and functional.
   components:
   - type: YautjaTechItem
   - type: ParasiteResistance
@@ -1635,13 +1663,13 @@
   - type: Corrodible
     isCorrodible: false
   - type: YautjaScalableRepair
-    damagedText: 因久经战阵与缺乏维护，它已布满磨损与残痕。
+    damagedText: It has been worn from long use and poor maintenance.
 
 - type: entity
   parent: CMBaseMask
   id: CMUYautjaStoneMask
-  name: 异星石雕面具
-  description: 一具雕工精湛的面具，虽华美威严，但完全由原石雕刻而成，不具备实战功能。
+  name: alien stone mask
+  description: A beautifully designed face mask, ornate but non-functional and made entirely of stone.
   suffix: Yautja, Flavor
   components:
   - type: Sprite
@@ -1666,8 +1694,8 @@
 - type: entity
   parent: IDCardStandard
   id: CMUYautjaIdCard
-  name: 耶特查身份卡
-  description: 一张标准的耶特查身份识别卡。
+  name: yautja ID card
+  description: A standard Yautja identification card.
   components:
   - type: Sprite
     sprite: CMU14/HunterShip/obj/items/radio.rsi
@@ -1805,7 +1833,7 @@
 - type: entity
   parent: CMUYautjaPlasmaCaster
   id: CMUYautjaPlasmaCasterRetro
-  name: 复古等离子肩炮
+  name: retro shoulder plasma caster
   components:
   - type: Sprite
     sprite: CMU14/Yautja/plasma_caster_retro.rsi
@@ -1824,7 +1852,7 @@
 - type: entity
   parent: CMUYautjaPlasmaCaster
   id: CMUYautjaPlasmaCasterEbony
-  name: 黑檀等离子肩炮
+  name: ebony shoulder plasma caster
   components:
   - type: Sprite
     sprite: CMU14/Yautja/plasma_caster_ebony.rsi
@@ -1843,7 +1871,7 @@
 - type: entity
   parent: CMUYautjaPlasmaCaster
   id: CMUYautjaPlasmaCasterSilver
-  name: 白银等离子肩炮
+  name: silver shoulder plasma caster
   components:
   - type: Sprite
     sprite: CMU14/Yautja/plasma_caster_silver.rsi
@@ -1862,7 +1890,7 @@
 - type: entity
   parent: CMUYautjaPlasmaCaster
   id: CMUYautjaPlasmaCasterBronze
-  name: 青铜等离子肩炮
+  name: bronze shoulder plasma caster
   components:
   - type: Sprite
     sprite: CMU14/Yautja/plasma_caster_bronze.rsi
@@ -1881,7 +1909,7 @@
 - type: entity
   parent: CMUYautjaPlasmaCaster
   id: CMUYautjaPlasmaCasterCrimson
-  name: 猩红等离子肩炮
+  name: crimson shoulder plasma caster
   components:
   - type: Sprite
     sprite: CMU14/Yautja/plasma_caster_crimson.rsi
@@ -1900,7 +1928,7 @@
 - type: entity
   parent: CMUYautjaPlasmaCaster
   id: CMUYautjaPlasmaCasterBone
-  name: 骸骨等离子肩炮
+  name: bone shoulder plasma caster
   components:
   - type: Sprite
     sprite: CMU14/Yautja/plasma_caster_bone.rsi
@@ -1919,14 +1947,14 @@
 - type: entity
   parent: CMUYautjaScimitar
   id: CMUYautjaScimitarAlt
-  name: 弯刀腕刃
-  description: 从金属臂铠中延伸出的巨大锯齿利刃。
+  name: wrist scimitar
+  description: A huge, serrated blade extending from metal gauntlets.
   components:
   - type: Sprite
     state: alt
 
 - type: entity
-  name: 锁链
+  name: chain
   id: CMUYautjaChainGauntletBeam
   categories: [HideSpawnMenu]
   components:
@@ -1935,13 +1963,16 @@
     drawdepth: Effects
     state: "chain"
   - type: Beam
+  # the beam is drawn once between the two ends and never follows them, so it has to go away on its own
+  - type: TimedDespawn
+    lifetime: 1
   - type: Tag
     tags:
     - HideContextMenu
 
 - type: entity
   parent: BaseBullet
-  name: 锁链钩
+  name: hook
   id: CMUYautjaChainGauntletHookProjectile
   categories: [HideSpawnMenu]
   components:
@@ -1967,8 +1998,8 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaWristBladesAttachment
-  name: 腕刃挂件
-  description: 一对巨大锋利的锯齿利刃。
+  name: wristblade bracer attachment
+  description: A pair of huge, serrated blades.
   components:
   - type: Sprite
     sprite: CMU14/HunterShip/obj/items/hunter/pred_gear.rsi
@@ -1982,8 +2013,8 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaScimitarAttachment
-  name: 弯刀腕刃挂件
-  description: 一对巨大锋利的锯齿利刃。
+  name: scimitar bracer attachment
+  description: A pair of huge, serrated blades.
   components:
   - type: Sprite
     sprite: CMU14/HunterShip/obj/items/hunter/pred_gear.rsi
@@ -1997,8 +2028,8 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaScimitarAltAttachment
-  name: 弯刀腕刃挂件
-  description: 一对巨大锋利的锯齿利刃。
+  name: scimitar bracer attachment
+  description: A pair of huge, serrated blades.
   components:
   - type: Sprite
     sprite: CMU14/HunterShip/obj/items/hunter/pred_gear.rsi
@@ -2012,8 +2043,9 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaChainGauntletsAttachment
-  name: 锁链臂铠
-  description: 由异星合金打造的臂铠，装入护腕后可以在外侧缠绕厚重锁链以增强肉搏打击。
+  name: chain gauntlets
+  description: Gauntlets made out of alien alloy, you could probably wrap some chains around this after it's been put
+    into your bracer.
   components:
   - type: Sprite
     sprite: CMU14/HunterShip/obj/items/hunter/pred_gear.rsi
@@ -2027,8 +2059,9 @@
 - type: entity
   parent: BaseItem
   id: CMUYautjaBracerShieldAttachment
-  name: 折叠盾护腕挂件
-  description: 由同心环状金属合金板构成的盾牌。层层圆盘可折叠收缩以便贴腕收纳，展开时仍能提供卓越的防护。
+  name: shield bracer attachment
+  description: A shield made of concentric metal alloy plates. The plates fold into one another for compact storage
+    while still providing superior protection.
   components:
   - type: Sprite
     sprite: CMU14/HunterShip/obj/items/hunter/pred_gear.rsi
@@ -2042,8 +2075,8 @@
 - type: entity
   parent: CMUYautjaAutoInjector
   id: CMUYautjaThrallAutoInjector
-  name: 奇特橙色晶体
-  description: 一颗散发着微光的奇特晶体，一端带有尖刺。
+  name: orange unusual crystal
+  description: A strange glowing crystal with a spike at one end.
   suffix: Yautja, Thrall
   components:
   - type: Sprite
@@ -2116,8 +2149,8 @@
 
 - type: entity
   id: CMUYautjaHuntingEquipmentBundle
-  name: 狩猎装备包
-  description: 内含配发给耶特查猎手的核心狩猎必备装备。
+  name: Hunting Equipment
+  description: Contains the essential hunting equipment issued to a Yautja hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2133,8 +2166,8 @@
 
 - type: entity
   id: CMUYautjaYoungbloodHuntingEquipmentBundle
-  name: 狩猎装备包
-  description: 内含配发给年轻耶特查猎手的核心狩猎必备装备。
+  name: Hunting Equipment
+  description: Contains the essential hunting equipment issued to a young Yautja hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2150,8 +2183,8 @@
 
 - type: entity
   id: CMUYautjaThrallHuntingEquipmentBundle
-  name: 狩猎装备包
-  description: 内含配发给耶特查侍从的核心狩猎必备装备。
+  name: Hunting Equipment
+  description: Contains the essential hunting equipment issued to a Yautja thrall.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2159,15 +2192,14 @@
     state: icon
   - type: CMVendorBundle
     bundle:
-    - CMUYautjaThrallChainshirt
     - CMUYautjaHuntingPouch
     - CMUYautjaLantern
     - CMUYautjaCommunicator
 
 - type: entity
   id: CMUYautjaStrandedHuntingEquipmentBundle
-  name: 狩猎装备包
-  description: 内含配发给滞留遇难的耶特查猎手的核心狩猎必备装备。
+  name: Hunting Equipment
+  description: Contains the essential hunting equipment issued to a stranded Yautja hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2182,8 +2214,8 @@
 
 - type: entity
   id: CMUYautjaArmorBundle
-  name: 护甲包
-  description: 内含配发给耶特查猎手的标准护甲。
+  name: Armor
+  description: Contains the armor issued to a Yautja hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2193,13 +2225,12 @@
     bundle:
     - CMUYautjaClanArmor
     - CMUYautjaMask
-    - CMUYautjaMaskAccessory01Ebony
     - CMUYautjaClanGreaves
 
 - type: entity
   id: CMUYautjaStrandedArmorBundle
-  name: 护甲包
-  description: 内含配发给滞留遇难耶特查猎手的防护甲胄。
+  name: Armor
+  description: Contains the armor issued to a stranded Yautja hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2214,8 +2245,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodHuntingEquipmentBundle
-  name: 狩猎装备包
-  description: 内含配发给坏血猎手的核心狩猎必备装备。
+  name: Hunting Equipment
+  description: Contains the essential hunting equipment issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2231,8 +2262,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorPatchworkBundle
-  name: 拼接护甲包
-  description: 内含配发给坏血猎手的手工凑拼接护甲。
+  name: Patchwork Armor
+  description: Contains the patchwork armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2246,8 +2277,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorPatchworkAltBundle
-  name: 拼接护甲包（交替款式）
-  description: 内含配发给坏血猎手的交替样式拼接护甲。
+  name: Patchwork Armor (Alt)
+  description: Contains the alternate patchwork armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2261,8 +2292,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorLunaticBundle
-  name: 狂人护甲包
-  description: 内含配发给坏血猎手的狂乱护甲。
+  name: Lunatic Armor
+  description: Contains the lunatic armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2276,8 +2307,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorScavengerBundle
-  name: 拾荒者护甲包
-  description: 内含配发给坏血猎手的拾荒护甲。
+  name: Scavenger Armor
+  description: Contains the scavenger armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2291,8 +2322,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorScavengerAltBundle
-  name: 拾荒者护甲包（交替款式）
-  description: 内含配发给坏血猎手的交替样式拾荒护甲。
+  name: Scavenger Armor (Alt)
+  description: Contains the alternate scavenger armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2306,8 +2337,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorVenatorBundle
-  name: 追猎者护甲包
-  description: 内含配发给坏血猎手的追猎者护甲。
+  name: Venator Armor
+  description: Contains the venator armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2321,8 +2352,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorCommandoBundle
-  name: 突击队护甲包
-  description: 内含配发给坏血猎手的突击队护甲。
+  name: Commando Armor
+  description: Contains the commando armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2336,8 +2367,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorCommandoAltBundle
-  name: 突击队护甲包（交替款式）
-  description: 内含配发给坏血猎手的交替样式突击队护甲。
+  name: Commando Armor (Alt)
+  description: Contains the alternate commando armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2351,8 +2382,8 @@
 
 - type: entity
   id: CMUYautjaBadBloodArmorEmissaryBundle
-  name: 密使护甲包
-  description: 内含配发给坏血猎手的密使护甲。
+  name: Emissary Armor
+  description: Contains the emissary armor issued to a Bad Blood hunter.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2365,84 +2396,9 @@
     - CMUYautjaEmissaryGreavesCamoConforming
 
 - type: entity
-  id: CMUYautjaThrallArmorEbonyBundle
-  name: 黑檀护甲包
-  description: 内含配发给耶特查侍从的黑檀护甲。
-  categories: [HideSpawnMenu]
-  components:
-  - type: Sprite
-    sprite: CMU14/Yautja/armor_thrall_ebony.rsi
-    state: icon
-  - type: CMVendorBundle
-    bundle:
-    - CMUYautjaThrallArmorEbony
-    - CMUYautjaThrallGreavesEbony
-    - CMUYautjaMaskThrallEbony
-
-- type: entity
-  id: CMUYautjaThrallArmorSilverBundle
-  name: 白银护甲包
-  description: 内含配发给耶特查侍从的白银护甲。
-  categories: [HideSpawnMenu]
-  components:
-  - type: Sprite
-    sprite: CMU14/Yautja/armor_thrall_silver.rsi
-    state: icon
-  - type: CMVendorBundle
-    bundle:
-    - CMUYautjaThrallArmorSilver
-    - CMUYautjaThrallGreavesSilver
-    - CMUYautjaMaskThrallSilver
-
-- type: entity
-  id: CMUYautjaThrallArmorGoldBundle
-  name: 黄金护甲包
-  description: 内含配发给耶特查侍从的黄金护甲。
-  categories: [HideSpawnMenu]
-  components:
-  - type: Sprite
-    sprite: CMU14/Yautja/armor_thrall_gold.rsi
-    state: icon
-  - type: CMVendorBundle
-    bundle:
-    - CMUYautjaThrallArmorGold
-    - CMUYautjaThrallGreavesGold
-    - CMUYautjaMaskThrallGold
-
-- type: entity
-  id: CMUYautjaThrallArmorCrimsonBundle
-  name: 猩红护甲包
-  description: 内含配发给耶特查侍从的猩红护甲。
-  categories: [HideSpawnMenu]
-  components:
-  - type: Sprite
-    sprite: CMU14/Yautja/armor_thrall_crimson.rsi
-    state: icon
-  - type: CMVendorBundle
-    bundle:
-    - CMUYautjaThrallArmorCrimson
-    - CMUYautjaThrallGreavesCrimson
-    - CMUYautjaMaskThrallCrimson
-
-- type: entity
-  id: CMUYautjaThrallArmorBoneBundle
-  name: 骸骨护甲包
-  description: 内含配发给耶特查侍从的骸骨护甲。
-  categories: [HideSpawnMenu]
-  components:
-  - type: Sprite
-    sprite: CMU14/Yautja/armor_thrall_bone.rsi
-    state: icon
-  - type: CMVendorBundle
-    bundle:
-    - CMUYautjaThrallArmorBone
-    - CMUYautjaThrallGreavesBone
-    - CMUYautjaMaskThrallBone
-
-- type: entity
   id: CMUYautjaBloodedThrallEquipmentBundle
-  name: 授血装备包
-  description: 内含配发给授血耶特查侍从的专属装备。
+  name: Blooded Equipment
+  description: Contains the equipment issued to a blooded Yautja thrall.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2455,8 +2411,8 @@
 
 - type: entity
   id: CMUYautjaBloodedThrallBracerEbonyBundle
-  name: 黑檀护腕包
-  description: 内含配发给授血耶特查侍从的黑檀护腕。
+  name: Ebony
+  description: Contains the ebony bracer issued to a blooded Yautja thrall.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2470,8 +2426,8 @@
 
 - type: entity
   id: CMUYautjaBloodedThrallBracerSilverBundle
-  name: 白银护腕包
-  description: 内含配发给授血耶特查侍从的白银护腕。
+  name: Silver
+  description: Contains the silver bracer issued to a blooded Yautja thrall.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2485,8 +2441,8 @@
 
 - type: entity
   id: CMUYautjaBloodedThrallBracerGoldBundle
-  name: 黄金护腕包
-  description: 内含配发给授血耶特查侍从的黄金护腕。
+  name: Gold
+  description: Contains the gold bracer issued to a blooded Yautja thrall.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2500,8 +2456,8 @@
 
 - type: entity
   id: CMUYautjaBloodedThrallBracerCrimsonBundle
-  name: 猩红护腕包
-  description: 内含配发给授血耶特查侍从的猩红护腕。
+  name: Crimson
+  description: Contains the crimson bracer issued to a blooded Yautja thrall.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2515,8 +2471,8 @@
 
 - type: entity
   id: CMUYautjaBloodedThrallBracerBoneBundle
-  name: 骸骨护腕包
-  description: 内含配发给授血耶特查侍从的骸骨护腕。
+  name: Bone
+  description: Contains the bone bracer issued to a blooded Yautja thrall.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2530,8 +2486,8 @@
 
 - type: entity
   id: CMUYautjaWristBladesBundle
-  name: 双联腕刃包
-  description: 内含一套作为耶特查护腕挂件配发的双联腕刃。
+  name: Wrist Blades
+  description: Contains the paired wrist blades issued as a Yautja bracer attachment.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2544,8 +2500,8 @@
 
 - type: entity
   id: CMUYautjaFearsomeScimitarsBundle
-  name: “可怖弯刀”挂件包
-  description: 内含一套成对的“可怖弯刀”护腕挂件。
+  name: The Fearsome Scimitars
+  description: Contains the paired fearsome scimitar bracer attachments.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2558,8 +2514,8 @@
 
 - type: entity
   id: CMUYautjaSkeweringScimitarsBundle
-  name: “贯刺弯刀”挂件包
-  description: 内含一套成对的“贯刺弯刀”护腕挂件。
+  name: The Skewering Scimitars
+  description: Contains the paired skewering scimitar bracer attachments.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2572,8 +2528,8 @@
 
 - type: entity
   id: CMUYautjaChainGauntletsBundle
-  name: “锁链臂铠”套件包
-  description: 内含一套成对的锁链臂铠护腕挂件及一柄锁链鞭。
+  name: The Chain Gauntlets
+  description: Contains the paired chain gauntlet bracer attachments and a chainwhip.
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -2588,8 +2544,8 @@
 - type: entity
   parent: CMUYautjaLoadoutVendor
   id: CMUYautjaElderLoadoutVendor
-  name: 耶特查长老狩猎装备架
-  description: 用于挑选狩猎装备的陈列架。
+  name: Yautja Elder Hunting Gear Rack
+  description: A gear rack for hunting.
   suffix: Yautja, Elder
   components:
   - type: Sprite
@@ -2605,199 +2561,198 @@
   - type: Icon
     sprite: CMU14/HunterShip/obj/items/hunter/pred_vendor.rsi
     state: pred_vendor_elder_left
-  - type: GenericVisualizer
-    visuals:
-      enum.YautjaGearRackVisuals.State:
-        enum.VendingMachineVisualLayers.Base:
-          Left: {state: pred_vendor_elder_left}
-          Right: {state: pred_vendor_elder_right}
-        enum.VendingMachineVisualLayers.BaseUnshaded:
-          Left: {state: pred_vendor_elder_left}
-          Right: {state: pred_vendor_elder_right}
   - type: YautjaGearRack
     kind: Elder
   - type: CMAutomatedVendor
     uiStyle: Yautja
     sections:
-    - name: 核心狩猎必需品
+    - name: Essential Hunting Supplies
       entries:
       - id: CMUYautjaHuntingEquipmentBundle
-        name: 狩猎装备包
+        name: Hunting Equipment
         choices: {CMUYautjaEssentials: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaArmorBundle
-        name: 护甲包
+        name: Armor
         choices: {CMUYautjaArmor: 1}
         maxPerUser: 1
         mandatory: true
-    - name: 主手武器（单选）
+    - name: Main Weapons (CHOOSE 1)
       choices: {CMUYautjaPrimary: 1}
       entries:
       - id: CMUYautjaClanSword
-        name: 首选猎剑
+        name: The Primary Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaRendingSword
-        name: 撕裂猎剑
+        name: The Rending Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaPiercingSword
-        name: 穿刺猎剑
+        name: The Piercing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSeveringSword
-        name: 斩截猎剑
+        name: The Severing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCruelStaff
-        name: 塔鲁兰战杖
+        name: The Taruulan Staff
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainwhip
-        name: 碎甲锁链鞭
+        name: The Sundering Chain-Whip
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDualWarScythe
-        name: 劈裂战镰
+        name: The Cleaving War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDoubleWarScythe
-        name: 撕扯战镰
+        name: The Ripping War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCombistick
-        name: 战术复合长矛
+        name: The Adaptive Combi-Stick
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarAxe
-        name: 屠戮战斧
+        name: The Butchering War Axe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarGlaive
-        name: 重装战戟
+        name: The Lumbering Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCleavingGlaive
-        name: 威严战戟
+        name: The Imposing Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaLongaxe
-        name: 粉碎长柄斧
+        name: The Crushing Longaxe
         maxPerUser: 1
         recommended: true
-    - name: 护腕挂件
+    - name: Bracer Attachments
       entries:
       - id: CMUYautjaWristBladesBundle
-        name: 双联腕刃包
+        name: Wrist Blades
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBracerShieldAttachment
-        name: 折叠小圆盾
+        name: The Compact Shield
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaFearsomeScimitarsBundle
-        name: “可怖弯刀”挂件包
+        name: The Fearsome Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSkeweringScimitarsBundle
-        name: “贯刺弯刀”挂件包
+        name: The Skewering Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainGauntletsBundle
-        name: “锁链臂铠”套件包
+        name: The Chain Gauntlets
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
-    - name: 辅助支援装备（双选）
+    - name: Support Equipment (CHOOSE 2)
       choices: {CMUYautjaSupport: 2}
       entries:
       - id: CMUYautjaFalconDrone
-        name: 疾影侦察无人机
+        name: The Agile Drone
         maxPerUser: 1
       - id: CMUYautjaClanShield
-        name: 坚毅之盾
+        name: The Steadfast Shield
         maxPerUser: 1
       - id: CMUYautjaAncientShield
-        name: "鎏金督军巨盾"
+        name: "The Gilded Warlord’s Aegis"
         maxPerUser: 1
       - id: CMUYautjaAncientShieldAlt
-        name: "恐魔猎手壁垒"
+        name: "The Dread Hunter’s Bulwark"
         maxPerUser: 1
       - id: CMUYautjaHeavyClanArmor
-        name: 森严重型板甲
+        name: The Formidable Plate Armor
         maxPerUser: 1
         replaceSlot: OUTERCLOTHING
       - id: CMUYautjaSpikeLauncher
-        name: 疾风骨针发射器
+        name: The Fleeting Spike Launcher
         maxPerUser: 1
       - id: CMUYautjaSmartDisc
-        name: 涤罪智能飞盘
+        name: The Purifying Smart-Disc
         maxPerUser: 1
-    - name: 远程装备（单选）
+    - name: Ranged Equipment (CHOOSE 1)
       choices: {CMUYautjaRanged: 1}
       entries:
       - id: CMUYautjaPlasmaPistol
-        name: 迅捷等离子手枪
+        name: The Swift Plasma Pistol
         maxPerUser: 1
       - id: CMUYautjaQuiverStrapFilled
-        name: 强劲狩猎战弓
+        name: The Firm Bow
         maxPerUser: 1
-    - name: 服饰配件（单选）
+    - name: Clothing Accessory (CHOOSE 1)
       choices: {CMUYautjaAccessory: 1}
       entries:
       - id: CMUYautjaCapeQuarter
-        name: 四分之一短披风
+        name: Quarter-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeThird
-        name: 三分之一披风
+        name: Third-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeHalf
-        name: 半肩披风
+        name: Half-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapePoncho
-        name: 斗篷披肩
+        name: Poncho
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeDamaged
-        name: 残破披风
+        name: Damaged-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeFull
-        name: 全身大披风
+        name: Full-Cape
+        maxPerUser: 1
+        replaceSlot: back
+      - id: CMUYautjaCapeBoneFull
+        name: Bone Full-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeCeremonial
-        name: 仪式披风
+        name: Ceremonial Cape
         maxPerUser: 1
         replaceSlot: back
-    - name: 备用补给装备
+      - id: CMUYautjaCapeBoneCeremonial
+        name: Ceremonial Bone Cape
+        maxPerUser: 1
+        replaceSlot: back
+    - name: Spare Equipment
       entries:
       - id: CMUYautjaFalconDrone
-        name: 猎鹰无人机
+        name: Falcon Drone
         points: 20
         maxPerUser: 10
       - id: CMUYautjaHuntingTrap
-        name: 狩猎陷阱
+        name: Hunting Trap
         points: 10
         maxPerUser: 10
       - id: CMUYautjaSmartDisc
-        name: 智能飞盘
+        name: Smart-Disc
         points: 20
         maxPerUser: 10
       - id: CMUYautjaArrow
-        name: 箭矢 - 爆炸箭
+        name: Arrow - Explosive
         points: 10
         maxPerUser: 10
       - id: CMUYautjaSnareArrow
-        name: 箭矢 - 绊网箭
+        name: Arrow - Snare
         points: 15
         maxPerUser: 10
       - id: CMUFieldOxygenTankFilled # thin and toxic air worlds, refill at the ship's oxygen canister
@@ -2807,8 +2762,8 @@
 - type: entity
   parent: CMUYautjaLoadoutVendor
   id: CMUYautjaYoungbloodLoadoutVendor
-  name: 耶特查幼血狩猎装备架
-  description: 用于挑选狩猎装备的陈列架。
+  name: Yautja Young Hunting Gear Rack
+  description: A gear rack for hunting.
   suffix: Yautja, Youngblood
   components:
   - type: YautjaGearRack
@@ -2818,89 +2773,90 @@
     jobs:
     - CMUYautjaYoungblood
     - CMUYautjaHunter
+    - CMUYautjaAncient
     sections:
-    - name: 核心狩猎必需品
+    - name: Essential Hunting Supplies
       entries:
       - id: CMUYautjaYoungbloodHuntingEquipmentBundle
-        name: 狩猎装备包
+        name: Hunting Equipment
         choices: {CMUYautjaEssentials: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaArmorBundle
-        name: 护甲包
+        name: Armor
         choices: {CMUYautjaArmor: 1}
         maxPerUser: 1
         mandatory: true
-    - name: 主手武器（单选）
+    - name: Main Weapons (CHOOSE 1)
       choices: {CMUYautjaPrimary: 1}
       entries:
       - id: CMUYautjaClanSword
-        name: 首选猎剑
+        name: The Primary Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaRendingSword
-        name: 撕裂猎剑
+        name: The Rending Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaPiercingSword
-        name: 穿刺猎剑
+        name: The Piercing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSeveringSword
-        name: 斩截猎剑
+        name: The Severing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainwhip
-        name: 碎甲锁链鞭
+        name: The Sundering Chain-Whip
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDualWarScythe
-        name: 劈裂战镰
+        name: The Cleaving War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDoubleWarScythe
-        name: 撕扯战镰
+        name: The Ripping War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCombistick
-        name: 战术复合长矛
+        name: The Adaptive Combi-Stick
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarAxe
-        name: 屠戮战斧
+        name: The Butchering War Axe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarGlaive
-        name: 重装战戟
+        name: The Lumbering Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCleavingGlaive
-        name: 威严战戟
+        name: The Imposing Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaLongaxe
-        name: 粉碎长柄斧
+        name: The Crushing Longaxe
         maxPerUser: 1
         recommended: true
-    - name: 护腕挂件
+    - name: Bracer Attachments
       entries:
       - id: CMUYautjaWristBladesBundle
-        name: 双联腕刃包
+        name: Wrist Blades
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaFearsomeScimitarsBundle
-        name: “可怖弯刀”挂件包
+        name: The Fearsome Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSkeweringScimitarsBundle
-        name: “贯刺弯刀”挂件包
+        name: The Skewering Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainGauntletsBundle
-        name: “锁链臂铠”套件包
+        name: The Chain Gauntlets
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
@@ -2908,8 +2864,8 @@
 - type: entity
   parent: CMUYautjaLoadoutVendor
   id: CMUYautjaThrallLoadoutVendor
-  name: 耶特查侍从装备架
-  description: 用于挑选狩猎装备的陈列架。
+  name: Yautja Thrall Gear Rack
+  description: A gear rack for hunting.
   suffix: Yautja, Thrall
   components:
   - type: YautjaGearRack
@@ -2917,81 +2873,258 @@
   - type: CMAutomatedVendor
     uiStyle: Yautja
     sections:
-    - name: 核心狩猎必需品
+    - name: Essential Hunting Supplies
       entries:
       - id: CMUYautjaThrallHuntingEquipmentBundle
-        name: 狩猎装备包
+        name: Hunting Equipment
         choices: {CMUYautjaEssentials: 1}
         maxPerUser: 1
         mandatory: true
-    - name: 护甲材质（单选）
+    # cmss13 #12577 thrall rack: pick an undersuit, one mask and one chest and greaves piece of any style
+    - name: Undersuit (CHOOSE 1)
+      choices: {CMUYautjaUniform: 1}
+      entries:
+      - id: CMUYautjaThrallChainshirt
+        name: Chain
+        maxPerUser: 1
+        mandatory: true
+      - id: CMUYautjaThrallClothSuit
+        name: Crimson Cloth
+        maxPerUser: 1
+        mandatory: true
+      - id: CMUYautjaThrallClothSuitAlt
+        name: Tan Cloth
+        maxPerUser: 1
+        mandatory: true
+    - name: Full-Mask (CHOOSE 1)
+      choices: {CMUYautjaMask: 1}
+      entries:
+      - id: CMUYautjaMaskThrallEbony
+        name: Ebony
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaMaskThrallSilver
+        name: Silver
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaMaskThrallGold
+        name: Gold
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaMaskThrallCrimson
+        name: Crimson
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaMaskThrallBone
+        name: Bone
+        maxPerUser: 1
+        recommended: true
+    - name: Half-Mask (CHOOSE 1)
+      choices: {CMUYautjaMask: 1}
+      entries:
+      - id: CMUYautjaMaskThrallAltEbony
+        name: Ebony
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaMaskThrallAltSilver
+        name: Silver
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaMaskThrallAltGold
+        name: Gold
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaMaskThrallAltCrimson
+        name: Crimson
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaMaskThrallAltBone
+        name: Bone
+        maxPerUser: 1
+        recommended: true
+    - name: Full-Armor Chest (CHOOSE 1)
       choices: {CMUYautjaArmor: 1}
       entries:
-      - id: CMUYautjaThrallArmorEbonyBundle
-        name: 黑檀护甲包
+      - id: CMUYautjaThrallArmorEbony
+        name: Ebony
         maxPerUser: 1
         recommended: true
-      - id: CMUYautjaThrallArmorSilverBundle
-        name: 白银护甲包
+      - id: CMUYautjaThrallArmorSilver
+        name: Silver
         maxPerUser: 1
         recommended: true
-      - id: CMUYautjaThrallArmorGoldBundle
-        name: 黄金护甲包
+      - id: CMUYautjaThrallArmorGold
+        name: Gold
         maxPerUser: 1
         recommended: true
-      - id: CMUYautjaThrallArmorCrimsonBundle
-        name: 猩红护甲包
+      - id: CMUYautjaThrallArmorCrimson
+        name: Crimson
         maxPerUser: 1
         recommended: true
-      - id: CMUYautjaThrallArmorBoneBundle
-        name: 骸骨护甲包
+      - id: CMUYautjaThrallArmorBone
+        name: Bone
         maxPerUser: 1
         recommended: true
-    - name: 主手武器（单选）
+    - name: Half-Armor Chest (CHOOSE 1)
+      choices: {CMUYautjaArmor: 1}
+      entries:
+      - id: CMUYautjaThrallArmorHalfEbony
+        name: Ebony
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallArmorHalfSilver
+        name: Silver
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallArmorHalfGold
+        name: Gold
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallArmorHalfCrimson
+        name: Crimson
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallArmorHalfBone
+        name: Bone
+        maxPerUser: 1
+        recommended: true
+    - name: Light-Armor Chest (CHOOSE 1)
+      choices: {CMUYautjaArmor: 1}
+      entries:
+      - id: CMUYautjaThrallArmorLightEbony
+        name: Ebony
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallArmorLightSilver
+        name: Silver
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallArmorLightGold
+        name: Gold
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallArmorLightCrimson
+        name: Crimson
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallArmorLightBone
+        name: Bone
+        maxPerUser: 1
+        recommended: true
+    - name: Full-Armor Greaves (CHOOSE 1)
+      choices: {CMUYautjaShoes: 1}
+      entries:
+      - id: CMUYautjaThrallGreavesEbony
+        name: Ebony
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesSilver
+        name: Silver
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesGold
+        name: Gold
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesCrimson
+        name: Crimson
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesBone
+        name: Bone
+        maxPerUser: 1
+        recommended: true
+    - name: Half-Armor Greaves (CHOOSE 1)
+      choices: {CMUYautjaShoes: 1}
+      entries:
+      - id: CMUYautjaThrallGreavesHalfEbony
+        name: Ebony
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesHalfSilver
+        name: Silver
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesHalfGold
+        name: Gold
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesHalfCrimson
+        name: Crimson
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesHalfBone
+        name: Bone
+        maxPerUser: 1
+        recommended: true
+    - name: Light-Armor Greaves (CHOOSE 1)
+      choices: {CMUYautjaShoes: 1}
+      entries:
+      - id: CMUYautjaThrallGreavesLightEbony
+        name: Ebony
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesLightSilver
+        name: Silver
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesLightGold
+        name: Gold
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesLightCrimson
+        name: Crimson
+        maxPerUser: 1
+        recommended: true
+      - id: CMUYautjaThrallGreavesLightBone
+        name: Bone
+        maxPerUser: 1
+        recommended: true
+    - name: Main Weapons (CHOOSE 1)
       choices: {CMUYautjaAccessory: 1}
       entries:
       - id: CMUYautjaClanSword
-        name: 首选猎剑
+        name: The Primary Hunting Sword
         maxPerUser: 1
       - id: CMUYautjaRendingSword
-        name: 撕裂猎剑
+        name: The Rending Hunting Sword
         maxPerUser: 1
       - id: CMUYautjaPiercingSword
-        name: 穿刺猎剑
+        name: The Piercing Hunting Sword
         maxPerUser: 1
       - id: CMUYautjaSeveringSword
-        name: 斩截猎剑
+        name: The Severing Hunting Sword
         maxPerUser: 1
       - id: CMUYautjaChainwhip
-        name: 碎甲锁链鞭
+        name: The Sundering Chain-Whip
         maxPerUser: 1
       - id: CMUYautjaDualWarScythe
-        name: 劈裂战镰
+        name: The Cleaving War-Scythe
         maxPerUser: 1
       - id: CMUYautjaDoubleWarScythe
-        name: 撕扯战镰
+        name: The Ripping War-Scythe
         maxPerUser: 1
       - id: CMUYautjaCombistick
-        name: 战术复合长矛
+        name: The Adaptive Combi-Stick
         maxPerUser: 1
       - id: CMUYautjaWarAxe
-        name: 屠戮战斧
+        name: The Butchering War Axe
         maxPerUser: 1
       - id: CMUYautjaWarGlaive
-        name: 重装战戟
+        name: The Lumbering Glaive
         maxPerUser: 1
       - id: CMUYautjaCleavingGlaive
-        name: 威严战戟
+        name: The Imposing Glaive
         maxPerUser: 1
       - id: CMUYautjaLongaxe
-        name: 粉碎长柄斧
+        name: The Crushing Longaxe
         maxPerUser: 1
 
 - type: entity
   parent: CMUYautjaLoadoutVendor
   id: CMUYautjaBloodedThrallLoadoutVendor
-  name: 耶特查授血侍从装备架
-  description: 用于挑选狩猎装备的陈列架。
+  name: Yautja Blooded Thrall Gear Rack
+  description: A gear rack for hunting.
   suffix: Yautja, Thrall, Blooded
   components:
   - type: YautjaGearRack
@@ -2999,55 +3132,55 @@
   - type: CMAutomatedVendor
     uiStyle: Yautja
     sections:
-    - name: 授血专属装备
+    - name: Blooded Equipment
       entries:
       - id: CMUYautjaBloodedThrallEquipmentBundle
-        name: 授血装备包
+        name: Blooded Equipment
         choices: {CMUYautjaRanged: 1}
         maxPerUser: 1
-    - name: 授血护腕材质（单选）
+    - name: Blooded Bracer Material (CHOOSE 1)
       choices: {CMUYautjaBracer: 1}
       entries:
       - id: CMUYautjaBloodedThrallBracerEbonyBundle
-        name: 黑檀护腕包
+        name: Ebony
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaBloodedThrallBracerSilverBundle
-        name: 白银护腕包
+        name: Silver
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaBloodedThrallBracerGoldBundle
-        name: 黄金护腕包
+        name: Gold
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaBloodedThrallBracerCrimsonBundle
-        name: 猩红护腕包
+        name: Crimson
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaBloodedThrallBracerBoneBundle
-        name: 骸骨护腕包
+        name: Bone
         maxPerUser: 1
         recommended: true
-    - name: 服饰配件（单选）
+    - name: Clothing Accessory (CHOOSE 1)
       choices: {CMUYautjaAccessory: 1}
       entries:
       - id: CMUYautjaCapeQuarter
-        name: 四分之一短披风
+        name: Quarter-Cape
         maxPerUser: 1
         replaceSlot: back
         mandatory: true
       - id: CMUYautjaCapeThird
-        name: 三分之一披风
+        name: Third-Cape
         maxPerUser: 1
         replaceSlot: back
         mandatory: true
       - id: CMUYautjaCapeHalf
-        name: 半肩披风
+        name: Half-Cape
         maxPerUser: 1
         replaceSlot: back
         mandatory: true
       - id: CMUYautjaCapePoncho
-        name: 斗篷披肩
+        name: Poncho
         maxPerUser: 1
         replaceSlot: back
         mandatory: true
@@ -3055,8 +3188,8 @@
 - type: entity
   parent: CMUYautjaLoadoutVendor
   id: CMUYautjaBadBloodLoadoutVendor
-  name: 坏血狩猎装备架
-  description: 用于挑选狩猎装备的陈列架。
+  name: Yautja Hunting Gear Rack
+  description: A gear rack for hunting.
   suffix: Yautja, Bad Blood, Hunting Gear
   components:
   - type: Sprite
@@ -3077,202 +3210,202 @@
   - type: CMAutomatedVendor
     uiStyle: Yautja
     sections:
-    - name: 核心狩猎必需品
+    - name: Essential Hunting Supplies
       entries:
       - id: CMUYautjaBadBloodHuntingEquipmentBundle
-        name: 狩猎装备包
+        name: Hunting Equipment
         choices: {CMUYautjaEssentials: 1}
         maxPerUser: 1
         mandatory: true
-    - name: 成套防具
+    - name: Armor Set
       choices: {CMUYautjaArmor: 1}
       entries:
       - id: CMUYautjaBadBloodArmorPatchworkBundle
-        name: 拼接护甲包
+        name: Patchwork Armor
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBadBloodArmorPatchworkAltBundle
-        name: 拼接护甲包（交替款式）
+        name: Patchwork Armor (Alt)
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBadBloodArmorLunaticBundle
-        name: 狂人护甲包
+        name: Lunatic Armor
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBadBloodArmorScavengerBundle
-        name: 拾荒者护甲包
+        name: Scavenger Armor
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBadBloodArmorScavengerAltBundle
-        name: 拾荒者护甲包（交替款式）
+        name: Scavenger Armor (Alt)
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBadBloodArmorVenatorBundle
-        name: 追猎者护甲包
+        name: Venator Armor
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBadBloodArmorCommandoBundle
-        name: 突击队护甲包
+        name: Commando Armor
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBadBloodArmorCommandoAltBundle
-        name: 突击队护甲包（交替款式）
+        name: Commando Armor (Alt)
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBadBloodArmorEmissaryBundle
-        name: 密使护甲包
+        name: Emissary Armor
         maxPerUser: 1
         mandatory: true
-    - name: 主手武器（单选）
+    - name: Main Weapons (CHOOSE 1)
       choices: {CMUYautjaPrimary: 1}
       entries:
       - id: CMUYautjaClanSword
-        name: 首选猎剑
+        name: The Primary Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaRendingSword
-        name: 撕裂猎剑
+        name: The Rending Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaPiercingSword
-        name: 穿刺猎剑
+        name: The Piercing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSeveringSword
-        name: 斩截猎剑
+        name: The Severing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCruelStaff
-        name: 塔鲁兰战杖
+        name: The Taruulan Staff
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainwhip
-        name: 碎甲锁链鞭
+        name: The Sundering Chain-Whip
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDualWarScythe
-        name: 劈裂战镰
+        name: The Cleaving War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDoubleWarScythe
-        name: 撕扯战镰
+        name: The Ripping War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCombistick
-        name: 战术复合长矛
+        name: The Adaptive Combi-Stick
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarAxe
-        name: 屠戮战斧
+        name: The Butchering War Axe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarGlaive
-        name: 重装战戟
+        name: The Lumbering Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCleavingGlaive
-        name: 威严战戟
+        name: The Imposing Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaLongaxe
-        name: 粉碎长柄斧
+        name: The Crushing Longaxe
         maxPerUser: 1
         recommended: true
-    - name: 护腕挂件
+    - name: Bracer Attachments
       entries:
       - id: CMUYautjaWristBladesBundle
-        name: 双联腕刃包
+        name: Wrist Blades
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBracerShieldAttachment
-        name: 折叠小圆盾
+        name: The Compact Shield
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaFearsomeScimitarsBundle
-        name: “可怖弯刀”挂件包
+        name: The Fearsome Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSkeweringScimitarsBundle
-        name: “贯刺弯刀”挂件包
+        name: The Skewering Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainGauntletsBundle
-        name: “锁链臂铠”套件包
+        name: The Chain Gauntlets
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
-    - name: 辅助支援装备（双选）
+    - name: Support Equipment (CHOOSE 2)
       choices: {CMUYautjaSupport: 2}
       entries:
       - id: CMUYautjaFalconDroneBadBlood
-        name: 疾影侦察无人机
+        name: The Agile Drone
         maxPerUser: 1
       - id: CMUYautjaClanShield
-        name: 坚毅之盾
+        name: The Steadfast Shield
         maxPerUser: 1
       - id: CMUYautjaHeavyClanArmor
-        name: 森严重型板甲
+        name: The Formidable Plate Armor
         maxPerUser: 1
         replaceSlot: OUTERCLOTHING
       - id: CMUYautjaSpikeLauncher
-        name: 疾风骨针发射器
+        name: The Fleeting Spike Launcher
         maxPerUser: 1
       - id: CMUYautjaSmartDisc
-        name: 涤罪智能飞盘
+        name: The Purifying Smart-Disc
         maxPerUser: 1
-    - name: 远程装备（单选）
+    - name: Ranged Equipment (CHOOSE 1)
       choices: {CMUYautjaRanged: 1}
       entries:
       - id: CMUYautjaQuiverStrapDynamic
-        name: 强劲狩猎战弓
+        name: The Firm Bow
         maxPerUser: 1
-    - name: 服饰配件（单选）
+    - name: Clothing Accessory (CHOOSE 1)
       choices: {CMUYautjaAccessory: 1}
       entries:
       - id: CMUYautjaCapeQuarter
-        name: 四分之一短披风
+        name: Quarter-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeThird
-        name: 三分之一披风
+        name: Third-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeHalf
-        name: 半肩披风
+        name: Half-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapePoncho
-        name: 斗篷披肩
+        name: Poncho
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeDamaged
-        name: 残破披风
+        name: Damaged-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeFull
-        name: 全身大披风
+        name: Full-Cape
         maxPerUser: 1
         replaceSlot: back
-    - name: 备用补给装备
+    - name: Spare Equipment
       entries:
       - id: CMUYautjaFalconDroneBadBlood
-        name: 猎鹰无人机
+        name: Falcon Drone
         points: 20
         maxPerUser: 10
       - id: CMUYautjaHuntingTrap
-        name: 狩猎陷阱
+        name: Hunting Trap
         points: 10
         maxPerUser: 10
       - id: CMUYautjaDynamicArrow
-        name: 箭矢 - 动态战斗部箭
+        name: Arrow - Dynamic Warhead
         points: 10
         maxPerUser: 10
       - id: CMUYautjaSnareArrow
-        name: 箭矢 - 绊网箭
+        name: Arrow - Snare
         points: 15
         maxPerUser: 10
       - id: CMUFieldOxygenTankFilled # thin and toxic air worlds, refill at the ship's oxygen canister
@@ -3282,8 +3415,8 @@
 - type: entity
   parent: CMUYautjaLoadoutVendor
   id: CMUYautjaStrandedLoadoutVendor
-  name: 遇难猎手狩猎装备架
-  description: 用于挑选狩猎装备的陈列架。
+  name: Yautja Hunting Gear Rack
+  description: A gear rack for hunting.
   suffix: Yautja, Stranded, Bow Equipment
   components:
   - type: Sprite
@@ -3304,171 +3437,267 @@
   - type: CMAutomatedVendor
     uiStyle: Yautja
     sections:
-    - name: 核心狩猎必需品
+    - name: Essential Hunting Supplies
       entries:
       - id: CMUYautjaStrandedHuntingEquipmentBundle
-        name: 狩猎装备包
+        name: Hunting Equipment
         choices: {CMUYautjaEssentials: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaStrandedArmorBundle
-        name: 护甲包
+        name: Armor
         choices: {CMUYautjaArmor: 1}
         maxPerUser: 1
         mandatory: true
-    - name: 主手武器（单选）
+    - name: Main Weapons (CHOOSE 1)
       choices: {CMUYautjaPrimary: 1}
       entries:
       - id: CMUYautjaClanSword
-        name: 首选猎剑
+        name: The Primary Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaRendingSword
-        name: 撕裂猎剑
+        name: The Rending Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaPiercingSword
-        name: 穿刺猎剑
+        name: The Piercing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSeveringSword
-        name: 斩截猎剑
+        name: The Severing Hunting Sword
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCruelStaff
-        name: 塔鲁兰战杖
+        name: The Taruulan Staff
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainwhip
-        name: 碎甲锁链鞭
+        name: The Sundering Chain-Whip
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDualWarScythe
-        name: 劈裂战镰
+        name: The Cleaving War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaDoubleWarScythe
-        name: 撕扯战镰
+        name: The Ripping War-Scythe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCombistick
-        name: 战术复合长矛
+        name: The Adaptive Combi-Stick
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarAxe
-        name: 屠戮战斧
+        name: The Butchering War Axe
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaWarGlaive
-        name: 重装战戟
+        name: The Lumbering Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaCleavingGlaive
-        name: 威严战戟
+        name: The Imposing Glaive
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaLongaxe
-        name: 粉碎长柄斧
+        name: The Crushing Longaxe
         maxPerUser: 1
         recommended: true
-    - name: 护腕挂件
+    - name: Bracer Attachments
       entries:
       - id: CMUYautjaWristBladesBundle
-        name: 双联腕刃包
+        name: Wrist Blades
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         mandatory: true
       - id: CMUYautjaBracerShieldAttachment
-        name: 折叠小圆盾
+        name: The Compact Shield
         choices: {CMUYautjaBracer: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaFearsomeScimitarsBundle
-        name: “可怖弯刀”挂件包
+        name: The Fearsome Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaSkeweringScimitarsBundle
-        name: “贯刺弯刀”挂件包
+        name: The Skewering Scimitars
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
       - id: CMUYautjaChainGauntletsBundle
-        name: “锁链臂铠”套件包
+        name: The Chain Gauntlets
         choices: {CMUYautjaPrimary: 1}
         maxPerUser: 1
         recommended: true
-    - name: 辅助支援装备（双选）
+    - name: Support Equipment (CHOOSE 2)
       choices: {CMUYautjaSupport: 2}
       entries:
       - id: CMUYautjaFalconDrone
-        name: 疾影侦察无人机
+        name: The Agile Drone
         maxPerUser: 1
       - id: CMUYautjaClanShield
-        name: 坚毅之盾
+        name: The Steadfast Shield
         maxPerUser: 1
       - id: CMUYautjaHeavyClanArmor
-        name: 森严重型板甲
+        name: The Formidable Plate Armor
         maxPerUser: 1
         replaceSlot: OUTERCLOTHING
       - id: CMUYautjaSpikeLauncher
-        name: 疾风骨针发射器
+        name: The Fleeting Spike Launcher
         maxPerUser: 1
       - id: CMUYautjaSmartDisc
-        name: 涤罪智能飞盘
+        name: The Purifying Smart-Disc
         maxPerUser: 1
-    - name: 远程装备（单选）
+    - name: Ranged Equipment (CHOOSE 1)
       choices: {CMUYautjaRanged: 1}
       entries:
       - id: CMUYautjaQuiverStrapFilled
-        name: 强劲狩猎战弓
+        name: The Firm Bow
         maxPerUser: 1
-    - name: 服饰配件（单选）
+    - name: Clothing Accessory (CHOOSE 1)
       choices: {CMUYautjaAccessory: 1}
       entries:
       - id: CMUYautjaCapeQuarter
-        name: 四分之一短披风
+        name: Quarter-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeThird
-        name: 三分之一披风
+        name: Third-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeHalf
-        name: 半肩披风
+        name: Half-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapePoncho
-        name: 斗篷披肩
+        name: Poncho
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeDamaged
-        name: 残破披风
+        name: Damaged-Cape
         maxPerUser: 1
         replaceSlot: back
       - id: CMUYautjaCapeFull
-        name: 全身大披风
+        name: Full-Cape
         maxPerUser: 1
         replaceSlot: back
-    - name: 备用补给装备
+    - name: Spare Equipment
       entries:
       - id: CMUYautjaFalconDrone
-        name: 猎鹰无人机
+        name: Falcon Drone
         points: 20
         maxPerUser: 10
       - id: CMUYautjaHuntingTrap
-        name: 狩猎陷阱
+        name: Hunting Trap
         points: 15
         maxPerUser: 10
       - id: CMUYautjaArrow
-        name: 箭矢 - 爆炸箭
+        name: Arrow - Explosive
         points: 15
         maxPerUser: 10
       - id: CMUYautjaSnareArrow
-        name: 箭矢 - 绊网箭
+        name: Arrow - Snare
         points: 20
         maxPerUser: 10
       - id: CMUFieldOxygenTankFilled # thin and toxic air worlds, refill at the ship's oxygen canister
         name: Oxygen Tank
         points: 5
         maxPerUser: 4
+
+# Bracers by DimDim from cmss13 PR #12174 (never merged upstream).
+
+- type: entity
+  parent: CMUYautjaBracerLegacyDragon
+  id: CMUYautjaBracerLegacyShadow
+  name: shadow legacy bracers
+  components:
+  - type: Sprite
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer_shadow
+  - type: Icon
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer1_shadow
+  - type: Clothing
+    sprite: CMU14/Yautja/bracer.rsi
+    clothingVisuals:
+      gloves:
+      - state: equipped-HAND-shadow
+
+- type: entity
+  parent: CMUYautjaBracerLegacyDragon
+  id: CMUYautjaBracerLegacyKnight
+  name: knight legacy bracers
+  components:
+  - type: Sprite
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer_knight
+  - type: Icon
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer1_knight
+  - type: Clothing
+    sprite: CMU14/Yautja/bracer.rsi
+    clothingVisuals:
+      gloves:
+      - state: equipped-HAND-knight
+
+- type: entity
+  parent: CMUYautjaBracerLegacyDragon
+  id: CMUYautjaBracerLegacySeeker
+  name: seeker legacy bracers
+  components:
+  - type: Sprite
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer_seeker
+  - type: Icon
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer1_seeker
+  - type: Clothing
+    sprite: CMU14/Yautja/bracer.rsi
+    clothingVisuals:
+      gloves:
+      - state: equipped-HAND-seeker
+
+- type: entity
+  parent: CMUYautjaBracerLegacyDragon
+  id: CMUYautjaBracerLegacySerpent
+  name: serpent legacy bracers
+  components:
+  - type: Sprite
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer_serpent
+  - type: Icon
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer1_serpent
+  - type: Clothing
+    sprite: CMU14/Yautja/bracer.rsi
+    clothingVisuals:
+      gloves:
+      - state: equipped-HAND-serpent
+
+- type: entity
+  parent: CMUYautjaBracerLegacyDragon
+  id: CMUYautjaBracerXenobone
+  name: xenobone elite bracers
+  components:
+  - type: Sprite
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer_xenobone
+  - type: Icon
+    sprite: CMU14/Yautja/bracer.rsi
+    state: bracer1_xenobone
+  - type: Clothing
+    sprite: CMU14/Yautja/bracer.rsi
+    clothingVisuals:
+      gloves:
+      - state: equipped-HAND-xenobone
+
+# the bracer that turns up in a We-Yu experiment crate. same device, just kept off the pred tracker for the
+# first hour so the research has a window before the hunters come for it
+- type: entity
+  parent: CMUYautjaBracer
+  id: CMUYautjaResearchBracer
+  suffix: We-Yu research
+  components:
+  - type: YautjaTrackerHiddenUntil

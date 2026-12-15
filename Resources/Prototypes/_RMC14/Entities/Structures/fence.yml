@@ -68,6 +68,8 @@
   name: 破损的栅栏
   description: 两根柱子之间散落着一团乱糟糟的破铁丝，并没有挡住任何人的去路。
   components:
+  - type: Corrodible # CMU14: match the intact fence's acid application time.
+    timeToApply: 1
   - type: Transform
     anchored: true
   - type: Sprite

@@ -2,7 +2,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardWeYuSiteDirector
-  name: WY站点主管ID卡
+  name: WY director ID card
   components:
   - type: PresetIdCard
     job: CMUJobWeYuSiteDirector
@@ -13,8 +13,20 @@
 - type: entity
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
+  id: CMUIDCardWYDeltaTeamDirector
+  name: WY Delta Team director ID card
+  components:
+  - type: PresetIdCard
+    job: CMUJobWYDeltaTeamDirector
+  - type: ItemIFF
+    factions:
+    - FactionWEYU
+
+- type: entity
+  parent: CMIDCardBase
+  categories: [ HideSpawnMenu ]
   id: CMUIDCardWeYuChiefExecutive
-  name: WY首席执行官ID卡
+  name: WY chief executive ID card
   components:
   - type: PresetIdCard
     job: CMUJobWeYuChiefExecutive
@@ -26,7 +38,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardWeYuDivisionManager
-  name: WY部门经理ID卡
+  name: WY division manager ID card
   components:
   - type: PresetIdCard
     job: CMUJobWeYuDivisionManager
@@ -38,7 +50,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardWeYuLegalSupervisor
-  name: WY法定监护人ID卡
+  name: WY legal supervisor ID card
   components:
   - type: PresetIdCard
     job: CMUJobWeYuLegalSupervisor
@@ -50,7 +62,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardWeYuLegalSpecialist
-  name: WY法律专家ID卡
+  name: WY legal specialist ID card
   components:
   - type: PresetIdCard
     job: CMUJobWeYuLegalSpecialist
@@ -62,7 +74,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardWeYuGoon
-  name: WY企业安保ID卡
+  name: WY corporate security ID card
   components:
   - type: PresetIdCard
     job: CMUJobWeYuGoon
@@ -74,7 +86,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardWeYuGoonLeader
-  name: WY企业安保负责人ID卡
+  name: WY corporate security lead ID card
   components:
   - type: PresetIdCard
     job: CMUJobWeYuGoonLeader
@@ -86,10 +98,22 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardWeYuLawyer
-  name: WY企业律师ID卡
+  name: WY corporate lawyer ID card
   components:
   - type: PresetIdCard
     job: CMUJobWeYuLawyer
+  - type: ItemIFF
+    factions:
+    - FactionWEYU
+
+- type: entity
+  parent: CMIDCardBase
+  categories: [ HideSpawnMenu ]
+  id: CMUIDCardWeYuProtectionSpecialist
+  name: WY personal protection specialist ID card
+  components:
+  - type: PresetIdCard
+    job: CMUJobWeYuProtectionSpecialist
   - type: ItemIFF
     factions:
     - FactionWEYU
