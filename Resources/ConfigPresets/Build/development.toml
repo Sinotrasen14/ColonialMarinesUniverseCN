@@ -22,6 +22,8 @@ server_performance.log_enabled = false
 
 [cmu.game]
 vote_start_delay = 0  # stops "Round start has been paused." on localhost
+planet_vote_duration = 10
+threat_vote_duration = 10
 
 [rmc]
 distress_xenos_minimum = 0  # stop blocking distress testing

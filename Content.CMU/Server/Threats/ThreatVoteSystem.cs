@@ -5,11 +5,13 @@ using Content.Server.GameTicking;
 using Content.Server.Preferences.Managers;
 using Content.Server.Voting;
 using Content.Server.Voting.Managers;
+using Content.Shared.CCVar;
 using Content.Shared.CMU14.Threats;
 using Content.Shared._RMC14.Rules;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Robust.Server.Player;
+using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -23,6 +25,7 @@ namespace Content.Server.CMU14.Threats;
 public sealed partial class ThreatVoteSystem : EntitySystem
 {
     [Dependency] private AuRoundSystem _auRound = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private AuJobSelectionSystem _jobSelection = default!;
     [Dependency] private PlatoonSpawnRuleSystem _platoonSpawnRule = default!;
@@ -34,7 +37,6 @@ public sealed partial class ThreatVoteSystem : EntitySystem
     [Dependency] private ThreatSystem _threat = default!;
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private IVoteManager _voteManager = default!;
-    private static readonly TimeSpan VoteDuration = TimeSpan.FromSeconds(30);
     private const string VoteTitleLocId = "au14-threat-vote-title";
     private readonly HashSet<NetUserId> _roundJoinBlockedPlayers = new();
 
@@ -212,7 +214,7 @@ public sealed partial class ThreatVoteSystem : EntitySystem
             Options = prepared.Candidates
                 .Select(candidate => (GetLocalizedThreatDisplayName(candidate.Threat.ID), (object)candidate.Threat))
                 .ToList(),
-            Duration = VoteDuration,
+            Duration = TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.CMUThreatVoteDuration)),
             AllowedVoters = prepared.HeldPlayers.ToHashSet(),
             RandomizeMissingVotes = false, // only real votes count
             CarryoverEnabled = false, // threats should respect choice

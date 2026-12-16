@@ -329,7 +329,8 @@ namespace Content.Server.CMU14.Round
                 var planets = planetProtos
                     .Select(planet => planet.Planet)
                     .ToList();
-                var vote = BuildPlanetVoteOptions(preset.ID, planets, TimeSpan.FromSeconds(30));
+                var vote = BuildPlanetVoteOptions(preset.ID, planets,
+                    TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.CMUPlanetVoteDuration)));
                 vote.SetInitiatorOrServer(null);
                 var planetByMapId = planetProtos
                     .GroupBy(planet => planet.Planet.MapId, StringComparer.OrdinalIgnoreCase)
