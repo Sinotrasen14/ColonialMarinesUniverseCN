@@ -9,4 +9,6 @@
   </ItemGroup>
   <!-- CMU14: compile the self-contained Nuclear War module in its matching assemblies. -->
   <Import Project="$(MSBuildThisFileDirectory)Content.CMU/NuclearWar/NuclearWar.targets" />
+  <!-- CMU14: compile the self-contained Armored Warfare rule set in its matching assemblies. -->
+  <Import Project="$(MSBuildThisFileDirectory)Content.CMU/ArmoredWarfare/ArmoredWarfare.targets" />
 </Project>

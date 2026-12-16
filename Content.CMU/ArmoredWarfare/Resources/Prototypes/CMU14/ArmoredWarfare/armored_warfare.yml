@@ -1,0 +1,70 @@
+# Armored Warfare rule set. A host mode mounts it by adding CMUArmoredWarfareRule to its preset's rules;
+# admins can also start it mid-round with `addgamerule CMUArmoredWarfareRule`.
+- type: entity
+  id: CMUArmoredWarfareRule
+  parent: BaseGameRule
+  components:
+  - type: CMUArmoredWarfareRule
+    # Placeholder armor by height band: the turret (upper), the hull (middle) and the running gear (lower).
+    # Tanks not listed use the rule's default.
+    hulls:
+      VehicleSPPTank:
+        upper:
+          front: { thickness: 70, slope: 30 }
+          side: { thickness: 30 }
+          rear: { thickness: 20 }
+        middle:
+          front: { thickness: 60, slope: 55 }
+          side: { thickness: 30 }
+          rear: { thickness: 20 }
+        lower:
+          front: { thickness: 40, slope: 30 }
+          side: { thickness: 15 }
+          rear: { thickness: 15 }
+      VehicleSPPTankCommand:
+        upper:
+          front: { thickness: 70, slope: 30 }
+          side: { thickness: 30 }
+          rear: { thickness: 20 }
+        middle:
+          front: { thickness: 60, slope: 55 }
+          side: { thickness: 30 }
+          rear: { thickness: 20 }
+        lower:
+          front: { thickness: 40, slope: 30 }
+          side: { thickness: 15 }
+          rear: { thickness: 15 }
+
+# The deflected path of a shell that glanced off armor: shown, never colliding.
+- type: entity
+  id: CMUArmoredRicochetTracer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Guns/Projectiles/projectiles.rsi
+    scale: "1.2, 1.2"
+    drawdepth: Effects
+    layers:
+    - state: ltb
+      shader: unshaded
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0
+    angularDamping: 0
+  - type: TileFrictionModifier
+    modifier: 0
+  - type: PointLight
+    radius: 1.5
+    energy: 1.5
+    color: "#FFC24D"
+  - type: TimedDespawn
+    lifetime: 0.35
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+# A tank crew post's sector and clear range: see ArmoredSightOverlay.
+- type: shader
+  id: CMUArmoredSight
+  kind: source
+  path: "/Textures/CMU14/ArmoredWarfare/armored_sight.swsl"

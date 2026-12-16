@@ -92,7 +92,7 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
         opts.Options = new()
         {
             LoadConfigAndUserData = false,
-            MountOptions = new MountOptions(dirMounts: ["../../Content.CMU/Resources", "../../Content.CMU/NuclearWar/Resources"], zipMounts: []), // CMU14
+            MountOptions = new MountOptions(dirMounts: ["../../Content.CMU/Resources", "../../Content.CMU/NuclearWar/Resources", "../../Content.CMU/ArmoredWarfare/Resources"], zipMounts: []), // CMU14
         };
 
         opts.BeforeStart += () =>
@@ -114,7 +114,7 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
         opts.Options = new()
         {
             LoadConfigAndUserData = false,
-            MountOptions = new MountOptions(dirMounts: ["../../Content.CMU/Resources", "../../Content.CMU/NuclearWar/Resources"], zipMounts: []), // CMU14
+            MountOptions = new MountOptions(dirMounts: ["../../Content.CMU/Resources", "../../Content.CMU/NuclearWar/Resources", "../../Content.CMU/ArmoredWarfare/Resources"], zipMounts: []), // CMU14
         };
 
         opts.BeforeStart += () =>

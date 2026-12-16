@@ -13,3 +13,10 @@ public readonly record struct CMUVehicleImpactEvent(EntityUid Target);
 /// </summary>
 [ByRefEvent]
 public readonly record struct CMUVehicleHardpointDamagedEvent(EntityUid Hardpoint, float Amount);
+
+/// <summary>
+///     Raised on a tank before a direct shell hit rolls to cook off its ammunition. Cancelling skips the roll; a
+///     destroyed hull or a catastrophic blast still cooks the tank off.
+/// </summary>
+[ByRefEvent]
+public record struct TankShellCookOffAttemptEvent(EntityUid Shell, bool Cancelled = false);

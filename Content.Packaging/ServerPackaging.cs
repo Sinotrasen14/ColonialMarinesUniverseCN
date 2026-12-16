@@ -239,6 +239,11 @@ public static class ServerPackaging
             inputPassResources,
             new HashSet<string>(),
             cancel: cancel);
+        await RobustSharedPackaging.DoResourceCopy(
+            Path.Combine(contentDir, "Content.CMU", "ArmoredWarfare", "Resources"),
+            inputPassResources,
+            new HashSet<string>(),
+            cancel: cancel);
 
         if (hybridAcz)
         {

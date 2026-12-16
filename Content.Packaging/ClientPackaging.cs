@@ -111,6 +111,11 @@ public static class ClientPackaging
             inputPass,
             new HashSet<string>(),
             cancel: cancel);
+        await RobustSharedPackaging.DoResourceCopy(
+            Path.Combine(contentDir, "Content.CMU", "ArmoredWarfare", "Resources"),
+            inputPass,
+            new HashSet<string>(),
+            cancel: cancel);
 
         inputPass.InjectFinished();
     }
