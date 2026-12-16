@@ -25,6 +25,7 @@ public sealed partial class NuclearHudSystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
         {
             _progress = null;
+            _printStages = null;
             _activePrinters = null;
             _mapStatusExpires = TimeSpan.Zero;
             _nukeArmed = false;
@@ -35,6 +36,7 @@ public sealed partial class NuclearHudSystem : EntitySystem
     private void OnStatus(NuclearStatusEvent ev)
     {
         _progress = ev.PrintProgress;
+        _printStages = ev.PrintStages;
         _activePrinters = ev.ActivePrinters;
         _nukeArmed = ev.Seconds > 0;
         _mapStatusExpires = _timing.CurTime + TimeSpan.FromSeconds(3);

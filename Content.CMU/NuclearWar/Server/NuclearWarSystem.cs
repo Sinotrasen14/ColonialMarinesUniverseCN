@@ -7,6 +7,7 @@ using Content.Shared._RMC14.Xenonids.ManageHive.Boons;
 using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Server.CMU14.RoundStatistics;
 using Content.Server.CMU14.Threats.Rules;
+using Content.Server.Explosion.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Shared._RMC14.Xenonids;
@@ -43,8 +44,9 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
     [Dependency] private SharedXenoHiveSystem _hive = default!;
     [Dependency] private BioscanSystem _bioscan = default!;
     [Dependency] private RMCPlanetSystem _planet = default!;
+    [Dependency] private ExplosionSystem _explosion = default!;
     /// <summary>Game maps whose surface grid hosts the war; markers on it pick the sites.</summary>
-    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "HybrisaProsperaSmall"];
+    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "HybrisaProsperaSmall", "FortMcNeilNuclear"];
     private EntityUid? _surface;
     private string? _surfaceMap;
 
@@ -208,7 +210,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         }
         else if (printer.Broken || !Marine(args.User) || printer.StageEnd != null || printer.Submitted || Exists(printer.Disk))
             return;
-        else if (printer.Completed < NuclearRules.Stages)
+        else if (printer.Completed < printer.Total)
             printer.StageEnd = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.StageSeconds);
         else
         {
@@ -289,12 +291,12 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         var key = printer.Submitted ? "submitted" : Exists(printer.Disk) ? "issued" :
             !powered ? "no-power" :
             printer.Printed ? "replace" :
-            printer.Completed == NuclearRules.Stages ? "print" : "ready";
+            printer.Completed >= printer.Total ? "print" : "ready";
         var state = printer.StageEnd is { } end
             ? (end - Timing.CurTime).ToString(@"mm\:ss")
             : Loc.GetString(printer.Broken ? printer.RepairHint : "cmu-nw-" + key);
         return Loc.GetString("cmu-nw-row", ("color", Loc.GetString("cmu-nw-" + printer.Channel)),
-            ("done", printer.Completed), ("state", state));
+            ("done", printer.Completed), ("total", printer.Total), ("state", state));
     }
 
     public override void Update(float frameTime)
@@ -344,6 +346,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             {
                 RaiseNetworkEvent(new NuclearStatusEvent([], 0, true));
                 _audio.PlayGlobal(new SoundPathSpecifier("/Audio/CMU14/RoundEnd/nuclear_detonation2.ogg"), Filter.Broadcast(), true);
+                Detonate(rule);
                 Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
             }
             return;
@@ -357,17 +360,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         {
             var uid = rule.Printers[i];
             var printer = Comp<CMUNuclearPrinterComponent>(uid);
-            var reward = printer.CompleteStageAndGetReward(Timing.CurTime);
-            if (reward > 0)
-            {
-                // ChangeBudget only updates existing accounts. GetFunds creates one if needed.
-                _requisitions.GetFunds("govfor");
-                _requisitions.ChangeBudget(reward, "govfor");
-                var viewers = ProgressViewers(uid);
-                _audio.PlayEntity(new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg"), viewers, uid, true);
-                var message = Loc.GetString("cmu-nw-stage-reward", ("status", Status(printer)), ("amount", reward));
-                _popup.PopupEntity(message, uid, viewers, true);
-            }
+            GrantStageReward(uid, printer, printer.CompleteStageAndGetReward(Timing.CurTime));
             if (printer.Disk is { } disk && (!Exists(disk) || Transform(disk).GridUid == null))
             {
                 if (Exists(disk))
@@ -377,11 +370,26 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             status.Rows[i] = Status(printer, _power.IsPowered(uid));
             var tint = Comp<CMUNuclearMarkerComponent>(uid).Tint;
             status.PrintProgress[tint] = printer.Progress(Timing.CurTime);
+            status.PrintStages[tint] = printer.Total;
             if (printer.StageEnd != null)
                 status.ActivePrinters.Add(tint);
         }
         RaiseNetworkEvent(status, ProgressViewers());
         UpdateOpenUis(rule);
+    }
+
+    private void GrantStageReward(EntityUid uid, CMUNuclearPrinterComponent printer, int reward)
+    {
+        if (reward <= 0)
+            return;
+
+        // ChangeBudget only updates existing accounts. GetFunds creates one if needed.
+        _requisitions.GetFunds("govfor");
+        _requisitions.ChangeBudget(reward, "govfor");
+        var viewers = ProgressViewers(uid);
+        _audio.PlayEntity(new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg"), viewers, uid, true);
+        var message = Loc.GetString("cmu-nw-stage-reward", ("status", Status(printer)), ("amount", reward));
+        _popup.PopupEntity(message, uid, viewers, true);
     }
 
     private bool IsHiveFighter(EntityUid uid) =>
@@ -454,6 +462,15 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         }
         if (rule.Cycle.CollapseAt <= Timing.CurTime)
             Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-collapse-win");
+    }
+
+    private void Detonate(CMUNuclearWarRuleComponent rule)
+    {
+        if (rule.Target is not { } bomb || !Exists(bomb))
+            return;
+
+        _explosion.QueueExplosion(_xforms.GetMapCoordinates(bomb), ExplosionSystem.DefaultExplosionPrototypeId,
+            NuclearRules.BlastIntensity, NuclearRules.BlastSlope, NuclearRules.BlastMaxTileIntensity, bomb);
     }
 
     private void Finish(CMUNuclearWarRuleComponent rule, CMURoundStatisticsWinner winner, string message)

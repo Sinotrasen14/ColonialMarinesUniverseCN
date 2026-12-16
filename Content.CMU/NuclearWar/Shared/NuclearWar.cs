@@ -7,9 +7,16 @@ public static class NuclearRules
 {
     public const string Preset = "NuclearWar";
     public const int Stages = 5;
+    /// <summary>The most stages an admin can give one printer, which the tactical map can still draw.</summary>
+    public const int MaxStages = 10;
+    public const int AdminMinuteSeconds = 60;
     public const int StageSeconds = 90;
     public const int FinalSeconds = 600;
     public const int DisruptSeconds = 5;
+    // The detonation: enough total intensity to level everything out to the explosion size limit.
+    public const float BlastIntensity = 100_000_000f;
+    public const float BlastSlope = 500f;
+    public const float BlastMaxTileIntensity = 1000f;
     // Printer order is also the bomb's disk slot order.
     public static readonly string[] Channels = ["Red", "Green", "Blue"];
 }
@@ -32,12 +39,14 @@ public sealed class CMUNuclearBombBuiState(bool[] disks, bool anchored, bool saf
 }
 
 [Serializable, NetSerializable]
-public sealed class CMUNuclearPrinterBuiState(string channel, Color tint, int completed, TimeSpan? stageEnd,
+public sealed class CMUNuclearPrinterBuiState(string channel, Color tint, int completed, int total, TimeSpan? stageEnd,
     string status, string action, bool canRun) : BoundUserInterfaceState
 {
     public readonly string Channel = channel;
     public readonly Color Tint = tint;
     public readonly int Completed = completed;
+    /// <summary>Stages this printer needs; admins can change it.</summary>
+    public readonly int Total = total;
     public readonly TimeSpan? StageEnd = stageEnd;
     public readonly string Status = status;
     public readonly string Action = action;
@@ -62,6 +71,30 @@ public sealed class CMUNuclearStartMsg : BoundUserInterfaceMessage;
 [Serializable, NetSerializable]
 public sealed class CMUNuclearRunMsg : BoundUserInterfaceMessage;
 
+/// <summary>Admin-only controls on the bomb and printer panels. The server checks the sender is an admin.</summary>
+[Serializable, NetSerializable]
+public enum CMUNuclearAdminAction : byte
+{
+    /// <summary>Bomb: issue every disk not yet issued or inserted.</summary>
+    SpawnDisks,
+    /// <summary>Bomb: a minute more on the running countdown.</summary>
+    AddMinute,
+    /// <summary>Bomb: a minute less on the running countdown.</summary>
+    RemoveMinute,
+    /// <summary>Printer: finish the current stage now, reward included.</summary>
+    CompleteStage,
+    /// <summary>Printer: one stage fewer in total.</summary>
+    RemoveStage,
+    /// <summary>Printer: one stage more in total.</summary>
+    AddStage,
+}
+
+[Serializable, NetSerializable]
+public sealed class CMUNuclearAdminMsg(CMUNuclearAdminAction action) : BoundUserInterfaceMessage
+{
+    public readonly CMUNuclearAdminAction Action = action;
+}
+
 [RegisterComponent]
 public sealed partial class CMUNuclearPrinterSpawnPointComponent : Component;
 
@@ -82,6 +115,8 @@ public sealed partial class NuclearWorkEvent : DoAfterEvent
 public sealed class NuclearStatusEvent(string[] rows, int seconds, bool flash) : EntityEventArgs
 {
     public readonly Dictionary<Color, float> PrintProgress = new();
+    /// <summary>Each printer's stage count, by tint, for drawing its progress boxes.</summary>
+    public readonly Dictionary<Color, int> PrintStages = new();
     public readonly HashSet<Color> ActivePrinters = new();
     public readonly string[] Rows = rows;
     public readonly int Seconds = seconds;

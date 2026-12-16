@@ -29,6 +29,7 @@ public sealed partial class NuclearWarSystem
         SubscribeLocalEvent<CMUNuclearTargetComponent, CMUNuclearSafetyMsg>(OnSafetyButton);
         SubscribeLocalEvent<CMUNuclearTargetComponent, CMUNuclearStartMsg>(OnStartButton);
         SubscribeLocalEvent<CMUNuclearPrinterComponent, CMUNuclearRunMsg>(OnRunButton);
+        InitializeAdmin();
     }
 
     private static string DiskSlot(int index) => "cmu-nw-disk-" + NuclearRules.Channels[index];
@@ -225,10 +226,11 @@ public sealed partial class NuclearWarSystem
 
         var printer = ent.Comp;
         var powered = _power.IsPowered(ent.Owner);
-        var action = printer.Completed < NuclearRules.Stages ? "cmu-nw-ui-run"
+        var action = printer.Completed < printer.Total ? "cmu-nw-ui-run"
             : printer.Printed ? "cmu-nw-ui-reprint" : "cmu-nw-ui-print";
         _ui.SetUiState(ent.Owner, CMUNuclearUi.Printer, new CMUNuclearPrinterBuiState(printer.Channel,
-            Comp<CMUNuclearMarkerComponent>(ent).Tint, printer.Completed, printer.StageEnd, Status(printer, powered),
+            Comp<CMUNuclearMarkerComponent>(ent).Tint, printer.Completed, printer.Total, printer.StageEnd,
+            Status(printer, powered),
             Loc.GetString(action), powered && rule.Deadline == null && CanRun(printer, Exists(printer.Disk))));
     }
 

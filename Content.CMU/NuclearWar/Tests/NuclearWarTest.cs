@@ -178,4 +178,33 @@ public sealed class NuclearWarTest
         Assert.That(printer.Revision, Is.EqualTo(revision + 1));
         Assert.That(printer.AbortStage(), Is.False);
     }
+
+    [Test]
+    public void AdminStageCountsKeepStagesInRangeAndPayOnTheNewLastStage()
+    {
+        var printer = new CMUNuclearPrinterComponent { Channel = "Red" };
+        printer.SetTotal(4);
+        Assert.That(printer.Total, Is.EqualTo(4));
+        for (var stage = 1; stage <= 4; stage++)
+        {
+            var end = TimeSpan.FromSeconds(stage * NuclearRules.StageSeconds);
+            printer.StageEnd = end;
+            Assert.That(printer.CompleteStageAndGetReward(end), Is.EqualTo(stage == 4 ? 2000 : 1000));
+        }
+
+        Assert.That(printer.Progress(TimeSpan.Zero), Is.EqualTo(1f));
+
+        // Shrinking below the stages done drops the extra ones and stops a stage that has nothing left to run.
+        printer.SetTotal(6);
+        printer.StageEnd = TimeSpan.FromHours(1);
+        printer.SetTotal(3);
+        Assert.That(printer.Completed, Is.EqualTo(3));
+        Assert.That(printer.StageEnd, Is.Null);
+
+        printer.SetTotal(0);
+        Assert.That(printer.Total, Is.EqualTo(1));
+        printer.SetTotal(NuclearRules.MaxStages + 5);
+        Assert.That(printer.Total, Is.EqualTo(NuclearRules.MaxStages));
+        Assert.That(printer.Progress(TimeSpan.Zero), Is.EqualTo(1f / NuclearRules.MaxStages));
+    }
 }

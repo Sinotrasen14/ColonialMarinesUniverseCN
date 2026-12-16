@@ -7,7 +7,9 @@
   allowDiggingDown: false
   requiresGovforVote: true
   dropshipFabricatorStartingPoints: 12000
+  # Listed first so it tops the planet vote and wins it when nobody votes or the vote ties.
   supportedPlanets:
+  - CMUPlanetFortMcNeilNuclear
   - CMUPlanetSolarisRidge
   - CMUPlanetHybrisaProsperaSmall
   rules:
@@ -34,8 +36,10 @@
   - type: Clickable
   - type: InteractionOutline
   - type: TacticalMapTracked
+  # Both sides always see the objective live, not only on the last published govfor map.
   - type: TacticalMapAlwaysVisible
     visibleToXenos: true
+    visibleToGovfor: true
   - type: CMUNuclearMarker
   - type: Sprite
     noRot: true

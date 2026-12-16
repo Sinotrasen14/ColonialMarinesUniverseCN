@@ -1,5 +1,7 @@
 using System.Numerics;
+using Content.Client.Administration.Managers;
 using Content.Client.CMU14.Interface;
+using Content.Shared.Administration;
 using Content.Shared.CMU14.NuclearWar;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -19,6 +21,12 @@ public sealed class CMUNuclearPrinterBui(EntityUid owner, Enum uiKey) : BoundUse
         base.Open();
         _window = this.CreateWindow<NuclearPrinterWindow>();
         _window.RunButton.OnPressed += _ => SendMessage(new CMUNuclearRunMsg());
+        if (_window.Admin is { } admin)
+        {
+            admin.Complete.OnPressed += _ => SendMessage(new CMUNuclearAdminMsg(CMUNuclearAdminAction.CompleteStage));
+            admin.RemoveStage.OnPressed += _ => SendMessage(new CMUNuclearAdminMsg(CMUNuclearAdminAction.RemoveStage));
+            admin.AddStage.OnPressed += _ => SendMessage(new CMUNuclearAdminMsg(CMUNuclearAdminAction.AddStage));
+        }
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -35,7 +43,11 @@ public sealed class CMUNuclearPrinterBui(EntityUid owner, Enum uiKey) : BoundUse
 public sealed class NuclearPrinterWindow : DefaultWindow
 {
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IClientAdminManager _admins = default!;
     public readonly Button RunButton;
+
+    /// <summary>Shown to admins only; the server checks again.</summary>
+    public readonly (Button Complete, Button RemoveStage, Button AddStage)? Admin;
     private readonly CrtConsoleKit _kit;
     private readonly Label _subheading;
     private readonly Label _stages;
@@ -74,6 +86,21 @@ public sealed class NuclearPrinterWindow : DefaultWindow
         RunButton.Label.FontOverride = _kit.Bold;
         _kit.Root.AddChild(RunButton);
 
+        if (_admins.HasFlag(AdminFlags.Admin))
+        {
+            MinSize = SetSize = new Vector2(420, 420);
+            _kit.Root.AddChild(_kit.Section(Loc.GetString("cmu-nw-ui-admin"), out var adminColumn));
+            var adminRow = CrtConsoleKit.Row();
+            var complete = NuclearBombWindow.AdminButton(_kit, "cmu-nw-ui-admin-complete");
+            var remove = NuclearBombWindow.AdminButton(_kit, "cmu-nw-ui-admin-remove-stage");
+            var add = NuclearBombWindow.AdminButton(_kit, "cmu-nw-ui-admin-add-stage");
+            adminRow.AddChild(complete);
+            adminRow.AddChild(remove);
+            adminRow.AddChild(add);
+            adminColumn.AddChild(adminRow);
+            Admin = (complete, remove, add);
+        }
+
         Contents.AddChild(_kit.Tube);
     }
 
@@ -91,6 +118,12 @@ public sealed class NuclearPrinterWindow : DefaultWindow
         _status.SetMessage(status);
         RunButton.Text = state.Action;
         RunButton.Disabled = !state.CanRun;
+        if (Admin is { } admin)
+        {
+            admin.Complete.Disabled = state.Completed >= state.Total;
+            admin.RemoveStage.Disabled = state.Total <= 1;
+            admin.AddStage.Disabled = state.Total >= NuclearRules.MaxStages;
+        }
         UpdateProgress();
     }
 
@@ -111,8 +144,8 @@ public sealed class NuclearPrinterWindow : DefaultWindow
         if (left < TimeSpan.Zero)
             left = TimeSpan.Zero;
         var fraction = state.StageEnd != null ? (float) (1 - left / stage) : 0f;
-        _stages.Text = Loc.GetString("cmu-nw-ui-stages", ("done", state.Completed), ("total", NuclearRules.Stages));
-        _total.Value = (state.Completed + fraction) / NuclearRules.Stages;
+        _stages.Text = Loc.GetString("cmu-nw-ui-stages", ("done", state.Completed), ("total", state.Total));
+        _total.Value = (state.Completed + fraction) / state.Total;
         _current.Value = fraction;
         _segment.Text = state.StageEnd != null
             ? Loc.GetString("cmu-nw-ui-segment-running", ("time", $"{(int) left.TotalMinutes:00}:{left.Seconds:00}"))

@@ -1,6 +1,8 @@
 using System.Numerics;
+using Content.Client.Administration.Managers;
 using Content.Client.CMU14.Interface;
 using Content.Client.UserInterface.Controls;
+using Content.Shared.Administration;
 using Content.Shared.CMU14.NuclearWar;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -26,6 +28,12 @@ public sealed class CMUNuclearBombBui(EntityUid owner, Enum uiKey) : BoundUserIn
         _window.AnchorButton.OnPressed += _ => SendMessage(new CMUNuclearAnchorMsg());
         _window.SafetyButton.OnPressed += _ => SendMessage(new CMUNuclearSafetyMsg());
         _window.StartButton.OnPressed += _ => SendMessage(new CMUNuclearStartMsg());
+        if (_window.Admin is { } admin)
+        {
+            admin.SpawnDisks.OnPressed += _ => SendMessage(new CMUNuclearAdminMsg(CMUNuclearAdminAction.SpawnDisks));
+            admin.AddMinute.OnPressed += _ => SendMessage(new CMUNuclearAdminMsg(CMUNuclearAdminAction.AddMinute));
+            admin.RemoveMinute.OnPressed += _ => SendMessage(new CMUNuclearAdminMsg(CMUNuclearAdminAction.RemoveMinute));
+        }
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -44,6 +52,7 @@ public sealed class NuclearBombWindow : DefaultWindow
     private static readonly Color[] Tints = [Color.FromHex("#FF6868"), Color.FromHex("#64FF97"), Color.FromHex("#64ACFF")];
 
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly IClientAdminManager _admins = default!;
     public readonly Button[] DiskButtons = new Button[NuclearRules.Channels.Length];
     public readonly Button AnchorButton;
     public readonly Button SafetyButton;
@@ -56,6 +65,9 @@ public sealed class NuclearBombWindow : DefaultWindow
     private readonly ProgressBar _countdown;
     private readonly Label _hint;
     private TimeSpan? _deadline;
+
+    /// <summary>Shown to admins only; the server checks again.</summary>
+    public readonly (Button SpawnDisks, Button AddMinute, Button RemoveMinute)? Admin;
 
     public NuclearBombWindow()
     {
@@ -111,7 +123,29 @@ public sealed class NuclearBombWindow : DefaultWindow
         _hint = CrtConsoleKit.Text(string.Empty, kit.Small, CrtTerminalPalette.TextDim);
         controlColumn.AddChild(_hint);
 
+        if (_admins.HasFlag(AdminFlags.Admin))
+        {
+            MinSize = SetSize = new Vector2(440, 550);
+            kit.Root.AddChild(kit.Section(Loc.GetString("cmu-nw-ui-admin"), out var adminColumn));
+            var adminRow = CrtConsoleKit.Row();
+            var spawn = AdminButton(kit, "cmu-nw-ui-admin-disks");
+            var add = AdminButton(kit, "cmu-nw-ui-admin-add-minute");
+            var remove = AdminButton(kit, "cmu-nw-ui-admin-remove-minute");
+            adminRow.AddChild(spawn);
+            adminRow.AddChild(add);
+            adminRow.AddChild(remove);
+            adminColumn.AddChild(adminRow);
+            Admin = (spawn, add, remove);
+        }
+
         Contents.AddChild(kit.Tube);
+    }
+
+    internal static Button AdminButton(CrtConsoleKit kit, string text)
+    {
+        var button = Action(kit, CmuButtonStyles.Variant.Neutral);
+        button.Text = Loc.GetString(text);
+        return button;
     }
 
     public void UpdateState(CMUNuclearBombBuiState state)
@@ -135,6 +169,12 @@ public sealed class NuclearBombWindow : DefaultWindow
         SafetyButton.Text = Loc.GetString(state.Safety ? "cmu-nw-ui-safety-disable" : "cmu-nw-ui-safety-enable");
         SafetyButton.Disabled = armed || !authorized;
         StartButton.Disabled = armed || !authorized || !state.Anchored || state.Safety;
+        if (Admin is { } admin)
+        {
+            admin.SpawnDisks.Disabled = armed || authorized;
+            admin.AddMinute.Disabled = !armed;
+            admin.RemoveMinute.Disabled = !armed;
+        }
 
         _subheading.Text = Loc.GetString("cmu-nw-ui-bomb-status", ("disks", inserted),
             ("anchor", Loc.GetString(state.Anchored ? "cmu-nw-ui-anchored-short" : "cmu-nw-ui-loose-short")),
@@ -162,6 +202,9 @@ public sealed class NuclearBombWindow : DefaultWindow
     {
         var total = TimeSpan.FromSeconds(NuclearRules.FinalSeconds);
         var left = _deadline is { } end ? end - _timing.CurTime : total;
+        // An admin can add time past the usual countdown.
+        if (left > total)
+            total = left;
         if (left < TimeSpan.Zero)
             left = TimeSpan.Zero;
         _timer.Text = $"{(int) left.TotalMinutes:00}:{left.Seconds:00}";

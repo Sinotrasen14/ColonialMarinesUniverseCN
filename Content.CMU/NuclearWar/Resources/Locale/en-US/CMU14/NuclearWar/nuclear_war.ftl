@@ -4,7 +4,7 @@ cmu-nw-start = 核战行动开始。战术地图上的彩色软盘图标为磁�
 cmu-nw-Red = 红
 cmu-nw-Green = 绿
 cmu-nw-Blue = 蓝
-cmu-nw-row = { $color }盘  { $done }/5  { $state }
+cmu-nw-row = { $color }盘  { $done }/{ $total }  { $state }
 cmu-nw-repair-weld = 维修 1/3 · 使用点燃的焊枪
 cmu-nw-repair-screw = 维修 2/3 · 使用螺丝刀
 cmu-nw-repair-wrench = 维修 3/3 · 使用扳手
@@ -106,3 +106,12 @@ cmu-nw-reactor-corrupt-verb = 腐化反应堆
 cmu-nw-reactor-corrupted = 反应堆被树脂腐化，停止供电！
 cmu-nw-reactor-corrupted-examine = [color=purple]它被异形树脂腐化了，正在为蜂巢提供资源。修复后可清除腐化。[/color]
 cmu-nw-reactor-cleansed = 反应堆已修复，腐化被清除。
+
+# Admin-only panel controls
+cmu-nw-ui-admin = 管理员
+cmu-nw-ui-admin-disks = 生成磁盘
+cmu-nw-ui-admin-add-minute = +1 分钟
+cmu-nw-ui-admin-remove-minute = −1 分钟
+cmu-nw-ui-admin-complete = 完成一个阶段
+cmu-nw-ui-admin-remove-stage = 总阶段 −1
+cmu-nw-ui-admin-add-stage = 总阶段 +1

@@ -22,6 +22,7 @@ public sealed partial class NuclearHudSystem
     private static readonly Color Outline = Color.FromHex("#101721");
     private static readonly Color Empty = Color.FromHex("#354354");
     private IReadOnlyDictionary<Color, float>? _progress;
+    private IReadOnlyDictionary<Color, int>? _printStages;
     private IReadOnlySet<Color>? _activePrinters;
     private TimeSpan _mapStatusExpires;
     private bool _nukeArmed;
@@ -56,11 +57,15 @@ public sealed partial class NuclearHudSystem
 
         // Printed disks remain full. Only the active segment rolls back on interruption.
         var progress = _progress.TryGetValue(blip.Color, out var value) ? value : 1f;
-        Box(-4.5f, -6, 21, 5, Outline);
-        for (var i = 0; i < NuclearRules.Stages; i++)
+        // One box per stage, centred over the 12-unit icon however many stages an admin has set.
+        var stages = _printStages?.TryGetValue(blip.Color, out var count) == true ? count : NuclearRules.Stages;
+        var width = stages * 4 + 1;
+        var left = 6 - width / 2f;
+        Box(left, -6, width, 5, Outline);
+        for (var i = 0; i < stages; i++)
         {
-            var x = -3.5f + i * 4;
-            var fill = Math.Clamp(progress * NuclearRules.Stages - i, 0f, 1f);
+            var x = left + 1 + i * 4;
+            var fill = Math.Clamp(progress * stages - i, 0f, 1f);
             Box(x, -5, 3, 3, Empty);
             if (fill > 0)
                 Box(x, -5, 3 * fill, 3, blip.Color);

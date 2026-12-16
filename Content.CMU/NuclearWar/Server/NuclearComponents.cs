@@ -75,6 +75,8 @@ public sealed partial class CMUNuclearPrinterComponent : Component
     }
 
     public int Completed;
+    /// <summary>Stages needed before the disk can print. Admins can change it; a stage's length stays the same.</summary>
+    public int Total = NuclearRules.Stages;
     public int Revision;
     public TimeSpan? StageEnd;
     public EntityUid? Disk;
@@ -86,18 +88,34 @@ public sealed partial class CMUNuclearPrinterComponent : Component
         var fraction = StageEnd is { } end
             ? Math.Clamp(1 - (end - now).TotalSeconds / NuclearRules.StageSeconds, 0, 1)
             : 0;
-        return (float) ((Completed + fraction) / NuclearRules.Stages);
+        return (float) ((Completed + fraction) / Total);
     }
 
     public int CompleteStageAndGetReward(TimeSpan now)
     {
-        if (StageEnd is not { } end || now < end || Completed >= NuclearRules.Stages)
+        if (StageEnd is not { } end || now < end || Completed >= Total)
             return 0;
 
         Completed++;
         Revision++;
         StageEnd = null;
-        return Completed == NuclearRules.Stages ? 2000 : 1000;
+        return Completed == Total ? 2000 : 1000;
+    }
+
+    /// <summary>
+    ///     Changes the stage count, keeping it within 1 and <see cref="NuclearRules.MaxStages"/>. Stages already done
+    ///     past the new count are dropped, and a running stage stops when no stage is left to run.
+    /// </summary>
+    public void SetTotal(int total)
+    {
+        Total = Math.Clamp(total, 1, NuclearRules.MaxStages);
+        if (Completed >= Total)
+        {
+            Completed = Total;
+            StageEnd = null;
+        }
+
+        Revision++;
     }
 
     /// <summary>Power loss drops the running segment but, unlike a xeno, leaves the repairs intact.</summary>
