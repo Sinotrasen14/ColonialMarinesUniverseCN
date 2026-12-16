@@ -22,9 +22,6 @@ namespace Content.IntegrationTests.CMU14.DroneOperator;
 public sealed class CMUFlamerFuelHazardTest : GameTest
 {
     [TestCase("RMCNapalmB", true)]
-    [TestCase("RMCNapalmX", false)]
-    [TestCase("RMCNapalmEX", false)]
-    [TestCase("RMCR189", true)]
     [TestCase("RMCCLF3", false)]
     public async Task AlternateFuelRupturesOnceAndPreventsWreckRepair(string reagent, bool delayed)
     {
@@ -132,6 +129,48 @@ public sealed class CMUFlamerFuelHazardTest : GameTest
             }
             else
                 Assert.That(solution.Comp.Solution.Volume.Float(), Is.LessThan(200));
+        });
+    }
+
+    [TestCase("RMCNapalmX", 200, 12f)]
+    [TestCase("RMCNapalmHighCombustion", 200, 7.5f)]
+    [TestCase("RMCNapalmX", 100, 6f)]
+    [TestCase("RMCNapalmUT", 200, 0f)]
+    [TestCase("RMCNapalmB", 200, 0f)]
+    [TestCase("RMCR189", 200, 0f)]
+    [TestCase("RMCCLF3", 200, 0f)]
+    public async Task LastShotAppliesOnlyHotFuelDamageToChassis(string reagent, int volume, float heat)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var (drone, _, solution) = Load(map.GridCoords, reagent, volume);
+            var solutions = SEntMan.System<SharedSolutionContainerSystem>();
+            if (volume < 200)
+                Assert.That(solutions.TryAddReagent(solution, "RMCNapalmUT", 200 - volume), Is.True);
+            var damage = SEntMan.System<DamageableSystem>();
+            var before = damage.GetTotalDamage(drone);
+            var takeAmmo = new TakeAmmoEvent(1, [], map.GridCoords, drone);
+            SEntMan.EventBus.RaiseLocalEvent(drone, takeAmmo);
+            solutions.RemoveAllSolution(solution);
+            var shot = new GunShotEvent(drone, [], map.GridCoords, map.GridCoords.Offset(Vector2.UnitY));
+            SEntMan.EventBus.RaiseLocalEvent(drone, ref shot);
+            Assert.That((damage.GetTotalDamage(drone) - before).Float(), Is.EqualTo(heat));
+        });
+    }
+
+    [TestCase("RMCR189", 1.25f)]
+    [TestCase("RMCCLF3", 2.5f)]
+    public async Task LoadedFuelAppliesChassisWear(string reagent, float wear)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var (drone, _, _) = Load(map.GridCoords, reagent);
+            var damage = SEntMan.System<DamageableSystem>();
+            var before = damage.GetTotalDamage(drone);
+            SEntMan.System<CMUFlamerDroneHazardSystem>().Update(0);
+            Assert.That((damage.GetTotalDamage(drone) - before).Float(), Is.EqualTo(wear));
         });
     }
 

@@ -1,4 +1,5 @@
 using Content.Shared.CMU14.Fighter;
+using Content.Shared.CMU14.Guidance;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
@@ -10,15 +11,6 @@ namespace Content.Server.CMU14.Fighter;
 public sealed partial class FighterSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
-
-    private void WarnLaserStrike(EntityUid uid)
-    {
-        if (!TryComp(uid, out FighterLaserComponent? laser)) return;
-        laser.Incoming = true;
-        laser.IncomingAt = _timing.CurTime;
-        Dirty(uid, laser);
-        _fighterAudio.PlayGround(laser.IncomingSound, Transform(uid).Coordinates, 24, -4);
-    }
 
     private void OnLaserShutdown(Entity<FighterLaserComponent> laser, ref ComponentShutdown args)
     {
@@ -74,7 +66,7 @@ public sealed partial class FighterSystem
         var mapPoint = new MapCoordinates(point, Comp<MapComponent>(aircraft.Comp.TerrainMap).MapId);
         var coordinates = _map.TryFindGridAt(mapPoint, out var grid, out _)
             ? _transform.ToCoordinates(grid, mapPoint) : _transform.ToCoordinates(mapPoint);
-        if (!_areas.CanCAS(coordinates))
+        if (!_areas.CMUCanCASTarget(coordinates))
         {
             status = FighterFireStatus.Protected;
             return false;
@@ -83,6 +75,9 @@ public sealed partial class FighterSystem
         ClearLaser(seat);
         var uid = Spawn("CMUFighterLaser", coordinates);
         var laser = Comp<FighterLaserComponent>(uid);
+        var code = EnsureComp<CMULaserCodeComponent>(uid);
+        code.Code = _guidance.GetCode(seat);
+        Dirty(uid, code);
         laser.Aircraft = aircraft;
         laser.Seat = seat;
         laser.StartedAt = _timing.CurTime;
@@ -102,6 +97,10 @@ public sealed partial class FighterSystem
     {
         target = default!;
         if (TerminatingOrDeleted(uid)) return false;
+        if (_guidance.UsesGps(uid))
+            return TryGetGpsTarget(uid, aircraft, weapons, out target);
+        if (!_guidance.CanDetect(aircraft, uid))
+            return false;
         if (!TryComp(uid, out FighterLaserComponent? laser))
             return TryGetGroundDesignation(uid, aircraft.Comp, weapons, out target);
         if (laser.Aircraft != aircraft.Owner || _timing.CurTime >= laser.ExpiresAt ||
@@ -110,7 +109,7 @@ public sealed partial class FighterSystem
         var position = _transform.GetWorldPosition(uid);
         if (!aircraft.Comp.Battlefield.Contains(position)) return false;
         target = new(GetNetEntity(uid), Loc.GetString(owner.Pilot ? "cmu-fighter-pilot-laser" : "cmu-fighter-officer-laser"),
-            position, _areas.CanCAS(Transform(uid).Coordinates), true, laser.ExpiresAt, laser.Incoming);
+            position, false, true, laser.ExpiresAt, laser.Incoming); // Aircraft laser is an observation point.
         return true;
     }
 
@@ -141,7 +140,8 @@ public sealed partial class FighterSystem
     {
         if (seat.Comp.Laser is { } laser)
         {
-            if (TryGetTarget(laser, aircraft, weapons, out _)) OrientLaser(laser, aircraft.Comp);
+            if (TryComp(laser, out FighterLaserComponent? live) && _timing.CurTime < live.ExpiresAt)
+                OrientLaser(laser, aircraft.Comp);
             else ClearLaser(seat);
         }
         if (seat.Comp.LaserLockTarget is not { } id) return;

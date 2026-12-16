@@ -16,6 +16,8 @@ changelog-tab-title-Changelog = 更新日志
 changelog-tab-title-Admin = 管理
 changelog-tab-title-Maps = 地图
 changelog-tab-title-Rules = 规则
+# cmu edit start
+# cmu edit end
 
 cmd-changelog-desc = 打开更新日志。
 cmd-changelog-help = 用法：changelog

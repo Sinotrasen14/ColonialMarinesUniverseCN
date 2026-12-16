@@ -132,7 +132,10 @@
   description: 一枚装有高爆装药的80毫米迫击炮弹。
   components:
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    # cmu edit start
+    # message: It can penetrate 2 z-levels.
+    message: It stops on the first roof above its target.
+    # cmu edit end
   - type: Item
     heldPrefix: he
   - type: Sprite
@@ -147,8 +150,12 @@
   - type: CMExplosionEffect
   - type: RMCScorchEffect
   - type: MortarShell
-    zLevelPenetration: 2
-    carvesZLevels: true
+    # cmu edit start: mortar shells stop on the first roof (no penetration).
+    # zLevelPenetration: 2
+    # cmu edit end
+    # cmu edit start: mortar shells stop on the first roof (no penetration).
+    # carvesZLevels: true
+    # cmu edit end
     carveFringeRadius: 1
 
 - type: entity
@@ -158,7 +165,10 @@
   description: 一枚装有高爆反坦克多用途装药的80毫米迫击炮弹。它的爆炸半径比高爆弹更小，但效果极具毁灭性。
   components:
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    # cmu edit start
+    # message: It can penetrate 2 z-levels.
+    message: It stops on the first roof above its target.
+    # cmu edit end
   - type: Item
     heldPrefix: heat
   - type: Sprite
@@ -173,8 +183,49 @@
   - type: CMExplosionEffect
   - type: RMCScorchEffect
   - type: MortarShell
-    zLevelPenetration: 2
-    createsZLevelOpening: true
+    # cmu edit start: mortar shells stop on the first roof (no penetration).
+    # zLevelPenetration: 2
+    # cmu edit end
+    # cmu edit start: mortar shells stop on the first roof (no penetration).
+    # createsZLevelOpening: true
+    # cmu edit end
+
+- type: entity
+  parent: RMCMortarShellBase
+  id: RMCMortarShellFrag
+  name: 80mm fragmentation mortar shell
+  description: An 80mm mortar shell, loaded with a fragmentation charge.
+  components:
+  - type: Item
+    heldPrefix: frag
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/mortar.rsi
+    state: mortar_ammo_frag
+  - type: Explosive
+    explosionType: RMCMortarFrag
+    maxIntensity: 4.8 # max 30 brute, 30 burn
+    intensitySlope: 1.6
+    totalIntensity: 96
+    maxTileBreak: 1
+    canCreateVacuum: false
+  - type: ProjectileGrenade
+    fillPrototype: RMCMortarShellFragShrapnel
+    capacity: 60
+    spreadAngle: 360
+    minVelocity: 0
+    maxVelocity: 0
+    projectileSpeed: 20
+    directHit: true
+    directHitChance: 0.4
+    triggerUserIsShooter: true
+    minProjectileDamageMultiplier: 1.06
+    maxProjectileDamageMultiplier: 1.13
+  - type: ContainerContainer
+    containers:
+      cluster-payload: !type:Container
+  - type: CMExplosionEffect
+  - type: RMCScorchEffect
+  - type: MortarShell
 
 - type: entity
   parent: RMCMortarShellBase
@@ -183,7 +234,10 @@
   description: 一种装有高爆燃烧装药的80毫米迫击炮弹。非常适合远程区域封锁。
   components:
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    # cmu edit start
+    # message: It can penetrate 2 z-levels.
+    message: It stops on the first roof above its target.
+    # cmu edit end
   - type: Item
     heldPrefix: inc
   - type: Sprite
@@ -198,7 +252,9 @@
   - type: CMExplosionEffect
   - type: RMCScorchEffect
   - type: MortarShell
-    zLevelPenetration: 2
+    # cmu edit start: mortar shells stop on the first roof (no penetration).
+    # zLevelPenetration: 2
+    # cmu edit end
   - type: TileFireOnTrigger
     spawn: RMCTileFire
     range: 5
@@ -210,14 +266,19 @@
   description: 一枚80毫米迫击炮弹，装有照明弹和观测相机，并连接有降落伞。
   components:
   - type: RMCGenericExamine
-    message: It can penetrate 2 z-levels.
+    # cmu edit start
+    # message: It can penetrate 2 z-levels.
+    message: It stops on the first roof above its target.
+    # cmu edit end
   - type: Item
     heldPrefix: flr
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/mortar.rsi
     state: mortar_ammo_flr
   - type: MortarShell
-    zLevelPenetration: 2
+    # cmu edit start: mortar shells stop on the first roof (no penetration).
+    # zLevelPenetration: 2
+    # cmu edit end
   - type: MortarCameraShell
 
 - type: entity

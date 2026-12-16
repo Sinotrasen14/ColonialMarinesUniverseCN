@@ -2,6 +2,8 @@
   id: AUPlanetBosenmoriBasho
   name: Bosenmori Basho
   components:
+  - type: CMUColonyLanguage
+    defaultLanguage: English
   - type: RMCPlanetMapPrototype
     votename: "Bosenmori Basho Redux"
     mapId: BosenmoriBasho
@@ -13,7 +15,10 @@
     platoonsGovfor:
     - LACN
     - USCM
+    - HAZOPS
     - RMC
+    - ProdigySF
+    - CMBCIU
     platoonsOpfor:
     - UPP
     - VAIPO
@@ -25,6 +30,7 @@
     threats:
     - XenoThreat
     thirdpartyinterval: 1800
+    roundstartthirdpartiesonground: true # round-start survivors start at the map's third-party markers
     thirdparties:
     - IASFSurvBosenmori
     - IASFSurvBosenmoriPilot
@@ -58,7 +64,7 @@
   - /Maps/CMU14/Planets/BosenmoriBasho/BosenmoriBashoMultiZ4.yml
   - /Maps/CMU14/Planets/BosenmoriBasho/BosenmoriBashoMultiZ5.yml
   minPlayers: 0
-  maxPlayers: 75
+  maxPlayers: 500
   maxRandomOffset: 0
   randomRotation: false
   stations:

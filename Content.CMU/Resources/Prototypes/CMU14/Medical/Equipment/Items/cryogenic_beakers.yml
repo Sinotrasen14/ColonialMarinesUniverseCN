@@ -1,24 +1,24 @@
 - type: entity
   parent: CMBeakerLarge
   id: CMULargeBeakerCryoxadone
-  name: 一大烧杯Cryoxadone (冷冻酮)
-  suffix: CMU, Filled
+  name: cmu-large-beaker-marine-cryoxadone
+  suffix: CM14, Filled
   components:
   - type: Label
-    currentLabel: reagent-name-cryoxadone
+    currentLabel: reagent-name-cmcryoxadone
   - type: Solution
     id: beaker
     solution:
       maxVol: 120
       reagents:
-      - ReagentId: Cryoxadone
+      - ReagentId: CMCryoxadone
         Quantity: 120
 
 - type: entity
   parent: CMBeakerLarge
   id: CMULargeBeakerAloxadone
-  name: 一大烧杯aloxadone
-  suffix: CMU, Filled
+  name: large beaker of aloxadone
+  suffix: CM14, Filled
   components:
   - type: Label
     currentLabel: reagent-name-aloxadone
@@ -33,8 +33,8 @@
 - type: entity
   parent: CMBeakerLarge
   id: CMULargeBeakerTraumoxadone
-  name: 一大烧杯traumoxadone
-  suffix: CMU, Filled
+  name: large beaker of traumoxadone
+  suffix: CM14, Filled
   components:
   - type: Label
     currentLabel: reagent-name-traumoxadone
@@ -49,8 +49,8 @@
 - type: entity
   parent: CMBeakerLarge
   id: CMULargeBeakerUrishoxadone
-  name: 一大烧杯urishoxadone
-  suffix: CMU, Filled
+  name: large beaker of urishoxadone
+  suffix: CM14, Filled
   components:
   - type: Label
     currentLabel: reagent-name-urishoxadone
@@ -65,8 +65,8 @@
 - type: entity
   parent: CMBeakerLarge
   id: CMULargeBeakerDoxarubixadone
-  name: 一大烧杯doxarubixadone
-  suffix: CMU, Filled
+  name: large beaker of doxarubixadone
+  suffix: CM14, Filled
   components:
   - type: Label
     currentLabel: reagent-name-doxarubixadone
@@ -81,8 +81,8 @@
 - type: entity
   parent: CMBeakerLarge
   id: CMULargeBeakerNecrosol
-  name: 一大烧杯necrosol
-  suffix: CMU, Filled
+  name: large beaker of necrosol
+  suffix: CM14, Filled
   components:
   - type: Label
     currentLabel: reagent-name-necrosol
@@ -97,8 +97,8 @@
 - type: entity
   parent: CMBeakerLarge
   id: CMULargeBeakerOpporozidone
-  name: 一大烧杯opporozidone
-  suffix: CMU, Filled
+  name: large beaker of opporozidone
+  suffix: CM14, Filled
   components:
   - type: Label
     currentLabel: reagent-name-opporozidone

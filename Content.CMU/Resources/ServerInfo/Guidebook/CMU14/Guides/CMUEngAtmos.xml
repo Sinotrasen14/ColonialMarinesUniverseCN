@@ -8,6 +8,33 @@
   - 在行星上，外部空气会通过任何向天空开放的地方流入，所以无屋顶或受损的房间会吸入室外的空气。
   - 室外温度遵循[bold]昼夜循环[/bold]：在四分之一时间时最温暖，在四分之三时间时最寒冷。预计寒冷的夜晚会拉低任何开放空间的温度。
 
+  ## Ship Gravity Generator
+  <Box>
+    <GuideEntityEmbed Entity="CMUShipGravityGenerator" Caption="gravity generator"/>
+  </Box>
+  - The [bold]gravity generator[/bold] keeps gravity on across [bold]every deck[/bold] of the ship at once.
+  - It runs off the ship's power. If its APC loses power, gravity goes on every deck and everyone aboard starts floating. It comes back by itself as soon as the power does.
+  - The decks start the round with gravity on, so nobody floats while the power grid is still coming up. Keep its APC charged and repaired, especially once a hijacked dropship has knocked the ship's APCs out.
+
+  ## Firelocks
+  - [bold]Firelocks[/bold] slam shut by themselves, with an alarm, when air starts escaping past them or the area next to them is losing air. This holds a breach to the area it started in.
+  - They need no power, so they still work during a blackout.
+  - Once one has sealed, only engineers with access can open it by hand; anyone else needs a crowbar. A sealed firelock that's been opened shuts again a few seconds later.
+  - They open back up on their own once the air on both sides is safe again. Fix the breach first and they'll take care of themselves.
+
+  ## Airlock Bolting
+  - Airlocks and double doors on the ship [bold]bolt themselves[/bold] while they're shut against unsafe air: very low pressure on either side, or a big pressure difference across the door that would let air rush out.
+  - Examining a door bolted like this shows a pressure warning, so you know what's on the other side before you open it.
+  - They unbolt themselves once the air on every side is safe again. Bolts someone set or lifted by hand are left alone, and a door someone unbolts by hand stays unbolted until the air is safe.
+
+  ## Atmospherics Alert Computer
+  <Box>
+    <GuideEntityEmbed Entity="CMUStationAlertComputer" Caption="atmospherics alert computer"/>
+  </Box>
+  - The [bold]atmospherics alert computer[/bold] watches the ship's air on every deck.
+  - Whenever a firelock seals itself, the computer [bold]calls it out loud[/bold] with the area it's in, so anyone nearby hears where the breach is.
+  - Its screen lists every area aboard with a [bold]breach, a fire, bad air or a sealed firelock[/bold]. Areas that are airless by design, like the outer hull, are left off.
+
   ## Exhaust Vents
   <Box>
     <GuideEntityEmbed Entity="CMUExhaustVent" Caption="EX-1 exhaust vent"/>

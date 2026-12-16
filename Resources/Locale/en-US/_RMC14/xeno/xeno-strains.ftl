@@ -145,6 +145,18 @@ rmc-xeno-berserker-description = 你失去：
   - 开膛：在一段无法移动的蓄力后，释放毁灭性的风车攻击，每命中一个敌人都会治疗你。
   - 晾衣绳：甩飞你的目标来治疗自己，若有一层怒气将被消耗则治疗更多。
 rmc-xeno-berserker-popup = 无拘无束的狂怒充满了这一个。你将成为我怒火的延伸。
+# CMU14: retain upstream descriptions of rage and Clothesline.
+#   - The ability to heal when you slash and gain a stack of rage that increases your armor, movement speed, and your heals per slash, to a maximum of six rage.
+#   - Clothesline to fling your target to heal yourself, even more-so if you have a rage stack that will be used up.
+  - Your empower, charge, and scissor cut.
+  - Some health.
+  - A bit of your influence under frenzy pheromones.
+  You gain:
+  - Movement speed, a slight increase in armor, and gain a new set of abilities that make you a terrifying melee monster.
+  - Slashes heal you and grant up to five rage stacks. You can gain one stack every 0.875 seconds. Rage increases your armor, movement speed, attack speed, and healing per slash.
+  - Apprehend to increase your movement speed and apply a slow on the next target you slash.
+  - Eviscerate to unleash a devastating windmill attack that heals you for every enemy you hit after an immobilizing wind-up.
+  - Clothesline flings your target and heals you. At three or more rage stacks, it heals you for more.
 
 rmc-xeno-charger-name = 冲锋者
 rmc-xeno-charger-description = 作为交换，你失去：
@@ -253,6 +265,32 @@ cm-xeno-alchemist-chemical-sagunine = 萨古宁
 cm-xeno-alchemist-chemical-cholinine = 胆碱宁
 cm-xeno-alchemist-chemical-noctine = 夜宁
 cm-xeno-alchemist-chemical-none = 无
+rmc-xeno-bloodletter-name = Bloodletter
+rmc-xeno-bloodletter-description = You trade your Abduct and most of your damage for abilities that drain your targets blood.
+    You gain:
+    - Scissor Cut, Impale, Tailstab and your Melee Attacks cause the target to lose blood.
+    - Scissor Cut always slows enemies on hit.
+    - An Exsanguinate ability that kills downed targets, drains large amounts of blood and heals you. Your attacks also heal you.
+    - Some health and movement speed.
+    You Lose:
+    - Some armor.
+    - Some attack speed.
+    - Your Blight Strike ability and Abduct ability.
+    - Most of the raw damage of your attacks and abilities.
+rmc-xeno-bloodletter-popup = Open their veins. Bleed them dry. The Mycelium will run red.
+
+cmu-xeno-haze-healer-name = Healer  
+cmu-xeno-haze-healer-description = You trade your ability to secrete structures and spread spores for the ability to heal your sisters' wounds.  
+    You gain:  
+    - The ability to heal sisters by using plasma and some of your own health.  
+    - A faster plasma transfer.  
+    - The Sacrifice ability, letting you give your life to heal a sister. You will only respawn if you maxed out your transferred health by healing.  
+    - Some health and movement speed.  
+    You lose:  
+    - Your Spore Sac and Direct Spore Infect abilities.  
+    - Your ability to build structures.
+    - Some tackle strength and attack strength.
+cmu-xeno-haze-healer-popup = The Confluence provides. Mend the bloom, and the bloom will mend you.
 cm-xeno-alchemist-chemical-stockpile =
     {$chemical}：已储存{$amount}
     总计：{$total}/{$max}

@@ -11,9 +11,11 @@ rmc-dropship-hijack-queen-call-announcement = 女王已命令铁鸟飞往位于{
 
 rmc-dropship-weapons-title = 武器控制台
 
-rmc-dropship-weapons-main-screen-text = U.N.M.C.
+rmc-dropship-weapons-main-screen-text = INYARA DYNAMICS
   运输机武器控制系统
   V 0.1
+  Dropship Weapons Control System
+  V 2.0
 
 rmc-dropship-weapons-weapon-selected = {$weapon}
   无弹药

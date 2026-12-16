@@ -26,7 +26,6 @@ cmu-cmd-savebuild-player-only = 此命令只能由玩家运行。
 cmu-cmd-savebuild-radius-number = 半径必须是数字。
 cmu-cmd-buildsave-desc = 打开建筑保存选择面板。
 cmu-cmd-buildsave-help = buildsave
-
 # Z-level building
 cmu-cmd-digup-desc = 垂直向上挖掘一个 z 层级，在你当前水平位置露出地面。
 cmu-cmd-digup-help = au_digup
@@ -104,3 +103,12 @@ cmu-cmd-nuke-lights-hint-x = x
 cmu-cmd-nuke-lights-hint-y = y
 cmu-cmd-nuke-lights-hint-map-id = mapId
 cmu-cmd-nuke-lights-hint-color = color
+
+# Life support dev toggle
+cmu-cmd-lifesupport-desc = Toggles the life support set (breathing, pressure damage, heat damage, crit asphyxiation) on you or a target mob. Off by default until the atmos repair loop ships.
+cmu-cmd-lifesupport-help = cmulifesupport [NetEntity]
+cmu-cmd-lifesupport-player-only = Run it as a player or pass a NetEntity.
+cmu-cmd-lifesupport-bad-entity = Could not resolve '{ $entity }' to an entity.
+cmu-cmd-lifesupport-on = Life support on: { $target }
+cmu-cmd-lifesupport-off = Life support off: { $target }
+cmu-cmd-lifesupport-hint = NetEntity of the target mob, defaults to you

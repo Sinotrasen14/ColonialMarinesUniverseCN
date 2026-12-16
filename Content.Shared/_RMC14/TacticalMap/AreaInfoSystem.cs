@@ -1,4 +1,6 @@
 using Content.Shared.CMU14.ZLevels.Ordnance;
+// CMU14: use actual z-network membership for the physical roof readout.
+// using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared.Alert;
@@ -22,7 +24,7 @@ public sealed partial class AreaInfoSystem : EntitySystem
     [Dependency] private AreaSystem _area = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IConfigurationManager _config = default!;
-    [Dependency] private IEntityManager _entityManager = default!;
+    // [Dependency] private IEntityManager _entityManager = default!; // CMU14: AreaSystem owns roof queries.
     [Dependency] private CMUTopDownOrdnanceSystem _topDownOrdnance = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ProfManager _prof = default!;
@@ -185,8 +187,20 @@ public sealed partial class AreaInfoSystem : EntitySystem
         }
 
         var coordinates = ent.Owner.ToCoordinates();
-        if (!_area.TryGetArea(coordinates, out var area, out var areaProto))
-            return (Loc.GetString("rmc-tacmap-alert-no-area"), 0, string.Empty);
+        // cmu edit start: nothing to report in nullspace (an entity being deleted or not yet placed).
+        if (TerminatingOrDeleted(ent) || Transform(ent).MapUid == null)
+            return null;
+        // cmu edit end
+        // cmu edit start: an unknown area still reports what can be used or hit here; the gates read the
+        // level stack and runtime protections, which do not need an area. Area-only rules default to open.
+        // if (!_area.TryGetArea(coordinates, out var area, out var areaProto))
+        //     return (Loc.GetString("rmc-tacmap-alert-no-area"), 0, string.Empty);
+        var hasArea = _area.TryGetArea(coordinates, out var area, out var areaProto);
+        var areaName = hasArea ? areaProto!.Name : Loc.GetString("rmc-tacmap-alert-no-area");
+        var noTunnel = hasArea && area!.Value.Comp.NoTunnel;
+        var unweedable = hasArea && area!.Value.Comp.Unweedable;
+        var resinAllowed = !hasArea || area!.Value.Comp.ResinAllowed;
+        // cmu edit end
 
         short ceilingLevel = 0;
         short severityToUse = 0;
@@ -200,14 +214,32 @@ public sealed partial class AreaInfoSystem : EntitySystem
             CMUTopDownOrdnanceKind.Mortar,
             out var mortarFire);
 
-        var (hasHiveCoreProtection, hasPylonProtection) = GetRoofingProtection(coordinates);
-        var canCAS = _area.CanCAS(coordinates);
+        // CMU14 Roofing Begin: share one live roof pass across local permission checks.
+        var roofing = GetRoofingInfo(coordinates);
+        var hasHiveCoreProtection = roofing.HiveCore;
+        var hasPylonProtection = roofing.Pylon;
+        // CMU14: the gates carry the derived ceiling tier; the authored flags alone misreport under a derived roof.
+        // var permissions = area.Value.Comp;
+        // var canCAS = permissions.CAS && !roofing.BlocksCAS;
+        // cmu edit start: on z-network maps CAS under a roof it can destroy strikes that roof; indestructible
+        // roofs, hive cores and pylons refuse it. Lasing follows the same rule there.
+        // var canCAS = _area.CanCAS(coordinates);
+        var onZNetwork = _area.CMUIsOnZNetwork(coordinates, out _);
+        var canCAS = onZNetwork ? _area.CMUCanCASTarget(coordinates) : _area.CanCAS(coordinates);
+        // cmu edit end
         var canSupplyDrop = _area.CanSupplyDrop(mapCoordinates);
+        // var canMortarPlacement = permissions.MortarPlacement && !roofing.BlocksMortarPlacement;
         var canMortarPlacement = _area.CanMortarPlacement(coordinates);
-        var canLase = _area.CanLase(coordinates);
-        // CMU14: display the same roof permissions checked when these actions are used.
+        // var canLase = permissions.Lasing && !roofing.BlocksLase;
+        // cmu edit start
+        // var canLase = _area.CanLase(coordinates);
+        var canLase = onZNetwork ? canCAS : _area.CanLase(coordinates);
+        // cmu edit end
+        // var canMedevac = permissions.Medevac && !roofing.BlocksMedevac;
         var canMedevac = _area.CanMedevac(coordinates);
+        // var canParadrop = permissions.Paradropping && !roofing.BlocksParadrop;
         var canParadrop = _area.CanParadrop(coordinates);
+        // CMU14 End
 
         // Determine ceiling level based on effective protection (including roofing entities)
         // Note: severityToUse is offset by +1 because roofnull is at index 0 (for "no area" case)
@@ -239,130 +271,158 @@ public sealed partial class AreaInfoSystem : EntitySystem
             severityToUse = (short)1;
         }
 
+        // CMU14 Begin: physical ceilings can collapse independently of an area's support restrictions.
+        // CMU14: use the same physical column as CAS. A painted area can outlive its roof.
+        // bool? openToSky = HasComp<CMUZLevelMapComponent>(_transform.GetMap(ent.Owner))
+        //     ? _topDownOrdnance.IsOpenToSky(mapCoordinates) && !_area.CMUHasAuthoredRoof(coordinates)
+        bool? openToSky = onZNetwork
+            ? _topDownOrdnance.IsOpenToSky(mapCoordinates)
+            : null;
+        // if (openToSky == true)
+        //     severityToUse = 1;
+        // else if (openToSky == false && ceilingLevel == 0)
+        if (openToSky == false && ceilingLevel == 0)
+            severityToUse = 2;
+        // CMU14 End
+
         // Read permissions every time, but only rebuild text when its inputs change.
         var restrictionState = new AreaInfoRestrictionState(
             ceilingLevel, hasHiveCoreProtection, hasPylonProtection,
             canOrbitalBombard, orbitalBombardment is { Redirected: true }, canCAS, canSupplyDrop,
             canMortarFire, mortarFire is { Redirected: true }, canMortarPlacement, canLase,
             // CMU14: area.Value.Comp.Medevac, area.Value.Comp.Paradropping, area.Value.Comp.NoTunnel,
-            canMedevac, canParadrop, area.Value.Comp.NoTunnel,
-            area.Value.Comp.Unweedable, area.Value.Comp.ResinAllowed);
+            // cmu edit start
+            // canMedevac, canParadrop, area.Value.Comp.NoTunnel,
+            // area.Value.Comp.Unweedable, area.Value.Comp.ResinAllowed, openToSky); // CMU14
+            canMedevac, canParadrop, noTunnel, unweedable, resinAllowed, openToSky);
+            // cmu edit end
         if (ent.Comp.LastRestrictionState == restrictionState && ent.Comp.LastRestrictionText is { } cachedRestrictions)
-            return (areaProto.Name, severityToUse, cachedRestrictions);
+            // cmu edit start
+            // return (areaProto.Name, severityToUse, cachedRestrictions);
+            return (areaName, severityToUse, cachedRestrictions);
+            // cmu edit end
 
         // Build the restrictions string with clean formatting
         var allowedActions = new List<string>();
         var restrictedActions = new List<string>();
 
         if (canOrbitalBombard)
-            allowedActions.Add(GetOrdnanceActionLabel("轨道打击", orbitalBombardment));
+            allowedActions.Add(GetOrdnanceActionLabel("Orbital Strike", orbitalBombardment));
         else
-            restrictedActions.Add("轨道打击");
+            restrictedActions.Add("Orbital Strike");
 
+        // cmu edit start: say when CAS would hit the roof above rather than this spot.
+        // if (canCAS)
+        //     allowedActions.Add("Close Air Support");
         if (canCAS)
-            allowedActions.Add("CAS支援");
+            // CMU14: the roof stops ordinary rounds. Some current munitions have a penetration exception.
+            // allowedActions.Add(openToSky == false ? "Close Air Support (hits roof above)" : "Close Air Support");
+            allowedActions.Add(openToSky == false ? Loc.GetString("cmu-area-cas-roof-impact") : "Close Air Support");
+        // cmu edit end
         else
-            restrictedActions.Add("CAS支援");
+            restrictedActions.Add(Loc.GetString(hasHiveCoreProtection ? "cmu-cas-blocked-core" :
+                hasPylonProtection ? "cmu-cas-blocked-pylon" : "cmu-cas-blocked-cover")); // CMU14
 
         if (canSupplyDrop)
-            allowedActions.Add("空投补给");
+            allowedActions.Add("Supply Drops");
         else
-            restrictedActions.Add("空投补给");
+            restrictedActions.Add("Supply Drops");
 
         if (canMortarFire)
-            allowedActions.Add(GetOrdnanceActionLabel("迫击炮射击", mortarFire));
+            allowedActions.Add(GetOrdnanceActionLabel("Mortar Fire", mortarFire));
         else
-            restrictedActions.Add("迫击炮射击");
+            restrictedActions.Add("Mortar Fire");
 
         if (canMortarPlacement)
-            allowedActions.Add("架设迫击炮");
+            allowedActions.Add("Mortar Placement");
         else
-            restrictedActions.Add("架设迫击炮");
+            restrictedActions.Add("Mortar Placement");
 
         if (canLase)
-            allowedActions.Add("激光照射");
+            allowedActions.Add("Laser Designation");
         else
-            restrictedActions.Add("激光照射");
+            restrictedActions.Add("Laser Designation");
 
         // CMU14: if (area.Value.Comp.Medevac)
         if (canMedevac)
-            allowedActions.Add("空运伤员");
+            allowedActions.Add("Casualty Evacuation");
         else
-            restrictedActions.Add("空运伤员");
+            restrictedActions.Add("Casualty Evacuation");
 
         // CMU14: if (area.Value.Comp.Paradropping)
         if (canParadrop)
-            allowedActions.Add("伞兵空降");
+            allowedActions.Add("Paradropping");
         else
-            restrictedActions.Add("伞兵空降");
+            restrictedActions.Add("Paradropping");
 
-        // 添加特殊限制
-        if (area.Value.Comp.NoTunnel)
-            restrictedActions.Add("挖掘地道");
-        if (area.Value.Comp.Unweedable)
-            restrictedActions.Add("铺设菌毯");
-        else if (!area.Value.Comp.ResinAllowed)
-            restrictedActions.Add("树脂建筑");
+        // Add special restrictions
+        // cmu edit start
+        // if (area.Value.Comp.NoTunnel)
+        if (noTunnel)
+            restrictedActions.Add("Tunneling");
+        // if (area.Value.Comp.Unweedable)
+        if (unweedable)
+            restrictedActions.Add("Weed Placement");
+        // else if (!area.Value.Comp.ResinAllowed)
+        else if (!resinAllowed)
+        // cmu edit end
+            restrictedActions.Add("Resin Structures");
 
         var protectionSource = "";
         if (hasHiveCoreProtection)
-            protectionSource = "\n防御来源：母巢核心";
+            protectionSource = "\nProtection: Hive Core";
         else if (hasPylonProtection)
-            protectionSource = "\n防御来源：蜂巢塔";
+            protectionSource = "\nProtection: Hive Pylon";
 
-        var restrictionsStr = $"\n屋顶等级：{ceilingLevel}{protectionSource}";
+        // CMU14 Begin: describe actual cover separately from unchanged area permissions.
+        var restrictionsStr = openToSky is { } open
+            ? "\n" + Loc.GetString(open ? "cmu-area-roof-open" : "cmu-area-roof-covered") +
+              "\n" + Loc.GetString("cmu-area-protection-level", ("level", ceilingLevel)) + protectionSource
+            : $"\nCeiling level: {ceilingLevel}{protectionSource}";
+        // CMU14 End
 
         if (allowedActions.Count > 0)
         {
-            restrictionsStr += "\n\n可以提供：";
+            restrictionsStr += "\n\nAllowed:";
             restrictionsStr += "\n• " + string.Join("\n• ", allowedActions);
         }
 
         if (restrictedActions.Count > 0)
         {
-            restrictionsStr += "\n\n无法提供：";
+            restrictionsStr += "\n\nBlocked:";
             restrictionsStr += "\n• " + string.Join("\n• ", restrictedActions);
         }
 
         ent.Comp.LastRestrictionState = restrictionState;
         ent.Comp.LastRestrictionText = restrictionsStr;
-        return (areaProto.Name, severityToUse, restrictionsStr);
+        // cmu edit start
+        // return (areaProto.Name, severityToUse, restrictionsStr);
+        return (areaName, severityToUse, restrictionsStr);
+        // cmu edit end
     }
 
     private static string GetOrdnanceActionLabel(string label, CMUTopDownOrdnanceResult? result)
     {
+        // cmu edit start: a redirected strike lands on a higher level, so say so plainly.
+        // return result is { Redirected: true }
+        //     ? $"{label} (top-down)"
+        //     : label;
         return result is { Redirected: true }
-            ? $"{label} (垂直弹道)"
+            ? $"{label} (hits roof above)"
             : label;
+        // cmu edit end
     }
 
-    private (bool HiveCore, bool Pylon) GetRoofingProtection(EntityCoordinates coordinates)
+    // CMU14 method: retain roof-scan diagnostics for the combined permission pass.
+    private CMUAreaInfoRoofing GetRoofingInfo(EntityCoordinates coordinates)
     {
-        var hiveCore = false;
-        var pylon = false;
-        var scanned = 0;
-        var matched = 0;
-        var roofs = EntityQueryEnumerator<RoofingEntityComponent>();
-        while (roofs.MoveNext(out var uid, out var roof))
-        {
-            scanned++;
-            var isCore = !hiveCore && !roof.CanOrbitalBombard && roof.Range > 10;
-            var isPylon = !pylon && roof.CanOrbitalBombard && !roof.CanCAS && roof.Range < 10;
-            if (!isCore && !isPylon) continue;
-            matched++;
-            if (!coordinates.TryDistance(_entityManager, uid.ToCoordinates(), out var distance) || !(distance <= roof.Range))
-                continue;
-            hiveCore |= isCore;
-            pylon |= isPylon;
-            if (hiveCore && pylon) break;
-        }
-
+        var roofing = _area.CMUGetAreaInfoRoofing(coordinates);
         if (_prof.IsEnabled)
         {
-            _prof.WriteValue("AreaInfoSystem Roofing Entities Scanned", scanned);
-            _prof.WriteValue("AreaInfoSystem Roofing Predicate Matches", matched);
+            _prof.WriteValue("AreaInfoSystem Roofing Entities Scanned", roofing.EntitiesScanned);
+            _prof.WriteValue("AreaInfoSystem Roofing Predicate Matches", roofing.ProtectionCandidates);
         }
-        return (hiveCore, pylon);
+        return roofing;
     }
 
     public override void Update(float frameTime)

@@ -2,8 +2,8 @@
   abstract: true
   parent: RMCCommunicationsConsoleBase
   id: AU14WithdrawConsoleBase
-  name: 提现控制台
-  description: 一个安全的指挥部终端，用于正式发起派系退出行动。
+  name: withdraw console
+  description: A secured command terminal used to formally initiate a faction's withdrawal from the operation.
   components:
   - type: Sprite
     sprite: CMU14/Bosenmori/Exact/f296dfb968b89c38f716.rsi
@@ -22,9 +22,9 @@
 - type: entity
   parent: AU14WithdrawConsoleBase
   id: AU14WithdrawConsoleGovFor
-  name: 撤回控制台（GovFor）
+  name: withdraw console (GovFor)
   suffix: GovFor
-  description: 一个安全的GovFor指挥部终端，用于发起正式撤离。需要两个授权ID才能解锁。
+  description: A secured GovFor command terminal for initiating a formal withdrawal. Requires two authorized IDs to unlock.
   components:
   - type: WithdrawConsole
     faction: govfor
@@ -32,9 +32,9 @@
 - type: entity
   parent: AU14WithdrawConsoleBase
   id: AU14WithdrawConsoleOpFor
-  name: 撤回控制台（OpFor）
+  name: withdraw console (OpFor)
   suffix: OpFor
-  description: 一个安全的假想敌指挥部终端，用于发起正式撤离。需要两个授权ID才能解锁。
+  description: A secured OpFor command terminal for initiating a formal withdrawal. Requires two authorized IDs to unlock.
   components:
   - type: WithdrawConsole
     faction: opfor
@@ -42,10 +42,14 @@
 - type: entity
   parent: AU14WithdrawConsoleBase
   id: AU14WithdrawConsoleColony
-  name: 撤回控制台（殖民地）
+  name: colony stalemate console
   suffix: Colony
-  description: 一个用于发起正式撤离的安全殖民地管理终端。需要一张授权的殖民地管理员钥匙卡才能解锁。
+  description: A terminal for the colony administrator to propose a stalemate. All participating factions must agree to end the operation.
   components:
+  - type: UserInterface
+    interfaces:
+      enum.WithdrawConsoleUiKey.Key:
+        type: ColonyStalemateConsoleBui
   - type: WithdrawConsole
     faction: colony
     requiredIdCount: 1

@@ -52,4 +52,5 @@ rmc-hivemanagement-cant-be-devolved = { $name }无法退化！
 rmc-hivemanagement-cant-deevolve-larva = 你不能让异形退化为幼虫。
 # cmu edit end
 rmc-hivemanagement-cant-deevolve-other-hive = 你不能让其他虫巢的成员退化！
+cmu-hivemanagement-cant-deevolve-incapacitated = { $name } is too injured to be deevolved!
 

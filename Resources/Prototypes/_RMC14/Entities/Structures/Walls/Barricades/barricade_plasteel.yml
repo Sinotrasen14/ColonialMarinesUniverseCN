@@ -87,6 +87,9 @@
   - type: Tag
     tags:
     - RMCPlasteelBarricade
+  - type: DirectionalBulletBlocker # CMU14: added, plasteel base block chance
+    frontBlockAngle: 180
+    blockChance: 0.45
 
 - type: Tag
   id: RMCPlasteelBarricade
@@ -149,9 +152,13 @@
   - type: RMCConstructionUpgradeTarget
     upgrades:
     downgrade: RMCBruteUpgradePlasteel
-  - type: BarricadeBlock
-    bidirectional: true
-    blocking: 55
+  # CMU14: removed, inherits from the base barricade
+  # - type: BarricadeBlock
+  #   bidirectional: true
+  #   blocking: 55
+  - type: DirectionalBulletBlocker # CMU14: added, upgrade bonus
+    frontBlockAngle: 180
+    blockChance: 0.5
 
 - type: entity
   parent: RMCBarricadePlasteel
@@ -181,9 +188,13 @@
     damage:
       types:
         Heat: 1.875
-  - type: BarricadeBlock
-    bidirectional: true
-    blocking: 55
+  # CMU14: removed, inherits from the base barricade
+  # - type: BarricadeBlock
+  #   bidirectional: true
+  #   blocking: 55
+  - type: DirectionalBulletBlocker # CMU14: added, upgrade bonus
+    frontBlockAngle: 180
+    blockChance: 0.5
 
 - type: entity
   parent: CMBarricadeMetalDoor

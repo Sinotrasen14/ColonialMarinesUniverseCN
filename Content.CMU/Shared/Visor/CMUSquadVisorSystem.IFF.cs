@@ -74,6 +74,9 @@ public sealed partial class CMUSquadVisorSystem
 
         args.Handled = true;
         ent.Comp.IffEnabled = !ent.Comp.IffEnabled;
+        var preferences = EnsureComp<CMUHelmetHudPreferencesComponent>(ent);
+        preferences.SquadIffEnabled = ent.Comp.IffEnabled;
+        Dirty(ent, preferences);
         Dirty(ent);
 
         _actions.SetToggled(ent.Comp.IffAction, ent.Comp.IffEnabled);
@@ -90,6 +93,9 @@ public sealed partial class CMUSquadVisorSystem
 
         args.Handled = true;
         ent.Comp.GrenadeWarningsEnabled = !ent.Comp.GrenadeWarningsEnabled;
+        var preferences = EnsureComp<CMUHelmetHudPreferencesComponent>(ent);
+        preferences.GrenadeWarningsEnabled = ent.Comp.GrenadeWarningsEnabled;
+        Dirty(ent, preferences);
         Dirty(ent);
 
         _actions.SetToggled(ent.Comp.GrenadeAction, ent.Comp.GrenadeWarningsEnabled);
@@ -106,6 +112,9 @@ public sealed partial class CMUSquadVisorSystem
 
         args.Handled = true;
         ent.Comp.MotionLinkEnabled = !ent.Comp.MotionLinkEnabled;
+        var preferences = EnsureComp<CMUHelmetHudPreferencesComponent>(ent);
+        preferences.MotionLinkEnabled = ent.Comp.MotionLinkEnabled;
+        Dirty(ent, preferences);
         Dirty(ent);
 
         _actions.SetToggled(ent.Comp.MotionLinkAction, ent.Comp.MotionLinkEnabled);
@@ -122,6 +131,9 @@ public sealed partial class CMUSquadVisorSystem
 
         args.Handled = true;
         ent.Comp.AmmoHudEnabled = !ent.Comp.AmmoHudEnabled;
+        var preferences = EnsureComp<CMUHelmetHudPreferencesComponent>(ent);
+        preferences.AmmoHudEnabled = ent.Comp.AmmoHudEnabled;
+        Dirty(ent, preferences);
         Dirty(ent);
 
         _actions.SetToggled(ent.Comp.AmmoHudAction, ent.Comp.AmmoHudEnabled);
@@ -181,11 +193,12 @@ public sealed partial class CMUSquadVisorSystem
     }
 
     /// <summary>
-    /// Guns with their own working IFF don't need the optic's, and don't take its penalties.
+    /// The gun owns IFF when it has its own switch, including while that switch is off.
     /// </summary>
     private bool HasOwnIff(EntityUid gun)
     {
-        return TryComp<GunIFFComponent>(gun, out var gunIff) && gunIff.Enabled ||
+        return HasComp<IFFToggleComponent>(gun) ||
+               TryComp<GunIFFComponent>(gun, out var gunIff) && gunIff.Enabled ||
                TryComp<GunAttachableIFFComponent>(gun, out var attachableIff) && attachableIff.PreventFriendlyFire;
     }
 

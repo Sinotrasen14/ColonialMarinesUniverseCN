@@ -14,6 +14,8 @@ cm-pill-contents-nephronate = 治疗肾脏损伤。
 cm-pill-contents-cardiocaine = 治疗心脏损伤。
 cm-pill-contents-alkysine = 治疗脑损伤。
 cm-pill-contents-osteocalc = 治疗骨骼损伤。
+﻿cm-pill-contents-ethylredoxrazine = Removes confusion, drowsiness, stuttering, blurry vision, blindness, dizziness, and jitteriness. Removes 3u ethanol and other alcohols from the body. Reacts with ethanol to turn into water.
+cmu-large-beaker-marine-cryoxadone = large beaker of marine cryoxadone
 
 rmc-ethylredoxrazine-container-label-text = ET
 rmc-dermaline-container-label-text = DE

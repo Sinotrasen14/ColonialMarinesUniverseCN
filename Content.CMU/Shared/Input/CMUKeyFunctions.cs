@@ -18,6 +18,9 @@ public sealed class CMUKeyFunctions
     public static readonly BoundKeyFunction CMUOpenMedicalCraftingMenu = "CMUOpenMedicalCraftingMenu";
     public static readonly BoundKeyFunction CMUToggleShootDownZLevel = "CMUToggleShootDownZLevel";
     public static readonly BoundKeyFunction CMUOpenWornStorage = "CMUOpenWornStorage";
+    public static readonly BoundKeyFunction CMUBraceWeapon = "CMUBraceWeapon";
+    public static readonly BoundKeyFunction CMUArmoredToggleAim = "CMUArmoredToggleAim";
+    public static readonly BoundKeyFunction CMUArmoredCycleAimHeight = "CMUArmoredCycleAimHeight";
 
     public static readonly BoundKeyFunction CMUGunshipForward = "CMUGunshipForward";
     public static readonly BoundKeyFunction CMUGunshipBack = "CMUGunshipBack";

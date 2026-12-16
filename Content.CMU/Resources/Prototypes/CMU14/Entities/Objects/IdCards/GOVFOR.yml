@@ -18,137 +18,183 @@
   abstract: true
   parent: CMIDCardBase
   id: AU14IDCardGOVFOR
-  name: 政府机构身份证
-  description: GOVFOR人员用于身份识别和门禁控制的ID卡。你无法分辨它属于谁或属于什么。
+  name: govfor identification card
+  description: An ID Card used by GOVFOR personnel for identification and access control. You cannot tell who or what it belongs to.
   components:
   - type: ItemIFF
     factions:
     - GOVFOR
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  abstract: true
+  parent: CMIDCardSilver
+  id: CMUIDCardSilverGOVFOR
+  name: govfor identification card
+  description: A silver ID Card used by GOVFOR personnel for identification and access control of officers. You cannot tell who or what it belongs to.
+  components:
+  - type: ItemIFF
+    factions:
+    - GOVFOR
+
+- type: entity
+  abstract: true
+  parent: CMIDCardGold
+  id: CMUIDCardGoldGOVFOR
+  name: govfor identification card
+  description: A gold ID Card used by GOVFOR personnel for identification and access control of high-ranking officers. You cannot tell who or what it belongs to.
+  components:
+  - type: ItemIFF
+    factions:
+    - GOVFOR
+
+
+- type: entity
+  abstract: true
+  parent: CMIDCardBase
+  id: CMUDogTagsGOVFOR
+  name: govfor dog tags
+  description: Dog tags used by GOVFOR personnel for identification and access control.
+  components: 
+  - type: Sprite
+    sprite: _RMC14/Objects/CMIDs/dogtags.rsi
+    state: dogtag
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: _RMC14/Objects/CMIDs/dogtags.rsi
+  - type: TakeableTags
+  - type: IdCard  
+    nameLocId: cm-access-dogtags-component-owner-name-job-title-text
+    fullNameLocId: cm-access-dogtags-component-owner-full-name-job-title-text
+    canMicrowave: false
+  - type: ItemIFF
+    factions:
+    - GOVFOR
+
+- type: entity
+  parent: CMUIDCardGoldGOVFOR
   id: AU14IDCardGOVFORPlatCo
-  name: 舰长ID卡
+  name: commanding officer ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORPlatCo
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardGoldGOVFOR
   id: AU14IDCardGOVFORAdjutant
-  name: 副执行官ID卡
+  name: plt. executive officer ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORAdjutant
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardGOVFORPlatOp
-  name: 平台运营官ID卡
+  name: plt. operations officer ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORPlatOp
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardGOVFOROfficerEngi
-  name: 工程部军官ID卡
+  name: engineering officer ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFOROfficerEngi
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardGOVFOROfficerIntel
-  name: 情报官员ID卡
+  name: intelligence officer ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFOROfficerIntel
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardGOVFOROfficerLogistics
-  name: 后勤官ID卡
+  name: logistics officer ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFOROfficerLogistics
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardGOVFOROfficerMP
-  name: 首席军事警察ID卡
+  name: chief military police ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFOROfficerMP
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardGOVFOROfficerMedical
-  name: 首席医疗官ID卡
+  name: chief medical officer ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFOROfficerMedical
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardGOVFORDSPilot
-  name: 运输飞行员ID卡
+  name: transport pilot dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORDSPilot
 
 - type: entity
-  parent: AU14IDCardGOVFORDSPilot
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardGOVFORGunshipPilot
-  name: 炮艇飞行员ID卡
+  name: gunship pilot dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORGunshipPilot
 
 - type: entity
-  parent: AU14IDCardGOVFORDSPilot
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardGOVFORFighterPilot
-  name: 飞行员ID卡
+  name: fighter pilot dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORFighterPilot
 
 - type: entity
-  parent: AU14IDCardGOVFORDSPilot
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardGOVFORFighterSystemsOfficer
-  name: 战斗机系统军官ID卡
+  name: fighter systems officer dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORFighterSystemsOfficer
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardGOVFORDCC
-  name: 运输机船员主管ID卡
+  name: dropship crew chief dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORDCC
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardSecSergeant
-  name: 排级军士长ID卡
+  name: platoon sergeant dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORSectionSergeant
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardSquadSergeant
-  name: 班长ID卡
+  name: squad leader dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORSquadSergeant
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardSquadRifleman
-  name: 小队步枪手ID卡
+  name: squad rifleman dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORSquadRifleman
@@ -156,31 +202,39 @@
 - type: entity
   parent: AU14IDCardGOVFOR
   id: AU14IDCardGOVFORCombatCorrespondent
-  name: 战地记者ID卡
+  name: combat correspondent ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORCombatCorrespondent
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardWeaponsSpecialist
-  name: 武器专家ID卡
+  name: weapons specialist dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORWeaponsSpecialist
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
+  id: CMUIDCardDroneOperator
+  name: drone operator dog tags
+  components:
+  - type: PresetIdCard
+    job: CMUJobGOVFORDroneOperator
+
+- type: entity
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardSquadAutomaticRifleman
-  name: 班组自动步枪手ID卡
+  name: squad automatic rifleman dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORSquadAutomaticRifleman
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14JobIDCardGOVFORPlatoonCorpsman
-  name: 排级卫生员ID卡
+  name: platoon corpsman dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORPlatoonCorpsman
@@ -188,7 +242,7 @@
 - type: entity
   parent: AU14IDCardGOVFOR
   id: AU14IDCardGOVFORNurse
-  name: 护士ID卡
+  name: nurse ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORNurse
@@ -196,7 +250,7 @@
 - type: entity
   parent: AU14IDCardGOVFORNurse
   id: AU14IDCardGOVFORNurseSurgical
-  name: 手术陪护ID卡
+  name: surgical attendant ID card
   components:
   - type: JobTitleChanger
     jobTitle: Surgical Attendant
@@ -204,7 +258,7 @@
 - type: entity
   parent: AU14IDCardGOVFORNurse
   id: AU14IDCardGOVFORNursePharmaceutical
-  name: 药剂师ID卡
+  name: pharmaceutical technician ID card
   components:
   - type: JobTitleChanger
     jobTitle: Pharmaceutical Technician
@@ -212,23 +266,23 @@
 - type: entity
   parent: AU14IDCardGOVFORNurse
   id: AU14IDCardGOVFORNurseMorgue
-  name: 停尸房管理员ID卡
+  name: morgue attendant ID card
   components:
   - type: JobTitleChanger
     jobTitle: Morgue Attendant
 
 - type: entity
-  parent: AU14IDCardGOVFOR
-  id: AU14JobIDCardGOVFORRadioTelephoneOperator
-  name: 无线电电话操作员ID卡
+  parent: CMUDogTagsGOVFOR
+  id: AU14JobIDCardGOVFORFireteamLeader
+  name: fireteam leader dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORRadioTelephoneOperator
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardGOVFORRadioTrafficOperator
-  name: 无线电通信操作员ID卡
+  name: radio traffic operator dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORRadioTrafficOperator
@@ -236,7 +290,7 @@
 - type: entity
   parent: AU14IDCardGOVFOR
   id: AU14JobIDCardGOVFORAuxTech
-  name: 后勤技术员ID卡
+  name: logistics technician ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORAuxTech
@@ -244,23 +298,23 @@
 - type: entity
   parent: AU14IDCardGOVFOR
   id: AU14IDCardGOVFOREngineeringTech
-  name: 工程部技术员ID卡
+  name: engineering technician ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFOREngineeringTech
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardGOVFORVehicleCrewman
-  name: 车组人员ID卡
+  name: vehicle crewman dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORVehicleCrewman
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardGOVFORVehicleCommander
-  name: 车辆指挥官ID卡
+  name: vehicle commander dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORVehicleCommander
@@ -268,7 +322,7 @@
 - type: entity
   parent: AU14IDCardGOVFOR
   id: AU14IDCardGOVFORAuxSupportSynth
-  name: 支援合成ID卡
+  name: support synthetic ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORAuxSupportSynth
@@ -276,7 +330,7 @@
 - type: entity
   parent: AU14IDCardGOVFORAuxSupportSynth
   id: AU14IDCardGOVFORAuxSupportSynthEngineering
-  name: 工程部支持合成ID卡
+  name: engineering support synthetic ID card
   components:
   - type: JobTitleChanger
     jobTitle: Engineering Support Synthetic
@@ -284,7 +338,7 @@
 - type: entity
   parent: AU14IDCardGOVFORAuxSupportSynth
   id: AU14IDCardGOVFORAuxSupportSynthMedical
-  name: 医疗支援合成ID卡
+  name: medical support synthetic ID card
   components:
   - type: JobTitleChanger
     jobTitle: Medical Support Synthetic
@@ -292,7 +346,7 @@
 - type: entity
   parent: AU14IDCardGOVFORAuxSupportSynth
   id: AU14IDCardGOVFORAuxSupportSynthSecurity
-  name: 军警合成ID卡
+  name: military police synthetic ID card
   components:
   - type: JobTitleChanger
     jobTitle: Military Police Synthetic
@@ -300,7 +354,7 @@
 - type: entity
   parent: AU14IDCardGOVFORAuxSupportSynth
   id: AU14IDCardGOVFORAuxSupportSynthCommand
-  name: 指挥部顾问合成人ID卡
+  name: command advisor synthetic ID card
   components:
   - type: JobTitleChanger
     jobTitle: Command Advisor Synthetic
@@ -308,31 +362,31 @@
 - type: entity
   parent: AU14IDCardGOVFORAuxSupportSynth
   id: AU14IDCardGOVFORAuxSupportSynthIntel
-  name: 情报支持合成ID卡
+  name: intelligence support synthetic ID card
   components:
   - type: JobTitleChanger
     jobTitle: Intelligence Support Synthetic
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUDogTagsGOVFOR
   id: AU14IDCardSquadCombatTech
-  name: 战斗技术员ID卡
+  name: combat technician dog tags
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORSquadCombatTech
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardSquadAdvisor
-  name: 顾问ID卡
+  name: advisor ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORadvisor
 
 - type: entity
-  parent: AU14IDCardGOVFOR
+  parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardGOVFORDoctor
-  name: 医生ID卡
+  name: doctor ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORMilitaryDoctor
@@ -340,7 +394,7 @@
 - type: entity
   parent: AU14IDCardGOVFORDoctor
   id: AU14IDCardGOVFORDoctorPharmacist
-  name: 药剂师ID卡
+  name: pharmacist ID card
   components:
   - type: JobTitleChanger
     jobTitle: Pharmacist
@@ -348,7 +402,7 @@
 - type: entity
   parent: AU14IDCardGOVFORDoctor
   id: AU14IDCardGOVFORDoctorSurgeon
-  name: 外科医生ID卡
+  name: surgeon ID card
   components:
   - type: JobTitleChanger
     jobTitle: Surgeon
@@ -356,7 +410,7 @@
 - type: entity
   parent: AU14IDCardGOVFORDoctor
   id: AU14IDCardGOVFORDoctorMortician
-  name: 殡葬师ID卡
+  name: mortician ID card
   components:
   - type: JobTitleChanger
     jobTitle: Mortician
@@ -364,7 +418,7 @@
 - type: entity
   parent: AU14IDCardGOVFOR
   id: AU14IDCardGOVFORMilitaryPoliceMan
-  name: 军人ID卡
+  name: military policeman ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORMilitaryPoliceMan
@@ -373,7 +427,7 @@
   parent: AU14IDCardGOVFOR
   id: AU14IDCardGOVFORWorkingJoe
   categories: [ HideSpawnMenu ]
-  name: Working Joe ID卡
+  name: Working Joe ID card
   components:
   - type: PresetIdCard
     job: AU14JobGOVFORWorkingJoe
@@ -381,7 +435,7 @@
 - type: entity
   parent: AU14IDCardGOVFOR
   id: CMUIDCardGOVFORAdjutantDress
-  name: 高级指挥部副官ID卡
+  name: high command adjutant ID card
   components:
   - type: PresetIdCard
     job: CMUJobGOVFORAdjutantDress
@@ -390,7 +444,7 @@
   parent: CMIDCardGold
   categories: [ HideSpawnMenu ]
   id: CMUIDCardGOVFORBrigadierGeneral
-  name: 准将ID卡
+  name: brigadier general ID card
   components:
   - type: PresetIdCard
     job: CMUJobGOVFORBrigadierGeneral
@@ -401,7 +455,7 @@
 - type: entity
   parent: AU14IDCardGOVFOR
   id: CMUIDCardGOVFORVipEscort
-  name: VIP护送详情ID卡
+  name: VIP escort detail ID card
   components:
   - type: PresetIdCard
     job: CMUJobGOVFORVipEscort

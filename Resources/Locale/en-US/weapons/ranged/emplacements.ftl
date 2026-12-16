@@ -17,6 +17,8 @@ emplacement-mount-RMCSmartGunMounted-description-mounted = 一挺可架设的重
 emplacement-mount-RMCSmartGunMountedLoaded-name = ML66D支架
 emplacement-mount-RMCSmartGunMountedLoaded-description = 可折叠的ML66D支架，为ML66D提供稳定性。
 emplacement-mount-RMCSmartGunMountedLoaded-description-mounted = 一挺可架设的重型机枪。它发射特制钨芯弹以增强穿甲能力。
+# cmu edit start: the ML66D is the M56D
+# cmu edit end
 
 emplacement-mount-RMCMachineGunM2C-description = 拆解后的M2C重机枪，伸缩三脚架已折起，无法开火。
 emplacement-mount-RMCMachineGunM2C-description-mounted = 一挺可架设的重型机枪。M2C"黑猩猩"HB是由M2 HB改装而成，被重新配置为发射10x28无壳钨芯弹以供USCM使用。它能够无后坐力射击且转速极快。然而，由于零件所用金属质量低劣，它存在严重的过热问题，迫使它只能作为班组支援武器用于决定性的碾压式交战。

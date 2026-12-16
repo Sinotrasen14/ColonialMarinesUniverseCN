@@ -3,6 +3,7 @@
   name: 酸液柱
   description: 一座能够喷射弱酸的高柱。
   components:
+  - type: CMUThreatStructure # CMU14: counted by the Early Warning Joe's Purge the Nest
   - type: Transform
     anchored: true
   - type: Physics
@@ -25,6 +26,10 @@
   - type: Damageable
   - type: Injurable
     damageContainer: StructuralXeno
+  - type: ExplosionResistance
+    worn: false
+    damageCoefficientOverrides:
+      RMCMortarFrag: 0.85
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger
@@ -52,10 +57,12 @@
       types:
         Slash: 100
   - type: AcidPillar
+  - type: XenoConstructionSpacing
   - type: XenoConstructionPlasmaCost
     plasma: 250
   - type: XenoSecretionLimited
     id: HiveAcidPillarXeno
+    unlimited: true
   - type: DeletedByWeedKiller
   - type: Flammable
     fireSpread: false

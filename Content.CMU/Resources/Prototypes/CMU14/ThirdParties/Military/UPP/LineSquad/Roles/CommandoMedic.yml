@@ -13,10 +13,13 @@
     icon:
       sprite: /Textures/_RMC14/Interface/map_blips.rsi
       state: spp_pvt
+  - type: ScoutWhitelist # V86 cloak checks this, without it the cloak says unskilled
   - type: Skills
     skills:
       RMCSkillEndurance: 2
       RMCSkillFirearms: 3
+      RMCSkillFireman: 1
+      RMCSkillEngineer: 1
       RMCSkillMedical: 3
       RMCSkillSurgery: 2
   - type: JobPrefix
@@ -70,6 +73,7 @@
 - type: startingGear
   id: CMUGearUPPLineCommandoMedic
   equipment:
+    ears: RMCHeadsetGROM
     head: CMHeadCapSPP
     jumpsuit: CMJumpsuitSPP
     outerClothing: RMCArmorSPPCommando

@@ -96,6 +96,7 @@
   name: 加固窗
   description: 一扇玻璃窗。内侧沿底部用几根淬火矩阵杆加固过。看起来相当结实。可能需要重重击打几下才能打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/solaris_rwindow.rsi
     state: solaris_rwindow0

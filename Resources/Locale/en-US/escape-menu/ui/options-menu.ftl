@@ -8,7 +8,9 @@ ui-options-tab-controls = 控制
 ui-options-tab-audio = 音频
 ui-options-tab-network = 网络
 ui-options-tab-misc = 常规
-ui-options-tab-cmu = CMU
+ui-options-tab-cmu = CM14
+# cmu edit start
+# cmu edit end
 
 ui-options-apply = 保存并应用
 ui-options-reset-all = 重置已更改项
@@ -369,6 +371,8 @@ ui-options-accessability-header-content = 内容
 ui-options-accessability-header-announcements = 公告
 ui-options-accessability-header-opacity = 不透明度
 ui-options-accessability-header-highlights = 聊天高亮
+# cmu edit start
+# cmu edit end
 
 ui-options-enable-color-name = 为角色名字添加颜色
 ui-options-colorblind-friendly = 色盲友好模式

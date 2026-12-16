@@ -577,6 +577,7 @@ public sealed partial class TacticalMapControl : TextureRect
         // swallow—blips are non-critical; the rest of the UI should render.
         catch (Exception ex) { Logger.GetSawmill("tacmap").Error($"[DrawBlips] Failed to run: {ex}"); }
 
+        DrawGhostLocator(handle, actualTopLeft, overlayScale, curTime); // CMU14
         DrawLines(handle, overlayScale, actualTopLeft);
         DrawPreviewLine(handle, overlayScale, actualTopLeft);
         DrawLabels(handle, overlayScale, actualTopLeft);
@@ -619,7 +620,14 @@ public sealed partial class TacticalMapControl : TextureRect
         {
             TacticalMapBlip blip = _blips[i];
             Vector2 position = IndicesToPosition(blip.Indices) * overlayScale + actualTopLeft;
+            // CMU14: relay annotations arrive only in the authorized faction view.
+            if (blip.CMUFobLabel is { } label)
+                DrawLabelAtPosition(handle, label, position - new Vector2(0, 12 * overlayScale), overlayScale, false);
             float scaledBlipSize = GetScaledBlipSize(overlayScale);
+            // CMU14: draw nuclear objectives above the opaque default blip background.
+            if (_entityManager.System<CMU14.NuclearWar.NuclearHudSystem>()
+                .DrawMapBlip(handle, system, blip, position, scaledBlipSize, UIScale, curTime))
+                continue;
             position -= new Vector2(scaledBlipSize / 2); // CMU14: keep the icon center fixed as its size changes.
             UIBox2 rect = UIBox2.FromDimensions(position, new Vector2(scaledBlipSize, scaledBlipSize));
 

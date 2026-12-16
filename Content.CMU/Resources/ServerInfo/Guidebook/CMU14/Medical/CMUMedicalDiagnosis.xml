@@ -1,77 +1,77 @@
 <Document>
-  # 伤情诊断
+  # Diagnosis
 
-  救治伤员之前，必须先准确判明伤情。通过诊断能获取到多少信息，取决于你的医疗技能等级。
+  Before you can treat a patient you need to know what's wrong. How much you can see depends on your medical training.
 
   <Box>
-    <GuideEntityEmbed Entity="CMHealthAnalyzer" Caption="健康分析仪"/>
-    <GuideEntityEmbed Entity="RMCStethoscope" Caption="听诊器"/>
+    <GuideEntityEmbed Entity="CMHealthAnalyzer" Caption="Health analyzer"/>
+    <GuideEntityEmbed Entity="RMCStethoscope" Caption="Stethoscope"/>
   </Box>
 
-  ## 检视伤员
-  - [bold]检视（Examine）[/bold]：检视伤员可以观察到其肉眼可见的伤口、骨折，以及具体受损的身体部位。
-  - [bold]检查伤情[/bold]：右键点击伤员并选择“检查伤情”，稍作检查后，即可生成一份详尽的伤情报告，列出各身体部位的具体创口及失血严重程度。你可以在按键设置菜单中的[bold]CMU Medical[/bold]分类下为该功能绑定快捷键。
+  ## Looking at the Patient
+  - [bold]Examining[/bold] someone shows their visible wounds and fractures, and which body part each one is on.
+  - [bold]Inspect injuries[/bold]: right-click a patient and choose Inspect injuries to take a closer look. After a short check you get an injury report listing each body part's wounds and how badly they're bleeding. You can bind a key to this under [bold]CM14 Medical[/bold] in the controls menu.
 
-  ## 健康分析仪
-  手持健康分析仪对伤员使用，可打开全身健康扫描界面：
-  - [bold]顶部状态栏[/bold]：显示总生命值、脉搏、血量、体温及休克风险，并标明伤员当前的生命状态（稳定、严重、危重或已死亡）。
-  - [bold]身体部位[/bold]：显示各身体部位的具体健康度，以及伤口、出血、残留弹片、烧伤焦痂、夹板、石膏与止血带佩戴情况。
-  - [bold]出血情况[/bold]：需具备基础医疗技能方可查看。扫描界面会标明各项出血的严重程度（轻度、中度、重度或[color=red]动脉大出血[/color]），分别标注在血量总读数和具体的出血部位上。若有断肢，其所在行还会显示残端是否正在发生动脉大出血，或是否绑有止血带。
-  - [bold]骨折与内出血[/bold]：需具备基础医疗技能方可查看。医疗技能等级越高，显示的内容越详尽，包括具体的骨折严重程度以及内出血部位。
-  - [bold]器官状态[/bold]：需受训医护人员方可查看。显示各个内脏器官的健康值及其病变分期（健康、挫伤、受损、衰竭或坏死）。
-  - [bold]疼痛指数[/bold]：显示伤员当前的疼痛程度，以及距离陷入疼痛休克还有多近。
-  - [bold]复苏时限[/bold]：对于已死亡的伤员，会估算显示距离彻底无法复活还剩余多少分钟。
+  ## The Health Analyzer
+  Use it on a patient to open a full scan.
+  - [bold]Top bar[/bold]: overall health, pulse, blood level, temperature and shock risk, with a status of stable, serious, critical or deceased.
+  - [bold]Blood[/bold]: the patient's blood type, and how much of their blood is [bold]saline[/bold] if they've had a saline drip. See [textlink="Blood and Transfusions" link="CMUGuideMedicalBlood"].
+  - [bold]Body[/bold]: each body part's health, with its wounds, bleeding, embedded shrapnel, eschar, splints, casts and tourniquets.
+  - [bold]Bleeding[/bold]: with basic medical training, the scan shows how bad each bleed is (minor, moderate, severe or [color=red]arterial[/color]), on the blood readout and on each bleeding body part. A missing limb's row shows whether its stump is bleeding arterially or has a tourniquet on it.
+  - [bold]Fractures and internal bleeding[/bold]: need basic medical training. With more training it tells you the exact fracture severity and where the bleeding is.
+  - [bold]Organs[/bold]: need a trained medic. Each organ shows its stage (healthy, bruised, damaged, failing or dead) and health.
+  - [bold]Pain[/bold]: the patient's pain level and how close they are to pain shock.
+  - For a dead patient it also shows roughly how many minutes are left before they can no longer be brought back.
 
-  若因医疗技能不足，导致分析仪无法显示某些关键信息，界面会明确提示，以便你及时呼叫更专业的医护人员处理，避免误判伤情而延误救治。
+  If the analyzer can't show something because of your training, it says so, so you know to find someone more qualified rather than assuming the patient is fine.
 
-  ## 伤害类型
-  健康分析仪会将伤员受到的伤害分类列出。不同类型的伤害需要不同的处理手段，理清伤害类型有助于你迅速选择对症的药物与器械。
+  ## Damage Types
+  The analyzer breaks a patient's damage down by type. Each group heals differently, so knowing which one you're looking at tells you what to reach for.
 
-  [bold]创伤[/bold]：包括钝器打击、切割撕裂和枪刺伤害（如殴打、异形利爪、利刃及枪弹伤）。
-  - 先用纱布或创伤急救包包扎伤口止血，再注射[bold]Bicaridine(比卡利啶)[/bold]进行治疗。
-  - 严重的钝击创伤还可能导致骨折与内出血。
-  - 详见[textlink="创伤药物" link="CMUGuideMedsBrute"]。
+  [bold]Brute[/bold]: blunt, slash and piercing. Punches, claws, blades and bullets.
+  - Dress the wounds with gauze or a trauma kit, then heal with [bold]bicaridine[/bold].
+  - Heavy brute damage can also break bones and cause internal bleeding.
+  - See [textlink="Brute Medications" link="CMUGuideMedsBrute"].
 
-  [bold]烧伤[/bold]：包括高温灼烧、电击、极度冻伤与酸蚀伤害（如火焰、触电、冻疮及强酸腐蚀）。
-  - 先用药膏或烧伤急救包敷裹伤处，再使用[bold]Kelotane (凯洛坦)[/bold]或强效的[bold]Dermaline (德马林)[/bold]治疗。
-  - 单次承受大额烧伤可能会产生坏死焦痂，详见[textlink="创伤与流血" link="CMUGuideMedicalWounds"]。
-  - 详见[textlink="烧伤药物" link="CMUGuideMedsBurn"]。
+  [bold]Burn[/bold]: heat, shock, cold and caustic. Fire, electricity, freezing and acid.
+  - Treat the burns with ointment or a burn kit, then heal with [bold]kelotane[/bold] or the stronger [bold]dermaline[/bold].
+  - A big burn in one hit can leave eschar. See [textlink="Wounds and Bleeding" link="CMUGuideMedicalWounds"].
+  - See [textlink="Burn Medications" link="CMUGuideMedsBurn"].
 
-  [bold]毒素[/bold]：包括化学毒物与辐射伤害（如有毒化学品、药物过量、器官衰竭以及辐射暴露）。
-  - 使用[bold]Dylovene (地洛芬)[/bold]进行排毒解毒，它还能有效消除幻觉。
-  - 务必密切留意肝脏与肾脏状态——作为代谢毒素的器官，它们最易遭受毒素损害。详见[textlink="器官" link="CMUGuideMedicalOrgans"]。
-  - 详见[textlink="毒素药物" link="CMUGuideMedsToxin"]。
+  [bold]Toxin[/bold]: poison and radiation. Toxic chemicals, overdoses, failing organs and radiation.
+  - Heal with [bold]dylovene[/bold], which also clears hallucinations.
+  - Keep an eye on the liver and kidneys, which filter toxins and get damaged by them. See [textlink="Organs" link="CMUGuideMedicalOrgans"].
+  - See [textlink="Toxin Medications" link="CMUGuideMedsToxin"].
 
-  [bold]窒息[/bold]：源自缺氧窒息或严重失血（如呼吸骤停、肺部受损、心搏停止以及循环血量不足）。
-  - 使用[bold]Dexalin (德沙林)[/bold]救治，若配合氧气瓶进行供氧，伤情恢复速度可提升至三倍。
-  - 注意：药物无法直接恢复血量！面对严重失血，必须先彻底止血再予以输血补液。
-  - 详见[textlink="窒息药物" link="CMUGuideMedsSuffocation"]。
+  [bold]Suffocation[/bold]: asphyxiation and blood loss. Not breathing, damaged lungs, a stopped heart, or bleeding out.
+  - Heal with [bold]dexalin[/bold], and breathe from an oxygen tank to recover three times as fast.
+  - Blood loss won't go away until the blood is replaced. Stop the bleeding and give blood.
+  - See [textlink="Suffocation Medications" link="CMUGuideMedsSuffocation"].
 
-  [bold]基因损伤[/bold]：细胞与遗传层面的损伤。发生率较低，通常由特定致命因素引发。
-  - 仅有极少数手段可修复基因损伤，例如将伤员置入冷冻舱并注入[bold]Cryoxadone (冷冻酮)[/bold]。详见[textlink="其他药物" link="CMUGuideMedsOther"]。
+  [bold]Genetic[/bold]: cellular damage. Rare, and only a few things cause it.
+  - Only a few treatments touch it, such as [bold]doxarubixadone[/bold] in a cryo pod. See [textlink="Other Medications" link="CMUGuideMedsOther"].
 
-  [bold]Tricordrazine (三可拉嗪)[/bold]能同时少量治疗创伤、烧伤、毒素和窒息四类损伤。在伤情复杂，或一时无法诊断时，可以使用这种极为实用的万能急救药。全部药物详情参见[textlink="药物指南" link="CMUGuideMedications"]。
+  [bold]Tricordrazine[/bold] heals a little of brute, burn, toxin and suffocation all at once, and is a good general-purpose drug when you're not sure what you're dealing with. For every medicine, see [textlink="Medications" link="CMUGuideMedications"].
 
-  ## 听诊器
-  手持听诊器点击伤员（或右键菜单选择），持续听诊2秒。该操作需要具备基础医疗技能。
-  - [bold]心脏[/bold]：判断是否存在心跳及心率节律。受训医护人员还能直接听出精确的心率数值。
-  - [bold]肺部[/bold]：听取伤员的呼吸杂音：
-    - [bold]清音[/bold]：肺部正常健康。
-    - [bold]湿啰音[/bold]：呼吸伴随湿性啰音，提示肺水肿或肺损伤导致了肺内积液、积血。
-    - [bold]微弱音[/bold]：呼吸极其微弱，提示肺功能衰竭、通气量严重不足。
-    - 若伤员已经死亡，则已无自主呼吸，听不到任何声音。
-  - 此外，受训医护人员还能借助听诊初步评估伤员当前的疼痛程度。
+  ## The Stethoscope
+  Use it on a patient, or right-click them, and listen for 2 seconds. It needs basic medical training.
+  - [bold]Heart[/bold]: whether there's a heartbeat, and how fast. A trained medic hears the exact rate.
+  - [bold]Lungs[/bold]: you hear the patient breathe:
+    - [bold]Clear[/bold]: healthy lungs.
+    - [bold]Wet[/bold]: crackling breaths. Fluid or blood in the lungs, from pulmonary edema or lung damage.
+    - [bold]Faint[/bold]: quiet, weak breaths. The lungs are failing and barely moving air.
+    - A dead patient isn't breathing, so there's nothing to hear.
+  - A trained medic can also tell how much pain the patient is in.
 
-  ## 全息伤情卡
-  系统会根据伤员当前的危重程度，自动显示对应的全息伤情标识：
-  - [bold]稳定[/bold]：伤员情况良好或仅受轻伤。
-  - [bold]创伤[/bold]：存在骨折或内出血。
-  - [bold]器官衰竭[/bold]：至少有一个内脏器官处于衰竭状态。
+  ## Holocards
+  Patients get a holocard automatically, based on their condition:
+  - [bold]Stable[/bold]: only minor injuries.
+  - [bold]Trauma[/bold]: fractures or internal bleeding.
+  - [bold]Organ failure[/bold]: at least one organ is failing.
 
-  ## 身体扫描舱
-  躺入[bold]身体扫描舱[/bold]后，可通过配套控制台对伤员进行深度全身体检，精准查出深层隐蔽伤势，为外科手术规划提供依据。详见[textlink="医疗仪器" link="CMUGuideMedicalMachines"]。
+  ## Body Scanner
+  The [bold]body scanner pod[/bold] and its console give a full scan of a patient lying in the pod, including enclosed injuries, and help plan surgery. See [textlink="Medical Machines" link="CMUGuideMedicalMachines"].
 
-  ## 病人监护仪
-  将 Lifepak除颤监护仪连接到伤员身上，可实时监测心律、血氧及血压等关键生命体征。详见[textlink="除颤器" link="CMUGuideDefibrillators"]。
+  ## Patient Monitor
+  A Lifepak can be hooked up to a patient to watch their heart rhythm, oxygen, blood pressure and more in real time. See [textlink="Defibrillators" link="CMUGuideDefibrillators"].
 </Document>
-

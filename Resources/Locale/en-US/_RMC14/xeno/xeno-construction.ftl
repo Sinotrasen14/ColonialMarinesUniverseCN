@@ -6,6 +6,8 @@ rmc-xeno-construction-failed-needs-hole = 我们只能让这个横跨地面上�
 cm-xeno-construction-failed-cant-build = 我们不能在那里建造！
 cm-xeno-construction-failed-select-structure = 我们需要先选择要建造的建筑！使用"选择树脂建筑"动作。
 cm-xeno-construction-failed-requires-support = {CAPITALIZE(MAKEPLURAL($choice))}旁边需要一堵墙或树脂门才能立起来。
+    .desc = A small cluster of bone spikes. Ouch.
+# CMU14: scab resin also crusts over lava
 
 rmc-xeno-construction-remote-failed-need-line-of-sight = 我们需要直接视线才能建造！
 rmc-xeno-construction-remote-failed-need-on-weeds = 我们必须站在菌毯上才能与树脂建立连接。
@@ -21,6 +23,7 @@ rmc-xeno-construction-blocked-resin-hole = 这里已经有东西了。
 rmc-xeno-construction-blocked-structure = 这里已经有东西了。
 rmc-xeno-construction-similar-too-close-resin-hole = 附近有其他的树脂洞！
 rmc-xeno-construction-dead-body = 有尸体挡路！
+rmc-xeno-construction-similar-too-close = There is another {$structure} too close!
 
 rmc-xeno-construction-structure-destroyed = 一个{$structureName}被{$destructionVerb}了，位于{$location}！
 rmc-xeno-construction-resin-hole-destroyed = 我们感应到我们虫巢的一个{$structureName}陷阱在{$location}被{$destructionVerb}了！

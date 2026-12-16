@@ -11,16 +11,32 @@
     - ActionXenoRegurgitate
     - ActionXenoWatch
     - ActionXenoTailSlam
-    - ActionXenoToggleCrest
-    - ActionXenoVomitBile
+    # CMU14: removed ActionXenoToggleCrest; Absorb now lowers the crest.
+    # - ActionXenoToggleCrest
+    # CMU14: removed ActionXenoVomitBile.
+    # - ActionXenoVomitBile
+    - CMUActionXenoAbsorb
+    - CMUActionXenoFuelJump
+    - CMUActionXenoFireSweep
     - ActionXenoSelfImmolate
     - ActionXenoThermoregulation
     - ActionXenoDevolve
   - type: XenoStrain
     name: rmc-xeno-heatshield-name
+    baseCaste: CMXenoDefender # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-heatshield-description
     popup: rmc-xeno-heatshield-popup
   - type: XenoHeatshield
+  - type: XenoCharge
+    range: 6
+    damage:
+      types:
+        Blunt: 30
+        Structural: 750
+  - type: XenoPlasma
+    plasma: 0
+    maxPlasma: 0
+    plasmaRegenOnWeeds: 0
   - type: CMArmor
     xenoArmor: 25
     explosionArmor: 50
@@ -51,6 +67,7 @@
     - ActionXenoDevolve
   - type: XenoStrain
     name: rmc-xeno-venator-name
+    baseCaste: CMXenoSpitter # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-venator-description
     popup: rmc-xeno-venator-popup
   - type: MobThresholds
@@ -107,6 +124,7 @@
     - ActionXenoDevolve
   - type: XenoStrain
     name: rmc-xeno-alchemist-name
+    baseCaste: CMXenoSpitter # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-alchemist-description
     popup: rmc-xeno-alchemist-popup
   - type: XenoAlchemist
@@ -155,6 +173,7 @@
     - ActionXenoDevolve
   - type: XenoStrain
     name: rmc-xeno-bulwark-name
+    baseCaste: CMXenoWarrior # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-bulwark-description
     popup: rmc-xeno-bulwark-popup
   - type: XenoBulwark
@@ -179,7 +198,7 @@
       650: Critical
       750: Dead
   - type: Xeno
-    role: CMXenoCarrier
+    role: CMXenoReaper # CMU14: its own caste, it logged playtime as Carrier
     actionIds:
     - ActionXenoRest
     - ActionXenoRegurgitate

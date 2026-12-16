@@ -141,3 +141,6 @@ rmc-tips-140 = 流血可不是闹着玩的。如果你中枪或受了其他重�
 rmc-tips-141 = 你可以在右键菜单中点击物品名称来拾取它们，而不必把鼠标悬停在物品上再选择拾取。
 # CMU14: Chinese medication terminology follows the CMU guidebook.
 rmc-tips-142 = 在没有适当护目装备的情况下焊接会导致眼部损伤，必须用Imidazoline (咪达唑啉)治疗。
+﻿# cmu edit start
+# cmu edit end
+# cmu edit start

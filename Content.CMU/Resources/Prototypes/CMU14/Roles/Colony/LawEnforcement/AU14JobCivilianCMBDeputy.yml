@@ -10,7 +10,7 @@
     skills:
       RMCSkillCqc: 3
       RMCSkillEndurance: 3
-      RMCSkillFirearms: 1
+      RMCSkillFirearms: 2
       RMCSkillFireman: 2
       RMCSkillIntel: 1
       RMCSkillMedical: 1
@@ -24,10 +24,13 @@
     icon:
       sprite: /Textures/_RMC14/Interface/cm_job_icons.rsi
       state: cmb_dep
+  - type: CMVendorUser
+    id: AU14JobCivilianCMBDeputy
+    points: 150
 
   name: au14-job-name-civiliancmbdeputy
   description: au14-job-description-civiliancmbdeputy
-  setPreference: false
+  setPreference: true
   canBeAntag: false
   requirements:
   - !type:OverallPlaytimeRequirement
@@ -38,10 +41,13 @@
     inverted: true
     traits:
     - Epilepsy
-    - NoEnglish
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUHardOfHearing
+    - CMUClaustrophobic
+    - CMUFearOfBlood
     - CMUAlcoholic
     - CMUDrugAddict
-    - CMUBadLeg
   ranks:
     RMCRankCivilian: []
   chevrons:
@@ -78,16 +84,17 @@
     head: RMCHeadCapBureau
     jumpsuit: AU14CMBUniform
     back: CMSatchelSecurity
-    belt: CMBeltSecurityMarshalFilled
+    belt: CMUBeltCMBDeputyM45E2
     shoes: RMCBootsPMCFilled
+    gloves: AU14PVEHandsInsulatedBlackMarine
     id: AU14IDCardColonyCMBDeputy
     ears: AU14CMBHeadset
     outerClothing: RMCCoatBureauDeputy
-    suitstorage: AU14BeltHolsterPistolBlack
     pocket1: AU14PouchIFAKFill
     pocket2: AU14PouchGeneralLargeLEOFilled
   storage:
     back:
+    - CMUCameraGearM3aCivilian
     - AU14GuidebookLawColonial
     - ForensicScanner
     - CMURecordsTablet
@@ -99,5 +106,8 @@
   components:
   - type: SpawnPoint
     job_id: AU14JobCivilianCMBDeputy
+  - type: CMUSpawnPointExtraJobs
+    jobs:
+    - AU14JobCivilianCMBDetective
   - type: Sprite
     state: syn_spawn

@@ -6,7 +6,7 @@
   abstract: true
   parent: [SolutionCompositeSmallStackable, BaseItem, BaseItemDestructible]
   id: CableStack
-  name: 电缆桥架 | cable stack
+  name: cable stack
   suffix: Full
   components:
   - type: Tag
@@ -34,6 +34,7 @@
     guides:
     - VoltageNetworks
     - Power
+  # CMU14: CM surgery tools on the wizden coils
   - type: CMSurgeryTool
   - type: CMHemostat
   - type: CMUOrganClamp
@@ -51,9 +52,9 @@
 - type: entity
   id: CableHVStack
   parent: CableStack
-  name: 高压电缆线圈 | HV cable coil
+  name: thick HV cable coil # CMU14: was HV cable coil, contrasts the CMU thin coils
   suffix: Full
-  description: 用于将引擎连接到重型机械、超导磁储能装置和变电站的高压电缆。 | HV cables for connecting engines to heavy duty machinery, SMESes, and substations.
+  description: HV cables for connecting engines to heavy duty machinery, SMESes, and substations.
   components:
   - type: Stack
     stackType: CableHV
@@ -105,9 +106,9 @@
 - type: entity
   parent: [SolutionCompositeCable, CableStack]
   id: CableMVStack
-  name: 中压电缆卷 | MV cable coil
+  name: thick MV cable coil # CMU14: was MV cable coil, contrasts the CMU thin coils
   suffix: Full
-  description: 用于连接变电站与APC的中压电缆，同时也为少数设备（如发射器）供电。 | MV cables for connecting substations to APCs, and also powering a select few things like emitters.
+  description: MV cables for connecting substations to APCs, and also powering a select few things like emitters.
   components:
   - type: Stack
     stackType: CableMV
@@ -163,8 +164,8 @@
 - type: entity
   parent: [SolutionCompositeCable, CableStack]
   id: CableApcStack
-  name: 低压电缆卷 | LV cable coil
-  description: 用于将APC连接到机器及其他用途的低压电缆卷。 | Low-Voltage stack of wires for connecting APCs to machines and other purposes.
+  name: thick LV cable coil # CMU14: was LV cable coil, contrasts the CMU thin coils
+  description: Low-Voltage stack of wires for connecting APCs to machines and other purposes.
   suffix: Full
   components:
   - type: Sprite
@@ -183,16 +184,17 @@
   - type: CablePlacer
     cablePrototypeID: CableApcExtension
     blockingWireType: Apc
+  - type: RMCCableCoil # CMU14: thick LV coil serves the RMC cable actions like the thin coils
 
 - type: entity
   parent: CableApcStack
   id: CableApcStack10
   suffix: 10
   components:
-  - type: Sprite
-    state: coillv-10
-  - type: Stack
-    count: 10
+    - type: Sprite
+      state: coillv-10
+    - type: Stack
+      count: 10
 
 - type: entity
   parent: CableApcStack

@@ -13,6 +13,7 @@ rmc-boon-not-reusable = 我们的虫巢已经使用过{$boon}，无法再次使�
 
 # cmu edit start: lore names
 rmc-boon-pylon-announcement-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14: amber replaces upstream red
 
     警报。
 
@@ -22,6 +23,7 @@ rmc-boon-pylon-announcement-marine = [color=#CECECE][font size=16][bold]APOLLO M
 # cmu edit end
 
 rmc-boon-pylon-destroyed-announcement-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14
 
     警报。
 
@@ -29,6 +31,7 @@ rmc-boon-pylon-destroyed-announcement-marine = [color=#CECECE][font size=16][bol
 
 # cmu edit start: lore names
 rmc-boon-king-announcement-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14
 
     警报。
 
@@ -39,6 +42,7 @@ rmc-boon-king-announcement-marine = [color=#CECECE][font size=16][bold]APOLLO MK
 rmc-boon-king-announcement-xenos = 国王正在{$area}生长。不惜一切代价保护它，以及我们在通讯中继处的蜂巢塔！
 
 rmc-boon-king-announcement-paused-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14: amber replaces upstream red
 
     警报。
 
@@ -46,6 +50,7 @@ rmc-boon-king-announcement-paused-marine = [color=#CECECE][font size=16][bold]AP
 rmc-boon-king-announcement-paused-xeno = 我们的一根蜂巢塔被摧毁了，孵化场已暂停进度！
 
 rmc-boon-king-announcement-resumed-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14: amber replaces upstream red
 
     警报。
 
@@ -53,6 +58,7 @@ rmc-boon-king-announcement-resumed-marine = [color=#CECECE][font size=16][bold]A
 rmc-boon-king-announcement-resumed-xeno = 孵化场的进度已恢复！
 
 rmc-boon-king-announcement-stopped-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14: amber replaces upstream red
 
     警报。
 
@@ -61,6 +67,7 @@ rmc-boon-king-announcement-stopped-xeno = 孵化场被摧毁了！复仇！
 
 # cmu edit start: lore names
 rmc-boon-king-announcement-minutes-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14: amber replaces upstream red
 
     警报。
 
@@ -72,6 +79,7 @@ rmc-boon-king-announcement-minutes-xeno = 国王将在大约{$minutes}分钟后�
 
 # cmu edit start: lore names
 rmc-boon-king-announcement-seconds-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14: amber replaces upstream red
 
     警报。
 
@@ -82,6 +90,7 @@ rmc-boon-king-announcement-seconds-marine = [color=#CECECE][font size=16][bold]A
 rmc-boon-king-announcement-seconds-xeno = 国王将在大约{$seconds}秒后孵化。
 
 rmc-boon-king-announcement-hatch-marine = [color=#CECECE][font size=16][bold]APOLLO MK.II - 生物扫描仪[/bold][/font][/color][color=red][font size=16]
+# CMU14: amber replaces upstream red
 
     警报。
 

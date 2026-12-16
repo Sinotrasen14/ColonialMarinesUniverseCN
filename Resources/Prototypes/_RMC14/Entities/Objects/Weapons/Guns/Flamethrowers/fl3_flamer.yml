@@ -4,6 +4,8 @@
   name: 火焰喷射器3重型焚烧装置
   description: 一种重型工业焚烧装置，由维兰德公司生产，后来由维兰德-汤谷公司生产。常见于边境殖民地的植被清理任务中，通常不会在战斗中出现，但实际使用时极具毁灭性。
   components:
+  - type: RMCFlamerAmmoProvider # CMU14
+    streamRange: 0
   - type: Corrodible
     isCorrodible: false
   - type: RMCMagneticItem
@@ -108,6 +110,8 @@
   - type: RMCFlamerTank
     maxIntensity: 70
     maxRange: 8
+    allowBlueFire: true # CMU14: specialist FL3 tanks may fire blue fire
+    coneMaxWidth: 5 # CMU14: specialist tanks get the widest flame cone
   - type: SolutionContainerManager
     solutions:
       rmc_flamer_tank:
@@ -139,6 +143,8 @@
   - type: RMCFlamerTank
     maxIntensity: 70
     maxRange: 8
+    allowBlueFire: true # CMU14: specialist FL3 tanks may fire blue fire
+    coneMaxWidth: 5 # CMU14: specialist tanks get the widest flame cone
   - type: SolutionContainerManager
     solutions:
       rmc_flamer_tank:
@@ -170,6 +176,8 @@
   - type: RMCFlamerTank
     maxIntensity: 70
     maxRange: 8
+    allowBlueFire: true # CMU14: specialist FL3 tanks may fire blue fire
+    coneMaxWidth: 5 # CMU14: specialist tanks get the widest flame cone
   - type: SolutionContainerManager
     solutions:
       rmc_flamer_tank:

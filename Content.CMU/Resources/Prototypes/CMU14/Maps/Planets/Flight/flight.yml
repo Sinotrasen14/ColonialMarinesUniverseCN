@@ -2,6 +2,8 @@
   id: AUPlanetFlight
   name: Flight
   components:
+  - type: CMUColonyLanguage
+    defaultLanguage: English
   - type: RMCPlanetMapPrototype
     votename: "Flight"
     mapId: Flight
@@ -18,7 +20,6 @@
     - HAZOPS
     platoonsOpfor:
     - UPP
-    - ProdigySF
     - VAIPO
     defaultgovfor: USCM
     defaultopfor: UPP
@@ -36,6 +37,7 @@
     # - AbominationsThreatCF # no xenocf markers
     - TribalsThreatCF
     - ApeThreatCF
+    - CMUThreatWorkingJoesShipment
     thirdparties:
     - USArmy
     - USArmyAlt
@@ -93,7 +95,8 @@
 
             # Security/LEO
             AU14JobCivilianCMBMarshal: [1, 1]
-            AU14JobCivilianCMBDeputy: [2, 2]
+            AU14JobCivilianCMBDeputy: [1, 1]
+            AU14JobCivilianCMBDetective: [1, 1]
 
             # Engineering/Logi
             AU14JobCivilianForeman: [1, 1]

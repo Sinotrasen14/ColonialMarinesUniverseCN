@@ -1,0 +1,12 @@
+ui-options-function-cmu-armored-toggle-aim = 坦克炮手：切换瞄准
+cmu-armored-aiming = 瞄准
+cmu-armored-hitcam-hit = 击穿
+cmu-armored-hitcam-stopped = 未击穿
+cmu-armored-hitcam-ricochet = 跳弹
+cmu-armored-hitcam-missed = 打偏
+ui-options-function-cmu-armored-cycle-aim-height = 坦克炮手：切换瞄准高度
+cmu-armored-height-upper = 炮塔
+cmu-armored-height-middle = 车体
+cmu-armored-height-lower = 行走机构
+cmu-armored-aim-height = 高度：{ $height }
+cmu-armored-hitcam-title = { $zone } · { $result }

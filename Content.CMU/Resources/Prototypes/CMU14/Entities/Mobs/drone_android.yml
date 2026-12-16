@@ -3,9 +3,9 @@
   - AppearanceDroneAndroid
   - AU14MobWorkingJoe
   id: CMUDroneAndroid
-  name: 无人机合成人
-  description: 一个精简的合成人框架，带有外露的伺服机构和稀疏的战斗级控制总线。
-  suffix: CMU14
+  name: drone android
+  description: A stripped-down synthetic drone frame with exposed servos and a sparse combat-rated control bus.
+  suffix: CM14
   components:
   - type: CMUDroneAndroid
     nameDataset: CMUNamesDroneAndroid
@@ -102,8 +102,8 @@
 - type: entity
   parent: BaseItem
   id: CMURuinedDroneCore
-  name: 损坏的无人机核心
-  description: 被摧毁的无人机仿生人的烧焦控制核心。现在只能作为证据使用。
+  name: ruined drone core
+  description: The scorched control core from a destroyed drone android. It is only useful as evidence now.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/module.rsi

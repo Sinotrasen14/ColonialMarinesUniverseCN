@@ -21,10 +21,8 @@
   - type: Fugitive
   - type: ColonyBounty
     bounty: 1550
-    reason: Fugitive from justice
-    recordName: Fugitive (Unknown)
-    includePrints: true
-    includeDna: true
+    reason: cmu-bounty-reason-fugitive
+    recordName: cmu-bounty-record-fugitive
     includeLanguages: true
     deadCounts: false
     capturedFaxPaper: AUPaperFugitiveCaptured
@@ -67,6 +65,8 @@
   id: FugitiveRole
   name: roles-antag-fugitive-name
   setPreference: true
+  blacklistedGamemodes:
+  - DistressSignal
   objective: roles-antag-fugitive-objective
 
 - type: startingGear

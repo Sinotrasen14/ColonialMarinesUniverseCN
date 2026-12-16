@@ -150,6 +150,16 @@
   description: 一个由非反应性塑料制成的大壶，能够将大量各种化学物质运送到需要的地方。可容纳500单位。
   components:
   - type: CMUSpillWhenStoredOpen # CMU14: spills in storage without a lid
+  - type: Shakeable # CMU14: lid-closed Mix verb (OpenableSystem blocks it while the lid is off)
+    shakeDuration: 3
+    requireInHand: false
+    shakeVerbText: cmu-chem-mix-verb
+    shakePopupMessageSelf: cmu-chem-mix-popup-self
+    shakePopupMessageOthers: cmu-chem-mix-popup-others
+  - type: ReactionMixer # CMU14: what the Mix verb reacts with
+    mixerType: None
+    reactionTypes:
+    - CMUMix
   - type: Sprite
     sprite: _RMC14/Objects/Chemistry/reagent_jug.rsi
     layers:

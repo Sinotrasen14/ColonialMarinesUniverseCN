@@ -2,9 +2,9 @@
 # Engine airtightness only covers the anchored tile.
 - type: entity
   id: CMUAirtightSeal
-  name: 气密密封
-  description: 一种密封船体的结构膜。它绝不应可见。
-  suffix: CMU
+  name: airtight seal
+  description: A structural membrane sealing the hull. It should never be visible.
+  suffix: CM14
   components:
   - type: Transform
   - type: Airtight
@@ -15,7 +15,7 @@
 - type: entity
   parent: CMWallReinforcedHeavyAlmayer
   id: CMUAirtightSealSpace
-  suffix: CMU, Space
+  suffix: CM14, Space
   components:
   - type: RemoveComponents
     # Removal entries still need the components' required serialization fields.

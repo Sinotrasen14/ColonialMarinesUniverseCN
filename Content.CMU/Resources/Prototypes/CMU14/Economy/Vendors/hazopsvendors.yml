@@ -313,8 +313,12 @@
         amount: 1
       - id: RMCPowerCellHigh
         amount: 2
-      - id: RMCCableCoil
-        amount: 15
+      - id: CMUCableThinHVStack
+        amount: 5
+      - id: CMUCableThinMVStack
+        amount: 5
+      - id: CMUCableThinLVStack
+        amount: 5
     - name: Flares and lights
       entries:
       - id: RMCBoxFlashlights
@@ -343,7 +347,7 @@
         amount: 80
       - id: AU14PouchGasMaskBag
         amount: 20
-      - id: CMUFieldOxygenTankHAZOPS
+      - id: CMUFieldOxygenTankHAZOPSFilled
         amount: 40
     - name: Hearing Protection
       entries:
@@ -401,6 +405,7 @@
       entries:
       - id: AU14HAZOPSBatteryMinigunGAU19Backpack
       - id: RMCScabbardMacheteSGFilled
+      - id: RMCPowerCellSmartgun # spare for the GAU-19/H, same as the USCM smartgunner rack
     - name: Firearm System
       choices: { CMUPlatoonMG: 1 }
       entries:
@@ -412,6 +417,8 @@
         amount: 8
       - id: CMUMagazineRifleM250
         amount: 8
+      - id: RMCPowerCellSmartgun
+        amount: 6
 
 - type: entity
   parent: ColMarTechBase
@@ -422,8 +429,9 @@
     Standard issue across the frontier where threats can appear without warning.
     Engineered to arm personnel in seconds following cryogenic hypersleep or emergency mobilization.
 
-    For immediate combat readiness: select a primary weapon kit and a sidearm.
+    For immediate combat readiness: select a primary weapon and a sidearm.
   components:
+  - type: CMUVendGunsOnSafety
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/guns.rsi
   - type: CMAutomatedVendor
@@ -431,29 +439,36 @@
     - name: Weapons
       choices: { CMUPrimaryWeapon: 1 }
       entries:
-      - id: AU14KitWeaponXMP5A6
-      - id: AU14GunCaseRifleXM20A2
+      - id: AU14WeaponSMGXMP5A6HAZOPS
+      - id: AUWeaponRifleXM20A2HAZOPS
     - name: Primary Ammunition
       entries:
       - id: AU14MagazineXMP5A6
-        amount: 60
+        amount: 120
       - id: AU14MagazineRifleXM20A2
-        amount: 45
+        amount: 120
     - name: Handguns
       choices: { CMUHandgunsWeapon: 1 }
       entries:
-      - id: CMUKitWeaponMarkIV
-      - id: AU14GunCasePistolM50HAZOPS
+      - id: CMUWeaponPistolMarkIVEmpty
+      - id: AU14WeaponPistolM50HAZOPS
     - name: Handgun Ammunition
       entries:
       - id: CMUMagazinePistolMarkIV
-        amount: 60
+        amount: 120
       - id: AU14MagazinePistolM50
-        amount: 60
-    - name: Attachments
-      choices: { CMUAttachmentsVendor: 1 }
+        amount: 120
+    - name: Unrestricted Attachments
       entries:
+      - id: RMCAttachmentRailFlashlight
+        maxPerUser: 1
       - id: RMCAttachmentTwoPointSling
+        maxPerUser: 1
+    - name: Special Ammunition
+      choices: { CMUSpecialAmmo: 2 }
+      entries:
+      - id: CMMagazineRifleM54CAP
+      - id: RMCMagazineRifleM54CWP
 
 - type: entity
   parent: AU14SpecVend
@@ -466,6 +481,7 @@
 
     Special weapons protocol: one weapon system of choice with a full ammunition loadout and explosives.
   components:
+  - type: CMUVendGunsOnSafety
   - type: CMAutomatedVendor
     sections:
     - name: Weapons Specialist Sets
@@ -505,6 +521,11 @@
       - id: CMU14PyroSpecEquipmentCaseHAZOPS
         giveSquadRoleName: au14-job-name-specialist-pyro
         givePrefix: au14-job-prefix-specialist-pyro
+        isAppendSquadRoleName: false
+        isAppendPrefix: true
+      - id: CMUCaseM60GaussGun
+        giveSquadRoleName: au14-job-name-specialist-gauss
+        givePrefix: au14-job-prefix-specialist-gauss
         isAppendSquadRoleName: false
         isAppendPrefix: true
 
@@ -739,6 +760,7 @@
   name: HAZOPS automated requisitions vendor
   description: An automated supply rack hooked up to a big storage of various firearms, ammunitions, explosives, load carrying equipment and other miscellaneous items.
   components:
+  - type: CMUVendGunsOnSafety
   - type: CMURequisitionsVendor
   - type: AccessReader
     access: [ ["AU14AccessGovforReq"] ]
@@ -780,6 +802,8 @@
         amount: 5
       - id: RMCM2CCase
         amount: 1
+      - id: CMUWeaponRifleM250
+        amount: 2
     - name: primary ammunition
       entries:
       - id: AU14MagazineXMP5A6
@@ -790,12 +814,16 @@
         amount: 100
       - id: CMMagazineRifleM54C
         amount: 100
+      - id: CMU14MagazineRifleM54CRubber
+        amount: 20
       - id: CMMagazineRifleM54CAP
         amount: 15
       - id: RMCMagazineRifleM54CWP
         amount: 5
       - id: CMMagazineRifleM4SPR
         amount: 60
+      - id: CMU14MagazineRifleM4SPRRubber
+        amount: 20
       - id: CMMagazineRifleM4SPRAP
         amount: 15
       - id: CMMagazineRifleM4SPRExt
@@ -816,6 +844,8 @@
         amount: 200
       - id: CMMagazinePistolM1984
         amount: 100
+      - id: CMU14MagazinePistolM1984Rubber
+        amount: 20
       - id: RMCMagazinePistolM1984AP
         amount: 15
       - id: RMCMagazinePistolM1984HP
@@ -839,6 +869,10 @@
       - id: RMCBoxBulletsRifle
         amount: 5
       - id: CMUBoxBulletsPistol9MM
+        amount: 5
+      - id: CMU14BoxBulletsRifle10x24mmRubber
+        amount: 5
+      - id: CMU14BoxBulletsPistol9MMRubber
         amount: 5
     - name: explosives
       entries:
@@ -903,9 +937,17 @@
     - name: Barrel Attachments
       entries:
       - id: RMCAttachmentExtendedBarrel
+        amount: 10
+      - id: RMCAttachmentSuppressorCompact
+        amount: 5
+      - id: RMCAttachmentSuppressor
+        amount: 5
+      - id: RMCAttachmentRecoilCompensator
+        amount: 6
+      - id: RMCAttachmentExtendedCompensator
         amount: 5
       - id: RMCAttachmentShotgunChoke
-        amount: 3
+        amount: 4
     - name: Rail Attachments
       entries:
       - id: CMUAttachmentNightVisionScope
@@ -915,7 +957,15 @@
       - id: RMCAttachmentRailFlashlight
         amount: 25
       - id: RMCAttachmentS42xTelescopicMiniscope
-        amount: 2
+        amount: 4
+      - id: RMCAttachmentS6ReflexSight
+        amount: 10
+      - id: RMCAttachmentS5MicroRedDotSight
+        amount: 7
+      - id: RMCAttachmentS5RedDotSight
+        amount: 10
+      - id: RMCAttachmentS84xTelescopicScope
+        amount: 3
       - id: RMCAttachmentB8SmartScope
         amount: 5
     - name: Underbarrel Attachments
@@ -923,13 +973,23 @@
       - id: RMCAttachmentFlashlightGrip
         amount: 15
       - id: RMCAttachmentVerticalGrip
-        amount: 5
+        amount: 15
       - id: RMCAttachmentBipod
-        amount: 5
+        amount: 8
       - id: RMCAttachmentUnderbarrelExtinguisher
-        amount: 5
+        amount: 10
       - id: RMCAttachmentU7UnderbarrelShotgun
-        amount: 3
+        amount: 6
+      - id: RMCAttachmentAngledGrip
+        amount: 10
+      - id: RMCAttachmentGyroscopicStabilizer
+        amount: 6
+      - id: RMCAttachmentBurstFireAssembly
+        amount: 6
+      - id: RMCAttachmentLaserSight
+        amount: 8
+      - id: RMCAttachmentMiniFlamethrower
+        amount: 6
     - name: Stock Attachments
       entries:
       - id: RMCAttachmentM54CStockCollapsible
@@ -944,6 +1004,10 @@
         amount: 4
       - id: RMCOuterClothingExternalWebbing
         amount: 4
+    - name: Protective Clothing
+      entries:
+      - id: AU14CBRNSuit
+        amount: 8
     - name: Pouches
       entries:
       - id: RMCPouchMagazineLarge
@@ -972,7 +1036,7 @@
         amount: 2
     - name: Oxygen and Gas Mask Filters
       entries:
-      - id: CMUFieldOxygenTankHAZOPS
+      - id: CMUFieldOxygenTankHAZOPSFilled
         amount: 15
       - id: CMUGasMaskFilterHAZOPS
         amount: 30
@@ -1135,7 +1199,11 @@
       - id: RMCPouchElectronics
     - name: Engineering Supplies
       entries:
-      - id: RMCCableCoil
+      - id: CMUCableThinHVStack
+        points: 1
+      - id: CMUCableThinMVStack
+        points: 1
+      - id: CMUCableThinLVStack
         points: 1
       - id: AU14MaintenanceJack
         points: 2

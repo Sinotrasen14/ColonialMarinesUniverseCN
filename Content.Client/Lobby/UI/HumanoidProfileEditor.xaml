@@ -60,6 +60,8 @@
                         <BoxContainer Orientation="Vertical">
                             <Button Name="SaveButton" Text="{Loc 'humanoid-profile-editor-save-button'}"/>
                             <Button Name="ResetButton" Disabled="True" Text="{Loc 'humanoid-profile-editor-reset-button'}"/>
+                            <!-- CMU14: character-wide loadout preferences. -->
+                            <Button Name="GlobalLoadoutButton" Text="{Loc 'cmu-global-loadout-button'}"/>
                             <Button Name="ImportButton" Text="{Loc 'humanoid-profile-editor-import-button'}"/>
                             <Button Name="ExportButton" Text="{Loc 'humanoid-profile-editor-export-button'}"/>
                             <Button Name="ExportImageButton" Text="{Loc 'humanoid-profile-editor-export-image-button'}"/>
@@ -86,13 +88,8 @@
                         <!-- appearanceList -->
                         <BoxContainer Orientation="Vertical">
                             <BoxContainer Margin="10" Orientation="Vertical" HorizontalExpand="True">
-                                <!-- cmu edit start -->
-                                <BoxContainer HorizontalExpand="True" Visible="False">
+                                <!-- cmu edit start: squad preference moved above playtime perks -->
                                 <!-- cmu edit end -->
-                                    <Label Text="{Loc 'humanoid-profile-editor-preferred-squad-label'}" />
-                                    <Control HorizontalExpand="True" />
-                                    <OptionButton Name="SquadPreferenceButton" HorizontalAlignment="Right" />
-                                </BoxContainer>
                                 <!-- Armor Preference -->
                                 <!-- cmu edit start -->
                                 <BoxContainer HorizontalExpand="True" Visible="False">
@@ -101,6 +98,14 @@
                                     <Control HorizontalExpand="True"/>
                                     <OptionButton Name="ArmorPreferenceButton" HorizontalAlignment="Right" />
                                 </BoxContainer>
+                                <!-- cmu edit start: preferred squad for GOVFOR/OPFOR platoon roles -->
+                                <BoxContainer HorizontalExpand="True">
+                                    <Label Text="{Loc 'humanoid-profile-editor-preferred-squad-label'}" />
+                                    <Control HorizontalExpand="True"/>
+                                    <OptionButton Name="SquadPreferenceButton" HorizontalAlignment="Right"
+                                                  ToolTip="{Loc 'cmu-humanoid-profile-editor-squad-preference-tooltip'}" />
+                                </BoxContainer>
+                                <!-- cmu edit end -->
                                 <!-- Playtime Perks -->
                                 <BoxContainer HorizontalExpand="True">
                                     <Label Text="{Loc 'humanoid-profile-editor-enable-playtime-perks'}" />
@@ -291,11 +296,13 @@
                                 <Label Text="'" VerticalAlignment="Center" Margin="2 0 2 0" />
                                 <LineEdit Name="HeightInchesEdit" MinSize="30 0" MaxWidth="30" HorizontalAlignment="Right" ToolTip="{Loc 'humanoid-profile-editor-height-tooltip'}" />
                             </BoxContainer>
+                            <!-- CMU14: numeric profile weight retired.
                             <BoxContainer HorizontalExpand="True">
                                 <Label Text="{Loc 'humanoid-profile-editor-weight-label'}" ToolTip="{Loc 'humanoid-profile-editor-weight-tooltip'}" />
                                 <Control HorizontalExpand="True"/>
                                 <LineEdit Name="WeightEdit" MinSize="60 0" HorizontalAlignment="Right" ToolTip="{Loc 'humanoid-profile-editor-weight-tooltip'}" />
                             </BoxContainer>
+                            -->
                             <BoxContainer HorizontalExpand="True">
                                 <Label Text="{Loc 'humanoid-profile-editor-build-label'}" ToolTip="{Loc 'humanoid-profile-editor-build-tooltip'}" />
                                 <Control HorizontalExpand="True"/>
@@ -376,8 +383,8 @@
                     <!-- cmu edit end -->
                 </BoxContainer>
                 <!-- cmu edit end -->
-                <!-- CMU14: strip-level FoF annotation, overlaid on the tab header row -->
-                <Control VerticalExpand="True">
+                <!-- CMU14: Insurgency role priorities and antag opt-ins, split by faction like the other gamemodes. -->
+                <BoxContainer Orientation="Vertical">
                     <TabContainer Name="InsurgencyTabs" VerticalExpand="True" StyleClasses="CrtTabContainer">
                         <BoxContainer Orientation="Vertical">
                             <ScrollContainer VerticalExpand="True">
@@ -400,10 +407,7 @@
                             </ScrollContainer>
                         </BoxContainer>
                     </TabContainer>
-                    <Label Text="{Loc 'humanoid-profile-editor-fof-included-label'}"
-                           HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 3 6 0"
-                           MouseFilter="Ignore" StyleClasses="CrtText" />
-                </Control>
+                </BoxContainer>
                 <BoxContainer Orientation="Vertical">
                     <TabContainer Name="ColonyFallTabs" VerticalExpand="True" StyleClasses="CrtTabContainer">
                         <BoxContainer Orientation="Vertical">
@@ -465,10 +469,17 @@
                     </BoxContainer>
                     <Label Text="{Loc 'cmu-fof-fallback-explanation'}" />
                     <TabContainer Name="ForceOnForceTabs" VerticalExpand="True" StyleClasses="CrtTabContainer">
-                        <ScrollContainer VerticalExpand="True">
-                            <!-- CMU14: faction gameplay options. -->
-                            <BoxContainer Name="FoFJobList" Orientation="Vertical" />
-                        </ScrollContainer>
+                        <BoxContainer Orientation="Vertical">
+                            <ScrollContainer VerticalExpand="True">
+                                <!-- CMU14: faction gameplay options. -->
+                                <BoxContainer Name="FoFJobList" Orientation="Vertical" />
+                            </ScrollContainer>
+                        </BoxContainer>
+                        <BoxContainer Orientation="Vertical">
+                            <ScrollContainer VerticalExpand="True">
+                                <BoxContainer Name="FoFColonyJobList" Orientation="Vertical" />
+                            </ScrollContainer>
+                        </BoxContainer>
                     </TabContainer>
                 </BoxContainer>
                 <BoxContainer Name="NamedItemsTab" Orientation="Vertical" Margin="10">

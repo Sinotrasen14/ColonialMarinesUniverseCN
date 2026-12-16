@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (c) 2026 wray-git
 # SPDX-License-Identifier: AGPL-3.0-only
-## GmodConstructionMenu.xaml
+construction-player-built-examine = Built by [color=cyan]{ $name }[/color].
 
 gmod-construction-menu-spawnlists = 生成列表
 gmod-construction-menu-tiles = Z 层级（实验性）
@@ -17,3 +17,5 @@ gmod-construction-menu-tools = 工具
 gmod-construction-menu-construction = 建造
 gmod-construction-menu-advanced-duplicator = AdvancedAtkinsonatorv2
 gmod-construction-menu-partners = 伙伴
+    You have { $skill } skill points in construction
+    { $discount }% discounted in building

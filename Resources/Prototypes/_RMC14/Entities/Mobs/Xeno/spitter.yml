@@ -11,6 +11,11 @@
   name: 喷吐者 | Spitter
   description: 某种恶心、渗着黏液的外星生物。 | A gross, oozing alien of some kind.
   components:
+  - type: FiremanCarriable # CMU14: Yautja can aggressively grab, carry and throw this caste, matching
+    canThrow: true           # CM-SS13's grab gate (mob_grab.dm:82-89: Yautja reach MOB_SIZE_XENO, 3).
+    carrierWhitelist:
+      components:
+      - Yautja
   - type: GuideHelp
     guides:
     - RMCGuideRoleSpitter

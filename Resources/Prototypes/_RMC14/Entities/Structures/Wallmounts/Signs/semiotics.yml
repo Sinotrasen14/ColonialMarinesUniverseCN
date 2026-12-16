@@ -5,6 +5,11 @@
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Wallmounts/semiotics.rsi
+  # CMU14: allow PlaceFree offsets without anchoring snapping signs back to tile centers.
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Static
 
 - type: entity
   parent: CMSemioticBase

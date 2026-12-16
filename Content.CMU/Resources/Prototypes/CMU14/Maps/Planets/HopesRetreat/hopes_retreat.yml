@@ -2,6 +2,8 @@
   id: CMUPlanetHopesRetreat
   name: JE-1758 "Ascanius"
   components:
+  - type: CMUColonyLanguage
+    defaultLanguage: French
   - type: RMCPlanetMapPrototype
     votename: "Hope's Retreat"
     mapId: hopesretreat
@@ -16,12 +18,12 @@
     - CMBCIU
     - LACN
     - UPP
+    - ProdigySF
     platoonsOpfor:
     - HAZOPS
-    - ProdigySF
     - VAIPO
     defaultgovfor: WEYU
-    defaultopfor: ProdigySF
+    defaultopfor: HAZOPS
     govforinship: true
     opforinship: true
     daycycleenabled: false
@@ -41,9 +43,6 @@
     - RMCRRT
     - UPPGROM
     - UPPGROMAlt
-    - CHTORM_PMC_BEAR
-    - GROZA_PMC_BEAR
-    - SKALA_PMC_BEAR
     - cultistThirdParty
     - CMBInvestigationParty
     - CMBInvestigationPartyAlt
@@ -71,6 +70,7 @@
     - BiomorphsThreatCF
     - TribalsThreatCF
     - ApeThreatCF
+    - CMUThreatWorkingJoesShipment
     joboverrides:
       AU14JobLEOLeaderBase: AU14JobCivilianNSPAInspector
       AU14JobLEOBase: AU14JobCivilianNSPAConstable
@@ -93,7 +93,7 @@
   - /Maps/CMU14/Planets/HopesRetreat/HopesRetreatMultiZ2.yml
   - /Maps/CMU14/Planets/HopesRetreat/HopesRetreatMultiZ3.yml
   minPlayers: 0
-  maxPlayers: 200
+  maxPlayers: 500
   maxRandomOffset: 0
   randomRotation: false
   stations:

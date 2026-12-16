@@ -227,6 +227,11 @@ public sealed partial class RMCProjectileSystem : EntitySystem
 
     private void OnSpawnOnTerminatingMapInit(Entity<SpawnOnTerminateComponent> ent, ref MapInitEvent args)
     {
+        // CMU14: only projectiles travel from where they spawned, so only they need an origin. Map-placed crates and
+        // barrels in a map insert would otherwise keep pointing at the insert's grid after it merges and is deleted.
+        if (!HasComp<ProjectileComponent>(ent))
+            return;
+
         ent.Comp.Origin = _transform.GetMoverCoordinates(ent);
         Dirty(ent);
     }
@@ -269,7 +274,7 @@ public sealed partial class RMCProjectileSystem : EntitySystem
             }
         }
 
-        var spawn = SpawnAtPosition(ent.Comp.Spawn, coordinates);
+        var spawn = CMUSpawnVehicleImpact(ent, coordinates); // CMU14: preserve attribution and gibbing policy before impact MapInit.
         _hive.SetSameHive(ent.Owner, spawn);
 
         if (ent.Comp.Popup is { } popup)

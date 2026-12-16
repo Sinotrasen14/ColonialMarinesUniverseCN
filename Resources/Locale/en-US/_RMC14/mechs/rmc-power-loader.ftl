@@ -21,3 +21,5 @@ rmc-power-loader-occupied-deployable = 你得先卸下里面的军械！
 rmc-power-loader-ammo-no-weapon = 你得先安装武器！
 
 rmc-power-loader-occupied = 那里已经安装了东西！
+
+rmc-dropship-hand-load-occupied = {CAPITALIZE(THE($weapon))} is already loaded! Unload it first!

@@ -1,0 +1,264 @@
+# TGMC's hive upgrades, bought by the queen with royal resin in Nuclear War. Costs are in hundredths of resin.
+
+- type: entity
+  id: CMUActionHiveBuild
+  name: 蜂巢工程
+  description: 花费王室树脂，在你（女王也可用女王之眼）所在的杂草上建造蜂巢建筑。女王、工蜂和巢主可用。
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 0.5
+  - type: Sprite
+    layers:
+    - sprite: CMU14/NuclearWar/hive_towers_1x1.rsi
+      state: recoverytower
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CMUHiveBuildActionEvent
+
+- type: entity
+  id: CMUHiveBuildingBase
+  abstract: true
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        layer:
+        - BulletImpassable
+        - MidImpassable
+        density: 200
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Sprite
+    noRot: true
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralXeno
+  - type: ImmuneToUnarmed
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection: XenoMove
+  - type: XenoConstruct
+  # Hive structures show on the xeno tactical map, like TGMC.
+  - type: XenoStructureMapTracked
+  - type: TacticalMapTracked
+  - type: HiveMember
+  - type: NpcFactionMember
+    factions:
+    - RMCXeno
+  - type: RMCNightVisionVisible
+    priority: -1
+    transparency: 0.2
+
+- type: entity
+  parent: CMUHiveBuildingBase
+  id: CMUHiveLarvaSilo
+  name: 幼虫仓
+  description: 一座搏动的树脂巢仓。它和蜂巢核心、蜂巢塔一样维持蜂巢，并加快幼虫补充。
+  components:
+  - type: CMUHiveBuilding
+    cost: 800
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
+      state: silo_passive
+  - type: CMUHiveSilo
+  - type: Sprite
+    sprite: CMU14/NuclearWar/hive_silo.rsi
+    state: weed_silo
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: CMUHiveBuildingBase
+  id: CMUHiveMinionSpawner
+  name: 仆从仓
+  description: 一座孕育次级工蜂的树脂巢。每 90 秒孵出一只听从女王蜂群指令的次级工蜂。
+  components:
+  - type: CMUHiveBuilding
+    cost: 600
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
+      state: spawner_passive
+  - type: CMUHiveSpawner
+  - type: Sprite
+    sprite: CMU14/NuclearWar/hive_spawner.rsi
+    state: spawner
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: CMUHiveBuildingBase
+  id: CMUHiveEvolutionTower
+  name: 进化之塔
+  description: 一个从地面长出的病态凸起物。每座塔使蜂巢所有异形的进化速度提高 0.25 点/秒。
+  components:
+  - type: CMUHiveBuilding
+    cost: 300
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
+      state: tower
+  - type: EvolutionBonus
+    amount: 0.25
+  - type: Sprite
+    sprite: CMU14/NuclearWar/hive_towers_2x2.rsi
+    state: evotower
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#4ADE80"
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: CMUHiveBuildingBase
+  id: CMUHivePsychicRelay
+  name: 灵能中继
+  description: 一个从地面长出的病态凸起物。每座中继为蜂巢额外提供 2 个二阶和 1 个三阶进化名额。
+  components:
+  - type: CMUHiveBuilding
+    cost: 300
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
+      state: tower
+  - type: CMUHiveTierSlotBonus
+    slots:
+      2: 2
+      3: 1
+  - type: Sprite
+    sprite: CMU14/NuclearWar/hive_towers_2x2.rsi
+    state: maturitytower
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#4ADE80"
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: CMUHiveBuildingBase
+  id: CMUHivePheromoneTower
+  name: 信息素之塔
+  description: 一根散发怪异气味的树脂小柱。异形空手点击可切换恢复、守护或狂暴信息素。
+  components:
+  - type: CMUHiveBuilding
+    cost: 150
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
+      state: phero
+  - type: CMUHivePheromoneTower
+  - type: XenoPheromonesObject
+    pheromones: Recovery
+  - type: XenoPheromones
+    pheromonesRange: 32
+    pheromonesMultiplier: 3
+    pheromonesPlasmaUpkeep: 0
+  - type: Sprite
+    sprite: CMU14/NuclearWar/hive_towers_1x1.rsi
+    layers:
+    - state: recoverytower
+      map: ["base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUHivePheromoneTowerVisuals.Pheromones:
+        base:
+          Recovery: { state: recoverytower }
+          Warding: { state: wardingtower }
+          Frenzy: { state: frenzytower }
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: CMUHiveBuildingBase
+  id: CMUHiveAcidTurret
+  name: 酸液炮塔
+  description: 一座喷吐酸液的树脂炮塔，攻击 7 格内站立的敌人。相互之间至少间隔 6 格。
+  components:
+  - type: CMUHiveBuilding
+    cost: 80
+    spacing: 6
+    spacingGroup: turret
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
+      state: xeno_turret_passive
+  - type: CMUHiveTurret
+    projectile: XenoSpitProjectile
+    range: 7
+    fireDelay: 1
+  - type: Sprite
+    sprite: CMU14/NuclearWar/hive_turrets.rsi
+    state: acid_turret
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: CMUHiveBuildingBase
+  id: CMUHiveStickyTurret
+  name: 黏性树脂炮塔
+  description: 一座喷吐减速唾液的树脂炮塔，攻击 5 格内站立的敌人。相互之间至少间隔 6 格。
+  components:
+  - type: CMUHiveBuilding
+    cost: 50
+    spacing: 6
+    spacingGroup: turret
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
+      state: xeno_turret_passive
+  - type: CMUHiveTurret
+    projectile: XenoSlowingSpitProjectile
+    range: 5
+    fireDelay: 2
+  - type: Sprite
+    sprite: CMU14/NuclearWar/hive_turrets.rsi
+    state: resin_turret
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

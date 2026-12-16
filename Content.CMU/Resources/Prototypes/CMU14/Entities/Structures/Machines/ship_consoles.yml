@@ -10,6 +10,10 @@
   - type: Sprite
     sprite: _RMC14/Structures/hybrisa_computer_props.rsi
     state: blackmapping_comp
+  # Only their command can spend the tech points.
+  - type: ActivatableUIRequiresAccess
+  - type: AccessReader
+    access: [["AU14AccessGovforCommand"]]
 
 - type: entity
   parent: RMCTechTreeConsoleOpfor
@@ -19,6 +23,10 @@
   - type: Sprite
     sprite: _RMC14/Structures/hybrisa_computer_props.rsi
     state: blackmapping_comp
+  # Only their command can spend the tech points.
+  - type: ActivatableUIRequiresAccess
+  - type: AccessReader
+    access: [["AU14AccessOpforCommand"]]
 
 # ├──[ Tactical map computers ]──────────────────────────────────────┤
 - type: entity
@@ -51,8 +59,13 @@
   id: CMUStationAlertComputer
   name: atmospherics alert computer
   description: Monitors the ship's air on every deck. It lists any area with a breach, a fire or bad air, and calls out firelocks that seal themselves against escaping air.
-  suffix: CMU
+  suffix: CM14
   components:
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: RMCKeyboardTyping
+      params:
+        volume: -1
   - type: CMUStationAlertComputer
   - type: ActivatableUI
     key: enum.CMUStationAlertUiKey.Key
@@ -103,6 +116,11 @@
   suffix: Govfor
   description: Terminal for programming GOVFOR personnel ID card access.
   components:
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: RMCKeyboardTyping
+      params:
+        volume: -1
   - type: IdModificationConsole
     access: AU14AccessGovforCommand
     faction: GOVFOR
@@ -147,6 +165,11 @@
   suffix: Opfor
   description: Terminal for programming OPFOR personnel ID card access.
   components:
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: RMCKeyboardTyping
+      params:
+        volume: -1
   - type: IdModificationConsole
     access: AU14AccessOpforCommand
     faction: OPFOR
@@ -191,7 +214,13 @@
   suffix: Colony
   description: Terminal for programming colony employee ID card access.
   components:
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: RMCKeyboardTyping
+      params:
+        volume: -1
   - type: IdModificationConsole
+    useConfiguredAccess: true
     access: AU14AccessColonyAdministrator
     faction: FactionSurvivor
     squadGroup: COLONY
@@ -226,3 +255,33 @@
     - AU14AccessColonyForeman
     - AU14AccessColonyAdministrator
     - AU14AccessColonyHeadOfService
+
+- type: entity
+  parent: BaseFlatpack
+  id: CMUColonyIDConsoleFlatpack
+  components:
+  - type: Item
+    size: Normal
+  - type: Flatpack
+    entity: CMUIDComputerColony
+
+- type: entity
+  parent: BoxCardboardSmall
+  id: CMUReplacementColonyIDs
+  components:
+  - type: Storage
+    grid:
+    - 0,0,4,0
+    whitelist:
+      components:
+      - IdCard
+  - type: StorageFill
+    contents:
+    - id: CMUReplacementColonyID
+      amount: 5
+
+- type: entity
+  parent: AU14IDCardColonyColonist
+  id: CMUReplacementColonyID
+  components:
+  - type: CMUReplacementColonyID

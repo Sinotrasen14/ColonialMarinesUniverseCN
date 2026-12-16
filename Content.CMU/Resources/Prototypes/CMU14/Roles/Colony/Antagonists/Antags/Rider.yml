@@ -4,6 +4,7 @@
   jobBlacklistGroup:
   - AllGovforCommandStaff
   - AllOpforCommandStaff
+  - AllCLFJobs
   - AllColonyDepartmentHeadJobs
   briefing:
     text: rider-role-greeting
@@ -48,6 +49,8 @@
   id: RiderRole
   name: roles-antag-rider-role-name
   setPreference: true
+  blacklistedGamemodes:
+  - DistressSignal
   objective: roles-antag-rider-objective
 
 # The hide shrugs off most physical trauma; fire and chems land fully.
@@ -63,12 +66,9 @@
 - type: entity
   id: CMURiderHatchling
   parent: BaseSimpleMob
-  suffix: CMU
+  suffix: CM14
   components:
   - type: Rider
-  - type: GuideHelp # Guidebook
-    guides:
-    - CMUGuideRoleRider
   - type: GhostRole
     allowMovement: true
     allowSpeech: true
@@ -185,7 +185,7 @@
 - type: entity
   id: CMURiderSeizeProxy
   name: flickering shape
-  suffix: CMU
+  suffix: CM14
   components:
   - type: RiderSeizeProxy
   - type: Language
@@ -249,6 +249,47 @@
   - type: EntityTargetAction
     targetCheckCanInteract: false
     event: !type:RiderLatchActionEvent
+
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: CMURiderSedation
+  name: parasite sedation
+  components:
+  - type: RiderSedation
+
+- type: entity
+  abstract: true
+  id: CMUActionRiderSedate
+  components:
+  - type: Action
+    useDelay: 150
+    temporary: true
+    itemIconStyle: NoItem
+  - type: Sprite
+    layers:
+    - sprite: CMU14/Actions/rider.rsi
+      state: sedate
+      map: ["enum.ActionVisuals.Icon"]
+
+- type: entity
+  parent: CMUActionRiderSedate
+  id: CMUActionRiderSedateTarget
+  name: Sedate
+  description: Sting a nearby human. Hold still for one second, or two through armor. After ten seconds they fall asleep for up to six seconds.
+  components:
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    event: !type:RiderSedateTargetActionEvent
+
+- type: entity
+  parent: CMUActionRiderSedate
+  id: CMUActionRiderSedateHost
+  name: Sedate
+  description: Sting your host for 40 grip. After ten seconds they fall asleep for up to six seconds.
+  components:
+  - type: InstantAction
+    event: !type:RiderSedateHostActionEvent
 
 - type: entity
   id: ActionRiderPunish
@@ -362,8 +403,6 @@
 
 - type: entity
   id: ActionRiderSustain
-  name: Sustain
-  description: Pour strength into the flesh around you. Damage and the wounds beneath it close together. Your rope, to match your stick. Costs 20 grip.
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -427,13 +466,13 @@
 - type: cmuSurgeryStepMetadata
   id: CMUSurgeryMetaParasiteExtraction
   surgery: CMUSurgeryParasiteExtraction
-  displayName: Parasite Extraction
+  displayName: cmu-medical-surgery-name-parasite-extraction
   validParts: [Head]
   category: general
   minSkill: 2
   steps:
   - stepId: CMSurgeryStepRemoveParasite
-    label: Extract Parasite
+    label: cmu-medical-surgery-step-extract-parasite-label
     toolCategory: hemostat
 
 - type: alert

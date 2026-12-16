@@ -42,3 +42,12 @@ tool-quality-brushing-tool-name = 钢丝刷
 
 tool-quality-vehicle-servicing-name = 载具维护
 tool-quality-vehicle-servicing-tool-name = 维修千斤顶
+
+# CMU14 Begin: the tool qualities of the smithing (a hammer, tongs, a chisel)
+tool-quality-hammering-name = Hammering
+tool-quality-hammering-tool-name = Hammer
+tool-quality-tonging-name = Tonging
+tool-quality-tonging-tool-name = Tongs
+tool-quality-chiseling-name = Chiseling
+tool-quality-chiseling-tool-name = Chisel
+# CMU14 End

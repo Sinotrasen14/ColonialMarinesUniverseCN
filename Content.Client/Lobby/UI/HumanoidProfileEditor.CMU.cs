@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics; // CMU14
 using Content.Client._RMC14.NamedItems;
 // cmu edit start
 using Content.Client.Administration.UI.CustomControls;
@@ -14,6 +15,7 @@ using Content.Shared.CMU14.Roles;
 // cmu edit start
 using Content.Client.CMU14.Interface;
 using Content.Shared.CMU14.Squads.Foxtrot;
+using Content.Shared.CMU14.Squads.Preference;
 // cmu edit end
 using Content.Shared._RMC14.LinkAccount;
 using Content.Shared._RMC14.Marines.Squads;
@@ -115,6 +117,7 @@ public sealed partial class HumanoidProfileEditor
         SetupGamemodeTabTitles();
         // CMU14: Force on Force roles, hijacking, announcements and identification.
         InitializeForceOnForcePreferences();
+        TabContainer.OnTabChanged += RefreshJobSelectorsIfNeeded; // CMU14: populate pending role lists before displaying them.
         TabContainer.OnTabChanged += _ => ReloadPreview(false);
 
         ApplyDividerColors();
@@ -154,37 +157,29 @@ public sealed partial class HumanoidProfileEditor
             SetArmorPreference((ArmorPreference)args.Id);
         };
 
-        SquadPreferenceButton.AddItem(Loc.GetString("loadout-none"), 0);
-        var squad = _entManager.System<SquadSystem>();
-        for (var i = 0; i < squad.SquadPrototypes.Length; i++)
+        // cmu edit start: one entry per GOVFOR/OPFOR platoon squad, named for both sides. The GOVFOR squad
+        // is stored and the mirrored OPFOR squad is used when joining OPFOR. Foxtrot has its own opt-in.
+        SquadPreferenceButton.AddItem(Loc.GetString("cmu-humanoid-profile-editor-squad-preference-none"), 0);
+        for (var i = 0; i < CMUPlatoonSquads.Govfor.Length && i < CMUPlatoonSquads.Opfor.Length; i++)
         {
-            var squadProto = squad.SquadPrototypes[i];
-            // Preference menu is GovFor-only; OpFor players get the mirrored squad at spawn.
-            if (!squadProto.TryComp(out SquadTeamComponent? team, _componentFactory)
-                || !team.RoundStart
-                || team.Group != "GOVFOR")
-                continue;
-
-            // cmu edit start: Foxtrot is joined through its own opt-in
-            if (squadProto.HasComp<CMUFoxtrotSquadComponent>(_componentFactory))
-                continue;
-            // cmu edit end
-
-            SquadPreferenceButton.AddItem(squadProto.Name, i + 1);
+            SquadPreferenceButton.AddItem(Loc.GetString("cmu-humanoid-profile-editor-squad-preference-entry",
+                    ("govfor", CMUSquadName(CMUPlatoonSquads.Govfor[i])),
+                    ("opfor", CMUSquadName(CMUPlatoonSquads.Opfor[i]))),
+                i + 1);
         }
 
         SquadPreferenceButton.OnItemSelected += args =>
         {
             SquadPreferenceButton.SelectId(args.Id);
-            if (args.Id == 0)
+            if (args.Id <= 0 || args.Id > CMUPlatoonSquads.Govfor.Length)
             {
                 SetSquadPreference(null);
                 return;
             }
 
-            if (squad.SquadPrototypes.TryGetValue(args.Id - 1, out var proto))
-                SetSquadPreference(proto.ID);
+            SetSquadPreference(new EntProtoId<SquadTeamComponent>(CMUPlatoonSquads.Govfor[args.Id - 1]));
         };
+        // cmu edit end
 
         PlaytimePerksButton.OnPressed += args => SetPlaytimePerks(args.Button.Pressed);
         // cmu edit start
@@ -201,7 +196,7 @@ public sealed partial class HumanoidProfileEditor
 
         RefreshThreatPreferences();
         // CMU14: Force on Force roles, hijacking, announcements and identification.
-        FoFSideButton.SelectId((int) (Profile?.FoFSide ?? ForceOnForceSide.Either));
+        UpdateEventSideControls(); // CMU14
         FoFFallbackButton.SelectId((int) (Profile?.FoFFallback ?? ForceOnForceFallback.StayInLobby));
         InitializeNamedItems();
         CrtLobbyTheme.Apply(this);
@@ -238,12 +233,6 @@ public sealed partial class HumanoidProfileEditor
             text.Length <= 2 && text.All(char.IsDigit) && (text.Length == 0 || int.Parse(text) <= 11);
         HeightFeetEdit.OnTextChanged += _ => UpdateHeightFromEdits();
         HeightInchesEdit.OnTextChanged += _ => UpdateHeightFromEdits();
-
-        WeightEdit.OnTextChanged += args =>
-        {
-            if (int.TryParse(args.Text, out var newWeight))
-                SetWeight(newWeight);
-        };
 
         FullDescriptionEdit.OnTextChanged += _ => SetFullDescription(Rope.Collapse(FullDescriptionEdit.TextRope));
         MedicalRecordEdit.OnTextChanged += _ => SetMedicalRecord(Rope.Collapse(MedicalRecordEdit.TextRope));
@@ -364,12 +353,14 @@ public sealed partial class HumanoidProfileEditor
         DistressSignalTabs.SetTabTitle(0, Loc.GetString("humanoid-profile-editor-government-jobs-tab"));
         DistressSignalTabs.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-threat-roles-tab"));
         DistressSignalTabs.SetTabTitle(2, Loc.GetString("humanoid-profile-editor-antags-tab"));
+        ForceOnForceTabs.SetTabTitle(0, Loc.GetString("humanoid-profile-editor-military-jobs-tab"));
+        ForceOnForceTabs.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-colony-jobs-tab"));
     }
 
     private void UpdateCmuControls()
     {
         // CMU14: Force on Force roles, hijacking, announcements and identification.
-        FoFSideButton.SelectId((int) (Profile?.FoFSide ?? ForceOnForceSide.Either));
+        UpdateEventSideControls(); // CMU14
         FoFFallbackButton.SelectId((int) (Profile?.FoFFallback ?? ForceOnForceFallback.StayInLobby));
         MarkPreviewJobsDirty();
         UpdateRegulationHairPickers();
@@ -534,7 +525,8 @@ public sealed partial class HumanoidProfileEditor
         var previousSignature = _previewJobSignature;
         _previewJobs.Clear();
         if (Profile != null)
-            _previewJobs.AddRange(LobbyHighJobPreview.GetHighPriorityJobs(Profile, _prototypeManager));
+            _previewJobs.AddRange(LobbyHighJobPreview.GetHighPriorityJobs(EventProfile()!, _prototypeManager)
+                .Where(entry => !EventAccess.IsLocked(entry.Job.ID))); // CMU14
 
         _previewJobSignature = LobbyHighJobPreview.GetSignature(_previewJobs);
         _previewJobsDirty = false;
@@ -673,16 +665,15 @@ public sealed partial class HumanoidProfileEditor
         SetCharacterHeight(feet.Length == 1 && inches.Length is 1 or 2 ? $"{feet}'{inches}" : string.Empty);
     }
 
-    private void SetWeight(int value)
-    {
-        Profile = Profile?.WithWeight(value);
-        SetDirty();
-    }
-
+    // CMU14 method: keep the Character Records build and visible body in sync.
     private void SetBuild(BuildType value)
     {
-        Profile = Profile?.WithBuild(value);
-        SetDirty();
+        if (Profile is null)
+            return;
+
+        Profile = Profile.WithBuild(value);
+        _markingsModel.Markings = Profile.Appearance.Markings;
+        ReloadPreview();
     }
 
     private void SetHideMetaInformation(bool value)
@@ -735,20 +726,18 @@ public sealed partial class HumanoidProfileEditor
         if (Profile is null)
             return;
 
-        var index = 0;
-        if (Profile.SquadPreference is { } preference)
-        {
-            var squads = new List<EntityPrototype>(_entManager.System<SquadSystem>().SquadPrototypes);
-            var squadProto = squads.FirstOrDefault(s => s.ID == preference.Id);
-            if (squadProto != null
-                && squadProto.TryComp(out SquadTeamComponent? team, _componentFactory)
-                && team.RoundStart
-                && team.Group == "GOVFOR")
-                index = squads.IndexOf(squadProto) + 1;
-        }
-
-        SquadPreferenceButton.SelectId(index);
+        // cmu edit start: entries are the platoon squad slots; a preference for either side's squad selects it
+        var slot = CMUPlatoonSquads.GetSlot(Profile.SquadPreference?.Id);
+        SquadPreferenceButton.SelectId(slot >= 0 && slot < CMUPlatoonSquads.Govfor.Length ? slot + 1 : 0);
+        // cmu edit end
     }
+
+    // cmu edit start
+    private string CMUSquadName(string squadId)
+    {
+        return _prototypeManager.TryIndex<EntityPrototype>(squadId, out var proto) ? proto.Name : squadId;
+    }
+    // cmu edit end
 
     private void UpdateNamedItems()
     {
@@ -788,7 +777,7 @@ public sealed partial class HumanoidProfileEditor
         HeightInchesEdit.Text = heightParts.Length == 2 ? heightParts[1] : string.Empty;
         _loadingHeightControls = false;
 
-        WeightEdit.Text = (Profile?.Weight ?? 160).ToString();
+        // CMU14: legacy profile weight is retained only for stored profiles.
         FullDescriptionEdit.TextRope = new Rope.Leaf(Profile?.FullDescription ?? string.Empty);
         MedicalRecordEdit.TextRope = new Rope.Leaf(Profile?.MedicalRecord ?? string.Empty);
         CriminalRecordEdit.TextRope = new Rope.Leaf(Profile?.CriminalRecord ?? string.Empty);
@@ -961,16 +950,82 @@ public sealed partial class HumanoidProfileEditor
             selector.UnlockRequirements();
         }
 
+        // CMU14 Synthetic Character Preferences Begin
+        var generationRow = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            Margin = new Thickness(3f, 3f, 3f, 0f),
+            Visible = Profile?.Synthetic == true,
+        };
+        generationRow.AddChild(new Label
+        {
+            Text = Loc.GetString("cmu-profile-editor-synthetic-generation-label"),
+        });
+        generationRow.AddChild(new Control { HorizontalExpand = true });
+
+        var generationSelector = new OptionButton { MinWidth = 140 };
+        for (var generation = HumanoidCharacterProfile.MinSyntheticGeneration;
+             generation <= HumanoidCharacterProfile.MaxSyntheticGeneration;
+             generation++)
+        {
+            generationSelector.AddItem(
+                Loc.GetString($"cmu-profile-editor-synthetic-generation-{generation}"),
+                generation - HumanoidCharacterProfile.MinSyntheticGeneration);
+        }
+
+        generationSelector.SelectId((Profile?.SyntheticGeneration ?? HumanoidCharacterProfile.MinSyntheticGeneration)
+            - HumanoidCharacterProfile.MinSyntheticGeneration);
+        generationRow.AddChild(generationSelector);
+
+        var modelSuffixRow = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            Margin = new Thickness(3f, 3f, 3f, 0f),
+            Visible = Profile?.Synthetic == true,
+        };
+        modelSuffixRow.AddChild(new Label
+        {
+            Text = Loc.GetString("cmu-profile-editor-synthetic-model-suffix-label"),
+        });
+        modelSuffixRow.AddChild(new Control { HorizontalExpand = true });
+
+        var modelSuffixEdit = new LineEdit
+        {
+            MinSize = new Vector2(180, 0),
+            Text = Profile?.SyntheticModelSuffix ?? string.Empty,
+            IsValid = text => text.Length <= HumanoidCharacterProfile.SyntheticModelSuffixMaxLength,
+        };
+        modelSuffixRow.AddChild(modelSuffixEdit);
+
         selector.OnSelected += preference =>
         {
             Profile = Profile?.WithSynthetic(preference == 0);
+            generationRow.Visible = preference == 0;
+            modelSuffixRow.Visible = preference == 0;
             CMUUpdateSyntheticNameFields();
             CMURecomposeName();
             SetDirty();
             UpdateSaveButton();
             RefreshJobs();
         };
+        generationSelector.OnItemSelected += args =>
+        {
+            generationSelector.SelectId(args.Id);
+            Profile = Profile?.WithSyntheticGeneration(args.Id + HumanoidCharacterProfile.MinSyntheticGeneration);
+            SetDirty();
+            UpdateSaveButton();
+        };
+        modelSuffixEdit.OnTextChanged += args =>
+        {
+            Profile = Profile?.WithSyntheticModelSuffix(args.Text);
+            SetDirty();
+            UpdateSaveButton();
+        };
+
         SyntheticContainer.AddChild(selector);
+        SyntheticContainer.AddChild(generationRow);
+        SyntheticContainer.AddChild(modelSuffixRow);
+        // CMU14 End
     }
 
     public void RefreshAllegiances()
@@ -1111,6 +1166,9 @@ public sealed partial class HumanoidProfileEditor
 
     private static string GetThreatDisplayName(ThreatPrototype threat)
     {
+        if (threat.Name is { } name) // CMU14: use an authored threat name when available.
+            return Loc.GetString(name);
+
         var id = threat.ID;
         var suffix = string.Empty;
         if (id.EndsWith("OnMarker", StringComparison.OrdinalIgnoreCase))

@@ -1,0 +1,210 @@
+using System;
+using Content.Server.CMU14.NuclearWar;
+using Content.Server.CMU14.Round;
+using Content.Shared.CMU14.NuclearWar;
+using Content.Shared.CMU14.RoundStatistics;
+using NUnit.Framework;
+
+namespace Content.CMU.Tests.NuclearWar;
+
+[TestFixture]
+public sealed class NuclearWarTest
+{
+    [Test]
+    public void EliminationWaitsForSpawnAndAppliesDuringFinalDefense()
+    {
+        var rule = new CMUNuclearWarRuleComponent();
+        Assert.That(rule.CheckElimination(true, false), Is.Null);
+        Assert.That(rule.CheckElimination(true, true), Is.Null);
+        Assert.That(rule.CheckElimination(true, false), Is.EqualTo(CMURoundStatisticsWinner.Govfor));
+        Assert.That(rule.CheckElimination(false, false), Is.EqualTo(CMURoundStatisticsWinner.Draw));
+        rule.Deadline = TimeSpan.FromMinutes(10);
+        Assert.That(rule.CheckElimination(true, false), Is.EqualTo(CMURoundStatisticsWinner.Govfor));
+        Assert.That(rule.CheckElimination(false, true), Is.Null);
+        Assert.That(rule.TryReverse(TimeSpan.FromMinutes(1), 0), Is.True);
+        Assert.That(rule.CheckElimination(false, true), Is.EqualTo(CMURoundStatisticsWinner.Xeno));
+    }
+
+    [Test]
+    public void ScansFollowRoundClockWithoutDuplicateReports()
+    {
+        var cycle = new NuclearHiveCycle();
+        Assert.That(cycle.ScanDue(TimeSpan.FromSeconds(899)), Is.False);
+        Assert.That(cycle.ScanDue(TimeSpan.FromMinutes(15)), Is.True);
+        Assert.That(cycle.ScanDue(TimeSpan.FromMinutes(15)), Is.False);
+        Assert.That(cycle.ScanDue(TimeSpan.FromMinutes(30)), Is.True);
+        Assert.That(cycle.ScanDue(TimeSpan.FromMinutes(61)), Is.True);
+        Assert.That(cycle.ScanDue(TimeSpan.FromMinutes(62)), Is.False);
+    }
+
+    [Test]
+    public void CollapseHasInitialGraceAndRestorationResetsDeadline()
+    {
+        var cycle = new NuclearHiveCycle();
+        cycle.Tick(TimeSpan.Zero, 0, 0, 1, 0);
+        cycle.Tick(TimeSpan.FromSeconds(299), 0, 0, 1, 0);
+        Assert.That(cycle.CollapseAt, Is.Null);
+        cycle.Tick(TimeSpan.FromMinutes(5), 0, 0, 1, 0);
+        Assert.That(cycle.SecondsLeft(TimeSpan.FromMinutes(5)), Is.EqualTo(300));
+        cycle.Tick(TimeSpan.FromSeconds(599), 1, 0, 1, 0);
+        Assert.That(cycle.CollapseAt, Is.Null);
+        cycle.Tick(TimeSpan.FromMinutes(10), 0, 0, 1, 0);
+        cycle.Tick(TimeSpan.FromSeconds(899), 0, 0, 1, 0);
+        Assert.That(cycle.SecondsLeft(TimeSpan.FromSeconds(899)), Is.EqualTo(1));
+        Assert.That(cycle.CollapseAt, Is.EqualTo(TimeSpan.FromMinutes(15)));
+    }
+
+    [TestCase(0, 30, 10, 0)]
+    [TestCase(3, 0, 10, 0)]
+    [TestCase(1, 15, 5, 1.05)]
+    [TestCase(1, 30, 10, 2.1)]
+    [TestCase(3, 30, 10, 3.627272727)]
+    [TestCase(1, 30, 15, 1.707317073)]
+    [TestCase(1, 30, 30, 1.47)]
+    public void ProductionFollowsPopulationRatioAndStructureCount(int structures, int humans, int xenos, double expected)
+    {
+        Assert.That(NuclearHiveCycle.PointsPerMinute(structures, humans, xenos), Is.EqualTo(expected).Within(0.000001));
+    }
+
+    [Test]
+    public void LarvaProductionPausesAndDoesNotBankPointsPastReserveLimit()
+    {
+        var cycle = new NuclearHiveCycle();
+        cycle.Tick(TimeSpan.Zero, 3, 100, 10, 5);
+        Assert.That(cycle.Tick(TimeSpan.FromMinutes(10), 3, 100, 10, 5), Is.Zero);
+        Assert.That(cycle.Tick(TimeSpan.FromMinutes(10), 3, 100, 10, 4), Is.Zero);
+        Assert.That(cycle.Tick(TimeSpan.FromMinutes(11), 3, 100, 10, 4), Is.EqualTo(1));
+        Assert.That(cycle.Tick(TimeSpan.FromMinutes(12), 3, 100, 10, 5), Is.Zero);
+        Assert.That(cycle.Tick(TimeSpan.FromMinutes(12) + TimeSpan.FromSeconds(1), 3, 100, 10, 3), Is.Zero);
+    }
+
+    [Test]
+    public void DisruptionCanOnlyReverseTheCurrentUnexpiredCountdownOnce()
+    {
+        var rule = new CMUNuclearWarRuleComponent { Deadline = TimeSpan.FromSeconds(600) };
+        Assert.That(rule.TryReverse(TimeSpan.FromSeconds(599), 0), Is.True);
+        Assert.That(rule.Deadline, Is.Null);
+        Assert.That(rule.TryReverse(TimeSpan.FromSeconds(599), 0), Is.False);
+        rule.Deadline = TimeSpan.FromSeconds(1200);
+        Assert.That(rule.TryReverse(TimeSpan.FromSeconds(601), 0), Is.False);
+        Assert.That(rule.TryReverse(TimeSpan.FromSeconds(1200), 1), Is.False);
+        Assert.That(rule.Deadline, Is.EqualTo(TimeSpan.FromSeconds(1200)));
+    }
+
+    private static CMUNuclearPrinterComponent RepairedPrinter()
+    {
+        var printer = new CMUNuclearPrinterComponent();
+        foreach (var quality in new[] { "Welding", "Screwing", "Anchoring" })
+        {
+            Assert.That(printer.Broken, Is.True);
+            Assert.That(printer.RequiredTool.Id, Is.EqualTo(quality));
+            var revision = printer.Revision;
+            Assert.That(printer.CompleteRepairStep(revision), Is.True);
+            Assert.That(printer.CompleteRepairStep(revision), Is.False);
+        }
+        Assert.That(printer.Broken, Is.False);
+        return printer;
+    }
+
+    [Test]
+    public void StagesRequireSeparateStartsAndCannotCompleteTwice()
+    {
+        var printer = RepairedPrinter();
+        var now = TimeSpan.Zero;
+        for (var stage = 1; stage <= NuclearRules.Stages; stage++)
+        {
+            printer.StageEnd = now + TimeSpan.FromSeconds(NuclearRules.StageSeconds);
+            now += TimeSpan.FromSeconds(90);
+            Assert.That(printer.CompleteStageAndGetReward(now - TimeSpan.FromMilliseconds(1)), Is.Zero);
+            Assert.That(printer.CompleteStageAndGetReward(now), Is.EqualTo(stage == 5 ? 2000 : 1000));
+            Assert.That(printer.CompleteStageAndGetReward(now + TimeSpan.FromMinutes(5)), Is.Zero);
+            Assert.That(printer.Completed, Is.EqualTo(stage));
+        }
+        Assert.That(now.TotalSeconds, Is.EqualTo(450));
+        Assert.That(NuclearRules.FinalSeconds, Is.EqualTo(600));
+    }
+
+    [Test]
+    public void InterruptionPreservesCheckpointsAndInvalidatesPendingInteractions()
+    {
+        var printer = RepairedPrinter();
+        printer.Completed = 3;
+        printer.StageEnd = TimeSpan.FromSeconds(90);
+        var revision = printer.Revision;
+        Assert.That(printer.Progress(TimeSpan.FromSeconds(45)), Is.EqualTo(0.7f).Within(0.001f));
+        printer.Interrupt();
+        Assert.That(printer.Progress(TimeSpan.FromSeconds(45)), Is.EqualTo(0.6f).Within(0.001f));
+        Assert.That(printer.Broken, Is.True);
+        Assert.That(printer.RequiredTool.Id, Is.EqualTo("Welding"));
+        Assert.That(printer.Revision, Is.Not.EqualTo(revision));
+        Assert.That(printer.CompleteStageAndGetReward(TimeSpan.FromSeconds(100)), Is.Zero);
+        Assert.That(printer.Completed, Is.EqualTo(3));
+        Assert.That(AuRoundSystem.IsPostRoundstartThreatVotePreset(NuclearRules.Preset), Is.True);
+    }
+
+    [Test]
+    public void ThreePrintersPayOnceEvenAfterDiskLoss()
+    {
+        var total = 0;
+        for (var i = 0; i < 3; i++)
+        {
+            var printer = RepairedPrinter();
+            for (var stage = 1; stage <= NuclearRules.Stages; stage++)
+            {
+                var end = TimeSpan.FromSeconds(stage * NuclearRules.StageSeconds);
+                printer.StageEnd = end;
+                total += printer.CompleteStageAndGetReward(end);
+            }
+            printer.Printed = true;
+            printer.Disk = null;
+            Assert.That(printer.CompleteStageAndGetReward(TimeSpan.FromHours(1)), Is.Zero);
+        }
+        Assert.That(total, Is.EqualTo(18000));
+    }
+
+    [Test]
+    public void PowerLossDropsOnlyTheRunningSegment()
+    {
+        var printer = RepairedPrinter();
+        printer.StageEnd = TimeSpan.FromSeconds(NuclearRules.StageSeconds);
+        printer.CompleteStageAndGetReward(TimeSpan.FromSeconds(NuclearRules.StageSeconds));
+        printer.StageEnd = TimeSpan.FromSeconds(NuclearRules.StageSeconds * 2);
+        var revision = printer.Revision;
+
+        Assert.That(printer.AbortStage(), Is.True);
+        Assert.That(printer.StageEnd, Is.Null);
+        Assert.That(printer.Completed, Is.EqualTo(1));
+        Assert.That(printer.Broken, Is.False);
+        Assert.That(printer.Revision, Is.EqualTo(revision + 1));
+        Assert.That(printer.AbortStage(), Is.False);
+    }
+
+    [Test]
+    public void AdminStageCountsKeepStagesInRangeAndPayOnTheNewLastStage()
+    {
+        var printer = new CMUNuclearPrinterComponent { Channel = "Red" };
+        printer.SetTotal(4);
+        Assert.That(printer.Total, Is.EqualTo(4));
+        for (var stage = 1; stage <= 4; stage++)
+        {
+            var end = TimeSpan.FromSeconds(stage * NuclearRules.StageSeconds);
+            printer.StageEnd = end;
+            Assert.That(printer.CompleteStageAndGetReward(end), Is.EqualTo(stage == 4 ? 2000 : 1000));
+        }
+
+        Assert.That(printer.Progress(TimeSpan.Zero), Is.EqualTo(1f));
+
+        // Shrinking below the stages done drops the extra ones and stops a stage that has nothing left to run.
+        printer.SetTotal(6);
+        printer.StageEnd = TimeSpan.FromHours(1);
+        printer.SetTotal(3);
+        Assert.That(printer.Completed, Is.EqualTo(3));
+        Assert.That(printer.StageEnd, Is.Null);
+
+        printer.SetTotal(0);
+        Assert.That(printer.Total, Is.EqualTo(1));
+        printer.SetTotal(NuclearRules.MaxStages + 5);
+        Assert.That(printer.Total, Is.EqualTo(NuclearRules.MaxStages));
+        Assert.That(printer.Progress(TimeSpan.Zero), Is.EqualTo(1f / NuclearRules.MaxStages));
+    }
+}

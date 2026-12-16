@@ -24,6 +24,7 @@
   name: 加固窗户
   description: 一扇玻璃窗，墙框内嵌有特殊的杆状矩阵。它看起来相当坚固。可能需要重重击打几下才能将其打碎。
   components:
+  - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
     sprite: _RMC14/Structures/Windows/corsat_rwindow.rsi
     state: padded_rwindow0

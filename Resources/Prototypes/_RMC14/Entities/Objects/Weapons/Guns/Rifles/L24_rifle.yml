@@ -4,6 +4,9 @@
   name: L23突击步枪
   description: 皇家海军陆战队突击队的脉冲式8.8×51毫米无壳突击步枪，每一名皇家海军陆战队突击队员的私人挚友。具备半自动和点射射击模式，并配有内置30毫米榴弹发射器，可备用携带两枚榴弹，另有一枚已上膛。
   components:
+  # cmu edit start: built-in ammo counter
+  - type: CMUAmmoCounter
+  # cmu edit end
   - type: Sprite
     sprite: CMU14/Weapons/Guns/RMC/L23.rsi
     layers:

@@ -1,0 +1,482 @@
+using System.Linq;
+using Content.Server._RMC14.Rules;
+using Content.Shared._RMC14.Bioscan;
+using Content.Shared._RMC14.Rules;
+using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared._RMC14.Xenonids.ManageHive.Boons;
+using Content.Shared._RMC14.Xenonids.Parasite;
+using Content.Server.CMU14.RoundStatistics;
+using Content.Server.CMU14.Threats.Rules;
+using Content.Server.Explosion.EntitySystems;
+using Content.Server.GameTicking;
+using Content.Server.GameTicking.Rules;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared.CMU14.NuclearWar;
+using Content.Shared.CMU14.RoundStatistics;
+using Content.Shared.DoAfter;
+using Content.Shared.GameTicking;
+using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
+using Content.Shared.NPC.Components;
+using Content.Shared.Popups;
+using Content.Shared.Tools.Systems;
+using Robust.Server.Audio;
+using Robust.Shared.Audio;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Player;
+using Robust.Shared.Random;
+
+namespace Content.Server.CMU14.NuclearWar;
+
+public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleComponent>
+{
+    [Dependency] private Content.Server._RMC14.Requisitions.RequisitionsSystem _requisitions = default!;
+    [Dependency] private SharedDoAfterSystem _work = default!;
+    [Dependency] private SharedToolSystem _tools = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private CMURoundStatisticsSystem _stats = default!;
+    [Dependency] private ThreatRuleHelper _threat = default!;
+    [Dependency] private CMDistressSignalRuleSystem _distress = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private BioscanSystem _bioscan = default!;
+    [Dependency] private RMCPlanetSystem _planet = default!;
+    [Dependency] private ExplosionSystem _explosion = default!;
+    /// <summary>Game maps whose surface grid hosts the war; markers on it pick the sites.</summary>
+    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "HybrisaProsperaSmall", "FortMcNeilNuclear"];
+    private EntityUid? _surface;
+    private string? _surfaceMap;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<PostGameMapLoad>(OnMap);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
+        {
+            _surface = null;
+            _surfaceMap = null;
+        });
+        SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractHandEvent>(OnPrinter);
+        SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractUsingEvent>(OnRepair);
+        SubscribeLocalEvent<CMUNuclearPrinterComponent, NuclearWorkEvent>(OnWork);
+        SubscribeLocalEvent<CMUNuclearTargetComponent, InteractUsingEvent>(OnInsert);
+        SubscribeLocalEvent<CMUNuclearTargetComponent, InteractHandEvent>(OnActivate);
+        SubscribeLocalEvent<CMUNuclearTargetComponent, NuclearWorkEvent>(OnDisrupt);
+        InitializeUi();
+        InitializeHijack();
+        InitializePower();
+        InitializeEconomy();
+        InitializeBuildings();
+    }
+
+    private void OnMap(PostGameMapLoad ev)
+    {
+        if (!SurfaceMaps.Contains(ev.GameMap.ID))
+            return;
+
+        _surfaceMap = ev.GameMap.ID;
+        _surface = ev.Grids.Where(grid => HasComp<MapGridComponent>(grid))
+            .OrderByDescending(grid => Comp<MapGridComponent>(grid).LocalAABB.Size.LengthSquared())
+            .Select(grid => (EntityUid?) grid).FirstOrDefault();
+    }
+
+    private CMUNuclearWarRuleComponent? Active() => Active(out _);
+
+    private CMUNuclearWarRuleComponent? Active(out EntityUid id)
+    {
+        var query = QueryActiveRules();
+        if (GameTicker.RunLevel == GameRunLevel.InRound && query.MoveNext(out id, out _, out var rule, out _) &&
+            !rule.Finished)
+            return rule;
+
+        id = default;
+        return null;
+    }
+
+    private bool Setup(CMUNuclearWarRuleComponent rule, EntityUid grid)
+    {
+        if (ChooseSites(grid) is not { } chosen)
+            return false;
+
+        var (sites, bomb) = chosen;
+        rule.Target = Spawn("CMUNuclearTarget", bomb);
+        var channels = NuclearRules.Channels;
+        for (var i = 0; i < channels.Length; i++)
+        {
+            rule.Printers.Add(Spawn("CMUNuclearPrinter" + channels[i], sites[i]));
+        }
+        SetupEconomy(rule, grid);
+        ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-start"));
+        return true;
+    }
+
+    /// <summary>Anyone but a xeno may work the bomb's controls.</summary>
+    private bool BombUser(EntityUid uid) => !HasComp<XenoComponent>(uid);
+
+    private bool Marine(EntityUid uid) =>
+        !HasComp<XenoComponent>(uid) && TryComp(uid, out NpcFactionMemberComponent? faction) &&
+        ThreatRuleHelper.HasFaction(faction, "govfor");
+
+    private void OnRepair(Entity<CMUNuclearPrinterComponent> ent, ref InteractUsingEvent args)
+    {
+        var printer = ent.Comp;
+        if (args.Handled || !printer.Broken || Objective() is not { Deadline: null } rule ||
+            !rule.Printers.Contains(ent.Owner))
+            return;
+
+        args.Handled = true;
+        var quality = printer.RequiredTool;
+        if (!_tools.HasQuality(args.Used, quality))
+        {
+            _popup.PopupEntity(Loc.GetString(printer.RepairHint), ent, args.User);
+            return;
+        }
+
+        _tools.UseTool(args.Used, args.User, ent.Owner, 10f, quality,
+            new NuclearWorkEvent { Revision = printer.Revision },
+            fuel: quality.Id == "Welding" ? 1f : 0f, duplicateCondition: DuplicateConditions.All);
+    }
+
+    private void OnPrinter(Entity<CMUNuclearPrinterComponent> ent, ref InteractHandEvent args)
+    {
+        if (args.Handled || Objective() is not { Deadline: null } rule || !rule.Printers.Contains(ent.Owner))
+            return;
+
+        args.Handled = true;
+        var printer = ent.Comp;
+        if (!HasComp<XenoComponent>(args.User))
+        {
+            _ui.OpenUi(ent.Owner, CMUNuclearUi.Printer, args.User);
+            UpdatePrinterUi(ent, rule);
+            return;
+        }
+
+        if (printer.Broken || printer.StageEnd == null)
+            return;
+
+        StartPrinterWork(ent, args.User, 8);
+    }
+
+    private void StartPrinterWork(Entity<CMUNuclearPrinterComponent> ent, EntityUid user, int seconds)
+    {
+        var printer = ent.Comp;
+        var xeno = HasComp<XenoComponent>(user);
+        var work = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(seconds),
+            new NuclearWorkEvent { Revision = printer.Revision }, ent.Owner, ent.Owner)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = !xeno,
+            BlockDuplicate = true,
+        };
+        _work.TryStartDoAfter(work);
+    }
+
+    private void OnWork(Entity<CMUNuclearPrinterComponent> ent, ref NuclearWorkEvent args)
+    {
+        var printer = ent.Comp;
+        if (args.Cancelled || args.Handled || args.Revision != printer.Revision ||
+            Objective() is not { Deadline: null } rule || !rule.Printers.Contains(ent.Owner))
+            return;
+
+        if (args.Used is { } tool)
+        {
+            if (!printer.Broken || !_tools.HasQuality(tool, printer.RequiredTool) ||
+                !printer.CompleteRepairStep(args.Revision))
+                return;
+
+            args.Handled = true;
+            var hint = printer.Broken ? printer.RepairHint : "cmu-nw-repaired";
+            _popup.PopupEntity(Loc.GetString(hint), ent, args.User);
+            UpdatePrinterUi(ent, rule);
+            return;
+        }
+
+        if (HasComp<XenoComponent>(args.User) && printer.StageEnd != null)
+        {
+            printer.Interrupt();
+            args.Handled = true;
+            _popup.PopupEntity(Status(printer), ent, ProgressViewers(ent.Owner), true);
+            UpdatePrinterUi(ent, rule);
+            return;
+        }
+        else if (Marine(args.User) && !_power.IsPowered(ent.Owner))
+        {
+            _popup.PopupEntity(Loc.GetString("cmu-nw-need-power"), ent, args.User);
+            return;
+        }
+        else if (printer.Broken || !Marine(args.User) || printer.StageEnd != null || printer.Submitted || Exists(printer.Disk))
+            return;
+        else if (printer.Completed < printer.Total)
+            printer.StageEnd = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.StageSeconds);
+        else
+        {
+            printer.Disk = Spawn("CMUNuclearDisk" + printer.Channel, Transform(ent).Coordinates);
+            printer.Printed = true;
+        }
+
+        args.Handled = true;
+        printer.Revision++;
+        _popup.PopupEntity(Status(printer), ent, ProgressViewers(ent.Owner), true);
+        UpdatePrinterUi(ent, rule);
+    }
+
+    private void OnInsert(Entity<CMUNuclearTargetComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !BombUser(args.User) || Objective() is not { Deadline: null } rule || rule.Target != ent.Owner)
+            return;
+
+        var slot = DiskSlotOf(args.Used);
+        if (slot < 0 || slot >= rule.Printers.Count || Comp<CMUNuclearPrinterComponent>(rule.Printers[slot]).Submitted)
+            return;
+
+        args.Handled = true;
+        InsertDisk(ent, rule, slot, args.Used);
+    }
+
+    private void OnActivate(Entity<CMUNuclearTargetComponent> ent, ref InteractHandEvent args)
+    {
+        if (args.Handled || Objective() is not { } rule || rule.Target != ent.Owner)
+            return;
+
+        // During the countdown the hive defuses, while everyone else can still watch the locked panel.
+        if (rule.Deadline != null && IsHiveFighter(args.User))
+        {
+            args.Handled = true;
+            _work.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User,
+                TimeSpan.FromSeconds(NuclearRules.DisruptSeconds),
+                new NuclearWorkEvent { Revision = rule.FinalRevision }, ent.Owner, ent.Owner)
+            {
+                BreakOnMove = true,
+                BreakOnDamage = true,
+                BlockDuplicate = true,
+                NeedHand = false,
+            });
+            return;
+        }
+
+        if (!BombUser(args.User))
+            return;
+
+        args.Handled = true;
+        _ui.OpenUi(ent.Owner, CMUNuclearUi.Bomb, args.User);
+        UpdateBombUi(ent, rule);
+    }
+
+    private void OnDisrupt(Entity<CMUNuclearTargetComponent> ent, ref NuclearWorkEvent args)
+    {
+        if (args.Cancelled || args.Handled || Objective() is not { } rule || rule.Target != ent.Owner ||
+            !IsHiveFighter(args.User) || !rule.TryReverse(Timing.CurTime, args.Revision))
+            return;
+
+        // Like TGMC, defusing only stops the timer. Disks, bolts and safety stay as they were.
+        args.Handled = true;
+        UpdateBombUi(ent, rule);
+        rule.NextUpdate = Timing.CurTime;
+        RaiseNetworkEvent(new NuclearStatusEvent([], 0, false));
+        ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-reversed"));
+    }
+
+    private Filter ProgressViewers(EntityUid? source = null)
+    {
+        var viewers = source is { } uid ? Filter.Pvs(uid) : Filter.Broadcast();
+        return viewers.RemoveWhereAttachedEntity(actor => HasComp<XenoComponent>(actor));
+    }
+
+    private string Status(CMUNuclearPrinterComponent printer, bool powered = true)
+    {
+        var key = printer.Submitted ? "submitted" : Exists(printer.Disk) ? "issued" :
+            !powered ? "no-power" :
+            printer.Printed ? "replace" :
+            printer.Completed >= printer.Total ? "print" : "ready";
+        var state = printer.StageEnd is { } end
+            ? (end - Timing.CurTime).ToString(@"mm\:ss")
+            : Loc.GetString(printer.Broken ? printer.RepairHint : "cmu-nw-" + key);
+        return Loc.GetString("cmu-nw-row", ("color", Loc.GetString("cmu-nw-" + printer.Channel)),
+            ("done", printer.Completed), ("total", printer.Total), ("state", state));
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        if (Active(out var id) is not { } rule || Timing.CurTime < rule.NextUpdate)
+            return;
+
+        rule.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds(1);
+        if (rule.Target == null)
+        {
+            if (_surface is not { } grid || !Exists(grid) || !Setup(rule, grid))
+            {
+                Log.Error($"Nuclear War needs a surface grid with sites on one of: {string.Join(", ", SurfaceMaps)}.");
+                Finish(rule, CMURoundStatisticsWinner.Draw, "cmu-nw-map-error");
+                return;
+            }
+        }
+
+        var duration = GameTicker.RoundDuration();
+        CheckPopulation(rule);
+        if (rule.Finished)
+            return;
+
+        UpdateEconomy(rule);
+        UpdateBuildings();
+
+        if (rule.Cycle.ScanDue(duration))
+        {
+            // Attach only for this scan so the stock adaptive scheduler cannot run between scans.
+            var scan = EnsureComp<BioscanComponent>(id);
+            _bioscan.TryBioscanARES((id, scan), true);
+            _bioscan.TryBioscanQueenMother((id, scan), true);
+            RemComp<BioscanComponent>(id);
+        }
+
+        if (rule.Hijacked)
+            return;
+
+        var collapse = rule.Cycle.SecondsLeft(Timing.CurTime);
+        if (rule.Deadline is { } deadline)
+        {
+            var left = (int) Math.Ceiling((deadline - Timing.CurTime).TotalSeconds);
+            if (left > 0)
+                RaiseNetworkEvent(new NuclearStatusEvent([], left, false) { CollapseSeconds = collapse });
+            else
+            {
+                RaiseNetworkEvent(new NuclearStatusEvent([], 0, true));
+                _audio.PlayGlobal(new SoundPathSpecifier("/Audio/CMU14/RoundEnd/nuclear_detonation2.ogg"), Filter.Broadcast(), true);
+                Detonate(rule);
+                Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
+            }
+            return;
+        }
+
+        if (collapse > 0)
+            RaiseNetworkEvent(new NuclearStatusEvent([], 0, false) { CollapseSeconds = collapse },
+                Filter.Broadcast().RemoveWhereAttachedEntity(actor => !HasComp<XenoComponent>(actor)));
+        var status = new NuclearStatusEvent(new string[rule.Printers.Count], 0, false) { CollapseSeconds = collapse };
+        for (var i = 0; i < rule.Printers.Count; i++)
+        {
+            var uid = rule.Printers[i];
+            var printer = Comp<CMUNuclearPrinterComponent>(uid);
+            GrantStageReward(uid, printer, printer.CompleteStageAndGetReward(Timing.CurTime));
+            if (printer.Disk is { } disk && (!Exists(disk) || Transform(disk).GridUid == null))
+            {
+                if (Exists(disk))
+                    QueueDel(disk);
+                printer.Disk = null;
+            }
+            status.Rows[i] = Status(printer, _power.IsPowered(uid));
+            var tint = Comp<CMUNuclearMarkerComponent>(uid).Tint;
+            status.PrintProgress[tint] = printer.Progress(Timing.CurTime);
+            status.PrintStages[tint] = printer.Total;
+            if (printer.StageEnd != null)
+                status.ActivePrinters.Add(tint);
+        }
+        RaiseNetworkEvent(status, ProgressViewers());
+        UpdateOpenUis(rule);
+    }
+
+    private void GrantStageReward(EntityUid uid, CMUNuclearPrinterComponent printer, int reward)
+    {
+        if (reward <= 0)
+            return;
+
+        // ChangeBudget only updates existing accounts. GetFunds creates one if needed.
+        _requisitions.GetFunds("govfor");
+        _requisitions.ChangeBudget(reward, "govfor");
+        var viewers = ProgressViewers(uid);
+        _audio.PlayEntity(new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg"), viewers, uid, true);
+        var message = Loc.GetString("cmu-nw-stage-reward", ("status", Status(printer)), ("amount", reward));
+        _popup.PopupEntity(message, uid, viewers, true);
+    }
+
+    private bool IsHiveFighter(EntityUid uid) =>
+        TryComp(uid, out XenoComponent? xeno) && xeno.Role.Id != "CMXenoLesserDrone" &&
+        _hive.IsMember(uid, _distress.TheHive) && !_threat.IsEvacuated(uid) &&
+        !(TryComp(uid, out XenoParasiteComponent? parasite) && parasite.InfectedVictim != null);
+
+    private void CheckPopulation(CMUNuclearWarRuleComponent rule)
+    {
+        var livingXenos = 0;
+        var livingMarine = false;
+        var activeHumans = 0;
+        var query = EntityQueryEnumerator<MobStateComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var mob, out var transform))
+        {
+            if (mob.CurrentState == MobState.Dead)
+                continue;
+            if (IsHiveFighter(uid))
+                livingXenos++;
+            else if (Marine(uid) && !_threat.IsEvacuated(uid) && !_threat.IsEliminated(uid, mob))
+            {
+                livingMarine = true;
+                if (HasComp<ActorComponent>(uid) && _planet.IsOnPlanetLevel(transform))
+                    activeHumans++;
+            }
+        }
+
+        var livingXeno = livingXenos > 0;
+        if (!rule.HadXenos && livingXeno)
+            ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-hive"));
+        if (rule.CheckElimination(livingMarine, livingXeno) is { } winner)
+        {
+            Finish(rule, winner, winner switch
+            {
+                CMURoundStatisticsWinner.Govfor => "cmu-nw-wipe",
+                CMURoundStatisticsWinner.Xeno => "cmu-nw-defeat",
+                _ => "cmu-nw-draw",
+            });
+            return;
+        }
+
+        // The hijack already destroyed every planet hive structure.
+        if (rule.Hijacked || !livingXeno || !TryComp(_distress.TheHive, out HiveComponent? hive))
+            return;
+
+        Entity<HiveComponent> main = (_distress.TheHive, hive);
+        // Silos count like TGMC's, alongside the core and pylons.
+        var structures = (_hive.HasHiveCore(main) ? 1 : 0) + HiveSilos(main.Owner);
+        var towers = EntityQueryEnumerator<HivePylonComponent>();
+        while (towers.MoveNext(out var tower, out _))
+        {
+            if (_hive.IsMember(tower, main.Owner))
+                structures++;
+        }
+
+        var collapsing = rule.Cycle.CollapseAt != null;
+        var gained = rule.Cycle.Tick(Timing.CurTime, structures, activeHumans, livingXenos, hive.BurrowedLarva);
+        if (gained > 0)
+            _hive.ChangeBurrowedLarva(main, gained);
+
+        if (!collapsing && rule.Cycle.CollapseAt != null)
+        {
+            _hive.ResetHiveCoreCooldown(main);
+            ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-collapse-start"));
+        }
+        else if (collapsing && rule.Cycle.CollapseAt == null)
+        {
+            ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-collapse-stop"));
+            RaiseNetworkEvent(new NuclearStatusEvent([], 0, false));
+        }
+        if (rule.Cycle.CollapseAt <= Timing.CurTime)
+            Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-collapse-win");
+    }
+
+    private void Detonate(CMUNuclearWarRuleComponent rule)
+    {
+        if (rule.Target is not { } bomb || !Exists(bomb))
+            return;
+
+        _explosion.QueueExplosion(_xforms.GetMapCoordinates(bomb), ExplosionSystem.DefaultExplosionPrototypeId,
+            NuclearRules.BlastIntensity, NuclearRules.BlastSlope, NuclearRules.BlastMaxTileIntensity, bomb);
+    }
+
+    private void Finish(CMUNuclearWarRuleComponent rule, CMURoundStatisticsWinner winner, string message)
+    {
+        rule.Finished = true;
+        _stats.RecordNuclearWar(winner, message);
+        GameTicker.EndRound(Loc.GetString(message));
+    }
+}

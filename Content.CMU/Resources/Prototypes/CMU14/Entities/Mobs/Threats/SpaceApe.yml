@@ -1,9 +1,9 @@
 - type: entity
   parent: CMMobSmallHostMonkey
   id: CMUMobApe
-  name: 猿
-  description: 一种能力强且危险的大型动物，热量需求高。
-  suffix: CMU
+  name: Ape
+  description: A capable and dangerous megafauna, high caloric needs.
+  suffix: CM14
   components:
   - type: DropshipHijacker
   - type: NightVision
@@ -21,8 +21,8 @@
         - MobLayer
   - type: GhostTakeoverAvailable
   - type: GhostRole
-    name: 猿
-    description: 哦哦啊啊
+    name: Ape
+    description: OO OO AH AH
     prob: 1.0
     raffle:
       settings: short
@@ -243,7 +243,7 @@
 - type: inventoryTemplate
   id: ape
   slots:
-  - name: 面具
+  - name: mask
     slotTexture: mask
     slotFlags: MASK
     uiWindowPos: 0,1
@@ -252,7 +252,7 @@
 - type: entity
   id: OrganApeStomach
   parent: OrganAnimalStomach
-  name: 胃
+  name: stomach
   categories: [ HideSpawnMenu ]
   components:
   - type: Metabolizer
@@ -261,7 +261,7 @@
 - type: entity
   id: OrganApeLiver
   parent: OrganAnimalLiver
-  name: 肝
+  name: liver
   categories: [ HideSpawnMenu ]
   components:
   - type: Metabolizer
@@ -270,7 +270,7 @@
 - type: entity
   id: OrganApeHeart
   parent: OrganAnimalHeart
-  name: 心脏
+  name: heart
   categories: [ HideSpawnMenu ]
   components:
   - type: Metabolizer

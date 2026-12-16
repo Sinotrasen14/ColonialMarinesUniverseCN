@@ -1,8 +1,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: CMGlassesSecurity
-  name: 安保平视显示眼镜
-  description: 配有UNMC在边境所能调集的最精良纳米技术的太阳镜。可显示任何你认定值得自己注视之人的信息。
+  name: security HUD-glasses
+  description: Sunglasses wired up with the best nano-tech the UNMC can muster out on the frontier. Displays information about any person you decree worthy of your gaze.
   components:
   - type: Item
     storedRotation: 0
@@ -30,8 +30,8 @@
 - type: entity
   parent: [ ClothingEyesBase , ShowMedicalIcons ]
   id: CMGlassesM42ScoutSight
-  name: M42侦察瞄准镜
-  description: 用于M96侦察步枪的头戴式夜视瞄准系统。可高亮显示周围环境影像。点击即可切换。
+  name: M42 scout sight
+  description: A headset and night vision sighting system for the M96 Scout Rifle. Allows highlighted imaging of surroundings. Click it to toggle.
   components:
   - type: Item
     storedRotation: 0
@@ -59,8 +59,8 @@
 - type: entity
   parent: CMGlassesM42ScoutSight
   id: RMCGlassesSPPCommandoNightVision
-  name: 9型突击队护目镜
-  description: UPP部队使用的头戴式耳机与夜视护目镜系统。可对周围环境进行高亮成像。
+  name: Type 9 commando goggles
+  description: A headset and night vision goggles system used by UPP forces. Allows highlighted imaging of surroundings.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/spp_nv.rsi
@@ -70,8 +70,8 @@
 - type: entity
   parent: ClothingEyesHudMedical
   id: RMCGlassesM4SPRBattleSight
-  name: M4RA 战斗瞄具
-  description: M4RA定制战斗步枪的耳机与夜视瞄准系统。可高亮显示周围环境影像，并可查看其他陆战队员作战服传感器的生命状态读数。点击以切换。
+  name: M4RA Battle Sight
+  description: A headset and night vision sighting system for the M4RA Custom Battle Rifle. Allows highlighted imaging of surroundings, as well as the ability to view the suit sensor health status readouts of other marines. Click it to toggle.
   components:
   - type: Item
     storedRotation: 0
@@ -97,12 +97,12 @@
           False: { state: icon }
 
 - type: entity
-  parent:
+  parent: 
   - ClothingEyesBase
   - ShowMedicalIcons
   id: RMCGlassesSmartGunSight
-  name: M56B 头戴式瞄准具 # TODO RMC14 meson tile vision see description below
-  description: M56B智能枪的头戴式耳机和护目镜系统。点击它即可切换。 # TODO RMC14 Has a low-res short-range imager, allowing for view of terrain.
+  name: M56B head mounted sight # TODO RMC14 meson tile vision see description below
+  description: A headset and goggles system for the M56B Smart Gun. Click it to toggle. # TODO RMC14 Has a low-res short-range imager, allowing for view of terrain.
   components:
   - type: Item
     storedRotation: 0
@@ -137,8 +137,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCGlassesExperimentalMeson
-  name: 实验型介子护目镜
-  description: 标准配发介子护目镜的改进实验版本。由于复杂度增加，只有合成人才能佩戴。可提供完整夜视能力以及介子辅助观察周围环境。点击以切换。
+  name: experimental meson goggles
+  description: An improved but experimental version of the standard issue meson goggles. Due to increased complexity these can only be worn by synthetics. Allows for full night vision and meson-assisted viewing of surroundings. Click it to toggle.
   components:
   - type: Item
     storedRotation: 0
@@ -168,8 +168,8 @@
 - type: entity
   parent: [ClothingEyesHudMedical, BaseToggleClothing]
   id: RMCGlassesMedicalHUDGlasses
-  name: 健康伴侣平视显示器
-  description: 一种平视显示器，可扫描视野中的人形生物，并提供其健康状况的准确数据。
+  name: HealthMate HUD
+  description: A heads-up display that scans the humanoids in view and provides accurate data about their health status.
   components:
   - type: Item
     storedRotation: 0
@@ -217,8 +217,8 @@
 - type: entity
   parent: [ClothingEyesHudMedical, BaseToggleClothing]
   id: RMCGlassesHUDSecurity
-  name: 巡逻助手HUD
-  description: 一种平视显示器，可扫描视野中的人类，并提供有关其身份状态和安全记录的准确数据。
+  name: PatrolMate HUD
+  description: A heads-up display that scans the humans in view and provides accurate data about their ID status and security records.
   components:
   - type: Item
     storedRotation: 0
@@ -253,8 +253,8 @@
 - type: entity
   parent: [ClothingEyesBase, BaseToggleClothing]
   id: RMCGlassesReagentHUDGlasses
-  name: 试剂扫描仪HUD护目镜
-  description: 这副护目镜大概对某个没端着步枪、还主动想缩短自己战斗寿命的人有点用。
+  name: reagent scanner HUD goggles
+  description: These goggles are probably of use to someone who isn't holding a rifle and actively seeking to lower their combat life expectancy.
   components:
   - type: Item
     storedRotation: 0
@@ -295,9 +295,10 @@
 
 - type: entity
   parent: ClothingEyesBase
-  id: RMCGlassesMarineRpg # TODO make this actually prescription
-  name: "海军陆战队 RPG 眼镜"
-  description: "军方称它为“制式处方眼镜”，而你更愿意叫它“恋爱绝缘眼镜”。"
+  # CMU14: was "TODO make this actually prescription"
+  id: RMCGlassesMarineRpg
+  name: marine RPG glasses
+  description: The Corps may call them Regulation Prescription Glasses but you know them as Rut Prevention Glasses.
   components:
   - type: Item
     storedRotation: 0
@@ -308,6 +309,8 @@
     slots:
     - MASK
     - EYES
+  - type: VisionCorrection # CMU14
+    visionBonus: -4
   - type: Tag
     tags:
     - RMCPrescriptionGlasses
@@ -318,7 +321,7 @@
 - type: entity
   parent: RMCGlassesMarineRpg
   id: RMCGlassesMarineRpgOld
-  name: 旧式海军陆战队RPG眼镜
+  name: old marine RPG glasses
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/old_rpg_glasses.rsi
@@ -328,8 +331,8 @@
 - type: entity
   parent: [ClothingEyesBase, RMCHelmetGarbToggleableBase]
   id: RMCGogglesBallistic
-  name: 海军陆战队防弹护目镜
-  description: 海军陆战队标准配发护目镜。虽然通常安装在 M10 制式头盔顶部，但它们也能防止昆虫、灰尘及其他异物进入眼睛。
+  name: marine ballistic goggles
+  description: Standard issue USCM goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes.
   components:
   - type: Item
     storedRotation: 0
@@ -357,8 +360,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesBallisticBlack # TODO prescription variant
-  name: 黑色海军陆战队防弹护目镜
-  description: 美国殖民地海军陆战队标准配发护目镜。虽然通常安装在M10型头盔顶部，但也能防止昆虫、灰尘及其他异物进入眼睛。这款配有黑色染色镜片。
+  name: black marine ballistic goggles
+  description: Standard issue USCM goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This one has black tinted lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/black_ballistic_goggles.rsi
@@ -381,8 +384,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesBallisticOrange # TODO prescription variant
-  name: 橙色海军陆战队防弹护目镜
-  description: 美国殖民地海军陆战队标准配发护目镜。虽然常见于安装在M10式头盔顶部，但它们也能防止昆虫、灰尘和其他异物进入眼睛。这副护目镜配有琥珀色日间镜片。
+  name: orange marine ballistic goggles
+  description: Standard issue USCM goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This one has amber colored day lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/orange_ballistic_goggles.rsi
@@ -405,8 +408,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesBallisticRed # TODO prescription variant
-  name: 红色海军陆战队防弹护目镜
-  description: 标准配发的UNMC护目镜。虽然通常安装在M10制式头盔顶部，但它们也能防止昆虫、灰尘和其他异物进入眼睛。这副护目镜配有猩红色日间镜片。
+  name: red marine ballistic goggles
+  description: Standard issue UNMC goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This one has scarlet colored day lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/red_ballistic_goggles.rsi
@@ -429,8 +432,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesBallisticBlue # TODO prescription variant
-  name: 蓝色海军陆战队防弹护目镜
-  description: "殖民地海军陆战队的制式护目镜，通常装在 M10 型头盔上，能阻挡昆虫、尘土等异物进入眼睛。这副采用蓝色日用镜片。"
+  name: blue marine ballistic goggles
+  description: Standard issue UNMC goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This one has blue colored day lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/blue_ballistic_goggles.rsi
@@ -453,8 +456,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesBallisticPurple # TODO prescription variant
-  name: 紫色海军陆战队防弹护目镜
-  description: UNMC标准配发护目镜。虽然常见于安装在M10型头盔顶部，但它们也能防止昆虫、灰尘及其他异物进入眼睛。这副配有紫色日间镜片。
+  name: purple marine ballistic goggles
+  description: Standard issue UNMC goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This one has purple colored day lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/purple_ballistic_goggles.rsi
@@ -477,8 +480,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesBallisticYellow # TODO prescription variant
-  name: 黄色海军陆战队防弹护目镜
-  description: UNMC标准配发的护目镜。虽然通常安装在M10制式头盔顶部，但它们也能防止昆虫、灰尘和其他杂物进入眼睛。这副配有黄色日间镜片。
+  name: yellow marine ballistic goggles
+  description: Standard issue UNMC goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This one has yellow colored day lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/yellow_ballistic_goggles.rsi
@@ -501,8 +504,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesBallisticPolarizedBlue # TODO prescription variant
-  name: M1A1 海军陆战队偏光防弹护目镜
-  description: 较新配发的UNMC护目镜。虽然通常安装在M10制式头盔上，但它们也能防止昆虫、灰尘和其他异物进入眼睛。这个版本配有更大的偏光镜片。
+  name: M1A1 marine polarized ballistic goggles
+  description: Newer issue UNMC goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This version has larger polarized lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/blue_polarized_ballistic_goggles.rsi
@@ -519,8 +522,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesBallisticPolarizedOrange # TODO prescription variant
-  name: M1A1海军陆战队偏光防弹护目镜
-  description: 较新配发的UNMC护目镜。虽然通常安装在
+  name: M1A1 marine polarized ballistic goggles
+  description: Newer issue UNMC goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This version has larger polarized lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/orange_polarized_ballistic_goggles.rsi
@@ -537,8 +540,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesM1A1Ballistic # TODO prescription variant
-  name: M1A1海军陆战队防弹护目镜
-  description: 较新配发的美国殖民地海军陆战队护目镜。虽然常见安装于M10式头盔顶部，但它们也能防止昆虫、灰尘和其他异物进入眼睛。此版本镜片更大。
+  name: M1A1 marine ballistic goggles
+  description: Newer issue USCM goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This version has larger lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/M1A1_Ballistic_goggles.rsi
@@ -555,8 +558,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesPrescriptionBallistic
-  name: 带度数的海军陆战队防弹护目镜
-  description: 标准配发的海军陆战队护目镜。主要用来装饰自己的头盔。内含处方镜片，以防你搞不清它到底逊不逊。
+  name: prescription marine ballistic goggles
+  description: Standard issue USCM goggles. Mostly used to decorate one's helmet. Contains prescription lenses in case you weren't sure if they were lame or not.
   components:
   - type: VisionCorrection
     visionBonus: -4
@@ -564,8 +567,8 @@
 - type: entity
   parent: RMCGogglesBallistic
   id: RMCGogglesM1A1BallisticBlue # TODO prescription variant
-  name: 蓝色海军陆战队防弹护目镜
-  description: UNMC标准配发护目镜。虽然常见于安装在M10制式头盔顶部，但它们也能防止昆虫、灰尘及其他异物进入眼睛。这副护目镜配有蓝色日间镜片。
+  name: blue marine ballistic goggles
+  description: Standard issue UNMC goggles. While commonly found mounted atop M10 pattern helmets, they are also capable of preventing insects, dust, and other things from getting into one's eyes. This one has blue colored day lenses.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/M1A1_Ballistic_goggles_blue.rsi
@@ -582,8 +585,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCGogglesBallisticSquad
-  name: 先进防弹护目镜
-  description: 尖端 USCM 护目镜。先进的聚合物和昂贵的纳米技术使护目镜能够与穿戴者的装甲相连，并改变镜片颜色以匹配其小队标识。不配者佩戴时，镜片不可见。
+  name: Advanced ballistic goggles
+  description: Cutting edge USCM goggles. Advanced polymers and expensive nanotechnology allow the goggles to link with the wearer's armor and change the color of the lenses to match their squad designation. The lenses are invisible when worn by the unworthy.
   components:
   - type: Item
     storedRotation: 0
@@ -606,8 +609,8 @@
   parent: ClothingEyesGlassesCheapSunglasses
   id: RMCSunglasses
   suffix: RMC
-  name: 太阳镜
-  description: 通用杂牌眼镜，用于提供基本的眼部遮盖。
+  name: sunglasses
+  description: Generic off-brand eyewear, used to help provide rudimentary eye cover.
   components:
   - type: Item
     storedRotation: 0
@@ -620,8 +623,8 @@
 - type: entity
   parent: RMCSunglasses
   id: RMCPrescriptionSunglasses
-  name: 处方太阳镜
-  description: 酷感与处方镜片固有的书呆子气质的混合体。不知怎地竟将二者都隐藏了起来。
+  name: prescription sunglasses
+  description: A mixture of coolness and the inherent nerdiness of a prescription. Somehow manages to conceal both.
   components:
   - type: VisionCorrection
     visionBonus: -4
@@ -631,8 +634,8 @@
   parent: ClothingEyesEyepatch
   id: RMCEyepatch
   suffix: RMC
-  name: 眼罩
-  description: "昔日加勒比海盗的行头，如今却更容易让人想起一位传奇人物。据说，他既是个大人物(Big)，也是一位首领(Boss)。很厉害，对吧？别让宪兵看见你戴着这件非制式装备。"
+  name: eyepatch
+  description: Once worn by swashbucklers of old, now more commonly associated with a figure of legend. They say he was big AND a boss. Impressive no? Don't let the MPs see you wearing this non-regulation attire.
   components:
   - type: Item
     storedRotation: 0
@@ -645,8 +648,8 @@
 - type: entity
   parent: RMCSunglasses
   id: RMCSunglassesBig
-  name: TriMax个人墨镜
-  description: "这是一副昂贵的 TriMax 太阳镜，深受殖民地海军陆战队步兵喜爱。据说，它采用的专利镜面折射技术能够抵御核爆闪光、太阳辐射和瞄准激光。更神奇的是，人人似乎都认识某个人，而那个人又认识某个人，后者的朋友曾用这副墨镜反弹过激光手枪的射击。凭借“拯救殖民地，也要帅气十足”的广告，TriMax 在陆战队中风靡一时。"
+  name: TriMax personal shades
+  description: These are an expensive pair of TriMax sunglasses. This brand is popular with UNMC foot sloggers because its patented mirror refraction has been said to offer protection from atomic flash, solar radiation, and targeting lasers. To top it all off, everyone seems to know a guy who knows a guy who knows a guy that had a laser pistol reflect off of his shades. TriMax came into popularity with the Marines after its 'Save the Colonies and Look Cool Doing It' ad campaign.
   components:
   - type: Item
     storedRotation: 0
@@ -662,8 +665,8 @@
 - type: entity
   parent: RMCSunglassesBig
   id: RMCGlassesTriMaxYellow
-  name: TriMax 偏光太阳镜
-  description: 线条流畅、棱角分明的太阳镜，专为现代行动者打造。
+  name: TriMax Polarized Shades
+  description: Sleek, angular shades designed for the modern operator.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/trimax_yellow_glasses.rsi
@@ -684,7 +687,7 @@
 - type: entity
   parent: RMCGlassesTriMaxYellow
   id: RMCGlassesTriMaxBlack
-  name: TriMax 战术墨镜
+  name: TriMax Tactical Shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/trimax_black_glasses.rsi
@@ -694,8 +697,8 @@
 - type: entity
   parent: RMCSunglasses
   id: RMCSunglassesBigFake
-  name: TriMex个人墨镜
-  description: 这是一副廉价品级别的 TriMax 风格墨镜——重点在“风格”上。
+  name: TriMex personal shades
+  description: These are a bargain-bin pair of TriMax-style sunglasses—emphasis on the style.
   suffix: No FlashImmunity
   components:
   - type: Item
@@ -713,7 +716,7 @@
 - type: entity
   parent: RMCSunglassesBigFake
   id: RMCGlassesTriMaxYellowFake
-  name: TriMex“偏光”太阳镜
+  name: TriMex 'Polarized' Shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/trimax_yellow_glasses.rsi
@@ -732,7 +735,7 @@
 - type: entity
   parent: RMCGlassesTriMaxYellowFake
   id: RMCGlassesTriMaxBlackFake
-  name: TriMex战术墨镜
+  name: TriMex Tactical Shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/trimax_black_glasses.rsi
@@ -744,8 +747,8 @@
 - type: entity
   parent: RMCSunglassesBigFake
   id: RMCPrescriptionSunglassesBigFake
-  name: TriMex 处方个人墨镜
-  description: 这是一副廉价货 TriMax 风格太阳镜，配有处方镜片。
+  name: prescription TriMex personal shades
+  description: These are a bargain-bin pair of TriMax-style sunglasses, fitted with prescription lenses.
   components:
   - type: VisionCorrection
     visionBonus: -4
@@ -753,7 +756,7 @@
 - type: entity
   parent: RMCGlassesTriMaxYellowFake
   id: RMCPrescriptionGlassesTriMaxYellowFake
-  name: TriMex ‘偏光’ 处方墨镜
+  name: prescription TriMex 'Polarized' Shades
   components:
   - type: VisionCorrection
     visionBonus: -4
@@ -768,7 +771,7 @@
 - type: entity
   parent: RMCGlassesTriMaxBlackFake
   id: RMCPrescriptionGlassesTriMaxBlackFake
-  name: 处方 TriMex 战术墨镜
+  name: prescription TriMex Tactical Shades
   components:
   - type: VisionCorrection
     visionBonus: -4
@@ -776,8 +779,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCGlassesAviators
-  name: 飞行员墨镜
-  description: 一副棕褐色镜片的太阳镜。戴着它时，你能隐约听到80年代的音乐在播放。
+  name: aviator shades
+  description: A pair of tan tinted sunglasses. You can faintly hear 80's music playing while wearing these.
   components:
   - type: Item
     storedRotation: 0
@@ -792,7 +795,7 @@
 - type: entity
   parent: RMCGlassesAviators
   id: RMCGlassesAviatorsSilver
-  description: 一副银色镜片的太阳镜。戴上它时，你能隐约听到80年代的音乐在播放。
+  description: A pair of silver tinted sunglasses. You can faintly hear 80's music playing while wearing these.
   suffix: Silver
   components:
   - type: Sprite
@@ -803,8 +806,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCHipsterGlasses
-  name: 处方眼镜
-  description: 无聊的眼镜，让你看起来聪明，还可能显得受人尊敬。
+  name: prescription glasses
+  description: Boring glasses, makes you look smart and potentially reputable.
   components:
   - type: Item
     storedRotation: 0
@@ -823,7 +826,7 @@
 - type: entity
   parent: RMCHipsterGlasses
   id: RMCHippieGlasses
-  name: 圆框处方眼镜
+  name: rounded prescription glasses
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/Hippie/hippie.rsi
@@ -833,8 +836,8 @@
 - type: entity
   parent: RMCHippieGlasses
   id: RMCHippieGlassesBloodred
-  name: StarTex-Sightwear 血红色圆框墨镜
-  description: 来自 StarTex-Sightware 的色彩缤纷圆框墨镜，深受自由灵魂和特立独行者的喜爱。这些鲜艳、复古风格的墨镜能对闪光提供足够防护，同时为任何造型增添一抹悠闲的波西米亚风情。
+  name: StarTex-Sightwear bloodred rounded shades
+  description: Colorful, rounded shades from StarTex-Sightware, embraced by free spirits and those who march to the beat of their own drum. These vibrant, retro-inspired shades offer adequate protection against flashes while adding a touch of laid-back, bohemian style to any look.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/Hippie/hippie_bloodred.rsi
@@ -844,7 +847,7 @@
 - type: entity
   parent: RMCHippieGlassesBloodred
   id: RMCHippieGlassesGreen
-  name: StarTex-Sightwear 绿色圆形墨镜
+  name: StarTex-Sightwear green rounded shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/Hippie/hippie_green.rsi
@@ -854,7 +857,7 @@
 - type: entity
   parent: RMCHippieGlassesBloodred
   id: RMCHippieGlassesMidnight
-  name: StarTex-Sightwear午夜圆框墨镜
+  name: StarTex-Sightwear midnight rounded shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/Hippie/hippie_midnight.rsi
@@ -864,7 +867,7 @@
 - type: entity
   parent: RMCHippieGlassesBloodred
   id: RMCHippieGlassesNightblue
-  name: StarTex-Sightwear 夜蓝色圆框太阳镜
+  name: StarTex-Sightwear nightblue rounded shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/Hippie/hippie_nightblue.rsi
@@ -874,7 +877,7 @@
 - type: entity
   parent: RMCHippieGlassesBloodred
   id: RMCHippieGlassesPink
-  name: StarTex-Sightwear粉色圆框太阳镜
+  name: StarTex-Sightwear pink rounded shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/Hippie/hippie_pink.rsi
@@ -884,7 +887,7 @@
 - type: entity
   parent: RMCHippieGlassesBloodred
   id: RMCHippieGlassesSunrise
-  name: StarTex-Sightwear 日出圆框墨镜
+  name: StarTex-Sightwear sunrise rounded shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/Hippie/hippie_sunrise.rsi
@@ -894,7 +897,7 @@
 - type: entity
   parent: RMCHippieGlassesBloodred
   id: RMCHippieGlassesSunset
-  name: StarTex-Sightwear 日落色圆框太阳镜
+  name: StarTex-Sightwear sunset rounded shades
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/Hippie/hippie_sunset.rsi
@@ -904,8 +907,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCWeldingGoggles
-  name: 焊接护目镜
-  description: 保护眼睛免受焊工伤害，已获疯狂科学家协会批准。
+  name: welding goggles
+  description: Protects the eyes from welders, approved by the mad scientist association.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/welding_goggles.rsi
@@ -950,8 +953,8 @@
 - type: entity
   parent: RMCWeldingGoggles
   id: RMCWeldingGogglesSuperior
-  name: 高级焊接护目镜
-  description: 由更昂贵材料制成的焊接护目镜，奇怪的是闻起来像土豆。
+  name: superior welding goggles
+  description: Welding goggles made from more expensive materials, strangely smells like potatoes.
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/welding_goggles_superior.rsi
@@ -966,8 +969,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCGogglesKutjevo
-  name: 库特耶沃护目镜
-  description: 用于保护库特耶沃工人眼睛的护目镜。N95Z级护目镜。
+  name: kutjevo goggles
+  description: Goggles used to shield the eyes of workers on Kutjevo. N95Z Rated Goggles.
   components:
   - type: Item
     storedRotation: 0
@@ -982,8 +985,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCGlassesJensen
-  name: 增强墨镜
-  description: 偏光生物神经眼镜，旨在增强你的视觉。你为什么不试着找份工作呢？
+  name: augmented shades
+  description: Polarized bioneural eyewear, designed to augment your vision. Why don't you try getting a job?
   components:
   - type: Item
     storedRotation: 0
@@ -998,8 +1001,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: RMCGlassesMonocle
-  name: 单片眼镜
-  description: 多么时髦的单片眼镜啊！
+  name: monocle
+  description: Such a dapper eyepiece!
   components:
   - type: Item
     storedRotation: 0

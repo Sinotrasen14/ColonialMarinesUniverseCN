@@ -1,0 +1,52 @@
+// Tank crew sight: darkens the view outside the post's sector and blurs it beyond the clear range, with an
+// optional clear hole around the gunner's crosshair. All positions and distances are in viewport pixels.
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp vec2 origin;
+uniform highp vec2 lookDir;
+uniform highp float halfAngle;
+uniform highp float coreRadius;
+uniform highp float clearRadius;
+uniform highp float blurRadius;
+uniform highp float blurPixels;
+uniform highp vec2 hole;
+uniform highp float holeRadius;
+uniform highp float darkness;
+
+const highp float EDGE = 0.04;
+
+void fragment()
+{
+    highp vec2 pixel = FRAGCOORD.xy;
+    highp vec4 base = zTextureSpec(SCREEN_TEXTURE, pixel * SCREEN_PIXEL_SIZE);
+    highp vec2 offset = pixel - origin;
+    highp float dist = length(offset);
+
+    // Outside the sector, past the tank itself, the view goes dark.
+    highp float dark = 0.0;
+    if (halfAngle < 3.1 && dist > coreRadius)
+    {
+        highp float angle = acos(clamp(dot(offset / dist, lookDir), -1.0, 1.0));
+        dark = smoothstep(halfAngle - EDGE, halfAngle + EDGE, angle);
+    }
+
+    // Beyond the clear range the view blurs, fully by the blur radius, except in the crosshair hole.
+    highp float blur = smoothstep(clearRadius, blurRadius, dist);
+    if (holeRadius > 0.0)
+        blur *= smoothstep(holeRadius * 0.6, holeRadius, distance(pixel, hole));
+
+    highp vec4 color = base;
+    if (blur > 0.01)
+    {
+        highp float reach = blurPixels * blur;
+        highp vec4 sum = base;
+        for (int i = 0; i < 12; ++i)
+        {
+            highp float a = float(i) * 0.5235988;
+            highp float r = (i - (i / 2) * 2 == 0) ? reach : reach * 0.5;
+            sum += zTextureSpec(SCREEN_TEXTURE, (pixel + vec2(cos(a), sin(a)) * r) * SCREEN_PIXEL_SIZE);
+        }
+        color = sum / 13.0;
+    }
+
+    COLOR = vec4(mix(color.rgb, vec3(0.0), dark * darkness), 1.0);
+}

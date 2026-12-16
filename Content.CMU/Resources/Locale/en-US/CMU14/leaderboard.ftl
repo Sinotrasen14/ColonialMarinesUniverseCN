@@ -17,3 +17,7 @@ cmu-playtime-leaderboard-role-subtitle = {$hours}小时 · {$players} 名玩家
 cmu-playtime-leaderboard-empty = 尚未记录任何游玩时长。
 cmd-cmuleaderboard-desc = 打开异形和 GOVFOR 角色的游玩时长排行榜。
 cmd-cmuleaderboard-help = 用法：cmuleaderboard
+cmu-playtime-leaderboard-hide = Hide my playtime
+cmu-playtime-leaderboard-unhide = Show my playtime
+cmu-playtime-leaderboard-hidden = playtime has been hidden by the user
+cmu-playtime-leaderboard-banned = playtime redacted: user is banned

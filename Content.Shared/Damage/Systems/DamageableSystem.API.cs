@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared._RMC14.Damage;
 using Content.Shared._RMC14.Synth;
+using Content.Shared.Body.Part; // CMU14
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -263,6 +264,11 @@ public sealed partial class DamageableSystem
         if (damage.Empty)
             return damageDone;
 
+        // CMU14 Begin
+        using var gibbingScope = _gibbing.BeginDamage(origin, tool);
+        if (_gibbing.GibbingSuppressed)
+            impact = impact with { Context = impact.Context | DamageImpactContext.NonGibbing };
+        // CMU14 End
         var before = new BeforeDamageChangedEvent(damage, origin, tool, impact);
         RaiseLocalEvent(ent, ref before);
 
@@ -312,7 +318,13 @@ public sealed partial class DamageableSystem
 
         // The compatibility overload historically returned the clamped, supported delta rather than the
         // post-modifier attempted damage returned by ChangeDamage and the bool/out overload.
-        var evt = new DamageDealtEvent(damage, origin, interruptsDoAfters, tool, impact, before.TargetPartEntity, before.TargetZone);
+        // CMU14: retain the full local injury while committing the hand or foot's share to whole-body health.
+        // var evt = new DamageDealtEvent(damage, origin, interruptsDoAfters, tool, impact, before.TargetPartEntity, before.TargetZone);
+        var limbInjury = before.TargetPart is BodyPartType.Hand or BodyPartType.Foot
+            ? _partHealth.SplitExtremityGunshot(ent.Owner, before.TargetPartEntity, origin, tool, impact, ref damage)
+            : null;
+        var evt = new DamageDealtEvent(damage, origin, interruptsDoAfters, tool, impact, before.TargetPartEntity, before.TargetZone)
+            { LimbInjury = limbInjury };
         RaiseLocalEvent(ent, ref evt);
 
         actualDamage = evt.AppliedDamage ?? new DamageSpecifier();
@@ -329,20 +341,35 @@ public sealed partial class DamageableSystem
     /// <param name="amount">how much to heal. value has to be negative to heal</param>
     /// <param name="group">from which group to heal. if null, heal from all groups</param>
     /// <param name="origin">who did the healing</param>
+    /// <param name="allowedTypes">Optional damage types eligible for healing within the selected group.</param> <!-- CMU14 -->
     public DamageSpecifier HealEvenly(
         Entity<DamageableComponent?> ent,
         FixedPoint2 amount,
         ProtoId<DamageGroupPrototype>? group = null,
-        EntityUid? origin = null)
+        EntityUid? origin = null,
+        IReadOnlySet<ProtoId<DamageTypePrototype>>? allowedTypes = null) // CMU14: filter eligible damage types.
     {
         var damageChange = new DamageSpecifier();
 
         if (!_damageableQuery.Resolve(ent, ref ent.Comp, false) || amount >= 0)
             return damageChange;
 
-        // Get our total damage, or heal if we're below a certain amount.
-        if (!TryGetDamageGreaterThan((ent, ent.Comp), -amount, out var damage, group))
+        // CMU14 Begin: divide the budget among eligible damage types only.
+        var damage = group is { } damageGroup
+            ? GetPositiveDamage((ent, ent.Comp), damageGroup)
+            : GetPositiveDamage((ent, ent.Comp));
+        if (allowedTypes != null)
+        {
+            foreach (var type in damage.DamageDict.Keys)
+            {
+                if (!allowedTypes.Contains(type))
+                    damage.DamageDict.Remove(type);
+            }
+        }
+
+        if (damage.GetTotal() <= -amount)
             return ChangeDamage(ent, -damage, true, false, origin);
+        // CMU14 End
 
         // make sure damageChange has the same damage types as damage
         damageChange.DamageDict.EnsureCapacity(damage.DamageDict.Count);

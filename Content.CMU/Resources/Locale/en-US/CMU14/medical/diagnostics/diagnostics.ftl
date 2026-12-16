@@ -28,6 +28,7 @@ cmu-medical-stethoscope-no-heart           = 病人的胸口里没有心脏。
 cmu-medical-stethoscope-lungs-precise      = 肺: { $stage }.
 cmu-medical-stethoscope-lungs-qualitative  = 肺部声音 { $description }.
 cmu-medical-stethoscope-no-lungs           = 病人的胸口里没有肺。
+cmu-medical-stethoscope-raspy-breathing    = You hear raspy breathing.
 
 cmu-medical-scanner-section-head           = 头
 cmu-medical-scanner-section-torso          = 躯干
@@ -93,6 +94,10 @@ cmu-medical-scanner-chip-stump-clamped     = Stump: 止血带
 cmu-medical-scanner-chip-shrapnel          = { $count } 碎片.
 cmu-medical-scanner-chip-splint            = 夹板
 cmu-medical-scanner-chip-cast              = 石膏
+cmu-medical-scanner-chip-taser-prongs      = { $count ->
+    [one] taser prongs
+   *[other] { $count }x taser prongs
+}
 cmu-medical-scanner-chip-tourniquet        = TQ
 cmu-medical-scanner-eschar                 = 焦痂
 cmu-medical-scanner-chip-wounds            = { $count } 伤害{ $count ->

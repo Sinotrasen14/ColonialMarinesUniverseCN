@@ -33,6 +33,8 @@
   abstract: true
   save: false
   components: # TODO RMC14 camera recoil from large explosions? check 13
+  - type: CMUXenoSpecies # CMU14: keeps the watch window from mixing species
+    species: Xenomorph
   - type: ZombieImmune
   - type: BodyZoneTargeting
     meleeAccuracy: 0.5
@@ -178,6 +180,7 @@
   - type: Physics
     bodyType: KinematicController
   - type: CMUZPhysics
+  - type: CMUWalkingLedgeGuard # CMU14: SHIFT-walking stops at the edge of a standable tile
   # CMU14
   #- type: CMUXenoZJump
   # CMU14
@@ -229,7 +232,7 @@
       enum.XenoDevolveUIKey.Key:
         type: XenoDevolveBui
       enum.XenoWatchUIKey.Key:
-        type: XenoWatchBui
+        type: CMUXenoWatchBui # CMU14: richer watch window ported from DwarfMarineCorps
       enum.XenoChooseStructureUI.Key:
         type: XenoChooseStructureBui
       enum.XenoPheromonesUI.Key:
@@ -249,6 +252,8 @@
       enum.XenoParasiteGhostUI.Key:
         type: XenoParasiteGhostBui
         requireInputValidation: false
+        # CMU14: ghosts inside walls fail the range check and get this closed on them a frame after it opens
+        interactionRange: 0
       enum.DialogUiKey.Key:
         type: DialogBui
   - type: TypingIndicator
@@ -292,7 +297,7 @@
     - Unconscious
     - TemporaryBlindness
     - Deaf
-    - YautjaInterference
+    # CMU14: YautjaInterference status removed - hivemind interference is no longer a feature.
   - type: ImmuneToClothingRequiredStepTrigger
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
@@ -475,10 +480,12 @@
       params:
         variation: 0.1
         volume: -5
-  - type: MeleeDamageMultiplier # 1.5x Damage against other xenos
-    whitelist:
-      components:
-      - Xeno
+  # CMU14: melee-vs-xeno damage is resolved centrally by CMArmorSystem; per-entity multiplier disabled.
+  # Upstream lines kept commented for merge safety.
+#  - type: MeleeDamageMultiplier # 1.5x Damage against other xenos
+#    whitelist:
+#      components:
+#      - Xeno
   - type: Tackle
   - type: XenoClaws
 

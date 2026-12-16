@@ -4,6 +4,9 @@
   id: RMCWeaponLMGQYJ72
   description: QYJ-72是进步人民联盟的制式通用机枪，采用7.62×54毫米R口径，发射威力强劲的枪弹，且射速很高。它配有容量达250发的超大弹箱，QYJ-72的设计将压制火力和以火力密度保证精度置于首位。
   components:
+  # cmu edit start: built-in ammo counter
+  - type: CMUAmmoCounter
+  # cmu edit end
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/LMGs/qyj_72/qyj_72_inhands.rsi
     layers:
@@ -92,6 +95,7 @@
           - RMCAttachmentRailFlashlight
           - RMCAttachmentMagneticHarness
       rmc-aslot-underbarrel:
+        locked: true # CMU14: keep the factory bipod mounted.
         startingAttachable: RMCAttachmentBipod
         whitelist:
           tags:
@@ -104,7 +108,8 @@
   - type: GunRequiresWield
   - type: Corrodible
     isCorrodible: false
-  - type: SmartGun
+  # CMU14: The QYJ is a conventional LMG without the smartgun's IFF or power system.
+  # - type: SmartGun
   - type: RMCMagneticItem
 
 - type: entity

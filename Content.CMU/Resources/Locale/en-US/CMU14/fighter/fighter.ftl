@@ -51,6 +51,32 @@ cmu-fighter-console-optics = 对地镜头
 cmu-fighter-console-mark = 标记
 cmu-fighter-console-zoom = 缩放观瞄
 cmu-fighter-console-center = 居中
+cmu-fighter-hud-title = FIGHTER
+cmu-fighter-hud-airspace = Airspace
+cmu-fighter-hud-flight = Flight
+cmu-fighter-hud-mission = Mission
+cmu-fighter-hud-entry = Entry
+cmu-fighter-hud-exit = Exit
+cmu-fighter-hud-apply = Apply
+cmu-fighter-hud-pylon = P{ $number }
+cmu-fighter-hud-gun = GUN
+cmu-fighter-hud-crew = PILOT · { $pilot } / WSO · { $wso }
+cmu-fighter-hud-cover = Cover
+cmu-fighter-hud-night = Night
+cmu-fighter-hud-height = { $height } m
+cmu-fighter-hud-speed = { $speed } t/s
+cmu-fighter-hud-low = Low
+cmu-fighter-hud-cloud = Cloud
+cmu-fighter-hud-high = High
+cmu-fighter-hud-slow = Slow
+cmu-fighter-hud-burner = Burner
+cmu-fighter-hud-swap = Swap
+cmu-fighter-hud-prepare = Prepare run
+cmu-fighter-hud-queue = Queue fire
+cmu-fighter-hud-targets-help = Select a target
+cmu-fighter-hud-targets-empty = No flares or laser marks
+cmu-fighter-hud-range = Range { $distance } / { $range } tiles
+cmu-fighter-hud-weapon = { $name } · { $rounds } rounds
 cmu-fighter-console-flight = { $phase }
     { $height } 米 · { $speed } 格/秒
 cmu-fighter-console-phase-holding = 盘旋待机
@@ -179,7 +205,6 @@ cmu-fighter-taxi-help = W / S · 向前/向后滑行
 cmu-fighter-tab-flight = 飞行控制
 cmu-fighter-tab-targeting = 观瞄控制
 cmu-fighter-targeting-keys = WASD · 平移镜头
-    航线规划 · 飞行控制
 cmu-fighter-ground-officer-help = 飞行员控制地面滑行与起飞.
     观瞄系统将在战机升空后上线.
 cmu-fighter-route-hint = 规划航线 · 设置进入点与退出点
@@ -287,6 +312,37 @@ cmu-fighter-flares-idle = 当导弹触发接近告警时，对抗措施将自动
 ent-CMUFighterGroundLoaded = 双座垂直起降战斗机
     .desc = 一架对地打击与侦察战斗机，配备六个导弹挂架与采用内部供弹的 GAU-21 转管机炮.可在地面使用动力装载机为其进行武器装填与整备.
     .suffix = 满载出击，混合挂载导弹
+    Lock · hold ground position
+    A/D · correction within pass
+    Airspace / Ground camera · switch display
+    Move or Stop observing to leave
+    Distance { $distance } / { $range } tiles
+    Target: { $target }
+    Rockets / GAU: pilot · run only
+    Airspace · flight controls
+    Visible mark required within the pass
+    Green: armed · amber: arming · enemy coverage hidden
+    A/D · steer while rolling · release to brake
+    Targeting becomes available in flight.
+    Apply route · start approach
+    Air cover · assign defended sectors
+    Target { $distance } / { $range } tiles
+    You and the weapons officer will parachute to the ground.
+    The unmanned aircraft will return to base.
+    You will parachute to the ground.
+    .desc = A shoulder-fired anti-air launcher. Load an EMBLR 70mm rocket, wield it with both hands and use Scan high altitude to intercept hostile aircraft crossing your sector. Lowering or dropping it cancels the lock. Reload after each launch. Use Scan low altitude to lock onto a gunship or a Blackfoot.
+    .desc = Raise the wielded MANPAD and search your sector for hostile aircraft. The launch is automatic. Toggle again to lower it. Cannot be used together with the low altitude scan.
+    .suffix = No IFF, targets all aircraft
+    .desc = A shoulder-fired anti-air launcher with its IFF interlock bypassed. It automatically engages ANY crewed aircraft crossing your sector while wielded and aimed, including friendly aircraft. Uses EMBLR 70mm ammunition.
+    Cyan: you / your sector · ring: acquiring
+    .desc = Watch your current sector and automatically launch plasma at passing aircraft, including flying gunships. Stay still under open sky for two seconds to acquire a target. Each shot costs 200 plasma and has a fifteen-second cooldown. Gunship hits deal 800 hull damage. Toggle again to stop.
+    or laser marks
+    Green = ready
+    { $rounds } rounds
+ent-CMUFighterGround = two-seat fighter
+    .desc = A strike and reconnaissance fighter with a short rolling takeoff. Taxi to clear ground and launch without a runway or staging pad. Service its weapons with a power loader.
+    .desc = A strike and reconnaissance fighter supplied with six different missiles and a full internal GAU ammunition feed. Service its weapons on the ground with a power loader.
+    .suffix = Fully equipped, mixed missiles
 
 cmu-fighter-crash-warning = 机体严重结构故障 — 立即弹射！{ $seconds } 秒后坠毁！
 cmu-fighter-crashed = 战机彻底损毁 — 机体无法修复.

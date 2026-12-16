@@ -11,6 +11,11 @@
   name: 掘地者 | Burrower
   description: 一种体型庞大、长着锋利爪子的外星生物。 | A hefty alien with sharp claws.
   components:
+  - type: FiremanCarriable # CMU14: Yautja can aggressively grab, carry and throw this caste, matching
+    canThrow: true           # CM-SS13's grab gate (mob_grab.dm:82-89: Yautja reach MOB_SIZE_XENO, 3).
+    carrierWhitelist:
+      components:
+      - Yautja
   - type: CanBuildThickFromConstructNode
   - type: GuideHelp
     guides:

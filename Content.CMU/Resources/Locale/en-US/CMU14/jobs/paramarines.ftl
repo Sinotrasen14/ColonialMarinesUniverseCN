@@ -8,7 +8,6 @@ cmu-paramarines-name-synthetic = IASF 伞兵团合成人
 cmu-paramarines-description = 帝国武装太空部队（IASF）伞兵团的一名伞兵，被空投至该星区，在帝国旗帜必须飘扬之处彰显帝国力量。
 cmu-paramarines-description-commander = IASF伞兵团的一名指挥官，以雷厉风行的干练作风统领着一支帝国伞兵分遣队。
 cmu-paramarines-description-synthetic = 配属至IASF伞兵团分遣队的三界帝国合成人，其程序设定为维持小队的持续战斗力。
-
 cmu-paramarines-prefix-rifleman = PARA
 cmu-paramarines-prefix-team-leader = TL
 cmu-paramarines-prefix-commander = CO

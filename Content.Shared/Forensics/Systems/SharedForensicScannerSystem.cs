@@ -1,5 +1,5 @@
 using System.Linq;
-using System.Text;
+// CMU14: using System.Text;
 using Content.Shared.UserInterface;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
@@ -149,6 +149,15 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<ForensicScannerComponent> scanner, ref AfterInteractEvent args)
     {
+        // cmu edit start: used on the floor, it scans the blood stains there
+        if (args.Target == null && args.CanReach)
+        {
+            var floor = new Content.Shared.CMU14.Forensics.CMUForensicScanFloorEvent(scanner, args.User, args.ClickLocation);
+            RaiseLocalEvent(ref floor);
+            return;
+        }
+        // cmu edit end
+
         if (args.Target == null || !args.CanReach)
                 return;
 
@@ -208,6 +217,10 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
     {
         var user = args.Actor;
 
+        // CMU14: a cleared scanner has no report to print.
+        if (string.IsNullOrEmpty(scanner.Comp.LastScannedName))
+            return;
+
         if (_gameTiming.CurTime < scanner.Comp.PrintReadyAt)
         {
             // This shouldn't occur due to the UI guarding against it, but
@@ -228,6 +241,8 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
 
         _metaData.SetEntityName(printed, Loc.GetString("forensic-scanner-report-title", ("entity", scanner.Comp.LastScannedName)));
 
+        // CMU14: print all sections of the scanner display.
+        /*
         var text = new StringBuilder();
 
         text.AppendLine(Loc.GetString("forensic-scanner-interface-fingerprints"));
@@ -255,6 +270,9 @@ public sealed partial class SharedForensicScannerSystem : EntitySystem
         }
 
         _paperSystem.SetContent((printed, paperComp), text.ToString());
+        */
+        _paperSystem.SetContent((printed, paperComp), FormatReport(scanner.Comp));
+        // CMU14 end
         var audioParams = scanner.Comp.SoundPrint?.Params ?? AudioParams.Default;
         audioParams = audioParams.WithVariation(0.25f).AddVolume(3f).WithRolloffFactor(2.8f).WithMaxDistance(4.5f);
         _audioSystem.PlayPredicted(scanner.Comp.SoundPrint, scanner, user, audioParams);

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: VehicleSupplyConsole # CMU14: filtered by platoon, without research gates.
-  name: 载具补给控制台
-  description: 用于订购载具及其挂载点的控制台。
+  name: vehicle supply console
+  description: A console for ordering vehicles and their hardpoints.
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/asrs_console.rsi
@@ -36,14 +36,10 @@
   - type: VehicleSupplyConsole
     vehicles:
 
-    # CMU14: fighter and portable faction-owned VTOL pad.
-    - name: 双座垂直起降战斗机
-      vehicle: CMUFighterGround
+    # CMU14: fighters launch from clear ground without a staging pad.
+    - vehicle: CMUFighterGround
       group: vehicle-fighter
-      bundle:
-      - CMUFighterLandingPadFolded
       hardpoints:
-      - CMUFighterLandingPadFolded
       - RMCDropshipAttachmentRocketPod
       - RMCDropshipAttachmentAmmoGAU
       - RMCDropshipAttachmentAmmoRocketMiniMike
@@ -52,8 +48,24 @@
       - RMCDropshipAttachmentAmmoRocketHarpoon
       - RMCDropshipAttachmentAmmoRocketNapalm
 
-    - name: M2420 JTMV 武装型
+    # CMU14: UPP and BEAR use their own airframe with the shared fighter allowance.
+    - vehicle: CMUFighterGroundUPP
+      group: vehicle-fighter
+      hardpoints:
+      - RMCDropshipAttachmentRocketPod
+      - RMCDropshipAttachmentAmmoGAU
+      - RMCDropshipAttachmentAmmoRocketMiniMike
+      - RMCDropshipAttachmentAmmoRocketKeeper
+      - RMCDropshipAttachmentAmmoRocketWidowmaker
+      - RMCDropshipAttachmentAmmoRocketHarpoon
+      - RMCDropshipAttachmentAmmoRocketNapalm
+
+    - name: M2420 JTMV Armed
       vehicle: VehicleHumvee
+      factoryModules: # CMU14: depot issue
+      - VehicleHumveeLauncher
+      - VehicleHumveeOverlight
+      - VehicleHumveeSnowplow
       group: vehicle-armed # cmu edit: armed, so it takes the VTOL/APC slot
       hardpoints:
       - VehicleHumveeTurret
@@ -65,29 +77,35 @@
       - VehicleHumveeHatch
       - VehicleHumveeWheel
 
-    - name: M2421 JTMV 救护车
+    - name: M2421 JTMV Ambulance
       vehicle: VehicleHumveeMedical
+      factoryModules: # CMU14: depot issue
+      - VehicleHumveeOverlight
+      - VehicleHumveeSnowplow
       group: vehicle-support
       hardpoints:
       - VehicleHumveeSnowplow
       - VehicleHumveeOverlight
       - VehicleHumveeWheel
 
-    - name: M2422 JTMV 运输车
+    - name: M2422 JTMV Transport
       vehicle: VehicleHumveeTransport
+      factoryModules: # CMU14: depot issue
+      - VehicleHumveeOverlight
+      - VehicleHumveeSnowplow
       group: vehicle-support
       hardpoints:
       - VehicleHumveeSnowplow
       - VehicleHumveeOverlight
       - VehicleHumveeWheel
 
-    - name: 怯薛-1运输（UPP）
+    - name: Kheshig-1 Transport (UPP)
       vehicle: VehicleSPPVan
       group: vehicle-support
       hardpoints:
       - VehicleSPPVanWheel
 
-    - name: 怯薛-1 武装（UPP）
+    - name: Kheshig-1 Armed (UPP)
       vehicle: VehicleSPPVanArmed
       group: vehicle-armed # cmu edit: armed, so it takes the VTOL/APC slot
       hardpoints:
@@ -95,25 +113,25 @@
       - VehicleSPPVanCannon
       - VehicleSPPVanWheel
 
-    - name: 怯薛-1 医疗（UPP）
+    - name: Kheshig-1 Medical (UPP)
       vehicle: VehicleSPPVanMedical
       group: vehicle-support
       hardpoints:
       - VehicleSPPVanWheel
 
-    - name: 怯薛-1 警察（UPP）
+    - name: Kheshig-1 Police (UPP)
       vehicle: VehicleSPPVanPrisoner
       group: vehicle-support
       hardpoints:
       - VehicleSPPVanWheel
 
-    - name: 怯薛-1 后勤（UPP）
+    - name: Kheshig-1 Logistics (UPP)
       vehicle: VehicleSPPVanLogistics
       group: vehicle-support
       hardpoints:
       - VehicleSPPVanWheel
 
-    - name: "M34E1 装甲工程车"
+    - name: M34E1 AEV
       vehicle: VehicleAev
       group: vehicle-support # cmu edit: unarmed, so it takes the support slot
       hardpoints:
@@ -126,8 +144,13 @@
       - VehicleTankSnowplow
       - VehicleTankOverdriveEnhancer
 
-    - name: M577装甲运兵车
+    - name: M577 APC
       vehicle: VehicleAPC
+      factoryModules: # CMU14: depot issue
+      - RMCAPCDualCannon
+      - RMCAPCFrontCannon
+      - RMCAPCFreightStorage
+      - RMCAPCWheel
       group: vehicle-apc
       hardpoints:
       - RMCAPCDualCannon
@@ -137,8 +160,13 @@
       - RMCAPCFreightStorage
       - RMCAPCWheel
 
-    - name: M577 装甲运兵车（医疗型）
+    - name: M577 APC (Medical)
       vehicle: VehicleAPCMed
+      factoryModules: # CMU14: depot issue
+      - RMCAPCDualCannon
+      - RMCAPCFrontCannon
+      - RMCAPCFreightStorage
+      - RMCAPCWheel
       group: vehicle-apc
       hardpoints:
       - RMCAPCDualCannon
@@ -148,8 +176,13 @@
       - RMCAPCFreightStorage
       - RMCAPCWheel
 
-    - name: M577 装甲运兵车（指挥型）
+    - name: M577 APC (Command)
       vehicle: VehicleAPCCommand
+      factoryModules: # CMU14: depot issue
+      - RMCAPCDualCannon
+      - RMCAPCFrontCannon
+      - RMCAPCFreightStorage
+      - RMCAPCWheel
       group: vehicle-apc
       hardpoints:
       - RMCAPCDualCannon
@@ -159,8 +192,13 @@
       - RMCAPCFreightStorage
       - RMCAPCWheel
 
-    - name: M577 装甲运兵车“维兰德”（WY）
+    - name: M577 APC 'Weyland' (WY)
       vehicle: VehicleAPCPMC
+      factoryModules: # CMU14: depot issue
+      - RMCAPCDualCannon
+      - RMCAPCFrontCannon
+      - RMCAPCFreightStorage
+      - RMCAPCWheel
       group: vehicle-apc
       hardpoints:
       - RMCAPCDualCannon
@@ -170,20 +208,30 @@
       - RMCAPCFreightStorage
       - RMCAPCWheel
 
-    - name: ZSL-68装甲人员输送车（UPP）
+    - name: ZSL-68 APC (UPP)
       vehicle: VehicleSPPAPC
+      factoryModules: # CMU14: depot issue
+      - VehicleSPPAPCHJ35Launcher
+      - RMCAPCFreightStorage
       group: vehicle-apc
       hardpoints:
-      - VehicleSPPAPCWheel
+      - VehicleUPPAPCWheel
       - VehicleSPPAPCTurret
       - VehicleSPPAPCMinigun
       - VehicleSPPAPCAutocannon
       - VehicleSPPAPCHJ35Launcher
       - VehicleSPPAPCFlareLauncher
+      # CMU14: generic APC support modules; the UPP APC has no branded variants,
+      # and its support slot accepts them now that the slot compat gate is lifted
+      - RMCAPCCommsRelay
+      - RMCAPCFreightStorage
 
     # CMU14: Wolfpack MGS. Entry and option names come from the localized prototype names;
     # the hardpoint list holds only parts with art in the Wolfpack RSI.
     - vehicle: CMUVehicleAPCWolfpack
+      factoryModules: # CMU14: depot issue
+      - CMUVehicleAPCWolfpackFrontCannon
+      - CMUVehicleAPCWolfpackFlareLauncher
       group: vehicle-apc
       hardpoints:
       - CMUVehicleAPCWolfpackTurret
@@ -193,8 +241,13 @@
       - RMCAPCWheel
     # CMU14 End
 
-    - name: "M34A2 朗斯特里特" #look here hoe
+    - name: M34A2 Longstreet #look here hoe
       vehicle: VehicleTank
+      factoryModules: # CMU14: depot issue
+      - VehicleTankLTBCannon
+      - VehicleTankM56Cupola
+      - VehicleTankArmorBallistic
+      - VehicleTankWarningArray
       group: vehicle-tank
       hardpoints:
       - VehicleTankTurret
@@ -219,8 +272,13 @@
       - VehicleTankFlareModule
       - VehicleTankArtilleryModule
 
-    - name: M34A2 朗斯特里特‘汤谷’（WY）
+    - name: M34A2 Longstreet 'Yutani' (WY)
       vehicle: VehicleTankPMC
+      factoryModules: # CMU14: depot issue
+      - VehicleTankAceAutocannon
+      - VehicleTankM56Cupola
+      - VehicleTankArmorBallistic
+      - VehicleTankWarningArray
       group: vehicle-tank
       hardpoints:
       - VehicleTankTurret
@@ -245,26 +303,33 @@
       - VehicleTankFlareModule
       - VehicleTankArtilleryModule
 
-    - name: 猎豹 2A（UPP）
+    - name: Cheetah 2A (UPP)
       vehicle: VehicleSPPTank
+      factoryModules: # CMU14: depot issue
+      - VehicleUPPTankReactiveArmor
+      - VehicleUPPTankWarningArray
       group: vehicle-tank
       hardpoints:
       - VehicleSPPTankTurret
       - VehicleTankTreads
       - VehicleTankReinforcedTreads
-      - VehicleSPPTankP17702
-      - VehicleSPPTankRailgun
-      - VehicleSPPTankHJ35TLauncher
-      - VehicleSPPTankCupola
-      - VehicleSPPTankReactiveArmor
-      - VehicleSPPTankRocketLauncher
-      - VehicleSPPTankFlareModule
-      - VehicleSPPTankWarningArray
-      - VehicleSPPTankOverdriveEnhancer
-      - VehicleSPPTankArtilleryModule
+      - VehicleUPPTankP17702
+      - VehicleUPPTankRailgun
+      - VehicleUPPTankHJ35TLauncher
+      - VehicleUPPTankCupola
+      - VehicleUPPTankReactiveArmor
+      - VehicleUPPTankRocketLauncher
+      - VehicleUPPTankFlareModule
+      - VehicleUPPTankWarningArray
+      - VehicleUPPTankOverdriveEnhancer
+      - VehicleUPPTankArtilleryModule
 
-    - name: FV150 霍贝拉尔 LCT（TWE）
+    - name: FV150 Hobelar LCT (TWE)
       vehicle: VehicleTankTWE
+      factoryModules: # CMU14: depot issue
+      - VehicleTankAutocannonTWE
+      - VehicleTankM56Cupola
+      - VehicleTankRocketLauncherTWE
       group: vehicle-tank
       hardpoints:
       - VehicleTankTurretTWE
@@ -307,7 +372,7 @@
 #      - VehicleBlackfootLaunchers
 #      - VehicleBlackfootReconSystem
 
-    - name: AD-71E 黑足（武装型）
+    - name: AD-71E Blackfoot (Armed)
       vehicle: VehicleBlackfootDoorGunVariant
       group: vehicle-vtol
       bundle:
@@ -357,38 +422,38 @@
 #      - VehicleBlackfootSensorArray
 
     # CMU14: civilian choices for the appropriate platoon catalogs.
-    - name: 民用厢式货车
+    - name: Civilian Van
       vehicle: AU14VehicleCivVan
       group: vehicle-civ
       hardpoints:
       - RMCVanWheel
 
-    - name: 民用卡车
+    - name: Civilian Truck
       vehicle: AU14VehicleCivTruck
       group: vehicle-civ
       hardpoints:
       - RMCVanWheel
 
-    - name: 民用装甲卡车
+    - name: Civilian Armored Truck
       vehicle: AU14VehicleCivArmoredTruck
       group: vehicle-civ
       hardpoints:
       - RMCVanWheel
 
-    - name: 囚车
+    - name: Paddy Wagon
       vehicle: AU14VehicleCivHSVan
       group: vehicle-civ
       hardpoints:
       - RMCVanWheel
 
-    - name: 急救医疗服务救护车
+    - name: EMS Ambulance
       vehicle: AU14VehicleCivEMSAmbulance
       group: vehicle-civ
       hardpoints:
       - RMCVanWheel
     # CMU14 End
 
-    - name: AD-71E 黑足（运输）
+    - name: AD-71E Blackfoot (Transport)
       vehicle: VehicleBlackfootTransport
       group: vehicle-vtol
       bundle:
@@ -427,12 +492,12 @@
 - type: entity
   parent: VehicleSupplyConsole
   id: AU14VehicleSupplyConsoleUSCMLimited
-  name: 载具补给控制台
-  description: 用于订购载具及其挂载点的控制台。
+  name: vehicle supply console
+  description: A console for ordering vehicles and their hardpoints.
 
 - type: entity
   id: VehicleLift
-  name: 载具举升机
+  name: vehicle lift
   suffix: Lowered, Vehicle Supply
   placement:
     mode: SnapgridCenter

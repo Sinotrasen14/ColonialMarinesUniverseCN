@@ -30,3 +30,6 @@ rmc-xeno-parasite-larva-claim-title = 成为幼虫？
 rmc-xeno-parasite-larva-claim-message = 如果这名宿主产出一只幼虫，你想成为它吗？
 rmc-xeno-parasite-larva-claim-yes = 是
 rmc-xeno-parasite-larva-claim-no = 否
+
+# CMU14
+rmc-xeno-infect-attached-self = We latch onto {THE($target)}'s face!

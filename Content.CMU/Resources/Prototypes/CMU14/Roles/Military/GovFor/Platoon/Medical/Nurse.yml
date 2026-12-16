@@ -6,7 +6,7 @@
   name: au14-job-name-govfornurse
   description: au14-job-description-govfornurse
   icon: "AU14JobIconCorpsman"
-  spawnMenuRoleName: cmu-spawn-role-nurse-govfor 
+  spawnMenuRoleName: cmu-spawn-role-nurse-govfor
   startingGear: AU14GearGOVFORNurse
   dummyStartingGear: AU14GearGOVFORNurseDummy
   playTimeTracker: AU14JobGOVFORNurse
@@ -42,8 +42,13 @@
     inverted: true
     traits:
     - Epilepsy
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUHardOfHearing
+    - CMUClaustrophobic
+    - CMUFearOfBlood
+    - CMUWeakThrow
     - NonResuscitable
-    - NoEnglish
     - SlowRunner
     - Anemic
     - CMUAlcoholic
@@ -111,6 +116,8 @@
 - type: job
   parent: AU14JobNurseBase
   id: AU14JobGOVFORNurse
+  access:
+  - CMAccessChemistry
   hidden: false
   setPreference: true
   basePlaytimeTracker: true
@@ -124,6 +131,7 @@
   - MasksRMCPVE
   - HeadwearRMCPVE
   - HelmetGarbsRMCPVE
+  - AccessoriesRMCPVE
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14

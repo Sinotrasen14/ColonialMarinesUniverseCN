@@ -53,6 +53,7 @@ rmc-xeno-construction-requires-hive-weeds = {$choice}必须建在虫巢菌毯上
 rmc-xeno-construction-requires-hive-core = 虫巢必须有一个虫巢核心才能建造{$choice}！
 rmc-xeno-construction-requires-space = 我们需要更开阔的空间才能在这里建造
 rmc-xeno-cant-build-new-yet = 我们暂时还不能建造新的{$choice}！
+rmc-xeno-build-mark-cleared = We clear the psychic mark from that location.
 
 # Evolve
 cm-xeno-available-evolutions = 可用的进化
@@ -473,3 +474,11 @@ rmc-doomed-fail = 没有效果……
 # Destroy
 rmc-destroy-cant-reach = 我们没有通往那个位置的畅通路径！
 rmc-destroy-cant-area = 我们无法飞扑到那个区域！
+
+# Root (Pathogen)
+rmc-xeno-guardian-link-self = We cannot link to ourself!  
+rmc-xeno-guardian-link-dead = {$target} is already dead!  
+rmc-xeno-guardian-link-see-fail = We can't see that target clearly enough!  
+rmc-xeno-guardian-link-start-self = We link ourselves to {$target}, ready to absorb their wounds!  
+rmc-xeno-guardian-link-start-target = {$user} links itself to us, ready to absorb our wounds!
+rmc-xeno-guardian-absorbing-damage = The Confluence shields {$target} from harm!

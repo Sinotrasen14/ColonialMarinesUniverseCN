@@ -43,3 +43,6 @@ research-sim-status-no-reference-picked = 未选择参考属性
 research-sim-status-reference-unadjustable = 参考属性无法调整
 research-sim-status-already-in-target = 引用属性已存在于目标中
 research-sim-status-inequal = 目标和参考属性水平必须相等
+research-sim-status-conflict-cancel = WARNING: {$REFERENCE} CONFLICTS WITH {$TARGET} - BOTH WILL CANCEL OUT
+research-sim-status-conflict-target-survives = WARNING: {$REFERENCE} CONFLICTS WITH {$TARGET} - {$REFERENCE} WILL NOT BE ADDED, {$TARGET} DROPS TO LEVEL {$LEVEL}
+research-sim-status-conflict-reference-survives = WARNING: {$REFERENCE} CONFLICTS WITH {$TARGET} - {$TARGET} WILL BE REMOVED, {$REFERENCE} ADDED AT LEVEL {$LEVEL}

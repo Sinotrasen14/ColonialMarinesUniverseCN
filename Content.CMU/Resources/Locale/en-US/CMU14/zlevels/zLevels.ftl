@@ -36,6 +36,7 @@ cmu-zlevel-ladder-unstable = 梯子因附近没有支撑而摇晃！
 cmu-zlevel-ladder-collapse = 无支撑的梯子塌回其收纳框架中！
 cmu-zlevel-ladder-retract-no-hand = 你需要空出一只手才能收回梯子。
 cmu-zlevel-ladder-retract-finish = 你收回了梯子。
+cmu-zlevel-ladder-no-footing = You feel no secure footing at the other end and hold on. You stay where you are.
 # AU14 (building overhaul): stage 1 of the look-up cycle (faint upper ghost).
 cmu-zlevel-faint-up-enabled = 你向上瞥了一眼，隐约辨认出上方的一层。
 cmu-zlevel-ladder-throw-start-self = 你准备将{THE($item)}向梯子的{$direction}抛去。

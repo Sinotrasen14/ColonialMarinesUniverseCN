@@ -8,12 +8,15 @@
   description: A vicious Yautja hunting beast, all muscle, claw, and ritual scar.
   suffix: Yautja
   components:
+  - type: CMUXenoSpecies # CMU14: Hellhounds share the Yautja watch category
+    species: Yautja
   - type: YautjaHellhound
   - type: K9Dog
     presetBond: true
     silentSensesAlert: true
     batteryTrick: false
     headbiteStrikes: false
+    canGrabXenos: true
     grabEscapeMessage: rmc-k9-arm-grab-escape-hellhound
     praiseMessage: rmc-k9-good-boy-hellhound
     praiseSound: /Audio/_RMC14/Voice/Vulpkanin/dog_whine.ogg
@@ -194,6 +197,9 @@
       XenoRoar: CMUYautjaHellhoundRoar
       Growl: CMUYautjaHellhoundGrowl
       Hiss: CMUYautjaHellhoundHiss
+  - type: Vocal
+    emoteSounds: CMUYautjaHellhound
+    emoteAction: null
   - type: NightVision
     alert: XenoNightVision
     overlay: true

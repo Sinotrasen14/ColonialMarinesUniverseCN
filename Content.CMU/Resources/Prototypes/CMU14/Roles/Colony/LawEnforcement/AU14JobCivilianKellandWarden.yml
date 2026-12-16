@@ -37,11 +37,6 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 7200 # 2 hours
-  - !type:TraitsRequirement
-    inverted: true
-    traits:
-    - NoEnglish
-    - CMUBadLeg
   icon: "AU14JobIconColonyKellandWarden"
   hasIcon: false
   requireAdminNotify: false
@@ -49,7 +44,6 @@
   supervisors: au14-job-supervisors-civiliankellandwarden
   accessGroups:
   - Colonist
-  - auwy
   - AUPrisonStaff
   roleWeight: 0.25
 
@@ -90,5 +84,6 @@
   - SmokablesRMC
   - ForceKellandWardenEssentialAU14
   - EyewearRMC
+  - CMUGlassesStrap
   - MasksRMC
   - HeadwearCLFAU14

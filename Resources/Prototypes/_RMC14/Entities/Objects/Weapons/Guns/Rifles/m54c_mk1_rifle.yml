@@ -4,6 +4,9 @@
   id: RMCWeaponRifleM54CMK1
   description: 一种较旧设计的脉冲步枪，通常由海军陆战队使用。使用10×24毫米无壳弹药。
   components:
+  # cmu edit start: M41s have a built-in ammo counter
+  - type: CMUAmmoCounter
+  # cmu edit end
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Rifles/m54cmk1.rsi
     layers:

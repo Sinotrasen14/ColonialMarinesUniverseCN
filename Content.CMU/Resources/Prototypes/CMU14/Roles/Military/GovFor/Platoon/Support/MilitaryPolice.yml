@@ -5,7 +5,7 @@
   name: au14-job-name-govformilitarypoliceman
   description: au14-job-description-govformilitarypoliceman
   icon: "AU14JobIconMP"
-  spawnMenuRoleName: cmu-spawn-role-military-policeman-govfor 
+  spawnMenuRoleName: cmu-spawn-role-military-policeman-govfor
   supervisors: au14-job-supervisors-govforplatco
   startingGear: AU14GearGOVFORMilitaryPoliceMan
   dummyStartingGear: AU14GearGOVFORMilitaryPoliceManDummy
@@ -25,6 +25,7 @@
   roundProfiles:
   - AU14RoundJobProfileMilitaryBase
   roundComponents:
+  - type: CMUMutinyLoyalist # command and MPs side with command in a mutiny
   - type: AU14CallsignRole
     category: MP
   - type: Skills
@@ -54,7 +55,12 @@
     traits:
     - NonResuscitable
     - Epilepsy
-    - NoEnglish
+    - CMUHeartCondition
+    - CMUHemophilia
+    - CMUHardOfHearing
+    - CMUClaustrophobic
+    - CMUFearOfBlood
+    - CMUWeakThrow
     - SlowRunner
     - Anemic
     - Asthmatic
@@ -130,6 +136,7 @@
   - MasksRMCPVE
   - HeadwearRMCPVE
   - HelmetGarbsRMCPVE
+  - AccessoriesRMCPVE
   - PaperworkRMC
   - RecreationalRMC
   - CannedDrinksAU14

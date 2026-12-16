@@ -13,6 +13,9 @@ rmc-guide-entry-rules-general-roleplay-standards = 通用角色扮演
 rmc-guide-entry-rules-marine-character-names = 角色姓名
 rmc-guide-entry-rules-marine-roleplay-standards = 陆战队角色扮演
 rmc-guide-entry-rules-command-roleplay = 指挥角色扮演
+﻿# cmu edit start
+rmc-guide-entry-rmc = CM14 Guide
+# cmu edit end
 # cmu edit start: lore names
 rmc-guide-entry-rules-xeno-roleplay = 异形角色扮演
 # cmu edit end

@@ -37,6 +37,15 @@ public sealed class SpreadingFireTest : GameTest
 
             var system = Server.System<CMUSpreadingFireSystem>();
             Assert.DoesNotThrow(() => system.Update(0));
+            // CMU14: both parents compete for one harmless warning before the middle tile ignites.
+            var warning = SEntMan.QueryEntities<CMUFireSpreadWarningComponent>().Single();
+            var target = SComp<TransformComponent>(warning.Owner).Coordinates;
+            Assert.That(target, Is.EqualTo(new EntityCoordinates(map.Grid, 0.5f, 0.5f)));
+            Assert.That(SEntMan.QueryEntities<TileFireComponent>().Count(), Is.EqualTo(2));
+            Assert.That(warning.Comp.IgniteAt, Is.EqualTo(SGameTiming.CurTime + CMUSpreadingFireSystem.WarningDuration));
+            warning.Comp.IgniteAt = SGameTiming.CurTime;
+            system.Update(0);
+            // CMU14 end
             var fires = SEntMan.QueryEntities<TileFireComponent>().ToArray();
             Assert.That(fires, Has.Length.EqualTo(3), "The destination may only ignite once.");
             var child = fires.Single(f => !parents.Contains(f.Owner));
@@ -49,33 +58,37 @@ public sealed class SpreadingFireTest : GameTest
         });
     }
 
-    [TestCase("RMCTileFire")]
-    [TestCase("RMCHijackPipeFire")]
-    [TestCase("CMUTileFirePhoronArsonist")]
-    public async Task NonAu14FiresNeverCreepEvenWithAnExplicitSpreadDepth(string prototype)
+    // CMU14: recheck the warned tile at ignition, even if the source or the floor changes.
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task InterruptedSpreadNeverIgnitesAnotherTile(bool removeSource)
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var maps = Server.System<SharedMapSystem>();
-            for (var x = -1; x <= 1; x++)
-                for (var y = -1; y <= 1; y++)
-                    maps.SetTile(map.Grid, new Vector2i(x, y), map.Tile.Tile);
-
-            var fire = SEntMan.SpawnEntity(prototype, map.GridCoords);
+            maps.SetTile(map.Grid, new Vector2i(1, 0), map.Tile.Tile);
+            var source = SEntMan.SpawnEntity("CMUVehicleTileFire", map.GridCoords);
+            SComp<CMUSpreadingFireComponent>(source).NextSpread = TimeSpan.Zero;
             var system = Server.System<CMUSpreadingFireSystem>();
             system.Update(0);
-            Assert.That(SEntMan.HasComponent<CMUSpreadingFireComponent>(fire), Is.False,
-                "Ordinary fire must not opt into the default spread depth.");
+            var marker = SEntMan.QueryEntities<CMUFireSpreadWarningComponent>().Single();
 
-            var spread = SEntMan.EnsureComponent<CMUSpreadingFireComponent>(fire);
-            spread.Depth = 3;
-            spread.NextSpread = TimeSpan.Zero;
+            if (removeSource)
+                SEntMan.DeleteEntity(source);
+            else
+            {
+                var blocker = SEntMan.SpawnEntity("RMCTileFire", SComp<TransformComponent>(marker.Owner).Coordinates);
+                Assert.That(SEntMan.HasComponent<TileFireComponent>(blocker), Is.True);
+            }
+
+            marker.Comp.IgniteAt = SGameTiming.CurTime;
             system.Update(0);
-            Assert.That(SEntMan.QueryEntities<TileFireComponent>().Count(), Is.EqualTo(1),
-                "An explicit depth must not bypass the AU14-only spread restriction.");
+            Assert.That(SEntMan.IsQueuedForDeletion(marker.Owner), Is.True);
+            Assert.That(SEntMan.QueryEntities<TileFireComponent>().Count(), Is.EqualTo(removeSource ? 0 : 2));
         });
     }
+    // CMU14 end
 
     [TestCase("RMCTileFire", false)]
     [TestCase("RMCHijackPipeFire", false)]

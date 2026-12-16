@@ -1,0 +1,51 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from TerraGov Marine Corps (coff-rumc fork) icons/UI_icons/map_blips.dmi; hive structure and geothermal generator minimap markers.",
+    "size": {
+        "x": 7,
+        "y": 7
+    },
+    "states": [
+        {
+            "name": "silo_passive",
+            "delays": [
+                [
+                    0.7,
+                    0.12,
+                    0.12,
+                    0.12
+                ]
+            ]
+        },
+        {
+            "name": "spawner_passive",
+            "delays": [
+                [
+                    0.7,
+                    0.12,
+                    0.12,
+                    0.12
+                ]
+            ]
+        },
+        {
+            "name": "tower"
+        },
+        {
+            "name": "phero"
+        },
+        {
+            "name": "xeno_turret_passive"
+        },
+        {
+            "name": "generator_on"
+        },
+        {
+            "name": "generator_off"
+        },
+        {
+            "name": "generator_corrupt"
+        }
+    ]
+}

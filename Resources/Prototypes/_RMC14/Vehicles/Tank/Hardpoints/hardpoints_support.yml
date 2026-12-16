@@ -1,8 +1,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankWarningArray # CMU14
-  name: 集成武器传感器阵列
-  description: 一种集成传感器阵列，可提高搭载武器的精度和射速。
+  name: AN/VSG-21 integrated weapons sensor array
+  description: An integrated sensor array that improves accuracy and fire rate of onboard weapons.
   components:
   - type: Sprite
     state: warray
@@ -26,8 +26,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankOverdriveEnhancer # CMU14
-  name: 超载增强器
-  description: 坦克用超载增强器支援附件。
+  name: M412C1 overdrive enhancer
+  description: An overdrive enhancer support attachment for a tank.
   components:
   - type: Sprite
     state: odrive_enhancer
@@ -50,15 +50,15 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankRocketLauncher # CMU14
-  name: 烟幕发射器
-  description: 坦克用烟幕发射器支援附件。
+  name: M157A1 smoke launcher
+  description: A smoke launcher support attachment for a tank.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     state: slauncher_0
   - type: HardpointItem
@@ -117,15 +117,15 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankRocketLauncherTWE # CMU14
-  name: 不合适的 L-39T 烟雾弹发射器
-  description: 一种用于 FV150 的支援模块，仿照 UA 为其车辆使用的支援模块。
+  name: L-39T Smoke Discharger
+  description: A support module for the FV150, based off those used by the UA for their vehicles.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     sprite: CMU14/Structures/vehicles/fv150/icons.rsi
     state: slauncher_0
@@ -185,19 +185,18 @@
   - type: HardpointVisual
     vehicleState: slauncher_0
 
-
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankFlareModule # CMU14
-  name: 照明弹模块
-  description: 用于坦克的照明弹发射器支援附件。
+  name: M74A1 flare module
+  description: A flare launcher support attachment for a tank.
   components:
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
         ents: []
-        showEnts: false
-        occludes: true
+        showEnts: False
+        occludes: True
   - type: Sprite
     state: slauncher_1
   - type: HardpointItem
@@ -259,8 +258,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankArtilleryModule # CMU14
-  name: 火炮模块
-  description: 用于坦克的火炮支援模块。
+  name: AN/VSG-5 integrated weapons artillery module
+  description: An artillery support module for a tank.
   components:
   - type: Sprite
     state: artillery
@@ -285,8 +284,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankSnowplow # CMU14
-  name: 坦克扫雪铲
-  description: 一种用于坦克的加固型扫雪铲附件。
+  name: M17 tank snowplow
+  description: A reinforced snowplow attachment for a tank.
   components:
   - type: Sprite
     state: snowplow
@@ -310,8 +309,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankMountedFlag # CMU14
-  name: 装配的UA旗帜
-  description: M34A2-A多用途炮塔的安装支架上有一面美洲联合旗帜。仅仅是看到它，你便感到一股能量迸发。
+  name: Mounted UA Flag
+  description: A United Americas flag on a mounting support for the M34A2-A Multipurpose Turret. You feel a burst of energy by its mere sight.
   components:
   - type: Sprite
     state: mounted_flag
@@ -344,9 +343,9 @@
 
 - type: entity
   parent: VehicleTankHardpointBase
-  id: TWEVehicleTankArtilleryModule # CMU14
-  name: 不合适的火炮模块
-  description: 一种用于坦克的火炮支援模块。
+  id: VehicleTankArtilleryModuleTWE # CMU14
+  name: L15A1 Artillery module
+  description: An artillery support module for a tank.
   components:
   - type: Sprite
     sprite: CMU14/Structures/vehicles/fv150/icons.rsi
@@ -381,8 +380,8 @@
 - type: entity
   parent: VehicleTankHardpointBase
   id: VehicleTankSnowplowTWE # CMU14
-  name: 不合适的坦克扫雪铲
-  description: 用于坦克的加固型扫雪铲附件。
+  name: L5C1 tank snowplow
+  description: A reinforced snowplow attachment for a tank.
   components:
   - type: Sprite
     state: snowplow
