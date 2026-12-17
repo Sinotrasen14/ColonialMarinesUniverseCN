@@ -13,11 +13,14 @@ set PORT=1212
 set DOTNET="C:\Program Files\dotnet\dotnet.exe"
 rem Extra server cvars, e.g. --cvar game.lobbyduration=300
 set EXTRA=
-rem Folder holding nginx.exe, to rate limit client downloads (Tools\ServerHosting\nginx.conf). Leave empty to
-rem serve them straight from the server. With nginx, it takes TCP %PORT% and the server's HTTP moves to
-rem STATUS_PORT; both ports are also written in nginx.conf, so change them there too.
+rem Folder holding nginx.exe. When set, Tools\ServerHosting\download_proxy.bat starts nginx to rate limit
+rem client downloads, plus the first-download CDN redirect once Tools\ServerHosting\cdn_redirect.ini exists.
+rem nginx then takes TCP %PORT% and the server's HTTP moves to STATUS_PORT; both ports are also written in
+rem nginx.conf, so change them there too. Leave empty to serve downloads straight from the server.
 set NGINX_DIR=
 set STATUS_PORT=1214
+rem Python, for the CDN redirect.
+set PYTHON=python
 rem ------------------------------------------------------------------------
 
 if /i "%~1"=="run" goto run
@@ -42,14 +45,8 @@ if /i "%~1"=="build" (
 :run
 set STATUS_BIND=*:%PORT%
 if defined NGINX_DIR (
-    if not exist "%NGINX_DIR%\nginx.exe" (
-        echo nginx.exe not found in %NGINX_DIR%
-        goto fail
-    )
     set STATUS_BIND=127.0.0.1:%STATUS_PORT%
-    echo Starting nginx on TCP %PORT% ...
-    "%NGINX_DIR%\nginx.exe" -p "%NGINX_DIR%" -s quit >nul 2>&1
-    start "nginx" /d "%NGINX_DIR%" "%NGINX_DIR%\nginx.exe" -p "%NGINX_DIR%" -c "%~dp0Tools\ServerHosting\nginx.conf"
+    call "%~dp0Tools\ServerHosting\download_proxy.bat" start || goto fail
 )
 
 echo Starting the server on port %PORT% ...
@@ -57,7 +54,7 @@ cd /d "%~dp0bin\Content.Server"
 rem loginlocal=false: behind a tunnel every player looks local and would get host admin.
 Content.Server.exe --cvar net.port=%PORT% --cvar status.bind=%STATUS_BIND% --cvar console.loginlocal=false %EXTRA%
 echo The server has stopped.
-if defined NGINX_DIR "%NGINX_DIR%\nginx.exe" -p "%NGINX_DIR%" -s quit
+if defined NGINX_DIR call "%~dp0Tools\ServerHosting\download_proxy.bat" stop
 goto end
 
 :fail
