@@ -66,6 +66,7 @@ public sealed partial class NuclearWarSystem
         {
             rule.Deadline = null;
             rule.FinalRevision++;
+            ResetCountdownEffects(rule);
         }
 
         RaiseNetworkEvent(new NuclearStatusEvent([], 0, false));

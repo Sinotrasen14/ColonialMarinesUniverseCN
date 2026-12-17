@@ -13,6 +13,12 @@ public static class NuclearRules
     public const int StageSeconds = 90;
     public const int FinalSeconds = 600;
     public const int DisruptSeconds = 5;
+    /// <summary>Govfor's requisitions budget when the war starts; the printers pay for the rest.</summary>
+    public const int StartingFunds = 5000;
+    /// <summary>Minutes into the round before the hive can turn a broken communication tower into a pylon.</summary>
+    public const int TowerTakeoverMinutes = 30;
+    public const int StageReward = 500;
+    public const int FinalStageReward = 5000;
     // The detonation: enough total intensity to level everything out to the explosion size limit.
     public const float BlastIntensity = 100_000_000f;
     public const float BlastSlope = 500f;

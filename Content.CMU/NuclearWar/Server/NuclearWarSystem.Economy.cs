@@ -157,6 +157,20 @@ public sealed partial class NuclearWarSystem
         _boons.CMUAddRoyalResin(hive, whole);
     }
 
+    /// <summary>Surface reactors the hive holds corrupted; any of them keeps the hive from collapsing.</summary>
+    private int CorruptedReactors()
+    {
+        var count = 0;
+        var query = EntityQueryEnumerator<CMUCorruptibleReactorComponent>();
+        while (query.MoveNext(out var corruption))
+        {
+            if (corruption.Corrupted)
+                count++;
+        }
+
+        return count;
+    }
+
     private void UpdateReactorBlip(Entity<CMUCorruptibleReactorComponent> ent, RMCFusionReactorComponent reactor)
     {
         var state = ent.Comp.Corrupted ? "generator_corrupt"

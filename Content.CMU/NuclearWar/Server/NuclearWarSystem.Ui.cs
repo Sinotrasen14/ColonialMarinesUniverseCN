@@ -179,6 +179,7 @@ public sealed partial class NuclearWarSystem
         }
 
         rule.Deadline = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.FinalSeconds);
+        ShowBombArmed(rule);
         ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-final"));
         UpdateBombUi(ent, rule);
     }

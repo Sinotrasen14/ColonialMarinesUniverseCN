@@ -11,6 +11,18 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     public readonly List<EntityUid> Printers = new();
     public EntityUid? Target;
     public TimeSpan? Deadline;
+    /// <summary>The detonation sound is playing; the deadline has moved to where it ends.</summary>
+    public bool DetonationStarted;
+    public EntityUid? DetonationAudio;
+    /// <summary>The countdown's music: the start piece, then the seven-minute piece.</summary>
+    public EntityUid? StartMusic;
+    public EntityUid? StageMusic;
+    public bool StageMusicPlayed;
+    /// <summary>When the bomb beeps next during the countdown.</summary>
+    public TimeSpan NextBeep;
+    /// <summary>The hive has heard the five- and one-minute warnings for the current countdown.</summary>
+    public bool XenoWarnedFive;
+    public bool XenoWarnedOne;
     public TimeSpan NextUpdate;
     public bool HadMarines;
     public bool HadXenos;
@@ -99,7 +111,7 @@ public sealed partial class CMUNuclearPrinterComponent : Component
         Completed++;
         Revision++;
         StageEnd = null;
-        return Completed == Total ? 2000 : 1000;
+        return Completed == Total ? NuclearRules.FinalStageReward : NuclearRules.StageReward;
     }
 
     /// <summary>

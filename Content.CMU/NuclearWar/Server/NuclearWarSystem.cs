@@ -58,6 +58,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         {
             _surface = null;
             _surfaceMap = null;
+            RestoreTowerTakeover();
         });
         SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractHandEvent>(OnPrinter);
         SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractUsingEvent>(OnRepair);
@@ -109,6 +110,8 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             rule.Printers.Add(Spawn("CMUNuclearPrinter" + channels[i], sites[i]));
         }
         SetupEconomy(rule, grid);
+        // Govfor starts lean and earns its requisitions from the printers.
+        _requisitions.ChangeBudget(NuclearRules.StartingFunds - _requisitions.GetFunds("govfor"), "govfor");
         ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-start"));
         return true;
     }
@@ -274,6 +277,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
         // Like TGMC, defusing only stops the timer. Disks, bolts and safety stay as they were.
         args.Handled = true;
+        ResetCountdownEffects(rule);
         UpdateBombUi(ent, rule);
         rule.NextUpdate = Timing.CurTime;
         RaiseNetworkEvent(new NuclearStatusEvent([], 0, false));
@@ -337,18 +341,18 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             return;
 
         var collapse = rule.Cycle.SecondsLeft(Timing.CurTime);
-        if (rule.Deadline is { } deadline)
+        if (rule.Deadline != null)
         {
-            var left = (int) Math.Ceiling((deadline - Timing.CurTime).TotalSeconds);
-            if (left > 0)
-                RaiseNetworkEvent(new NuclearStatusEvent([], left, false) { CollapseSeconds = collapse });
-            else
+            if (TickCountdown(rule))
             {
                 RaiseNetworkEvent(new NuclearStatusEvent([], 0, true));
-                _audio.PlayGlobal(new SoundPathSpecifier("/Audio/CMU14/RoundEnd/nuclear_detonation2.ogg"), Filter.Broadcast(), true);
                 Detonate(rule);
                 Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
+                return;
             }
+
+            var left = (int) Math.Ceiling((rule.Deadline.Value - Timing.CurTime).TotalSeconds);
+            RaiseNetworkEvent(new NuclearStatusEvent([], Math.Max(left, 1), false) { CollapseSeconds = collapse });
             return;
         }
 
@@ -446,7 +450,8 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         }
 
         var collapsing = rule.Cycle.CollapseAt != null;
-        var gained = rule.Cycle.Tick(Timing.CurTime, structures, activeHumans, livingXenos, hive.BurrowedLarva);
+        var gained = rule.Cycle.Tick(Timing.CurTime, structures, activeHumans, livingXenos, hive.BurrowedLarva,
+            CorruptedReactors());
         if (gained > 0)
             _hive.ChangeBurrowedLarva(main, gained);
 

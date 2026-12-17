@@ -62,6 +62,9 @@ public sealed partial class NuclearWarSystem
                     ? deadline + minute
                     : deadline - minute < Timing.CurTime ? Timing.CurTime : deadline - minute;
                 rule.NextUpdate = Timing.CurTime;
+                // More time puts the detonation sound off; it starts again when the time left reaches it.
+                if (args.Action == CMUNuclearAdminAction.AddMinute && rule.DetonationStarted)
+                    ResetCountdownEffects(rule);
                 var left = (rule.Deadline.Value - Timing.CurTime).ToString(@"mm\:ss");
                 AdminLog(args.Actor, $"set the nuclear countdown to {left}");
                 break;

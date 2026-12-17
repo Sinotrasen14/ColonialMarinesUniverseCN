@@ -116,7 +116,7 @@ public sealed class NuclearWarTest
             printer.StageEnd = now + TimeSpan.FromSeconds(NuclearRules.StageSeconds);
             now += TimeSpan.FromSeconds(90);
             Assert.That(printer.CompleteStageAndGetReward(now - TimeSpan.FromMilliseconds(1)), Is.Zero);
-            Assert.That(printer.CompleteStageAndGetReward(now), Is.EqualTo(stage == 5 ? 2000 : 1000));
+            Assert.That(printer.CompleteStageAndGetReward(now), Is.EqualTo(stage == 5 ? NuclearRules.FinalStageReward : NuclearRules.StageReward));
             Assert.That(printer.CompleteStageAndGetReward(now + TimeSpan.FromMinutes(5)), Is.Zero);
             Assert.That(printer.Completed, Is.EqualTo(stage));
         }
@@ -159,7 +159,8 @@ public sealed class NuclearWarTest
             printer.Disk = null;
             Assert.That(printer.CompleteStageAndGetReward(TimeSpan.FromHours(1)), Is.Zero);
         }
-        Assert.That(total, Is.EqualTo(18000));
+        // Three printers of five stages: 4 x 500 + 5000 each.
+        Assert.That(total, Is.EqualTo(21000));
     }
 
     [Test]
@@ -189,7 +190,7 @@ public sealed class NuclearWarTest
         {
             var end = TimeSpan.FromSeconds(stage * NuclearRules.StageSeconds);
             printer.StageEnd = end;
-            Assert.That(printer.CompleteStageAndGetReward(end), Is.EqualTo(stage == 4 ? 2000 : 1000));
+            Assert.That(printer.CompleteStageAndGetReward(end), Is.EqualTo(stage == 4 ? NuclearRules.FinalStageReward : NuclearRules.StageReward));
         }
 
         Assert.That(printer.Progress(TimeSpan.Zero), Is.EqualTo(1f));
@@ -206,5 +207,24 @@ public sealed class NuclearWarTest
         printer.SetTotal(NuclearRules.MaxStages + 5);
         Assert.That(printer.Total, Is.EqualTo(NuclearRules.MaxStages));
         Assert.That(printer.Progress(TimeSpan.Zero), Is.EqualTo(1f / NuclearRules.MaxStages));
+    }
+
+    [Test]
+    public void CorruptedReactorsHoldOffCollapseButMakeNoLarva()
+    {
+        var cycle = new NuclearHiveCycle();
+        cycle.Tick(TimeSpan.Zero, 0, 100, 1, 0);
+        Assert.That(cycle.Tick(TimeSpan.FromMinutes(5), 0, 100, 1, 0), Is.Zero);
+        Assert.That(cycle.CollapseAt, Is.EqualTo(TimeSpan.FromMinutes(10)));
+
+        // A corrupted reactor cancels the countdown, and keeps it off, without producing larva.
+        Assert.That(cycle.Tick(TimeSpan.FromMinutes(6), 0, 100, 1, 0, corruptedReactors: 1), Is.Zero);
+        Assert.That(cycle.CollapseAt, Is.Null);
+        Assert.That(cycle.Tick(TimeSpan.FromMinutes(30), 0, 100, 1, 0, corruptedReactors: 1), Is.Zero);
+        Assert.That(cycle.CollapseAt, Is.Null);
+
+        // Losing it starts the countdown again at once, as losing the last structure would.
+        cycle.Tick(TimeSpan.FromMinutes(31), 0, 100, 1, 0);
+        Assert.That(cycle.CollapseAt, Is.EqualTo(TimeSpan.FromMinutes(36)));
     }
 }

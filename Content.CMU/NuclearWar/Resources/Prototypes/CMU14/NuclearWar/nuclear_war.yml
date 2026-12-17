@@ -36,10 +36,12 @@
   - type: Clickable
   - type: InteractionOutline
   - type: TacticalMapTracked
-  # Both sides always see the objective live, not only on the last published govfor map.
+  # Both sides always see the objective live, not only on the last published map. Humans are covered as marines
+  # too: a player's map can keep the default marine faction when the job's govfor faction lands after it syncs.
   - type: TacticalMapAlwaysVisible
     visibleToXenos: true
     visibleToGovfor: true
+    visibleToMarines: true
   - type: CMUNuclearMarker
   - type: Sprite
     noRot: true
@@ -78,7 +80,19 @@
     sprite: Objects/Devices/nuke.rsi
     layers:
     - state: nuclearbomb_base
+      map: ["enum.NukeVisualLayers.Base"]
     - state: nuclearbomb_deployed_unlit
+      map: ["enum.NukeVisualLayers.Unlit"]
+      shader: unshaded
+  # The stock nuke's lights: steady when idle, timing while counting down, exploding through the final sound.
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NukeVisuals.State:
+        enum.NukeVisualLayers.Unlit:
+          Idle: {state: nuclearbomb_deployed_unlit}
+          Armed: {state: nuclearbomb_timing}
+          YoureFucked: {state: nuclearbomb_exploding}
   - type: TacticalMapIcon
     icon:
       sprite: /Textures/CMU14/NuclearWar/map_blips.rsi

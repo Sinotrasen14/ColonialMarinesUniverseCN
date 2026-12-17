@@ -27,12 +27,17 @@ public sealed class NuclearHiveCycle
         return true;
     }
 
-    public int Tick(TimeSpan now, int structures, int activeHumans, int livingXenos, int reserves)
+    /// <summary>
+    ///     Advances collapse and larva production. Like TGMC, a corrupted reactor holds off the collapse as a hive
+    ///     structure does, but only hive structures produce larva.
+    /// </summary>
+    public int Tick(TimeSpan now, int structures, int activeHumans, int livingXenos, int reserves,
+        int corruptedReactors = 0)
     {
         _establishBy ??= now + CollapseDelay;
         var elapsed = (now - (_lastTick ?? now)).TotalSeconds;
         _lastTick = now;
-        if (structures == 0)
+        if (structures == 0 && corruptedReactors == 0)
         {
             if (now >= _establishBy)
                 CollapseAt ??= now + CollapseDelay;
@@ -41,6 +46,9 @@ public sealed class NuclearHiveCycle
 
         _establishBy = now;
         CollapseAt = null;
+        if (structures == 0)
+            return 0;
+
         var availableSlots = ReserveLimit - reserves;
         if (availableSlots <= 0 || activeHumans == 0 || elapsed <= 0)
             return 0;

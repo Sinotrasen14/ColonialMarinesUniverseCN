@@ -19,8 +19,8 @@ cmu-nw-inserted = 磁盘已插入核弹。
 cmu-nw-missing = 尚未插入红、绿、蓝三张磁盘。
 cmu-nw-final = 核弹已启动，倒计时开始！剩余 10 分钟。异形可在核弹处空手持续干扰 5 秒以拆除核弹、停止倒计时，移动或受伤会中断干扰。
 cmu-nw-reversed = 异形拆除了核弹，倒计时已停止！磁盘仍在核弹内，政府军可在控制面板重新启动，需再坚守 10 分钟。
-cmu-nw-hive = 每 15 分钟进行一次生物扫描。异形请在 5 分钟内建立蜂巢。幼虫补充速度取决于地面活跃政府军人数、双方人数比例和蜂巢建筑数量。地下幼虫储备达到 5 只时暂停补充。失去所有核心和蜂巢塔后有 5 分钟重建时间。
-cmu-nw-collapse-start = 蜂巢失去支撑，将在 5 分钟后崩溃！异形重建核心或蜂巢塔即可阻止崩溃。
+cmu-nw-hive = 每 15 分钟进行一次生物扫描。异形请在 5 分钟内建立蜂巢。幼虫补充速度取决于地面活跃政府军人数、双方人数比例和蜂巢建筑数量。地下幼虫储备达到 5 只时暂停补充。失去所有核心和蜂巢塔、且没有被腐化的反应堆时，有 5 分钟重建时间。
+cmu-nw-collapse-start = 蜂巢失去支撑，将在 5 分钟后崩溃！异形重建核心或蜂巢塔，或腐化一台反应堆，即可阻止崩溃。
 cmu-nw-collapse-stop = 蜂巢已恢复，崩溃倒计时取消。
 cmu-nw-collapse-timer = 蜂巢崩溃  { $time }
 cmu-nw-collapse-win = 蜂巢崩溃，人类胜利！
@@ -114,3 +114,8 @@ cmu-nw-ui-admin-remove-minute = −1 分钟
 cmu-nw-ui-admin-complete = 完成一个阶段
 cmu-nw-ui-admin-remove-stage = 总阶段 −1
 cmu-nw-ui-admin-add-stage = 总阶段 +1
+
+# In-character warnings to the hive about the bomb's countdown
+cmu-nw-xeno-armed = 人类启动了核弹！它会在十分钟后焚毁我们脚下的一切。姐妹们，立刻前往拆除！
+cmu-nw-xeno-five = 核弹只剩五分钟就会引爆！所有姐妹立刻前往拆除！
+cmu-nw-xeno-one = 核弹只剩一分钟就会引爆！不惜一切代价阻止它！
