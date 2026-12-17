@@ -203,12 +203,12 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             UpdatePrinterUi(ent, rule);
             return;
         }
-        else if (Marine(args.User) && !_power.IsPowered(ent.Owner))
+        else if (!HasComp<XenoComponent>(args.User) && !_power.IsPowered(ent.Owner))
         {
             _popup.PopupEntity(Loc.GetString("cmu-nw-need-power"), ent, args.User);
             return;
         }
-        else if (printer.Broken || !Marine(args.User) || printer.StageEnd != null || printer.Submitted || Exists(printer.Disk))
+        else if (printer.Broken || HasComp<XenoComponent>(args.User) || printer.StageEnd != null || printer.Submitted || Exists(printer.Disk))
             return;
         else if (printer.Completed < printer.Total)
             printer.StageEnd = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.StageSeconds);

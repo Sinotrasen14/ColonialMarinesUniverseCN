@@ -80,7 +80,6 @@ cmu-nw-ui-segment-idle = 当前没有运行中的阶段
 cmu-nw-ui-run = 继续运行
 cmu-nw-ui-print = 打印磁盘
 cmu-nw-ui-reprint = 补打磁盘
-cmu-nw-ui-govfor-only = 只有政府军可以运行此程序。
 
 # Hijack
 cmu-nw-hijack-blocked = 地面仍有 { $ground } 名政府军（共 { $total } 名）。地面政府军需少于总数的 { $percent }% 才能劫持。

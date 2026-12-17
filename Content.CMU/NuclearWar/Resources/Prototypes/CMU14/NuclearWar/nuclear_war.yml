@@ -102,7 +102,7 @@
   parent: CMUNuclearPrinterBase
   id: CMUNuclearPrinterRed
   name: 红色磁盘打印机
-  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。政府军通过终端界面继续运行程序并打印磁盘。异形可打断当前阶段。
+  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。异形以外的任何人都可通过终端界面运行程序并打印磁盘。异形可打断当前阶段。
   components:
   - type: CMUNuclearPrinter
     channel: Red
@@ -131,7 +131,7 @@
   parent: CMUNuclearPrinterBase
   id: CMUNuclearPrinterGreen
   name: 绿色磁盘打印机
-  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。政府军通过终端界面继续运行程序并打印磁盘。异形可打断当前阶段。
+  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。异形以外的任何人都可通过终端界面运行程序并打印磁盘。异形可打断当前阶段。
   components:
   - type: CMUNuclearPrinter
     channel: Green
@@ -160,7 +160,7 @@
   parent: CMUNuclearPrinterBase
   id: CMUNuclearPrinterBlue
   name: 蓝色磁盘打印机
-  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。政府军通过终端界面继续运行程序并打印磁盘。异形可打断当前阶段。
+  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。异形以外的任何人都可通过终端界面运行程序并打印磁盘。异形可打断当前阶段。
   components:
   - type: CMUNuclearPrinter
     channel: Blue

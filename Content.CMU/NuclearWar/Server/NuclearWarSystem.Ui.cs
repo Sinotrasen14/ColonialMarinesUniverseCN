@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._RMC14.Xenonids;
 using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Coordinates.Helpers;
@@ -187,12 +188,10 @@ public sealed partial class NuclearWarSystem
         if (Objective() is not { Deadline: null } rule || !rule.Printers.Contains(ent.Owner))
             return;
 
+        // Anyone but a xeno may run the program; xenos only disrupt it.
         var printer = ent.Comp;
-        if (!Marine(args.Actor))
-        {
-            _popup.PopupEntity(Loc.GetString("cmu-nw-ui-govfor-only"), ent, args.Actor);
+        if (HasComp<XenoComponent>(args.Actor))
             return;
-        }
 
         if (!CanRun(printer, Exists(printer.Disk)))
         {
