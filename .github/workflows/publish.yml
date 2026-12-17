@@ -89,6 +89,8 @@ jobs:
       - name: Check published version
         id: start
         run: python3 Tools/publish_multi_request.py check
+        env:
+          ROBUST_CDN_URL: ${{ vars.ROBUST_CDN_URL }} # CMU14: a fork's own Robust.Cdn, when set
 
   # CMU14: Build artifacts independently; upload retries must not rerun these jobs.
   package:
@@ -214,6 +216,7 @@ jobs:
         run: python3 Tools/publish_multi_request.py --upload-workers 1
         env:
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          ROBUST_CDN_URL: ${{ vars.ROBUST_CDN_URL }} # CMU14: a fork's own Robust.Cdn, when set
           PUBLISH_ENGINE_VERSION: ${{ needs.publish_start.outputs.engine-version }}
 
       # CMU14: a clean publish replaces any test merge build, so every test merge label goes, "Test Merge" included.
@@ -229,3 +232,5 @@ jobs:
       - name: Verify packages without publishing
         if: inputs.dry_run
         run: python3 Tools/publish_multi_request.py verify
+        env:
+          ROBUST_CDN_URL: ${{ vars.ROBUST_CDN_URL }} # CMU14: a fork's own Robust.Cdn, when set
