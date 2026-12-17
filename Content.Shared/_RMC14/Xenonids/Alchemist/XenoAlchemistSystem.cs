@@ -144,7 +144,7 @@ public sealed partial class XenoAlchemistSystem : EntitySystem
 
         var doAfter = new DoAfterArgs(EntityManager, xeno.Owner, xeno.Comp.ProduceDelay, new XenoProduceChemicalDoAfterEvent(), xeno.Owner)
         {
-            BreakOnMove = true,
+            BreakOnMove = false,
             DuplicateCondition = DuplicateConditions.SameEvent,
             CancelDuplicate = true,
         };
@@ -359,7 +359,7 @@ public sealed partial class XenoAlchemistSystem : EntitySystem
 
         var reagent = GetReagent(mixture);
         var available = solutionEnt.Value.Comp.Solution.AvailableVolume;
-        var amount = FixedPoint2.Min(FixedPoint2.New(potency), available);
+        var amount = FixedPoint2.Min(FixedPoint2.New(potency + 2), available);
         if (amount <= FixedPoint2.Zero)
             return false;
 

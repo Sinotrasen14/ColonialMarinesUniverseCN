@@ -161,7 +161,7 @@ public sealed class XenoAlchemistTest
                 Assert.That(solutions.TryGetInjectableSolution(target, out _, out var solution), Is.True);
                 Assert.Multiple(() =>
                 {
-                    Assert.That(solution!.GetTotalPrototypeQuantity("RMCXenoAlchPurge"), Is.EqualTo(FixedPoint2.New(9)));
+                    Assert.That(solution!.GetTotalPrototypeQuantity("RMCXenoAlchPurge"), Is.EqualTo(FixedPoint2.New(11)));
                     Assert.That(TotalDamage(entMan, target), Is.EqualTo(20));
                     Assert.That(comp.Sagunine + comp.Cholinine + comp.Noctine, Is.Zero);
                 });
