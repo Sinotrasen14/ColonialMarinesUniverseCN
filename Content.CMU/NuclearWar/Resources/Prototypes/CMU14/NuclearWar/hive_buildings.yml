@@ -165,6 +165,36 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
 
+# Feeds the biomass rule set (CMUXenoMutationsRule); does nothing without it.
+- type: entity
+  parent: CMUHiveBuildingBase
+  id: CMUHiveMutationTower
+  name: 突变之塔
+  description: 一个从地面长出的病态凸起物，渗出加速突变的化学物质。每座塔使蜂巢每只异形的生物质每分钟多 0.75。
+  components:
+  - type: CMUHiveBuilding
+    cost: 300
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
+      state: tower
+  - type: CMUMutationTower
+    income: 0.75
+  - type: Sprite
+    sprite: CMU14/NuclearWar/hive_towers_2x2.rsi
+    state: mutationtower
+  - type: PointLight
+    radius: 2
+    energy: 2
+    color: "#4ADE80"
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
 - type: entity
   parent: CMUHiveBuildingBase
   id: CMUHivePheromoneTower

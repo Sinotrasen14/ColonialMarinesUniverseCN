@@ -5,6 +5,10 @@ namespace Content.Shared.CMU14.Xenomorphs.Hive;
 [ByRefEvent]
 public readonly record struct CMULarvaBurstEvent(EntityUid Victim, EntityUid? Hive);
 
+/// <summary>Raised broadcast once a xeno has secured a host in a nest.</summary>
+[ByRefEvent]
+public readonly record struct CMUHostNestedEvent(EntityUid Xeno, EntityUid Victim);
+
 /// <summary>Per-hive royal resin rates. Hives without it use the CMU defaults.</summary>
 [RegisterComponent]
 public sealed partial class CMUHiveResinRatesComponent : Component

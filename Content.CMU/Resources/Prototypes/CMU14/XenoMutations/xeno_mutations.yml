@@ -1,0 +1,229 @@
+# Xeno biomass and mutations, after TGMC. A host mode mounts it by adding CMUXenoMutationsRule to its preset's rules;
+# admins can also start it mid-round with `addgamerule CMUXenoMutationsRule`.
+- type: entity
+  id: CMUXenoMutationsRule
+  parent: BaseGameRule
+  components:
+  - type: CMUXenoMutationsRule
+
+- type: entity
+  id: CMUActionXenoMutations
+  name: 突变
+  description: 花费生物质购买突变。进化时会失去全部突变，并退还花掉的生物质。
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 0.5
+  - type: Sprite
+    layers:
+    - sprite: _RMC14/Actions/xeno_actions.rsi
+      state: empower
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CMUMutationsActionEvent
+
+- type: entity
+  id: CMUActionMutationPheromones
+  name: 突变信息素
+  description: 选择突变光环释放的信息素，或停止释放。不消耗等离子，与种族自带的信息素分开计算。
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 1
+  - type: Sprite
+    layers:
+    - sprite: _RMC14/Actions/xeno_actions.rsi
+      state: emit_pheromones
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CMUMutationPheromonesActionEvent
+
+# Invisible emitters that ride on a xeno with the Pheromones mutation, one per tier.
+- type: entity
+  id: CMUMutationPheromoneEmitter1
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: XenoPheromonesObject
+  - type: XenoPheromones
+    pheromonesRange: 7
+    pheromonesMultiplier: 1.5
+    pheromonesPlasmaCost: 0
+    pheromonesPlasmaUpkeep: 0
+  - type: HiveMember
+
+- type: entity
+  parent: CMUMutationPheromoneEmitter1
+  id: CMUMutationPheromoneEmitter2
+  components:
+  - type: XenoPheromones
+    pheromonesRange: 8
+    pheromonesMultiplier: 3
+    pheromonesPlasmaCost: 0
+    pheromonesPlasmaUpkeep: 0
+
+- type: entity
+  parent: CMUMutationPheromoneEmitter1
+  id: CMUMutationPheromoneEmitter3
+  components:
+  - type: XenoPheromones
+    pheromonesRange: 9
+    pheromonesMultiplier: 4.5
+    pheromonesPlasmaCost: 0
+    pheromonesPlasmaUpkeep: 0
+
+# Survival
+
+- type: cmuXenoMutation
+  id: CMUMutationCarapace1
+  name: cmu-mutation-carapace-1
+  description: cmu-mutation-carapace-1-desc
+  category: Survival
+  cost: 5
+  components:
+  - type: CMUMutationCarapace
+    armor: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationCarapace2
+  name: cmu-mutation-carapace-2
+  description: cmu-mutation-carapace-2-desc
+  category: Survival
+  cost: 10
+  upgrades: CMUMutationCarapace1
+  components:
+  - type: CMUMutationCarapace
+    armor: 5
+
+- type: cmuXenoMutation
+  id: CMUMutationCarapace3
+  name: cmu-mutation-carapace-3
+  description: cmu-mutation-carapace-3-desc
+  category: Survival
+  cost: 15
+  upgrades: CMUMutationCarapace2
+  components:
+  - type: CMUMutationCarapace
+    armor: 10
+
+- type: cmuXenoMutation
+  id: CMUMutationVampirism
+  name: cmu-mutation-vampirism
+  description: cmu-mutation-vampirism-desc
+  category: Survival
+  cost: 15
+  components:
+  - type: CMUMutationVampirism
+    healFraction: 0.02
+    minHeal: 10
+
+- type: cmuXenoMutation
+  id: CMUMutationLeech
+  name: cmu-mutation-leech
+  description: cmu-mutation-leech-desc
+  category: Survival
+  cost: 25
+  upgrades: CMUMutationVampirism
+  components:
+  - type: CMUMutationVampirism
+    healFraction: 0.05
+    minHeal: 10
+
+- type: cmuXenoMutation
+  id: CMUMutationRegeneration1
+  name: cmu-mutation-regeneration-1
+  description: cmu-mutation-regeneration-1-desc
+  category: Survival
+  cost: 10
+  components:
+  - type: CMUMutationRegeneration
+    healFraction: 0.008
+    interval: 5
+
+- type: cmuXenoMutation
+  id: CMUMutationRegeneration2
+  name: cmu-mutation-regeneration-2
+  description: cmu-mutation-regeneration-2-desc
+  category: Survival
+  cost: 10
+  upgrades: CMUMutationRegeneration1
+  components:
+  - type: CMUMutationRegeneration
+    healFraction: 0.016
+    interval: 2.5
+
+# Attack
+
+- type: cmuXenoMutation
+  id: CMUMutationCrush
+  name: cmu-mutation-crush
+  description: cmu-mutation-crush-desc
+  category: Attack
+  cost: 5
+  components:
+  - type: CMUMutationCrush
+    structureDamageBonus: 0.2
+
+- type: cmuXenoMutation
+  id: CMUMutationCelerity
+  name: cmu-mutation-celerity
+  description: cmu-mutation-celerity-desc
+  category: Attack
+  cost: 10
+  components:
+  - type: CMUMutationCelerity
+    speedMultiplier: 1.1
+
+# Utility
+
+- type: cmuXenoMutation
+  id: CMUMutationIonize1
+  name: cmu-mutation-ionize-1
+  description: cmu-mutation-ionize-1-desc
+  category: Utility
+  cost: 10
+  components:
+  - type: CMUMutationIonize
+    maxPlasmaMultiplier: 1.15
+
+- type: cmuXenoMutation
+  id: CMUMutationIonize2
+  name: cmu-mutation-ionize-2
+  description: cmu-mutation-ionize-2-desc
+  category: Utility
+  cost: 20
+  upgrades: CMUMutationIonize1
+  components:
+  - type: CMUMutationIonize
+    maxPlasmaMultiplier: 1.3
+
+- type: cmuXenoMutation
+  id: CMUMutationPheromones1
+  name: cmu-mutation-pheromones-1
+  description: cmu-mutation-pheromones-1-desc
+  category: Utility
+  cost: 5
+  components:
+  - type: CMUMutationPheromones
+    emitter: CMUMutationPheromoneEmitter1
+
+- type: cmuXenoMutation
+  id: CMUMutationPheromones2
+  name: cmu-mutation-pheromones-2
+  description: cmu-mutation-pheromones-2-desc
+  category: Utility
+  cost: 10
+  upgrades: CMUMutationPheromones1
+  components:
+  - type: CMUMutationPheromones
+    emitter: CMUMutationPheromoneEmitter2
+
+- type: cmuXenoMutation
+  id: CMUMutationPheromones3
+  name: cmu-mutation-pheromones-3
+  description: cmu-mutation-pheromones-3-desc
+  category: Utility
+  cost: 15
+  upgrades: CMUMutationPheromones2
+  components:
+  - type: CMUMutationPheromones
+    emitter: CMUMutationPheromoneEmitter3
