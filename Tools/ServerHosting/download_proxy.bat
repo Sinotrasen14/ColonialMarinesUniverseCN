@@ -93,6 +93,9 @@ if not exist "%HERE%cdn_redirect.ini" (
     echo No cdn_redirect.ini: run %~nx0 without arguments to set up the CDN redirect.
     goto end
 )
+rem The mainland address list picks each player's CDN. Refresh it in the background when it is missing or over
+rem 30 days old; nginx reloads it when done, and a failed download keeps the old list.
+start "cdn_ip_update" /min cmd /c ""%PYTHON%" -u "%HERE%update_cn_ip_ranges.py" --if-older-than 30 --nginx-exe "%NGINX_DIR%\nginx.exe" > "%HERE%cn_ip_update.log" 2>&1"
 echo Starting the CDN redirect. It turns on once the game server is up and the current build is uploaded;
 echo upload progress shows in the cdn_prepare window, and each step in %HERE%cdn_prepare.log
 start "cdn_redirect" /min "%PYTHON%" "%HERE%cdn_redirect.py"
@@ -124,6 +127,7 @@ rem nginx started by hand has no pid file for -s quit, so this stops every nginx
 taskkill /f /im nginx.exe >nul 2>&1
 taskkill /fi "WINDOWTITLE eq cdn_redirect*" >nul 2>&1
 taskkill /fi "WINDOWTITLE eq cdn_prepare*" >nul 2>&1
+taskkill /fi "WINDOWTITLE eq cdn_ip_update*" >nul 2>&1
 exit /b 0
 
 :fail
