@@ -46,12 +46,22 @@ def ask_number(prompt: str, default: str) -> str:
         print("  请输入数字。")
 
 
-def ask_secret(prompt: str) -> str:
+def ask_key_part(prompt: str, hidden: bool) -> str:
+    """A key ID (shown, so it can be checked) or a secret (hidden). Keys are letters, digits and a few symbols."""
     while True:
-        # Hidden when typed at a console; plain input when piped.
-        answer = (getpass.getpass(prompt + ": ") if sys.stdin.isatty() else input(prompt + ": ")).strip()
-        if answer:
-            return answer
+        if hidden and sys.stdin.isatty():
+            # Ctrl+V does not paste at a hidden Windows prompt: it types an invisible control character.
+            answer = getpass.getpass(f"{prompt}（输入不显示；粘贴请点右键，Ctrl+V 无效）: ").strip()
+        else:
+            answer = input(f"{prompt}: ").strip()
+        if not answer:
+            continue
+        if any(not c.isprintable() or c.isspace() for c in answer):
+            print("  里面有空格或看不见的字符（多半是按了 Ctrl+V），请重新输入，粘贴请点右键。")
+            continue
+        if hidden:
+            print(f"  已输入 {len(answer)} 个字符。")
+        return answer
 
 
 def read_ini(path: Path) -> configparser.ConfigParser:
@@ -78,18 +88,18 @@ def r2_endpoint(account_or_url: str) -> str:
     return f"https://{text}.r2.cloudflarestorage.com"
 
 
-def ask_keys(creds: configparser.ConfigParser, profile: str, what: str, id_name: str, secret_name: str):
-    if creds.has_section(profile) and creds[profile].get("aws_access_key_id"):
-        key_id = creds[profile]["aws_access_key_id"]
-        print(f"  已保存{what}密钥（{key_id[:4]}…）。")
+def ask_keys(creds: configparser.ConfigParser, profile: str, what: str, id_name: str, secret_name: str,
+             force: bool = False):
+    if not force and creds.has_section(profile) and creds[profile].get("aws_access_key_id"):
+        print(f"  已保存{what}密钥：{id_name} {creds[profile]['aws_access_key_id']}")
         if not ask_yes(f"  重新输入{what}密钥？", False):
             return
-    else:
-        print(f"  还没有{what}密钥。输入时不会显示，保存在 {credentials_file()}。")
+    elif not force:
+        print(f"  还没有{what}密钥，保存在 {credentials_file()}。")
     if not creds.has_section(profile):
         creds.add_section(profile)
-    creds[profile]["aws_access_key_id"] = ask_secret(f"  {id_name}")
-    creds[profile]["aws_secret_access_key"] = ask_secret(f"  {secret_name}")
+    creds[profile]["aws_access_key_id"] = ask_key_part(f"  {id_name}", hidden=False)
+    creds[profile]["aws_secret_access_key"] = ask_key_part(f"  {secret_name}", hidden=True)
 
 
 def write_aws_files(creds: configparser.ConfigParser, profiles: dict[str, dict[str, str]]):
@@ -123,23 +133,33 @@ def write_aws_files(creds: configparser.ConfigParser, profiles: dict[str, dict[s
             f.write("\n")
 
 
+KEY_ERRORS = {
+    "InvalidAccessKeyId": "AccessKey 不对",
+    "SignatureDoesNotMatch": "SecretKey 不对",
+    "AccessDenied": "密钥没有这个桶的权限",
+    "NoSuchBucket": "没有这个存储桶",
+}
+
+
 def check_keys(label: str, endpoint: str, region: str, bucket: str, prefix: str, key_id: str, secret: str,
-               virtual_host: bool = True):
-    """Signs a GET for a file that does not exist: 404 means the bucket, keys and signing all work."""
+               virtual_host: bool = True) -> str | None:
+    """Signs a GET for a file that does not exist: 404 means the bucket, keys and signing all work.
+    Returns the S3 error code on failure, else None."""
     url = presign_s3_get(endpoint, region, bucket, prefix + "cdn-setup-check-missing", key_id, secret, 60, {},
                          virtual_host=virtual_host)
     try:
         urllib.request.urlopen(url, timeout=20)
-        print(f"  {label}: 可用。")
     except urllib.error.HTTPError as e:
-        if e.code == 404:
-            print(f"  {label}: 可用。")
-            return
-        code = re.search(rb"<Code>([^<]+)</Code>", e.read() or b"")
-        print(f"  {label}: 失败，HTTP {e.code} {code.group(1).decode() if code else ''}"
-              "（检查桶名、端点和密钥）")
+        if e.code != 404:
+            match = re.search(rb"<Code>([^<]+)</Code>", e.read() or b"")
+            code = match.group(1).decode() if match else f"HTTP {e.code}"
+            print(f"  {label}: 失败，{code}（{KEY_ERRORS.get(code, '检查桶名、端点和密钥')}）")
+            return code
     except OSError as e:
         print(f"  {label}: 连不上 {endpoint}（检查账户 ID 或端点，以及服务器能否访问它）：{e}")
+        return "unreachable"
+    print(f"  {label}: 可用。")
+    return None
 
 
 def main():
@@ -244,10 +264,19 @@ keep_days = {get(old, 'prepare', 'keep_days', '7')}
     print(f"\n已保存 {INI}")
 
     print("\n检查密钥：")
-    check_keys("缤纷云", S4_ENDPOINT, S4_REGION, s4_bucket, s4_prefix,
-               creds["s4"]["aws_access_key_id"], creds["s4"]["aws_secret_access_key"])
-    check_keys("R2", r2_url, "auto", r2_bucket, r2_prefix,
-               creds["r2"]["aws_access_key_id"], creds["r2"]["aws_secret_access_key"], virtual_host=False)
+    checks = [
+        ("缤纷云", "s4", "AccessKey", "SecretKey",
+         lambda: check_keys("缤纷云", S4_ENDPOINT, S4_REGION, s4_bucket, s4_prefix,
+                            creds["s4"]["aws_access_key_id"], creds["s4"]["aws_secret_access_key"])),
+        ("R2", "r2", "Access Key ID", "Secret Access Key",
+         lambda: check_keys("R2", r2_url, "auto", r2_bucket, r2_prefix,
+                            creds["r2"]["aws_access_key_id"], creds["r2"]["aws_secret_access_key"],
+                            virtual_host=False)),
+    ]
+    for what, profile, id_name, secret_name, check in checks:
+        while check() in ("InvalidAccessKeyId", "SignatureDoesNotMatch") and ask_yes(f"  重新输入{what}密钥？", True):
+            ask_keys(creds, profile, what, id_name, secret_name, force=True)
+            write_aws_files(creds, {})
     if not shutil.which("aws"):
         print("\n注意：没找到 AWS CLI，无法上传。安装：https://awscli.amazonaws.com/AWSCLIV2.msi")
 
