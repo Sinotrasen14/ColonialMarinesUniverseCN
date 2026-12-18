@@ -121,7 +121,7 @@ public sealed class NuclearWarTest
             Assert.That(printer.Completed, Is.EqualTo(stage));
         }
         Assert.That(now.TotalSeconds, Is.EqualTo(450));
-        Assert.That(NuclearRules.FinalSeconds, Is.EqualTo(600));
+        Assert.That(NuclearRules.FinalSeconds, Is.EqualTo(480));
     }
 
     [Test]

@@ -23,11 +23,10 @@ public sealed partial class NuclearWarSystem
     private static readonly SoundSpecifier DetonationSound =
         new SoundPathSpecifier("/Audio/CMU14/RoundEnd/nuclear_detonation2.ogg");
 
-    // Music for everyone: one piece as the countdown starts, another from seven minutes left. The second piece
-    // (4:25) ends with about 2:35 left.
+    // Music for everyone: one piece as the countdown starts, another from six minutes left.
     private static readonly SoundSpecifier StartMusic = new SoundPathSpecifier("/Audio/CMU14/NuclearWar/nuke_start.ogg");
     private static readonly SoundSpecifier StageMusic = new SoundPathSpecifier("/Audio/CMU14/NuclearWar/nuke_stage.ogg");
-    private static readonly TimeSpan StageMusicAt = TimeSpan.FromMinutes(7);
+    private static readonly TimeSpan StageMusicAt = TimeSpan.FromMinutes(6);
 
     private static readonly SoundSpecifier CountdownBeep = new SoundPathSpecifier("/Audio/Machines/Nuke/general_beep.ogg",
         AudioParams.Default.WithVolume(-4f).WithMaxDistance(12f));
@@ -88,8 +87,8 @@ public sealed partial class NuclearWarSystem
     }
 
     /// <summary>
-    ///     Starts the second piece of music as the countdown crosses seven minutes left. Time added back above seven
-    ///     minutes stops it, and it starts again when the countdown gets there.
+    ///     Starts the second piece of music at its countdown threshold. Adding time above the threshold stops it
+    ///     until the countdown reaches it again.
     /// </summary>
     private void UpdateStageMusic(CMUNuclearWarRuleComponent rule, TimeSpan left)
     {

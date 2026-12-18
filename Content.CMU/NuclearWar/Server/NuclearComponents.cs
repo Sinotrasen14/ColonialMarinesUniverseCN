@@ -14,7 +14,7 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     /// <summary>The detonation sound is playing; the deadline has moved to where it ends.</summary>
     public bool DetonationStarted;
     public EntityUid? DetonationAudio;
-    /// <summary>The countdown's music: the start piece, then the seven-minute piece.</summary>
+    /// <summary>The music played at the start of the countdown and during its final stage.</summary>
     public EntityUid? StartMusic;
     public EntityUid? StageMusic;
     public bool StageMusicPlayed;

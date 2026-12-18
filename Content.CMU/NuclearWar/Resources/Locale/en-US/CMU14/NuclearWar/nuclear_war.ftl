@@ -1,5 +1,5 @@
 cmu-nw-title = 核战 · Nuclear War
-cmu-nw-description = 在殖民地地表争夺三台磁盘打印机。每台需完成五轮 90 秒防守，集齐磁盘后开启十分钟最终倒计时。
+cmu-nw-description = 在殖民地地表争夺三台磁盘打印机。每台需完成五轮 90 秒防守，集齐磁盘后开启八分钟最终倒计时。
 cmu-nw-start = 核战行动开始。战术地图上的彩色软盘图标为磁盘打印机（一台在洞穴，两台在室外），运行时闪烁，上方五格显示打印进度；打印出的磁盘不会显示在地图上。核弹位于另一处洞穴，图标在倒计时中闪烁。人类需维修终端，在终端界面逐次运行五个 90 秒阶段，打印三张磁盘并插入核弹。异形可空手干扰运行中的终端。
 cmu-nw-Red = 红
 cmu-nw-Green = 绿
@@ -17,8 +17,8 @@ cmu-nw-issued = 运送中
 cmu-nw-submitted = 已插入
 cmu-nw-inserted = 磁盘已插入核弹。
 cmu-nw-missing = 尚未插入红、绿、蓝三张磁盘。
-cmu-nw-final = 核弹已启动，倒计时开始！剩余 10 分钟。异形可在核弹处空手持续干扰 5 秒以拆除核弹、停止倒计时，移动或受伤会中断干扰。
-cmu-nw-reversed = 异形拆除了核弹，倒计时已停止！磁盘仍在核弹内，政府军可在控制面板重新启动，需再坚守 10 分钟。
+cmu-nw-final = 核弹已启动，倒计时开始！剩余 8 分钟。异形可在核弹处空手持续干扰 5 秒以拆除核弹、停止倒计时，移动或受伤会中断干扰。
+cmu-nw-reversed = 异形拆除了核弹，倒计时已停止！磁盘仍在核弹内，政府军可在控制面板重新启动，需再坚守 8 分钟。
 cmu-nw-hive = 每 15 分钟进行一次生物扫描。异形请在 5 分钟内建立蜂巢。幼虫补充速度取决于地面活跃政府军人数、双方人数比例和蜂巢建筑数量。地下幼虫储备达到 5 只时暂停补充。失去所有核心和蜂巢塔、且没有被腐化的反应堆时，有 5 分钟重建时间。
 cmu-nw-collapse-start = 蜂巢失去支撑，将在 5 分钟后崩溃！异形重建核心或蜂巢塔，或腐化一台反应堆，即可阻止崩溃。
 cmu-nw-collapse-stop = 蜂巢已恢复，崩溃倒计时取消。
@@ -59,7 +59,7 @@ cmu-nw-ui-confirm = 确认启动？
 cmu-nw-ui-hint-disks = 手持对应颜色的磁盘按"插入"。集齐三张后解锁控制。
 cmu-nw-ui-hint-anchor = 拖到目标位置后按"固定"。
 cmu-nw-ui-hint-safety = 关闭保险后即可启动。
-cmu-nw-ui-hint-start = 准备就绪。启动后需坚守 10 分钟。
+cmu-nw-ui-hint-start = 准备就绪。启动后需坚守 8 分钟。
 cmu-nw-ui-hint-armed = 倒计时进行中，控制已锁定。
 cmu-nw-ui-locked = 倒计时进行中，控制已锁定。
 cmu-nw-ui-need-disk = 需要手持{ $color }色授权磁盘。
@@ -116,6 +116,6 @@ cmu-nw-ui-admin-remove-stage = 总阶段 −1
 cmu-nw-ui-admin-add-stage = 总阶段 +1
 
 # In-character warnings to the hive about the bomb's countdown
-cmu-nw-xeno-armed = 人类启动了核弹！它会在十分钟后焚毁我们脚下的一切。姐妹们，立刻前往拆除！
+cmu-nw-xeno-armed = 人类启动了核弹！它会在八分钟后焚毁我们脚下的一切。姐妹们，立刻前往拆除！
 cmu-nw-xeno-five = 核弹只剩五分钟就会引爆！所有姐妹立刻前往拆除！
 cmu-nw-xeno-one = 核弹只剩一分钟就会引爆！不惜一切代价阻止它！

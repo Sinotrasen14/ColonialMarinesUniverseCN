@@ -11,7 +11,7 @@ public static class NuclearRules
     public const int MaxStages = 10;
     public const int AdminMinuteSeconds = 60;
     public const int StageSeconds = 90;
-    public const int FinalSeconds = 600;
+    public const int FinalSeconds = 480;
     public const int DisruptSeconds = 5;
     /// <summary>Govfor's requisitions budget when the war starts; the printers pay for the rest.</summary>
     public const int StartingFunds = 5000;

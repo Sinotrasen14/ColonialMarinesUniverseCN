@@ -58,7 +58,7 @@
   parent: CMUNuclearStation
   id: CMUNuclearTarget
   name: 核弹
-  description: 异形以外的任何人都可空手打开控制面板：插入红、绿、蓝三张磁盘后可解除固定并拖到目标位置，重新固定、关闭保险后启动十分钟倒计时。异形可空手持续干扰 5 秒拆除核弹，停止倒计时。
+  description: 异形以外的任何人都可空手打开控制面板：插入红、绿、蓝三张磁盘后可解除固定并拖到目标位置，重新固定、关闭保险后启动八分钟倒计时。异形可空手持续干扰 5 秒拆除核弹，停止倒计时。
   components:
   - type: CMUNuclearTarget
   # Static while anchored. Unanchoring makes the body dynamic so it can be pulled into position.
