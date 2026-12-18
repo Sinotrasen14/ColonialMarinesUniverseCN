@@ -36,7 +36,7 @@ public enum ArmoredContact : byte
 
 /// <summary>
 ///     Armored Warfare ricochets and penetration. Every face of a tank has its own armor, thick and sloped, which the
-///     shell's horizontal incidence adds to. A kinetic penetrator meeting a face at a steep enough effective angle may
+///     shell's horizontal incidence adds to. A shell meeting a face at a steep enough effective angle may
 ///     glance off: the contact is cancelled before it happens, so no direct damage, hull chunk, cook-off roll or
 ///     contact blast follows, and the deflected path is shown only as a tracer. A round that does strike is checked
 ///     against the face's effective thickness, and one the armor stops deals only a fraction of its damage, to that
@@ -143,8 +143,15 @@ public sealed partial class ArmoredRicochetSystem : EntitySystem
             return ArmoredContact.Overflew;
         }
 
-        if (MetaData(shell).EntityPrototype?.ID is not { } id || !rule.RicochetProjectiles.Contains(id))
+        if (MetaData(shell).EntityPrototype?.ID is not { } id)
             return ArmoredContact.Struck;
+
+        if (!rule.RicochetChances.TryGetValue(id, out var maxChance))
+        {
+            if (!rule.RicochetProjectiles.Contains(id))
+                return ArmoredContact.Struck;
+            maxChance = rule.RicochetMaxChance;
+        }
 
         if (firing == tank)
         {
@@ -153,7 +160,7 @@ public sealed partial class ArmoredRicochetSystem : EntitySystem
         }
 
         rolls ??= EnsureComp<CMUArmoredRicochetRollComponent>(shell);
-        var glance = RollGlance(tank, shell, rule, via, out var strike);
+        var glance = RollGlance(tank, shell, rule, maxChance, via, out var strike);
         rolls.Judged[tank] = glance ? ArmoredContact.Glanced : ArmoredContact.Struck;
         if (!glance)
             return ArmoredContact.Struck;
@@ -204,8 +211,8 @@ public sealed partial class ArmoredRicochetSystem : EntitySystem
         return true;
     }
 
-    private bool RollGlance(EntityUid tank, EntityUid shell, CMUArmoredWarfareRuleComponent rule, string via,
-        out Strike strike)
+    private bool RollGlance(EntityUid tank, EntityUid shell, CMUArmoredWarfareRuleComponent rule, float maxChance,
+        string via, out Strike strike)
     {
         // Logged so a playtest can tell why a shot did or did not glance.
         if (!TryStrike(tank, shell, rule, true, out strike))
@@ -218,7 +225,7 @@ public sealed partial class ArmoredRicochetSystem : EntitySystem
         var incidence = ArmoredBallistics.Incidence(strike.FaceVelocity, strike.FaceNormal);
         var angle = ArmoredBallistics.EffectiveAngle(slope, incidence);
         var chance = thickness > 0f
-            ? GlanceChance(angle, rule.RicochetMinAngle, rule.RicochetFullAngle, rule.RicochetMaxChance)
+            ? GlanceChance(angle, rule.RicochetMinAngle, rule.RicochetFullAngle, maxChance)
             : 0f;
         var glance = chance > 0f && _random.Prob(chance);
         Log.Info($"Ricochet check ({via}) on {ToPrettyString(tank)}: {strike.Zone} {FaceName(strike.FaceNormal)}, " +

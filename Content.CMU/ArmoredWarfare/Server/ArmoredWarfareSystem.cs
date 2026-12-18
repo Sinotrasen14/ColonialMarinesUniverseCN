@@ -32,9 +32,13 @@ public sealed partial class CMUArmoredWarfareRuleComponent : Component
     [DataField]
     public float MaxSpread = 8f;
 
-    /// <summary>Shells that can glance off armor plating: the kinetic penetrators.</summary>
+    /// <summary>Shells that use the default maximum ricochet chance.</summary>
     [DataField]
     public HashSet<EntProtoId> RicochetProjectiles = ["CMUProjectileLTBCannonAPFSDS"];
+
+    /// <summary>Shells with their own maximum ricochet chance.</summary>
+    [DataField]
+    public Dictionary<EntProtoId, float> RicochetChances = new();
 
     /// <summary>Degrees from the plate's normal below which a hit never glances.</summary>
     [DataField]

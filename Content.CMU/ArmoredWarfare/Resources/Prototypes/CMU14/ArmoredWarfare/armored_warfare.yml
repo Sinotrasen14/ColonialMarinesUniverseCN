@@ -5,6 +5,11 @@
   parent: BaseGameRule
   components:
   - type: CMUArmoredWarfareRule
+    ricochetMaxChance: 0.60
+    ricochetChances:
+      CMUProjectileLTBCannonHEAT: 0.80
+      RMCProjectileLTBCannon: 0.80
+      CMUProjectileLTBCannonHE: 0.90
     # Placeholder armor by height band: the turret (upper), the hull (middle) and the running gear (lower).
     # Tanks not listed use the rule's default.
     hulls:
