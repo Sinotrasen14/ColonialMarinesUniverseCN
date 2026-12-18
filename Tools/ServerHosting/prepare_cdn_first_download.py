@@ -245,7 +245,9 @@ def check_targets(config: Path, name: str, size: int) -> list[str]:
         if not ini.has_section(section):
             continue
         try:
-            request = urllib.request.Request(build_link(ini[section], name), headers={"Range": "bytes=0-0"})
+            # Cloudflare (R2 public links) refuses Python's default User-Agent with "error code: 1010".
+            request = urllib.request.Request(build_link(ini[section], name),
+                                             headers={"Range": "bytes=0-0", "User-Agent": "cmu-ss14-hosting/1.0"})
             with urllib.request.urlopen(request, timeout=30) as r:
                 total = (r.headers.get("Content-Range") or "").rpartition("/")[2] or r.headers.get("Content-Length")
         except urllib.error.HTTPError as e:

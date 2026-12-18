@@ -148,7 +148,8 @@ def check_keys(label: str, endpoint: str, region: str, bucket: str, prefix: str,
     url = presign_s3_get(endpoint, region, bucket, prefix + "cdn-setup-check-missing", key_id, secret, 60, {},
                          virtual_host=virtual_host)
     try:
-        urllib.request.urlopen(url, timeout=20)
+        # Cloudflare refuses Python's default User-Agent with "error code: 1010".
+        urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "cmu-ss14-hosting/1.0"}), timeout=20)
     except urllib.error.HTTPError as e:
         if e.code != 404:
             match = re.search(rb"<Code>([^<]+)</Code>", e.read() or b"")
@@ -195,6 +196,10 @@ def main():
                                     get(old, "target.default", "base_url")))
     print("  R2 密钥：Cloudflare 控制台 R2 →「管理 API 令牌」创建，权限选「对象读和写」、只给这个桶。")
     ask_keys(creds, "r2", "R2", "Access Key ID", "Secret Access Key")
+
+    print("\n-- 大陆 IP 列表 --")
+    ip_source = ask("APNIC 列表（delegated-apnic-latest）的下载地址；服务器访问 APNIC 不稳定时，填自己存放的副本",
+                    get(old, "ip_ranges", "source", "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest"))
 
     print("\n-- 上传 --")
     speed = ask_number("上传限速，MB/s（0 为不限；会占用服务器上行，游戏可能卡）",
@@ -253,6 +258,10 @@ profile = s4
 account = {r2_account}
 bucket = {r2_bucket}
 prefix = {r2_prefix}
+
+[ip_ranges]
+; APNIC's delegation file, for update_cn_ip_ranges.py; mainland addresses go to target.cn.
+source = {ip_source}
 
 [upload]
 max_mb_per_second = {speed}
