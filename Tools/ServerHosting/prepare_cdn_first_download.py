@@ -32,6 +32,15 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+LOG: Path | None = None
+
+
+def say(message: str):
+    """Shows a step in the window and, with --log, appends it to the log as it happens."""
+    print(message, flush=True)
+    if LOG:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {message}\n")
 
 
 def fetch(url: str, data: bytes | None = None, headers: dict | None = None):
@@ -74,7 +83,7 @@ def write_include(include: Path, what: str, request: tuple[int, str] | None):
     temp = include.with_suffix(".tmp")
     temp.write_text("\n".join(lines) + "\n", encoding="utf-8")
     os.replace(temp, include)
-    print(f"Wrote {include}")
+    say(f"Wrote {include}")
 
 
 def reload_nginx(args):
@@ -82,7 +91,7 @@ def reload_nginx(args):
         return
     prefix = args.nginx_prefix or str(Path(args.nginx_exe).parent)
     subprocess.run([args.nginx_exe, "-p", prefix, "-c", args.nginx_conf, "-s", "reload"], check=True)
-    print("Reloaded nginx")
+    say("Reloaded nginx")
 
 
 def main():
@@ -101,6 +110,8 @@ def main():
     parser.add_argument("--config", default=str(HERE / "cdn_redirect.ini"),
                         help="Where to read the upload command from when --upload is not given")
     parser.add_argument("--wait", action="store_true", help="Wait up to 15 minutes for the server to come up")
+    parser.add_argument("--log", help="Also append each step, timestamped, to this file")
+    parser.add_argument("--hold", action="store_true", help="Wait for Enter before closing the window")
     parser.add_argument("--delete", help="Command that deletes one old copy from the buckets; {name} is its name")
     parser.add_argument("--delete-delay-minutes", type=float,
                         help="Wait this long after switching builds before deleting old copies "
@@ -108,6 +119,8 @@ def main():
     parser.add_argument("--keep-days", type=float,
                         help="Delete other builds' local copies older than this (default: keep_days in the config, or 7)")
     args = parser.parse_args()
+    global LOG
+    LOG = Path(args.log) if args.log else None
 
     if Path(args.config).exists():
         ini = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None)
@@ -132,6 +145,7 @@ def main():
         return
 
     server = args.server.rstrip("/")
+    say(f"=== Preparing new players' CDN download. Waiting for the game server at {server} ...")
 
     deadline = time.monotonic() + (15 * 60 if args.wait else 0)
     while True:
@@ -145,7 +159,7 @@ def main():
             time.sleep(10)
     manifest_hash = hashlib.blake2b(manifest, digest_size=32).hexdigest().upper()
     body = fresh_request_body(manifest)
-    print(f"Build {manifest_hash}: a new player's request is {len(body)} bytes ({len(body) // 4} files)")
+    say(f"Build {manifest_hash}: a new player's request is {len(body)} bytes ({len(body) // 4} files)")
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -153,7 +167,7 @@ def main():
     path = out_dir / name
 
     if not path.exists():
-        print("Downloading the first-download reply from the server...")
+        say("Downloading the first-download reply from the server...")
         partial = path.with_suffix(".partial")
         with fetch(server + "/download", body, {
             "X-Robust-Download-Protocol": "1",
@@ -173,15 +187,17 @@ def main():
                 partial.unlink()
                 sys.exit("The server's build changed during the download; run this again")
         partial.replace(path)
-    print(f"{path} ({path.stat().st_size / 1048576:.1f} MiB)")
+    say(f"{path} ({path.stat().st_size / 1048576:.1f} MiB)")
 
     uploaded = path.with_suffix(".uploaded")
     record = out_dir / "uploaded_builds.txt"
     newly_uploaded = False
     if args.upload and not uploaded.exists():
         command = args.upload.format(file=str(path), name=name)
-        print(f"Uploading: {command}")
+        say(f"Uploading to the CDNs, progress below: {command}")
+        started = time.monotonic()
         subprocess.run(command, shell=True, check=True)
+        say(f"Uploaded in {(time.monotonic() - started) / 60:.1f} minutes")
         uploaded.touch()
         names = read_record(record)
         if name not in names:
@@ -191,6 +207,7 @@ def main():
     # Only now that the copy is reachable does nginx send anyone to it.
     write_include(Path(args.include), f"build {manifest_hash}", (len(body), name))
     reload_nginx(args)
+    say("Done: new players' first download now goes to the CDN.")
     remove_old_copies(out_dir, manifest_hash, args.keep_days)
 
     if newly_uploaded and args.delete:
@@ -214,15 +231,15 @@ def delete_old_uploads(record: Path, current: str, command: str, delay_minutes: 
         return
     # Links handed out just before the switch still point at the old copy; let them expire first.
     if delay_minutes > 0:
-        print(f"Deleting {len(old)} old copies from the buckets in {delay_minutes:g} minutes")
+        say(f"Deleting {len(old)} old copies from the buckets in {delay_minutes:g} minutes")
         time.sleep(delay_minutes * 60)
     remaining = [current]
     for name in old:
         result = subprocess.run(command.format(name=name), shell=True)
         if result.returncode == 0:
-            print(f"Deleted {name} from the buckets")
+            say(f"Deleted {name} from the buckets")
         else:
-            print(f"Could not delete {name}; will try again after the next upload")
+            say(f"Could not delete {name}; will try again after the next upload")
             remaining.append(name)
     write_record(record, remaining)
 
@@ -235,8 +252,23 @@ def remove_old_copies(out_dir: Path, current: str, keep_days: float):
             continue
         if old.stat().st_mtime < cutoff:
             old.unlink()
-            print(f"Removed {old.name}, older than {keep_days:g} days")
+            say(f"Removed {old.name}, older than {keep_days:g} days")
 
 
 if __name__ == "__main__":
-    main()
+    code = 0
+    try:
+        main()
+    except SystemExit as e:
+        if isinstance(e.code, str):
+            say(f"Failed: {e.code}")
+        code = e.code if isinstance(e.code, int) else 1
+    except subprocess.CalledProcessError as e:
+        say(f"Failed: {e.cmd} exited with {e.returncode}")
+        code = 1
+    except Exception as e:
+        say(f"Failed: {e!r}")
+        code = 1
+    if "--hold" in sys.argv and sys.stdin.isatty():
+        input("Press Enter to close this window.")
+    sys.exit(code)

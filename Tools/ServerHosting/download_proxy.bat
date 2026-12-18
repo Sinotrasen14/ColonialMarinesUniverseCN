@@ -94,9 +94,9 @@ if not exist "%HERE%cdn_redirect.ini" (
     goto end
 )
 echo Starting the CDN redirect. It turns on once the game server is up and the current build is uploaded;
-echo progress is in %HERE%cdn_prepare.log
+echo upload progress shows in the cdn_prepare window, and each step in %HERE%cdn_prepare.log
 start "cdn_redirect" /min "%PYTHON%" "%HERE%cdn_redirect.py"
-start "cdn_prepare" /min cmd /c ""%PYTHON%" "%HERE%prepare_cdn_first_download.py" --wait --server http://127.0.0.1:%STATUS_PORT% --nginx-exe "%NGINX_DIR%\nginx.exe" > "%HERE%cdn_prepare.log" 2>&1"
+start "cdn_prepare" "%PYTHON%" -u "%HERE%prepare_cdn_first_download.py" --wait --hold --log "%HERE%cdn_prepare.log" --server http://127.0.0.1:%STATUS_PORT% --nginx-exe "%NGINX_DIR%\nginx.exe"
 goto end
 
 :find_python
