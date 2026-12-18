@@ -10,7 +10,8 @@ It answers 303 to the target's link, or 418 to have nginx serve the download fro
 when redirects are off, the address has used up its quota, or anything goes wrong.
 
 Settings live in cdn_redirect.ini next to this file (see cdn_redirect.example.ini) and are re-read whenever the
-file changes. Secret keys come from environment variables named in it, never from the file.
+file changes. Secret keys never go in it: a target names an AWS CLI profile (the shared credentials file that
+setup_cdn_redirect.py writes and the upload commands use) or the environment variables holding them.
 
     python cdn_redirect.py [--config cdn_redirect.ini]
 """
@@ -110,14 +111,26 @@ _link_counter = itertools.count()
 _link_counter_lock = threading.Lock()
 
 
+def credentials_file() -> Path:
+    return Path(os.environ.get("AWS_SHARED_CREDENTIALS_FILE") or Path.home() / ".aws" / "credentials")
+
+
+def target_keys(target: configparser.SectionProxy) -> tuple[str, str]:
+    """The target's key pair, from its AWS CLI profile or from the environment variables it names."""
+    if profile := target.get("profile"):
+        creds = configparser.ConfigParser(interpolation=None)
+        creds.read(credentials_file(), encoding="utf-8")
+        return creds[profile]["aws_access_key_id"], creds[profile]["aws_secret_access_key"]
+    return os.environ[target["access_key_env"]], os.environ[target["secret_key_env"]]
+
+
 def build_link(target: configparser.SectionProxy, name: str) -> str:
     kind = target.get("type", "static")
     if kind == "static":
         base = target["base_url"]
         return (base if base.endswith("/") else base + "/") + urllib.parse.quote(name)
     if kind == "s3":
-        access_key = os.environ[target["access_key_env"]]
-        secret_key = os.environ[target["secret_key_env"]]
+        access_key, secret_key = target_keys(target)
         # Links signed in the same second are identical unless something differs, and with a per-link request
         # limit, two players sharing one link would leave the second with a 403. Stepping the lifetime through
         # expires .. expires + expires_jitter keeps up to expires_jitter + 1 links a second apart.

@@ -13,15 +13,13 @@ set PORT=1212
 set DOTNET="C:\Program Files\dotnet\dotnet.exe"
 rem Extra server cvars, e.g. --cvar game.lobbyduration=300
 set EXTRA=
-rem Folder holding nginx.exe. When set, Tools\ServerHosting\download_proxy.bat starts nginx to rate limit
-rem client downloads, plus the first-download CDN redirect once Tools\ServerHosting\cdn_redirect.ini exists.
-rem nginx then takes TCP %PORT% and the server's HTTP moves to STATUS_PORT; both ports are also written in
-rem nginx.conf, so change them there too. Leave empty to serve downloads straight from the server.
-set NGINX_DIR=
+rem Download rate limits and the first-download CDN redirect: set them up once by running
+rem Tools\ServerHosting\download_proxy.bat, which saves its answers; this file then starts it too.
+rem nginx takes TCP %PORT% and the server's HTTP moves to STATUS_PORT; both ports are also written in
+rem nginx.conf, so change them there too. Without it, downloads come straight from the server.
 set STATUS_PORT=1214
-rem Python, for the CDN redirect.
-set PYTHON=python
 rem ------------------------------------------------------------------------
+if exist "%~dp0Tools\ServerHosting\download_proxy.local.cmd" call "%~dp0Tools\ServerHosting\download_proxy.local.cmd"
 
 if /i "%~1"=="run" goto run
 

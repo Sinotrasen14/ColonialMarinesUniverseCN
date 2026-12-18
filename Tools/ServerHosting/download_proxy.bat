@@ -1,33 +1,67 @@
 @echo off
 rem Starts or stops what sits in front of the game server's HTTP port:
 rem   nginx            rate limits client downloads (nginx.conf)
-rem   cdn_redirect.py  sends new players' first download to a CDN, only once cdn_redirect.ini exists
-rem                    (copy cdn_redirect.example.ini)
+rem   cdn_redirect.py  sends new players' first download to a CDN (cdn_redirect.ini)
 rem The game server must run with --cvar status.bind=127.0.0.1:%STATUS_PORT% while nginx takes the public TCP
-rem port; both ports are also written in nginx.conf. update_and_run_server.bat calls this itself when its
-rem NGINX_DIR is set. Usage:
-rem   download_proxy.bat          start, restarting anything already running
+rem port; both ports are also written in nginx.conf. Usage:
+rem   download_proxy.bat          ask the settings (Enter keeps the saved answer), then start
+rem   download_proxy.bat start    start with the saved answers; update_and_run_server.bat does this
 rem   download_proxy.bat stop     stop
+rem The answers are saved in download_proxy.local.cmd next to this file. The questions are asked by
+rem setup_download_proxy.py; this file stays plain ASCII so it reads the same on any Windows language.
 
 setlocal
-rem ---- settings: update_and_run_server.bat passes its own ----------------
-if not defined NGINX_DIR set NGINX_DIR=
+set "HERE=%~dp0"
+set "SAVED=%HERE%download_proxy.local.cmd"
+if exist "%SAVED%" call "%SAVED%"
 if not defined STATUS_PORT set STATUS_PORT=1214
 if not defined PYTHON set PYTHON=python
-rem ------------------------------------------------------------------------
-set "HERE=%~dp0"
+set "PYTHON=%PYTHON:"=%"
+if not defined CDN set CDN=y
 
-if /i "%~1"=="stop" (
-    call :stop
-    echo Download proxy stopped.
-    exit /b 0
-)
-rem Run by double-click: keep the window open at the end.
+if /i "%~1"=="stop" goto stop_command
 set PAUSE_AT_END=
-if "%~1"=="" set PAUSE_AT_END=1
+if /i "%~1"=="start" goto start
 
+rem ---- No argument: ask, then start -------------------------------------
+set PAUSE_AT_END=1
+"%PYTHON%" --version >nul 2>&1
+if errorlevel 1 goto ask_without_python
+"%PYTHON%" "%HERE%setup_download_proxy.py" --python "%PYTHON%"
+if errorlevel 1 goto fail
+rem Reload what was just saved.
+set "NGINX_DIR="
+set "CDN="
+call "%SAVED%"
+set "PYTHON=%PYTHON:"=%"
+goto start
+
+:ask_without_python
+echo Python ("%PYTHON%") was not found. The CDN redirect needs it, so only the download rate limits will run.
+echo Install Python 3 for the CDN redirect, then run this again.
+set TRIES=0
+:ask_nginx
+set /a TRIES+=1
+if %TRIES% gtr 3 goto fail
+set "ANSWER="
+set /p "ANSWER=Folder holding nginx.exe [%NGINX_DIR%]: "
+if defined ANSWER set "NGINX_DIR=%ANSWER:"=%"
+if not exist "%NGINX_DIR%\nginx.exe" (
+    echo   No nginx.exe in that folder.
+    goto ask_nginx
+)
+set CDN=n
+> "%SAVED%" (
+    echo rem Saved by download_proxy.bat: its answers. Run it without arguments to change them.
+    echo if not defined NGINX_DIR set "NGINX_DIR=%NGINX_DIR%"
+    echo if not defined PYTHON set "PYTHON=%PYTHON%"
+    echo if not defined CDN set "CDN=%CDN%"
+)
+
+rem ---- Start ------------------------------------------------------------
+:start
 if not defined NGINX_DIR (
-    echo Set NGINX_DIR at the top of %~nx0 to the folder holding nginx.exe.
+    echo Run %~nx0 without arguments once to set it up.
     goto fail
 )
 if not exist "%NGINX_DIR%\nginx.exe" (
@@ -47,14 +81,23 @@ if not exist "%HERE%cn_ip_ranges.conf" type nul > "%HERE%cn_ip_ranges.conf"
 echo Starting nginx: download rate limits.
 start "nginx" /d "%NGINX_DIR%" "%NGINX_DIR%\nginx.exe" -p "%NGINX_DIR%" -c "%HERE%nginx.conf"
 
+if /i "%CDN%"=="n" (
+    echo CDN redirect off: every download comes from the game server.
+    goto end
+)
 if not exist "%HERE%cdn_redirect.ini" (
-    echo No cdn_redirect.ini: rate limits only, every download comes from the game server.
+    echo No cdn_redirect.ini: run %~nx0 without arguments to set up the CDN redirect.
     goto end
 )
 echo Starting the CDN redirect. It turns on once the game server is up and the current build is uploaded;
 echo progress is in %HERE%cdn_prepare.log
-start "cdn_redirect" /min %PYTHON% "%HERE%cdn_redirect.py"
-start "cdn_prepare" /min cmd /c "%PYTHON% "%HERE%prepare_cdn_first_download.py" --wait --server http://127.0.0.1:%STATUS_PORT% --nginx-exe "%NGINX_DIR%\nginx.exe" > "%HERE%cdn_prepare.log" 2>&1"
+start "cdn_redirect" /min "%PYTHON%" "%HERE%cdn_redirect.py"
+start "cdn_prepare" /min cmd /c ""%PYTHON%" "%HERE%prepare_cdn_first_download.py" --wait --server http://127.0.0.1:%STATUS_PORT% --nginx-exe "%NGINX_DIR%\nginx.exe" > "%HERE%cdn_prepare.log" 2>&1"
+goto end
+
+:stop_command
+call :stop
+echo Download proxy stopped.
 goto end
 
 :stop
