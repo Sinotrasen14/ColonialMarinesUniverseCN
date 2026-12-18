@@ -20,13 +20,13 @@ set "PYTHON=%PYTHON:"=%"
 if not defined CDN set CDN=y
 
 if /i "%~1"=="stop" goto stop_command
+call :find_python
 set PAUSE_AT_END=
 if /i "%~1"=="start" goto start
 
 rem ---- No argument: ask, then start -------------------------------------
 set PAUSE_AT_END=1
-"%PYTHON%" --version >nul 2>&1
-if errorlevel 1 goto ask_without_python
+if not defined HAVE_PYTHON goto ask_without_python
 "%PYTHON%" "%HERE%setup_download_proxy.py" --python "%PYTHON%"
 if errorlevel 1 goto fail
 rem Reload what was just saved.
@@ -37,8 +37,8 @@ set "PYTHON=%PYTHON:"=%"
 goto start
 
 :ask_without_python
-echo Python ("%PYTHON%") was not found. The CDN redirect needs it, so only the download rate limits will run.
-echo Install Python 3 for the CDN redirect, then run this again.
+echo Python was not found ("%PYTHON%", nor the py launcher). The CDN redirect needs it, so only the download
+echo rate limits will run this time. Install Python 3 from python.org, then run this again.
 set TRIES=0
 :ask_nginx
 set /a TRIES+=1
@@ -50,7 +50,7 @@ if not exist "%NGINX_DIR%\nginx.exe" (
     echo   No nginx.exe in that folder.
     goto ask_nginx
 )
-set CDN=n
+rem CDN keeps its saved answer: it runs again once Python is installed.
 > "%SAVED%" (
     echo rem Saved by download_proxy.bat: its answers. Run it without arguments to change them.
     echo if not defined NGINX_DIR set "NGINX_DIR=%NGINX_DIR%"
@@ -85,6 +85,10 @@ if /i "%CDN%"=="n" (
     echo CDN redirect off: every download comes from the game server.
     goto end
 )
+if not defined HAVE_PYTHON (
+    echo CDN redirect not started: Python was not found. Install Python 3, then run %~nx0 without arguments.
+    goto end
+)
 if not exist "%HERE%cdn_redirect.ini" (
     echo No cdn_redirect.ini: run %~nx0 without arguments to set up the CDN redirect.
     goto end
@@ -94,6 +98,21 @@ echo progress is in %HERE%cdn_prepare.log
 start "cdn_redirect" /min "%PYTHON%" "%HERE%cdn_redirect.py"
 start "cdn_prepare" /min cmd /c ""%PYTHON%" "%HERE%prepare_cdn_first_download.py" --wait --server http://127.0.0.1:%STATUS_PORT% --nginx-exe "%NGINX_DIR%\nginx.exe" > "%HERE%cdn_prepare.log" 2>&1"
 goto end
+
+:find_python
+rem Use the saved Python, else the py launcher, which the python.org installer always puts in the Windows
+rem folder; "python" alone may be missing from PATH or be the Microsoft Store placeholder.
+set HAVE_PYTHON=
+"%PYTHON%" --version >nul 2>&1
+if not errorlevel 1 (
+    set HAVE_PYTHON=1
+    exit /b 0
+)
+py -3 --version >nul 2>&1
+if errorlevel 1 exit /b 0
+for /f "delims=" %%P in ('py -3 -c "import sys; print(sys.executable)"') do set "PYTHON=%%P"
+set HAVE_PYTHON=1
+exit /b 0
 
 :stop_command
 call :stop
