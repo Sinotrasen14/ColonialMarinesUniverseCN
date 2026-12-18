@@ -153,8 +153,19 @@ def with_retries(what: str, action):
             time.sleep(wait)
 
 
-def upload(bucket: Bucket, key: str, path: Path, limit_mb: float):
+def stored_size(bucket: Bucket, key: str) -> int | None:
+    status, headers, _ = with_retries("check", lambda: bucket.request("HEAD", key))
+    return int(headers.get("content-length", -1)) if status == 200 else None
+
+
+def upload(bucket: Bucket, key: str, path: Path, limit_mb: float, force: bool = False):
     size = path.stat().st_size
+    # The copies are named after the build, so one already there at the same size is this one: an earlier run
+    # may have finished the upload but been stopped before recording it.
+    if not force and stored_size(bucket, key) == size:
+        print(f"{bucket.host}{bucket.prefix}/{key} is already in the bucket at {size / 1048576:.1f} MiB; "
+              "not uploading it again", flush=True)
+        return
     progress = Progress(size, limit_mb * 1048576)
     print(f"Uploading {path.name} ({size / 1048576:.1f} MiB) to {bucket.host}{bucket.prefix}/{key}", flush=True)
 
@@ -211,11 +222,10 @@ def upload(bucket: Bucket, key: str, path: Path, limit_mb: float):
     print(flush=True)
 
     # Only what the bucket reports counts.
-    status, headers, body = bucket.request("HEAD", key)
-    stored = int(headers.get("content-length", -1)) if status == 200 else None
+    stored = stored_size(bucket, key)
     if stored != size:
         raise RuntimeError(f"the bucket reports {'no object' if stored is None else f'{stored} bytes'} "
-                           f"after the upload (HTTP {status}), not {size} bytes")
+                           f"after the upload, not {size} bytes")
     elapsed = time.monotonic() - progress.started
     print(f"Uploaded and checked: {size / 1048576:.1f} MiB in {elapsed / 60:.1f} min", flush=True)
 
@@ -241,6 +251,7 @@ def main():
     parser.add_argument("--profile", required=True, help="AWS CLI profile holding the keys")
     parser.add_argument("--addressing", choices=["virtual", "path"], default="virtual")
     parser.add_argument("--max-mb-per-second", type=float, default=0, help="Upload speed limit; 0 for none")
+    parser.add_argument("--force", action="store_true", help="Upload even when the bucket already has it")
     args = parser.parse_args()
 
     bucket = Bucket(args.endpoint, args.region, args.bucket, *profile_keys(args.profile),
@@ -249,7 +260,7 @@ def main():
         if args.action == "upload":
             if not args.file or not Path(args.file).is_file():
                 sys.exit(f"No file to upload: {args.file}")
-            upload(bucket, args.key, Path(args.file), args.max_mb_per_second)
+            upload(bucket, args.key, Path(args.file), args.max_mb_per_second, args.force)
         else:
             delete(bucket, args.key)
     except RuntimeError as e:
