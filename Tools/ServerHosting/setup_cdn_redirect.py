@@ -178,23 +178,35 @@ def main():
     s4_max = ask_number("每个链接最多下载几次（0 为不限）", get(old, "target.cn", "max_requests", "1"))
     ask_keys(creds, "s4", "缤纷云", "AccessKey", "SecretKey")
 
-    print("\n-- 其他地区：Cloudflare R2 --")
-    r2_account = ask("账户 ID（Cloudflare 控制台 R2 页面上的 Account ID；也可以直接填完整的 S3 端点网址）",
-                     get(old, "upload.r2", "account"))
-    r2_url = r2_endpoint(r2_account)
-    r2_bucket = ask("存储桶名", get(old, "upload.r2", "bucket"))
-    r2_prefix = with_slash(ask("桶内文件夹", get(old, "upload.r2", "prefix", "ss14/")))
-    mode = ""
-    while mode not in ("1", "2"):
-        mode = ask("下载链接：1 = 签名链接（桶保持私有，约 10 分钟有效，推荐）  "
-                   "2 = 公开链接（桶绑定了自定义域名或开启了 r2.dev）",
-                   "2" if get(old, "target.default", "type") == "static" else "1")
-    public_url = ""
-    if mode == "2":
-        public_url = with_slash(ask(f"公开下载地址：桶内文件夹 {r2_prefix} 对应的网址，例如 https://dl.你的域名/{r2_prefix}",
-                                    get(old, "target.default", "base_url")))
-    print("  R2 密钥：Cloudflare 控制台 R2 →「管理 API 令牌」创建，权限选「对象读和写」、只给这个桶。")
-    ask_keys(creds, "r2", "R2", "Access Key ID", "Secret Access Key")
+    print("\n-- 其他地区 --")
+    overseas = ""
+    while overseas not in ("1", "2"):
+        overseas = ask("其他地区玩家用哪个 CDN：1 = Cloudflare R2  2 = 也用缤纷云（不上传到 R2）",
+                       "2" if get(old, "upload", "overseas") == "bitiful" else "1")
+    use_r2 = overseas == "1"
+
+    # The R2 settings are kept while R2 is off, so turning it back on asks with them as defaults.
+    r2_account = get(old, "upload.r2", "account")
+    r2_bucket = get(old, "upload.r2", "bucket")
+    r2_prefix = get(old, "upload.r2", "prefix", "ss14/")
+    old_link = get(old, "upload.r2", "link", "public" if get(old, "target.default", "type") == "static" else "signed")
+    mode = "2" if old_link == "public" else "1"
+    public_url = get(old, "upload.r2", "public_url", get(old, "target.default", "base_url"))
+    if use_r2:
+        print("\n-- 其他地区：Cloudflare R2 --")
+        r2_account = ask("账户 ID（Cloudflare 控制台 R2 页面上的 Account ID；也可以直接填完整的 S3 端点网址）", r2_account)
+        r2_bucket = ask("存储桶名", r2_bucket)
+        r2_prefix = with_slash(ask("桶内文件夹", r2_prefix))
+        mode = ""
+        while mode not in ("1", "2"):
+            mode = ask("下载链接：1 = 签名链接（桶保持私有，约 10 分钟有效，推荐）  "
+                       "2 = 公开链接（桶绑定了自定义域名或开启了 r2.dev）", "2" if old_link == "public" else "1")
+        if mode == "2":
+            public_url = with_slash(ask(f"公开下载地址：桶内文件夹 {r2_prefix} 对应的网址，例如 https://dl.你的域名/{r2_prefix}",
+                                        public_url))
+        print("  R2 密钥：Cloudflare 控制台 R2 →「管理 API 令牌」创建，权限选「对象读和写」、只给这个桶。")
+        ask_keys(creds, "r2", "R2", "Access Key ID", "Secret Access Key")
+    r2_url = r2_endpoint(r2_account) if r2_account else ""
 
     print("\n-- 大陆 IP 列表 --")
     ip_source = ask("APNIC 列表（delegated-apnic-latest）的下载地址；服务器访问 APNIC 不稳定时，填自己存放的副本",
@@ -226,13 +238,22 @@ def main():
     r2_cp = f'{transfer} upload "{{file}}" {r2_dest}{limit}'
     s4_rm = f"{transfer} delete {s4_dest}"
     r2_rm = f"{transfer} delete {r2_dest}"
-    if mode == "1":
-        # R2 has no per-link download limit; its egress is free either way.
-        default_target = (f"type = s3\nendpoint = {r2_url}\nregion = auto\nbucket = {r2_bucket}\n"
-                          f"prefix = {r2_prefix}\naddressing = path\nexpires = 600\nexpires_jitter = 60\n"
-                          "max_requests = 0\nprofile = r2\n")
+    s4_target = (f"type = s3\nendpoint = {S4_ENDPOINT}\nregion = {S4_REGION}\nbucket = {s4_bucket}\n"
+                 f"prefix = {s4_prefix}\naddressing = virtual\nexpires = 600\nexpires_jitter = 60\n"
+                 f"max_requests = {s4_max}\nmax_requests_param = x-bitiful-max-requests\nprofile = s4\n")
+    if not use_r2:
+        default_target, default_note = s4_target, "Everyone else: Bitiful S4 as well; R2 is off."
+        upload_command, delete_command = s4_cp, s4_rm
     else:
-        default_target = f"type = static\nbase_url = {public_url}\n"
+        default_note = "Everyone else: Cloudflare R2."
+        upload_command, delete_command = f"{s4_cp} && {r2_cp}", f"{s4_rm} && {r2_rm}"
+        if mode == "1":
+            # R2 has no per-link download limit; its egress is free either way.
+            default_target = (f"type = s3\nendpoint = {r2_url}\nregion = auto\nbucket = {r2_bucket}\n"
+                              f"prefix = {r2_prefix}\naddressing = path\nexpires = 600\nexpires_jitter = 60\n"
+                              "max_requests = 0\nprofile = r2\n")
+        else:
+            default_target = f"type = static\nbase_url = {public_url}\n"
 
     INI.write_text(f"""; Written by setup_cdn_redirect.py; run download_proxy.bat to change it.
 ; Keys are in the AWS CLI profiles s4 and r2 ({credentials_file()}), not here.
@@ -245,37 +266,30 @@ quota_window_minutes = {get(old, 'redirect', 'quota_window_minutes', '60')}
 
 ; Mainland China: Bitiful S4, one-download links.
 [target.cn]
-type = s3
-endpoint = {S4_ENDPOINT}
-region = {S4_REGION}
-bucket = {s4_bucket}
-prefix = {s4_prefix}
-addressing = virtual
-expires = 600
-expires_jitter = 60
-max_requests = {s4_max}
-max_requests_param = x-bitiful-max-requests
-profile = s4
-
-; Everyone else: Cloudflare R2.
+{s4_target}
+; {default_note}
 [target.default]
 {default_target}
-; Where the R2 copies go, for the commands below.
+; R2's settings, kept while it is off.
 [upload.r2]
 account = {r2_account}
 bucket = {r2_bucket}
 prefix = {r2_prefix}
+link = {'public' if mode == '2' else 'signed'}
+public_url = {public_url}
 
 [ip_ranges]
 ; APNIC's delegation file, for update_cn_ip_ranges.py; mainland addresses go to target.cn.
 source = {ip_source}
 
 [upload]
+; r2 or bitiful: the CDN for players outside mainland China.
+overseas = {'r2' if use_r2 else 'bitiful'}
 max_mb_per_second = {speed}
 
 [prepare]
-upload = {s4_cp} && {r2_cp}
-delete = {s4_rm} && {r2_rm}
+upload = {upload_command}
+delete = {delete_command}
 delete_delay_minutes = {get(old, 'prepare', 'delete_delay_minutes', '15')}
 keep_days = {get(old, 'prepare', 'keep_days', '7')}
 """, encoding="utf-8")
@@ -286,11 +300,12 @@ keep_days = {get(old, 'prepare', 'keep_days', '7')}
         ("缤纷云", "s4", "AccessKey", "SecretKey",
          lambda: check_keys("缤纷云", S4_ENDPOINT, S4_REGION, s4_bucket, s4_prefix,
                             creds["s4"]["aws_access_key_id"], creds["s4"]["aws_secret_access_key"])),
-        ("R2", "r2", "Access Key ID", "Secret Access Key",
-         lambda: check_keys("R2", r2_url, "auto", r2_bucket, r2_prefix,
-                            creds["r2"]["aws_access_key_id"], creds["r2"]["aws_secret_access_key"],
-                            virtual_host=False)),
     ]
+    if use_r2:
+        checks.append(("R2", "r2", "Access Key ID", "Secret Access Key",
+                       lambda: check_keys("R2", r2_url, "auto", r2_bucket, r2_prefix,
+                                          creds["r2"]["aws_access_key_id"], creds["r2"]["aws_secret_access_key"],
+                                          virtual_host=False)))
     for what, profile, id_name, secret_name, check in checks:
         while check() in ("InvalidAccessKeyId", "SignatureDoesNotMatch") and ask_yes(f"  重新输入{what}密钥？", True):
             ask_keys(creds, profile, what, id_name, secret_name, force=True)
