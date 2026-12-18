@@ -5,5 +5,5 @@ cmu-role-timer-military-engineering-roles = 任何军事工程部职位
 cmu-role-timer-security-roles = 任何安保或执法职位
 cmu-role-timer-vehicle-crew-roles = 任何载具船员职位
 cmu-role-timer-flight-crew-roles = 任何飞行船员职位
-cmu-role-timer-law-enforcement-leader-roles = any law enforcement leader roles
-cmu-role-timer-working-joe-engineering-roles = Combat Technician or Colony Engineer
+cmu-role-timer-law-enforcement-leader-roles = 任何执法领导职位
+cmu-role-timer-working-joe-engineering-roles = 战斗技术员或殖民地工程师

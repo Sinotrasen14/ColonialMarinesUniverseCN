@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseStructure
   id: AU14AnalyzerMachine
-  name: Analyzer Machine (Govfor)
-  description: A United Americas colonial intel terminal. Intercepted traffic and asset reports go in, and actionable intelligence comes out if the operator asks the right questions. The access panel is a single screw from silence, a modification every signals tech discovers in their first week.
+  name: 分析仪（Govfor）
+  description: 联合美洲殖民地情报终端。截获的通信和资产报告输入其中，如果操作员提出正确的问题，就能输出可付诸行动的情报。只需拧下一颗螺丝就能让访问面板陷入沉默，每个信号技术员在入职第一周都会发现这个改装方法。
   components:
   - type: Transform
     anchored: false
@@ -68,8 +68,8 @@
 - type: entity
   parent: AU14AnalyzerMachine
   id: AU14AnalyzerMachineCLF
-  name: Analyzer Machine (CLF)
-  description: A Colonial Liberation Front intelligence terminal, wired together from salvaged parts and whatever the militias could liberate. It works, mostly. The first thing anyone does to one of these is take the screw out of the panel.
+  name: 分析仪（CLF）
+  description: 殖民地解放阵线情报终端，由回收零件和民兵所能缴获的一切拼凑接线而成。它基本能用。任何人拿到这种设备后做的第一件事就是把面板上的螺丝拧下来。
   components:
   - type: ContainerContainer
     containers:
@@ -82,7 +82,7 @@
   - type: ItemSlots
     slots:
       cashSlot:
-        name: Cash Slot
+        name: 现金槽
         whitelist:
           tags:
           - Currency
@@ -90,7 +90,7 @@
     useObjectivePoints: true
     faction: clf
     sections:
-    - name: Rifles
+    - name: 步枪
       entries:
       - id: AU14WeaponRifleM16A1
         amount: 2
@@ -110,7 +110,7 @@
       - id: RMCWeaponRifleType71C
         amount: 1
         points: 12
-    - name: Shotguns
+    - name: 霰弹枪
       entries:
       - id: RMCWeaponShotgunHG3712
         amount: 1
@@ -121,7 +121,7 @@
       - id: WeaponShotgunM357
         amount: 3
         points: 5
-    - name: Handguns
+    - name: 手枪
       entries:
       - id: CMWeaponPistolM1984Empty
         amount: 3
@@ -138,7 +138,7 @@
       - id: RMCWeaponPistolD18
         amount: 7
         points: 3
-    - name: Special Weapons
+    - name: 特殊武器
       entries:
       - id: RMCWeaponLauncherHJRA12
         amount: 1
@@ -146,7 +146,7 @@
       - id: RMCWeaponMar50LMG
         amount: 1
         points: 20
-    - name: Rifle Ammunition
+    - name: 步枪弹药
       entries:
       - id: RMCMagazineRifleM16
         amount: 85
@@ -166,7 +166,7 @@
       - id: RMCMagazineRifleType71
         amount: 9
         points: 2
-    - name: Shotgun Ammunition
+    - name: 霰弹枪弹药
       entries:
       - id: RMCBoxShotgunFlechette
         amount: 7
@@ -177,7 +177,7 @@
       - id: RMCBoxShotgunSlugs
         amount: 6
         points: 1
-    - name: Handgun Ammunition
+    - name: 手枪弹药
       entries:
       - id: CMMagazinePistolM1984
         amount: 30
@@ -197,7 +197,7 @@
       - id: RMCMagazinePistolD18
         amount: 35
         points: 1
-    - name: Explosives
+    - name: 爆炸物
       entries:
       - id: RMCGrenadeMolotov
         amount: 10
@@ -217,7 +217,7 @@
       - id: RMCRocketHJRA12HE
         amount: 2
         points: 10
-    - name: Improvised Explosive Devices
+    - name: 简易爆炸装置
       entries:
       - id: AU14IEDGuide
         amount: 5
@@ -241,8 +241,8 @@
 - type: entity
   parent: AU14AnalyzerMachine
   id: AU14AnalyzerMachineOpfor
-  name: Analyzer Machine (Opfor)
-  description: An opposition intelligence terminal, captured hardware pressed back into service against its makers. Its cooling hum has kept more sentries awake than the coffee ever did, and the worn screw on the access panel says the crew agrees.
+  name: 分析仪（Opfor）
+  description: 一台敌方情报终端，被缴获的硬件被重新投入使用，反过来对付其制造者。它的散热嗡鸣声比咖啡更能让哨兵保持清醒，而检修面板上那颗磨损的螺丝说明船员们也同意这一点。
   components:
   - type: FetchAnalyzer
     faction: opfor
@@ -251,8 +251,8 @@
 - type: entity
   parent: AU14AnalyzerMachine
   id: AU14AnalyzerMachineWeYu
-  name: Analyzer Machine (WeYu)
-  description: A Weyland-Yutani intel terminal. Corporate espionage with a service contract. It listens to everything and reports only what suits the company, and the single screw holding its panel on is the only part the manual does not cover.
+  name: 分析仪（WeYu）
+  description: 一台Weyland-Yutani情报终端。带有服务合同的企业间谍活动。它监听一切，只汇报对公司有利的内容，而固定其面板的那颗唯一螺丝是手册中唯一没有涵盖的部件。
   components:
   - type: FetchAnalyzer
     faction: weyu

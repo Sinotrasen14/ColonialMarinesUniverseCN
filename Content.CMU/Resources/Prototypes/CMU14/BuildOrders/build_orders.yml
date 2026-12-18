@@ -2,8 +2,8 @@
 # ordered structure on the client; it has no collision and nothing can interact with it.
 - type: entity
   id: CMUBuildOrderMarker
-  name: build order
-  description: The commander wants something built here.
+  name: 建造指令
+  description: 指挥官想在这里建造东西。
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -16,8 +16,8 @@
 - type: entity
   parent: ActionMarineBase
   id: ActionCMUBuildMenu
-  name: Build orders
-  description: Pick what you want built. Then use Mark build site to show your side where it goes.
+  name: 建造指令
+  description: 选择你想建造的东西。然后使用“标记建造地点”来告诉你的阵营它该建在哪里。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -32,8 +32,8 @@
 - type: entity
   parent: ActionMarineBase
   id: ActionCMUBuildPlace
-  name: Mark build site
-  description: Mark a spot for what you picked in the build orders menu. Everyone on your side sees a blueprint there.
+  name: 标记建造地点
+  description: 为你在建造指令菜单中选择的东西标记一个地点。你阵营中的每个人都会在那里看到一个蓝图。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -53,8 +53,8 @@
 - type: entity
   parent: ActionMarineBase
   id: ActionCMUMarkTarget
-  name: Highlight target
-  description: Highlight someone for five seconds. Everyone on your side sees a red ring around them.
+  name: 高亮目标
+  description: 高亮某人五秒钟。你阵营中的每个人都会看到他们周围有一个红圈。
   components:
   - type: Action
     itemIconStyle: NoItem

@@ -1,3 +1,3 @@
-cmu-blackfoot-critical-hull-failure = Critical hull failure! The Blackfoot is going down!
-ent-CMUBlackfootCrashEffect = crash explosion
-cmu-blackfoot-wreck-entry-blocked = The Blackfoot is a burnt-out wreck!
+cmu-blackfoot-critical-hull-failure = 船体严重受损！Blackfoot 正在坠毁！
+ent-CMUBlackfootCrashEffect = 坠毁爆炸
+cmu-blackfoot-wreck-entry-blocked = Blackfoot 已是一具烧毁的残骸！

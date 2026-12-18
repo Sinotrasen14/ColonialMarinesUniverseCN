@@ -4,7 +4,7 @@
 # A puff of white steam. The smoke sprite of the chemistry, whitened and shrunk, rolling for a moment and then gone.
 - type: entity
   id: RUMCEffectSteamPuff
-  name: steam
+  name: 蒸汽
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
@@ -23,7 +23,7 @@
 # A puff of smoke over a lit forge: grayer and a little bigger than the steam, it hangs longer.
 - type: entity
   id: RUMCEffectForgeSmoke
-  name: smoke
+  name: 烟雾
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn

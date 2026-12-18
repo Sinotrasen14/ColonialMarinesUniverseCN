@@ -34,7 +34,7 @@
   abstract: true
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardSilverCivilianNoIFF
-  description: A silver plated slice of encoded compressed fiber glass. Used for identification and access control of important colonists.
+  description: 一片镀银的编码压缩玻璃纤维片。用于重要殖民者的身份识别和门禁控制。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/CMIDs/silver_id.rsi
@@ -48,7 +48,7 @@
   abstract: true
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardGoldCivilianNoIFF
-  description: A gold plated slice of encoded compressed fiber glass. Used for identification and access control of colony administrators.
+  description: 一片镀金的编码压缩玻璃纤维片。用于殖民地管理人员的身份识别和门禁控制。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/CMIDs/gold_id.rsi
@@ -252,7 +252,7 @@
 - type: entity
   parent: CMUIDCardSilverCivilianNoIFF
   id: CMUIDCardDeputyAdministrator
-  name: deputy administrator ID card
+  name: 副管理员身份证
   components:
   - type: PresetIdCard
     job: AU14JobCivilianColonyAdminAssistant
@@ -462,8 +462,8 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyPrisoner
-  name: prisoner ID card
-  description: A prison-issued identification badge. It opens nothing.
+  name: 囚犯身份证
+  description: 监狱签发的身份识别徽章。它打不开任何东西。
   components:
   - type: PresetIdCard
     job: AU14JobCivilianPrisoner
@@ -606,7 +606,7 @@
 - type: entity
   parent: AU14IDCardColonyLEO
   id: AU14IDCardColonyCMBDetective
-  name: CMB detective ID card
+  name: CMB侦探身份证
   components:
   - type: PresetIdCard
     job: AU14JobCivilianCMBDetective
@@ -622,7 +622,7 @@
 - type: entity
   parent: AU14IDCardColonyLEOLeader
   id: AU14IDCardColonyCWPSMarshal
-  name: CWPS chief ranger ID card
+  name: CWPS首席巡警身份证
   components:
   - type: PresetIdCard
     job: AU14JobCivilianCWPSMarshal

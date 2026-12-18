@@ -2,29 +2,27 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSclothingequipmentvendor
-  name: HAZOPS apparel vendor
+  name: HAZOPS 服装供应商
   description: >-
-    An automated dispenser rack, hooked up to a small storage of Hazardous Operations apparel of the Marine Special Operations Command.
-    Standard issue aboard naval vessels, military outposts, corporate-science installations and civilian colonies across the frontier.
-    Manufactured to outfit personnel rapidly following cryogenic hypersleep or emergency mobilization.
+    一个自动发放架，连接着一个小型存储装置，存放着海军特种作战司令部的危险作业服装。这是海军舰艇、军事前哨、企业科研设施以及边境各地民用殖民地的标准配发装备。其制造目的是在人员经历低温休眠或紧急动员后迅速为其配备装备。
 
-    For full operational readiness, select one item from each section: fatigues with a webbing, footwear, gloves, headgear, armor, backpack, belt and a pouch.
+    为确保完整的作战准备状态，请从每个部分中各选择一件物品：带织带的作训服、鞋类、手套、头具、护甲、背包、腰带和一个收纳袋。
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/uscmgearrack.rsi
   - type: CMAutomatedVendor
     sections:
-    - name: Fatigues
+    - name: 作训服
       entries:
       - id: AU14HAZOPUrbanFatigues
         amount: 40
-    - name: Footwear
+    - name: 鞋类
       entries:
       - id: CMBootsBlackFilled
         amount: 40
       - id: AU14BootsCBRNHAZOPS
         amount: 25
-    - name: Gloves
+    - name: 手套
       entries:
       - id: AU14PVEHandsInsulatedBlackMarine
         amount: 40
@@ -32,7 +30,7 @@
         amount: 20
       - id: RMCHandsVeteranCBRN
         amount: 25
-    - name: Webbings
+    - name: 织带
       entries:
       - id: AU14WebbingMagazine
         amount: 40
@@ -46,7 +44,7 @@
         amount: 20
       - id: AU14WebbingKnivesFilled
         amount: 2
-    - name: Headgear
+    - name: 头具
       entries:
       - id: AU14HAZOPShelmet
         amount: 40
@@ -58,25 +56,25 @@
         amount: 10
       - id: RMCM5CameraGear
         amount: 30
-    - name: Heads Up Display
+    - name: 平视显示器
       entries:
       - id: RMCVisorSquad
         amount: 40
       - id: RMCVisorWelding
         amount: 8
-    - name: Armor
+    - name: 护甲
       entries:
       - id: AU14ArmorHAZOPSPWA
         amount: 60
       - id: AU14ArmorHAZOPSCBRN
         amount: 60
-    - name: Armor Components
+    - name: 护甲组件
       entries:
       - id: AU14KitJungleArmor
         amount: 40
       - id: AU14KitDesertArmor
         amount: 40
-    - name: Backpack
+    - name: 背包
       entries:
       - id: CMBackpackMarine
         amount: 25
@@ -92,7 +90,7 @@
         amount: 4
       - id: CMSatchelMarine
         amount: 40
-    - name: Belts
+    - name: 腰带
       entries:
       - id: CMBeltMarine
         amount: 40
@@ -107,17 +105,17 @@
       - id: RMCBeltHolsterRevolver
         amount: 10
       - id: CMBeltKnifeFilled
-        name: M276 Knife Rig (Full)
+        name: M276 刀具挂具（满）
         amount: 2
       - id: RMCBeltUtilityGeneral
         amount: 30
-    - name: Pouches
+    - name: 小包
       entries:
       - id: RMCPouchBayonet
-        name: Bayonet Sheath
+        name: 刺刀刀鞘
         amount: 25
       - id: RMCPouchFlareFilled
-        name: Flare Pouch (Full)
+        name: 信号弹包（满）
         amount: 30
       - id: RMCPouchDocumentSmall
         amount: 3
@@ -143,7 +141,7 @@
         amount: 2
       - id: RMCPouchTools
         amount: 15
-    - name: Mask
+    - name: 面具
       entries:
       - id: CMMaskCoif
         amount: 20
@@ -153,7 +151,7 @@
         amount: 20
       - id: RMCMaskTornScarfBlack
         amount: 20
-    - name: Glasses & Goggles
+    - name: 眼镜与护目镜
       entries:
       - id: AU14GogglesM1A1ClearBallistic
         amount: 25
@@ -177,7 +175,7 @@
         amount: 25
       - id: RMCGlassesTriMaxBronze
         amount: 25
-    - name: Helmet Garb
+    - name: 头盔配件
       entries:
       - id: AU14HelmetGarbM10SkrimJungle
         amount: 15
@@ -193,7 +191,7 @@
         amount: 20
       - id: RMCHelmetGarbGasmaskUrban
         amount: 20
-    - name: Patches
+    - name: 臂章
       entries:
       - id: AU14PatchUAFlag
         amount: 80
@@ -207,21 +205,19 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSequipmentvendor
-  name: equipment vendor
+  name: 装备供应商
   description: >-
-    An automated dispenser rack, hooked up to a small storage of USCM Hazardous Operations Unit equipment.
-    Stocked with medical supplies and field gear for rapid deployment following cryogenic hypersleep or emergency mobilization.
-    The interface is intentionally simple, even someone with tunnel-vision and frostbite can operate it.
+    一个自动分配架，连接到USCM危险行动单位装备的小型储存库。备有医疗用品和野战装备，用于在低温休眠或紧急动员后快速部署。界面刻意保持简单，即使是视野狭窄且冻伤的人也能操作它。
 
-    Rapid-issue protocol: prioritize medical supplies, a ration pack, an e-tool and sandbags.
+    快速发放协议：优先发放医疗用品、一份口粮包、一把工兵铲和沙袋。
   components:
   - type: AccessReader
-    access: [ [ "AU14AccessGovforSquad" ], [ "AU14AccessOpforSquad" ] ]
+    access: [["AU14AccessGovforSquad"], ["AU14AccessOpforSquad"]]
   - type: Sprite
     sprite: CMU14/Structures/Vendors/assortedequipment.rsi
   - type: CMAutomatedVendor
     sections:
-    - name: Food
+    - name: 食物
       entries:
       - id: CMMRE
         name: MRE
@@ -231,10 +227,10 @@
         amount: 10
       - id: CMCanteen
         amount: 60
-    - name: Medical Supplies
+    - name: 医疗用品
       entries:
       - id: AU14PouchIFAKFill
-        name: infantry first aid kit (Full)
+        name: 步兵急救包（满）
         recommended: true
         amount: 30
       - id: CMUMaskCPR
@@ -255,7 +251,7 @@
         amount: 40
       - id: AU14FirstAidAutoInjectorNoSkill
         amount: 20
-    - name: Tools
+    - name: 工具
       entries:
       - id: RMCAttachmentRailFlashlight
         amount: 8
@@ -270,7 +266,7 @@
       - id: CMM11Knife
         amount: 15
       - id: RMCScabbardMacheteFilled
-        name: machete scabbard (Full)
+        name: 砍刀刀鞘（满）
         amount: 6
       - id: RMCHelmetGarbGunOil
         amount: 30
@@ -296,7 +292,7 @@
         amount: 4
       - id: RMCWelderPVE
         amount: 1
-    - name: Engineering Supplies
+    - name: 工程用品
       entries:
       - id: CMSandbagEmpty50
         recommended: true
@@ -319,7 +315,7 @@
         amount: 5
       - id: CMUCableThinLVStack
         amount: 5
-    - name: Flares and lights
+    - name: 信号弹和照明灯
       entries:
       - id: RMCBoxFlashlights
         amount: 4
@@ -333,7 +329,7 @@
         amount: 12
       - id: RMCPackFlareCAS
         amount: 8
-    - name: Gas Mask
+    - name: 防毒面具
       entries:
       - id: AU14MaskGasHAZOPSM40
         amount: 40
@@ -349,17 +345,17 @@
         amount: 20
       - id: CMUFieldOxygenTankHAZOPSFilled
         amount: 40
-    - name: Hearing Protection
+    - name: 听力防护
       entries:
       - id: CMUHeadElectronicHearingProtection
         amount: 60
-    - name: Optics
+    - name: 光学设备
       entries:
       - id: RMCLaserDesignatorPVE
         amount: 2
       - id: RMCBinocularsPVE
         amount: 5
-    - name: Miscellaneous
+    - name: 杂项
       entries:
       - id: RMCZipties
         recommended: true
@@ -381,14 +377,12 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSMGequipmentvendor
-  name: HAZOPS smartgunner equipment vendor
+  name: HAZOPS 智能枪手装备供应商
   description: >-
-    An automated smartgunner rack, hooked up to a small armory of Hazardous Operations heavy-weapon operator systems of the Marine Special Operations Command.
-    Standard issue for designated smart-gun crews on naval vessels and high-threat outposts.
-    Built to bring heavy fire support online rapidly after cryogenic hypersleep or emergency mobilization.
+    一台自动化智能枪手装备架，连接着海军特种作战司令部危险行动重型武器操作员系统的小型军械库。为海军舰艇和高威胁前哨指定智能枪手班组的标准配发装备。旨在低温休眠或紧急动员后快速启用重型火力支援。
   components:
   - type: AccessReader
-    access: [ [ "AU14AccessGovforGunner" ], [ "AU14AccessOpforGunner" ] ]
+    access: [["AU14AccessGovforGunner"], ["AU14AccessOpforGunner"]]
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/smart_gun_operator_gear.rsi
   - type: CMAutomatedVendor
@@ -400,18 +394,18 @@
     - AU14JobGOVFORSquadAutomaticRiflemanWYPMC
     - AU14JobOPFORSquadAutomaticRifleman
     sections:
-    - name: Essential Equipment
+    - name: 必需装备
       takeAll: CMUAREssentialEquipment
       entries:
       - id: AU14HAZOPSBatteryMinigunGAU19Backpack
       - id: RMCScabbardMacheteSGFilled
       - id: RMCPowerCellSmartgun # spare for the GAU-19/H, same as the USCM smartgunner rack
-    - name: Firearm System
-      choices: { CMUPlatoonMG: 1 }
+    - name: 枪械系统
+      choices: {CMUPlatoonMG: 1}
       entries:
       - id: AU14SmartGunMinigunHAZOPS
       - id: CMUWeaponRifleM250
-    - name: Munitions
+    - name: 弹药
       entries:
       - id: AU14MagazineMinigunHAZOPS
         amount: 8
@@ -423,49 +417,47 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSWeaponsVendor
-  name: HAZOPS weapons rack
+  name: HAZOPS 武器架
   description: >-
-    An automated weapons rack, hooked up to a small armory of Hazardous Operations weaponry of the Marine Special Operations Command.
-    Standard issue across the frontier where threats can appear without warning.
-    Engineered to arm personnel in seconds following cryogenic hypersleep or emergency mobilization.
+    一个自动化武器架，连接到海军特种作战司令部危险行动武器的小型军械库。在威胁可能毫无预警出现的边境地区，这是标准配发装备。专为在低温休眠或紧急动员后数秒内武装人员而设计。
 
-    For immediate combat readiness: select a primary weapon and a sidearm.
+    为立即进入战斗准备状态：选择一把主武器和一把副武器。
   components:
   - type: CMUVendGunsOnSafety
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/guns.rsi
   - type: CMAutomatedVendor
     sections:
-    - name: Weapons
-      choices: { CMUPrimaryWeapon: 1 }
+    - name: 武器
+      choices: {CMUPrimaryWeapon: 1}
       entries:
       - id: AU14WeaponSMGXMP5A6HAZOPS
       - id: AUWeaponRifleXM20A2HAZOPS
-    - name: Primary Ammunition
+    - name: 主弹药
       entries:
       - id: AU14MagazineXMP5A6
         amount: 120
       - id: AU14MagazineRifleXM20A2
         amount: 120
-    - name: Handguns
-      choices: { CMUHandgunsWeapon: 1 }
+    - name: 手枪
+      choices: {CMUHandgunsWeapon: 1}
       entries:
       - id: CMUWeaponPistolMarkIVEmpty
       - id: AU14WeaponPistolM50HAZOPS
-    - name: Handgun Ammunition
+    - name: 手枪弹药
       entries:
       - id: CMUMagazinePistolMarkIV
         amount: 120
       - id: AU14MagazinePistolM50
         amount: 120
-    - name: Unrestricted Attachments
+    - name: 无限制附件
       entries:
       - id: RMCAttachmentRailFlashlight
         maxPerUser: 1
       - id: RMCAttachmentTwoPointSling
         maxPerUser: 1
-    - name: Special Ammunition
-      choices: { CMUSpecialAmmo: 2 }
+    - name: 特殊弹药
+      choices: {CMUSpecialAmmo: 2}
       entries:
       - id: CMMagazineRifleM54CAP
       - id: RMCMagazineRifleM54CWP
@@ -473,18 +465,16 @@
 - type: entity
   parent: AU14SpecVend
   id: AU14HAZOPSSpecialWeaponsVendor
-  name: HAZOPS weapons specialist rack
+  name: HAZOPS 武器专家架
   description: >-
-    An automated special weapons rack, hooked up to a restricted armory of Hazardous Operations heavy and breaching ordnance of the Marine Special Operations Command.
-    Standard issue only for qualified operators.
-    Engineered to deliver overwhelming firepower the instant cryogenic hypersleep ends or an emergency mobilization is called.
+    一个自动化特种武器架，连接至海军特种作战司令部危险行动重型及破障弹药的受限军械库。仅限合格操作员标准配发。专为在低温休眠结束或紧急动员令下达的瞬间提供压倒性火力而设计。
 
-    Special weapons protocol: one weapon system of choice with a full ammunition loadout and explosives.
+    特种武器协议：自选一种武器系统，配满弹药及爆炸物。
   components:
   - type: CMUVendGunsOnSafety
   - type: CMAutomatedVendor
     sections:
-    - name: Weapons Specialist Sets
+    - name: 武器专家套装
       takeOne: SquadSpecKit
       sharedSpecLimit: 1
       entries:
@@ -532,22 +522,21 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPScommandequipmentvendor
-  name: HAZOPS command vendor
+  name: HAZOPS 指挥供应商
   description: >-
-    An automated command rack, hooked up to a restricted storage of Hazardous Operations command-leadership equipment of the Marine Special Operations Command.
-    Manufactured to equip commanding personnel following cryogenic hypersleep or an emergency directive is issued.
+    一个自动化指挥架，连接到一个受限存储库，存放着海军特种作战司令部的危险行动指挥领导装备。其制造目的是在低温休眠后或发布紧急指令后为指挥人员配备装备。
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/uscmcommandclothes.rsi
   - type: CMAutomatedVendor
     sections:
-    - name: Fatigues
+    - name: 作训服
       entries:
       - id: CMJumpsuitXOFormal
         amount: 2
       - id: AU14HAZOPUrbanFatigues
         amount: 2
-    - name: Footwear
+    - name: 鞋类
       entries:
       - id: CMBootsBlackFilled
         amount: 2
@@ -555,7 +544,7 @@
         amount: 2
       - id: AU14BootsJungleFilled
         amount: 2
-    - name: Headgear
+    - name: 头饰
       entries:
       - id: AU14JungleM11Helmet
         amount: 2
@@ -567,17 +556,17 @@
         amount: 4
       - id: AU14JunglePatrolCap
         amount: 2
-    - name: Pouches
+    - name: 袋囊
       entries:
       - id: AU14PouchCommandFill
         amount: 2
-    - name: Equipment
+    - name: 装备
       takeAll: CMStandard
       entries:
       - id: RMCLaserDesignator
       - id: RMCWhistle
       - id: RMCPackFlareCAS
-    - name: Spare Equipment
+    - name: 备用装备
       entries:
       - id: ANPRC117GRadioIssued
         amount: 2
@@ -601,7 +590,7 @@
         amount: 1
       - id: RMCPackFlareCAS
         amount: 6
-    - name: Chevrons
+    - name: 臂章
       entries:
       - id: AU14ChevronUSCMPrivate
         amount: 2
@@ -611,10 +600,9 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSsectionleaderequipmentvendor
-  name: HAZOPS section leader vendor
+  name: HAZOPS 部门领导装备供应商
   description: >-
-    An automated equipment rack, hooked up to a compact storage of Hazardous Operations section-leadership equipment of the Marine Special Operations Command.
-    Designed for immediate readiness following cryogenic hypersleep or rapid mobilization orders.
+    一个自动化装备架，连接着一个紧凑的存储装置，存放着海军特种作战司令部危险行动部门领导层的装备。专为在低温休眠后或快速动员令下达后立即进入战备状态而设计。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
@@ -628,19 +616,19 @@
     - AU14JobGOVFORSectionSergeantWYPMC
     - AU14JobOPFORSectionSergeant
     sections:
-    - name: Helmets and Hats
-      choices: { CMHat: 1 }
+    - name: 头盔与帽子
+      choices: {CMHat: 1}
       entries:
       - id: AU14JungleM11Helmet
       - id: AU14HAZOPShecuBeret
       - id: AU14JunglePatrolCap
-    - name: Equipment
+    - name: 装备
       takeAll: CMStandard
       entries:
       - id: RMCLaserDesignator
       - id: RMCWhistle
       - id: RMCPackFlareCAS
-    - name: Spare Equipment
+    - name: 备用装备
       entries:
       - id: AU14HAZOPShecuBeret
         amount: 2
@@ -648,10 +636,9 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSsquadleaderequipmentvendor
-  name: HAZOPS squad leader vendor
+  name: HAZOPS 小队队长装备供应商
   description: >-
-    An automated equipment rack, hooked up to a compact storage of Hazardous Operations squad-leadership equipment of the Marine Special Operations Command.
-    Designed for immediate readiness following cryogenic hypersleep or rapid mobilization orders.
+    一个自动化设备架，连接着海军特种作战司令部危险行动小队队长装备的紧凑型储存装置。专为在低温休眠或快速动员令下达后立即进入战备状态而设计。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
@@ -665,33 +652,33 @@
     - AU14JobGOVFORSquadSergeantWYPMC
     sections:
     - name: cmu-vendor-section-sl-scopes
-      choices: { CMUSquadLeaderScope: 1 }
+      choices: {CMUSquadLeaderScope: 1}
       entries:
       - id: RMCAttachmentS42xTelescopicMiniscope
       - id: CMUAttachmentNightVisionScope
-    - name: Helmets and Hats
-      choices: { CMHat: 2 }
+    - name: 头盔与帽子
+      choices: {CMHat: 2}
       entries:
       - id: AU14JungleM11Helmet
       - id: AU14HAZOPShecuBeret
-    - name: Squad Leader Essentials
+    - name: 小队队长必备品
       takeAll: CMStandard
       entries:
       - id: RMCVendorBundleCrewLeader
       - id: CMUHelmetGarbPVS71NightVision
-    - name: Backpack
-      choices: { CMBackpack: 1 }
+    - name: 背包
+      choices: {CMBackpack: 1}
       entries:
       - id: CMBackpackMarine
       - id: RMCScabbardMacheteFilled
       - id: CMSatchelMarine
         recommended: true
-    - name: Footwear
+    - name: 鞋类
       entries:
       - id: CMUSpikeBootsFilled
         points: 8
         recommended: true
-    - name: Utilities
+    - name: 实用工具
       entries:
       - id: RMCWhistle
         points: 3
@@ -701,20 +688,20 @@
         points: 5
       - id: RMCFulton20
         points: 5
-    - name: Binoculars
+    - name: 双筒望远镜
       entries:
       - id: RMCRangefinder
         points: 3
       - id: RMCLaserDesignator
         points: 5
-    - name: Engineering Supplies
+    - name: 工程补给
       entries:
       - id: CMSheetMetal10
-        name: metal x10
+        name: 金属 x10
         points: 5
         recommended: true
       - id: CMSheetPlasteel10
-        name: plasteel x10
+        name: 塑钢 x10
         points: 7
         recommended: true
       - id: RMCExplosivePlastic
@@ -724,14 +711,14 @@
         points: 7
         recommended: true
       - id: CMSandbagEmpty25
-        name: sandbags x25
+        name: 沙袋 x25
         points: 10
         recommended: true
       - id: RMCPackFlareCAS
         points: 7
       - id: RMCWeldingGoggles
         points: 5
-    - name: Medical Supplies
+    - name: 医疗用品
       entries:
       - id: CMBurnKit10
         points: 2
@@ -757,13 +744,13 @@
 - type: entity
   parent: ColMarTechCargo
   id: AU14HAZOPSRequisitionVendor
-  name: HAZOPS automated requisitions vendor
-  description: An automated supply rack hooked up to a big storage of various firearms, ammunitions, explosives, load carrying equipment and other miscellaneous items.
+  name: HAZOPS 自动征用售货机
+  description: 一个自动补给架，连接着一个大型储存库，内含各类枪械、弹药、爆炸物、携行装备及其他杂项物品。
   components:
   - type: CMUVendGunsOnSafety
   - type: CMURequisitionsVendor
   - type: AccessReader
-    access: [ ["AU14AccessGovforReq"] ]
+    access: [["AU14AccessGovforReq"]]
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_wall/guns.rsi
   - type: CMAutomatedVendor
@@ -774,17 +761,17 @@
       sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_wall/guns.rsi
       state: vend
     sections:
-    - name: Standard issue primaries
+    - name: 标准配发主武器
       entries:
       - id: AU14WeaponSMGXMP5A6HAZOPS
         amount: 30
       - id: AUWeaponRifleXM20A2HAZOPS
         amount: 20
-    - name: standard issue secondaries
+    - name: 标准配发副武器
       entries:
       - id: CMUWeaponPistolMarkIVEmpty
         amount: 20
-    - name: special issue equipment
+    - name: 特殊配发装备
       entries:
       - id: CMUSpikeBootsFilled
         amount: 3
@@ -804,7 +791,7 @@
         amount: 1
       - id: CMUWeaponRifleM250
         amount: 2
-    - name: primary ammunition
+    - name: 主武器弹药
       entries:
       - id: AU14MagazineXMP5A6
         amount: 200
@@ -838,7 +825,7 @@
         amount: 20
       - id: AU14MagazineMinigunHAZOPS
         amount: 25
-    - name: secondary ammunition
+    - name: 副武器弹药
       entries:
       - id: CMUMagazinePistolMarkIV
         amount: 200
@@ -856,7 +843,7 @@
         amount: 100
       - id: RMCSpeedLoader44Marksman
         amount: 10
-    - name: Magazine Boxes
+    - name: 弹匣箱
       entries:
       - id: CMUBoxMagazineSMGXMP5A6
         amount: 2
@@ -864,7 +851,7 @@
         amount: 2
       - id: RMCBoxMagazinePistolM1984
         amount: 2
-    - name: Ammo Boxes
+    - name: 弹药箱
       entries:
       - id: RMCBoxBulletsRifle
         amount: 5
@@ -874,7 +861,7 @@
         amount: 5
       - id: CMU14BoxBulletsPistol9MMRubber
         amount: 5
-    - name: explosives
+    - name: 爆炸物
       entries:
       - id: CMUBoxGrenadeTraining
         amount: 1
@@ -926,7 +913,7 @@
         amount: 12
       - id: AU14Bangalore
         amount: 2
-    - name: Mines
+    - name: 地雷
       entries:
       - id: RMCBoxClaymoreMineFilled
         amount: 3
@@ -934,7 +921,7 @@
         amount: 1
       - id: CMUExplosiveAntitankMineM19
         amount: 2
-    - name: Barrel Attachments
+    - name: 枪管配件
       entries:
       - id: RMCAttachmentExtendedBarrel
         amount: 10
@@ -948,7 +935,7 @@
         amount: 5
       - id: RMCAttachmentShotgunChoke
         amount: 4
-    - name: Rail Attachments
+    - name: 导轨配件
       entries:
       - id: CMUAttachmentNightVisionScope
         amount: 3
@@ -968,7 +955,7 @@
         amount: 3
       - id: RMCAttachmentB8SmartScope
         amount: 5
-    - name: Underbarrel Attachments
+    - name: 下挂配件
       entries:
       - id: RMCAttachmentFlashlightGrip
         amount: 15
@@ -990,7 +977,7 @@
         amount: 8
       - id: RMCAttachmentMiniFlamethrower
         amount: 6
-    - name: Stock Attachments
+    - name: 枪托配件
       entries:
       - id: RMCAttachmentM54CStockCollapsible
         amount: 30
@@ -998,17 +985,17 @@
         amount: 3
       - id: RMCAttachmentM44MagnumSharpshooterStock
         amount: 2
-    - name: Load Bearing Equipment
+    - name: 承载装备
       entries:
       - id: RMCOuterClothingExternalWebbingBlack
         amount: 4
       - id: RMCOuterClothingExternalWebbing
         amount: 4
-    - name: Protective Clothing
+    - name: 防护服
       entries:
       - id: AU14CBRNSuit
         amount: 8
-    - name: Pouches
+    - name: 收纳袋
       entries:
       - id: RMCPouchMagazineLarge
         amount: 10
@@ -1020,7 +1007,7 @@
         amount: 5
       - id: RMCPouchShotgunLarge
         amount: 5
-    - name: Devices
+    - name: 设备
       entries:
       - id: RMCIntelDetector
         amount: 4
@@ -1034,13 +1021,13 @@
         amount: 2
       - id: CMUDeployableZLevelLadder
         amount: 2
-    - name: Oxygen and Gas Mask Filters
+    - name: 氧气和防毒面具滤芯
       entries:
       - id: CMUFieldOxygenTankHAZOPSFilled
         amount: 15
       - id: CMUGasMaskFilterHAZOPS
         amount: 30
-    - name: Radio Equipment
+    - name: 无线电设备
       entries:
       - id: ANPRC117GRadio
         amount: 3
@@ -1048,7 +1035,7 @@
         amount: 3
       - id: ANPRCMastAntenna
         amount: 2
-    - name: Materials
+    - name: 材料
       entries:
       - id: CMSheetMetal
         amount: 4
@@ -1072,7 +1059,7 @@
         amount: 1
       - id: SheetUranium
         amount: 1
-    - name: Tents
+    - name: 帐篷
       entries:
       - id: RMCTentUNMCStandardFolded
         amount: 2
@@ -1086,7 +1073,7 @@
         amount: 1
       - id: RMCTentUNMCExtendedMessFolded
         amount: 1
-    - name: Flag
+    - name: 旗帜
       entries:
       - id: AU14FlagCarriableUA
         amount: 1
@@ -1094,14 +1081,14 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSShipsideUniformVendor
-  name: HAZOPS shipside uniform vendor
-  description: A stripped-down dispenser rack stocked with off-duty uniforms, footwear, and light personal gear for wear aboard ship.
+  name: HAZOPS 舰上制服供应商
+  description: 一个精简的配发架，备有供舰上穿着的非执勤制服、鞋类和轻便个人装备。
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/uscmgearrack.rsi
   - type: CMAutomatedVendor
     sections:
-    - name: Softcovers
+    - name: 平装书
       entries:
       - id: AU14JungleBoonieHat
         amount: 20
@@ -1109,15 +1096,15 @@
         amount: 25
       - id: AU14HeadCommandoBeanie
         amount: 10
-    - name: Fatigues
+    - name: 作训服
       entries:
       - id: AU14HAZOPUrbanFatigues
         amount: 40
-    - name: Footwear
+    - name: 鞋类
       entries:
       - id: CMBootsBlackFilled
         amount: 40
-    - name: Mask
+    - name: 面罩
       entries:
       - id: CMMaskCoif
         amount: 20
@@ -1127,7 +1114,7 @@
         amount: 20
       - id: RMCMaskTornScarfBlack
         amount: 20
-    - name: Glasses
+    - name: 眼镜
       entries:
       - id: RMCGlassesMarineRpg
         amount: 25
@@ -1137,7 +1124,7 @@
         amount: 25
       - id: RMCGlassesTriMaxBronze
         amount: 25
-    - name: Bag
+    - name: 包
       entries:
       - id: CMSatchelMarine
         amount: 40
@@ -1145,16 +1132,14 @@
 - type: entity
   parent: AU14VehicleCrewmanVendorUSCM
   id: AU14VehicleCrewmanVendorHAZOPS
-  name: vehicle crewman vendor
+  name: 载具乘员供应商
   description: >-
-    An automated dispenser rack, hooked up to a small storage of support gear for vehicle crew.
-    Engineered to get vehicle crewmen fight-ready in seconds after cryogenic hypersleep or scramble orders.
-    The console shows many different options available, though they are all marked as temporarily out of stock.
+    一个自动分配架，连接着一个小型载具乘员支援装备储备库。专为让载具乘员在低温休眠或紧急出动命令后数秒内做好战斗准备而设计。控制台显示有许多不同的选项可用，但全部标记为暂时缺货。
 
-    Vehicle crew protocol: grab the essential maintenance jack.
+    载具乘员规程：拿上必备的维修千斤顶。
   components:
   - type: AccessReader
-    access: [[ "AU14AccessGovforVehicleCrew" ], [ "AU14AccessOpforVehicleCrew" ]]
+    access: [["AU14AccessGovforVehicleCrew"], ["AU14AccessOpforVehicleCrew"]]
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
   - type: CMAutomatedVendor
@@ -1164,40 +1149,40 @@
     - AU14JobGOVFORVehicleCrewman
     - AU14JobOPFORVehicleCrewman
     sections:
-    - name: Essential Equipment
+    - name: 必需装备
       takeAll: CMUAREssentialEquipment
       entries:
       - id: RMCLaserDesignator
       - id: AU14MaintenanceJack
       - id: RMCWelderPVE
       - id: RMCPouchTools
-    - name: Tool Storage
-      choices: { CMUCTToolStorage: 1 }
+    - name: 工具存储
+      choices: {CMUCTToolStorage: 1}
       entries:
       - id: AU14BeltUtilityCombatFilled
-        name: M276 pattern combat toolbelt rig (filled)
+        name: M276 型战斗工具腰带挂具（已装填）
         recommended: true
       - id: AU14BeltUtilityFilled
-        name: M276 pattern toolbelt rig (filled)
+        name: M276 型工具腰带挂具（已装填）
       - id: RMCBeltConstruction
-        name: M277 pattern construction rig
+        name: M277 图案施工装置
       - id: AU14PouchToolsFilledComtech
-        name: tactical tools pouch (filled)
-    - name: Engineering Storage Bag
-      choices: { CMUPouchesCTBag: 1 }
+        name: 战术工具包（已装满）
+    - name: 工程储物袋
+      choices: {CMUPouchesCTBag: 1}
       entries:
       - id: CMBackpackWelder
         recommended: true
       - id: RMCSatchelWelderChestrig
       - id: RMCSatchelWelder
-    - name: Engineering Storage Pouch
-      choices: { CMUPouchesCT: 2 }
+    - name: 工程储物小包
+      choices: {CMUPouchesCT: 2}
       entries:
       - id: RMCPouchConstruction
         recommended: true
       - id: RMCPouchEngineerKit
       - id: RMCPouchElectronics
-    - name: Engineering Supplies
+    - name: 工程用品
       entries:
       - id: CMUCableThinHVStack
         points: 1
@@ -1211,7 +1196,7 @@
         points: 4
       - id: RMCEngineerKit
         points: 2
-    - name: Explosives
+    - name: 爆炸物
       entries:
       - id: RMCExplosivePlastic
         points: 4
@@ -1220,7 +1205,7 @@
         recommended: true
       - id: RMCExplosiveBreachingCharge
         points: 5
-    - name: Utilities
+    - name: 公用设施
       entries:
       - id: RMCOuterClothingExternalWebbingBlack
         points: 5

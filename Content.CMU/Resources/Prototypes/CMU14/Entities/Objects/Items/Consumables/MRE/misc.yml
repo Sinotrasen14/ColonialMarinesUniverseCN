@@ -5,8 +5,8 @@
 - type: entity
   parent: RMCSpoonPlastic
   id: CMUMRESpork
-  name: MRE spork
-  description: It's a plastic brown spork. Very robust for what it is, legends tell about stranded marines who dug trenches with those.
+  name: MRE 叉勺
+  description: 这是一把棕色塑料叉勺。就其本身而言非常坚固，传说有被困的海军陆战队员用它挖过战壕。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_spork.rsi
@@ -23,7 +23,7 @@
 - type: entity
   parent: CMUMRESpork
   id: CMUMRESporkFSR
-  name: FSR spork
+  name: FSR 叉勺
 
 - type: entity
   parent: RMCSpoonPlastic
@@ -34,16 +34,16 @@
 - type: entity
   parent: DrinkWaterCup
   id: CMUMREPaperCup
-  name: paper cup
-  description: A paper water cup.
+  name: 纸杯
+  description: 一个纸质水杯。
   components:
   - type: MREItem
 
 - type: entity
   parent: BaseItem
   id: CMUCanOpener
-  name: can opener
-  description: A simple can opener, popular tool among UPP due to their doctrine of food preservation.
+  name: 开罐器
+  description: 一个简单的开罐器，由于 UPP 奉行食物保存的信条，这在 UPP 中是很受欢迎的工具。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/can_opener.rsi
@@ -65,8 +65,8 @@
 - type: entity
   parent: BaseItem
   id: CMUCanOpenerCompact
-  name: folding can opener
-  description: A small compact can opener, can be folded into a safe and easy to store form, popular tool among UPP due to their doctrine of food preservation.
+  name: 折叠开罐器
+  description: 一个小巧紧凑的开罐器，可以折叠成安全且易于存放的形状，由于 UPP 奉行食物保存的信条，这在 UPP 中是很受欢迎的工具。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/can_opener_compact.rsi
@@ -115,8 +115,8 @@
 - type: entity
   parent: CMDrinkWEYAWaterBottle30
   id: CMUMREDrinkUPPWater
-  name: Gerolsteiner bottled sparkling water
-  description: German bottled, sparkling water popular among germanic population of UPP.
+  name: Gerolsteiner 瓶装气泡水
+  description: 德国瓶装气泡水，在 UPP 的日耳曼人群中广受欢迎。
   components:
   - type: Solution
     solution:
@@ -135,8 +135,8 @@
 - type: entity
   parent: RMCMREInstantPowderBase
   id: CMUMRETeabag
-  name: instant tea bag
-  description: A bag of instant black tea. Fully dilutable including the bag itself, bag is probably made out of tea as well. No heating required.
+  name: 速溶茶包
+  description: 一袋速溶红茶。整袋均可溶解，包括茶包本身，茶包可能也是用茶叶制成的。无需加热。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_twe.rsi
@@ -151,8 +151,8 @@
 - type: entity
   parent: BaseStorageItem
   id: CMUBoxTeabags
-  name: box of Earl Grey tea bags
-  description: A box of instant tea bags.
+  name: 一盒伯爵茶茶包
+  description: 一盒速溶茶包。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/teabag_box.rsi
@@ -177,8 +177,8 @@
 - type: entity
   parent: BaseStorageItem
   id: CMUBoxLemonDrops
-  name: box of Lemon Drop candies
-  description: A box of lemon flavored hard candies.
+  name: 一盒柠檬糖
+  description: 一盒柠檬味硬糖。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/lemon_drop_box.rsi
@@ -202,8 +202,8 @@
 - type: entity
   parent: CMCigarettePackLuckySlothsMini
   id: CMUCigarettePackWYGoldMini
-  name: We-Yu Gold mini packet
-  description: Building Better Worlds, and rolling better cigarettes. Compact and ready for your executive ventures, protecting corporate assets never felt cooler.
+  name: We-Yu Gold 迷你装
+  description: 建设更美好的世界，卷制更好的香烟。小巧便携，随时为你的高管事业做好准备，保护企业资产从未如此酷炫。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/wy_gold_mini.rsi
@@ -213,8 +213,8 @@
 - type: entity
   parent: CMCigarettePackLuckySlothsMini
   id: CMUCigarettePackExecutiveSelectMini
-  name: Executive Select mini packet
-  description: Luxury right in your ration. You will have them just in time to use them while observing a nuclear blast and enjoying it.
+  name: Executive Select 迷你装
+  description: 你的配给里就有奢侈品。你会在观察核爆并享受它时正好用上它们。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/executive_select_mini.rsi
@@ -224,8 +224,8 @@
 - type: entity
   parent: CMCigarettePackLuckySlothsMini
   id: CMUCigarettePackBalajiImperialMini
-  name: Balaji Imperial mini packet
-  description: Smoke 'em if you gottem! Now a field, in the new compact package!
+  name: Balaji Imperial 迷你包
+  description: 有就抽吧！现在推出了新紧凑包装的野战版！
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/balaji_imperial_mini.rsi
@@ -235,8 +235,8 @@
 - type: entity
   parent: CMMatchBook
   id: CMUBalajiImperialMatchbook
-  name: Balaji Imperial matchbook
-  description: A small book of expensive royal paper matches designed for refined smokers. These ones light almost every time!
+  name: Balaji Imperial 火柴簿
+  description: 一本昂贵皇家纸火柴的小册子，专为讲究的烟民设计。这些火柴几乎每次都能点着！
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/balaji_imperial_matchbook.rsi

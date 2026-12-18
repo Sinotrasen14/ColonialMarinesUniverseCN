@@ -1,1 +1,1 @@
-cmu-access-mohawk-ramp = Mohawk Boarding Ramp
+cmu-access-mohawk-ramp = Mohawk 登机坡道

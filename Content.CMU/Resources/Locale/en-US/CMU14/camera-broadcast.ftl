@@ -1,2 +1,2 @@
-cmu-camera-stop-broadcast = Stop Broadcasting
-cmu-camera-start-broadcast = Start Broadcasting
+cmu-camera-stop-broadcast = 停止广播
+cmu-camera-start-broadcast = 开始广播

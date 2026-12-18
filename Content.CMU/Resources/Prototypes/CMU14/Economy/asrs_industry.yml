@@ -1,8 +1,8 @@
 - type: entity
   parent: AppraisalTool
   id: CMUASRSAppraisalTool
-  name: ASRS appraisal tool
-  description: Displays the value of cargo accepted by an ASRS platform, including eligible contents and invoice rewards.
+  name: ASRS 评估工具
+  description: 显示 ASRS 平台接受的货物价值，包括符合条件的物品和发票奖励。
   components:
   - type: PriceGun
     onlyASRSSellable: true
@@ -10,8 +10,8 @@
 - type: entity
   parent: OreBox
   id: RUMCMachineMagneticOreBox
-  name: RUMC magnetic ore box
-  description: A high-capacity ore box that magnetically collects RUMC ores and crystals.
+  name: RUMC 磁力矿石箱
+  description: 一种高容量矿石箱，可磁力收集 RUMC 矿石和晶体。
   components:
   - type: CargoSellWhitelist
   - type: RequisitionsCrate
@@ -32,8 +32,8 @@
 - type: entity
   parent: BaseItem
   id: CMUASRSSellableDebugTool
-  name: ASRS sellability marker
-  description: A debug tool that permanently marks any targeted entity as sellable through an ASRS platform.
+  name: ASRS 可售性标记
+  description: 一种调试工具，可将任何目标实体永久标记为可通过 ASRS 平台出售。
   suffix: DEBUG, CM14
   categories: [ Debug ]
   components:

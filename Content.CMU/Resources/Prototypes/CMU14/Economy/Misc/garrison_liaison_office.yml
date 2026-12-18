@@ -4,8 +4,8 @@
 - type: entity
   parent: RMCCommunicationsConsoleBase
   id: CMUColonyGarrisonLiaisonOffice
-  name: Colony Garrison Liaison Office
-  description: A terminal for the garrison's liaison to the colony. Sends announcements to every colony intercom and to everyone on the colony.
+  name: 殖民地驻军联络处
+  description: 驻军驻殖民地联络官的终端。向所有殖民地对讲机和殖民地上的所有人发送公告。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi

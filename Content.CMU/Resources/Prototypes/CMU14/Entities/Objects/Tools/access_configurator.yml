@@ -1,9 +1,9 @@
 - type: entity
   parent: AccessConfiguratorUniversal
   id: CMUAdminAccessConfigurator
-  name: admin access configurator
+  name: 管理员访问配置器
   suffix: CM14, Admin
-  description: If found, please return to your nearest High Command official.
+  description: 如果找到，请归还给您最近的最高指挥部官员。
   components:
   - type: AccessOverrider
     accessLevels:

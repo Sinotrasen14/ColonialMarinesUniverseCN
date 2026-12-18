@@ -106,8 +106,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMUProdigyUniformStandard
-  name: Prodigy combat fatigues
-  description: Standard-issue Prodigy Security Forces combat fatigues, reinforced with ripstop fabric and light Kevlar weave.
+  name: Prodigy 作战服
+  description: 配发给 Prodigy 安全部队的标准作战服，采用防撕裂面料和轻型凯夫拉编织加固。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/urban/standarduniform.rsi
@@ -126,8 +126,8 @@
 - type: entity
   parent: RMCMarineUniformBase
   id: CMUProdigyUniformMP
-  name: Prodigy military police uniform
-  description: A crisp, reinforced uniform issued to Prodigy Corporation Military Police personnel.
+  name: Prodigy 宪兵制服
+  description: 配发给 Prodigy 公司宪兵人员的挺括加固制服。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/MPs/MPuniform.rsi
@@ -140,8 +140,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMUProdigyUniformFormal
-  name: Prodigy officer formal uniform
-  description: A tailored formal service uniform worn by Prodigy Corporation commissioned officers.
+  name: Prodigy 军官礼服
+  description: Prodigy 公司委任军官穿着的定制正式勤务礼服。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/officers/formaluniform.rsi
@@ -149,8 +149,8 @@
 - type: entity
   parent: RMCMarineUniformBase
   id: CMUProdigyUniformCO
-  name: Prodigy commanding officer uniform
-  description: An ornate, impeccably tailored uniform reserved for Prodigy Corporation Commanding Officers.
+  name: Prodigy 指挥官制服
+  description: 专为 Prodigy 公司指挥官保留的华丽且剪裁精湛的制服。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/officers/CO/fancyclothes.rsi
@@ -158,8 +158,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMUProdigyUniformGrey
-  name: Prodigy grey support uniform
-  description: Standard grey utility uniform issued to Prodigy Corporation support personnel.
+  name: Prodigy 灰色后勤制服
+  description: 配发给 Prodigy 公司后勤人员的标准灰色勤务制服。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/uniforms/greyuniform.rsi
@@ -167,8 +167,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMUProdigyUniformJeans
-  name: Prodigy denim work uniform
-  description: Durable denim trousers and work shirt worn by Prodigy Corporation support and engineering staff.
+  name: Prodigy 牛仔工作制服
+  description: 由 Prodigy 公司支持和工程人员穿着的耐用牛仔长裤和工作衬衫。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/uniforms/jeans.rsi
@@ -176,8 +176,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMUProdigyUniformKhaki
-  name: Prodigy khaki uniform
-  description: A lightweight khaki uniform worn by Prodigy Corporation support and logistics personnel.
+  name: Prodigy 卡其制服
+  description: 由 Prodigy 公司支持和后勤人员穿着的轻便卡其制服。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/uniforms/khaki.rsi
@@ -185,8 +185,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMUProdigyUniformWhiteShirt
-  name: Prodigy white service shirt
-  description: A clean white collared shirt and dark trousers worn by Prodigy Corporation medical and science personnel.
+  name: Prodigy 白色服务衬衫
+  description: 由 Prodigy 公司医疗和科学人员穿着的干净白色有领衬衫和深色长裤。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/uniforms/whiteshirt.rsi

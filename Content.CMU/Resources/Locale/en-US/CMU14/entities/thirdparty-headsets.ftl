@@ -1,3 +1,3 @@
-ent-CMUHeadsetUNISC = UNISC radio headset
-    .desc = This is used by UNISC personnel to communicate on the radio. The UNISC net is keyed in as the default channel.
+ent-CMUHeadsetUNISC = UNISC 无线电耳机
+    .desc = UNISC 人员用它进行无线电通讯。UNISC 网络已设为默认频道。
     .suffix = UNISC

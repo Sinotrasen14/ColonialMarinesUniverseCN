@@ -1,8 +1,8 @@
-ent-CMUMagazineGPMGTWE = L66A2 magazine (10x30mm)
-    .desc = A 250-round magazine for the L66A2 general purpose machine gun.
-ent-CMCCartridgeGPMGTWE = cartridge (10x30mm L66A2)
-    .desc = A 10x30mm cartridge for the L66A2 general purpose machine gun.
-ent-CMUBoxBulletsL66A2 = L66A2 ammunition box (10x30mm)
-    .desc = A box of dedicated 10x30mm ammunition for L66A2 magazines. Incompatible with smart gun magazines.
-ent-CMUCrateBoxBulletsL66A2 = L66A2 ammunition crate (600x 10x30mm)
-    .desc = A crate containing an L66A2 ammunition box.
+ent-CMUMagazineGPMGTWE = L66A2 弹匣（10x30mm）
+    .desc = L66A2 通用机枪使用的 250 发弹匣。
+ent-CMCCartridgeGPMGTWE = 弹药（10x30mm L66A2）
+    .desc = L66A2 通用机枪使用的 10x30mm 弹药。
+ent-CMUBoxBulletsL66A2 = L66A2 弹药箱（10x30mm）
+    .desc = 一箱专用于 L66A2 弹匣的 10x30mm 弹药。与智能枪弹匣不兼容。
+ent-CMUCrateBoxBulletsL66A2 = L66A2 弹药板条箱（600x 10x30mm）
+    .desc = 一个装有 L66A2 弹药箱的板条箱。

@@ -3,7 +3,7 @@
 - type: entity
   parent: RMCCrateBase
   id: ANPRCFillCardResupplyCrate
-  name: COMSEC fill card resupply crate
+  name: COMSEC填充卡补给箱
   components:
   - type: StorageFill
     contents:
@@ -13,7 +13,7 @@
 - type: entity
   parent: RMCCrateBase
   id: ANPRCRadioResupplyCrate
-  name: AN/PRC-117G resupply crate
+  name: AN/PRC-117G补给箱
   components:
   - type: StorageFill
     contents:
@@ -27,7 +27,7 @@
 - type: entity
   parent: RMCCrateBase
   id: ANPRCFillCardResupplyCrateGOVFOR
-  name: COMSEC fill card resupply crate (GOVFOR)
+  name: COMSEC填充卡补给箱（GOVFOR）
   components:
   - type: StorageFill
     contents:
@@ -37,7 +37,7 @@
 - type: entity
   parent: RMCCrateBase
   id: ANPRCFillCardResupplyCrateOPFOR
-  name: COMSEC fill card resupply crate (OPFOR)
+  name: COMSEC填充卡补给箱（OPFOR）
   components:
   - type: StorageFill
     contents:
@@ -47,7 +47,7 @@
 - type: entity
   parent: RMCCrateBase
   id: ANPRCRadioResupplyCrateGOVFOR
-  name: AN/PRC-117G resupply crate (GOVFOR)
+  name: AN/PRC-117G补给箱（GOVFOR）
   components:
   - type: StorageFill
     contents:
@@ -61,7 +61,7 @@
 - type: entity
   parent: RMCCrateBase
   id: ANPRCRadioResupplyCrateOPFOR
-  name: AN/PRC-117G resupply crate (OPFOR)
+  name: AN/PRC-117G补给箱（OPFOR）
   components:
   - type: StorageFill
     contents:
@@ -77,7 +77,7 @@
 - type: entity
   parent: RMCCrateBase
   id: AU14CrateMastAntennaHead
-  name: mast antenna head crate
+  name: 桅杆天线头箱
   components:
   - type: StorageFill
     contents:

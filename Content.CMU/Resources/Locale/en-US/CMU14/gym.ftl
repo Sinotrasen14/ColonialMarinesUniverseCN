@@ -1,86 +1,86 @@
-tiles-cmu-arena = arena floor
-tiles-cmu-arena-tile = arena tile
+tiles-cmu-arena = 竞技场地面
+tiles-cmu-arena-tile = 竞技场地砖
 
-cmu-treadmill-in-use = Someone is already running on {THE($treadmill)}.
+cmu-treadmill-in-use = 已经有人在{THE($treadmill)}上跑步了。
 
-cmu-exercise-start-machine = gets on {THE($machine)} and starts working out.
-cmu-exercise-start-curls = starts curling {THE($dumbbell)}.
-cmu-exercise-start-treadmill = gets on {THE($treadmill)} and starts running.
+cmu-exercise-start-machine = 登上{THE($machine)}并开始锻炼。
+cmu-exercise-start-curls = 开始弯举{THE($dumbbell)}。
+cmu-exercise-start-treadmill = 登上{THE($treadmill)}并开始跑步。
 
-cmu-stacklifter-count = has done {$count} {$count ->
-    [one] rep
-   *[other] reps
-} on the weight machine.
-cmu-stacklifter-fail-emote = lets go of the weights, unable to do another rep after {$count} {$count ->
-    [one] rep
-   *[other] reps
-}!
-cmu-stacklifter-fail = Your arms give out! You managed {$count} {$count ->
-    [one] rep
-   *[other] reps
-}. You feel stronger!
-cmu-stacklifter-stop = You stop lifting after {$count} {$count ->
-    [one] rep
-   *[other] reps
-}.
+cmu-stacklifter-count = 在力量训练机上完成了 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}。
+cmu-stacklifter-fail-emote = 松开配重，在完成 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}后无法再做一次！
+cmu-stacklifter-fail = 你的手臂撑不住了！你完成了 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}。你感觉更强壮了！
+cmu-stacklifter-stop = 你在完成 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}后停止了举重。
 
-cmu-benchpress-count = has pressed {$count} {$count ->
-    [one] rep
-   *[other] reps
-}.
-cmu-benchpress-fail-emote = racks the bar, unable to press it again after {$count} {$count ->
-    [one] rep
-   *[other] reps
-}!
-cmu-benchpress-fail = Your chest gives out! You managed {$count} {$count ->
-    [one] rep
-   *[other] reps
-}.
-cmu-benchpress-stop = You rack the bar after {$count} {$count ->
-    [one] rep
-   *[other] reps
-}.
+cmu-benchpress-count = 推举了 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}。
+cmu-benchpress-fail-emote = 将杠铃放回架子上，在完成 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}后无法再推一次！
+cmu-benchpress-fail = 你的胸部撑不住了！你完成了 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}。
+cmu-benchpress-stop = 你在完成 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}后将杠铃放回架子上。
 
-cmu-curls-count = has done {$count} {$count ->
-    [one] curl
-   *[other] curls
-}.
-cmu-curls-fail-emote = lowers the dumbbell, unable to curl it again after {$count} {$count ->
-    [one] rep
-   *[other] reps
-}!
-cmu-curls-fail = Your biceps give out! You managed {$count} {$count ->
-    [one] curl
-   *[other] curls
-}.
-cmu-curls-popup-self = You do your {$ordinal} curl.
-cmu-curls-popup-others = {CAPITALIZE(THE($user))} does {POSS-ADJ($user)} {$ordinal} curl.
-cmu-curls-stop = You stop curling after {$count} {$count ->
-    [one] rep
-   *[other] reps
-}.
+cmu-curls-count = 完成了 {$count} {$count ->
+    [one] 次弯举
+   *[other] 次弯举
+}。
+cmu-curls-fail-emote = 放下哑铃，在完成 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}后无法再弯举一次！
+cmu-curls-fail = 你的二头肌撑不住了！你完成了 {$count} {$count ->
+    [one] 次弯举
+   *[other] 次弯举
+}。
+cmu-curls-popup-self = 你完成了第 {$ordinal} 次弯举。
+cmu-curls-popup-others = {CAPITALIZE(THE($user))}完成了{POSS-ADJ($user)}第 {$ordinal} 次弯举。
+cmu-curls-stop = 你在完成 {$count} {$count ->
+    [one] 次
+   *[other] 次
+}后停止了弯举。
 
-cmu-punching-count = has thrown {$count} punches.
-cmu-punching-fail-emote = leans on the punching bag, winded after {$count} {$count ->
-    [one] punch
-   *[other] punches
-}!
-cmu-punching-fail = You're winded! You threw {$count} {$count ->
-    [one] punch
-   *[other] punches
-}. Your arms need a rest.
-cmu-punching-tired = Your arms are too tired to keep punching. Give them a rest.
+cmu-punching-count = 打出了 {$count} 拳。
+cmu-punching-fail-emote = 靠在沙袋上，在打出 {$count} {$count ->
+    [one] 拳
+   *[other] 拳
+}后气喘吁吁！
+cmu-punching-fail = 你气喘吁吁！你打出了 {$count} {$count ->
+    [one] 拳
+   *[other] 拳
+}。你的手臂需要休息。
+cmu-punching-tired = 你的手臂太累了，无法继续出拳。让它们休息一下。
 
-cmu-running-count = has been running for {$count} seconds.
-cmu-running-fail-emote = collapses on the treadmill, exhausted after {$count} {$count ->
-    [one] second
-   *[other] seconds
-} of running!
-cmu-running-fail = Your legs give out! You ran for {$count} {$count ->
-    [one] second
-   *[other] seconds
-}.
-cmu-running-stop = You step off the treadmill after {$count} {$count ->
-    [one] second
-   *[other] seconds
-} of running.
+cmu-running-count = 已经跑了 {$count} 秒。
+cmu-running-fail-emote = 倒在跑步机上，在跑了 {$count} {$count ->
+    [one] 秒
+   *[other] 秒
+}后筋疲力尽！
+cmu-running-fail = 你的双腿撑不住了！你跑了 {$count} {$count ->
+    [one] 秒
+   *[other] 秒
+}。
+cmu-running-stop = 你在跑了 {$count} {$count ->
+    [one] 秒
+   *[other] 秒
+}后走下跑步机。

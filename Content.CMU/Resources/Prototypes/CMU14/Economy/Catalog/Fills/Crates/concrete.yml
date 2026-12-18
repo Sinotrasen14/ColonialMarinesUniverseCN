@@ -1,8 +1,8 @@
 - type: entity
   id: AU14CrateConcreteBags
   parent: RMCCrateConstruction
-  name: concrete bags crate
-  description: A crate of concrete bags for pouring concrete barricades.
+  name: 混凝土袋板条箱
+  description: 一箱用于浇筑混凝土路障的混凝土袋。
   components:
   - type: StorageFill
     contents:
@@ -12,8 +12,8 @@
 - type: entity
   id: CMUCrateReinforcedConcreteBags
   parent: RMCCrateConstruction
-  name: reinforced concrete bags crate
-  description: Four bags of reinforced concrete mix, enough to build one reinforced wall.
+  name: 钢筋混凝土袋板条箱
+  description: 四袋钢筋混凝土混合料，足以建造一面加固墙。
   components:
   - type: StorageFill
     contents:

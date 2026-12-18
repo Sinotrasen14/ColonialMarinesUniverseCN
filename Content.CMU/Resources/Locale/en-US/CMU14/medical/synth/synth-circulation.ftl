@@ -5,4 +5,4 @@ cmu-synth-organ-repair-finish-others = {CAPITALIZE(THE($user))}将{THE($target)}
 
 cmu-synth-blood-pack-incompatible = {CAPITALIZE(THE($pack))}与{THE($target)}不兼容，血型不对。
 
-cmu-synth-reset-key-no-response = Warning: no synthetic operating system detected on target. Reset aborted.
+cmu-synth-reset-key-no-response = 警告：目标上未检测到合成操作系统。重置已中止。

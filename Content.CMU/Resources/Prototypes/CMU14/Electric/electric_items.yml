@@ -3,7 +3,7 @@
 
 - type: stack
   id: RUMCGoldWire
-  name: fine gold wire
+  name: 细金丝
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: GoldWire }
   spawn: RUMCGoldWireItem
   maxCount: 50
@@ -11,8 +11,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCGoldWireItem
-  name: fine gold wire
-  description: "A thin gold wire that does not corrode."
+  name: 细金丝
+  description: "一根不会腐蚀的细金丝。"
   components:
   - type: Stack
     stackType: RUMCGoldWire
@@ -25,7 +25,7 @@
 
 - type: stack
   id: RUMCSilverWire
-  name: fine silver wire
+  name: 细银丝
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: SilverWire }
   spawn: RUMCSilverWireItem
   maxCount: 50
@@ -33,8 +33,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCSilverWireItem
-  name: fine silver wire
-  description: "A thin silver wire, the best conductor there is."
+  name: 细银丝
+  description: "一根细银丝，是最好的导体。"
   components:
   - type: Stack
     stackType: RUMCSilverWire
@@ -47,7 +47,7 @@
 
 - type: stack
   id: RUMCIronRod
-  name: steel rod
+  name: 钢棒
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: IronRod }
   spawn: RUMCIronRodItem
   maxCount: 50
@@ -55,8 +55,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCIronRodItem
-  name: steel rod
-  description: "A turned steel rod."
+  name: 钢棒
+  description: "一根车削成型的钢棒。"
   components:
   - type: Stack
     stackType: RUMCIronRod
@@ -69,7 +69,7 @@
 
 - type: stack
   id: RUMCMagneticRod
-  name: magnetic rod
+  name: 磁棒
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: MagneticRod }
   spawn: RUMCMagneticRodItem
   maxCount: 50
@@ -77,8 +77,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCMagneticRodItem
-  name: magnetic rod
-  description: "A steel rod that has been magnetized. The heart of every electric motor."
+  name: 磁棒
+  description: "一根被磁化的钢棒。每台电动机的核心。"
   components:
   - type: Stack
     stackType: RUMCMagneticRod
@@ -91,7 +91,7 @@
 
 - type: stack
   id: RUMCRawRubber
-  name: raw rubber
+  name: 生橡胶
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: RawRubber }
   spawn: RUMCRawRubberItem
   maxCount: 30
@@ -99,8 +99,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCRawRubberItem
-  name: raw rubber
-  description: "Sticky raw rubber extracted from resin. It is vulcanized with cinnabar into rubber sheets."
+  name: 生橡胶
+  description: "从树脂中提取的黏稠生橡胶。与朱砂一起硫化后制成橡胶板。"
   components:
   - type: Stack
     stackType: RUMCRawRubber
@@ -113,7 +113,7 @@
 
 - type: stack
   id: RUMCRubberSheet
-  name: rubber sheet
+  name: 橡胶板
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: RubberSheet }
   spawn: RUMCRubberSheetItem
   maxCount: 30
@@ -121,8 +121,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCRubberSheetItem
-  name: rubber sheet
-  description: "A sheet of vulcanized rubber. It insulates."
+  name: 橡胶板
+  description: "一块硫化橡胶板。具有绝缘性。"
   components:
   - type: Stack
     stackType: RUMCRubberSheet
@@ -135,7 +135,7 @@
 
 - type: stack
   id: RUMCSiliconIngot
-  name: silicon ingot
+  name: 硅锭
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: SiliconIngot }
   spawn: RUMCSiliconIngotItem
   maxCount: 50
@@ -143,8 +143,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCSiliconIngotItem
-  name: silicon ingot
-  description: "Pure silicon smelted from quartz or sand."
+  name: 硅锭
+  description: "由石英或沙子冶炼而成的纯硅。"
   components:
   - type: Stack
     stackType: RUMCSiliconIngot
@@ -157,7 +157,7 @@
 
 - type: stack
   id: RUMCSiliconWafer
-  name: silicon wafer
+  name: 硅晶圆
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: SiliconWafer }
   spawn: RUMCSiliconWaferItem
   maxCount: 50
@@ -165,8 +165,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCSiliconWaferItem
-  name: silicon wafer
-  description: "A thin wafer of silicon for diodes."
+  name: 硅晶圆
+  description: "用于二极管的一片薄硅晶圆。"
   components:
   - type: Stack
     stackType: RUMCSiliconWafer
@@ -179,7 +179,7 @@
 
 - type: stack
   id: RUMCGemDiamond
-  name: diamond
+  name: 钻石
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: GemDiamond }
   spawn: RUMCGemDiamondItem
   maxCount: 20
@@ -187,8 +187,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCGemDiamondItem
-  name: diamond
-  description: "A cut diamond: clear and hard."
+  name: 钻石
+  description: "一颗切割过的钻石：清澈而坚硬。"
   components:
   - type: Stack
     stackType: RUMCGemDiamond
@@ -201,7 +201,7 @@
 
 - type: stack
   id: RUMCGemEmerald
-  name: emerald
+  name: 祖母绿
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: GemEmerald }
   spawn: RUMCGemEmeraldItem
   maxCount: 20
@@ -209,8 +209,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCGemEmeraldItem
-  name: emerald
-  description: "A cut emerald."
+  name: 祖母绿
+  description: "一颗切割过的祖母绿。"
   components:
   - type: Stack
     stackType: RUMCGemEmerald
@@ -223,7 +223,7 @@
 
 - type: stack
   id: RUMCGemRuby
-  name: ruby
+  name: 红宝石
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: GemRuby }
   spawn: RUMCGemRubyItem
   maxCount: 20
@@ -231,8 +231,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCGemRubyItem
-  name: ruby
-  description: "A cut ruby."
+  name: 红宝石
+  description: "一颗切割好的红宝石。"
   components:
   - type: Stack
     stackType: RUMCGemRuby
@@ -245,7 +245,7 @@
 
 - type: stack
   id: RUMCGemAlexandrite
-  name: alexandrite
+  name: 亚历山大石
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: GemAlexandrite }
   spawn: RUMCGemAlexandriteItem
   maxCount: 20
@@ -253,8 +253,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCGemAlexandriteItem
-  name: alexandrite
-  description: "A cut alexandrite. It plays blue in the lamp and red in the daylight."
+  name: 亚历山大石
+  description: "一颗切割好的亚历山大石。它在灯光下呈现蓝色，在日光下呈现红色。"
   components:
   - type: Stack
     stackType: RUMCGemAlexandrite
@@ -267,7 +267,7 @@
 
 - type: stack
   id: RUMCLensDiamond
-  name: diamond lens
+  name: 钻石镜片
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: LensDiamond }
   spawn: RUMCLensDiamondItem
   maxCount: 20
@@ -275,8 +275,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCLensDiamondItem
-  name: diamond lens
-  description: "A lens ground of a diamond. It engraves the finest patterns."
+  name: 钻石镜片
+  description: "由钻石研磨而成的镜片。它能雕刻出最精细的图案。"
   components:
   - type: Stack
     stackType: RUMCLensDiamond
@@ -289,7 +289,7 @@
 
 - type: stack
   id: RUMCLensEmerald
-  name: emerald lens
+  name: 祖母绿镜片
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: LensEmerald }
   spawn: RUMCLensEmeraldItem
   maxCount: 20
@@ -297,8 +297,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCLensEmeraldItem
-  name: emerald lens
-  description: "A lens ground of an emerald."
+  name: 祖母绿透镜
+  description: "由祖母绿研磨而成的透镜。"
   components:
   - type: Stack
     stackType: RUMCLensEmerald
@@ -311,7 +311,7 @@
 
 - type: stack
   id: RUMCLensRuby
-  name: ruby lens
+  name: 红宝石透镜
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: LensRuby }
   spawn: RUMCLensRubyItem
   maxCount: 20
@@ -319,8 +319,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCLensRubyItem
-  name: ruby lens
-  description: "A lens ground of a ruby: the red light of a laser comes out of it."
+  name: 红宝石透镜
+  description: "由红宝石研磨而成的透镜：激光的红光从中射出。"
   components:
   - type: Stack
     stackType: RUMCLensRuby
@@ -333,7 +333,7 @@
 
 - type: stack
   id: RUMCLensAlexandrite
-  name: alexandrite lens
+  name: 变石透镜
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: LensAlexandrite }
   spawn: RUMCLensAlexandriteItem
   maxCount: 20
@@ -341,8 +341,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCLensAlexandriteItem
-  name: alexandrite lens
-  description: "A lens ground of an alexandrite."
+  name: 变石透镜
+  description: "由变石研磨而成的透镜。"
   components:
   - type: Stack
     stackType: RUMCLensAlexandrite
@@ -355,7 +355,7 @@
 
 - type: stack
   id: RUMCGalvanizedSheet
-  name: galvanized steel sheet
+  name: 镀锌钢板
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: GalvanizedSheet }
   spawn: RUMCGalvanizedSheetItem
   maxCount: 30
@@ -363,8 +363,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCGalvanizedSheetItem
-  name: galvanized steel sheet
-  description: "A steel sheet with a coat of zinc that keeps the rust off. Tin cans are made of it."
+  name: 镀锌钢板
+  description: "镀有一层锌以防生锈的钢板。锡罐就是用这种钢板制成的。"
   components:
   - type: Stack
     stackType: RUMCGalvanizedSheet
@@ -377,7 +377,7 @@
 
 - type: stack
   id: RUMCChromedSheet
-  name: chrome-plated steel sheet
+  name: 镀铬钢板
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: ChromedSheet }
   spawn: RUMCChromedSheetItem
   maxCount: 30
@@ -385,8 +385,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCChromedSheetItem
-  name: chrome-plated steel sheet
-  description: "A steel sheet with a bright coat of chrome. It does not rust and does not stain."
+  name: 镀铬钢板
+  description: "镀有一层光亮铬的钢板。它既不生锈，也不留污渍。"
   components:
   - type: Stack
     stackType: RUMCChromedSheet
@@ -399,7 +399,7 @@
 
 - type: stack
   id: RUMCTinCan
-  name: tin can
+  name: 锡罐
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: TinCan }
   spawn: RUMCTinCanItem
   maxCount: 30
@@ -407,8 +407,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCTinCanItem
-  name: tin can
-  description: "An empty can of galvanized steel, ready to be filled and sealed."
+  name: 锡罐
+  description: "一个空的镀锌钢罐，随时可以装填并密封。"
   components:
   - type: Stack
     stackType: RUMCTinCan
@@ -421,7 +421,7 @@
 
 - type: stack
   id: RUMCPlasticPellets
-  name: plastic pellets
+  name: 塑料颗粒
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: PlasticPellets }
   spawn: RUMCPlasticPelletsItem
   maxCount: 30
@@ -429,8 +429,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCPlasticPelletsItem
-  name: plastic pellets
-  description: "Granules of plastic, the stuff that is pressed into sheets."
+  name: 塑料颗粒
+  description: "塑料颗粒，就是被压制成板材的那种东西。"
   components:
   - type: Stack
     stackType: RUMCPlasticPellets
@@ -443,7 +443,7 @@
 
 - type: stack
   id: RUMCSulfurPowder
-  name: sulfur powder
+  name: 硫磺粉
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: SulfurPowder }
   spawn: RUMCSulfurPowderItem
   maxCount: 30
@@ -451,8 +451,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCSulfurPowderItem
-  name: sulfur powder
-  description: "Yellow sulfur powder. Rubber is vulcanized with it, and acid is made of it."
+  name: 硫磺粉
+  description: "黄色硫磺粉。用于硫化橡胶，也用于制酸。"
   components:
   - type: Stack
     stackType: RUMCSulfurPowder
@@ -465,7 +465,7 @@
 
 - type: stack
   id: RUMCMachineHull
-  name: machine casing parts
+  name: 机器外壳零件
   icon: { sprite: CMU14/Objects/Electric/items.rsi, state: MachineHull }
   spawn: RUMCMachineHullItem
   maxCount: 10
@@ -473,8 +473,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCMachineHullItem
-  name: machine casing parts
-  description: "Plates and frames of sheet steel that the casing of a machine of the first tier is made of."
+  name: 机器外壳零件
+  description: "由钢板制成的板和框架，用于制造一级机器的外壳。"
   components:
   - type: Stack
     stackType: RUMCMachineHull

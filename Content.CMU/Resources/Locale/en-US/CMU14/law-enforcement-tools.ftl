@@ -1,17 +1,17 @@
 ## Dash camera
-cmu-dash-camera-already = {CAPITALIZE(THE($vehicle))} already has a dash camera.
-cmu-dash-camera-fitting = You start fitting the dash camera to {THE($vehicle)}.
-cmu-dash-camera-fitted = You fit the dash camera to {THE($vehicle)}. It's streaming to the CMB monitors.
-cmu-dash-camera-name = Dashcam: {$vehicle}
-cmu-dash-camera-examine = Use it on a vehicle to fit it.
-cmu-dash-camera-examine-shorted = Its electronics are fried. It won't stream again until it's taken off and refitted.
-cmu-dash-camera-examine-vehicle = A [color=red]dash camera[/color] is fitted, streaming to the CMB monitors. A screwdriver and a law enforcement ID will take it off.
-cmu-dash-camera-examine-vehicle-shorted = A [color=red]dash camera[/color] is fitted, but its electronics are fried. A screwdriver will take it off.
-cmu-dash-camera-no-id = The dash camera's mount is locked. You need a CMB, CWPS or NSPA ID to unscrew it, or you could short it out with a multitool.
-cmu-dash-camera-unscrewing = You start unscrewing the dash camera from {THE($vehicle)}.
-cmu-dash-camera-removed = You take the dash camera off {THE($vehicle)}.
-cmu-dash-camera-already-shorted = The dash camera is already fried.
-cmu-dash-camera-shorting = You start shorting out the dash camera's electronics.
-cmu-dash-camera-shorted = The dash camera sparks and its light goes dark. It's no longer streaming.
+cmu-dash-camera-already = {CAPITALIZE(THE($vehicle))}已经装有行车记录仪。
+cmu-dash-camera-fitting = 你开始将行车记录仪安装到{THE($vehicle)}上。
+cmu-dash-camera-fitted = 你将行车记录仪安装到了{THE($vehicle)}上。它正在向 CMB 监视器传输画面。
+cmu-dash-camera-name = 行车记录仪：{$vehicle}
+cmu-dash-camera-examine = 将其用在载具上以进行安装。
+cmu-dash-camera-examine-shorted = 它的电子元件已经烧毁。在拆下并重新安装之前，它不会再次传输画面。
+cmu-dash-camera-examine-vehicle = 已安装一个[color=red]行车记录仪[/color]，正在向 CMB 监视器传输画面。用螺丝刀和执法证件可以将其拆下。
+cmu-dash-camera-examine-vehicle-shorted = 已安装一个[color=red]行车记录仪[/color]，但它的电子元件已经烧毁。用螺丝刀可以将其拆下。
+cmu-dash-camera-no-id = 行车记录仪的支架已锁定。你需要 CMB、CWPS 或 NSPA 证件才能拧下它，或者可以用多功能工具将其短路。
+cmu-dash-camera-unscrewing = 你开始从{THE($vehicle)}上拧下行车记录仪。
+cmu-dash-camera-removed = 你从{THE($vehicle)}上拆下了行车记录仪。
+cmu-dash-camera-already-shorted = 行车记录仪已经烧毁了。
+cmu-dash-camera-shorting = 你开始将行车记录仪的电子元件短路。
+cmu-dash-camera-shorted = 行车记录仪冒出火花，指示灯熄灭。它不再传输画面。
 
-cmu-loadout-group-liaison-sidearm = Liaison sidearm
+cmu-loadout-group-liaison-sidearm = 联络官副武器

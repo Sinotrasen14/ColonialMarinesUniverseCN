@@ -1,8 +1,8 @@
 - type: entity
   parent: CMVendor
   id: AU14VendorKoorCigs
-  name: Koorlander Cigarette Machine
-  description: Manufactured by the Koorlander Corporation as part of their "Worker Morale Suite," these vending units were once standard issue for deep-bore miners, orbital rig crews and indentured work colonies. When Koorlander realized it was more profitable to sell cigarettes than drill oil or move rock, they laid off 32000 workers overnight and pivoted entirely to tobacco production. The machines stayed behind, now full of the only thing they still make.
+  name: 库兰德香烟机
+  description: 这些自动售货机由库兰德公司制造，属于其“工人士气套装”的一部分，曾是深孔矿工、轨道钻井队和契约劳工殖民地的标准配给。当库兰德意识到卖香烟比钻石油或搬石头更赚钱时，他们一夜之间裁掉了32000名工人，全面转向烟草生产。机器留了下来，如今装满了他们唯一还在生产的东西。
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -26,8 +26,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CivilianSnowflakeVendor
-  name: Snowflake Clothing Vendor
-  description: "A vendor containing all the clothes you would ever need. You're such a fuckin' snowflake huh... so special."
+  name: 雪花服装售货机
+  description: "一台装着你所需全部衣物的售货机。你可真是个他妈的小雪花呢……真特别。"
   suffix: Civ
   components:
   - type: Sprite
@@ -37,7 +37,7 @@
       map: [ "enum.VendingMachineVisualLayers.BaseUnshaded", "enum.VendingMachineVisualLayers.Base" ]
   - type: CMAutomatedVendor
     sections:
-    - name: Shoes
+    - name: 鞋子
       entries:
       - id: RMCShoesBlack
         amount: 30
@@ -67,7 +67,7 @@
         amount: 30
       - id: RMCShoesLeather
         amount: 30
-    - name: Work Wear
+    - name: 工作服
       entries:
       - id: AU14CivilianWorkwearYellow
         amount: 30
@@ -77,7 +77,7 @@
         amount: 30
       - id: AU14CivilianWorkwearGreen
         amount: 30
-    - name: Business Attire
+    - name: 商务装
       entries:
       - id: CMJumpsuitLiaisonBlack
         amount: 30
@@ -107,7 +107,7 @@
         amount: 30
       - id: RMCJumpsuitLiaisonSkirt
         amount: 30
-    - name: Miscellaneous Clothes
+    - name: 杂项衣物
       entries:
       - id: RMCJumpsuitDutchBandolier
         amount: 30
@@ -121,7 +121,7 @@
         amount: 30
       - id: CMJumpsuitTShirtRed
         amount: 30
-    - name: Suit Jackets
+    - name: 西装外套
       entries:
       - id: RMCJacketCorporateKhaki
         amount: 30
@@ -131,7 +131,7 @@
         amount: 30
       - id: RMCJacketCorporateBrown
         amount: 30
-    - name: Puffer Vests
+    - name: 羽绒背心
       entries:
       - id: AU14CivilianJacketGrayPufferVest
         amount: 30
@@ -139,7 +139,7 @@
         amount: 30
       - id: AU14CivilianJacketTanPufferVest
         amount: 30
-    - name: Puffer Jackets
+    - name: 羽绒服
       entries:
       - id: AU14CivilianJacketGrayPufferJacket
         amount: 30
@@ -147,7 +147,7 @@
         amount: 30
       - id: AU14CivilianJacketKhakiPufferJacket
         amount: 30
-    - name: Windbreakers
+    - name: 防风夹克
       entries:
       - id: AU14WindbreakerBlue
         amount: 30
@@ -159,7 +159,7 @@
         amount: 30
       - id: RMCJacketWindbreakerBrown
         amount: 30
-    - name: Parkas
+    - name: 派克大衣
       entries:
       - id: AU14CivilianJacketBlueParka
         amount: 30
@@ -169,7 +169,7 @@
         amount: 30
       - id: AU14CivilianJacketYellowParka
         amount: 30
-    - name: Trench Coats
+    - name: 风衣
       entries:
       - id: AU14CivilianTanTrenchCoat
         amount: 30
@@ -177,7 +177,7 @@
         amount: 30
       - id: AU14CivilianGrayTrenchCoat
         amount: 30
-    - name: Miscellaneous Jackets
+    - name: 其他夹克
       entries:
       - id: AU14CivilianJacketBomberJacket
         amount: 30
@@ -185,7 +185,7 @@
         amount: 30
       - id: AU14CivilianJacketSnowSuit
         amount: 30
-    - name: Hats
+    - name: 帽子
       entries:
       - id: AU14CivBallCapBlack
         amount: 30
@@ -201,7 +201,7 @@
         amount: 30
       - id: AU14CivFedoraGray
         amount: 30
-    - name: Glasses
+    - name: 眼镜
       entries:
       - id: RMCSunglasses
         amount: 30
@@ -221,13 +221,13 @@
         amount: 30
       - id: AU14GlassesBiMexOrange
         amount: 30
-    - name: Gloves
+    - name: 手套
       entries:
       - id: CMHandsBrown
         amount: 30
       - id: CMHandsLightBrown
         amount: 30
-    - name: Storage
+    - name: 收纳
       entries:
       - id: CMSatchel
         amount: 30
@@ -243,8 +243,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14JOGenericVendor
-  name: staff officer equipment rack
-  description: An automated rack hooked up to a small storage of junior officer equipment. There's a wooden sign hanging, with a red marker written on it that reads "moved". Behind it the interface shows its barely holding any of the usual stock.
+  name: 参谋军官装备架
+  description: 一个连接到初级军官装备小型储藏库的自动化货架。上面挂着一块木牌，用红色记号笔写着“已移走”。后面的界面显示它几乎没有通常的库存。
   components:
   - type: AU14VendorJO
   - type: Sprite
@@ -293,7 +293,7 @@
     #     giveIcon:
     #       sprite: CMU14/Interface/au14govforjobicons.rsi
     #       state: govfor_eo
-    - name: Spare Equipment
+    - name: 备用装备
       entries:
       - id: RMCMegaphone
       - id: RMCLaserDesignator
@@ -306,8 +306,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14MilitaryPolicemanGenericVendor
-  name: military policeman equipment rack
-  description: An automated rack hooked up to a small storage of military police equipment.
+  name: 宪兵装备架
+  description: 一个连接到宪兵装备小型储藏库的自动化货架。
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/assortedequipment.rsi
@@ -315,7 +315,7 @@
     access: [["AU14AccessGovforSecurity" ], [ "AU14AccessOpforSecurity" ]]
   - type: CMAutomatedVendor
     sections:
-    - name: Standard Equipment
+    - name: 标准装备
       takeAll: CMStandard
       entries:
       - id: CMGlassesSecurity
@@ -326,18 +326,18 @@
       - id: CMUScissorsRegulation
       - id: CMUPepperSpray
       - id: CMUPepperSprayAntidote
-    - name: Hat
+    - name: 帽子
       choices: { CMHat: 1 }
       entries:
       - id: CMHeadCapMP
       - id: CMHeadBeretRed
       - id: CMMPFlatBeret
-    - name: Backpack
+    - name: 背包
       choices: { CMBackpack: 1 }
       entries:
       - id: CMSatchelMarine
       - id: CMSatchelSecurity
-    - name: Pouches
+    - name: 小包
       choices: { RMCPouch: 2 }
       entries:
       - id: RMCPouchGeneralLarge
@@ -346,7 +346,7 @@
       - id: RMCPouchPistol
       - id: RMCPouchShotgunLarge
       - id: AU14PouchPoliceEquipmentMP
-    - name: Record Keeping
+    - name: 档案管理
       takeAll: CMRecordKeeping
       entries:
       - id: RMCBoxRegulationTapesFull
@@ -354,11 +354,11 @@
       - id: CMHandLabeler
       - id: RMCDigitalClock
       - id: CMUPhotoCamera
-    - name: Inmate Restraining Gear
+    - name: 囚犯约束装备
       entries:
       - id: AU14ClothingOuterStraitjacket
         amount: 5 # TODO: bandaid - remove after mappers have placed this
-    - name: Armbands
+    - name: 臂章
       entries: 
       - id: RMCMPArmband
         amount: 5
@@ -366,8 +366,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14MilitaryDoctorGenericVendor
-  name: military doctor equipment rack
-  description: An automated rack hooked up to a small storage of military doctor equipment.
+  name: 军医装备架
+  description: 一个与小型军医装备储存装置相连的自动装备架。
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/assortedequipment.rsi
@@ -386,61 +386,61 @@
       entries:
       - id: RMCPouchReagentCanister
         amount: 1
-    - name: Essential Equipment
+    - name: 必需装备
       takeAll: CMUEssentialEquipment
       entries:
       - id: AU14VendorBundleMilitaryDoctorEssentials
-    - name: Clothing
+    - name: 服装
       choices: { CMUPlatoonMedicalClothing: 1 }
       entries:
       - id: RMCScrubsOlive
-    - name: Footwear
+    - name: 鞋类
       choices: { CMUPlatoonMedicalClothingFeet: 1 }
       entries:
       - id: RMCBootsSPPBlackFilled
       - id: RMCShoesBlack
-    - name: Labcoats
+    - name: 实验服
       choices: { CMUPlatoonMedicalClothingLabcoat: 1 }
       entries:
       - id: RMCLabcoat
       - id: RMCLabcoatShort
       - id: RMCLabcoatLong
-    - name: Cold Weather Gear
+    - name: 防寒装备
       choices: { CMUPlatoonMedicalClothingCold: 1 }
       entries:
       - id: AU14CivilianJacketSnowSuit
-    - name: Storage
+    - name: 储存
       choices: { CMUPlatoonMedicalStorageBack: 1 }
       entries:
       - id: CMSatchelMarine
-    - name: Medical Pouches
+    - name: 医疗包
       choices: { CMUPlatoonMedicalPouch: 2 }
       entries:
       - id: RMCPouchAutoinjector
       - id: RMCPouchFirstResponder
       - id: RMCPouchMedical
       - id: RMCPouchSyringeFill
-    - name: Medical Storage
+    - name: 医疗储存
       choices: { CMUPlatoonMedicalStorage: 1 }
       entries:
       - id: CMBeltMedicBag
         recommended: true
       - id: AU14BeltMedicBagBlack
       - id: CMBeltMedical
-    - name: Medical Webbing
+    - name: 医疗织带
       choices: { CMUPlatoonSurgicalWebbing: 1 }
       entries:
       - id: CMWebbingSurgicalGreen
-    - name: Medical Gloves
+    - name: 医用手套
       choices: { CMUPlatoonMedicalGloves: 1 }
       entries:
       - id: CMHandsLatex
       - id: ClothingHandsGlovesNitrile
-    - name: Medical Masks
+    - name: 医用口罩
       choices: { CMUPlatoonMedicalMasks: 1 }
       entries:
       - id: CMMaskSterile
-    - name: Synthetic Supplies
+    - name: 合成用品
       entries:
       - id: CMUSynthBloodPackFull
         amount: 2
@@ -448,8 +448,8 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: AU14VendorBundleMilitaryDoctorEssentials
-  name: essential doctor set
-  description: Essential doctor equipment.
+  name: 必备医生套装
+  description: 必备医生装备。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Medical/first_aid_kits.rsi
@@ -477,7 +477,7 @@
     - AU14JobOPFORWeaponsSpecialist
     pointsType: Specialist
     sections:
-    - name: Weapons Specialist Sets
+    - name: 武器专家套装
       takeOne: SquadSpecKit
       sharedSpecLimit: 1
       entries:
@@ -525,8 +525,8 @@
 - type: entity
   parent: [ColMarTechBase, AU14VendorWeaponsSpecialistGearBase]
   id: AU14SpecVend
-  name: weapons specialist gear rack
-  description: An automated gear rack for Weapons Specialists.
+  name: 武器专家装备架
+  description: 武器专家的自动装备架。
   components:
   - type: RMCVendorSpecialist
   - type: AccessReader

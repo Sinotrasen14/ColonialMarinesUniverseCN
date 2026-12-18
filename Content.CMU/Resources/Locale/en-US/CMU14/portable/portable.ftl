@@ -1,6 +1,6 @@
-au14-portable-pick-up = Pick up
-au14-portable-picking-up = You start picking up { $name }.
-au14-portable-picked-up = You picked up { $name }. It takes both hands and slows you down. Click a tile to put it down there.
-au14-portable-need-hands = You need two free hands to pick this up.
-au14-portable-placed = You put { $name } down on the ground.
-au14-portable-cannot-place = It cannot be put down here: the tile is taken, has no floor or is the one you stand on.
+au14-portable-pick-up = 拾起
+au14-portable-picking-up = 你开始拾起 { $name }。
+au14-portable-picked-up = 你拾起了 { $name }。它需要双手搬运，并会拖慢你的速度。点击一个地块将其放在那里。
+au14-portable-need-hands = 你需要两只空手才能拾起它。
+au14-portable-placed = 你把 { $name } 放在了地上。
+au14-portable-cannot-place = 无法放在这里：该地块已被占用、没有地板，或者正是你站立的地块。

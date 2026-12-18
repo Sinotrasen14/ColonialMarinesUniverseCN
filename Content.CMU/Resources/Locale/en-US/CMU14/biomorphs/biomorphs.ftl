@@ -37,4 +37,4 @@ biomorph-mimic-draw-venom = 一管凝结的深色液体从你借来的皮肤中�
 name-identifier-format-biomorph = Biomorph-{$number}
 au14-threat-vote-option-biomorphs = 生化形态威胁
 # chat-radio-biomorph-mimic = MIMIC
-cmu-biomorph-nest-needs-mature-tendon = A flesh nest needs mature tendons underneath it.
+cmu-biomorph-nest-needs-mature-tendon = 血肉巢穴下方需要成熟的肌腱。

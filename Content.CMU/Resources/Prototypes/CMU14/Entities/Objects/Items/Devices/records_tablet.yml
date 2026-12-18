@@ -26,8 +26,8 @@
 - type: entity
   parent: CMURecordsTablet
   id: CMUOrbitalRecordsTablet
-  name: orbital criminal records tablet
-  description: A handheld terminal issued to the orbital court for reviewing criminal charges and case histories.
+  name: 轨道犯罪记录平板
+  description: 发给轨道法院的手持终端，用于查阅刑事指控和案件历史。
   components:
   - type: CriminalRecordsConsole
     cmuReadOnly: true

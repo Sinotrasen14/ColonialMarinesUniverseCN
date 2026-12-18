@@ -1,6 +1,6 @@
 # Announcement copy for the self-destruct sequence (self_destruct.yml).
 # Movie-verbatim MU/TH/UR lines; markup matches the announcement panel's tag whitelist.
--cmu-ops-sfx-muthur-header = [color=#4d6b58]MU/TH/UR 6000 :: EMERGENCY DESTRUCT INTERFACE[/color]
+-cmu-ops-sfx-muthur-header = [color=#4d6b58]MU/TH/UR 6000 :: 紧急自毁界面[/color]
 
 cmu-ops-sfx-activated =
     {-cmu-ops-sfx-muthur-header}

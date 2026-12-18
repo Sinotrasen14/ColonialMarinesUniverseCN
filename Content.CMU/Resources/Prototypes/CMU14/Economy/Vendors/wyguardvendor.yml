@@ -1,29 +1,27 @@
 - type: entity
   parent: ColMarTechBase
   id: CMUWYGuardequipmentvendor
-  name: We-Yu Guard equipment vendor
+  name: 维-宇安保装备供应商
   description: >-
-    An automated dispenser rack, hooked up to a small storage of Weyland-Yutani Security Guard apparel and equipment.
-    Stocked with field gear for rapid deployment following cryogenic hypersleep or emergency mobilization.
-    The interface is intentionally simple, even someone with tunnel-vision and frostbite can operate it.
+    一台自动售货架，连接着一个小型维兰-尤坦尼安保人员服装与装备储备库。备有野战装备，供低温休眠或紧急动员后快速部署使用。界面刻意设计得十分简单，即使是视野狭窄且冻伤的人也能操作。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi
   - type: CMAutomatedVendor
     sections:
-    - name: Rail Attachments
+    - name: 导轨配件
       entries:
       - id: CMUAttachmentNightVisionScope
         amount: 3
-    - name: Clothes
+    - name: 服装
       takeAll: CMUCMBEssentialEquipmentClothes
       entries:
       - id: RMCJumpsuitVeteranPMCHybrisaLead
       - id: RMCOuterClothingExternalWebbingBlack
       - id: RMCBootsPMCFilled
       - id: RMCGlassesSecurityBlue
-    - name: Headwear
-      choices: { CMUCMBDutyHeadgear: 1 }
+    - name: 头饰
+      choices: {CMUCMBDutyHeadgear: 1}
       entries:
       - id: ArmorHelmetPMCCorporate
       - id: RMCArmorHelmetPMCCorporateHybrisa
@@ -31,37 +29,37 @@
       - id: AU14CivBallCapBlack
       - id: RMCHeadCapWestonYamadaDark
       - id: AU14HeadCommandoBeanie
-    - name: Uniform
-      choices: { CMUCMBDutyJacket: 1 }
+    - name: 制服
+      choices: {CMUCMBDutyJacket: 1}
       entries:
       - id: AU14JumpsuitVeteranPMCCorporateLead
       - id: AU14JumpsuitVeteranPMCCorporate
       - id: AU14WYGuardFatigues
       - id: RMCJumpsuitMPCorporate
       - id: RMCJumpsuitVeteranPMCKutjevo
-    - name: Belt
-      choices: { CMUCMBDutyBelt: 1 }
+    - name: 腰带
+      choices: {CMUCMBDutyBelt: 1}
       entries:
       - id: AU14BeltSecurityWeYa
       - id: AU14BeltUtilityGeneralBlack
-    - name: Pistol Belt
-      choices: { CMUCMBDutyeltPistol: 1 }
+    - name: 手枪腰带
+      choices: {CMUCMBDutyeltPistol: 1}
       entries:
       - id: RMCBeltHolsterPistolTSE
-    - name: Bag
-      choices: { CMUCMBDutyStorageBag: 1 }
+    - name: 背包
+      choices: {CMUCMBDutyStorageBag: 1}
       entries:
       - id: RMCSatchelLightpackBlack
-    - name: Webbing
-      choices: { CMUCMBDutyStorageWebbing: 1 }
+    - name: 织带
+      choices: {CMUCMBDutyStorageWebbing: 1}
       entries:
       - id: RMCWebbingBlackSmall
       - id: CMWebbingBlack
       - id: RMCWebbingHolsterBlack
       - id: RMCWebbingDropPouchBlack
       - id: RMCWebbingLegPouchBlack
-    - name: Pouches
-      choices: { CMUCMBDutyPouches: 2 }
+    - name: 收纳袋
+      choices: {CMUCMBDutyPouches: 2}
       entries:
       - id: AU14PouchIFAKFill
       - id: RMCPouchFlareFilled
@@ -69,7 +67,7 @@
       - id: RMCPouchPistol
       - id: RMCPouchMagazinePistol
 #     - id: RMCPouchRadio
-    - name: Equipment
+    - name: 装备
       takeAll: CMUCMBEssentialEquipment
       entries:
       - id: RMCBinocularsCivPVE
@@ -78,30 +76,30 @@
       - id: CMStunbaton
       - id: RMCWeaponTaser
 #     - id: RMCRadioHandheldColonyOff
-    - name: Patrol Equipment
+    - name: 巡逻装备
       takeAll: WYGuardEquipment
       entries:
       - id: CMUWeaponRifleWYL90A3B
       - id: AU14MagazineRifleL90
       - id: CMUBeltPMCFilledL90
       - id: RMCGunCasePistolM77
-    - name: Non-lethal Ammunition
+    - name: 非致命弹药
       entries:
       - id: CMMagazinePistolM88Rubber
         amount: 25
-    - name: Restraining Gear
+    - name: 约束装备
       entries:
       - id: RMCHandcuffs
         amount: 10
       - id: RMCZipties
         amount: 30
-    - name: Inmate Clothing
+    - name: 囚犯服装
       entries:
       - id: AU14CivilianPrisonJumpsuit
         amount: 40
       - id: RMCShoesBlack
         amount: 40
-    - name: Red Alert equipment (Emergencies only)
+    - name: 红色警戒装备（仅限紧急情况）
       entries:
       - id: AU14PacketGrenadeFragM12Filled
         amount: 1

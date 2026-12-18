@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseItem, RMCPowerCellSlotUnremovable]
   id: CMUAutocompressor
-  name: CPR compressor
-  description: A battery-powered chest compressor that maintains CPR on an unconscious human. Requires medical training to fit and a clear outer-clothing slot. Supports resuscitation; does not replace a defibrillator or treatment of injuries.
+  name: CPR 压缩机
+  description: 一种电池驱动的胸部按压器，可对失去意识的人维持心肺复苏。需要经过医疗培训才能安装，并需要一个空的外衣槽位。支持复苏；不能替代除颤器或伤势治疗。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/autocompressor.rsi

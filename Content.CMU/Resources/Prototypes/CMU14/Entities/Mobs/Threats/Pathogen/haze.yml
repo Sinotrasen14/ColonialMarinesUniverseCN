@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoHazeBase
-  name: Haze
-  description: A supportive caste of the Confluence.
+  name: 雾霭
+  description: 汇流的一个辅助种姓。
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-haze
@@ -206,7 +206,7 @@
 - type: entity
   parent: CMU14XenoHazeBase
   id: CMU14XenoHaze
-  name: Haze
+  name: 雾霭
   components:
   - type: RMCGibOnDeath
     gibChance: 0.1

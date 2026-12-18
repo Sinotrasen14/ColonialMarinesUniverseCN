@@ -3,7 +3,7 @@ au14-department-govforces = 政府军
 
 au14-job-supervisors-govforplatco = 最高指挥部
 au14-job-supervisors-govfor = 舰长
-cmu-job-supervisors-rifleman = your Fireteam Leader and Squad Leader
+cmu-job-supervisors-rifleman = 你的火力小组组长和班长
 
 au14-job-name-govforplatco = 舰长
 au14-job-description-govforplatco = 指挥部队。管理战略、部队协调，并在CIC与指挥部联络。
@@ -76,13 +76,13 @@ au14-job-prefix-govforsquadrifleman = RFN
 au14-job-name-govforcombatcorrespondent = 战地记者
 au14-job-description-govforcombatcorrespondent = 随部队嵌入报道行动。服从命令、警戒安保，并获取报道素材。
 au14-job-prefix-govforcombatcorrespondent = CC
-cmu-auxiliary-staff-prefix-chaplain = Chap
-cmu-auxiliary-staff-prefix-mess-technician = MT
-cmu-auxiliary-staff-combat-correspondent = Combat Correspondent
-cmu-auxiliary-staff-chaplain = Chaplain
-cmu-auxiliary-staff-mess-technician = Mess Technician
-cmu-loadout-group-auxiliary-staff = Auxiliary staff role
-cmu-auxiliary-staff-needs-religion = Chaplains need a religion other than atheism.
+cmu-auxiliary-staff-prefix-chaplain = 随军牧师
+cmu-auxiliary-staff-prefix-mess-technician = 伙食技师
+cmu-auxiliary-staff-combat-correspondent = 战地记者
+cmu-auxiliary-staff-chaplain = 随军牧师
+cmu-auxiliary-staff-mess-technician = 伙食技师
+cmu-loadout-group-auxiliary-staff = 辅助人员角色
+cmu-auxiliary-staff-needs-religion = 随军牧师需要选择无神论以外的宗教。
 
 au14-job-name-govforsquadautomaticrifleman = 自动步枪兵
 au14-job-name-govforsquadautomaticrifleman-plural = 自动步枪兵
@@ -214,5 +214,5 @@ au-14-job-prefix-uppgrom-squadleader = SL
 
 au14-job-name-specialist-pyro = 烟火技师
 au14-job-prefix-specialist-pyro = PYRO
-au14-job-name-specialist-gauss = Gauss Gunner
+au14-job-name-specialist-gauss = 高斯枪手
 au14-job-prefix-specialist-gauss = GAUSS

@@ -5,15 +5,15 @@
 
 - type: stack
   id: RUMCKitFasteners
-  name: fasteners kit
+  name: 紧固件套件
   spawn: RUMCKitFastenersItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitFastenersItem
-  name: fasteners kit
-  description: "A box of bolts, screws and gears."
+  name: 紧固件套件
+  description: "一盒螺栓、螺钉和齿轮。"
   components:
   - type: Stack
     stackType: RUMCKitFasteners
@@ -27,15 +27,15 @@
 
 - type: stack
   id: RUMCKitWiring
-  name: wiring kit
+  name: 布线套件
   spawn: RUMCKitWiringItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitWiringItem
-  name: wiring kit
-  description: "A box of wire, insulated cable and inductors."
+  name: 布线套件
+  description: "一盒导线、绝缘电缆和电感器。"
   components:
   - type: Stack
     stackType: RUMCKitWiring
@@ -49,15 +49,15 @@
 
 - type: stack
   id: RUMCKitElectronics
-  name: electronics kit
+  name: 电子元件套件
   spawn: RUMCKitElectronicsItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitElectronicsItem
-  name: electronics kit
-  description: "A box of boards, tubes, resistors, diodes, transistors and capacitors."
+  name: 电子元件套件
+  description: "一盒电路板、电子管、电阻器、二极管、晶体管和电容器。"
   components:
   - type: Stack
     stackType: RUMCKitElectronics
@@ -71,15 +71,15 @@
 
 - type: stack
   id: RUMCKitDrive
-  name: drive kit
+  name: 驱动套件
   spawn: RUMCKitDriveItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitDriveItem
-  name: drive kit
-  description: "A box of motors and conveyor modules."
+  name: 驱动套件
+  description: "一箱电机和传送带模块。"
   components:
   - type: Stack
     stackType: RUMCKitDrive
@@ -93,15 +93,15 @@
 
 - type: stack
   id: RUMCKitHydraulics
-  name: hydraulics kit
+  name: 液压套件
   spawn: RUMCKitHydraulicsItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitHydraulicsItem
-  name: hydraulics kit
-  description: "A box of pistons and pumps."
+  name: 液压套件
+  description: "一箱活塞和泵。"
   components:
   - type: Stack
     stackType: RUMCKitHydraulics
@@ -115,15 +115,15 @@
 
 - type: stack
   id: RUMCKitHeating
-  name: heating kit
+  name: 加热套件
   spawn: RUMCKitHeatingItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitHeatingItem
-  name: heating kit
-  description: "A box of heating coils."
+  name: 加热套件
+  description: "一箱加热线圈。"
   components:
   - type: Stack
     stackType: RUMCKitHeating
@@ -137,15 +137,15 @@
 
 - type: stack
   id: RUMCKitSimpleCircuits
-  name: simple circuits set
+  name: 简单电路套装
   spawn: RUMCKitSimpleCircuitsItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitSimpleCircuitsItem
-  name: simple circuits set
-  description: "A set of simple circuits. Every machine of the electric age asks for one: it stands in for the first circuit board."
+  name: 简单电路套装
+  description: "一套简单的电路。电气时代的每台机器都需要它：它代替了第一块电路板。"
   components:
   - type: Stack
     stackType: RUMCKitSimpleCircuits
@@ -161,15 +161,15 @@
 # the second tier (phenolic, plastic and the good circuit); the quality parts are the hull and the motor of the second tier.
 - type: stack
   id: RUMCKitChipIC
-  name: logic chips kit
+  name: 逻辑芯片套件
   spawn: RUMCKitChipICItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitChipICItem
-  name: logic chips kit
-  description: "A box of simple logic chips, engraved on silicon with a ruby lens."
+  name: 逻辑芯片套件
+  description: "一盒简单的逻辑芯片，用红宝石透镜刻在硅片上。"
   components:
   - type: Stack
     stackType: RUMCKitChipIC
@@ -183,15 +183,15 @@
 
 - type: stack
   id: RUMCKitChipULPIC
-  name: low-power chips kit
+  name: 低功耗芯片套件
   spawn: RUMCKitChipULPICItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitChipULPICItem
-  name: low-power chips kit
-  description: "A box of ultra-low-power chips, engraved on silicon with an alexandrite lens."
+  name: 低功耗芯片套件
+  description: "一盒超低功耗芯片，用亚历山大石透镜刻在硅片上。"
   components:
   - type: Stack
     stackType: RUMCKitChipULPIC
@@ -205,15 +205,15 @@
 
 - type: stack
   id: RUMCKitChipRAM
-  name: memory chips kit
+  name: 内存芯片套件
   spawn: RUMCKitChipRAMItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitChipRAMItem
-  name: memory chips kit
-  description: "A box of memory chips, engraved on silicon with an emerald lens."
+  name: 内存芯片套件
+  description: "一盒内存芯片，用祖母绿透镜刻在硅片上。"
   components:
   - type: Stack
     stackType: RUMCKitChipRAM
@@ -227,15 +227,15 @@
 
 - type: stack
   id: RUMCKitChipCPU
-  name: processor chips kit
+  name: 处理器芯片套件
   spawn: RUMCKitChipCPUItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitChipCPUItem
-  name: processor chips kit
-  description: "A box of processor chips, engraved on silicon with a diamond lens."
+  name: 处理器芯片套件
+  description: "一盒处理器芯片，硅片上刻有钻石透镜。"
   components:
   - type: Stack
     stackType: RUMCKitChipCPU
@@ -249,15 +249,15 @@
 
 - type: stack
   id: RUMCKitQualityBoards
-  name: quality boards kit
+  name: 优质电路板套件
   spawn: RUMCKitQualityBoardsItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitQualityBoardsItem
-  name: quality boards kit
-  description: "A box of boards of the second tier: phenolic and plastic ones, and the good circuit boards."
+  name: 优质电路板套件
+  description: "一盒二级电路板：酚醛塑料板和塑料板，以及优质电路板。"
   components:
   - type: Stack
     stackType: RUMCKitQualityBoards
@@ -271,15 +271,15 @@
 
 - type: stack
   id: RUMCKitQualityParts
-  name: quality structure parts kit
+  name: 优质结构零件套件
   spawn: RUMCKitQualityPartsItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitQualityPartsItem
-  name: quality structure parts kit
-  description: "A box of the parts of the second tier machines: aluminium hulls and silver-wound motors."
+  name: 优质结构零件套件
+  description: "一盒二级机器的零件：铝制外壳和银线电机。"
   components:
   - type: Stack
     stackType: RUMCKitQualityParts

@@ -1,6 +1,6 @@
 - type: entity
   parent: SeedBase
-  name: packet of messa's tears seeds
+  name: 一包梅萨之泪种子
   id: MTearSeeds
   components:
   - type: Seed
@@ -10,7 +10,7 @@
 
 - type: entity
   parent: SeedBase
-  name: packet of death berry seeds
+  name: 一包死亡浆果种子
   id: DeathberrySeeds
   components:
   - type: Seed
@@ -20,7 +20,7 @@
 
 - type: entity
   parent: SeedBase
-  name: packet of poison berry seeds
+  name: 一包毒浆果种子
   id: PoisonberrySeeds
   components:
   - type: Seed
@@ -30,7 +30,7 @@
 
 - type: entity
   parent: SeedBase
-  name: packet of poison apple seeds
+  name: 一包毒苹果种子
   id: PoisonAppleSeeds
   components:
   - type: Seed
@@ -41,7 +41,7 @@
 - type: entity
   parent: BasePlant
   id: MTearPlants
-  name: messa's tears
+  name: 梅萨之泪
   components:
   - type: Sprite
     sprite: CMU14/Objects/Kitchen/Plants/mtear.rsi
@@ -78,7 +78,7 @@
 - type: entity
   parent: BasePlant
   id: DeathberryPlants
-  name: death berry bush
+  name: 死亡浆果灌木
   components:
   - type: Sprite
     sprite: CMU14/Objects/Kitchen/Plants/deathberry.rsi
@@ -109,7 +109,7 @@
 - type: entity
   parent: BasePlant
   id: PoisonberryPlants
-  name: poison berry bush
+  name: 毒浆果灌木
   components:
   - type: Sprite
     sprite: CMU14/Objects/Kitchen/Plants/poisonberry.rsi
@@ -140,7 +140,7 @@
 - type: entity
   parent: BasePlant
   id: PoisonApplePlants
-  name: poison apple tree
+  name: 毒苹果树
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/apple.rsi

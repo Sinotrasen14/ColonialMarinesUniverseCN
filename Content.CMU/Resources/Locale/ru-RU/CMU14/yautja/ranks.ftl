@@ -1,5 +1,5 @@
-cmu-yautja-rank = Ранг
-cmu-yautja-rank-unblooded = Безкровный
-cmu-yautja-rank-youngblood = Молодая кровь
-cmu-yautja-rank-leader = Вождь
-cmu-yautja-rank-ancient = Древний
+cmu-yautja-rank = 等级
+cmu-yautja-rank-unblooded = 无血者
+cmu-yautja-rank-youngblood = 年轻之血
+cmu-yautja-rank-leader = 首领
+cmu-yautja-rank-ancient = 远古者

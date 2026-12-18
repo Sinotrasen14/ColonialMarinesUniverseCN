@@ -1,2 +1,2 @@
-cmu-tank-flag-raised = {CAPITALIZE(THE($flag))} is raised and flies over the tank!
-cmu-tank-flag-damaged-lowered = {CAPITALIZE(THE($flag))} buckles under the damage and comes down!
+cmu-tank-flag-raised = {CAPITALIZE(THE($flag))} 已升起，并在坦克上方飘扬！
+cmu-tank-flag-damaged-lowered = {CAPITALIZE(THE($flag))} 在受损后弯曲并落下！

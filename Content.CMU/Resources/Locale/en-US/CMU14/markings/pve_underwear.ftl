@@ -1,122 +1,122 @@
-marking-CMUUnderwearBoxersWhite = White Boxers
-marking-CMUUnderwearBoxersWhite-white_boxers = White Boxers
+marking-CMUUnderwearBoxersWhite = 白色平角内裤
+marking-CMUUnderwearBoxersWhite-white_boxers = 白色平角内裤
 
-marking-CMUUnderwearBoxersBlack = Black Boxers
-marking-CMUUnderwearBoxersBlack-black_boxers = Black Boxers
+marking-CMUUnderwearBoxersBlack = 黑色平角内裤
+marking-CMUUnderwearBoxersBlack-black_boxers = 黑色平角内裤
 
-marking-CMUUnderwearBoxersBlue = Blue Boxers
-marking-CMUUnderwearBoxersBlue-blue_boxers = Blue Boxers
+marking-CMUUnderwearBoxersBlue = 蓝色平角内裤
+marking-CMUUnderwearBoxersBlue-blue_boxers = 蓝色平角内裤
 
-marking-CMUUnderwearBoxersPink = Pink Boxers
-marking-CMUUnderwearBoxersPink-pink_boxers = Pink Boxers
+marking-CMUUnderwearBoxersPink = 粉色平角内裤
+marking-CMUUnderwearBoxersPink-pink_boxers = 粉色平角内裤
 
-marking-CMUUnderwearBoxersGrey = Grey Boxers
-marking-CMUUnderwearBoxersGrey-grey_boxers = Grey Boxers
+marking-CMUUnderwearBoxersGrey = 灰色平角内裤
+marking-CMUUnderwearBoxersGrey-grey_boxers = 灰色平角内裤
 
-marking-CMUUnderwearBoxersOlive = Olive Boxers
-marking-CMUUnderwearBoxersOlive-marine_boxers = Olive Boxers
+marking-CMUUnderwearBoxersOlive = 橄榄色平角内裤
+marking-CMUUnderwearBoxersOlive-marine_boxers = 橄榄色平角内裤
 
-marking-CMUUnderwearBriefsWhite = White Briefs
-marking-CMUUnderwearBriefsWhite-white_briefs = White Briefs
+marking-CMUUnderwearBriefsWhite = 白色三角内裤
+marking-CMUUnderwearBriefsWhite-white_briefs = 白色三角内裤
 
-marking-CMUUnderwearBriefsBlack = Black Briefs
-marking-CMUUnderwearBriefsBlack-black_briefs = Black Briefs
+marking-CMUUnderwearBriefsBlack = 黑色三角内裤
+marking-CMUUnderwearBriefsBlack-black_briefs = 黑色三角内裤
 
-marking-CMUUnderwearPantiesWhite = White Panties
-marking-CMUUnderwearPantiesWhite-white_satin = White Panties
+marking-CMUUnderwearPantiesWhite = 白色女式内裤
+marking-CMUUnderwearPantiesWhite-white_satin = 白色女式内裤
 
-marking-CMUUnderwearPantiesBlack = Black Panties
-marking-CMUUnderwearPantiesBlack-black_satin = Black Panties
+marking-CMUUnderwearPantiesBlack = 黑色女式内裤
+marking-CMUUnderwearPantiesBlack-black_satin = 黑色女式内裤
 
-marking-CMUUnderwearPantiesGrey = Grey Panties
-marking-CMUUnderwearPantiesGrey-grey_satin = Grey Panties
+marking-CMUUnderwearPantiesGrey = 灰色女式内裤
+marking-CMUUnderwearPantiesGrey-grey_satin = 灰色女式内裤
 
-marking-CMUUndershirtOlive = Olive Undershirt
-marking-CMUUndershirtOlive-undershirt_uscm_short = Olive Undershirt
+marking-CMUUndershirtOlive = 橄榄色汗衫
+marking-CMUUndershirtOlive-undershirt_uscm_short = 橄榄色汗衫
 
-marking-CMUUndershirtOliveSleeveless = Olive Undershirt (Sleeveless)
-marking-CMUUndershirtOliveSleeveless-undershirt_uscm = Olive Undershirt (Sleeveless)
+marking-CMUUndershirtOliveSleeveless = 橄榄色汗衫（无袖）
+marking-CMUUndershirtOliveSleeveless-undershirt_uscm = 橄榄色汗衫（无袖）
 
-marking-CMUUndershirtBlack = Black Undershirt
-marking-CMUUndershirtBlack-undershirt_black_short = Black Undershirt
+marking-CMUUndershirtBlack = 黑色汗衫
+marking-CMUUndershirtBlack-undershirt_black_short = 黑色汗衫
 
-marking-CMUUndershirtBlackSleeveless = Black Undershirt (Sleeveless)
-marking-CMUUndershirtBlackSleeveless-undershirt_black = Black Undershirt (Sleeveless)
+marking-CMUUndershirtBlackSleeveless = 黑色汗衫（无袖）
+marking-CMUUndershirtBlackSleeveless-undershirt_black = 黑色汗衫（无袖）
 
-marking-CMUUndershirtWhite = White Undershirt
-marking-CMUUndershirtWhite-undershirt_short = White Undershirt
+marking-CMUUndershirtWhite = 白色汗衫
+marking-CMUUndershirtWhite-undershirt_short = 白色汗衫
 
-marking-CMUUndershirtWhiteSleeveless = White Undershirt (Sleeveless)
-marking-CMUUndershirtWhiteSleeveless-undershirt = White Undershirt (Sleeveless)
+marking-CMUUndershirtWhiteSleeveless = 白色汗衫（无袖）
+marking-CMUUndershirtWhiteSleeveless-undershirt = 白色汗衫（无袖）
 
-marking-CMUUndershirtGrey = Grey Undershirt
-marking-CMUUndershirtGrey-undershirt_grey_short = Grey Undershirt
+marking-CMUUndershirtGrey = 灰色汗衫
+marking-CMUUndershirtGrey-undershirt_grey_short = 灰色汗衫
 
-marking-CMUUndershirtGreySleeveless = Grey Undershirt (Sleeveless)
-marking-CMUUndershirtGreySleeveless-undershirt_grey = Grey Undershirt (Sleeveless)
+marking-CMUUndershirtGreySleeveless = 灰色汗衫（无袖）
+marking-CMUUndershirtGreySleeveless-undershirt_grey = 灰色汗衫（无袖）
 
-marking-CMUUndershirtRed = Red Undershirt
-marking-CMUUndershirtRed-undershirt_uscm_red = Red Undershirt
+marking-CMUUndershirtRed = 红色汗衫
+marking-CMUUndershirtRed-undershirt_uscm_red = 红色汗衫
 
-marking-CMUUndershirtYellow = Yellow Undershirt
-marking-CMUUndershirtYellow-undershirt_uscm_yellow = Yellow Undershirt
+marking-CMUUndershirtYellow = 黄色汗衫
+marking-CMUUndershirtYellow-undershirt_uscm_yellow = 黄色汗衫
 
-marking-CMUUndershirtBlue = Blue Undershirt
-marking-CMUUndershirtBlue-undershirt_uscm_blue = Blue Undershirt
+marking-CMUUndershirtBlue = 蓝色汗衫
+marking-CMUUndershirtBlue-undershirt_uscm_blue = 蓝色汗衫
 
-marking-CMUBraWhite = White Bra
-marking-CMUBraWhite-bra_white = White Bra
+marking-CMUBraWhite = 白色文胸
+marking-CMUBraWhite-bra_white = 白色文胸
 
-marking-CMUBraBlack = Black Bra
-marking-CMUBraBlack-bra_black = Black Bra
+marking-CMUBraBlack = 黑色文胸
+marking-CMUBraBlack-bra_black = 黑色文胸
 
-marking-CMUSportsBraOlive = Olive Sports Bra
-marking-CMUSportsBraOlive-sports_uscm = Olive Sports Bra
+marking-CMUSportsBraOlive = 橄榄色运动文胸
+marking-CMUSportsBraOlive-sports_uscm = 橄榄色运动文胸
 
-marking-CMUSportsBraWhite = White Sports Bra
-marking-CMUSportsBraWhite-sports_white = White Sports Bra
+marking-CMUSportsBraWhite = 白色运动文胸
+marking-CMUSportsBraWhite-sports_white = 白色运动文胸
 
-marking-CMUSportsBraBlack = Black Sports Bra
-marking-CMUSportsBraBlack-sports_black = Black Sports Bra
+marking-CMUSportsBraBlack = 黑色运动文胸
+marking-CMUSportsBraBlack-sports_black = 黑色运动文胸
 
-marking-CMUUnderwearBoxersDarkGreen = Dark Green Boxers
-marking-CMUUnderwearBoxersDarkGreen-upp_boxers = Dark Green Boxers
+marking-CMUUnderwearBoxersDarkGreen = 深绿色平角内裤
+marking-CMUUnderwearBoxersDarkGreen-upp_boxers = 深绿色平角内裤
 
-marking-CMUUnderwearBoxersBrown = Brown Boxers
-marking-CMUUnderwearBoxersBrown-army_boxers = Brown Boxers
+marking-CMUUnderwearBoxersBrown = 棕色平角内裤
+marking-CMUUnderwearBoxersBrown-army_boxers = 棕色平角内裤
 
-marking-CMUUndershirtTelnyashkaBlue = Blue Telnyashka
-marking-CMUUndershirtTelnyashkaBlue-telnyashka_blue = Blue Telnyashka
+marking-CMUUndershirtTelnyashkaBlue = 蓝色海魂衫
+marking-CMUUndershirtTelnyashkaBlue-telnyashka_blue = 蓝色海魂衫
 
-marking-CMUUndershirtTelnyashkaGreen = Green Telnyashka
-marking-CMUUndershirtTelnyashkaGreen-telnyashka_green = Green Telnyashka
+marking-CMUUndershirtTelnyashkaGreen = 绿色海魂衫
+marking-CMUUndershirtTelnyashkaGreen-telnyashka_green = 绿色海魂衫
 
-marking-CMUUndershirtTelnyashkaRed = Red Telnyashka
-marking-CMUUndershirtTelnyashkaRed-telnyashka_red = Red Telnyashka
+marking-CMUUndershirtTelnyashkaRed = 红色海魂衫
+marking-CMUUndershirtTelnyashkaRed-telnyashka_red = 红色海魂衫
 
-marking-CMUUndershirtTan = Tan Undershirt
-marking-CMUUndershirtTan-undershirt_army_short = Tan Undershirt
+marking-CMUUndershirtTan = 棕褐色汗衫
+marking-CMUUndershirtTan-undershirt_army_short = 棕褐色汗衫
 
-marking-CMUUndershirtTanSleeveless = Tan Undershirt (Sleeveless)
-marking-CMUUndershirtTanSleeveless-undershirt_army = Tan Undershirt (Sleeveless)
+marking-CMUUndershirtTanSleeveless = 棕褐色汗衫（无袖）
+marking-CMUUndershirtTanSleeveless-undershirt_army = 棕褐色汗衫（无袖）
 
-marking-CMUUndershirtBlackLong = Black Undershirt (Long Sleeve)
-marking-CMUUndershirtBlackLong-undershirt_black_long = Black Undershirt (Long Sleeve)
+marking-CMUUndershirtBlackLong = 黑色汗衫（长袖）
+marking-CMUUndershirtBlackLong-undershirt_black_long = 黑色汗衫（长袖）
 
-marking-CMUSportsBraTan = Tan Sports Bra
-marking-CMUSportsBraTan-sports_army = Tan Sports Bra
+marking-CMUSportsBraTan = 棕褐色运动文胸
+marking-CMUSportsBraTan-sports_army = 棕褐色运动文胸
 
-marking-CMUUndershirtNone = None
-marking-CMUUndershirtNone-none = None
+marking-CMUUndershirtNone = 无
+marking-CMUUndershirtNone-none = 无
 
-marking-CMUUndershirtBlackWY = Black WY Undershirt
-marking-CMUUndershirtBlackWY-undershirt_black_short_wy = Black WY Undershirt
+marking-CMUUndershirtBlackWY = 黑色 WY 汗衫
+marking-CMUUndershirtBlackWY-undershirt_black_short_wy = 黑色 WY 汗衫
 
-marking-CMUUndershirtGreyWY = Grey WY Undershirt
-marking-CMUUndershirtGreyWY-undershirt_grey_wy = Grey WY Undershirt
+marking-CMUUndershirtGreyWY = 灰色 WY 汗衫
+marking-CMUUndershirtGreyWY-undershirt_grey_wy = 灰色 WY 汗衫
 
-marking-CMUUndershirtOrange = Orange Undershirt
-marking-CMUUndershirtOrange-undershirt_orange = Orange Undershirt
+marking-CMUUndershirtOrange = 橙色汗衫
+marking-CMUUndershirtOrange-undershirt_orange = 橙色汗衫
 
-marking-CMUUndershirtPurple = Purple Undershirt
-marking-CMUUndershirtPurple-undershirt_purple = Purple Undershirt
+marking-CMUUndershirtPurple = 紫色汗衫
+marking-CMUUndershirtPurple-undershirt_purple = 紫色汗衫

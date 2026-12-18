@@ -74,8 +74,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: AU14NRAT79
-  name: Type 79 Steel Helmet
-  description: A steel helmet manufactured for the Revolutionary Army's Soldiers. Features a leather liner for comfort and a reinforced brow plate for additional shrapnel protection.
+  name: 79式钢盔
+  description: 为革命军士兵制造的钢盔。配有皮革内衬以提升舒适度，并带有加固的眉板以提供额外的破片防护。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/helmets/Type79.rsi
@@ -91,7 +91,7 @@
   parent: RMCMarineHelmetBase
   id: AU14UPPPilot
   name: ZSh-7A
-  description: A standard Soviet and Russian fighter pilot flight helmet developed in the late 1980s, Still issued to UPP pilots today.
+  description: 一款于20世纪80年代末研制的苏联和俄罗斯战斗机飞行员标准飞行头盔，至今仍配发给UPP飞行员。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/helmets/upppilothelmet.rsi
@@ -101,8 +101,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: AU14AltynCustom
-  name: Altyn-R2M Custom
-  description: An old earth design initially created for special forces and internal security to use in close quarters combat. Still worn by UPP forces after more than a century. This one has been custom painted with black and white paint.
+  name: Altyn-R2M 定制版
+  description: 一种最初为特种部队和内部安全部队近距离作战而设计的旧地球款式。一个多世纪后仍被UPP部队佩戴。这顶头盔经过定制涂装，涂有黑白两色油漆。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/helmets/blackaltyn.rsi
@@ -139,7 +139,7 @@
   parent: RMCMarineHelmetBase
   id: AU14UPPConscriptHelmetmask
   name: GK 42
-  description: A cheap and reliable UPP helmet, made of steel thats been painted green. The GK42 boast a red star on the front, and provides the user with a thick warm cloth nech covering.
+  description: 一款廉价可靠的UPP头盔，由涂成绿色的钢材制成。GK42正面饰有一颗红星，并为使用者提供厚实保暖的布料护颈。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/helmets/uppconscripthelmetmask.rsi
@@ -150,8 +150,8 @@
   parent: RMCMarineHelmetBase
   id: CMUUPP6B68Helmet
   suffix: AU14
-  name: 6B68 helmet
-  description: The UPP Army's old standard issue helmet, given to new recruits and territorial guardsmen.
+  name: 6B68头盔
+  description: UPP陆军的旧式标准配发头盔，发放给新兵和领土警卫队。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/helmets/6b68.rsi

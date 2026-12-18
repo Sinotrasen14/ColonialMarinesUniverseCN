@@ -1,44 +1,44 @@
 # LV-376 Charon's Crucible, ported from cmss13-devs/cmss13#12741.
 
 ## Radio
-chat-radio-lasalle = Lasalle
+chat-radio-lasalle = 拉萨尔
 
 ## Jobs
-cmu-job-supervisors-lasalle = Lasalle Bionational
-cmu-job-supervisors-lasalle-hig = your off-world handler aboard the LBV Vigilance
-cmu-job-name-lasalle-surv-colonist = Lasalle Colonist
-cmu-job-name-lasalle-surv-medical-technician = Lasalle Medical Technician
-cmu-job-name-lasalle-surv-xenoarchaeologist = Lasalle Xenoarchaeologist
-cmu-job-name-lasalle-surv-xenobiologist = Lasalle Xenobiologist
-cmu-job-name-lasalle-surv-xenoflora-specialist = Lasalle Xenoflora Specialist
-cmu-job-name-lasalle-surv-industrial-technician = Lasalle Industrial Technician
-cmu-job-name-lasalle-surv-liaison = Lasalle Corporate Liaison
-cmu-job-name-lasalle-surv-security = Lasalle Corporate Security Guard
-cmu-job-name-lasalle-surv-synthetic = Lasalle Colony Synthetic
-cmu-job-name-lasalle-h-i-g-operator = HIG Operator
-cmu-job-name-lasalle-h-i-g-medical-specialist = HIG Medical Specialist
-cmu-job-name-lasalle-h-i-g-technical-specialist = HIG Technical Specialist
-cmu-job-name-lasalle-h-i-g-team-leader = HIG Team Leader
-cmu-job-name-lasalle-h-i-g-support-synthetic = HIG Support Synthetic
-cmu-job-name-lasalle-h-i-g-operations-commander = HIG Operations Commander
+cmu-job-supervisors-lasalle = 拉萨尔生物国家公司
+cmu-job-supervisors-lasalle-hig = 你在 LBV Vigilance 号上的域外联络官
+cmu-job-name-lasalle-surv-colonist = 拉萨尔殖民者
+cmu-job-name-lasalle-surv-medical-technician = 拉萨尔医疗技师
+cmu-job-name-lasalle-surv-xenoarchaeologist = 拉萨尔异星考古学家
+cmu-job-name-lasalle-surv-xenobiologist = 拉萨尔异星生物学家
+cmu-job-name-lasalle-surv-xenoflora-specialist = 拉萨尔异星植物专家
+cmu-job-name-lasalle-surv-industrial-technician = 拉萨尔工业技师
+cmu-job-name-lasalle-surv-liaison = 拉萨尔企业联络官
+cmu-job-name-lasalle-surv-security = 拉萨尔企业安保警卫
+cmu-job-name-lasalle-surv-synthetic = 拉萨尔殖民地合成人
+cmu-job-name-lasalle-h-i-g-operator = HIG 行动员
+cmu-job-name-lasalle-h-i-g-medical-specialist = HIG 医疗专家
+cmu-job-name-lasalle-h-i-g-technical-specialist = HIG 技术专家
+cmu-job-name-lasalle-h-i-g-team-leader = HIG 小队队长
+cmu-job-name-lasalle-h-i-g-support-synthetic = HIG 支援合成人
+cmu-job-name-lasalle-h-i-g-operations-commander = HIG 行动指挥官
 
 ## Survivors
-cmu-lasalle-surv-description = You survived the fall of Lasalle Bionational's ecological research site on LV-376, Charon's Crucible. Stay alive, keep the company's secrets and get off this rock.
-cmu-lasalle-surv-rules = You are a survivor. You know of the xenomorph threat. Work with the other Lasalle survivors.
-cmu-lasalle-surv-greeting = The colony has fallen. Every Lasalle Bionational employee left on LV-376 is a survivor now.
+cmu-lasalle-surv-description = 你在拉萨尔生物国家公司位于 LV-376“卡戎熔炉”的生态研究站陷落中幸存了下来。活下去，守住公司的秘密，并离开这块石头。
+cmu-lasalle-surv-rules = 你是一名幸存者。你知道异形威胁的存在。与其他拉萨尔幸存者合作。
+cmu-lasalle-surv-greeting = 殖民地已经陷落。留在 LV-376 上的每一名拉萨尔生物国家公司员工现在都是幸存者。
 
 ## Hazard Intervention Group
-cmu-lasalle-hig-description = HOSTILE SURVIVOR. You are a member of Lasalle Bionational's Hazard Intervention Group (HIG), the corporation's specialized hazardous intervention and asset recovery unit, deployed from the LBV Vigilance under emergency containment protocols after the colony went dark. Orders: liquidate all active biological assets, recover any salvageable project data, secure any inert or recoverable specimens, and eliminate any potential intelligence leaks.
-cmu-lasalle-hig-rules = You are a HOSTILE survivor: you are an antagonist to everyone who is not Lasalle Bionational, survivors and responders included. You ARE aware of the xenomorph threat. Your dropship stays locked down under remote command authorization until your objectives are complete. Complete the mission, or remain planetside - permanently.
-cmu-lasalle-hig-greeting = You are a Lasalle Bionational Hazard Intervention Group operative, and a HOSTILE survivor on LV-376 'Charon's Crucible'. You ARE aware of the xenomorph threat.
-    Your orders: liquidate all active biological assets, recover any salvageable project data, secure any inert or recoverable specimens, and eliminate any potential intelligence leaks.
-    Your dropship remains locked down under remote command authorization. Extraction has been suspended until mission objectives are complete. Your objectives are in your character menu.
-cmu-lasalle-hig-briefing = You are a member of Lasalle Bionational's Hazard Intervention Group (HIG), the corporation's specialized hazardous intervention and asset recovery unit. Your team was stationed aboard the LBV Vigilance, a Lasalle Bionational forward operating vessel keeping a discreet orbit elsewhere in the LV-376 system, close enough to respond before any outside government or corporate intervention could arrive.
-    Following the loss of contact with the colony, your team has been deployed under emergency containment protocols. Your orders are to liquidate all active biological assets, recover any salvageable project data, secure any inert or otherwise recoverable specimens, and eliminate any potential intelligence leaks that could compromise Lasalle Bionational's interests.
-    MISSION DIRECTIVE: your off-world handler is monitoring the operation remotely and keeps full remote control of your dropship. Once every primary objective is complete, extraction may be authorized. Until then your orders are clear: complete the mission, or remain planetside - permanently.
-cmu-role-type-hostile-survivor-name = Hostile Survivor
-cmu-antag-lasalle-hig-name = Lasalle HIG (Hostile Survivor)
-cmu-antag-lasalle-hig-objective = Liquidate the biological assets, recover the project data and specimens, and leave no intelligence leaks.
-cmu-role-subtype-lasalle-hig = Lasalle HIG (Hostile Survivor Antagonist)
-cmu-objective-issuer-lasalle-hig = LBV Vigilance Handler
-cmu-objective-issuer-lasalle-survivor = Survival Instinct
+cmu-lasalle-hig-description = 敌对幸存者。你是拉萨尔生物国家公司危险干预小组（HIG）的成员，这是该公司的专业危险干预与资产回收部队，在殖民地失联后依据紧急收容协议从 LBV Vigilance 号部署。命令：清除所有活跃生物资产，回收任何可挽救的项目数据，确保任何惰性或可回收样本的安全，并消除任何潜在的情报泄露。
+cmu-lasalle-hig-rules = 你是敌对幸存者：你对所有非拉萨尔生物国家公司的人员都是敌对者，包括幸存者和响应人员。你知晓异形威胁。在任务目标完成之前，你的运输机处于远程指挥授权锁定状态。完成任务，否则就永远留在这颗星球上。
+cmu-lasalle-hig-greeting = 你是拉萨尔生物国家公司危险干预小组的行动员，也是 LV-376“卡戎熔炉”上的敌对幸存者。你知晓异形威胁。
+    你的命令：清除所有活跃生物资产，回收任何可挽救的项目数据，确保任何惰性或可回收样本的安全，并消除任何潜在的情报泄露。
+    你的运输机处于远程指挥授权锁定状态。在任务目标完成之前，撤离已被暂停。你的目标在你的角色菜单中。
+cmu-lasalle-hig-briefing = 你是拉萨尔生物国家公司危险干预小组（HIG）的成员，这是该公司的专业危险干预与资产回收部队。你的小队驻扎在 LBV Vigilance 号上，这是一艘拉萨尔生物国家公司的前沿行动舰，在 LV-376 星系的其他位置保持隐蔽轨道运行，距离足够近，可以在任何外部政府或企业干预到达之前做出响应。
+    在与殖民地失去联系后，你的小队已依据紧急收容协议部署。你的命令是清除所有活跃生物资产，回收任何可挽救的项目数据，确保任何惰性或其他可回收样本的安全，并消除任何可能损害拉萨尔生物国家公司利益的潜在情报泄露。
+    任务指令：你的域外联络官正在远程监控此次行动，并保持对你的运输机的完全远程控制。一旦所有主要目标完成，撤离可能会被授权。在此之前，你的命令很明确：完成任务，否则就永远留在这颗星球上。
+cmu-role-type-hostile-survivor-name = 敌对幸存者
+cmu-antag-lasalle-hig-name = 拉萨尔 HIG（敌对幸存者）
+cmu-antag-lasalle-hig-objective = 清除生物资产，回收项目数据和样本，不留任何情报泄露。
+cmu-role-subtype-lasalle-hig = 拉萨尔 HIG（敌对幸存者反派）
+cmu-objective-issuer-lasalle-hig = LBV Vigilance 号联络官
+cmu-objective-issuer-lasalle-survivor = 生存本能

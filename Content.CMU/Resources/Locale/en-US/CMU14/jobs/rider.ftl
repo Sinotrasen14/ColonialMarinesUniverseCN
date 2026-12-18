@@ -106,22 +106,22 @@ rider-surge-refused = 只有自愿的宿主才能获得奖赏。
 rider-surge-host = 一阵冰冷的潮涌灌满你的胸腔——疼痛消失，心跳巨大，双手稳定。那个东西做了这一切。
 rider-coax-host = 你的疼痛安静下来，伤口在愈合时发痒。你体内的某个东西做了这一切。
 rider-sustain-host = 温暖从你的脊柱蔓延到每一处伤痛。你从未见过的创伤消退了，而你体内的牵引更深了，将你维系在一起。
-ent-ActionRiderSustain = Sustain
-    .desc = Heal your own injuries. While riding, spend 40 grip to heal both yourself and your host.
+ent-ActionRiderSustain = 维持
+    .desc = 治愈你自己的伤势。寄宿时，消耗40握力来同时治愈你自己和你的宿主。
 cmu-rider-sustain-host-with-bleeding-stopped =
     { rider-sustain-host }
-    You feel your wounds closing up...
+    你感到伤口正在闭合……
 
-ent-CMUActionRiderSedateTarget = Sedate
-    .desc = Sting a nearby human. Hold still for one second, or two through armor. After ten seconds they fall asleep for up to six seconds.
-ent-CMUActionRiderSedateHost = Sedate
-    .desc = Sting your host for 40 grip. After ten seconds they fall asleep for up to six seconds.
-cmu-rider-sedate-failed = You can't deliver the dose.
-cmu-rider-sedate-human-only = Your stinger fails to penetrate them. You can only inject humans.
-cmu-rider-sedate-target-armor = A stinger is working through your armor! Pull away!
-cmu-rider-sedate-target-sting = A stinger catches your skin! Pull away!
-cmu-rider-sedate-delivered = A sting burns through you. You have ten seconds before you fall asleep!
-cmu-rider-sedate-drowsy = Your pulse thumps in your ears and your eyelids grow heavy. In five seconds the sting will put you to sleep!
+ent-CMUActionRiderSedateTarget = 镇静
+    .desc = 刺击附近的人类。保持不动一秒，穿透护甲则需两秒。十秒后他们会睡着，持续至多六秒。
+ent-CMUActionRiderSedateHost = 镇静
+    .desc = 消耗40握力刺击你的宿主。十秒后他们会睡着，持续至多六秒。
+cmu-rider-sedate-failed = 你无法注入剂量。
+cmu-rider-sedate-human-only = 你的毒刺无法穿透他们。你只能注射人类。
+cmu-rider-sedate-target-armor = 一根毒刺正在穿透你的护甲！快挣脱！
+cmu-rider-sedate-target-sting = 一根毒刺扎进了你的皮肤！快挣脱！
+cmu-rider-sedate-delivered = 一阵刺痛灼穿了你。你还有十秒就会睡着！
+cmu-rider-sedate-drowsy = 你的脉搏在耳中轰鸣，眼皮越来越沉。五秒后毒刺会让你睡着！
 
 rider-flavor-hitchhiker = 今晚你是一个搭车客：回合结束时仍在寄宿某人。耐心就是全部。
 rider-flavor-leapfrog = 今晚你是一只跳蛙：在回合结束前寄宿三个不同的、清醒且可操控的宿主。沉睡者不算。

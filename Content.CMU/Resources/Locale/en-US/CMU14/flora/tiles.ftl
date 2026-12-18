@@ -1,5 +1,5 @@
-au14-tiles-grass = grass
-au14-tiles-grass-light = light grass
-au14-tiles-grass-tall = tall grass
-au14-tiles-dirt = soil
-au14-tiles-sand = sand
+au14-tiles-grass = 草地
+au14-tiles-grass-light = 浅色草地
+au14-tiles-grass-tall = 高草
+au14-tiles-dirt = 土壤
+au14-tiles-sand = 沙子

@@ -1,10 +1,10 @@
-ent-RUMCCableShaftHV = high voltage cable shaft
-    .desc = A high voltage cable that goes through the floor and gives the power of its network to the high voltage cables in the same place on the level above and the level below.
-ent-RUMCCableShaftMV = medium voltage cable shaft
-    .desc = A medium voltage cable that goes through the floor and gives the power of its network to the medium voltage cables in the same place on the level above and the level below.
-ent-RUMCCableShaftLV = low voltage cable shaft
-    .desc = A low voltage cable that goes through the floor and gives the power of its network to the devices in the same place on the level above and the level below.
+ent-RUMCCableShaftHV = 高压电缆井
+    .desc = 一条穿过地板的高压电缆，将其网络的电力输送到上一层和下一层同一位置的高压电缆。
+ent-RUMCCableShaftMV = 中压电缆井
+    .desc = 一条穿过地板的中压电缆，将其网络的电力输送到上一层和下一层同一位置的中压电缆。
+ent-RUMCCableShaftLV = 低压电缆井
+    .desc = 一条穿过地板的低压电缆，将其网络的电力输送到上一层和下一层同一位置的设备。
 
-au14-craft-recipe-cableshafthv = High voltage cable shaft
-au14-craft-recipe-cableshaftmv = Medium voltage cable shaft
-au14-craft-recipe-cableshaftlv = Low voltage cable shaft
+au14-craft-recipe-cableshafthv = 高压电缆井
+au14-craft-recipe-cableshaftmv = 中压电缆井
+au14-craft-recipe-cableshaftlv = 低压电缆井

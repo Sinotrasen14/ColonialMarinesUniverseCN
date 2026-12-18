@@ -1,8 +1,8 @@
 - type: entity
-  name: sprig of Messa's Tear
+  name: 一株梅萨之泪
   parent: FoodProduceBase
   id: FoodMTear
-  description: "A mountain climate herb with a soft, cold blue flower, known to contain an abundance of healing chemicals."
+  description: "一种山地气候草本植物，开着柔软的冷蓝色花朵，已知含有大量治疗性化学物质。"
   components:
   - type: Solution
     solution:
@@ -20,10 +20,10 @@
     - Vegetable
 
 - type: entity
-  name: bunch of death-berries
+  name: 一串死亡浆果
   parent: FoodProduceBase
   id: FoodDeathberry
-  description: "Taste so good, you will die!"
+  description: "味道太好了，你会死的！"
   components:
   - type: Solution
     solution:
@@ -41,10 +41,10 @@
     - Fruit
 
 - type: entity
-  name: bunch of poison-berries
+  name: 一串毒浆果
   parent: FoodProduceBase
   id: FoodPoisonberry
-  description: "Taste so good, you could die!"
+  description: "味道太好了，你可能会死！"
   components:
   - type: Solution
     solution:
@@ -62,10 +62,10 @@
     - Fruit
 
 - type: entity
-  name: apple
+  name: 苹果
   parent: FoodProduceBase
   id: FoodPoisonApple
-  description: "It's a little piece of Eden."
+  description: "这是伊甸园的一小片。"
   components:
   - type: Solution
     solution:

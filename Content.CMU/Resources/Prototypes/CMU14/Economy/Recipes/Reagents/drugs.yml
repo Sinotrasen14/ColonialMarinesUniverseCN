@@ -39,7 +39,7 @@
 - type: entity
   id: AU14DrugDealerDrugBottle
   parent: PillCanister
-  name: Speed Demon Bottle
+  name: 极速恶魔药瓶
   components:
     - type: Label
       currentLabel: Speed Demon
@@ -51,8 +51,8 @@
 - type: entity
   id: AU14PillSpeedDemon
   parent: CMPill
-  name: Speed Demon Pill
-  description: A pill containing the dangerous street drug Speed Demon.
+  name: 极速恶魔药丸
+  description: 含有危险街头毒品极速恶魔的药丸。
   components:
   - type: Solution
     solution:
@@ -72,7 +72,7 @@
 - type: entity
   parent: PillCanister
   id: AU14PillBottleSpaceDrugs
-  name: Bottle of LSD Pills
+  name: LSD药丸瓶
   components:
   - type: Label
     currentLabel: Drugs
@@ -85,8 +85,8 @@
 - type: entity
   id: AU14PillRMCPsilocybin
   parent: CMPill
-  name: Grounded Mushrooms Pill
-  description: A pill containing the psychoactive compound Psilocybin.
+  name: 接地蘑菇药丸
+  description: 含有精神活性化合物裸盖菇素的药丸。
   components:
   - type: Solution
     solution:
@@ -104,7 +104,7 @@
 - type: entity
   parent: PillCanister
   id: AU14PillBottleRMCPsilocybin
-  name: Bottle of Psilocybin Pills
+  name: 裸盖菇素药丸瓶
   components:
   - type: Label
     currentLabel: RMCPsilocybin

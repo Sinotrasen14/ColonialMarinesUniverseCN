@@ -410,8 +410,8 @@
 
 - type: entity
   id: CMUActionCasUplink
-  name: CAS uplink
-  description: Open the close air support uplink. Call a dropship onto a flare, a laser spot, or an offset from your position.
+  name: CAS 上行链路
+  description: 打开近距空中支援上行链路。呼叫一架空投飞船前往照明弹、激光指示点或你所在位置的偏移点。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -427,8 +427,8 @@
 # Fixed position called by the RTO over the radio.
 - type: entity
   id: CMUCasRadioMark
-  name: radio mark
-  description: A grid reference called up the net. There is nothing here but the aircrew's attention.
+  name: 无线电标记
+  description: 通过无线电网络呼叫的网格参考。这里除了机组人员的注意力之外什么也没有。
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite

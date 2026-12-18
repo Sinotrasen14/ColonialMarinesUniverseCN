@@ -1,11 +1,11 @@
 # the RMC text blamed UN High Command, cmss13 has the USCM and UA High Command
-ent-RMCHelmetGarbGasmask = M5 integrated gasmask
-    .desc = The USCM had its funding pulled for these when it became apparent that not every deployed enlisted was wearing a helmet 24/7, much to the bafflement of UA High Command.
-ent-RMCHelmetGarbGasmaskDesert = Desert M5 integrated gasmask
+ent-RMCHelmetGarbGasmask = M5 集成防毒面具
+    .desc = 当人们发现并非每一名部署的士兵都全天候佩戴头盔时，USCM 便削减了这些装备的资金，这让 UA High Command 大为困惑。
+ent-RMCHelmetGarbGasmaskDesert = 沙漠 M5 集成防毒面具
     .desc = { ent-RMCHelmetGarbGasmask.desc }
-ent-RMCHelmetGarbGasmaskJungle = Jungle M5 integrated gasmask
+ent-RMCHelmetGarbGasmaskJungle = 丛林 M5 集成防毒面具
     .desc = { ent-RMCHelmetGarbGasmask.desc }
-ent-RMCHelmetGarbGasmaskUrban = Urban M5 integrated gasmask
+ent-RMCHelmetGarbGasmaskUrban = 城市 M5 集成防毒面具
     .desc = { ent-RMCHelmetGarbGasmask.desc }
-ent-AU14CamoHelmetGarbGasmask = M5 integrated gasmask
+ent-AU14CamoHelmetGarbGasmask = M5 集成防毒面具
     .desc = { ent-RMCHelmetGarbGasmask.desc }

@@ -8,4 +8,4 @@ marking-AU14HumanHairElegant = 优雅发髻
 marking-AU14HumanHairLowBun = 低发髻
 marking-AU14HumanHairLowPonyTail = 低马尾
 marking-AU14HumanHairLowPonyTailAlt = 低调马尾
-marking-CMUHumanFacialHairFullEnglish = Full English
+marking-CMUHumanFacialHairFullEnglish = 全英式胡须

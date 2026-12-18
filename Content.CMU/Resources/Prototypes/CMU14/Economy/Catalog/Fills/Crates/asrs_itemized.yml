@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCCrateBase
   id: CMUASRSShipmentCrate
-  name: ASRS consolidated shipment crate
-  description: A requisitions crate packed to its rated weight limit from an itemized order.
+  name: ASRS 合并货运箱
+  description: 一个根据逐项订单装至额定重量上限的申请箱。
   components:
   - type: EntityStorage
     capacity: 32

@@ -1,39 +1,39 @@
-ent-CMUM2CDoorGunDropship = M2C heavy machine gun
-    .desc = A crew-served M2C heavy machine gun mounted on a gunship door-gunner hardpoint.
+ent-CMUM2CDoorGunDropship = M2C 重机枪
+    .desc = 安装在炮艇舱门机枪手挂点上的班组操作 M2C 重机枪。
 
-ent-CMUDropshipAttachmentDoorGunUTESC = UTES-C Door Gunner Hardpoint System
-    .desc = A box that deploys a crew-served UTES-C heavy machine gun. Fits on gunship hardpoint attachment points.
+ent-CMUDropshipAttachmentDoorGunUTESC = UTES-C 舱门机枪手挂点系统
+    .desc = 一个可部署班组操作 UTES-C 重机枪的箱体。可安装在炮艇挂点附件点上。
 
-ent-CMUUTESCDoorGunDropship = UTES-C heavy machine gun
-    .desc = A crew-served UTES-C heavy machine gun mounted on a gunship door-gunner hardpoint.
+ent-CMUUTESCDoorGunDropship = UTES-C 重机枪
+    .desc = 安装在炮艇舱门机枪手挂点上的班组操作 UTES-C 重机枪。
 
-ent-CMUDropshipAttachmentDoorGunGAU19M = GAU-19/M Door Gunner Hardpoint System
-    .desc = A box that deploys a crew-served GAU-19/M minigun. Fits on gunship hardpoint attachment points.
+ent-CMUDropshipAttachmentDoorGunGAU19M = GAU-19/M 舱门机枪手挂点系统
+    .desc = 一个可部署班组操作 GAU-19/M 转管机枪的箱体。可安装在炮艇挂点附件点上。
 
-ent-CMUGAU19MDoorGunDropship = GAU-19/M mounted minigun
-    .desc = A crew-served GAU-19/M minigun mounted on a gunship door-gunner hardpoint. Uses GAU-19/H 9mm drums and requires no battery pack.
+ent-CMUGAU19MDoorGunDropship = GAU-19/M 安装式转管机枪
+    .desc = 安装在炮艇舱门机枪手挂点上的班组操作 GAU-19/M 转管机枪。使用 GAU-19/H 9mm 弹鼓，且无需电池组。
 
-ent-CMUMinigunGAU19MDropshipLoaded = GAU-19/M mounted minigun
-    .desc = The minigun fitted to a GAU-19/M door-gunner hardpoint.
+ent-CMUMinigunGAU19MDropshipLoaded = GAU-19/M 安装式转管机枪
+    .desc = 安装在 GAU-19/M 舱门机枪手挂点上的转管机枪。
 
-ent-CMUMagazineMinigunGAU19M = GAU-19/M drum magazine (9mm)
+ent-CMUMagazineMinigunGAU19M = GAU-19/M 弹鼓（9mm）
 
-ent-CMUCrateMagazineGAU19M = GAU-19/M drum magazine crate (x1)
+ent-CMUCrateMagazineGAU19M = GAU-19/M 弹鼓箱（x1）
 
-ent-CMUDoorGunBarrelLight = door gun barrel light
+ent-CMUDoorGunBarrelLight = 舱门机枪轻型枪管
 
-ent-CMUVisorGunshipCrew = Basic gunship crew HUD
-    .desc = A helmet-mounted display linking a door gunner to their gunship's ammunition, hull integrity, and system warnings.
+ent-CMUVisorGunshipCrew = 基础炮艇机组 HUD
+    .desc = 一种头盔式显示器，可将舱门机枪手与其炮艇的弹药、船体完整性和系统警告连接起来。
 
-ent-CMUVisorGunshipCrewAdvanced = Advanced Gunship crew HUD
-    .desc = An aircrew helmet display combining gunship status, medical overlays, and toggleable protection against firing into its own gunship. Requires Aircrew training.
+ent-CMUVisorGunshipCrewAdvanced = 高级炮艇机组 HUD
+    .desc = 一种空勤头盔显示器，集成了炮艇状态、医疗叠加显示，以及可切换的防止向自身炮艇开火的保护功能。需要空勤训练。
 
-ent-CMUActionGunshipCrewIFF = Toggle Gunship IFF
-    .desc = Toggle the advanced crew HUD's interlock against firing a door gun into its own gunship.
+ent-CMUActionGunshipCrewIFF = 切换炮艇 IFF
+    .desc = 切换高级机组 HUD 的联锁功能，防止舱门机枪向自身炮艇开火。
 
-ent-CMUActionMountedIFF = Toggle Door Gun IFF
-    .desc = Toggle the door gun's interlock against firing when its predicted shot would hit a friendly IFF target.
+ent-CMUActionMountedIFF = 切换舱门机枪 IFF
+    .desc = 切换舱门机枪的联锁功能，当预测射击会命中友方 IFF 目标时阻止开火。
 
-cmu-door-gun-magazine-slot = Magazine
-cmu-vendor-advanced-gunship-crew-hud = Advanced Gunship Crew HUD
-cmu-vendor-basic-gunship-crew-huds = Basic Gunship Crew HUDs
+cmu-door-gun-magazine-slot = 弹匣
+cmu-vendor-advanced-gunship-crew-hud = 高级炮艇机组 HUD
+cmu-vendor-basic-gunship-crew-huds = 基础炮艇机组 HUD

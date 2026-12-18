@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: CMVendorTool
-  name: Tool Storage Machine
-  description: A large storage machine containing various tools and devices for general repair.
+  name: 工具存储机
+  description: 一台大型存储机，内含用于一般维修的各种工具和设备。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/tool.rsi
@@ -25,7 +25,7 @@
     - "AU14AccessOpforVehicleCrew"
     hackable: true
     sections:
-    - name: Equipment
+    - name: 设备
       entries:
       - id: RMCFlashlight
         amount: 10
@@ -43,7 +43,7 @@
         amount: 4
       - id: RMCEngineerKit
         amount: 2
-    - name: Scanners
+    - name: 扫描仪
       entries:
       #Atmos scanner
       #Demo scanner
@@ -53,7 +53,7 @@
         amount: 4
       - id: CMUAtmosScanner
         amount: 4
-    - name: Tools
+    - name: 工具
       entries:
       - id: CMWelder
         amount: 4
@@ -69,7 +69,7 @@
         amount: 4
       - id: RMCLightReplacer
         amount: 6
-    - name: Atmospherics
+    - name: 大气系统
       entries:
       - id: CMUInflatableWallFolded
         amount: 8
@@ -99,15 +99,15 @@
 - type: entity
   parent: CMVendorTool
   id: CMVendorCircuits
-  name: Circuitboard Vendor
-  description: A safe storage for pre-programmed circuit boards, it has an internal gyroscope to keep any external force from moving the boards, thick insulation and a custom 2.1mm UPS port for charging various We-Yu exclusive devices (sold separately).
+  name: 电路板售货机
+  description: 一个用于安全存放预编程电路板的存储装置，配有内部陀螺仪以防止外力移动电路板，具有厚绝缘层以及一个定制的 2.1mm UPS 端口，用于为各种 We-Yu 专属设备充电（需单独购买）。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/robotics.rsi
   - type: CMAutomatedVendor
     hackable: true
     sections:
-    - name: Circuitboards
+    - name: 电路板
       entries:
 #     - id: RMCFireAlarmCircuitboard
 #       amount: 5
@@ -145,7 +145,7 @@
         amount: 2
       - id: FirelockElectronics
         amount: 3
-    - name: Machineboards
+    - name: 机器板
       entries:
       - id: RMCCircuitboardTelevision
         amount: 12
@@ -171,15 +171,15 @@
 - type: entity
   parent: CMVendorTool
   id: CMVendorElectronics
-  name: Electronics Vendor
-  description: Spare tool vendor. What? Did you expect some witty description?
+  name: 电子供应商
+  description: 备用工具供应商。怎么？你还指望有什么风趣的描述吗？
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/engivend.rsi
   - type: CMAutomatedVendor
     hackable: true
     sections:
-    - name: Tools
+    - name: 工具
       entries:
       - id: CMUCableThinHVStack
         amount: 5
@@ -189,7 +189,7 @@
         amount: 5
       - id: CMMultitool
         amount: 6
-    - name: Power
+    - name: 电力
       entries:
       - id: CMUCableThinHVStack
         amount: 6
@@ -199,19 +199,19 @@
         amount: 6
       - id: CMAPCElectronics
         amount: 4
-    - name: Batteries
+    - name: 电池
       entries:
       - id: RMCPowerCellHigh
         amount: 6
       - id: RMCPowerCell
         amount: 14
-    - name: Circuitboards
+    - name: 电路板
       entries:
       - id: DoorElectronics
         amount: 8
       - id: CMAPCElectronics
         amount: 8
-    - name: Machineboards
+    - name: 机器板
       entries:
       - id: RMCCircuitboardTelevision
         amount: 4
@@ -235,15 +235,15 @@
 - type: entity
   parent: CMVendorTool
   id: CMVendorComponent
-  name: Component Storage Machine
-  description: A large storage machine containing various components.
+  name: 组件存储机
+  description: 一台装有多种组件的大型存储机。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/engi.rsi
   - type: CMAutomatedVendor
     hackable: true
     sections:
-    - name: Assembly Components
+    - name: 装配组件
       entries:
       - id: Igniter
         amount: 8
@@ -257,13 +257,13 @@
         amount: 4
       - id: RemoteSignaller
         amount: 4
-    - name: Container
+    - name: 容器
       entries:
       - id: RMCBucket
         amount: 6
       - id: CMBucketMop
         amount: 2
-    - name: Stock Parts
+    - name: 库存零件
       entries:
       - id: CMStockPartMatterBin
         amount: 8
@@ -276,8 +276,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: CMVendorScience
-  name: We-Yu SciVend
-  description: Vendor containing basic equipment for your experiments.
+  name: We-Yu 科学售货机
+  description: 包含实验所需基础设备的售货机。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/robotics.rsi
@@ -294,7 +294,7 @@
     - "CMAccessResearch"
     hackable: true
     sections:
-    - name: Equipment
+    - name: 设备
       entries:
       - id: RMCHoodBioGeneral # TODO scientist bio hood
         amount: 4
@@ -302,7 +302,7 @@
         amount: 4
       - id: CMJumpsuitResearch
         amount: 4
-    - name: Assembly Components
+    - name: 组装组件
       entries:
       - id: Igniter
         amount: 8
@@ -321,19 +321,19 @@
 - type: entity
   parent: CMVendorScience
   id: CMVendorRobotics
-  name: Robotech Deluxe
-  description: All the tools you need to create your own robot army.
+  name: 机器人技术豪华版
+  description: 创建你自己的机器人军队所需的所有工具。
   components:
   - type: CMAutomatedVendor
     hackable: true
     sections:
-    - name: Equipment
+    - name: 设备
       entries:
       # Labcoat
       - id: CMMaskGasMedical
         amount: 4
       # Roboticist Jumpsuit
-    - name: Tools
+    - name: 工具
       entries:
       - id: CMUCableThinHVStack
         amount: 5
@@ -349,7 +349,7 @@
         amount: 4
       - id: CMScrewdriver
         amount: 4
-    - name: Assembly Components
+    - name: 装配组件
       entries:
       - id: CMFlash
         amount: 4
@@ -361,7 +361,7 @@
         amount: 10
       - id: RemoteSignaller
         amount: 6
-    - name: Miscellaneous
+    - name: 杂项
       entries:
       - id: NitrousOxideTankFilled
         amount: 3

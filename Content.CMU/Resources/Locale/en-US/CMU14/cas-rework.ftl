@@ -1,10 +1,10 @@
-cmu-tile-torn-roof = Torn roof lattice
-cmu-cas-pass-limit = Select at most two mounts and one firing step per mount. A roof breacher needs a pass of its own.
-cmu-cas-pass-cooling = The aircraft is circling for another pass.
-cmu-cas-new-mark = A fresh ground designation is required for another pass.
+cmu-tile-torn-roof = 破损屋顶格栅
+cmu-cas-pass-limit = 每次最多选择两个挂载点，每个挂载点一个射击步骤。屋顶破障需要单独一次通场。
+cmu-cas-pass-cooling = 飞机正在盘旋，准备再次通场。
+cmu-cas-new-mark = 需要新的地面目标指示才能再次通场。
 cmu-cas-blocked-core = 近距空中支援（母巢核心防护）
 cmu-cas-blocked-pylon = 近距空中支援（虫巢塔防护）
 cmu-cas-blocked-cover = 近距空中支援（受遮蔽物保护）
-cmu-m90-flyby-manual = Flyby fire requires a gunner. Select a ground flare and aim a Squall burst.
-cmu-cas-weapon-preview = Release: { $rounds } rounds · Spread setting: { $spread } tiles · Ground warning: { $warning } s
-cmu-cas-roof-preview = Roof only · Up to 3 × 3 tiles · One layer
+cmu-m90-flyby-manual = 飞越射击需要一名炮手。选择一个地面信号弹，并瞄准一次 Squall 连射。
+cmu-cas-weapon-preview = 投放：{ $rounds } 发 · 散布设置：{ $spread } 格 · 地面预警：{ $warning } 秒
+cmu-cas-roof-preview = 仅屋顶 · 最多 3 × 3 格 · 一层

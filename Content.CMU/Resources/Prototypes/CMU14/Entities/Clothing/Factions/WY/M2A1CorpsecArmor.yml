@@ -1,8 +1,8 @@
 - type: entity
   parent: AU14BaseArmor
   id: AU14M2A1LeadSecOffVest
-  name: M2A1-C Corporate Security Vest
-  description: An improvement over the standard issue M1 Corporate security officer ballistic vest, issued to Corporate Enforcers or High Ranking Corporate Security Officers.
+  name: M2A1-C 企业安保背心
+  description: 标准配发 M1 企业安保官防弹背心的改进型，配发给企业执法员或高级企业安保官。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/WY_PMC/LeadCorpsecArmor.rsi
@@ -21,8 +21,8 @@
 - type: entity
   parent: AU14BaseArmor
   id: AU14M2CorpSecurityVest
-  name: M2 Corporate Security Vest
-  description: A modified M1 CSO vest, outfitted with a chest mounted lamp and ceramic plating. Heavier than the M1 but stops rifle rounds up to 10mm. Issued to Corporate Enforcers and put in corporate armories for emergencies.
+  name: M2 企业安保背心
+  description: 改进型 M1 CSO 背心，配备胸前照明灯和陶瓷插板。比 M1 更重，但可阻挡至 10mm 的步枪弹。配发给企业执法员，并存放于企业军械库以备紧急情况使用。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/WY_PMC/M2CorpsecArmor.rsi
@@ -37,8 +37,8 @@
 - type: entity
   parent: AU14BaseArmor
   id: AU14M2A1BSecOffVest
-  name: M2A1-B Corporate Security Vest
-  description: Special issue Corporate Security armor, equipped to handle riots and firefights with heavily armored foes, and used by WY Tactical Response teams in Gamma level facilities. Best paired with the M2 Tactical Helmet for maximum protection.
+  name: M2A1-B 企业安保背心
+  description: 特种配发企业安保护甲，用于应对暴乱以及与重甲敌人的交火，供 WY 战术响应小队在 Gamma 级设施中使用。与 M2 战术头盔搭配可获得最大防护。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/WY_PMC/SCSOArmor.rsi
@@ -61,7 +61,7 @@
   parent: [RMCMarineHelmetBase, CMUBaseGasMaskFilterSlot]
   id: AU14WYCSORiotHelmet
   name: M2 CRH
-  description: An improved version of the standard issue Corporate ballistic helmet, featuring a built-in respirator for riots and biological incidents.
+  description: 标准配发企业防弹头盔的改进型，内置呼吸器，适用于暴乱和生物事件。
   components:
   - type: IdentityBlocker
   - type: Tag
@@ -81,7 +81,7 @@
   - type: ItemSlots
     slots:
       filter: # the whole slot again: a child's slot replaces the parent's
-        name: filter
+        name: 过滤器
         startingItem: CMUGasMaskFilterWY
         insertSound: /Audio/Items/screwdriver.ogg
         ejectSound: /Audio/Items/screwdriver.ogg
@@ -98,8 +98,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: AU14CSOTacCap
-  name: WY Tactical Security Cap
-  description: A ballcap reinforced with kevlar fibers used by Corporate Security in more humid areas.
+  name: WY 战术安保帽
+  description: 一顶用凯夫拉纤维加固的棒球帽，供企业安保在较为潮湿的地区使用。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/WY_PMC/CorporateLeadTacCap.rsi
@@ -109,8 +109,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: AU14LeadCSOCap
-  name: WY Lead Corporate Security Cap
-  description: A reinforced cap issued to high ranking Corporate Security Officers.
+  name: WY 企业安保主管帽
+  description: 一顶配发给高级企业安保官的加固帽。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/WY_PMC/LeadCorpsecCap.rsi

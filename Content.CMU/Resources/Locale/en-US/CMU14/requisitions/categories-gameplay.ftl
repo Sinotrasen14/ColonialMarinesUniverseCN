@@ -1,2 +1,2 @@
-cmu-asrs-category-instruments = Musical instruments
-cmu-asrs-category-administration = Colony administration
+cmu-asrs-category-instruments = 乐器
+cmu-asrs-category-administration = 殖民地行政

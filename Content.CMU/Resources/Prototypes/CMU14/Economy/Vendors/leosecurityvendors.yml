@@ -1,17 +1,16 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CMBequipmentvendor
-  name: CMB equipment vendor
+  name: CMB 装备供应商
   description: >-
-    An automated dispenser rack, hooked up to a small storage of Colonial Marshall Bureau equipment.
-    Stocked with apparel and law enforcement field gear for rapid deployment.
+    一个自动售货架，连接到殖民元帅局装备的小型仓库。备有服装和执法野战装备，可供快速部署。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi
   - type: CMAutomatedVendor
-    jobs: [ AU14JobLEOLeaderBase, AU14JobLEOBase, AU14JobCivilianCMBDeputy, AU14JobCivilianCMBDetective, AU14JobCivilianCMBMarshal, AU14JobCivilianCWPSRanger, AU14JobCivilianCWPSMarshal, AU14JobCivilianNSPAConstable, AU14JobCivilianNSPAInspector ]
+    jobs: [AU14JobLEOLeaderBase, AU14JobLEOBase, AU14JobCivilianCMBDeputy, AU14JobCivilianCMBDetective, AU14JobCivilianCMBMarshal, AU14JobCivilianCWPSRanger, AU14JobCivilianCWPSMarshal, AU14JobCivilianNSPAConstable, AU14JobCivilianNSPAInspector]
     sections:
-    - name: Rail Attachments
+    - name: 导轨配件
       entries:
       - id: CMUAttachmentNightVisionScope
         amount: 3
@@ -19,75 +18,75 @@
         amount: 5
       - id: RMCAttachmentRailFlashlight
         amount: 8
-    - name: Clothes
+    - name: 服装
       takeAll: CMUCMBEssentialEquipmentClothes
       entries:
       - id: AU14CMBUniform
       - id: RMCHeadCapBureau
       - id: RMCBootsPMCFilled
       - id: CMGlassesSecurity
-    - name: Outerwear
-      choices: { CMUCMBDutyJacket: 1 }
+    - name: 外套
+      choices: {CMUCMBDutyJacket: 1}
       entries:
       - id: AU14CMBDeputyWindbreaker
       - id: CMUCoatCMBDeputyParka
-    - name: Belt
+    - name: 腰带
       takeAll: CMUCMBEssentialEquipmentBelt
       entries:
       - id: CMBeltSecurityMarshalFilled
-    - name: Holster
-      choices: { CMUCMBDutyHolster: 1 }
+    - name: 枪套
+      choices: {CMUCMBDutyHolster: 1}
       entries:
       - id: AU14BeltHolsterPistolBlack
       - id: RMCBeltHolsterRevolver
-    - name: Bag
-      choices: { CMUCMBDutyStorageBag: 1 }
+    - name: 包
+      choices: {CMUCMBDutyStorageBag: 1}
       entries:
       - id: CMSatchelSecurity
       - id: AU14SlingSatchelBlack
       - id: RMCSatchelTSEPA
-    - name: Webbing
-      choices: { CMUCMBDutyStorageWebbing: 1 }
+    - name: 织带
+      choices: {CMUCMBDutyStorageWebbing: 1}
       entries:
       - id: CMWebbingHolster
       - id: RMCWebbingHolsterBlack
       - id: RMCWebbingLegPouchBlack
-    - name: Pouches
-      choices: { CMUCMBDutyPouches: 2 }
+    - name: 小袋
+      choices: {CMUCMBDutyPouches: 2}
       entries:
       - id: AU14PouchIFAKFill
       - id: RMCPouchRadio
       - id: RMCPouchGeneralMedium
       - id: RMCPouchPistol
       - id: RMCPouchMagazinePistol
-    - name: Equipment
+    - name: 装备
       takeAll: CMUCMBEssentialEquipment
       entries:
       - id: RMCBinocularsCivPVE
       - id: RMCHandcuffs
       - id: RMCRadioHandheldColonyOff
       - id: CMUTeleBatonLawEnforcement
-    - name: Duty Weapons
-      choices: { CMUCMBDutyWeapons: 1 }
+    - name: 执勤武器
+      choices: {CMUCMBDutyWeapons: 1}
       entries:
       - id: AU14GunCasePistolHG45
       - id: RMCGunCasePistolM1984
       - id: CMUGunCasePistolTPR9Civilian
       - id: AU14GunCasePistolM44Civ
-    - name: Long Arms
-      choices: { CMUCMBLongArms: 1 }
+    - name: 长枪
+      choices: {CMUCMBLongArms: 1}
       entries:
       - id: CMUKitWeaponHG3712LEO
       - id: CMUKitWeaponKramerEnforcerLEO
       - id: CMUKitWeaponMP5LEO
       - id: CMUKitWeaponM20A2LEO
-    - name: Less-Lethal Ammunition
+    - name: 低致命弹药
       entries:
       - id: CMU14MagazinePistolMK45Rubber
         amount: 6
       - id: CMU14MagazinePistolM1984Rubber
         amount: 6
-    - name: Limited Munitions & Equipment
+    - name: 限量弹药与装备
       entries:
       - id: BoxFlashbang
         amount: 2
@@ -110,7 +109,7 @@
       - id: CMMagazineSMGMP5
         amount: 25
         points: 10
-    - name: Restraining Gear
+    - name: 约束装备
       entries:
       - id: CMUPepperSpray
         amount: 10
@@ -120,7 +119,7 @@
         amount: 10
       - id: RMCZipties
         amount: 30
-    - name: Investigation
+    - name: 调查
       entries:
       - id: BoxEvidenceMarkers
         amount: 4
@@ -128,11 +127,11 @@
         amount: 2
       - id: ClothingHandsGlovesNitrile
         amount: 10
-    - name: Vehicle Equipment
+    - name: 车辆装备
       entries:
       - id: CMUDashCamera
         amount: 3
-    - name: Inmate Clothing
+    - name: 囚犯服装
       entries:
       - id: AU14CivilianPrisonJumpsuit
         amount: 40
@@ -142,17 +141,16 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CWPSequipmentvendor
-  name: CWPS equipment vendor
+  name: CWPS 装备供应商
   description: >-
-    An automated dispenser rack, hooked up to a small storage of Colonial Wilderness Preservation Service equipment.
-    Stocked with apparel and law enforcement field gear for rapid deployment.
+    一台自动售货架，连接着殖民地荒野保护局设备的小型储藏库。备有服装和执法现场装备，可供快速部署。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi
   - type: CMAutomatedVendor
-    jobs: [ AU14JobLEOLeaderBase, AU14JobLEOBase, AU14JobCivilianCMBDeputy, AU14JobCivilianCMBDetective, AU14JobCivilianCMBMarshal, AU14JobCivilianCWPSRanger, AU14JobCivilianCWPSMarshal, AU14JobCivilianNSPAConstable, AU14JobCivilianNSPAInspector ]
+    jobs: [AU14JobLEOLeaderBase, AU14JobLEOBase, AU14JobCivilianCMBDeputy, AU14JobCivilianCMBDetective, AU14JobCivilianCMBMarshal, AU14JobCivilianCWPSRanger, AU14JobCivilianCWPSMarshal, AU14JobCivilianNSPAConstable, AU14JobCivilianNSPAInspector]
     sections:
-    - name: Rail Attachments
+    - name: 导轨配件
       entries:
       - id: CMUAttachmentNightVisionScope
         amount: 3
@@ -160,74 +158,74 @@
         amount: 5
       - id: RMCAttachmentRailFlashlight
         amount: 8
-    - name: Clothes
+    - name: 服装
       takeAll: CMUCMBEssentialEquipmentClothes
       entries:
       - id: AU14CWPSUniform
       - id: AU14CWPSBomber
       - id: RMCBootsPMCFilled
       - id: CMGlassesSecurity
-    - name: Headgear
-      choices: { CMUCMBDutyHeadgear: 1 }
+    - name: 头具
+      choices: {CMUCMBDutyHeadgear: 1}
       entries:
       - id: AU14CWPSCampaignHat
       - id: AU14CWPSCap
       - id: AU14HeadCommandoBeanie
-    - name: Belt
+    - name: 腰带
       takeAll: CMUCMBEssentialEquipmentBelt
       entries:
       - id: CMBeltSecurityMarshalFilled
-    - name: Holster
-      choices: { CMUCMBDutyHolster: 1 }
+    - name: 枪套
+      choices: {CMUCMBDutyHolster: 1}
       entries:
       - id: RMCBeltHolsterRevolver
       - id: AU14BeltHolsterPistolBlack
-    - name: Bag
-      choices: { CMUCMBDutyStorageBag: 1 }
+    - name: 包
+      choices: {CMUCMBDutyStorageBag: 1}
       entries:
       - id: CMSatchelSecurity
       - id: AU14SlingSatchelBlack
       - id: RMCSatchelTSEPA
-    - name: Webbing
-      choices: { CMUCMBDutyStorageWebbing: 1 }
+    - name: 织带
+      choices: {CMUCMBDutyStorageWebbing: 1}
       entries:
       - id: CMWebbingHolster
       - id: RMCWebbingHolsterBlack
       - id: RMCWebbingLegPouchBlack
-    - name: Pouches
-      choices: { CMUCMBDutyPouches: 2 }
+    - name: 袋囊
+      choices: {CMUCMBDutyPouches: 2}
       entries:
       - id: AU14PouchIFAKFill
       - id: RMCPouchRadio
       - id: RMCPouchGeneralMedium
       - id: RMCPouchPistol
       - id: RMCPouchMagazinePistol
-    - name: Equipment
+    - name: 装备
       takeAll: CMUCMBEssentialEquipment
       entries:
       - id: RMCBinocularsCivPVE
       - id: RMCHandcuffs
       - id: RMCRadioHandheldColonyOff
       - id: CMUTeleBatonLawEnforcement
-    - name: Duty Weapons
-      choices: { CMUCMBDutyWeapons: 1 }
+    - name: 执勤武器
+      choices: {CMUCMBDutyWeapons: 1}
       entries:
       - id: AU14GunCasePistolHG45
       - id: RMCGunCasePistolM1984
       - id: AU14GunCasePistolM44Civ
-    - name: Long Arms
-      choices: { CMUCMBLongArms: 1 }
+    - name: 长枪
+      choices: {CMUCMBLongArms: 1}
       entries:
       - id: AU14KitWeaponBasira
       - id: AU14KitWeaponABR40Civ
       - id: AU14KitWeaponM357
-    - name: Less-Lethal Ammunition
+    - name: 非致命弹药
       entries:
       - id: CMU14MagazinePistolMK45Rubber
         amount: 6
       - id: CMU14MagazinePistolM1984Rubber
         amount: 6
-    - name: Restraining Gear
+    - name: 约束装备
       entries:
       - id: CMUPepperSpray
         amount: 10
@@ -237,11 +235,11 @@
         amount: 10
       - id: RMCZipties
         amount: 30
-    - name: Vehicle Equipment
+    - name: 车辆装备
       entries:
       - id: CMUDashCamera
         amount: 3
-    - name: Inmate Clothing
+    - name: 囚犯服装
       entries:
       - id: AU14CivilianPrisonJumpsuit
         amount: 40
@@ -251,17 +249,16 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14NSPAequipmentvendor
-  name: NSPA equipment vendor
+  name: NSPA 装备供应商
   description: >-
-    An automated dispenser rack, hooked up to a small storage of Neroid Sector Policing Authority equipment.
-    Stocked with apparel and law enforcement field gear for rapid deployment.
+    一个自动售货架，连接着少量 Neroid 星区警务局装备储备。备有服装和执法野战装备，可供快速部署。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi
   - type: CMAutomatedVendor
-    jobs: [ AU14JobLEOLeaderBase, AU14JobLEOBase, AU14JobCivilianCMBDeputy, AU14JobCivilianCMBDetective, AU14JobCivilianCMBMarshal, AU14JobCivilianCWPSRanger, AU14JobCivilianCWPSMarshal, AU14JobCivilianNSPAConstable, AU14JobCivilianNSPAInspector ]
+    jobs: [AU14JobLEOLeaderBase, AU14JobLEOBase, AU14JobCivilianCMBDeputy, AU14JobCivilianCMBDetective, AU14JobCivilianCMBMarshal, AU14JobCivilianCWPSRanger, AU14JobCivilianCWPSMarshal, AU14JobCivilianNSPAConstable, AU14JobCivilianNSPAInspector]
     sections:
-    - name: Rail Attachments
+    - name: 导轨附件
       entries:
       - id: CMUAttachmentNightVisionScope
         amount: 3
@@ -269,86 +266,86 @@
         amount: 5
       - id: RMCAttachmentRailFlashlight
         amount: 8
-    - name: Clothes
+    - name: 服装
       takeAll: CMUCMBEssentialEquipmentClothes
       entries:
       - id: RMCJumpsuitTSEPA
       - id: RMCBootsPMCFilled
       - id: CMGlassesSecurity
-    - name: Headgear
-      choices: { CMUCMBDutyHeadgear: 1 }
+    - name: 头饰
+      choices: {CMUCMBDutyHeadgear: 1}
       entries:
       - id: RMCHeadCapTSEPA
       - id: RMCHeadBeretTSE
-        name: NSPA beret (red)
+        name: NSPA 贝雷帽（红色）
       - id: RMCHeadBeretTSEPA
-        name: NSPA beret (black)
+        name: NSPA 贝雷帽（黑色）
       - id: RMCHeadCapTSEPAPeaked
-        name: peaked NSPA cap (red and silver)
+        name: NSPA 大檐帽（红色与银色）
       - id: RMCHeadCapTSEPAPeakedGoldSilver
-        name: peaked NSPA cap (gold and silver)
+        name: NSPA 大檐帽（金色与银色）
       - id: RMCHeadCapTSEPAPeaked
-        name: peaked NSPA cap (red and gold)
+        name: NSPA 大檐帽（红色与金色）
       - id: AU14HeadCommandoBeanie
-    - name: Outerwear
-      choices: { CMUCMBDutyJacket: 1 }
+    - name: 外套
+      choices: {CMUCMBDutyJacket: 1}
       entries:
       - id: RMCArmorVestTSEPA
       - id: RMCCoatTSEPA
       - id: RMCCoatTSEPAHighVis
       - id: RMCCoatTSEPAHighVisVest
-    - name: Belt
+    - name: 腰带
       takeAll: CMUCMBEssentialEquipmentBelt
       entries:
       - id: CMBeltSecurityMarshalFilled
-    - name: Holster
-      choices: { CMUCMBDutyHolster: 1 }
+    - name: 枪套
+      choices: {CMUCMBDutyHolster: 1}
       entries:
       - id: RMCBeltHolsterRevolver
       - id: AU14BeltHolsterPistolBlack
-    - name: Bag
-      choices: { CMUCMBDutyStorageBag: 1 }
+    - name: 包
+      choices: {CMUCMBDutyStorageBag: 1}
       entries:
       - id: CMSatchelSecurity
       - id: AU14SlingSatchelBlack
       - id: RMCSatchelTSEPA
-    - name: Webbing
-      choices: { CMUCMBDutyStorageWebbing: 1 }
+    - name: 织带
+      choices: {CMUCMBDutyStorageWebbing: 1}
       entries:
       - id: CMWebbingHolster
       - id: RMCWebbingHolsterBlack
       - id: RMCWebbingLegPouchBlack
-    - name: Pouches
-      choices: { CMUCMBDutyPouches: 2 }
+    - name: 袋包
+      choices: {CMUCMBDutyPouches: 2}
       entries:
       - id: AU14PouchIFAKFill
       - id: RMCPouchRadio
       - id: RMCPouchGeneralMedium
       - id: RMCPouchPistol
       - id: RMCPouchMagazinePistol
-    - name: Equipment
+    - name: 装备
       takeAll: CMUCMBEssentialEquipment
       entries:
       - id: RMCBinocularsCivPVE
       - id: RMCHandcuffs
       - id: RMCRadioHandheldColonyOff
       - id: CMUTeleBatonLawEnforcement
-    - name: Duty Weapons
-      choices: { CMUCMBDutyWeapons: 1 }
+    - name: 执勤武器
+      choices: {CMUCMBDutyWeapons: 1}
       entries:
       - id: AU14GunCasePistolL45
       - id: CMUGunCaseRevolverWarwickPolice
-    - name: Long Arms
-      choices: { CMUCMBLongArms: 1 }
+    - name: 长枪
+      choices: {CMUCMBLongArms: 1}
       entries:
       - id: CMUKitWeaponHG3712LEO
       - id: CMUKitWeaponL90A1PoliceLEO
       - id: CMUKitWeaponMP5LEO
-    - name: Less-Lethal Ammunition
+    - name: 低致命弹药
       entries:
       - id: CMU14MagazinePistolL54Rubber
         amount: 6
-    - name: Restraining Gear
+    - name: 约束装备
       entries:
       - id: CMUPepperSpray
         amount: 10
@@ -358,7 +355,7 @@
         amount: 10
       - id: RMCZipties
         amount: 30
-    - name: Investigation
+    - name: 调查
       entries:
       - id: BoxEvidenceMarkers
         amount: 4
@@ -366,11 +363,11 @@
         amount: 2
       - id: ClothingHandsGlovesNitrile
         amount: 10
-    - name: Vehicle Equipment
+    - name: 车辆装备
       entries:
       - id: CMUDashCamera
         amount: 3
-    - name: Inmate Clothing
+    - name: 囚服
       entries:
       - id: AU14CivilianPrisonJumpsuit
         amount: 40
@@ -380,21 +377,20 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14PaPequipmentvendor
-  name: PaP equipment vendor
+  name: 武警装备供应商
   description: >-
-    An automated dispenser rack, hooked up to a small storage of Peoples Armed Police equipment.
-    Stocked with apparel and law enforcement field gear for rapid deployment.
+    一个自动售货架，连接到一个小型武警装备储存库。备有服装和执法野战装备，可供快速部署。
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi
   - type: CMAutomatedVendor
-    jobs: [ AU14JobLEOLeaderBase, AU14JobLEOBase, AU14JobCivilianCMBDeputy, AU14JobCivilianCMBDetective, AU14JobCivilianCMBMarshal, AU14JobCivilianCWPSRanger, AU14JobCivilianCWPSMarshal, AU14JobCivilianNSPAConstable, AU14JobCivilianNSPAInspector, AU14JobCivilianPaPOfficer ]
+    jobs: [AU14JobLEOLeaderBase, AU14JobLEOBase, AU14JobCivilianCMBDeputy, AU14JobCivilianCMBDetective, AU14JobCivilianCMBMarshal, AU14JobCivilianCWPSRanger, AU14JobCivilianCWPSMarshal, AU14JobCivilianNSPAConstable, AU14JobCivilianNSPAInspector, AU14JobCivilianPaPOfficer]
     sections:
-    - name: Rail Attachments
+    - name: 导轨附件
       entries:
       - id: CMUAttachmentNightVisionScope
         amount: 3
-    - name: Clothes
+    - name: 服装
       takeAll: CMUCMBEssentialEquipmentClothes
       entries:
       - id: RMCJumpsuitSPPPaP
@@ -402,46 +398,46 @@
       - id: CMHeadCapSPPPeakedPolice
       - id: RMCBootsPMCFilled
       - id: CMGlassesSecurity
-    - name: Headgear
-      choices: { CMUCMBDutyHeadgear: 1 }
+    - name: 头具
+      choices: {CMUCMBDutyHeadgear: 1}
       entries:
       - id: AU14HeadCommandoBeanie
-    - name: Belt
+    - name: 腰带
       takeAll: CMUCMBEssentialEquipmentBelt
       entries:
       - id: CMBeltSecurityMarshalFilled
       - id: RMCBeltHolsterPistolTSE
-    - name: Bag
-      choices: { CMUCMBDutyStorageBag: 1 }
+    - name: 背包
+      choices: {CMUCMBDutyStorageBag: 1}
       entries:
       - id: CMSatchelSecurity
       - id: AU14SlingSatchelBlack
       - id: RMCSatchelTSEPA
-    - name: Webbing
-      choices: { CMUCMBDutyStorageWebbing: 1 }
+    - name: 织带
+      choices: {CMUCMBDutyStorageWebbing: 1}
       entries:
       - id: CMWebbingHolster
       - id: RMCWebbingHolsterBlack
       - id: RMCWebbingLegPouchBlack
-    - name: Pouches
-      choices: { CMUCMBDutyPouches: 2 }
+    - name: 袋包
+      choices: {CMUCMBDutyPouches: 2}
       entries:
       - id: AU14PouchIFAKFill
       - id: RMCPouchRadio
       - id: RMCPouchGeneralMedium
       - id: RMCPouchPistol
       - id: RMCPouchMagazinePistol
-    - name: Equipment
+    - name: 装备
       takeAll: CMUCMBEssentialEquipment
       entries:
       - id: RMCBinocularsCivPVE
       - id: RMCHandcuffs
       - id: RMCRadioHandheldColonyOff
-    - name: Duty Weapons
-      choices: { CMUCMBDutyWeapons: 1 }
+    - name: 执勤武器
+      choices: {CMUCMBDutyWeapons: 1}
       entries:
       - id: RMCBeltHolsterPistolSPPT73
-    - name: Restraining Gear
+    - name: 约束装备
       entries:
       - id: CMUPepperSpray
         amount: 10
@@ -451,7 +447,7 @@
         amount: 10
       - id: RMCZipties
         amount: 30
-    - name: Inmate Clothing
+    - name: 囚犯服装
       entries:
       - id: AU14CivilianPrisonJumpsuit
         amount: 40

@@ -18,8 +18,8 @@
   abstract: true
   parent: CMIDCardBase
   id: AU14IDCardOPFOR
-  name: opfor identification card
-  description: An ID Card used by OPFOR personnel for identification and access control. You cannot tell who or what it belongs to.
+  name: 敌方身份卡
+  description: 敌方人员用于身份识别和门禁管制的身份卡。你无法分辨它属于谁或什么。
   components:
   - type: ItemIFF
     factions:
@@ -29,8 +29,8 @@
   abstract: true
   parent: CMIDCardSilver
   id: CMUIDCardSilverOPFOR
-  name: opfor identification card
-  description: A silver ID Card used by OPFOR personnel for identification and access control of officers. You cannot tell who or what it belongs to.
+  name: 敌方身份卡
+  description: 敌方人员用于军官身份识别和门禁管制的银色身份卡。你无法分辨它属于谁或什么。
   components:
   - type: ItemIFF
     factions:
@@ -40,8 +40,8 @@
   abstract: true
   parent: CMIDCardGold
   id: CMUIDCardGoldOPFOR
-  name: opfor identification card
-  description: A gold ID Card used by OPFOR personnel for identification and access control of high-ranking officers. You cannot tell who or what it belongs to.
+  name: 敌方身份卡
+  description: 敌方人员用于高级军官身份识别和门禁管制的金色身份卡。你无法分辨它属于谁或什么。
   components:
   - type: ItemIFF
     factions:
@@ -52,8 +52,8 @@
   abstract: true
   parent: CMIDCardBase
   id: CMUDogTagsOPFOR
-  name: opfor dog tags
-  description: Dog tags used by OPFOR personnel for identification and access control.
+  name: 敌方身份牌
+  description: 敌方人员用于身份识别和门禁管制的身份牌。
   components: 
   - type: Sprite
     sprite: _RMC14/Objects/CMIDs/dogtags.rsi
@@ -74,7 +74,7 @@
 - type: entity
   parent: CMUIDCardGoldOPFOR
   id: AU14IDCardOPFORPlatCo
-  name: commanding officer ID card
+  name: 指挥官身份卡
   components:
   - type: PresetIdCard
     job: AU14JobOPFORPlatCo
@@ -82,7 +82,7 @@
 - type: entity
   parent: CMUIDCardGoldOPFOR
   id: AU14IDCardOPFORAdjutant
-  name: plt. executive officer ID card
+  name: 排副指挥官身份卡
   components:
   - type: PresetIdCard
     job: AU14JobOPFORAdjutant
@@ -90,7 +90,7 @@
 - type: entity
   parent: CMUIDCardSilverOPFOR
   id: AU14IDCardOPFORPlatOp
-  name: plt. operations officer ID card
+  name: plt. 作战军官身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFORPlatOp
@@ -98,7 +98,7 @@
 - type: entity
   parent: CMUIDCardSilverOPFOR
   id: AU14IDCardOPFOROfficerEngi
-  name: engineering officer ID card
+  name: 工程军官身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFOROfficerEngi
@@ -106,7 +106,7 @@
 - type: entity
   parent: CMUIDCardSilverOPFOR
   id: AU14IDCardOPFOROfficerIntel
-  name: intelligence officer ID card
+  name: 情报军官身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFOROfficerIntel
@@ -114,7 +114,7 @@
 - type: entity
   parent: CMUIDCardSilverOPFOR
   id: AU14IDCardOPFOROfficerLogistics
-  name: logistics officer ID card
+  name: 后勤军官身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFOROfficerLogistics
@@ -122,7 +122,7 @@
 - type: entity
   parent: CMUIDCardSilverOPFOR
   id: AU14IDCardOPFOROfficerMP
-  name: chief military police ID card
+  name: 宪兵长身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFOROfficerMP
@@ -130,7 +130,7 @@
 - type: entity
   parent: CMUIDCardSilverOPFOR
   id: AU14IDCardOPFOROfficerMedical
-  name: chief medical officer ID card
+  name: 医务长身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFOROfficerMedical
@@ -138,7 +138,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORDSPilot
-  name: transport pilot dog tags
+  name: 运输飞行员身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORDSPilot
@@ -146,7 +146,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORGunshipPilot
-  name: gunship pilot dog tags
+  name: 炮艇飞行员身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORGunshipPilot
@@ -154,7 +154,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORFighterPilot
-  name: fighter pilot dog tags
+  name: 战斗机飞行员身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORFighterPilot
@@ -162,7 +162,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORFighterSystemsOfficer
-  name: fighter systems officer dog tags
+  name: 战斗机系统军官身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORFighterSystemsOfficer
@@ -170,7 +170,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORDCC
-  name: dropship crew chief dog tags
+  name: 空投机组组长身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORDCC
@@ -178,7 +178,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORSecSergeant
-  name: platoon sergeant dog tags
+  name: 排军士身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORSectionSergeant
@@ -186,7 +186,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORSquadSergeant
-  name: squad leader dog tags
+  name: 班长身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORSquadSergeant
@@ -194,7 +194,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORSquadRifleman
-  name: squad rifleman dog tags
+  name: 班步枪手身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORSquadRifleman
@@ -202,7 +202,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORSquadAutomaticRifleman
-  name: squad automatic rifleman dog tags
+  name: 班自动步枪手身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORSquadAutomaticRifleman
@@ -210,7 +210,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14JobIDCardOPFORPlatoonCorpsman
-  name: platoon corpsman dog tags
+  name: 排医务兵身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORPlatoonCorpsman
@@ -218,7 +218,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14JobIDCardOPFORFireteamLeader
-  name: fireteam leader dog tags
+  name: 火力组组长身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORRadioTelephoneOperator
@@ -226,7 +226,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14JobIDCardOPFORRadioTrafficOperator
-  name: radio traffic operator dog tags
+  name: 无线电通信操作员身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORRadioTrafficOperator
@@ -234,7 +234,7 @@
 - type: entity
   parent: AU14IDCardOPFOR
   id: AU14IDCardOPFORAuxSupportSynth
-  name: support synthetic ID card
+  name: 支援合成人身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFORAuxSupportSynth
@@ -242,7 +242,7 @@
 - type: entity
   parent: AU14IDCardOPFOR
   id: AU14JobIDCardOPFORAuxTech
-  name: logistics technician ID card
+  name: 后勤技术员身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFORAuxTech
@@ -250,7 +250,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORCT
-  name: combat technician dog tags
+  name: 战斗技术员身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORSquadCombatTech
@@ -258,7 +258,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORVehicleCrewman
-  name: vehicle crewman dog tags
+  name: 车组乘员身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORVehicleCrewman
@@ -266,7 +266,7 @@
 - type: entity
   parent: CMUIDCardSilverOPFOR
   id: AU14IDCardOPFORAdvisor
-  name: advisor ID card
+  name: 顾问身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFORadvisor
@@ -274,7 +274,7 @@
 - type: entity
   parent: CMUIDCardSilverOPFOR
   id: AU14IDCardOPFORDoctor
-  name: doctor ID card
+  name: 医生身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFORMilitaryDoctor
@@ -283,7 +283,7 @@
   parent: AU14IDCardOPFOR
   id: AU14IDCardOPFORWorkingJoe
   categories: [ HideSpawnMenu ]
-  name: Working Joe ID card
+  name: Working Joe 身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFORWorkingJoe
@@ -291,7 +291,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORWeaponsSpecialist
-  name: weapons specialist dog tags
+  name: 武器专家身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORWeaponsSpecialist
@@ -299,7 +299,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: CMUIDCardOPFORDroneOperator
-  name: drone operator dog tags
+  name: 无人机操作员身份牌
   components:
   - type: PresetIdCard
     job: CMUJobOPFORDroneOperator
@@ -307,7 +307,7 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14IDCardOPFORVehicleCommander
-  name: vehicle commander dog tags
+  name: 车长身份牌
   components:
   - type: PresetIdCard
     job: AU14JobOPFORVehicleCommander
@@ -315,7 +315,7 @@
 - type: entity
   parent: AU14IDCardOPFOR
   id: AU14IDCardOPFOREngineeringTech
-  name: engineering technician ID card
+  name: 工程技术员身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFOREngineeringTech
@@ -323,7 +323,7 @@
 - type: entity
   parent: AU14IDCardOPFOR
   id: AU14IDCardOPFORNurse
-  name: nurse ID card
+  name: 护士身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFORNurse
@@ -331,7 +331,7 @@
 - type: entity
   parent: AU14IDCardOPFOR
   id: AU14IDCardOPFORCombatCorrespondent
-  name: combat correspondent ID card
+  name: 战地记者身份证
   components:
   - type: PresetIdCard
     job: AU14JobOPFORCombatCorrespondent
@@ -339,7 +339,7 @@
 - type: entity
   parent: AU14IDCardOPFOR
   id: CMUIDCardOPFORAdjutantDress
-  name: high command adjutant ID card
+  name: 高级指挥部副官身份证
   components:
   - type: PresetIdCard
     job: CMUJobOPFORAdjutantDress
@@ -348,7 +348,7 @@
   parent: CMIDCardGold
   categories: [ HideSpawnMenu ]
   id: CMUIDCardOPFORBrigadierGeneral
-  name: brigadier general ID card
+  name: 准将身份证
   components:
   - type: PresetIdCard
     job: CMUJobOPFORBrigadierGeneral
@@ -356,7 +356,7 @@
 - type: entity
   parent: AU14IDCardOPFOR
   id: CMUIDCardOPFORVipEscort
-  name: VIP escort detail ID card
+  name: 要员护送队身份证
   components:
   - type: PresetIdCard
     job: CMUJobOPFORVipEscort

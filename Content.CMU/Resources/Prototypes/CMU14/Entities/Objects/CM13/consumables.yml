@@ -4,8 +4,8 @@
 - type: entity
   parent: DrinkBeerBottleFull
   id: CMUDrinkBeerGanucci
-  name: "Ganucci's Genuine Light Beer"
-  description: "A light beer with a watery taste and sour undertones. It's not the best, but it's dirt cheap, and brewed in Italy, so it's naturally popular with the masses. Contrary to popular belief, it is real beer, and not in fact druidic dirt water."
+  name: "加努奇正宗淡啤酒"
+  description: "一款口感寡淡、带有酸味的淡啤酒。算不上最好，但便宜得要命，而且是在意大利酿造的，所以自然深受大众欢迎。与普遍看法相反，它是真正的啤酒，而不是德鲁伊的泥水。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUDrinkBeerGanucci.rsi
@@ -13,8 +13,8 @@
 - type: entity
   parent: DrinkBeerBottleFull
   id: CMUDrinkBeerMono
-  name: "Mono Lager"
-  description: "This black and white beer bottle does not say where it's from, nor does it say what it is supposed to be. All you know is that it is a beer, and it has a rather bland taste. Makes you feel like you're looking through a photo from four centuries ago. Rumor is if you say the name fast enough, it makes you want to say a long-winded, villainous speech."
+  name: "单色拉格啤酒"
+  description: "这个黑白相间的啤酒瓶既没有标明产地，也没有说明它到底是什么。你只知道它是一种啤酒，味道相当平淡。让你感觉自己像是在看一张四个世纪前的照片。有传言说，如果你念名字念得够快，就会让你想说一段冗长而邪恶的演讲。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUDrinkBeerMono.rsi
@@ -22,8 +22,8 @@
 - type: entity
   parent: RMCFoodSnackBurritoPackaged
   id: CMUFoodSnackJerky
-  name: "Scaredy's Private Reserve Beef Jerky"
-  description: "Beef jerky made from the finest space cows."
+  name: "胆小鬼私人珍藏牛肉干"
+  description: "用最优质的太空牛制成的牛肉干。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUFoodSnackJerky.rsi
@@ -36,8 +36,8 @@
 - type: entity
   parent: RMCCoffeeCup
   id: CMUCoffeeMugBlue
-  name: "Coffee Mug"
-  description: "A ceramic coffee mug. Practically guaranteed to fall and spill scalding-hot drink onto your brand-new shirt. Ouch."
+  name: "咖啡杯"
+  description: "一个陶瓷咖啡杯。几乎 guaranteed 会掉下来，把滚烫的饮料洒在你崭新的衬衫上。哎哟。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUCoffeeMugBlue.rsi
@@ -45,8 +45,8 @@
 - type: entity
   parent: RMCFoodSnackCheeseburgerPackaged
   id: CMUFoodSnackCheeseburgerPackagedUnbranded
-  name: "Packaged Cheeseburger"
-  description: "A soggy microwavable burger. There's no time given for how long to cook it."
+  name: "包装芝士汉堡"
+  description: "一个湿软的微波汉堡。包装上没有给出加热时间。"
   suffix: "Unbranded"
   components:
   - type: Sprite
@@ -58,8 +58,8 @@
 - type: entity
   parent: RMCFoodSnackBurritoPackaged
   id: CMUFoodSnackBurritoPackagedUnbranded
-  name: "Packaged Burrito"
-  description: "A hard microwavable burrito. There's no time given for how long to cook it."
+  name: "包装墨西哥卷饼"
+  description: "一个硬邦邦的可微波加热墨西哥卷饼。没有给出烹饪时间。"
   suffix: "Unbranded"
   components:
   - type: Sprite
@@ -71,8 +71,8 @@
 - type: entity
   parent: RMCFoodSnackHotdogPackaged
   id: CMUFoodSnackHotdogPackagedUnbranded
-  name: "Packaged Hotdog"
-  description: "A singular squishy, room temperature, hot dog. There's no time given for how long to cook it, so you assume its probably good to go."
+  name: "包装热狗"
+  description: "一根软乎乎的常温热狗。没有给出烹饪时间，所以你猜它大概可以直接吃了。"
   suffix: "Unbranded"
   components:
   - type: Sprite

@@ -46,5 +46,5 @@ cmu-medical-cast-alert-name = 已打石膏
 cmu-medical-cast-alert-desc = 骨折的肢体已打上石膏。
 cmu-medical-bone-regen-boost-alert-name = 骨骼再生
 cmu-medical-bone-regen-boost-alert-desc = 骨骼再生化学物质生效中。
-cmu-medical-shrapnel-alert-name = Embedded Shrapnel
-cmu-medical-shrapnel-alert-desc = You have fragments lodged in your body. Moving can aggravate the injury.
+cmu-medical-shrapnel-alert-name = 嵌入的弹片
+cmu-medical-shrapnel-alert-desc = 你的体内嵌有碎片。活动会加重伤势。

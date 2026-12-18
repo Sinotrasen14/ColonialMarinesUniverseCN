@@ -5,7 +5,7 @@
   components:
   - type: RequisitionsComputer
     categories:
-    - name: Materials
+    - name: 材料
       entries:
       - cost: 250
         crate: RMCCrateEmptySandbags
@@ -25,7 +25,7 @@
         crate: RMCCrateGlassSheets
       - cost: 100
         crate: RMCCrateWoodenPlanks
-    - name: Engineering
+    - name: 工程
       entries:
       - cost: 1000
         crate: AU14CrateFOBTentCrate
@@ -64,7 +64,7 @@
       - cost: 1000
         crate: RMCCrateFoldingBarricades
     # CMU14 (ARCH-04): every machine board, and every crate that only holds one, is sold here.
-    - name: Machine Boards
+    - name: 机械板
       entries:
       - cost: 60
         crate: CMUChemSynthesizerMachineCircuitboard
@@ -78,7 +78,7 @@
         crate: RMCCratePacmanParts
       - cost: 3000
         crate: RMCCrateSuperPacmanParts
-    - name: Explosives
+    - name: 爆炸物
       entries:
       - cost: 1800
         crate: RMCCrateGrenadesHighExplosive
@@ -154,13 +154,13 @@
         crate: CMUCrateGrenadesTearGas
       - cost: 1300
         crate: CMUCrateGrenadesTearGasAirburst
-    - name: Food
+    - name: 食物
       entries:
       - cost: 100
         crate: RMCCrateFoodMRE
       - cost: 100
         crate: RMCCrateFoodIngredients
-    - name: Gear
+    - name: 装备
       entries:
       - cost: 300
         crate: ANPRCFillCardResupplyCrate
@@ -186,11 +186,11 @@
         crate: RMCCrateAttachmentSmartScope
       - cost: 2500
         crate: CMUCrateAttachmentNightVisionScope
-    - name: Pouches
+    - name: 袋包
       entries:
       - cost: 150
         crate: RMCCrateClothingMagazinePouchesLarge
-    - name: Medical
+    - name: 医疗
       entries:
       - cost: 3000
         crate: AU14CrateMedicalVendor
@@ -214,7 +214,7 @@
         crate: AU14CrateBoxHospitalBeds
       - cost: 650
         crate: RMCCrateMedicalPill
-    - name: Mortar
+    - name: 迫击炮
       entries:
       - cost: 3000
         crate: RMCCrateMortarKit
@@ -234,7 +234,7 @@
         crate: AU14CrateMortarShellMixed
 #    - name: Operations
 #      entries: []
-    - name: Supplies
+    - name: 补给
       entries:
       - cost: 200
         crate: RMCCrateSupplyInternals
@@ -248,7 +248,7 @@
         crate: CMUCrateCargoCarrier
         maxStock: 2
         stockReplenishDelay: 0
-    - name: Vehicle Ammo
+    - name: 载具弹药
       entries:
       - cost: 1900
         crate: CMUCrateVehicleAmmoLTBCannonMixed
@@ -323,7 +323,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: Vehicle Armaments M
+    - name: 载具武器 M
       entries:
       - cost: 3800
         crate: CMUCrateVehiclePartLTB86
@@ -350,7 +350,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: Vehicle Armaments A
+    - name: 载具武器 A
       entries:
       - cost: 3800
         crate: CMUCrateVehiclePartAuxFlamer
@@ -381,7 +381,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: Vehicle Main Modules
+    - name: 载具主模块
       entries:
       - cost: 3800
         crate: CMUCrateVehiclePartTreads
@@ -416,7 +416,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: Vehicle Aux Modules
+    - name: 载具辅助模块
       entries:
       - cost: 5000
         crate: CMUCrateVehiclePartSupportSensor
@@ -467,7 +467,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: Avionics Parts
+    - name: 航电部件
       entries:
       - cost: 2000
         crate: CMUCrateVehiclePartBlackfootThrusters
@@ -490,7 +490,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: Weapons
+    - name: 武器
       entries:
       - cost: 800
         crate: RMCCrateSU6
@@ -528,7 +528,7 @@
         crate: CMUCrateMk86
         maxStock: 1
         stockReplenishDelay: 1200
-    - name: Ammo
+    - name: 弹药
       entries:
       - cost: 250
         crate: CMUCrateMagazineGAU19M
@@ -582,7 +582,7 @@
         crate: RMCCrateMagazineFlamerMixed
       - cost: 500
         crate: RMCCrateMagazineBGel
-    - name: Specialist Ammo
+    - name: 特种弹药
       entries:
       - cost: 700
         crate: CMUCrateEMBLRAP
@@ -627,7 +627,7 @@
       # CMP
       - cost: 450
         crate: AU14CrateBoxRSH9SL
-    - name: AP Ammo
+    - name: 穿甲弹
       entries:
       - cost: 1000
         crate: AU14CrateBoxMagazineRifleM54CMK1AP
@@ -635,7 +635,7 @@
         crate: RMCCrateBoxMagazineRifleM54CAP
       - cost: 850
         crate: RMCCrateBoxMagazineSMGM63AP
-    - name: Dropship Parts
+    - name: 空投舰零件
       entries:
       - cost: 100
         crate: RMCDropShipSpotlight
@@ -647,7 +647,7 @@
         crate: RMCDropshipAttachmentFuelEnhancer
       - cost: 850
         crate: RMCDropshipTargetingSystem
-    - name: Dropship Munitions
+    - name: 空投舰弹药
       entries:
       - cost: 900
         crate: CMUCrateBlackfootM866Ammo

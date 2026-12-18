@@ -2,8 +2,8 @@
 - type: entity
   parent: BaseMentalAction
   id: CMUActionToggleSelfGhost
-  name: Toggle Your Ghost
-  description: Toggle the visibility of your own ghost.
+  name: 切换你的幽灵
+  description: 切换你自己幽灵的可见性。
   components:
   - type: Action
     clientExclusive: true

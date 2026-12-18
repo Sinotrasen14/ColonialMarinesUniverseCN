@@ -1,1 +1,1 @@
-cmu-access-mohawk-ramp = Аппарель «Мохока»
+cmu-access-mohawk-ramp = “莫霍克”坡道

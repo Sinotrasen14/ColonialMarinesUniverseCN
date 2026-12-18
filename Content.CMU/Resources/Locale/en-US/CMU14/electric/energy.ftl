@@ -1,13 +1,13 @@
-ent-RUMCMachineGeothermalGenerator = geothermal generator
-    .desc = A boiler on a plate of heat-resistant alloy that makes power of the heat of the earth. Set it beside the lava of the black stone layer, and every piece of the lake within its reach gives it a share of the power, up to four.
-ent-RUMCMachineDieselGeneratorHeavy = heavy diesel generator
-    .desc = A big diesel engine on a frame, with a tank of its own. It gives four times the power of the small generator and burns only twice the fuel. Pour diesel into it from a canister (or pipe it in), join a high voltage cable.
-ent-RUMCMachineBatteryBank = battery bank
-    .desc = A big store of power for the high voltage line, many times the battery buffer. It takes in what the generators make beyond use and gives it back when they make less. Join it through a cable terminal, as a big SMES is.
+ent-RUMCMachineGeothermalGenerator = 地热发电机
+    .desc = 一块耐热合金板上的锅炉，利用地热发电。把它放在黑石层的熔岩旁，其范围内的每一片熔岩湖都会为它贡献一份电力，最多四份。
+ent-RUMCMachineDieselGeneratorHeavy = 重型柴油发电机
+    .desc = 框架上的大型柴油发动机，自带油箱。它的发电量是小型发电机的四倍，而燃料消耗仅为两倍。从油罐向其中倒入柴油（或通过管道输入），并接上高压电缆。
+ent-RUMCMachineBatteryBank = 电池组
+    .desc = 用于高压线路的大型储能装置，容量是电池缓冲器的许多倍。它吸收发电机超出使用量的电力，并在发电不足时回馈。像大型 SMES 一样通过电缆终端接入。
 
-au14-craft-recipe-buildgeothermalgenerator = Geothermal generator
-au14-craft-recipe-builddieselgeneratorheavy = Heavy diesel generator
-au14-craft-recipe-buildbatterybank = Battery bank
+au14-craft-recipe-buildgeothermalgenerator = 地热发电机
+au14-craft-recipe-builddieselgeneratorheavy = 重型柴油发电机
+au14-craft-recipe-buildbatterybank = 电池组
 
-au14-source-examine = { $count } pieces of the source are within its reach: it gives { $power } W.
-au14-source-examine-none = There is nothing within its reach to take power from.
+au14-source-examine = 其范围内有 { $count } 处能源：它提供 { $power } W。
+au14-source-examine-none = 其范围内没有可供取电的能源。

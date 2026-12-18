@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCCrateBase
   id: AU14CrateCivilianClothingRandom
-  name: surplus civilian clothing (x15)
-  description: Contains a random assortment of civilian clothing items, where did they come from?
+  name: 多余的平民服装（x15）
+  description: 内含随机搭配的平民服装，它们是从哪里来的？
   components:
   - type: EntityTableContainerFill
     containers:
@@ -102,8 +102,8 @@
 - type: entity
   parent: RMCCrateBase
   id: AU14CrateWorkTools
-  name: Crate of Work Tools
-  description: Contains several fire axes and pickaxes for heavy-duty work.
+  name: 工作工具箱
+  description: 内含数把消防斧和镐，用于重体力工作。
   components:
   - type: Sprite
     state: crate
@@ -117,8 +117,8 @@
 - type: entity
   id: CMUCrateLivestockWeYu
   parent: CrateLivestock
-  name: experiment subject crate
-  description: A crate containing an experiment subject.
+  name: 实验对象箱
+  description: 一个装有实验对象的箱子。
   components:
   - type: EntityTableContainerFill
     containers:

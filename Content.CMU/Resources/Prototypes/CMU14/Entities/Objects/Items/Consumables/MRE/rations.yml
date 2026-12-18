@@ -3,8 +3,8 @@
 - type: entity
   parent: CMMRE
   id: CMUMREFSR
-  name: FSR combat ration
-  description: First Strike Ration, produced by the same manufacturer that produces MREs for UA militaries, but oriented on civilian and private markets.
+  name: FSR 战斗口粮
+  description: 先击口粮，由为UA军队生产MRE的同一制造商生产，但面向民用和私人市场。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_fsr.rsi
@@ -100,12 +100,12 @@
 - type: entity
   parent: RMCBoxMREEmpty
   id: CMUBoxMREFSREmpty
-  name: box of FSRs (x12)
+  name: 一箱FSR（x12）
 
 - type: entity
   parent: CMUBoxMREFSREmpty
   id: CMUBoxMREFSR
-  name: box of FSRs (x12)
+  name: 一箱FSR（x12）
   suffix: Filled
   components:
   - type: CMItemSlots
@@ -114,12 +114,12 @@
 - type: entity
   parent: RMCBoxMREEmpty
   id: CMUBoxMREWeYaPMCEmpty
-  name: box of PMC CFRs (x12)
+  name: 一箱PMC CFR（x12）
 
 - type: entity
   parent: CMUBoxMREWeYaPMCEmpty
   id: CMUBoxMREWeYaPMC
-  name: box of PMC CFRs (x12)
+  name: 一箱PMC CFR（x12）
   suffix: Filled
   components:
   - type: CMItemSlots
@@ -129,7 +129,7 @@
 - type: entity
   parent: RMCCrateFoodMRE
   id: CMUCrateFoodMREFSR
-  name: FSR crate
+  name: FSR 板条箱
   components:
   - type: StorageFill
     contents:
@@ -139,7 +139,7 @@
 - type: entity
   parent: RMCCrateFoodMRE
   id: CMUCrateFoodMREWeYaPMC
-  name: PMC CFR crate
+  name: PMC CFR 板条箱
   components:
   - type: StorageFill
     contents:

@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCBaseMarineArmorLight
   id: AU14BaseArmor
-  name: Example
-  description: Standard Issue Armor used by many UA military organizations. Provides modest protection from bullet and melee attacks. It also has a shoulder-mounted directional flashlight for night time combat.
+  name: 示例
+  description: 许多UA军事组织使用的标准配发护甲。对子弹和近战攻击提供适度防护。它还配有一个肩挂式定向手电筒，用于夜间战斗。
   abstract: true
   components:
   - type: Sprite
@@ -91,8 +91,8 @@
 - type: entity
   parent: CMHandsBlackMarine
   id: AU14GlovesBase
-  name: insulated combat gloves
-  description: Standard issue tactical gloves with insulated fibers.
+  name: 隔热战斗手套
+  description: 采用隔热纤维的标准配发战术手套。
   abstract: true
   components:
   - type: Sprite

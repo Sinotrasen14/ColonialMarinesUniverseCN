@@ -1,31 +1,31 @@
-cmu-pool-title = Pool
-cmu-pool-rack-again = Rack again
-cmu-pool-remaining = Balls left: {$count}
-cmu-pool-power = Power
-cmu-pool-play = Play pool
+cmu-pool-title = 台球桌
+cmu-pool-rack-again = 重新摆球
+cmu-pool-remaining = 剩余球数：{$count}
+cmu-pool-power = 力度
+cmu-pool-play = 打台球
 
-ent-CMUPoolTable = pool table
-    .desc = A felt-lined table for playing pool.
+ent-CMUPoolTable = 台球桌
+    .desc = 一张铺有台呢、用于打台球的桌子。
 
-cmu-pool-need-stick = Hold a wooden pool stick in both hands to play.
-cmu-pool-stick-holder-empty = The pool stick holder is empty.
-cmu-pool-stick-holder-full = The pool stick holder is full.
+cmu-pool-need-stick = 双手握住一根木质台球杆才能打球。
+cmu-pool-stick-holder-empty = 台球杆架是空的。
+cmu-pool-stick-holder-full = 台球杆架已满。
 
-ent-CMUPoolStick = wooden pool stick
-    .desc = A slim wooden pool stick with a wrapped green grip and a chalked tip.
+ent-CMUPoolStick = 木质台球杆
+    .desc = 一根细长的木质台球杆，握把处缠有绿色包带，杆头涂有巧粉。
 
-ent-CMUPoolStickHolder = pool stick holder
-    .desc = A wooden holder with room for six pool sticks.
+ent-CMUPoolStickHolder = 台球杆架
+    .desc = 一个木质杆架，可容纳六根台球杆。
 
 ent-CMUPoolStickHolderStocked = { ent-CMUPoolStickHolder }
     .desc = { ent-CMUPoolStickHolder.desc }
-    .suffix = Stocked
+    .suffix = 已装填
 
-ent-CMUPoolStickBroken = broken pool stick
-    .desc = The wrapped handle of a snapped pool stick, with a short splintered shaft.
+ent-CMUPoolStickBroken = 断裂的台球杆
+    .desc = 一根折断台球杆的缠带握把，连着一小截劈裂的杆身。
 
-ent-CMUPoolTableParts = pool table parts
-    .desc = A felt playing surface, rails, and legs for assembling one pool table.
+ent-CMUPoolTableParts = 台球桌部件
+    .desc = 用于组装一张台球桌的台呢台面、库边和桌腿。
 cmu-pool-table-parts = { ent-CMUPoolTableParts }
 
-cmu-pool-table-placement-blocked = The pool table needs three clear, sturdy floor tiles.
+cmu-pool-table-placement-blocked = 台球桌需要三块空旷且坚固的地板格。

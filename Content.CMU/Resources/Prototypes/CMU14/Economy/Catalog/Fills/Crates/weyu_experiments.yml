@@ -1,8 +1,8 @@
 - type: entity
   id: AU14CrateSecureWeYuXenoEggs
   parent: RMCCrateSecureWeYa
-  name: secure We-Yu crate
-  description: A secure crate with We-Yu insignia on it.
+  name: 安全的We-Yu板条箱
+  description: 一个带有We-Yu标志的安全板条箱。
   suffix: AU14, Xeno Eggs
   components:
   - type: StorageFill
@@ -16,7 +16,7 @@
 
 - type: entity
   parent: RMCVial
-  name: Royal Plasma Vial
+  name: 皇家等离子瓶
   id: CMURoyalPlasmaVial
   categories: [ HideSpawnMenu ]
   components:
@@ -30,8 +30,8 @@
 - type: entity
   id: CMUCrateSecureCipheringExperiment
   parent: RMCCrateSecureWeYa
-  name: secure Weyland-Yutani crate
-  description: A secure Weyland-Yutani crate. You don't know what is in it, but there is a rather large "CLASSIFIED" label and a plethora of warning semiotics.
+  name: 安全的Weyland-Yutani板条箱
+  description: 一个安全的Weyland-Yutani板条箱。你不知道里面装了什么，但上面有一个相当大的“机密”标签和大量警告符号。
   suffix: CM14, Xeno Eggs
   components:
   - type: StorageFill
@@ -44,8 +44,8 @@
 - type: entity  
   parent: Hypospray  
   id: AU14WeYuBloodburstingHypospray  
-  name: Experiment Hypospray  
-  description: A Weyland-Yutani pattern hypospray loaded with a swirling black mass. The dose looks fixed.  
+  name: 实验用高压注射器  
+  description: 一个Weyland-Yutani样式的高压注射器，装有一团旋转的黑色物质。剂量看起来是固定的。  
   components:  
   - type: Solution
     solution:
@@ -61,8 +61,8 @@
 - type: entity  
   id: AU14CrateSecureWeYuBloodbursting  
   parent: RMCCrateSecureWeYa  
-  name: secure Weyland-Yutani crate  
-  description: A secure Weyland-Yutani crate marked "CLASSIFIED" with biohazard semiotics. Seems to be stressing the importance of gas masks and PPE.
+  name: 安全的Weyland-Yutani板条箱  
+  description: 一个标有“机密”并带有生物危害符号的安全Weyland-Yutani板条箱。似乎在强调防毒面具和PPE的重要性。
   suffix: CM14, Bloodbursting Injectors  
   components:  
   - type: StorageFill  
@@ -73,7 +73,7 @@
 - type: entity
   id: AU14CrateSecureWeYuDrugs
   parent: AU14CrateSecureWeYuXenoEggs
-  name: secure We-Yu crate
+  name: 安全的We-Yu板条箱
   suffix: AU14, MindBreaker, Speed Demon
   components:
   - type: StorageFill
@@ -108,7 +108,7 @@
 - type: entity
   id: AU14CrateSecureWeYuClottedSyringes
   parent: AU14CrateSecureWeYuXenoEggs
-  name: secure We-Yu crate
+  name: 安全的We-Yu板条箱
   suffix: AU14, Clotted Syringes
   components:
   - type: StorageFill
@@ -121,8 +121,8 @@
 - type: entity
   id: CMUCrateSecureWYRandomExp
   parent: RMCCrateSecureWeYa
-  name: Weyland-Yutani Experiment Crate
-  description: A secure Weyland-Yutani crate, you do not know what is in it. There is a big "EXPERIMENTAL" label on it.
+  name: Weyland-Yutani实验板条箱
+  description: 一个安全的Weyland-Yutani板条箱，你不知道里面装了什么。上面有一个大大的“EXPERIMENTAL”标签。
   suffix: CM14, Random
   components:
   - type: EntityTableContainerFill
@@ -180,7 +180,7 @@
 - type: entity
   id: AU14CrateSecureWeYuCounteragent
   parent: AU14CrateSecureWeYuXenoEggs
-  name: secure We-Yu crate
+  name: 安全的We-Yu板条箱
   suffix: AU14, Counteragent
   components:
   - type: StorageFill

@@ -85,8 +85,8 @@
 
 - type: construction
   id: AU14BarricadeMetalRecipe
-  name: metal barricade
-  description: A military-grade metal barricade.
+  name: 金属路障
+  description: 军用级金属路障。
   graph: AU14BarricadeMetalGraph
   startNode: start
   targetNode: built
@@ -179,8 +179,8 @@
 
 - type: construction
   id: AU14BarricadeMetalDoorRecipe
-  name: folding metal barricade
-  description: A barricade that can be folded or opened to allow marines through.
+  name: 折叠金属路障
+  description: 可折叠或打开以允许海军陆战队员通过的路障。
   graph: AU14BarricadeMetalDoorGraph
   startNode: start
   targetNode: built
@@ -273,8 +273,8 @@
 
 - type: construction
   id: AU14BarricadePlasteelRecipe
-  name: plasteel barricade
-  description: A military-grade hardened plasteel barricade.
+  name: 塑钢路障
+  description: 军用级硬化塑钢路障。
   graph: AU14BarricadePlasteelGraph
   startNode: start
   targetNode: built
@@ -367,8 +367,8 @@
 
 - type: construction
   id: AU14BarricadePlasteelDoorRecipe
-  name: folding plasteel barricade
-  description: A barricade that can be folded or opened to allow marines through. Made from hardened plasteel.
+  name: 折叠塑钢路障
+  description: 可折叠或打开以允许海军陆战队员通过的路障。由硬化塑钢制成。
   graph: AU14BarricadePlasteelDoorGraph
   startNode: start
   targetNode: built
@@ -461,8 +461,8 @@
 
 - type: construction
   id: AU14BarricadeWoodRecipe
-  name: wooden barricade
-  description: A makeshift wooden barricade.
+  name: 木质路障
+  description: 简易木质路障。
   graph: AU14BarricadeWoodGraph
   startNode: start
   targetNode: built
@@ -480,8 +480,8 @@
 # Metal in hand could always build one, the construction menu just never listed it.
 - type: construction
   id: AU14BarricadeHandrailRecipe
-  name: handrail
-  description: A short metal railing. Easy to vault over.
+  name: 扶手
+  description: 一段短金属栏杆。很容易翻越。
   graph: BarricadeHandrailGraph
   startNode: start
   targetNode: nodeHandrail

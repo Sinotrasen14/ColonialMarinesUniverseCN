@@ -3,8 +3,8 @@
 - type: entity
   parent: RMCJumpsuitCivilianSecurity
   id: CMUJumpsuitSeegsonSecurity
-  name: "Seegson Security Uniform"
-  description: "An armored uniform worn by Seegson corporate security members."
+  name: "西格森安保制服"
+  description: "西格森公司安保人员穿着的装甲制服。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Seegson/CMUJumpsuitSeegsonSecurity.rsi
@@ -14,8 +14,8 @@
 - type: entity
   parent: RMCArmorVestCivilian
   id: CMUArmorSeegsonSecurity
-  name: "Seegson Security Armor"
-  description: "An old Seegson security armored vest that protects against some damage."
+  name: "西格森安保护甲"
+  description: "一件旧的西格森安保装甲背心，可抵御部分伤害。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Seegson/CMUArmorSeegsonSecurity.rsi
@@ -23,8 +23,8 @@
 - type: entity
   parent: ArmorHelmetPMCCorporate
   id: CMUHelmetSeegsonSecurity
-  name: "Seegson Security Helmet"
-  description: "A basic skull-helm worn by Seegson corporate security assets."
+  name: "西格森安保头盔"
+  description: "西格森公司安保资产佩戴的基础款骷髅头盔。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Seegson/CMUHelmetSeegsonSecurity.rsi
@@ -34,8 +34,8 @@
 - type: entity
   parent: RMCPatchBase
   id: CMUPatchSeegson
-  name: "Seegson Corporation Patch"
-  description: "An old corporate patch bearing the logo of Seegson Corporation, once known for its cheap, unreliable technology. Wearing it implies loyalty to profit over people."
+  name: "西格森公司徽章"
+  description: "一枚旧的公司徽章，上面印有西格森公司的标志，该公司曾以其廉价、不可靠的技术而闻名。佩戴它意味着忠于利润而非人民。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Seegson/CMUPatchSeegson.rsi

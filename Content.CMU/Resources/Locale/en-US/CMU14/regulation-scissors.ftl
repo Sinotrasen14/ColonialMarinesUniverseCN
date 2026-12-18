@@ -1,1 +1,1 @@
-cmu-regulation-scissors-not-regulation = These scissors only do regulation haircuts.
+cmu-regulation-scissors-not-regulation = 这把剪刀只做规整发型。

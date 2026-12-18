@@ -129,8 +129,8 @@
 - type: entity
   parent: AU14BaseArmorLight
   id: CMUProdigyArmorVest
-  name: Prodigy tactical armor vest
-  description: Standard-issue Prodigy Security Forces ballistic armor vest, offering light protection and modular attachment points.
+  name: Prodigy 战术护甲背心
+  description: Prodigy 安保部队标准配发防弹护甲背心，提供轻型防护和模块化挂载点。
   components:
   - type: SmartGunArmor
   - type: ClothingSpeedModifier
@@ -147,8 +147,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingArmorVest, RMCBaseArmor]
   id: CMUProdigyArmorPointman
-  name: Prodigy pointman armor
-  description: Heavy reinforced ballistic armor designed for Prodigy Corporation pointmen leading breaching operations.
+  name: Prodigy 尖兵护甲
+  description: 专为 Prodigy 公司率领破门行动的尖兵设计的重型强化防弹护甲。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/WS stuff/pointmanarmorvest.rsi
@@ -167,8 +167,8 @@
 - type: entity
   parent: AU14BaseArmor
   id: CMUProdigyArmorGhillie
-  name: Prodigy ghillie armor
-  description: A lightweight ghillie camouflage suit used by Prodigy Corporation snipers and recon specialists.
+  name: Prodigy 吉利服护甲
+  description: Prodigy 公司狙击手和侦察专家使用的轻型吉利伪装服。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/WS stuff/ghillie/jungle/ghilliearmor.rsi
@@ -195,8 +195,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyCoatCO
-  name: Prodigy commanding officer greatcoat
-  description: A distinguished greatcoat worn by Prodigy Corporation Commanding Officers.
+  name: Prodigy 指挥官大衣
+  description: Prodigy 公司指挥官穿着的考究大衣。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/officers/CO/fancycoat.rsi
@@ -206,8 +206,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyBomberJacket
-  name: Prodigy bomber jacket
-  description: A warm, rugged bomber jacket issued to Prodigy Corporation personnel.
+  name: Prodigy 飞行员夹克
+  description: 配发给 Prodigy 公司人员的保暖耐用飞行员夹克。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/general outerclothing/prodigybomberjacket.rsi
@@ -217,8 +217,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyExternalWebbing
-  name: Prodigy external webbing rig
-  description: An exterior chest webbing rig issued by Prodigy Corporation, with pouches for magazines and gear.
+  name: Prodigy 外挂织带装备
+  description: 由 Prodigy 公司配发的外部胸挂织带装备，带有用于放置弹匣和装备的袋子。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/general outerclothing/prodigyexternalwebbing.rsi
@@ -240,8 +240,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyOuterShirt
-  name: Prodigy field overshirt
-  description: A durable field overshirt worn by Prodigy Corporation personnel.
+  name: Prodigy 野战外衫
+  description: 一件由 Prodigy 公司人员穿着的耐用野战外衫。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/general outerclothing/prodigyshirt.rsi
@@ -251,8 +251,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyUtilityVest
-  name: Prodigy utility vest
-  description: A lightweight utility vest with extra pockets for Prodigy Corporation personnel.
+  name: Prodigy 多功能背心
+  description: 一件带有额外口袋的轻便多功能背心，供 Prodigy 公司人员使用。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/general outerclothing/prodigyvest.rsi
@@ -266,8 +266,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyEngineerJacket
-  name: Prodigy engineer jacket
-  description: A reinforced work jacket issued to Prodigy Corporation engineering personnel.
+  name: Prodigy 工程师夹克
+  description: 一件配发给 Prodigy 公司工程人员的加固工作夹克。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/outerclothing/prodigyengineerjacket.rsi
@@ -277,8 +277,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyEngineerVest
-  name: Prodigy engineer hazard vest
-  description: A high-visibility hazard vest worn by Prodigy Corporation engineering personnel.
+  name: Prodigy 工程师防护背心
+  description: 一件由 Prodigy 公司工程人员穿着的高可视度防护背心。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/outerclothing/prodigyengineervest.rsi
@@ -288,8 +288,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyLabApron
-  name: Prodigy lab apron
-  description: A protective apron worn by Prodigy Corporation medical and research staff.
+  name: Prodigy 实验室围裙
+  description: 一件由 Prodigy 公司医疗和研究人员穿着的防护围裙。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/outerclothing/prodigylabapron.rsi
@@ -299,8 +299,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyMedicalJacket
-  name: Prodigy medical jacket
-  description: A sterile field jacket issued to Prodigy Corporation medical personnel.
+  name: Prodigy 医疗夹克
+  description: 一件配发给 Prodigy 公司医务人员的无菌现场夹克。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/outerclothing/prodigymedicaljacket.rsi
@@ -310,8 +310,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyMedicalVest
-  name: Prodigy medical vest
-  description: A high-visibility medical vest worn by Prodigy Corporation medical personnel.
+  name: Prodigy 医疗背心
+  description: 一件由 Prodigy 公司医务人员穿着的高可视度医疗背心。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/outerclothing/prodigymedicalvest.rsi
@@ -321,8 +321,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUProdigyScientistCoat
-  name: Prodigy scientist lab coat
-  description: A crisp lab coat worn by Prodigy Corporation scientists and researchers.
+  name: Prodigy 科学家实验室外套
+  description: 一件由 Prodigy 公司科学家和研究人员穿着的整洁实验室外套。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/outerclothing/prodigyscientist.rsi

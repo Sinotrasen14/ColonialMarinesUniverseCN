@@ -5,8 +5,8 @@
 - type: entity
   parent: RMCHelmetGarbNightVisionPVE
   id: CMUHelmetGarbNightVisionM1A1
-  name: M1A1 multi-spectrum visor
-  description: A refurbished M1 visor with working night optics bolted back in. Clip it into a helmet and pull it down to see in the dark, but its green glow gives you away, a lit flare nearby will white it out, and the shoddy wiring tends to cut out. Keep a screwdriver handy.
+  name: M1A1 多光谱护目镜
+  description: 一副翻新的 M1 护目镜，重新装上了可用的夜视光学元件。将其卡入头盔并拉下即可在黑暗中视物，但它的绿光会暴露你的位置，附近点燃的信号弹会使其一片惨白，而且劣质的线路容易断连。随身带把螺丝刀。
   components:
   - type: CMUHelmetGarbNightVision
   - type: NightVisionItem
@@ -29,7 +29,7 @@
 # The glow that rides on the wearer while the goggles are working.
 - type: entity
   id: CMUNightVisionGlow
-  name: night vision glow
+  name: 夜视绿光
   categories: [ HideSpawnMenu ]
   components:
   - type: PointLight

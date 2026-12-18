@@ -5,8 +5,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: RUMCHeadsetUnitUPP
-  name: UPP unit headset
-  description: A headset of the units that the UPP ambassador has called in.
+  name: UPP单位耳机
+  description: UPP大使召集的单位所使用的耳机。
   suffix: RUMC, UPP
   components:
   - type: RMCHeadset
@@ -16,8 +16,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: RUMCHeadsetUnitTWE
-  name: TWE unit headset
-  description: A headset of the units that the TWE ambassador has called in.
+  name: TWE单位耳机
+  description: TWE大使召集的单位所使用的耳机。
   suffix: RUMC, TWE
   components:
   - type: RMCHeadset
@@ -27,8 +27,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: RUMCHeadsetUnitUA
-  name: UA unit headset
-  description: A headset of the units that the UA ambassador has called in.
+  name: UA单位耳机
+  description: UA大使召集的单位所使用的耳机。
   suffix: RUMC, UA
   components:
   - type: RMCHeadset
@@ -38,8 +38,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: RUMCHeadsetUnitICSC
-  name: ICSC unit headset
-  description: A headset of the units that the ICSC ambassador has called in.
+  name: ICSC单位耳机
+  description: ICSC大使召集的单位所使用的耳机。
   suffix: RUMC, ICSC
   components:
   - type: RMCHeadset
@@ -79,7 +79,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardUPPMercLeader
-  name: unit ID card
+  name: 单位身份证
   components:
   - type: PresetIdCard
     job: RUMCJobUPPMercLeader
@@ -90,7 +90,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobUPPMercLeader
-  name: Nameless mercenary
+  name: 无名佣兵
   suffix: RUMC, UPP
   components:
   - type: NpcFactionMember
@@ -162,7 +162,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardUPPMerc
-  name: unit ID card
+  name: 单位身份卡
   components:
   - type: PresetIdCard
     job: RUMCJobUPPMerc
@@ -173,7 +173,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobUPPMerc
-  name: Nameless mercenary
+  name: 无名雇佣兵
   suffix: RUMC, UPP
   components:
   - type: NpcFactionMember
@@ -243,7 +243,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardTWEMercLeader
-  name: unit ID card
+  name: 单位身份卡
   components:
   - type: PresetIdCard
     job: RUMCJobTWEMercLeader
@@ -254,7 +254,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobTWEMercLeader
-  name: Nameless mercenary
+  name: 无名雇佣兵
   suffix: RUMC, TWE
   components:
   - type: NpcFactionMember
@@ -326,7 +326,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardTWEMerc
-  name: unit ID card
+  name: 单位身份卡
   components:
   - type: PresetIdCard
     job: RUMCJobTWEMerc
@@ -337,7 +337,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobTWEMerc
-  name: Nameless mercenary
+  name: 无名雇佣兵
   suffix: RUMC, TWE
   components:
   - type: NpcFactionMember
@@ -407,7 +407,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardUAMercLeader
-  name: unit ID card
+  name: 单位身份卡
   components:
   - type: PresetIdCard
     job: RUMCJobUAMercLeader
@@ -418,7 +418,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobUAMercLeader
-  name: Nameless mercenary
+  name: 无名雇佣兵
   suffix: RUMC, UA
   components:
   - type: NpcFactionMember
@@ -490,7 +490,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardUAMerc
-  name: unit ID card
+  name: 单位身份卡
   components:
   - type: PresetIdCard
     job: RUMCJobUAMerc
@@ -501,7 +501,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobUAMerc
-  name: Nameless mercenary
+  name: 无名雇佣兵
   suffix: RUMC, UA
   components:
   - type: NpcFactionMember
@@ -571,7 +571,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardICSCMercLeader
-  name: unit ID card
+  name: 单位身份证
   components:
   - type: PresetIdCard
     job: RUMCJobICSCMercLeader
@@ -582,7 +582,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobICSCMercLeader
-  name: Nameless mercenary
+  name: 无名雇佣兵
   suffix: RUMC, ICSC
   components:
   - type: NpcFactionMember
@@ -654,7 +654,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardICSCMerc
-  name: unit ID card
+  name: 单位身份证
   components:
   - type: PresetIdCard
     job: RUMCJobICSCMerc
@@ -665,7 +665,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobICSCMerc
-  name: Nameless mercenary
+  name: 无名雇佣兵
   suffix: RUMC, ICSC
   components:
   - type: NpcFactionMember
@@ -743,7 +743,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardUPPMedic
-  name: medic ID card
+  name: 医疗兵身份证
   components:
   - type: PresetIdCard
     job: RUMCJobUPPMedic
@@ -754,7 +754,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobUPPMedic
-  name: Medic
+  name: 医疗兵
   suffix: RUMC, UPP
   components:
   - type: NpcFactionMember
@@ -841,7 +841,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardUPPEngineer
-  name: engineer ID card
+  name: 工程师身份证
   components:
   - type: PresetIdCard
     job: RUMCJobUPPEngineer
@@ -852,7 +852,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobUPPEngineer
-  name: Engineer
+  name: 工程师
   suffix: RUMC, UPP
   components:
   - type: NpcFactionMember
@@ -930,7 +930,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardTWEMedic
-  name: medic ID card
+  name: 医疗兵身份证
   components:
   - type: PresetIdCard
     job: RUMCJobTWEMedic
@@ -941,7 +941,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobTWEMedic
-  name: Medic
+  name: 医疗兵
   suffix: RUMC, TWE
   components:
   - type: NpcFactionMember
@@ -1019,7 +1019,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardTWEEngineer
-  name: engineer ID card
+  name: 工程师身份证
   components:
   - type: PresetIdCard
     job: RUMCJobTWEEngineer
@@ -1030,7 +1030,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobTWEEngineer
-  name: Engineer
+  name: 工程师
   suffix: RUMC, TWE
   components:
   - type: NpcFactionMember
@@ -1107,7 +1107,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardUAMedic
-  name: medic ID card
+  name: 医疗兵身份证
   components:
   - type: PresetIdCard
     job: RUMCJobUAMedic
@@ -1118,7 +1118,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobUAMedic
-  name: Medic
+  name: 医疗兵
   suffix: RUMC, UA
   components:
   - type: NpcFactionMember
@@ -1195,7 +1195,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: RUMCIDCardUAEngineer
-  name: engineer ID card
+  name: 工程师身份证
   components:
   - type: PresetIdCard
     job: RUMCJobUAEngineer
@@ -1206,7 +1206,7 @@
 - type: entity
   parent: CMUBaseMobSpeciesFreelancers
   id: RUMCJobUAEngineer
-  name: Engineer
+  name: 工程师
   suffix: RUMC, UA
   components:
   - type: NpcFactionMember

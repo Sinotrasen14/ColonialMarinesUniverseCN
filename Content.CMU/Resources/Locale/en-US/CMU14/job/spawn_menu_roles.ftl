@@ -101,4 +101,4 @@ cmu-job-description-bosenmori-colonist = 你是Bosenmori Basho的殖民者。你
 cmu-job-rules-bosenmori-colonist = 你是平民。除非被挑衅，否则你对所有阵营保持中立。你知道存在威胁，但不了解其运作方式或行动模式。
 cmu-job-name-team-leader = 队长
 cmu-job-name-combat-medic = 战斗医疗兵
-cmu-spawn-role-auxiliary-staff-opfor = Auxiliary Staff (OPFOR)
+cmu-spawn-role-auxiliary-staff-opfor = 辅助人员（OPFOR）

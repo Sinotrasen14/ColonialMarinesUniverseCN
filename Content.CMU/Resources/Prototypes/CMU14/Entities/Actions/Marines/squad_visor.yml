@@ -1,8 +1,8 @@
 - type: entity
   parent: ActionMarineBase
   id: CMUActionSquadVisorIFF
-  name: Toggle Optic IFF
-  description: Toggles your squad optic's IFF. While it's on, your gun won't fire with a friendly in the line of fire, but it's a little less accurate and loses damage over range a little faster.
+  name: 切换光学敌我识别
+  description: 切换你小队光学瞄具的敌我识别。开启时，若射线上有友军，你的枪不会开火，但精准度会略微降低，且伤害随距离衰减得稍快一些。
   components:
   - type: Action
     checkCanInteract: false
@@ -21,8 +21,8 @@
 - type: entity
   parent: ActionMarineBase
   id: CMUActionSquadVisorGrenadeWarnings
-  name: Toggle Grenade Warnings
-  description: Toggles your squad optic marking friendly primed smart grenades.
+  name: 切换手雷警告
+  description: 切换你小队光学瞄具标记友军已激活的智能手雷。
   components:
   - type: Action
     checkCanInteract: false
@@ -41,8 +41,8 @@
 - type: entity
   parent: ActionMarineBase
   id: CMUActionSquadVisorMotionLink
-  name: Toggle Squad Motion Tracker Link
-  description: Toggles your squad optic showing what your squadmates' motion trackers pick up.
+  name: 切换小队运动追踪器链接
+  description: 切换你小队光学瞄具显示队友运动追踪器探测到的目标。
   components:
   - type: Action
     checkCanInteract: false
@@ -61,8 +61,8 @@
 - type: entity
   parent: ActionMarineBase
   id: CMUActionSquadVisorAmmoHud
-  name: Toggle Ammo HUD
-  description: Toggles your squad optic showing your held gun's ammo count under your status alerts.
+  name: 切换弹药 HUD
+  description: 切换你小队光学瞄具在你的状态警报下方显示所持枪械的弹药数。
   components:
   - type: Action
     checkCanInteract: false

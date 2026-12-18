@@ -74,9 +74,9 @@
 - type: entity
   parent: CMBeltMedical
   id: CMUBeltMedicalLACN
-  name: LACN medical storage rig
+  name: LACN医疗储物挂具
   suffix: CM14
-  description: The LACN medical storage rig is the standard load-bearing equipment for many LACN corpsmen. It consists of a modular belt with various clips. This version is a less common configuration, designed to transport medical supplies. \nRight click its sprite and click \"toggle belt mode\" to take pills out of bottles by simply clicking them.
+  description: LACN医疗储物挂具是许多LACN医护兵的标准负重装备。它由一条带有各种卡扣的模块化腰带组成。此版本是一种较少见的配置，专为运送医疗用品而设计。\n右键点击其图标并点击“切换腰带模式”，即可通过直接点击药瓶来取出药片。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNmedbelt.rsi
@@ -244,8 +244,8 @@
 - type: entity
   parent: AU14BeltUtilityCombatFilled
   id: CMULACNBeltUtilityCombatFilled
-  name: LACN utility tools rig
-  description: An LACN load-bearing belt fitted with clips and pouches for engineering tools, along with a holster for a sidearm. Due to the bulk of the sidearm, it is unable to hold as many tools as the toolbelt rig.
+  name: LACN实用工具挂具
+  description: 一条配有卡扣和工具袋的LACN负重腰带，用于装载工程工具，并附带一个副武器枪套。由于副武器体积较大，它所能容纳的工具数量不如工具腰带挂具。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNutilitybelt.rsi
@@ -268,8 +268,8 @@
 - type: entity
   parent: RMCBeltConstruction
   id: CMULACNBeltConstruction
-  name: LACN construction rig
-  description: An LACN load-bearing belt used to carry materials and other supplies. This version sacrifices storage space for specialized material loading clips.
+  name: LACN建筑挂具
+  description: 一条用于携带材料和其他物资的LACN负重腰带。此版本牺牲了存储空间，以换取专用的材料装载卡扣。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNutilitybelt.rsi

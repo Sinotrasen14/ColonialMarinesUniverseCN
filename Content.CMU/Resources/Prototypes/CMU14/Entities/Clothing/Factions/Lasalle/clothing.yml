@@ -3,8 +3,8 @@
 - type: entity
   parent: RMCJumpsuitCivilian
   id: CMUJumpsuitLasalle
-  name: "Lasalle Bionational Uniform"
-  description: "A heavy-duty uniform commonly worn by Lasalle Bionational workers & civilians."
+  name: "拉萨尔生物国家制服"
+  description: "一种重型制服，拉萨尔生物国家的工人和平民常穿。"
   components:
   - type: Foldable
     isLocked: true # CM13 has no jacket, rolled-sleeve or open-coat sprites for this
@@ -16,8 +16,8 @@
 - type: entity
   parent: RMCJumpsuitCivilian
   id: CMUJumpsuitLasalleDrysuit
-  name: "Lasalle Bionational Uniform"
-  description: "A heavy-duty uniform commonly worn by Lasalle Bionational workers & civilians."
+  name: "拉萨尔生物国家制服"
+  description: "一种重型制服，拉萨尔生物国家的工人和平民常穿。"
   suffix: "Drysuit"
   components:
   - type: Foldable
@@ -30,8 +30,8 @@
 - type: entity
   parent: RMCJumpsuitCivilian
   id: CMUJumpsuitLasalleGrey
-  name: "Lasalle Bionational Uniform"
-  description: "A heavy-duty uniform commonly worn by Lasalle Bionational workers & civilians."
+  name: "拉萨尔生物国家制服"
+  description: "一种重型制服，拉萨尔生物国家的工人和平民常穿。"
   suffix: "Grey"
   components:
   - type: Foldable
@@ -44,8 +44,8 @@
 - type: entity
   parent: RMCJumpsuitCivilian
   id: CMUJumpsuitLasalleGreyDrysuit
-  name: "Lasalle Bionational Uniform"
-  description: "A heavy-duty uniform commonly worn by Lasalle Bionational workers & civilians."
+  name: "拉萨尔生物国家制服"
+  description: "一种重型制服，拉萨尔生物国家的工人和平民常穿。"
   suffix: "Grey, Drysuit"
   components:
   - type: Foldable
@@ -58,8 +58,8 @@
 - type: entity
   parent: RMCJumpsuitCivilian
   id: CMUJumpsuitLasalleYellow
-  name: "Lasalle Bionational Uniform"
-  description: "A heavy-duty uniform commonly worn by Lasalle Bionational workers & civilians."
+  name: "拉萨尔生物国家制服"
+  description: "一种重型制服，拉萨尔生物国家的工人和平民常穿。"
   suffix: "Yellow"
   components:
   - type: Foldable
@@ -72,8 +72,8 @@
 - type: entity
   parent: RMCJumpsuitCivilian
   id: CMUJumpsuitLasalleYellowDrysuit
-  name: "Lasalle Bionational Uniform"
-  description: "A heavy-duty uniform commonly worn by Lasalle Bionational workers & civilians."
+  name: "拉萨尔生物国家制服"
+  description: "拉萨尔生物国家工人与平民常穿的重型制服。"
   suffix: "Yellow, Drysuit"
   components:
   - type: Foldable
@@ -86,8 +86,8 @@
 - type: entity
   parent: RMCJumpsuitVeteranPMCNoWebbing
   id: CMUJumpsuitHIG
-  name: "HIG Combat Jumpsuit"
-  description: "A fitted black combat jumpsuit designed for Lasalle Bionational - Hazard Intervention Group operators. It bears the insignia of Lasalle Bionational."
+  name: "HIG战斗连体服"
+  description: "专为拉萨尔生物国家-危害干预组成员设计的修身黑色战斗连体服。上面带有拉萨尔生物国家的徽章。"
   components:
   - type: RMCClothingFoldable
     types: [] # CM13 has no jacket or rolled-sleeve sprites for this
@@ -102,8 +102,8 @@
 - type: entity
   parent: RMCJumpsuitVeteranPMCNoWebbing
   id: CMUJumpsuitLasalleSecurity
-  name: "Lasalle Bionational Corporate Security Uniform"
-  description: "An armored uniform worn by Lasalle Bionational corporate security members."
+  name: "拉萨尔生物国家企业安保制服"
+  description: "拉萨尔生物国家企业安保成员穿的装甲制服。"
   components:
   - type: RMCClothingFoldable
     types: [] # CM13 has no jacket or rolled-sleeve sprites for this
@@ -113,8 +113,8 @@
 - type: entity
   parent: RMCJumpsuitCivilianScientist
   id: CMUJumpsuitLasalleScientist
-  name: "Research Duty Uniform"
-  description: "A sterile sleeveless research uniform, commonly issued to research and scientific personnel operating in corporate laboratory facilities."
+  name: "科研勤务制服"
+  description: "无菌无袖科研制服，通常发放给在企业实验室设施中工作的科研与科学人员。"
   components:
   - type: Foldable
     isLocked: true # CM13 has no jacket, rolled-sleeve or open-coat sprites for this
@@ -126,8 +126,8 @@
 - type: entity
   parent: RMCJumpsuitCivilianScientist
   id: CMUJumpsuitLasalleScientistBlue
-  name: "Research Duty Uniform"
-  description: "A sterile sleeveless research uniform, commonly issued to research and scientific personnel operating in corporate laboratory facilities."
+  name: "科研勤务制服"
+  description: "无菌无袖科研制服，通常发放给在企业实验室设施中工作的科研与科学人员。"
   suffix: "Blue"
   components:
   - type: Foldable
@@ -140,8 +140,8 @@
 - type: entity
   parent: RMCJumpsuitCivilianScientist
   id: CMUJumpsuitLasalleScientistGreen
-  name: "Research Duty Uniform"
-  description: "A sterile sleeveless research uniform, commonly issued to research and scientific personnel operating in corporate laboratory facilities."
+  name: "科研勤务制服"
+  description: "一种无菌无袖科研制服，通常配发给在企业实验室设施中工作的科研与科学人员。"
   suffix: "Green"
   components:
   - type: Foldable
@@ -154,8 +154,8 @@
 - type: entity
   parent: RMCJumpsuitCivilianScientist
   id: CMUJumpsuitLasalleScientistPurple
-  name: "Research Duty Uniform"
-  description: "A sterile sleeveless research uniform, commonly issued to research and scientific personnel operating in corporate laboratory facilities."
+  name: "科研勤务制服"
+  description: "一种无菌无袖科研制服，通常配发给在企业实验室设施中工作的科研与科学人员。"
   suffix: "Purple"
   components:
   - type: Foldable
@@ -168,8 +168,8 @@
 - type: entity
   parent: RMCSuitBioGeneral
   id: CMUSuitBioLasalle
-  name: "LBN-4 Containment Suit"
-  description: "A sealed hazard-response suit manufactured for Lasalle Bionational personnel operating in hazardous environments. It has lightweight armor plating."
+  name: "LBN-4 防护服"
+  description: "一款为在危险环境中作业的 Lasalle Bionational 人员制造的密封危害响应服。配有轻型装甲板。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUSuitBioLasalle.rsi
@@ -212,8 +212,8 @@
 - type: entity
   parent: RMCLabcoat
   id: CMULabcoatLasalle
-  name: "Sealed Research Coat"
-  description: "A high-quality lab coat worn by Lasalle Bionational science personnel. Constructed from durable synthetic materials for work in hazardous research environments."
+  name: "密封科研外套"
+  description: "一件由 Lasalle Bionational 科学人员穿着的高品质实验服。采用耐用合成材料制成，适用于危险科研环境中的工作。"
   components:
   - type: Foldable
     isLocked: true # CM13 has no jacket, rolled-sleeve or open-coat sprites for this
@@ -225,8 +225,8 @@
 - type: entity
   parent: RMCLabcoat
   id: CMULabcoatLasalleBlue
-  name: "Sealed Research Coat"
-  description: "A high-quality lab coat worn by Lasalle Bionational science personnel. Constructed from durable synthetic materials for work in hazardous research environments."
+  name: "密封科研外套"
+  description: "一件由 Lasalle Bionational 科学人员穿着的高品质实验服。采用耐用合成材料制成，适用于危险科研环境中的工作。"
   suffix: "Blue"
   components:
   - type: Foldable
@@ -239,8 +239,8 @@
 - type: entity
   parent: RMCLabcoat
   id: CMULabcoatLasalleGreen
-  name: "Sealed Research Coat"
-  description: "A high-quality lab coat worn by Lasalle Bionational science personnel. Constructed from durable synthetic materials for work in hazardous research environments."
+  name: "密封研究外套"
+  description: "一件由拉萨尔生物国家公司科研人员穿着的高品质实验服。采用耐用合成材料制成，适用于危险研究环境中的工作。"
   suffix: "Green"
   components:
   - type: Foldable
@@ -253,8 +253,8 @@
 - type: entity
   parent: RMCLabcoat
   id: CMULabcoatLasallePurple
-  name: "Sealed Research Coat"
-  description: "A high-quality lab coat worn by Lasalle Bionational science personnel. Constructed from durable synthetic materials for work in hazardous research environments."
+  name: "密封研究外套"
+  description: "一件由拉萨尔生物国家公司科研人员穿着的高品质实验服。采用耐用合成材料制成，适用于危险研究环境中的工作。"
   suffix: "Purple"
   components:
   - type: Foldable
@@ -267,8 +267,8 @@
 - type: entity
   parent: RMCArmorM4PMCNoLight
   id: CMUArmorHIG
-  name: "M3-LB Combat Armor"
-  description: "A heavily modified, proprietary Lasalle Bionational variant of the Armat Systems M3 armor platform. Issued exclusively to Lasalle Bionational - Hazard Intervention Group operatives. Designed for hazardous intervention and high-threat operations."
+  name: "M3-LB 战斗装甲"
+  description: "阿玛特系统公司 M3 装甲平台的重度改装专有拉萨尔生物国家公司变体。仅配发给拉萨尔生物国家公司-危险干预组成员。专为危险干预和高威胁行动而设计。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUArmorHIG.rsi
@@ -280,8 +280,8 @@
 - type: entity
   parent: RMCArmorM4PMCNoLight
   id: CMUArmorHIGSynth
-  name: "M3-LB Synthetic Combat Armor"
-  description: "A heavily modified Lasalle Bionational variant of the Armat Systems M3 armor platform. Designed exclusively for Lasalle Bionational - Hazard Intervention Group synthetic support units, its armor inserts have been removed in favor of reduced weight and unrestricted mobility."
+  name: "M3-LB 合成人战斗装甲"
+  description: "阿玛特系统公司 M3 装甲平台的重度改装拉萨尔生物国家公司变体。专为拉萨尔生物国家公司-危险干预组合成人支援单位设计，其装甲插板已被移除，以减轻重量并实现不受限制的机动性。"
   suffix: "Synthetic"
   components:
   - type: Sprite
@@ -290,8 +290,8 @@
 - type: entity
   parent: RMCArmorM4PMCNoLight
   id: CMUArmorLasalleSecurity
-  name: "M1 Pattern Corporate Security Armor"
-  description: "A basic vest with a Lasalle Bionational logo on the right breast. This is commonly worn by low-level guards protecting Lasalle Bionational facilities."
+  name: "M1 型企业安保装甲"
+  description: "一件基础背心，右胸处带有拉萨尔生物国家公司标志。通常由保护拉萨尔生物国家公司设施的低级警卫穿着。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUArmorLasalleSecurity.rsi
@@ -299,8 +299,8 @@
 - type: entity
   parent: RMCHoodBioGeneral
   id: CMUHoodBioLasalle
-  name: "LBN-4 Containment Helmet"
-  description: "A sealed hazard-response helmet manufactured for Lasalle Bionational personnel operating in hazardous environments. It has lightweight armor plating."
+  name: "LBN-4 防护头盔"
+  description: "一款密封式危险应对头盔，专为在危险环境中作业的 Lasalle Bionational 人员制造。配有轻量化装甲板。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUHoodBioLasalle.rsi
@@ -315,8 +315,8 @@
 - type: entity
   parent: ArmorHelmetPMC
   id: CMUHelmetHIG
-  name: "HIG Combat Helmet"
-  description: "A fully enclosed combat helmet issued to Lasalle Bionational - Hazard Intervention Group operators. It is reinforced and has an integrated visor. Designed for high-risk operations in hostile environments."
+  name: "HIG 战斗头盔"
+  description: "一款全封闭式战斗头盔，配发给 Lasalle Bionational - 危险干预组的操作员。经过加固并配有集成面罩。专为敌对环境中的高风险行动而设计。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUHelmetHIG.rsi
@@ -326,8 +326,8 @@
 - type: entity
   parent: ArmorHelmetPMC
   id: CMUHelmetHIGCommander
-  name: "HIG Operations Commander Combat Helmet"
-  description: "A fully enclosed combat helmet issued to Lasalle Bionational - Hazard Intervention Group operations commanders. It's double blue command markings and intergrated telemetry beacon clearly distinguish the wearer from the other members of an intervention team."
+  name: "HIG 行动指挥官战斗头盔"
+  description: "一款全封闭式战斗头盔，配发给 Lasalle Bionational - 危险干预组的行动指挥官。其双蓝色指挥标记和集成遥测信标能清楚地将佩戴者与干预小组的其他成员区分开来。"
   suffix: "Commander"
   components:
   - type: Sprite
@@ -338,8 +338,8 @@
 - type: entity
   parent: ArmorHelmetPMC
   id: CMUHelmetHIGEngineer
-  name: "HIG Technical Specialist Combat Helmet"
-  description: "A fully enclosed combat helmet issued to Lasalle Bionational - Hazard Intervention Group technical specialists. It's enlarged visor provides improved visibility, it also has an integrated deployable welding visor."
+  name: "HIG 技术专家战斗头盔"
+  description: "一款全封闭式战斗头盔，配发给 Lasalle Bionational - 危险干预组的技术专家。其加大的面罩提供更好的视野，还配有集成式可展开焊接面罩。"
   suffix: "Engineer"
   components:
   - type: Sprite
@@ -350,8 +350,8 @@
 - type: entity
   parent: ArmorHelmetPMC
   id: CMUHelmetHIGLeader
-  name: "HIG Team Leader Combat Helmet"
-  description: "A fully enclosed combat helmet issued to Lasalle Bionational - Hazard Intervention Group team leaders. It's single blue command markings and intergrated telemetry beacon clearly distinguish the wearer from the other members of an intervention team."
+  name: "HIG 队长战斗头盔"
+  description: "一款全封闭式战斗头盔，配发给 Lasalle Bionational - 危险干预组的队长。其单蓝色指挥标记和集成遥测信标能清楚地将佩戴者与干预小组的其他成员区分开来。"
   suffix: "Leader"
   components:
   - type: Sprite
@@ -362,8 +362,8 @@
 - type: entity
   parent: ArmorHelmetPMCCorporate
   id: CMUHelmetLasalleSecurity
-  name: "Lasalle Bionational Security Helmet"
-  description: "A full face helmet worn by Lasalle Bionatonal corporate security assets."
+  name: "拉萨尔生物国家安保头盔"
+  description: "拉萨尔生物国家企业安保人员佩戴的全覆面头盔。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUHelmetLasalleSecurity.rsi
@@ -373,8 +373,8 @@
 - type: entity
   parent: CMHandsBrown
   id: CMUGlovesLasalleSecurity
-  name: "Brown Combat Gloves"
-  description: "Standard issue tactical gloves used by corporate security."
+  name: "棕色战斗手套"
+  description: "企业安保使用的标准配发战术手套。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUGlovesLasalleSecurity.rsi
@@ -384,8 +384,8 @@
 - type: entity
   parent: AU14PVEHandsInsulatedBlackMarine
   id: CMUGlovesHIG
-  name: "HIG Combat Gloves"
-  description: "A pair of reinforced black combat gloves with distinctive blue accents, standard issued to Lasalle Bionational - Hazard Intervention Group operators."
+  name: "HIG战斗手套"
+  description: "一双带有独特蓝色点缀的加固黑色战斗手套，标准配发给拉萨尔生物国家-危险干预组操作员。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUGlovesHIG.rsi
@@ -395,8 +395,8 @@
 - type: entity
   parent: RMCBootsCorporate
   id: CMUBootsLasalleSecurity
-  name: "Brown Combat Boots"
-  description: "These synth-leather boots seem high quality when first worn, but quickly detoriate, especially in the environments the corporate security members these are issued to operate in. Still, better than nothing."
+  name: "棕色战斗靴"
+  description: "这些合成皮革靴子初次穿着时看似品质上乘，但很快就会劣化，尤其是在这些企业安保成员被配发执行任务的环境中。不过，总比没有强。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUBootsLasalleSecurity.rsi
@@ -406,8 +406,8 @@
 - type: entity
   parent: CMBootsBlack
   id: CMUBootsHIG
-  name: "HIG Combat Boots"
-  description: "A pair of reinforced black combat boots with distinctive blue accents, standard issued to Lasalle Bionational - Hazard Intervention Group operators."
+  name: "HIG战斗靴"
+  description: "一双带有独特蓝色点缀的加固黑色战斗靴，标准配发给拉萨尔生物国家-危险干预组操作员。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUBootsHIG.rsi
@@ -417,8 +417,8 @@
 - type: entity
   parent: CMBootsBlackFilled
   id: CMUBootsHIGFilled
-  name: "HIG Combat Boots"
-  description: "A pair of reinforced black combat boots with distinctive blue accents, standard issued to Lasalle Bionational - Hazard Intervention Group operators."
+  name: "HIG 作战靴"
+  description: "一双带有独特蓝色点缀的加固黑色作战靴，是 Lasalle Bionational - 危险干预小组操作员的标配装备。"
   suffix: "Filled"
   components:
   - type: Sprite
@@ -445,8 +445,8 @@
 - type: entity
   parent: CMMaskGas
   id: CMUMaskGasLasalle
-  name: "LBN-4 Gas Mask"
-  description: "A lightly reinforced gasmask developed by Lasalle Bionational for hazardous security and industrial operations."
+  name: "LBN-4 防毒面具"
+  description: "一款由 Lasalle Bionational 研发的轻度加固防毒面具，用于危险安保和工业作业。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUMaskGasLasalle.rsi
@@ -460,7 +460,7 @@
   - type: ItemSlots
     slots:
       filter: # the whole slot again: a child's slot replaces the parent's
-        name: filter
+        name: 滤芯
         startingItem: CMUGasMaskFilterLasalle
         insertSound: /Audio/Items/screwdriver.ogg
         ejectSound: /Audio/Items/screwdriver.ogg
@@ -471,8 +471,8 @@
 - type: entity
   parent: RMCPatchBase
   id: CMUPatchLasalle
-  name: "Lasalle Bionational Corporation Patch"
-  description: "A patch bearing the insignia of Lasalle Bionational Corporation. Known for cutting-edge biological research and controversial experiments, it's emblem represents progress pursued at any cost."
+  name: "Lasalle Bionational 公司徽章"
+  description: "一枚带有 Lasalle Bionational 公司标志的徽章。该公司以尖端生物研究和备受争议的实验而闻名，其徽标象征着不惜一切代价追求进步。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Lasalle/CMUPatchLasalle.rsi

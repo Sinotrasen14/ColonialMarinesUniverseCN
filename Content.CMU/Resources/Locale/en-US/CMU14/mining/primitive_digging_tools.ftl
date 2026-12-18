@@ -1,14 +1,14 @@
-ent-RUMCWoodenShovel = wooden shovel
-    .desc = A shovel carved of wood. Good for the ground and the clay, but it will not last: two blocks, and it is gone.
-ent-RUMCWoodenPickaxe = wooden pickaxe
-    .desc = A pickaxe of hard wood. It gets through the soft rock, but it will not last: two blocks, and it is gone.
-ent-RUMCStoneShovel = stone shovel
-    .desc = A shovel with a blade of flaked stone. It digs better than the wooden one and lasts six blocks.
-ent-RUMCStonePickaxe = stone pickaxe
-    .desc = A pickaxe with a head of flaked stone. It breaks the rock better than the wooden one and lasts six blocks.
+ent-RUMCWoodenShovel = 木铲
+    .desc = 用木头削成的铲子。适合挖掘泥土和黏土，但不耐用：挖两块方块，它就坏了。
+ent-RUMCWoodenPickaxe = 木镐
+    .desc = 用硬木制成的镐子。能挖穿软岩，但不耐用：挖两块方块，它就坏了。
+ent-RUMCStoneShovel = 石铲
+    .desc = 铲头由打制石器制成的铲子。比木铲挖得更好，能使用六块方块。
+ent-RUMCStonePickaxe = 石镐
+    .desc = 镐头由打制石器制成的镐子。比木镐更能破开岩石，能使用六块方块。
 
-au14-craft-recipe-wooden-shovel = Wooden shovel
-au14-craft-recipe-wooden-pickaxe = Wooden pickaxe
-au14-craft-recipe-stone-shovel = Stone shovel
-au14-craft-recipe-stone-pickaxe = Stone pickaxe
-au14-craft-recipe-branches = Branches from a plank
+au14-craft-recipe-wooden-shovel = 木铲
+au14-craft-recipe-wooden-pickaxe = 木镐
+au14-craft-recipe-stone-shovel = 石铲
+au14-craft-recipe-stone-pickaxe = 石镐
+au14-craft-recipe-branches = 由木板制成的树枝

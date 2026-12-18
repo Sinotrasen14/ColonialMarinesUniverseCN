@@ -1,4 +1,4 @@
-au14-craft-recipe-buildgrinder = Grinder
-au14-craft-recipe-buildelectricdrill = Electric drill
-au14-craft-recipe-buildelectricsmelter = Electric smelter
-au14-craft-recipe-buildcondenser = Condenser
+au14-craft-recipe-buildgrinder = 研磨机
+au14-craft-recipe-buildelectricdrill = 电钻
+au14-craft-recipe-buildelectricsmelter = 电熔炉
+au14-craft-recipe-buildcondenser = 冷凝器

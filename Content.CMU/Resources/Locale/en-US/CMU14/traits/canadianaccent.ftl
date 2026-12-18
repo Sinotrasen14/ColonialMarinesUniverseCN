@@ -1,2 +1,2 @@
-cmu-trait-canadian-name = Canadian Accent
-cmu-trait-canadian-desc = You speak with a Canadian accent, eh. Sorry about that.
+cmu-trait-canadian-name = 加拿大口音
+cmu-trait-canadian-desc = 你说话带着加拿大口音，是吧。不好意思啊。

@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoCupolaTracer
-  name: 10x28mm cupola GPMG ammo bins crate (tracer) (x2)
+  name: 10x28mm 炮塔通用机枪弹药箱板条箱（曳光弹）（x2）
   components:
   - type: StorageFill
     contents:
@@ -11,8 +11,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoCupolaMixed
-  name: 10x28mm cupola GPMG ammo bins crate (mixed) (x2)
-  description: A mixed crate of 10x28mm GPMG ammo bins, carrying one standard and one tracer bin instead of a single type in bulk.
+  name: 10x28mm 炮塔通用机枪弹药箱板条箱（混合）（x2）
+  description: 一箱混合的 10x28mm 通用机枪弹药箱，装有一个标准弹药箱和一个曳光弹弹药箱，而非单一类型的散装弹药。
   components:
   - type: StorageFill
     contents:
@@ -24,7 +24,7 @@
 - type: entity
   parent: CMUCrateVehicleAmmoCupolaTracer
   id: CMUCrateVehicleAmmoCupolaTracer_UPP
-  name: 7.62x54mmR cupola GPMG ammo bins crate (tracer) (x2)
+  name: 7.62x54mmR 炮塔通用机枪弹药箱板条箱（曳光弹）（x2）
   components:
   - type: StorageFill
     contents:
@@ -34,8 +34,8 @@
 - type: entity
   parent: CMUCrateVehicleAmmoCupolaMixed
   id: CMUCrateVehicleAmmoCupolaMixed_UPP
-  name: 7.62x54mmR cupola GPMG ammo bins crate (mixed) (x2)
-  description: A mixed crate of 7.62x54mmR GPMG ammo bins, carrying one standard and one tracer bin instead of a single type in bulk.
+  name: 7.62x54mmR 炮塔通用机枪弹药箱板条箱（混合）（x2）
+  description: 一箱混合的 7.62x54mmR 通用机枪弹药箱，装有一个标准弹药箱和一个曳光弹弹药箱，而非单一类型的散装弹药。
   components:
   - type: StorageFill
     contents:
@@ -47,7 +47,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: RMCCrateVehicleAmmoLTBCannon
-  name: 86mm M342 HESH cannon shell crate (x16)
+  name: 86mm M342 HESH 炮弹板条箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -57,7 +57,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoLTBCannonAPFSDS
-  name: 86mm M369 APFSDS cannon shell crate (x16)
+  name: 86mm M369 APFSDS 炮弹板条箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -67,7 +67,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoLTBCannonHEAT
-  name: 86mm M320 HEAT cannon shell crate (x16)
+  name: 86mm M320 HEAT 炮弹板条箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -77,7 +77,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoLTBCannonHE
-  name: 86mm M326 HE cannon shell crate (x16)
+  name: 86mm M326 HE 炮弹板条箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -87,7 +87,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoLTBCannonCanister
-  name: 86mm M371 canister cannon shell crate (x16)
+  name: 86mm M371 霰弹炮炮弹箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -97,7 +97,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoLTBCannonNapalm
-  name: 86mm M402 napalm cannon shell crate (x16)
+  name: 86mm M402 凝固汽油弹炮炮弹箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -107,7 +107,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoLTBCannonQK_UPP
-  name: 37mm DM136 QK round crate (x16)
+  name: 37mm DM136 QK 炮弹箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -117,7 +117,7 @@
 - type: entity
   parent: CMUCrateVehicleAmmoLTBCannonAPFSDS
   id: CMUCrateVehicleAmmoLTBCannonAPFSDS_UPP
-  name: 37mm DM143 KE round crate (x16)
+  name: 37mm DM143 动能弹炮弹箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -127,7 +127,7 @@
 - type: entity
   parent: CMUCrateVehicleAmmoLTBCannonHEAT
   id: CMUCrateVehicleAmmoLTBCannonHEAT_UPP
-  name: 37mm DM142 MZ round crate (x16)
+  name: 37mm DM142 MZ 炮弹箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -137,7 +137,7 @@
 - type: entity
   parent: CMUCrateVehicleAmmoLTBCannonHE
   id: CMUCrateVehicleAmmoLTBCannonHE_UPP
-  name: 37mm DM131 HE-FLAT round crate (x16)
+  name: 37mm DM131 高爆平射弹炮弹箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -147,7 +147,7 @@
 - type: entity
   parent: CMUCrateVehicleAmmoLTBCannonCanister
   id: CMUCrateVehicleAmmoLTBCannonCanister_UPP
-  name: 37mmm DM155 FLAT round crate (x16)
+  name: 37mmm DM155 平射弹炮弹箱（x16）
   components:
   - type: StorageFill
     contents:
@@ -157,7 +157,7 @@
 - type: entity
   parent: CMUCrateVehicleAmmoLTBCannonNapalm
   id: CMUCrateVehicleAmmoLTBCannonNapalm_UPP
-  name: 37mm DM196 BRAND round (x16)
+  name: 37mm DM196 燃烧弹炮弹（x16）
   components:
   - type: StorageFill
     contents:
@@ -167,8 +167,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoLTBCannonMixed
-  name: LTB mixed cannon shell crate (x16)
-  description: A mixed crate of light tank cannon shells, carrying a small selection of every LTB round type instead of a single type in bulk.
+  name: LTB 混合炮炮弹箱（x16）
+  description: 轻型坦克炮炮弹混合箱，内含每种 LTB 弹药的少量样品，而非单一类型的大量弹药。
   components:
   - type: StorageFill
     contents:
@@ -188,7 +188,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoGrenadeLauncherHEFA
-  name: M92T grenade launcher magazines crate (HEFA) (x5)
+  name: M92T 榴弹发射器弹匣箱（HEFA）（x5）
   components:
   - type: StorageFill
     contents:
@@ -198,7 +198,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoGrenadeLauncherWPDP
-  name: M92T grenade launcher magazines crate (WPDP) (x5)
+  name: M92T 榴弹发射器弹匣箱（WPDP）（x5）
   components:
   - type: StorageFill
     contents:
@@ -208,7 +208,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoGrenadeLauncherHIAM
-  name: M92T grenade launcher magazines crate (HIAM) (x5)
+  name: M92T 榴弹发射器弹匣箱（HIAM）（x5）
   components:
   - type: StorageFill
     contents:
@@ -218,8 +218,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateVehicleAmmoGrenadeLauncherMixed
-  name: M92T grenade launcher magazines crate (mixed) (x4)
-  description: A mixed crate of tank grenade launcher rounds, carrying one of every round type instead of a single type in bulk.
+  name: M92T 榴弹发射器弹匣箱（混合）（x4）
+  description: 一个装有坦克榴弹发射器弹药的混合箱，每种弹药各装一发，而非单一类型批量装填。
   components:
   - type: StorageFill
     contents:
@@ -234,8 +234,8 @@
 - type: entity
   parent: RMCCrateVehicleAmmoGrenadeLauncher
   id: CMUCrateBlackfootM866Ammo
-  name: M866 Blackfoot door gun ammunition crate (x5)
-  description: Five high-explosive grenade magazines for the Blackfoot's M866 automatic grenade launcher.
+  name: M866 Blackfoot 舱门机枪弹药箱（x5）
+  description: 五个用于 Blackfoot 的 M866 自动榴弹发射器的高爆榴弹弹匣。
   components:
   - type: StorageFill
     contents:

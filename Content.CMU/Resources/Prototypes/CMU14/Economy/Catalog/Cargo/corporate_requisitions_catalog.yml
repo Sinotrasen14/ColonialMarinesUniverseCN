@@ -6,7 +6,7 @@
   components:
   - type: RequisitionsComputer
     categories:
-    - name: Corporate Equipment
+    - name: 企业装备
       entries:
       - cost: 800
         crate: CMUCrateAtmosSupplies
@@ -37,7 +37,7 @@
         crate: CMUCrateHyposprayStation
         maxStock: 2
         stockReplenishDelay: 7200
-    - name: Civilian Goods
+    - name: 民用物资
       entries:
       - cost: 400
         crate: RMCCrateFoodMRE
@@ -47,7 +47,7 @@
         crate: CMStampApproved
       - cost: 5
         crate: CMStampDenied
-    - name: WEYSEC Gear
+    - name: WEYSEC 装备
       entries:
       - cost: 50
         crate: AU14AttachmentTwoPointSling
@@ -79,7 +79,7 @@
       - cost: 150
         crate: RMCBeltPMC
         cmuFactionVendorItem: true
-    - name: WEYSEC Weapons
+    - name: WEYSEC 武器
       entries:
       - cost: 1500
         crate: CMUCrateL90A3B
@@ -93,7 +93,7 @@
         crate: CMUGunCaseRifleNSG23
       - cost: 4500
         crate: CMUCrateWYSentry
-    - name: WEYSEC Ammo
+    - name: WEYSEC 弹药
       entries:
       - cost: 550
         crate: CMUCrateBoxMagazineRifleL90Extended
@@ -117,7 +117,7 @@
         crate: CMUCrateP90APMags
       - cost: 1500
         crate: CMUCrateWYSentryAmmo
-    - name: Weyland-Yutani Research
+    - name: 韦兰-尤坦尼研究
       entries:
       # XRF crates are added via code
       #- cost: 1000

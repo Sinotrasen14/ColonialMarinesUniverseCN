@@ -32,9 +32,9 @@ cmu-medical-cast-ready-remove = 石膏已可以拆除。
 cmu-medical-cast-broke = 骨骼再次断裂，石膏随之裂开。
 cmu-medical-cast-malunion = 骨骼已错位愈合。
 
-cmu-medical-splint-verb-remove = Remove splint
-cmu-medical-splint-removing = Removing splint...
-cmu-medical-splint-removed = The splint is removed.
+cmu-medical-splint-verb-remove = 拆除夹板
+cmu-medical-splint-removing = 正在拆除夹板……
+cmu-medical-splint-removed = 夹板已拆除。
 
 # Body part picker used by bandaging.
 cmu-medical-body-part-picker-header = 选择要包扎的部位
@@ -68,13 +68,13 @@ cmu-robotic-limb-repair-burn-finish-self = 你用{ THE($tool) }修复了你{ $li
 cmu-robotic-limb-repair-burn-finish-user = 你用{ THE($tool) }修复了{ THE($target) }的{ $limb }上烧焦的线路。
 cmu-robotic-limb-repair-burn-finish-others = { THE($user) }用{ THE($tool) }修复了{ THE($target) }的{ $limb }上烧焦的线路。
 cmu-robotic-limb-sided = { $side } { $type }
-cmu-robotic-limb-side-left = left
-cmu-robotic-limb-side-right = right
-cmu-robotic-limb-type-arm = arm
-cmu-robotic-limb-type-hand = hand
-cmu-robotic-limb-type-leg = leg
-cmu-robotic-limb-type-foot = foot
-cmu-robotic-limb-type-limb = limb
+cmu-robotic-limb-side-left = 左
+cmu-robotic-limb-side-right = 右
+cmu-robotic-limb-type-arm = 手臂
+cmu-robotic-limb-type-hand = 手部
+cmu-robotic-limb-type-leg = 腿部
+cmu-robotic-limb-type-foot = 足部
+cmu-robotic-limb-type-limb = 肢体
 
 cmu-wound-arterial-spray = 血从你的{$part}喷出来，热血喷涌！
 cmu-wound-arterial-spray-stump = 血从你原本的{ $limb }断肢处喷出！
@@ -91,16 +91,16 @@ cmu-wound-stump-limb = { $symmetry ->
 }
 
 # Internal bleeding and shrapnel reminders (CMUInternalBleedPainSystem, CMUShrapnelMovePainSystem)
-cmu-internal-bleed-pain = You feel a stabbing pain in your {$part}!
-cmu-internal-bleed-cough = *You cough up some blood*
-cmu-shrapnel-move-pain = You feel shrapnel digging into your {$part} as you move.
+cmu-internal-bleed-pain = 你感到{$part}传来一阵刺痛！
+cmu-internal-bleed-cough = *你咳出了一些血*
+cmu-shrapnel-move-pain = 你移动时感到弹片在{$part}里钻动。
 cmu-body-part-name = { $side ->
-        [left] left { $type }
-        [right] right { $type }
+        [left] 左{ $type }
+        [right] 右{ $type }
        *[none] { $type ->
-            [torso] chest
+            [torso] 胸部
            *[other] { $type }
         }
     }
 
-cmu-body-part-picker-title = Bandage
+cmu-body-part-picker-title = 包扎

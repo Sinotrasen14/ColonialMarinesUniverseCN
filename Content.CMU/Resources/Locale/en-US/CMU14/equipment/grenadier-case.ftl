@@ -1,4 +1,4 @@
-ent-RMCGrenadeSpecEquipmentCase = heavy grenadier equipment case
-    .desc = A large case containing an M83 grenade launcher, grenade belts and satchels, protective gloves, binoculars, and assorted 30mm grenades.
+ent-RMCGrenadeSpecEquipmentCase = 重型掷弹兵装备箱
+    .desc = 一个大型箱子，内含 M83 榴弹发射器、榴弹带和挎包、防护手套、双筒望远镜以及各种 30mm 榴弹。
 
-        NOTE: You cannot put items back inside this case.
+        注意：你无法将物品放回此箱子内。

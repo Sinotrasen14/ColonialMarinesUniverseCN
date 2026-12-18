@@ -3,7 +3,7 @@
 
 - type: stack
   id: CMUIron
-  name: "Iron Sheet"
+  name: "铁片"
   icon: { sprite: CMU14/Objects/CM13/iron.rsi, state: icon }
   spawn: CMUSheetIron
   maxCount: 50
@@ -11,8 +11,8 @@
 - type: entity
   parent: SheetMetalBase
   id: CMUSheetIron
-  name: "Iron"
-  description: "Iron is a transition metal and the most basic building material in space. It is solid at room temperature, easy to shape, and available in immense quantities."
+  name: "铁"
+  description: "铁是一种过渡金属，也是太空中最基本的建筑材料。它在室温下为固体，易于成型，且储量极为丰富。"
   suffix: "Single"
   components:
   - type: Sprite
@@ -40,7 +40,7 @@
 
 - type: stack
   id: CMUTritium
-  name: "Tritium Ingot"
+  name: "氚锭"
   icon: { sprite: CMU14/Objects/CM13/tritium.rsi, state: icon }
   spawn: CMUSheetTritium
   maxCount: 50
@@ -48,8 +48,8 @@
 - type: entity
   parent: SheetMetalBase
   id: CMUSheetTritium
-  name: "Tritium"
-  description: "Tritium is an isotope of hydrogen, H-3, turned into an ingot under immense pressures. The exact procedure to create and stabilize such ingots is still a trade secret."
+  name: "氚"
+  description: "氚是氢的同位素H-3，在巨大压力下被制成锭。制造和稳定这种锭的确切工艺仍然是商业机密。"
   suffix: "Single"
   components:
   - type: Sprite
@@ -77,7 +77,7 @@
 
 - type: stack
   id: CMUOsmium
-  name: "Osmium Ingot"
+  name: "锇锭"
   icon: { sprite: CMU14/Objects/CM13/osmium.rsi, state: icon }
   spawn: CMUSheetOsmium
   maxCount: 50
@@ -85,8 +85,8 @@
 - type: entity
   parent: SheetMetalBase
   id: CMUSheetOsmium
-  name: "Osmium"
-  description: "Osmium is a transition metal. The densest naturally occurring element known to man, it is obviously known for its extreme hardness and durability and used as such."
+  name: "锇"
+  description: "锇是一种过渡金属。它是人类已知的天然存在的最致密元素，以其极高的硬度和耐久性而闻名，并被用于此类用途。"
   suffix: "Single"
   components:
   - type: Sprite
@@ -114,7 +114,7 @@
 
 - type: stack
   id: CMUChitin
-  name: "Chitin Brick"
+  name: "几丁质砖"
   icon: { sprite: CMU14/Objects/CM13/chitin.rsi, state: icon }
   spawn: CMUSheetChitin
   maxCount: 50
@@ -122,8 +122,8 @@
 - type: entity
   parent: SheetOtherBase
   id: CMUSheetChitin
-  name: "Chitin"
-  description: "Chitin is the building block of an arthropod--such as an insect or crustacean's--exoskeleton. This sheet, in particular, came from aliens."
+  name: "几丁质"
+  description: "几丁质是节肢动物——例如昆虫或甲壳类动物——外骨骼的构成基础。具体来说，这张几丁质来自外星生物。"
   suffix: "Single"
   components:
   - type: Sprite
@@ -151,7 +151,7 @@
 
 - type: stack
   id: CMUEnrichedUranium
-  name: "Enriched Uranium Rod"
+  name: "浓缩铀棒"
   icon: { sprite: CMU14/Objects/CM13/enricheduranium.rsi, state: icon }
   spawn: CMUSheetEnrichedUranium
   maxCount: 50
@@ -159,8 +159,8 @@
 - type: entity
   parent: SheetOtherBase
   id: CMUSheetEnrichedUranium
-  name: "Enriched Uranium"
-  description: "Enriched uranium rods are made out of around 3 to 5 percent of U-235 mixed with regular U-238. While nowhere near weapons-grade, it is good enough to be used in a fission engine."
+  name: "浓缩铀"
+  description: "浓缩铀棒由约3%至5%的U-235与普通U-238混合制成。虽然远未达到武器级，但足以用于裂变引擎。"
   suffix: "Single"
   components:
   - type: Sprite

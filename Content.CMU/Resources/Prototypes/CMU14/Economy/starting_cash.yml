@@ -4,7 +4,7 @@
 - type: entity
   id: CMUStartingCashPreset
   categories: [ HideSpawnMenu ]
-  name: starting cash
+  name: 初始资金
   components:
   - type: EntityPreset
     randomGearOther:
@@ -25,7 +25,7 @@
 - type: entity
   id: CMUStartingCashPresetRich
   categories: [ HideSpawnMenu ]
-  name: rich starting cash
+  name: 充裕的初始资金
   components:
   - type: EntityPreset
     randomGearOther:
@@ -43,7 +43,7 @@
 - type: entity
   id: CMUStartingCashPresetWealthy
   categories: [ HideSpawnMenu ]
-  name: wealthy starting cash
+  name: 丰厚的初始资金
   components:
   - type: EntityPreset
     randomGearOther:

@@ -5,8 +5,8 @@
 - type: entity
   parent: BaseStructure
   id: AUSmelterMachine
-  name: Weyland-Yutani Ore Smelter
-  description: An industrial smelter. Insert a pile of metal scrap and wait for it to be processed into a usable ingot.
+  name: 韦兰-尤坦尼矿石冶炼炉
+  description: 一台工业冶炼炉。放入一堆金属废料，等待其被加工成可用的金属锭。
   components:
   - type: Sprite
     sprite: Structures/Machines/biofabricator.rsi
@@ -18,7 +18,7 @@
   - type: ItemSlots
     slots:
       processorInput:
-        name: Scrap Input
+        name: 废料输入口
         whitelist:
           tags:
           - AUMetalScrap
@@ -58,8 +58,8 @@
 - type: entity
   parent: BaseStructure
   id: AUDoorknobFabricator
-  name: Weyland-Yutani Parts Fabricator
-  description: A Weyland-Yutani precision fabricator. Insert a metal ingot to manufacture a doorknob.
+  name: 韦兰-尤坦尼零件制造机
+  description: 一台韦兰-尤坦尼精密制造机。放入金属锭以制造门把手。
   components:
   - type: Sprite
     sprite: Structures/Machines/autolathe.rsi
@@ -71,7 +71,7 @@
   - type: ItemSlots
     slots:
       processorInput:
-        name: Ingot Input
+        name: 金属锭输入口
         whitelist:
           tags:
           - AUMetalIngot
@@ -111,8 +111,8 @@
 - type: entity
   parent: BaseStructure
   id: AUTrashChute
-  name: trash chute
-  description: A grimy disposal chute. Sorting through the refuse below dredges up piles of blasted steel.
+  name: 垃圾滑槽
+  description: 一条肮脏的废弃物滑槽。翻找下方的垃圾能捞出成堆的废钢。
   placement:
     mode: SnapgridCenter
   components:

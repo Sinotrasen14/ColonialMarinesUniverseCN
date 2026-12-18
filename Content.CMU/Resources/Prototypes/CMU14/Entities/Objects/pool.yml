@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseItem, RMCBaseMeleeWeapon]
   id: CMUPoolStick
-  name: wooden pool stick
-  description: A slim wooden pool stick with a wrapped grip and a chalked tip.
+  name: 木制台球杆
+  description: 一根细长的木制台球杆，握把处缠有包覆，杆头涂有巧粉。
   components:
   - type: Sprite
     sprite: CMU14/Objects/pool_stick.rsi
@@ -39,8 +39,8 @@
 - type: entity
   parent: BaseItem
   id: CMUPoolStickBroken
-  name: broken pool stick
-  description: The wrapped handle of a snapped pool stick, with a short splintered shaft.
+  name: 断裂的台球杆
+  description: 一根折断的台球杆的缠裹握柄，连着一小段劈裂的杆身。
   components:
   - type: Sprite
     sprite: CMU14/Objects/pool_stick.rsi
@@ -56,7 +56,7 @@
 
 - type: rmcConstruction
   id: CMUPoolStickBuild
-  name: wooden pool stick
+  name: 木制台球杆
   prototype: CMUPoolStick
   doAfterTime: 3
   materialCost: 5
@@ -70,8 +70,8 @@
 - type: entity
   parent: BaseItem
   id: CMUPoolTableParts
-  name: pool table parts
-  description: A felt playing surface, rails, and legs for assembling one pool table.
+  name: 台球桌零件
+  description: 一块毛毡台面、桌边和桌腿，用于组装一张台球桌。
   components:
   - type: Sprite
     sprite: CMU14/Objects/pool_table_parts.rsi

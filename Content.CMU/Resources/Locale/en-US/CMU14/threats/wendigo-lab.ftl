@@ -52,7 +52,7 @@ cmu-wendigo-lab-stage-mutagen = 阶段 III
 cmu-wendigo-lab-stage-gestation = 阶段 IV
 cmu-wendigo-lab-stage-mutating = 阶段 V
 cmu-wendigo-lab-scanner-developing = 开发中 ({$time})
-cmu-wendigo-lab-scanner-ready = Reactive
+cmu-wendigo-lab-scanner-ready = 反应性
 cmu-wendigo-lab-scanner-mutating = 急性突变
 cmu-wendigo-lab-scanner = 突变性转化: {$stage} ({$progress}%)
     {$status}

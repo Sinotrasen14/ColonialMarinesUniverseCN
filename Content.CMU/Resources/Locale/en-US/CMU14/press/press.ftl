@@ -1,19 +1,19 @@
-au14-press-examine-working = It is running, burning wood.
-au14-press-examine-idle = It is idle: it needs a mold, an ingot, room for the result and planks.
+au14-press-examine-working = 它正在运行，燃烧着木材。
+au14-press-examine-idle = 它处于空闲状态：需要模具、锭、放置成品的空间和木板。
 
 
-au14-forge-verb-pour-out = Pour out
-au14-forge-verb-take-back = Take the ore back
-au14-forge-poured-out = You tip the crucible and pour its contents out onto the floor.
-au14-forge-took-back = You take the unmelted ore back out of the crucible.
-au14-forge-take-back-molten = It has already begun to melt: it can only be poured out now.
-au14-machine-stacked = You add { $count } to the stack that is already in the machine.
-au14-press-title = Solid-fuel press
-au14-press-mold-label = Mold
-au14-press-inputs-label = Ingots
-au14-press-fuel-label = Planks
-au14-press-outputs-label = Result
-au14-press-status-ready = Ready
-au14-press-status-pressing = Pressing: { $percent }%
-au14-tool-wear-broke = The { $name } breaks.
-au14-tool-wear-examine = It will last [color=orange]{ $count }[/color] more uses.
+au14-forge-verb-pour-out = 倒出
+au14-forge-verb-take-back = 取回矿石
+au14-forge-poured-out = 你倾斜坩埚，将其中的内容物倒在地上。
+au14-forge-took-back = 你把未熔化的矿石从坩埚中取回。
+au14-forge-take-back-molten = 它已经开始熔化：现在只能倒出。
+au14-machine-stacked = 你向机器中已有的堆叠添加了 { $count }。
+au14-press-title = 固体燃料压机
+au14-press-mold-label = 模具
+au14-press-inputs-label = 锭
+au14-press-fuel-label = 木板
+au14-press-outputs-label = 成品
+au14-press-status-ready = 就绪
+au14-press-status-pressing = 压制中：{ $percent }%
+au14-tool-wear-broke = { $name } 损坏了。
+au14-tool-wear-examine = 它还能使用 [color=orange]{ $count }[/color] 次。

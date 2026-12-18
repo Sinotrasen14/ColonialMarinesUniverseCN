@@ -1,57 +1,57 @@
 # Electric tools
 
-ent-RUMCElectricScrewdriver = electric screwdriver
-    .desc = A screwdriver with a motor in the handle: it turns screws on its own, twice as fast. Takes a power cell.
+ent-RUMCElectricScrewdriver = 电动螺丝刀
+    .desc = 手柄里装有电机的螺丝刀：它能自行转动螺丝，速度是普通螺丝刀的两倍。需要电池。
 
-ent-RUMCElectricWrench = electric wrench
-    .desc = A wrench with a motor: it tightens and loosens bolts for you, twice as fast. Takes a power cell.
+ent-RUMCElectricWrench = 电动扳手
+    .desc = 带电机扳手：它能替你拧紧和松开螺栓，速度是普通扳手的两倍。需要电池。
 
-ent-RUMCElectricWirecutters = electric wirecutters
-    .desc = Wirecutters with a motor and a hydraulic jaw: they bite through cable at once. Takes a power cell.
+ent-RUMCElectricWirecutters = 电动剪线钳
+    .desc = 带电机和液压钳口的剪线钳：它能一下子剪断电缆。需要电池。
 
-ent-RUMCElectricCrowbar = electric crowbar
-    .desc = A crowbar with a jack in it: it pries open what the plain one cannot, and quicker. Takes a power cell.
+ent-RUMCElectricCrowbar = 电动撬棍
+    .desc = 内置千斤顶的撬棍：它能撬开普通撬棍撬不开的东西，而且更快。需要电池。
 
-ent-RUMCElectricHammer = electric hammer
-    .desc = A hammer driven by a piston: it works as the hammering tool for the crafts, and hits hard. Takes a power cell.
+ent-RUMCElectricHammer = 电动锤
+    .desc = 由活塞驱动的锤子：它能作为制作中的锤击工具使用，而且敲击有力。需要电池。
 
-ent-RUMCPowerDrill = power drill
-    .desc = A drill with a battery pack: it can screw and unscrew, and it holds bolts too. Quicker than both of the hand tools it replaces.
+ent-RUMCPowerDrill = 电钻
+    .desc = 带电池组的电钻：它能拧紧和拧松螺丝，也能固定螺栓。比它所替代的两种手动工具都快。
 
-ent-RUMCElectricShovel = electric shovel
-    .desc = A shovel with a motor on the blade: it digs a pit in half the time. Takes a power cell. A dig takes three charges.
+ent-RUMCElectricShovel = 电动铲
+    .desc = 铲刃上装有电机的铲子：挖坑所需时间减半。需要电池。每次挖掘消耗三格电量。
 
-ent-RUMCElectricPickaxe = electric pickaxe
-    .desc = A pickaxe with a piston behind the head: it breaks rock in half the time. Takes a power cell. A dig takes three charges.
+ent-RUMCElectricPickaxe = 电动镐
+    .desc = 镐头后方装有活塞的镐子：破开岩石所需时间减半。需要电池。每次挖掘消耗三格电量。
 
-ent-RUMCProspector = prospector
-    .desc = A device that listens to the ground: it tells how many deposits of ore and of oil lie around, how far and which way. Takes a power cell.
+ent-RUMCProspector = 探矿仪
+    .desc = 一种倾听地面的装置：它能告诉你周围有多少处矿石和石油矿藏、距离多远、在哪个方向。需要电池。
 
-au14-craft-recipe-buildelectricscrewdriver = Electric screwdriver
-au14-craft-recipe-buildelectricwrench = Electric wrench
-au14-craft-recipe-buildelectricwirecutters = Electric wirecutters
-au14-craft-recipe-buildelectriccrowbar = Electric crowbar
-au14-craft-recipe-buildelectrichammer = Electric hammer
-au14-craft-recipe-buildpowerdrill = Power drill
-au14-craft-recipe-buildelectricshovel = Electric shovel
-au14-craft-recipe-buildelectricpickaxe = Electric pickaxe
-au14-craft-recipe-buildprospector = Prospector
+au14-craft-recipe-buildelectricscrewdriver = 电动螺丝刀
+au14-craft-recipe-buildelectricwrench = 电动扳手
+au14-craft-recipe-buildelectricwirecutters = 电动剪线钳
+au14-craft-recipe-buildelectriccrowbar = 电动撬棍
+au14-craft-recipe-buildelectrichammer = 电动锤
+au14-craft-recipe-buildpowerdrill = 电钻
+au14-craft-recipe-buildelectricshovel = 电动铲
+au14-craft-recipe-buildelectricpickaxe = 电动镐
+au14-craft-recipe-buildprospector = 探矿仪
 
-ent-RUMCJackhammer = jackhammer
-    .desc = A heavy battery-powered jackhammer. Only it can break the black stone, so only it can break through to the lava layer. It also digs pits through plain stone much faster than a pickaxe. Every blow brings a wall down and takes a charge from the cell.
+ent-RUMCJackhammer = 风镐
+    .desc = 一台沉重的电池驱动风镐。只有它能击碎黑石，因此也只有它能打通到熔岩层。它挖穿普通岩石的速度也比镐子快得多。每次冲击都能击倒一面墙，并消耗电池一格电量。
 
-au14-craft-recipe-buildjackhammer = Jackhammer
+au14-craft-recipe-buildjackhammer = 风镐
 
-au14-tool-no-charge = The cell is flat.
-au14-prospector-ore = Ore: { $count } deposits, the nearest { $distance } tiles { $direction }.
-au14-prospector-ore-none = Ore: nothing around.
-au14-prospector-oil = Oil: { $count } deposits, the nearest { $distance } tiles { $direction }.
-au14-prospector-oil-none = Oil: nothing around.
-au14-compass-0 = to the north
-au14-compass-1 = to the north-east
-au14-compass-2 = to the east
-au14-compass-3 = to the south-east
-au14-compass-4 = to the south
-au14-compass-5 = to the south-west
-au14-compass-6 = to the west
-au14-compass-7 = to the north-west
+au14-tool-no-charge = 电池没电了。
+au14-prospector-ore = 矿石：{ $count } 处矿藏，最近的一处在 { $distance } 格之外，{ $direction }。
+au14-prospector-ore-none = 矿石：附近没有。
+au14-prospector-oil = 石油：{ $count } 处矿藏，最近的一处在 { $distance } 格之外，{ $direction }。
+au14-prospector-oil-none = 石油：附近没有。
+au14-compass-0 = 向北
+au14-compass-1 = 向东北
+au14-compass-2 = 向东
+au14-compass-3 = 向东南
+au14-compass-4 = 向南
+au14-compass-5 = 向西南
+au14-compass-6 = 向西
+au14-compass-7 = 向西北

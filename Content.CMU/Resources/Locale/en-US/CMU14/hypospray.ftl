@@ -1,10 +1,10 @@
-ent-CMUHyposprayStation = hypospray station
-    .desc = A wheeled oxygen tank with a wire-tethered hypospray in its holder.
+ent-CMUHyposprayStation = 喷射注射器站
+    .desc = 一个带轮子的氧气罐，支架上有一支用线缆拴住的喷射注射器。
 
-ent-CMUHypospray = hypospray
-    .desc = A tethered needle-free injector.
+ent-CMUHypospray = 喷射注射器
+    .desc = 一支用线缆拴住的无针注射器。
 
-cmu-hypospray-snap-back = The {$injector} snaps back to the {$station}!
+cmu-hypospray-snap-back = {$injector} 弹回 {$station}！
 
-ent-CMUHyposprayVial = hypospray vial
-    .desc = A small sealed vial for the hypospray. Can hold up to 30 units.
+ent-CMUHyposprayVial = 喷射注射器药瓶
+    .desc = 用于喷射注射器的小型密封药瓶。最多可容纳 30 单位。

@@ -3,8 +3,8 @@
 - type: entity
   parent: CMPillKelotane
   id: CMUPillKelotaneOxycodone
-  name: "Pill"
-  description: "A Kelotane-Oxycodone (2:1) pill. Heals burns while also significantly reducing pain."
+  name: "药丸"
+  description: "一粒凯洛坦-羟考酮（2：1）药丸。治疗烧伤，同时显著减轻疼痛。"
   components:
   - type: Solution
     id: food
@@ -21,8 +21,8 @@
 - type: entity
   parent: CMPacketPillsKelotane
   id: CMUPacketPillsKelotaneOxycodone
-  name: "Kelotane/Oxycodone Mix Pill Packet"
-  description: "This packet contains Kelotane/Oxycodone mix pills. Heals burns while also significantly reducing pain. Once you take them out, they don't go back in."
+  name: "凯洛坦/羟考酮混合药丸包"
+  description: "此药包内含凯洛坦/羟考酮混合药丸。治疗烧伤，同时显著减轻疼痛。一旦取出，便无法放回。"
   components:
   - type: StorageFill
     contents:

@@ -8,8 +8,8 @@
 - type: entity
   parent: [ BaseMachinePowered, RMCConstructibleMachine ] # CMU14 (ARCH-01): RMC frame graph; no BaseMachineDestructible (its upstream wreck would add to ours)
   id: CMUChemSynthesizer
-  name: chemical synthesizer
-  description: A sealed reaction chamber with its own thermostat and mixer. Program it with a research report or a vial sample, feed it reactants in beakers or through its inlet pipes, and it runs that recipe's step at the right temperature, sending the product out of its product outlet (or to the output beaker) and the rest to waste. Built on a machine frame; wrench it to move it.
+  name: 化学合成器
+  description: 一个密封的反应室，配有独立的恒温器和搅拌器。用研究报告或小瓶样本对其进行编程，通过烧杯或进料管向其供给反应物，它便会在正确的温度下执行该配方的步骤，将产物从其产物出口送出（或送入输出烧杯），其余则排入废料。安装在机器框架上；用扳手可将其移动。
   components:
   - type: Machine # CMU14 (ARCH-01)
     board: CMUChemSynthesizerMachineCircuitboard

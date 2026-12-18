@@ -1,1 +1,1 @@
-cmu-popper-ghost-cooldown = Занять роль поппера можно через три минуты после смерти. Осталось секунд: { $seconds }.
+cmu-popper-ghost-cooldown = 死亡三分钟后可以担任 popper 角色。剩余秒数：{ $seconds }。

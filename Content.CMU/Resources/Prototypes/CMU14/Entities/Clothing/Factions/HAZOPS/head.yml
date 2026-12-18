@@ -23,8 +23,8 @@
 - type: entity
   parent: RMCHelmetGarbToggleableBase
   id: CMUHelmetGarbPVS71NightVision
-  name: PVS-71 night vision goggles
-  description: HAZOPS-issue night vision goggles that clip into a helmet. Pull them down to see in the dark.
+  name: PVS-71 夜视镜
+  description: HAZOPS 配发的夜视镜，可夹装在头盔上。将其拉下即可在黑暗中视物。
   components:
   - type: CMUHelmetGarbNightVision
   - type: NightVisionItem

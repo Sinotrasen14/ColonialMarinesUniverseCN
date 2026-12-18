@@ -1618,8 +1618,8 @@
 - type: entity
   parent: CMBasePaper
   id: CMUPaperRequisitionSlip
-  name: requisition order slip
-  description: A slip listing what someone wants from requisitions. Needs an APPROVED stamp before the vendor will fill it; once filled, send it down the ASRS lift.
+  name: 请购单
+  description: 一张列出某人想从请购中获取什么的单据。需要盖上 APPROVED 印章，供应商才会予以履行；一旦履行完毕，就将其沿 ASRS 升降机送下去。
   components:
   - type: Sprite
     layers:

@@ -1,13 +1,13 @@
-ent-RUMCWoodenAxe = wooden axe
-    .desc = An axe all of hard wood, its edge fire-hardened. It fells a tree and splits a log, but it will not last: some twenty-five blows, and it is gone.
-ent-RUMCStoneAxe = stone axe
-    .desc = An axe with a head of flaked stone lashed to a haft. It fells a tree and splits a log better than the wooden one and lasts some sixty blows.
-ent-RUMCFlintStriker = flint striker
-    .desc = Two stones to strike a spark from. Hold it to a campfire or a stove with fuel in it, or to something that burns, and strike. Not every strike catches, and the stones wear down.
+ent-RUMCWoodenAxe = 木斧
+    .desc = 一把完全由硬木制成的斧头，斧刃经过火烤硬化。它能砍倒树木、劈开原木，但无法长久使用：大约砍二十五下就会损坏。
+ent-RUMCStoneAxe = 石斧
+    .desc = 一把将打制石制斧头绑在斧柄上的斧头。它比木斧更能砍倒树木、劈开原木，大约能使用六十下。
+ent-RUMCFlintStriker = 燧石取火器
+    .desc = 用两块石头相互敲击取火。将它对准营火或装有燃料的炉灶，或对准任何可燃物，然后敲击。并非每次敲击都能点着，而且石头会逐渐磨损。
 
-au14-craft-recipe-wooden-axe = Wooden axe
-au14-craft-recipe-stone-axe = Stone axe
-au14-craft-recipe-flint-striker = Flint striker
+au14-craft-recipe-wooden-axe = 木斧
+au14-craft-recipe-stone-axe = 石斧
+au14-craft-recipe-flint-striker = 燧石取火器
 
-au14-striker-miss = The spark dies out.
-au14-striker-set-fire = The { $target } catches fire.
+au14-striker-miss = 火花熄灭了。
+au14-striker-set-fire = { $target } 着火了。
