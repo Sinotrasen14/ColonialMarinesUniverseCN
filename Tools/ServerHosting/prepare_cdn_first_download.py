@@ -196,7 +196,7 @@ def main():
     if uploaded.exists():
         say("This build was uploaded before; not uploading it again.")
     elif args.upload:
-        command = args.upload.format(file=str(path), name=name)
+        command = args.upload.format(file=str(path), name=name, python=sys.executable, here=f"{HERE}{os.sep}")
         say(f"Uploading to the CDNs, progress below: {command}")
         started = time.monotonic()
         subprocess.run(command, shell=True, check=True)
@@ -285,7 +285,8 @@ def delete_old_uploads(record: Path, current: str, command: str, delay_minutes: 
         time.sleep(delay_minutes * 60)
     remaining = [current]
     for name in old:
-        result = subprocess.run(command.format(name=name), shell=True)
+        result = subprocess.run(command.format(name=name, python=sys.executable, here=f"{HERE}{os.sep}"),
+                                shell=True)
         if result.returncode == 0:
             say(f"Deleted {name} from the buckets")
         else:

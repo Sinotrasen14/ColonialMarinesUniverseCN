@@ -11,7 +11,6 @@ import configparser
 import getpass
 import os
 import re
-import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -215,10 +214,18 @@ def main():
         "r2": {"region": "auto", **common, "s3": "addressing_style = path\n" + bandwidth},
     })
 
-    s4_cp = f'aws s3 cp "{{file}}" s3://{s4_bucket}/{s4_prefix}{{name}} --endpoint-url {S4_ENDPOINT} --profile s4'
-    r2_cp = f'aws s3 cp "{{file}}" s3://{r2_bucket}/{r2_prefix}{{name}} --endpoint-url {r2_url} --profile r2'
-    s4_rm = f"aws s3 rm s3://{s4_bucket}/{s4_prefix}{{name}} --endpoint-url {S4_ENDPOINT} --profile s4"
-    r2_rm = f"aws s3 rm s3://{r2_bucket}/{r2_prefix}{{name}} --endpoint-url {r2_url} --profile r2"
+    # s3_transfer.py rather than the AWS CLI, which reported uploads that never reached the buckets.
+    # prepare_cdn_first_download.py fills in {python}, {here}, {file} and {name}.
+    transfer = '"{python}" "{here}s3_transfer.py"'
+    limit = f" --max-mb-per-second {speed}" if float(speed) > 0 else ""
+    s4_dest = (f"--endpoint {S4_ENDPOINT} --region {S4_REGION} --bucket {s4_bucket} --key {s4_prefix}{{name}} "
+               "--profile s4 --addressing virtual")
+    r2_dest = (f"--endpoint {r2_url} --region auto --bucket {r2_bucket} --key {r2_prefix}{{name}} "
+               "--profile r2 --addressing path")
+    s4_cp = f'{transfer} upload "{{file}}" {s4_dest}{limit}'
+    r2_cp = f'{transfer} upload "{{file}}" {r2_dest}{limit}'
+    s4_rm = f"{transfer} delete {s4_dest}"
+    r2_rm = f"{transfer} delete {r2_dest}"
     if mode == "1":
         # R2 has no per-link download limit; its egress is free either way.
         default_target = (f"type = s3\nendpoint = {r2_url}\nregion = auto\nbucket = {r2_bucket}\n"
@@ -288,8 +295,6 @@ keep_days = {get(old, 'prepare', 'keep_days', '7')}
         while check() in ("InvalidAccessKeyId", "SignatureDoesNotMatch") and ask_yes(f"  重新输入{what}密钥？", True):
             ask_keys(creds, profile, what, id_name, secret_name, force=True)
             write_aws_files(creds, {})
-    if not shutil.which("aws"):
-        print("\n注意：没找到 AWS CLI，无法上传。安装：https://awscli.amazonaws.com/AWSCLIV2.msi")
 
 
 if __name__ == "__main__":
