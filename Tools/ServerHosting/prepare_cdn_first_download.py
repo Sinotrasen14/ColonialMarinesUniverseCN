@@ -214,10 +214,12 @@ def main():
     if Path(args.config).exists():
         problems = check_targets(Path(args.config), name, path.stat().st_size)
         if problems:
-            write_include(Path(args.include), "redirects nothing", None)
-            reload_nginx(args)
             for problem in problems:
                 say("  " + problem)
+            # Upload again next time: the upload command may have finished without the file reaching a CDN.
+            uploaded.unlink(missing_ok=True)
+            write_include(Path(args.include), "redirects nothing", None)
+            reload_nginx(args)
             sys.exit("A CDN does not serve the copy, so the redirect stays off and new players download from the "
                      "game server. Fix the problem above, then run download_proxy.bat again.")
 

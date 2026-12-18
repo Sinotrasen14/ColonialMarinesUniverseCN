@@ -200,7 +200,9 @@ def main():
     speed = ask_number("上传限速，MB/s（0 为不限；会占用服务器上行，游戏可能卡）",
                        get(old, "upload", "max_mb_per_second", "0"))
 
-    bandwidth = f"max_bandwidth = {speed}MB/s\n" if float(speed) > 0 else ""
+    # The AWS CLI's newer transfer client cannot limit speed; name the classic one rather than be warned each time.
+    bandwidth = (f"max_bandwidth = {speed}MB/s\npreferred_transfer_client = classic\n"
+                 if float(speed) > 0 else "")
     # Newer AWS CLIs add checksum headers that some S3-compatible stores reject.
     common = {"request_checksum_calculation": "when_required", "response_checksum_validation": "when_required"}
     write_aws_files(creds, {
