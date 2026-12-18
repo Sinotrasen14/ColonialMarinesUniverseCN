@@ -7,11 +7,17 @@ Macau and Taiwan are listed under their own codes and so stay out. Refresh it no
 sends a few players to the other CDN.
 
     python update_cn_ip_ranges.py [--nginx-exe D:/nginx/nginx.exe]
+
+When the server cannot reach APNIC, download the file from the source URL elsewhere and pass its path:
+
+    python update_cn_ip_ranges.py --source D:/delegated-apnic-latest
 """
 import argparse
 import ipaddress
 import os
 import subprocess
+import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -19,17 +25,36 @@ HERE = Path(__file__).resolve().parent
 SOURCE = "https://ftp.apnic.net/stats/apnic/delegated-apnic-latest"
 
 
+def download(url: str) -> str:
+    """Shows progress: the list is a few MB from Australia, slow from some networks."""
+    print(f"Downloading {url}", flush=True)
+    started = time.monotonic()
+    data = bytearray()
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            while chunk := r.read(64 * 1024):
+                data += chunk
+                print(f"\r  {len(data) / 1024:.0f} KB, {time.monotonic() - started:.0f} s", end="", flush=True)
+    except OSError as e:
+        sys.exit(f"\nDownload failed: {e}\nDownload {url} some other way and run this with --source <its path>.")
+    print(flush=True)
+    return data.decode("ascii", "replace")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--source", default=SOURCE)
+    parser.add_argument("--source", default=SOURCE, help="URL or local file of APNIC's delegation list")
     parser.add_argument("--out", default=str(HERE / "cn_ip_ranges.conf"))
     parser.add_argument("--nginx-exe", help="Reload this nginx afterwards")
     parser.add_argument("--nginx-prefix", help="nginx -p folder; defaults to the folder of --nginx-exe")
     parser.add_argument("--nginx-conf", default=str(HERE / "nginx.conf"))
     args = parser.parse_args()
 
-    with urllib.request.urlopen(args.source, timeout=120) as r:
-        text = r.read().decode("ascii", "replace")
+    if Path(args.source).is_file():
+        print(f"Reading {args.source}")
+        text = Path(args.source).read_text(encoding="ascii", errors="replace")
+    else:
+        text = download(args.source)
 
     networks = []
     for line in text.splitlines():
