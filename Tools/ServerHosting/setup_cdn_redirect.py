@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 Asks for the first-download CDN settings and writes cdn_redirect.ini, the AWS CLI profiles holding the keys
-(s4 for Bitiful S4, b2 for Backblaze B2) and the upload and delete commands. Every question shows the saved
+(s4 for Bitiful S4, r2 for Cloudflare R2) and the upload and delete commands. Every question shows the saved
 answer in brackets; Enter keeps it. download_proxy.bat runs this.
 
-Mainland China players get one-download links from Bitiful S4. Everyone else gets B2: public links through
-Cloudflare, or time-limited signed links from a private bucket.
+Mainland China players get one-download links from Bitiful S4. Everyone else gets Cloudflare R2: time-limited
+signed links from a private bucket, or public links through the bucket's custom domain or r2.dev.
 """
 import configparser
 import getpass
@@ -70,9 +70,12 @@ def with_slash(text: str) -> str:
     return text if not text or text.endswith("/") else text + "/"
 
 
-def b2_region(endpoint: str) -> str:
-    match = re.match(r"https?://s3\.([a-z0-9-]+)\.backblazeb2\.com", endpoint)
-    return match.group(1) if match else ""
+def r2_endpoint(account_or_url: str) -> str:
+    """R2's S3 endpoint for an account ID; a full URL (say, an EU jurisdiction endpoint) is kept as given."""
+    text = account_or_url.strip().rstrip("/")
+    if text.startswith("http"):
+        return text
+    return f"https://{text}.r2.cloudflarestorage.com"
 
 
 def ask_keys(creds: configparser.ConfigParser, profile: str, what: str, id_name: str, secret_name: str):
@@ -120,9 +123,11 @@ def write_aws_files(creds: configparser.ConfigParser, profiles: dict[str, dict[s
             f.write("\n")
 
 
-def check_keys(label: str, endpoint: str, region: str, bucket: str, prefix: str, key_id: str, secret: str):
+def check_keys(label: str, endpoint: str, region: str, bucket: str, prefix: str, key_id: str, secret: str,
+               virtual_host: bool = True):
     """Signs a GET for a file that does not exist: 404 means the bucket, keys and signing all work."""
-    url = presign_s3_get(endpoint, region, bucket, prefix + "cdn-setup-check-missing", key_id, secret, 60, {})
+    url = presign_s3_get(endpoint, region, bucket, prefix + "cdn-setup-check-missing", key_id, secret, 60, {},
+                         virtual_host=virtual_host)
     try:
         urllib.request.urlopen(url, timeout=20)
         print(f"  {label}: 可用。")
@@ -134,7 +139,7 @@ def check_keys(label: str, endpoint: str, region: str, bucket: str, prefix: str,
         print(f"  {label}: 失败，HTTP {e.code} {code.group(1).decode() if code else ''}"
               "（检查桶名、端点和密钥）")
     except OSError as e:
-        print(f"  {label}: 连不上 {endpoint}：{e}")
+        print(f"  {label}: 连不上 {endpoint}（检查账户 ID 或端点，以及服务器能否访问它）：{e}")
 
 
 def main():
@@ -153,22 +158,23 @@ def main():
     s4_max = ask_number("每个链接最多下载几次（0 为不限）", get(old, "target.cn", "max_requests", "1"))
     ask_keys(creds, "s4", "缤纷云", "AccessKey", "SecretKey")
 
-    print("\n-- 其他地区：Backblaze B2 --")
-    b2_bucket = ask("存储桶名", get(old, "upload.b2", "bucket", get(old, "target.default", "bucket")))
-    b2_endpoint = ask("S3 端点（B2 桶详情页的 Endpoint）",
-                      get(old, "upload.b2", "endpoint",
-                          get(old, "target.default", "endpoint", "https://s3.us-west-004.backblazeb2.com")))
-    if not b2_endpoint.startswith("http"):
-        b2_endpoint = "https://" + b2_endpoint
-    region = b2_region(b2_endpoint) or ask("区域", get(old, "upload.b2", "region", "us-west-004"))
-    b2_prefix = with_slash(ask("桶内文件夹", get(old, "upload.b2", "prefix", get(old, "target.default", "prefix", "ss14/"))))
-    mode = ask("下载链接：1 = 公开链接（公开桶，经 Cloudflare）  2 = 签名链接（私有桶，约 10 分钟有效）",
-               "2" if get(old, "target.default", "type") == "s3" else "1")
+    print("\n-- 其他地区：Cloudflare R2 --")
+    r2_account = ask("账户 ID（Cloudflare 控制台 R2 页面上的 Account ID；也可以直接填完整的 S3 端点网址）",
+                     get(old, "upload.r2", "account"))
+    r2_url = r2_endpoint(r2_account)
+    r2_bucket = ask("存储桶名", get(old, "upload.r2", "bucket"))
+    r2_prefix = with_slash(ask("桶内文件夹", get(old, "upload.r2", "prefix", "ss14/")))
+    mode = ""
+    while mode not in ("1", "2"):
+        mode = ask("下载链接：1 = 签名链接（桶保持私有，约 10 分钟有效，推荐）  "
+                   "2 = 公开链接（桶绑定了自定义域名或开启了 r2.dev）",
+                   "2" if get(old, "target.default", "type") == "static" else "1")
     public_url = ""
-    if mode != "2":
-        public_url = with_slash(ask(f"公开下载地址：桶内文件夹 {b2_prefix} 对应的网址",
+    if mode == "2":
+        public_url = with_slash(ask(f"公开下载地址：桶内文件夹 {r2_prefix} 对应的网址，例如 https://dl.你的域名/{r2_prefix}",
                                     get(old, "target.default", "base_url")))
-    ask_keys(creds, "b2", "B2", "keyID", "applicationKey")
+    print("  R2 密钥：Cloudflare 控制台 R2 →「管理 API 令牌」创建，权限选「对象读和写」、只给这个桶。")
+    ask_keys(creds, "r2", "R2", "Access Key ID", "Secret Access Key")
 
     print("\n-- 上传 --")
     speed = ask_number("上传限速，MB/s（0 为不限；会占用服务器上行，游戏可能卡）",
@@ -179,22 +185,23 @@ def main():
     common = {"request_checksum_calculation": "when_required", "response_checksum_validation": "when_required"}
     write_aws_files(creds, {
         "s4": {"region": S4_REGION, **common, "s3": "addressing_style = virtual\n" + bandwidth},
-        "b2": {"region": region, **common, "s3": bandwidth or "addressing_style = auto\n"},
+        "r2": {"region": "auto", **common, "s3": "addressing_style = path\n" + bandwidth},
     })
 
     s4_cp = f'aws s3 cp "{{file}}" s3://{s4_bucket}/{s4_prefix}{{name}} --endpoint-url {S4_ENDPOINT} --profile s4'
-    b2_cp = f'aws s3 cp "{{file}}" s3://{b2_bucket}/{b2_prefix}{{name}} --endpoint-url {b2_endpoint} --profile b2'
+    r2_cp = f'aws s3 cp "{{file}}" s3://{r2_bucket}/{r2_prefix}{{name}} --endpoint-url {r2_url} --profile r2'
     s4_rm = f"aws s3 rm s3://{s4_bucket}/{s4_prefix}{{name}} --endpoint-url {S4_ENDPOINT} --profile s4"
-    b2_rm = f"aws s3 rm s3://{b2_bucket}/{b2_prefix}{{name}} --endpoint-url {b2_endpoint} --profile b2"
-    if mode == "2":
-        default_target = (f"type = s3\nendpoint = {b2_endpoint}\nregion = {region}\nbucket = {b2_bucket}\n"
-                          f"prefix = {b2_prefix}\naddressing = virtual\nexpires = 600\nexpires_jitter = 60\n"
-                          "max_requests = 0\nprofile = b2\n")
+    r2_rm = f"aws s3 rm s3://{r2_bucket}/{r2_prefix}{{name}} --endpoint-url {r2_url} --profile r2"
+    if mode == "1":
+        # R2 has no per-link download limit; its egress is free either way.
+        default_target = (f"type = s3\nendpoint = {r2_url}\nregion = auto\nbucket = {r2_bucket}\n"
+                          f"prefix = {r2_prefix}\naddressing = path\nexpires = 600\nexpires_jitter = 60\n"
+                          "max_requests = 0\nprofile = r2\n")
     else:
         default_target = f"type = static\nbase_url = {public_url}\n"
 
     INI.write_text(f"""; Written by setup_cdn_redirect.py; run download_proxy.bat to change it.
-; Keys are in the AWS CLI profiles s4 and b2 ({credentials_file()}), not here.
+; Keys are in the AWS CLI profiles s4 and r2 ({credentials_file()}), not here.
 
 [redirect]
 enabled = {'true' if enabled else 'false'}
@@ -216,22 +223,21 @@ max_requests = {s4_max}
 max_requests_param = x-bitiful-max-requests
 profile = s4
 
-; Everyone else: Backblaze B2.
+; Everyone else: Cloudflare R2.
 [target.default]
 {default_target}
-; Where the B2 copies go, for the commands below.
-[upload.b2]
-bucket = {b2_bucket}
-endpoint = {b2_endpoint}
-region = {region}
-prefix = {b2_prefix}
+; Where the R2 copies go, for the commands below.
+[upload.r2]
+account = {r2_account}
+bucket = {r2_bucket}
+prefix = {r2_prefix}
 
 [upload]
 max_mb_per_second = {speed}
 
 [prepare]
-upload = {s4_cp} && {b2_cp}
-delete = {s4_rm} && {b2_rm}
+upload = {s4_cp} && {r2_cp}
+delete = {s4_rm} && {r2_rm}
 delete_delay_minutes = {get(old, 'prepare', 'delete_delay_minutes', '15')}
 keep_days = {get(old, 'prepare', 'keep_days', '7')}
 """, encoding="utf-8")
@@ -240,8 +246,8 @@ keep_days = {get(old, 'prepare', 'keep_days', '7')}
     print("\n检查密钥：")
     check_keys("缤纷云", S4_ENDPOINT, S4_REGION, s4_bucket, s4_prefix,
                creds["s4"]["aws_access_key_id"], creds["s4"]["aws_secret_access_key"])
-    check_keys("B2", b2_endpoint, region, b2_bucket, b2_prefix,
-               creds["b2"]["aws_access_key_id"], creds["b2"]["aws_secret_access_key"])
+    check_keys("R2", r2_url, "auto", r2_bucket, r2_prefix,
+               creds["r2"]["aws_access_key_id"], creds["r2"]["aws_secret_access_key"], virtual_host=False)
     if not shutil.which("aws"):
         print("\n注意：没找到 AWS CLI，无法上传。安装：https://awscli.amazonaws.com/AWSCLIV2.msi")
 
