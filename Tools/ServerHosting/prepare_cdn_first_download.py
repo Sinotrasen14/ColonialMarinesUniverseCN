@@ -28,6 +28,7 @@ import struct
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -192,7 +193,9 @@ def main():
     uploaded = path.with_suffix(".uploaded")
     record = out_dir / "uploaded_builds.txt"
     newly_uploaded = False
-    if args.upload and not uploaded.exists():
+    if uploaded.exists():
+        say("This build was uploaded before; not uploading it again.")
+    elif args.upload:
         command = args.upload.format(file=str(path), name=name)
         say(f"Uploading to the CDNs, progress below: {command}")
         started = time.monotonic()
@@ -203,8 +206,21 @@ def main():
         if name not in names:
             write_record(record, names + [name])
         newly_uploaded = True
+    else:
+        say("No upload command ([prepare] upload in cdn_redirect.ini); the copy has to be on the CDNs already.")
 
-    # Only now that the copy is reachable does nginx send anyone to it.
+    # Only once every CDN serves the copy does nginx send anyone to it. A redirect to a missing or wrong file
+    # would fail the player's download, while without it they just download from the game server.
+    if Path(args.config).exists():
+        problems = check_targets(Path(args.config), name, path.stat().st_size)
+        if problems:
+            write_include(Path(args.include), "redirects nothing", None)
+            reload_nginx(args)
+            for problem in problems:
+                say("  " + problem)
+            sys.exit("A CDN does not serve the copy, so the redirect stays off and new players download from the "
+                     "game server. Fix the problem above, then run download_proxy.bat again.")
+
     write_include(Path(args.include), f"build {manifest_hash}", (len(body), name))
     reload_nginx(args)
     say("Done: new players' first download now goes to the CDN.")
@@ -212,6 +228,36 @@ def main():
 
     if newly_uploaded and args.delete:
         delete_old_uploads(record, name, args.delete, args.delete_delay_minutes)
+
+
+def check_targets(config: Path, name: str, size: int) -> list[str]:
+    """Fetches the copy's first byte through a real link from every target in cdn_redirect.ini. A link limited
+    to one download is used up by this, which costs nothing."""
+    from cdn_redirect import build_link
+
+    ini = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None)
+    with open(config, encoding="utf-8") as f:
+        ini.read_file(f)
+    problems = []
+    for section in ("target.cn", "target.default"):
+        if not ini.has_section(section):
+            continue
+        try:
+            request = urllib.request.Request(build_link(ini[section], name), headers={"Range": "bytes=0-0"})
+            with urllib.request.urlopen(request, timeout=30) as r:
+                total = (r.headers.get("Content-Range") or "").rpartition("/")[2] or r.headers.get("Content-Length")
+        except urllib.error.HTTPError as e:
+            code = re.search(rb"<Code>([^<]+)</Code>", e.read() or b"")
+            problems.append(f"{section}: HTTP {e.code} {code.group(1).decode() if code else ''}".rstrip())
+            continue
+        except Exception as e:
+            problems.append(f"{section}: {e}")
+            continue
+        if str(total) != str(size):
+            problems.append(f"{section}: the CDN's file is {total} bytes, the copy {size}")
+        else:
+            say(f"Checked {section}: the CDN serves the copy")
+    return problems
 
 
 def read_record(record: Path) -> list[str]:
