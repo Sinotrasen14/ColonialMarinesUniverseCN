@@ -94,14 +94,10 @@ au14-job-description-govforplatooncorpsman = 提供战地医疗救护。包扎�
 au14-job-name-govforplatooncorpsman-plural = 战地医护兵
 au14-job-prefix-govforplatooncorpsman = HM
 
-au14-job-name-radiotelephoneoperator = 火力小组组长
-au14-job-name-radiotelephoneoperator-alt = 无线电电话操作员
-au14-job-description-radiotelephoneoperator = 操作远程通信并领导火力小组。
-au14-job-prefix-radiotelephoneoperator = FTL
-
-au14-job-name-radiotrafficoperator = 无线电通信操作员
-au14-job-description-radiotrafficoperator = 监控并转达排部与指挥部之间的无线电通信。
-au14-job-prefix-radiotrafficoperator = RTFO
+au14-job-name-radiotelephoneoperator = 无线电通信操作员
+au14-job-name-radiotelephoneoperator-alt = 无线电通信操作员
+au14-job-description-radiotelephoneoperator = 监控并转达排部与指挥部之间的无线电通信。
+au14-job-prefix-radiotelephoneoperator = RTO
 
 au14-job-name-govforauxsupportsynth = 支援合成人
 au14-job-description-govforauxsupportsynth = 为你的阵营提供后勤、医疗、安保和指挥支援。

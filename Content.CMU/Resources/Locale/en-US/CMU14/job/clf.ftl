@@ -34,7 +34,9 @@ au14-job-name-clfcellleader = CLF 小组长
 au14-job-description-clfcellleader = 带领你的手下并接管殖民地。出击、俘虏和/或击杀任何不投降的政府军。说服当地平民加入你的事业。
 au14-job-prefix-clfcellleader = CIV
 AU14JobCLFCellLeader = CLF 小组长
-
+au14-job-prefix-clfkommissar = KOMM
+au14-job-prefix-clfcombatlifesaver = CLS
+au14-job-prefix-clfrifleman = GRL
 au14-clfsurv-greeting = 在经历了过去几天的恐怖之后，你的小组别无选择，只能暴露自己。
 
     物资耗尽，人手不足，这是你的最后一战。

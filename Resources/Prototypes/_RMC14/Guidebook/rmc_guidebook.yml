@@ -457,7 +457,7 @@
   parent: RMC
   id: RMCGuideRoleParasite
   priority: 5
-  name: "抱脸虫(Parasite)"
+  name: "抱脸虫指南"
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideRoleParasite.xml"
 
 # Xenonid structures
@@ -520,7 +520,7 @@
   text: "/ServerInfo/Guidebook/_RMC14/Chemicals/RMCChemicals.xml"
   priority: 8
   children:
-  #  - RMCElements
+  - Elements # CMU14: share the existing category page
   - RMCMedicine
   #  - RMCNarcotics
   #  - RMCPyrotechnic
@@ -528,8 +528,9 @@
   #  - RMCFoods
   #  - RMCBotanical
   #  - RMCBiological
-  #  - RMCOthers
   - RMCOrdinanceChemicals
+  #  - RMCOthers # CMU14: replaced by Others
+  - Others # CMU14: load uncategorized reagents separately
   filterEnabled: True
 
 - type: guideEntry

@@ -5,6 +5,7 @@
   description: 一个带抽屉的大柜子。
   suffix: Empty
   components:
+  - type: CMULightObstacle # CMU14
   - type: XenoCrusherChargable
     instantDestroy: true
     passOnDestroy: true

@@ -135,22 +135,26 @@
 - type: entity
   parent: CMIDCardBase
   id: AU14IDCardMobBoss
-  name: 生物首领ID卡
+  name: 殖民者 ID 卡
+  suffix: 帮派老大
   components:
-  - type: PresetIdCard
-    job: AU14JobMobBoss
-  - type: JobTitleChanger
-    jobTitle: Colonist
+  - type: Access
+    groups:
+    - aumob
+  - type: IdCard
+    jobTitle: au14-job-name-civiliancolonist
 
 - type: entity
   parent: CMIDCardBase
   id: AU14IDCardMobGoon
-  name: 生物打手ID卡
+  name: 殖民者 ID 卡
+  suffix: 帮派打手
   components:
-  - type: PresetIdCard
-    job: AU14JobMobGoon
-  - type: JobTitleChanger
-    jobTitle: Colonist
+  - type: Access
+    groups:
+    - aumob
+  - type: IdCard
+    jobTitle: au14-job-name-civiliancolonist
 
 # ├──[ CORPORATE ]───────────────────────────────────────────────────┤
 - type: entity

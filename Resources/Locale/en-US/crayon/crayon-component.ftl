@@ -14,4 +14,8 @@ crayon-category-2-alphanum = 数字与字母
 crayon-category-3-symbols = 符号
 crayon-category-4-info = 标识牌
 crayon-category-5-graffiti = 涂鸦
+# CMU14 Stencils Begin: for stencils when using crayons
+crayon-category-6-stencils = 模板
+crayon-category-7-stencils = 模板标记
+# CMU14 End
 crayon-category-random = 随机

@@ -379,6 +379,10 @@
   name: T-20火警响应外套
   description: 一件为UPP工业和应急人员设计的粗犷、无多余装饰的耐火大衣，基于PyroTex LT版型，采用更便宜的国产材料制成。耐热保护在替换材料后依然达标；舒适性则不然。
   components:
+  - type: CMArmor
+    melee: 20
+  - type: ClothingGrantComponents
+    components: []
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/firefighter.rsi
   - type: Clothing

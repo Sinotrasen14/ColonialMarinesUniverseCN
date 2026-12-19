@@ -40,6 +40,7 @@ cmu-medical-scanner-bone                   = 骨头
 cmu-medical-scanner-fracture               = 骨折: { $severity }
 cmu-medical-scanner-fracture-vague         = 骨折：已检测到
 cmu-medical-scanner-bleed-internal         = 内出血
+cmu-medical-scanner-bleed-internal-suppressed = 内出血 (已抑制)
 cmu-medical-scanner-pain-unknown           = 疼痛: ?
 cmu-medical-scanner-pain-none              = 疼痛: 无
 cmu-medical-scanner-pain-mild              = 疼痛: 轻微

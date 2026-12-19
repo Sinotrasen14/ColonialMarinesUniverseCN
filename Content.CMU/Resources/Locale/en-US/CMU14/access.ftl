@@ -23,4 +23,5 @@ cmu-access-opfor-pilot = Opfor 飞行员
 cmu-access-opfor-requisitions = Opfor 补给
 cmu-access-opfor-vehicle-crew = Opfor 载具船员
 cmu-access-staff-officer = 参谋军官
+cmu-access-opfor-commanding-officer = 指挥官
 cmu-access-kitchen = Kitchen
