@@ -2,7 +2,7 @@
   parent: CMWeaponPistolBase
   id: RMCWeaponPistolSU6
   name: SU-6智能手枪
-  description: SU-6智能手枪是一种基于敌我识别（IFF）的副武器，目前正在UNMC进行实地测试。使用改装的.45 ACP IFF子弹。能够进行点射。
+  description: SU-6智能手枪是一种基于敌我识别（IFF）的副武器，目前正由美国殖民海军陆战队（USCM）进行实地测试。使用改装的.45 ACP IFF子弹，支持点射模式。
   components:
   # cmu edit start: built-in ammo counter
   - type: CMUAmmoCounter

@@ -54,3 +54,8 @@ cmu-construction-robot-hud-construction = 施工
 cmu-construction-robot-hud-repair = 修复
 cmu-construction-robot-hud-hazard = 正在避开危险
 cmu-construction-robot-plan-only = 此计划必须由施工无人车建造。
+cmu-construction-robot-examine-help =
+    佩戴智能焊接面罩，右键点击施工无人车取得所有权。
+    放置施工计划，通过面罩控制任务和移动。
+    将材料放在计划附近，或右键点击补给箱将其分配给无人车。
+    将焊接燃料罐拖到无人车上即可加注燃料。

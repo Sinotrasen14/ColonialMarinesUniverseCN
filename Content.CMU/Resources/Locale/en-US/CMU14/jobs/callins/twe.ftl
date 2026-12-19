@@ -6,7 +6,7 @@ cmu-job-title-nspa-tactical-officer = 战术军官
 cmu-ghost-name-nspa-tactical-leader = NSPA 战术小队队长
 cmu-ghost-name-nspa-tactical-officer = NSPA 战术军官
 cmu-job-description-nspa-tactical = 你是内罗伊德星区治安管理局战术小队的一员，被派往普通警员无法应对的地方执行突入、逮捕和恢复秩序的任务。
-cmu-job-rules-nspa-tactical = 你是 NSPA 的成员，即 TWE 的内罗伊德星区治安管理局。你与 TWE 及其盟友为同盟关系，对平民保持中立，对罪犯和 TWE 的敌人持敌对态度。能逮捕就逮捕；必须使用武力时就使用武力。
+cmu-job-rules-nspa-tactical = 你是 NSPA 的成员，即 TWE 的内罗伊德星区治安管理局。你与 TWE 及其盟友为同盟关系，对平民保持中立，与罪犯和 TWE 的敌人关系紧张或不佳。能逮捕就逮捕；必须使用武力时就使用武力。
 
 ## Royal Marines combat engineers
 cmu-job-title-rmc-engineer-lead = 工程兵下士

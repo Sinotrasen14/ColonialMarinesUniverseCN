@@ -305,6 +305,16 @@
 
 - type: entity
   parent: RMCCrateBase
+  id: CMUCrateVehiclePartWheelVanUPP
+  name: UPP van wheel
+  description: A reinforced replacement wheel for UPP vans.
+  components:
+  - type: StorageFill
+    contents:
+    - id: VehicleSPPVanWheel
+
+- type: entity
+  parent: RMCCrateBase
   id: CMUCrateVehiclePartWheelVan
   name: 厢式货车车轮
   description: 用于厢式货车的坚固车轮。可以拆卸或更换。

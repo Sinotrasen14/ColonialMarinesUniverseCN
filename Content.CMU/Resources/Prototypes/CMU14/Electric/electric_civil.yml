@@ -5,7 +5,7 @@
 # The plain concrete is the concrete bag of the game (AU14ConcreteBag, in concrete_bag.yml); the reinforced one is the same bag, darker.
 - type: stack
   id: AU14ReinforcedConcreteBag
-  name: 钢筋混凝土袋
+  name: cmu-stack-reinforced-concrete-bag
   icon: { sprite: CMU14/Items/reinforced_cement.rsi, state: cementbag1 }
   spawn: AU14ReinforcedConcreteBag
   maxCount: 10
@@ -188,6 +188,9 @@
   name: 混凝土墙
   description: 一堵浇筑混凝土墙。
   components:
+  - type: Construction
+    graph: RUMCConcreteWallGraph
+    node: wall
   - type: Damageable
     damageModifierSet: RUMCConcreteWallMod
   - type: Destructible
@@ -218,6 +221,9 @@
   name: 钢筋混凝土墙
   description: 一堵在钢筋周围浇筑混凝土而成的墙。异形的利爪对它无可奈何，酸液也无法腐蚀它。
   components:
+  - type: Construction
+    graph: RUMCReinforcedConcreteWallGraph
+    node: wall
   - type: Damageable
     damageModifierSet: RUMCReinforcedConcreteWallMod
   - type: Destructible

@@ -4,7 +4,7 @@ cmu-humanoid-profile-editor-foxtrot-squad-point-roles = - 如果你以 SL、RTO�
 cmu-humanoid-profile-editor-foxtrot-squad-point-full = - 如果已满，你将加入普通小队
 cmu-humanoid-profile-editor-foxtrot-squad-opted-in = 已选择加入
 cmu-humanoid-profile-editor-foxtrot-squad-opted-out = 选择加入
-cmu-humanoid-profile-editor-foxtrot-squad-tooltip = 当你以 Squad Leader、Radio Traffic Operator、Combat Technician、Corpsman 或 Rifleman 身份加入 GOVFOR 或 OPFOR 时生效。
+cmu-humanoid-profile-editor-foxtrot-squad-tooltip = 当你以 Squad Leader、Radio Telephone Operator、Combat Technician、Corpsman 或 Rifleman 身份加入 GOVFOR 或 OPFOR 时生效。
 
 cmu-foxtrot-squad-confirm-title = 已为 {$squad} 预留
 cmu-foxtrot-squad-confirm-prompt = 仅剩的 {$job} 名额已为 {$squad} 预留，该小队负责建造并保卫 FOB。

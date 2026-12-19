@@ -5,7 +5,7 @@ cmu-job-title-upp-kommissar-guard = 政委卫兵
 cmu-upp-kommissar-guard-name = UPP 政委卫兵
 cmu-upp-kommissar-guard-supervisors = 你所护卫的政委
 cmu-upp-kommissar-guard-description = 你是一名 UPP 一线步兵，被指派护卫一名政委。保护他们的安全，执行他们的命令，并执行他们下达的判决。
-cmu-upp-kommissar-guard-rules = 你是 UPP 的一员。你与 UPP 结盟，对平民保持中立，对联盟的敌人敌对。保护你的政委并服从他们的命令；任何处决都必须由他们下令。
+cmu-upp-kommissar-guard-rules = 你是 UPP 的一员。你与 UPP 结盟，对平民保持中立，与联盟的敌人关系紧张或不佳。保护你的政委并服从他们的命令；任何处决都必须由他们下令。
 
 ## UPP naval infantry sniper pair
 cmu-job-title-uppline-sniper = 狙击手
@@ -38,7 +38,7 @@ cmu-ghost-name-upptd-patrol-squadleader = 领土防卫班班长
 cmu-ghost-name-upptd-patrol-rifleman = 领土防卫步枪手
 cmu-ghost-name-upptd-patrol-loader = 领土防卫装填手
 cmu-upptd-patrol-description = 你的 UPP 领土防卫巡逻队已被派来支援该地区的 UPP 部队。与他们汇合并服从他们的命令。
-cmu-upptd-patrol-rules = 你是 UPP 领土防卫的一员。你与 UPP 结盟，对平民保持中立，对 UPP 的敌人敌对。
+cmu-upptd-patrol-rules = 你是 UPP 领土防卫的一员。你与 UPP 结盟，对平民保持中立，与 UPP 的敌人关系紧张或不佳。
 
 # UPP Ministry of Space Security Team
 au14-mssthirdparty-greeting = 你是 UPP 太空安全部的一名非正式合作者。

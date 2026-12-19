@@ -226,10 +226,10 @@
 - type: entity
   parent: CMUDogTagsOPFOR
   id: AU14JobIDCardOPFORRadioTrafficOperator
-  name: 无线电通信操作员身份牌
+  name: 无线电电话操作员身份牌
   components:
   - type: PresetIdCard
-    job: AU14JobOPFORRadioTrafficOperator
+    job: AU14JobOPFORRadioTelephoneOperator
 
 - type: entity
   parent: AU14IDCardOPFOR

@@ -32,8 +32,8 @@
 
 - type: entity
   id: ActionFindParasite
-  name: 寻找寄生虫
-  description: 找可操控的幽灵寄生虫
+  name: 寻找抱脸虫 # CMU14
+  description: 寻找可供游玩的抱脸虫。
   components:
   - type: Action
     checkCanInteract: false

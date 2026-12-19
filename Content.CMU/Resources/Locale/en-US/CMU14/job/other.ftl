@@ -443,7 +443,7 @@ au14-job-greeting-IASFsurv = 你被困在这个殖民地，运输飞船燃料耗
 
     你是三世界帝国帝国武装太空部队的成员，你对平民和其他国家中立，对CLF敌对。
 
-au14-job-rules-IASFsurv = 你是TWE IASF的成员，你对平民和其他国家中立，对CLF敌对。
+au14-job-rules-IASFsurv = 你是TWE IASF的成员，你对平民和其他国家中立，对CLF关系紧张。
     在目睹威胁数天后，你完全知晓其存在。
 cmu-job-name-iasf-mortar-gunner = 迫击炮手
 cmu-job-name-iasf-mortar-loader = 迫击炮装填手

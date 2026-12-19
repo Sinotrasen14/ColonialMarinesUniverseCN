@@ -3,7 +3,7 @@
 ## Shared Prodigy call-in text
 cmu-prodigy-callin-greeting = 你的 Prodigy 团队已受雇为此次行动提供支援。向地面的 Prodigy 指挥部报到并开始工作。
 cmu-prodigy-callin-supervisors = 地面的 Prodigy 指挥部
-cmu-prodigy-callin-rules = 你是 Prodigy 安全公司的承包商。你与 Prodigy 结盟，对平民保持中立，对 Prodigy 的敌人敌对。
+cmu-prodigy-callin-rules = 你是 Prodigy 安全公司的承包商。你与 Prodigy 结盟，对平民保持中立，与 Prodigy 的敌人关系紧张或不佳。
 
 ## Prodigy security guard detail
 cmu-job-title-prodigy-guard-lead = 高级警卫

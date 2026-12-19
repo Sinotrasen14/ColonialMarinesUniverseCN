@@ -103,3 +103,4 @@ cmu-industry-recipes-path-external = ↳ 在已记录的 RUMC 生产图之外获
 cmu-industry-recipes-path-cycle = ↳ 此路线循环回到较早的材料；请使用另一条列出的路线。
 cmu-industry-recipes-path-depth = ↳ 路径继续；打开该原料的指南条目以查看剩余阶段。
 cmu-reagent-name-asrs-crude-oil = ASRS 原油原料
+cmu-industry-recipes-build-machines = 建造一台机器

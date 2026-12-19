@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: CMU14WYPMCM5XHelmet
-  name: M5X 头盔
-  description: 一款全封闭式装甲头盔，专为与 M5-X 外骨骼整合而设计。头盔内部闻起来像医院的味道。
+  name: M5-X 动力战斗瞄具
+  description: 一款与 M5-X 外骨骼整合的全封闭式装甲头盔，配备可激活先进热成像系统的平视显示器。
   components:
   - type: Item
     size: Normal
@@ -40,6 +40,13 @@
     - FacialHair
   - type: ItemTogglePointLight
   - type: RMCSuitLight
+  - type: NightVisionItem
+    actionId: RMCActionToggleSmartGunSight
+    enableOnEquip: false
+    slotFlags: HEAD
+    green: true
+    defaultState: Full
+    blockScopes: true
   - type: PointLight
     enabled: false
     radius: 5

@@ -11,3 +11,4 @@ cmu14-walker-permanent-death = 菌丝纽带断裂了。你真正地死去了。
 cmu14-walker-rise = 你再次崛起，被菌丝体所束缚！
 
 cmu14-walker-examine-fungal-growth = { CAPITALIZE(SUBJECT($user)) } { CONJUGATE-HAVE($user) } 一团厚厚的真菌增生在 { POSS-ADJ($user) } 头上搏动着。
+cmu-walker-hive-full = 你的巢群无法再维持另一名行者。

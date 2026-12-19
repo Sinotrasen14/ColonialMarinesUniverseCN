@@ -1,5 +1,6 @@
 cmu-colony-mail-order = 殖民地邮件
 cmu-colony-mail-arrived = 殖民地邮件已到达 ASRS。请投递并将签收单送回下方。
+cmu-colony-mail-wrong-recipient = 只有 {$name} 能打开这个包裹。
 cmu-colony-mail-parcel-name = 寄给 {$name} 的包裹
 cmu-colony-mail-parcel-desc = 一个寄给 {$name}（{$job}）的包裹。邮件箱里有它的投递回执。
 cmu-colony-mail-receipt-name = 投递回执（{$name}）
