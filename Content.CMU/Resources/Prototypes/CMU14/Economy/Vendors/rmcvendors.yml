@@ -1131,8 +1131,8 @@
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
   - type: CMAutomatedVendor
     jobs:
-    - AU14JobGOVFORRadioTrafficOperator
-    - AU14JobOPFORRadioTrafficOperator
+    - AU14JobGOVFORRadioTelephoneOperator
+    - AU14JobOPFORRadioTelephoneOperator
     sections:
     - name: Equipment
       takeAll: CMStandard
@@ -1694,6 +1694,10 @@
       - id: AU14TentBigFoldedSurgical
         amount: 1
       - id: RMCTentUNMCExtendedMessFolded
+        amount: 1
+      - id: CMUTentExtraLargeFolded
+        amount: 1
+      - id: CMUTentExtraLargeMPFolded
         amount: 1
 
 - type: entity
