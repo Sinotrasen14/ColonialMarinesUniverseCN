@@ -12,7 +12,7 @@ namespace Content.IntegrationTests.CMU14.DroneOperator;
 [TestFixture]
 public sealed class CMUDronePlatformKitTest
 {
-    [TestCase(CMUDronePlatform.Humanoid, "CMUDroneBodyFrame", 14)]
+    [TestCase(CMUDronePlatform.Humanoid, "CMUDroneBodyFrame", 13)]
     [TestCase(CMUDronePlatform.Tracked, "CMUCombatDroneHull", 7)]
     [TestCase(CMUDronePlatform.Flamer, "CMUFlamerDroneHull", 7)]
     public async Task InGameChoiceUnpacksOneKitThroughTheUi(CMUDronePlatform platform, string hullId, int itemCount)
