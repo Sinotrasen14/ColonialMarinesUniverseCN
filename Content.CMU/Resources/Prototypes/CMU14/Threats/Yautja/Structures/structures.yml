@@ -3646,6 +3646,7 @@
     - type: Fixtures
       fixtures:
         fix1:
+          shape: !type:PhysShapeAabb {}
           hard: false
 
 - type: entity
