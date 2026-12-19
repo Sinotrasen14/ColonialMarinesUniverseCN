@@ -1,10 +1,6 @@
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
-using Content.Server.CMU14.Round;
 using Content.Server.CrewManifest;
-using Content.Server.Voting;
-using Content.Server.Voting.Managers;
-using Content.Shared._RMC14.Rules;
 using Content.Shared.CMU14.util;
 using Content.Shared.Station.Components;
 using Content.Shared.StationRecords;
@@ -64,30 +60,12 @@ public sealed class CMURoundStartRecoveryTest : GameTest
     }
 
     [Test]
-    public async Task ProdigyCanWinAnEligiblePlatoonVote()
+    public async Task ProdigyIsHiddenFromPlatoonVotes()
     {
         await Server.WaitAssertion(() =>
         {
-            var planet = SProtoMan.Index<EntityPrototype>("CMUPlanetLV624");
-            var config = (RMCPlanetMapPrototypeComponent) planet.Components["RMCPlanetMapPrototype"].Component;
-            var options = new VoteOptions { Duration = TimeSpan.Zero, CarryoverEnabled = false };
-            foreach (var id in config.PlatoonsGovfor)
-            {
-                var platoon = SProtoMan.Index<PlatoonPrototype>(id);
-                if (platoon.ShowInVote)
-                    options.Options.Add((platoon.ID, platoon));
-            }
-
-            AuRoundSelectionRules.ExcludePrevious(options.Options, "USCM", option => ((PlatoonPrototype) option.data).ID);
-            var index = options.Options.FindIndex(option => option.text == "ProdigySF");
-            Assert.That(index, Is.GreaterThanOrEqualTo(0));
-            var manager = Server.ResolveDependency<IVoteManager>();
-            var vote = manager.CreateVote(options);
-            object? winner = null;
-            vote.OnFinished += (_, args) => winner = args.Winner;
-            vote.CastVote(ServerSession!, index);
-            manager.Update();
-            Assert.That(winner, Is.SameAs(SProtoMan.Index<PlatoonPrototype>("ProdigySF")));
+            var prodigy = SProtoMan.Index<PlatoonPrototype>("ProdigySF");
+            Assert.That(prodigy.ShowInVote, Is.False);
         });
     }
 }
