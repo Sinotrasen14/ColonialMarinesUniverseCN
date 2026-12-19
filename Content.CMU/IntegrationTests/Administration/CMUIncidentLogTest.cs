@@ -825,6 +825,32 @@ public sealed class CMUIncidentLogTest : GameTest
     }
 
     [Test]
+    public async Task ArchivedReplayBoundsUseOnlyTheRequestedRound()
+    {
+        var round = _ticker.RoundId;
+        var missing = await _database.GetCMUReplayBounds(-1, CancellationToken.None);
+        Assert.That(missing, Is.Null);
+        var marker = Guid.NewGuid();
+        await Server.WaitPost(() => _logs.Add(LogType.Chat, LogImpact.Low, $"Replay boundary {marker}"));
+        var query = new LogFilter { Round = round, Search = marker.ToString() };
+        await PoolManager.WaitUntil(Server, async () =>
+        {
+            await foreach (var log in _database.GetAdminLogs(query))
+                return true;
+            return false;
+        });
+
+        var bounds = await _database.GetCMUReplayBounds(round, CancellationToken.None);
+        Assert.That(bounds, Is.Not.Null);
+        var dates = new List<DateTime>();
+        await foreach (var log in _database.GetAdminLogs(new LogFilter { Round = round, IncludeNonPlayers = true }))
+            dates.Add(log.Date);
+        Assert.That(bounds!.Value.First, Is.EqualTo(dates.Min()));
+        Assert.That(bounds.Value.Last, Is.EqualTo(dates.Max()));
+        Assert.That(bounds.Value.First.Kind, Is.EqualTo(DateTimeKind.Utc));
+    }
+
+    [Test]
     public async Task GroundItemsAppearAndLeaveOnPickupEvenWithoutAnotherLog()
     {
         var map = await Pair.CreateTestMap();

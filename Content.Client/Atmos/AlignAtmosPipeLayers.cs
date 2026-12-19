@@ -11,8 +11,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using System.Numerics;
-// CMU14: using static Robust.Client.Placement.PlacementManager;
-using static Robust.Client.Placement.PlacementSystem;
+using static Robust.Client.Placement.PlacementManager;
 
 namespace Content.Client.Atmos;
 
@@ -41,8 +40,7 @@ public sealed partial class AlignAtmosPipeLayers : SnapgridCenter
     private const float GuideRadius = 0.1f;
     private const float GuideOffset = 0.21875f;
 
-    // CMU14: public AlignAtmosPipeLayers(PlacementManager pMan) : base(pMan)
-    public AlignAtmosPipeLayers(PlacementSystem pMan) : base(pMan)
+    public AlignAtmosPipeLayers(PlacementManager pMan) : base(pMan)
     {
         IoCManager.InjectDependencies(this);
 

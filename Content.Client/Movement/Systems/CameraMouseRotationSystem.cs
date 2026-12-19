@@ -20,9 +20,7 @@ public sealed partial class CameraMouseRotationSystem : EntitySystem
 
     [Dependency] private IInputManager _input = default!;
     [Dependency] private IClyde _clyde = default!;
-    // CMU14
-    // [Dependency] private IPlacementManager _placement = default!;
-    [Dependency] private PlacementSystem _placement = default!;
+    [Dependency] private IPlacementManager _placement = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private SharedMoverController _mover = default!;
