@@ -267,8 +267,15 @@ public sealed class CMUIncidentLogTest : GameTest
                     maps.SetTile(map, grid, Vector2i.Zero, new Tile(Server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId));
                 }
                 Assert.That(levels.TryAddMapsIntoZNetwork(network, new() { [lower] = -1, [upper] = 0 }));
-                for (var i = 0; i < 10; i++)
+                // Establish the current round and prioritize the upper tile over unrelated pooled maps.
+                var person = new CMUIncidentSceneSystem.MotionPoint(1, other, new Vector2(0.5f), 0, false, "Sam", "CMMobHuman", null);
+                var frame = new CMUIncidentSceneSystem.MotionFrame(now, [person]);
+                recorder.RecordMotion(_ticker.RoundId, frame);
+                recorder.QueueTerrain(frame);
+                var above = point with { Map = other };
+                for (var i = 0; i < 10 && !recorder.HasTerrain(_ticker.RoundId, above, now); i++)
                     recorder.SampleTerrain(now);
+                Assert.That(recorder.HasTerrain(_ticker.RoundId, above, now), Is.True);
                 var options = recorder.RecordedLevels(_ticker.RoundId, point, now);
                 Assert.That(options, Is.EqualTo(new[] { new CMUReplayLevel(point.Map, -1), new CMUReplayLevel(other, 0) }));
                 Assert.That(recorder.RecordedLevels(_ticker.RoundId + 1, point, now), Is.Null);

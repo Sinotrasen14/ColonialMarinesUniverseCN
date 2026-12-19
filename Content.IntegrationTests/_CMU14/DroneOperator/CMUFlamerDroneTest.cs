@@ -125,9 +125,13 @@ public sealed class CMUFlamerDroneTest
         {
             var clientEntities = pair.Client.EntMan;
             var clientDrone = clientEntities.GetEntity(netDrone);
+            // CMU14: Set the on-screen facing after prediction and camera attachment have settled.
+            var transform = clientEntities.System<SharedTransformSystem>();
+            var eyeRotation = pair.Client.ResolveDependency<IEyeManager>().CurrentEye.Rotation;
+            transform.SetWorldRotation(clientDrone, -eyeRotation);
             clientEntities.System<CMUFlamerDroneVisualizerSystem>().FrameUpdate(0);
             var sprites = clientEntities.System<SpriteSystem>();
-            var transform = clientEntities.System<SharedTransformSystem>();
+            // CMU14: var transform = clientEntities.System<SharedTransformSystem>();
             var effects = GetClawEffects(clientEntities, clientDrone);
             Assert.That(effects, Has.Count.EqualTo(2), "A real shot must create a welding effect and glow at each claw tip.");
             var first = effects.Single(uid => EffectOffset(uid).X < 0);
@@ -145,12 +149,18 @@ public sealed class CMUFlamerDroneTest
                 Assert.That(clientEntities.GetComponent<SpriteComponent>(effect).Offset, Is.EqualTo(Vector2.Zero));
             }
             Assert.That(Vector2.Distance(EffectOffset(first), new Vector2(-1, -9) / 32), Is.LessThan(0.0001f));
-            transform.SetWorldRotation(clientDrone, Direction.East.ToAngle());
+            // CMU14: Check both south-facing tips before rotating the sprite east.
+            Assert.That(Vector2.Distance(EffectOffset(second), new Vector2(1, -9) / 32), Is.LessThan(0.0001f));
+            // transform.SetWorldRotation(clientDrone, Direction.East.ToAngle());
+            transform.SetWorldRotation(clientDrone, Direction.East.ToAngle() - eyeRotation);
             clientEntities.System<CMUFlamerDroneVisualizerSystem>().FrameUpdate(0);
             Assert.That(Vector2.Distance(EffectOffset(first), new Vector2(4, 12) / 32), Is.LessThan(0.0001f), "The first effect must follow the upper claw in Side A.");
             Assert.That(Vector2.Distance(EffectOffset(second), new Vector2(4, 5) / 32), Is.LessThan(0.0001f), "The second effect must follow the lower claw in Side A.");
 
-            Vector2 EffectOffset(EntityUid effect) => transform.GetWorldPosition(effect) - transform.GetWorldPosition(clientDrone);
+            // CMU14: The nozzle offsets are defined in screen space.
+            // Vector2 EffectOffset(EntityUid effect) => transform.GetWorldPosition(effect) - transform.GetWorldPosition(clientDrone);
+            Vector2 EffectOffset(EntityUid effect) =>
+                eyeRotation.RotateVec(transform.GetWorldPosition(effect) - transform.GetWorldPosition(clientDrone));
         });
         await server.WaitRunTicks(100);
         await server.WaitAssertion(() =>
