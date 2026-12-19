@@ -174,9 +174,7 @@ namespace Content.Client.Construction
                     // If we got the id of the prototype, we exit the “recursion” by clearing the stack.
                     stack.Clear();
 
-                    // CMU14: cache only recipes whose target is available.
-                    // if (!ProtoMan.Resolve(entityId, out var proto))
-                    if (!ProtoMan.TryIndex(entityId, out EntityPrototype? proto))
+                    if (!ProtoMan.Resolve(entityId, out var proto))
                         continue;
 
                     var name = constructionProto.SetName != null
