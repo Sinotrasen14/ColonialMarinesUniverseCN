@@ -241,7 +241,11 @@
 - type: guideEntry
   parent: RMC
   id: RMCGuideXenonidRoles
+<<<<<<< HEAD
   name: "异形种姓"
+=======
+  name: "Xenomorph Castes" # CMU14
+>>>>>>> upstream/master
   priority: 4
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideXenonidRoles.xml"
   children:
@@ -255,7 +259,11 @@
 - type: guideEntry
   parent: RMC
   id: RMCGuideXenonidT1
+<<<<<<< HEAD
   name: "T1 异形"
+=======
+  name: "Tier 1 Xenomorphs" # CMU14
+>>>>>>> upstream/master
   priority: 1
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideXenonidRoles.xml"
   children:
@@ -288,7 +296,11 @@
 - type: guideEntry
   parent: RMC
   id: RMCGuideXenonidT2
+<<<<<<< HEAD
   name: "T2 异形"
+=======
+  name: "Tier 2 Xenomorphs" # CMU14
+>>>>>>> upstream/master
   priority: 2
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideXenonidRoles.xml"
   children:
@@ -374,7 +386,11 @@
 - type: guideEntry
   parent: RMC
   id: RMCGuideXenonidT3
+<<<<<<< HEAD
   name: "T3 异形"
+=======
+  name: "Tier 3 Xenomorphs" # CMU14
+>>>>>>> upstream/master
   priority: 3
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideXenonidRoles.xml"
   children:
@@ -457,14 +473,22 @@
   parent: RMC
   id: RMCGuideRoleParasite
   priority: 5
+<<<<<<< HEAD
   name: "抱脸虫(Parasite)"
+=======
+  name: "Facehugger Guide" # CMU14
+>>>>>>> upstream/master
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideRoleParasite.xml"
 
 # Xenonid structures
 - type: guideEntry
   parent: RMC
   id: RMCGuideXenonidStructures
+<<<<<<< HEAD
   name: "蜂巢建筑"
+=======
+  name: "Xenomorph Structures" # CMU14
+>>>>>>> upstream/master
   text: "/ServerInfo/Guidebook/_RMC14/RMC14.xml"
   priority: 5
   children:
@@ -490,7 +514,11 @@
   parent: RMC
   id: RMCGuideXenonidMap
   priority: 6
+<<<<<<< HEAD
   name: "异形战术地图"
+=======
+  name: "Xenomorph Map Icons" # CMU14
+>>>>>>> upstream/master
   text: "/ServerInfo/Guidebook/_RMC14/Guides/Xenonid/RMCGuideXenonidMapIcons.xml"
 
 # Cooking
@@ -520,7 +548,7 @@
   text: "/ServerInfo/Guidebook/_RMC14/Chemicals/RMCChemicals.xml"
   priority: 8
   children:
-  #  - RMCElements
+  - Elements # CMU14: share the existing category page
   - RMCMedicine
   #  - RMCNarcotics
   #  - RMCPyrotechnic
@@ -528,8 +556,9 @@
   #  - RMCFoods
   #  - RMCBotanical
   #  - RMCBiological
-  #  - RMCOthers
   - RMCOrdinanceChemicals
+  #  - RMCOthers # CMU14: replaced by Others
+  - Others # CMU14: load uncategorized reagents separately
   filterEnabled: True
 
 - type: guideEntry

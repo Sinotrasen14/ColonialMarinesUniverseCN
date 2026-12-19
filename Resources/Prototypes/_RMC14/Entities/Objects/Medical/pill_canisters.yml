@@ -435,8 +435,13 @@
 - type: entity
   parent: RMCPillCanisterNoSkill
   id: RMCPillCanisterDexalinPlusNoSkill
+<<<<<<< HEAD
   name: Dexalin Plus (德沙林 Plus) 药丸瓶
   description: 这是一个用于储存药物的密封容器。标签上写着“德沙林 Plus（10u，15u OD）用于立即治疗缺氧。”
+=======
+  name: dexalin plus pill bottle
+  description: It's an airtight container for storing medication. It's labeled "Dexalin Plus (5u, 5u OD) Used to instantly treat oxygen deprivation." # CMU14: 5u pills
+>>>>>>> upstream/master
   suffix: DexalinPlus, 16, No Skill
   components:
   - type: Item

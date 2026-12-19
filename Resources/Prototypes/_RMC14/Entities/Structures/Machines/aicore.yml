@@ -1,7 +1,11 @@
 - type: entity
   id: RMCAICore
   name: ARES v3.2
+<<<<<<< HEAD
   description: 这是 UNS Almayer 的人工智能系统。与许多其他军用级人工智能系统一样，这个系统由 We-Yu 制造。
+=======
+  description: This is the artificial intelligence system for the USS Almayer. Like many other military-grade AI systems, this one was manufactured by We-Yu.
+>>>>>>> upstream/master
   placement:
     mode: SnapgridCenter
   components: #has no collission in 13 they have invisible walls behind it
@@ -127,8 +131,13 @@
 - type: entity
   id: RMCAICoreProcessorHERMES
   parent: RMCAICoreProcessor
+<<<<<<< HEAD
   name: ARES 处理器（HERMES）
   description: ARES 处理器（HERMES）的外部组件。主要负责协调普通人与维护无人机。它绝对不是从诺瓦里斯工业偷来的。
+=======
+  name: APOLLO Processor
+  description: The external component of APOLLO's processor. Primarily responsible for coordinating Working Joes. It definitely wasn't stolen from Seegson.
+>>>>>>> upstream/master
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/AIStuff/aicoremachinery.rsi
@@ -190,8 +199,13 @@
 - type: entity
   parent: RMCCommunicationsConsoleBase
   id: RMCAIConsoleHERMES
+<<<<<<< HEAD
   name: HERMES 维护控制器
   description: 一个为方便普通用户及其操作而构建的控制台，让资源分配变得简单。
+=======
+  name: APOLLO Maintenance Controller
+  description: A console built to facilitate Working Joes and their operation, allowing for simple allocation of resources.
+>>>>>>> upstream/master
   components:
   - type: Sprite
     drawdepth: SmallObjects

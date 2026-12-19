@@ -15,8 +15,15 @@ cmu-paramarines-prefix-engineer = ENGR
 cmu-paramarines-prefix-medic = MED
 cmu-paramarines-prefix-pilot = PLT
 cmu-paramarines-prefix-synthetic = SYN
+<<<<<<< HEAD
 
 cmu-paramarines-leader = 伞兵团队长
 cmu-paramarines-commander = 伞兵团指挥官
 cmu-paramarines-rules = 你是三界帝国IASF伞兵团的一名伞兵。跟随你的队长，完成任务，捍卫女皇的荣誉。你敌视UPP，对其他人保持中立，除非受到挑衅。
 cmu-paramarines-greeting = 你是三界帝国IASF伞兵团的一名伞兵。你的分遣队已被空投至该战区以维护帝国利益。跟随你的队长并完成任务。为了女皇与国家！
+=======
+cmu-paramarines-leader = the parachute regiment team leader
+cmu-paramarines-commander = the parachute regiment commander
+cmu-paramarines-rules = You are a paratrooper of the Three World Empire's IASF Parachute Regiment. Follow your team leader, complete the mission, and uphold the honour of the Empress. You have poor or tense relations with the UPP. Treat everyone else as neutral unless provoked.
+cmu-paramarines-greeting = You are a paratrooper of the Three World Empire's IASF Parachute Regiment. Your detachment has been dropped into this theatre to further imperial interests. Follow your team leader and complete the mission. For Empress and country.
+>>>>>>> upstream/master

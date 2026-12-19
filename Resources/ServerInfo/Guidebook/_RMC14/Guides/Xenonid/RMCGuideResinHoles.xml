@@ -1,3 +1,4 @@
+<!-- CMU14: use the in-game xenomorph and facehugger names. -->
 <Document>
   # 树脂陷阱坑
 
@@ -18,6 +19,7 @@
 
   此外，陷阱被破坏时会向蜂巢族群发出警报，你可以将其作为预警感应器，用以刺探敌军动向或封锁宿主可能的绕后侧翼！
 
+<<<<<<< HEAD
   ## 陷阱类型与效果
   - [bold]弱酸陷阱 (Weak acid trap)[/bold]：由次级工蜂、工蜂和哨兵注入。伤害极低，且[bold]不会[/bold]造成眩晕。
   - [bold]普通酸液陷阱 (Normal acid trap)[/bold]：由基础禁卫军、喷吐者、女王和蜂巢领主注入。造成可观的腐蚀伤害并附带短暂眩晕。
@@ -25,4 +27,13 @@
   - [bold]神经毒气陷阱 (Neurotoxin gas trap)[/bold]：由切换为神经毒气模式的沸腾者注入。触发时向四周喷发神经毒气，使宿主遭受迷向眩晕、强效控制并持续削减生命。
   - [bold]酸雾陷阱 (Acid gas trap)[/bold]：由切换为酸性毒气模式的沸腾者注入。喷射出高浓度的腐蚀性酸雾，对范围内的宿主造成毁灭性伤害。
   - [bold]抱脸虫陷阱 (Parasite trap)[/bold]：宿主踩中时会立即被震慑眩晕，潜伏其中的抱脸虫随即飞扑而出直接感染宿主！任何能拾取抱脸虫的异形均可装填，通常多由搬运者负责批量布置。
+=======
+  ##Variants
+  - [bold]Weak acid trap[/bold]: Filled by lesser drones, drones, and sentinels. This trap will do minimal damage and will NOT stun.
+  - [bold]Normal acid trap[/bold]: Filled by base praetorian, spitter, queen, and hivelord. Does a decent amount of damage with a short stun.
+  - [bold]Strong acid traps[/bold]: Filled by burrowers, has a long stun and high damage.
+  - [bold]Neurotoxin gas trap[/bold]: Filled by a boiler with the neurotoxin gas type selected, sprays out neurotoxin gas which gives them debuffs that disorient, stun and damage
+  - [bold]Acid gas trap[/bold]: Filled by boilers with acid gas selected, sprays out acid gas which does high damage to hosts.
+  - [bold]Facehugger trap[/bold]: Stuns a host when they step on it. The facehugger will then jump out and infect the host. Filled by any caste that can pick up a facehugger, however most commonly made by carriers.
+>>>>>>> upstream/master
 </Document>

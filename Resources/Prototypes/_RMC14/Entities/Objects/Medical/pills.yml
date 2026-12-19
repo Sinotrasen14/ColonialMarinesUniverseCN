@@ -289,10 +289,17 @@
   - type: Solution
     id: food
     solution:
+<<<<<<< HEAD
       maxVol: 10
       reagents:
       - ReagentId: CMDexalinPlus
         Quantity: 10
+=======
+        maxVol: 5 # CMU14: 5u Dexalin Plus pills
+        reagents:
+        - ReagentId: CMDexalinPlus
+          Quantity: 5 # CMU14: 5u Dexalin Plus pills
+>>>>>>> upstream/master
   - type: Sprite
     layers:
     - state: pill16

@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+<!-- CMU14: use the in-game xenomorph and facehugger names. -->
+>>>>>>> upstream/master
 <Document>
 
   # 祝贺你在蜂巢诞生！
@@ -33,9 +37,15 @@
     <GuideEntityEmbed Entity="XenoWeeds"/>
   </Box>\n
 
+<<<<<<< HEAD
   - 我们的终极目标是守护女王，并搬运照料她的异卵，让蜂巢生生不息！
   - 异卵必须安放在蜂巢菌毯上，内部孕育着抱脸虫。
   - 我们可以从成熟的异卵中取出抱脸虫，但请切记：离开菌毯或母体的抱脸虫生命极其脆弱短暂！
+=======
+  - Our final goal is to protect the Queen and plant her eggs so our hive may grow!
+  - Eggs can be placed on hive weeds, and contain facehuggers.
+  - Facehuggers can be extracted from the eggs, but be wary that facehuggers have short lifespans away from the weeds!
+>>>>>>> upstream/master
 
   <Box>
     <GuideEntityEmbed Entity="RMCGuidebookXenoQueen"/>
@@ -49,8 +59,13 @@
   - 目标被制伏倒地后，点击并将他们的身躯拖拽到自己身上开始吞咽吞食（吞咽过程中记得继续扑击压制！）。
   - 吞食入腹后，返回最近的蜂巢据点，将宿主吐在异卵上令其感染，随后拖拽宿主到树脂墙上将其牢牢筑巢固定。
 
+<<<<<<< HEAD
   - 当抱脸虫成功扑抱在存活的宿主面部后，不久便会有一只新生的幼虫破胸而出！欢呼吧！
   - 孕育着幼虫的宿主是蜂巢最宝贵的财富，务必尽快将其固定在有蜂巢菌毯滋养的树脂墙上严加看护。
+=======
+  - When a facehugger is placed on a living host, a new larva will be born! Rejoice!
+  - Hosts that hold the growing larva are very precious, and should be secured to a resin wall supported by hive weeds as soon as possible.
+>>>>>>> upstream/master
   <Box>
     <GuideEntityEmbed Entity="RMCGuidebookCorpseColonistBurst"/>
     <GuideEntityEmbed Entity="CMXenoLarva"/>

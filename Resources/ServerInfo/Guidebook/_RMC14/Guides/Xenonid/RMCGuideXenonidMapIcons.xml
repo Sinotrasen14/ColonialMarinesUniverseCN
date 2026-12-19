@@ -1,4 +1,6 @@
+<!-- CMU14: use the in-game xenomorph and facehugger names. -->
 <Document>
+<<<<<<< HEAD
   # 异形战术地图图标
   每种异形在战术小地图上均有专属的识别图标，并根据其所属等阶（Tier）以特定颜色区分：
   - [color=Purple][bold]紫色[/bold][/color]：零阶异形（T0，幼虫 / 抱脸虫 / 次级工蜂）
@@ -10,6 +12,19 @@
   被[textlink="女王" link="RMCGuideRoleQueen"]任命为[color=lightblue]领袖 (Leader)[/color]的异形，其地图图标上方将戴有一顶显眼的蓝色王冠。
   <GuideEntityEmbed Entity="RMCLeaderMapIcon"/>
   ## 异形兵种图标
+=======
+  # Xenomorph Tactical Map Icons
+  Every Xenomorph got their own respective map icon, each having a specific color depending on their Tier.
+  - [color=Purple][bold]Purple[/bold][/color] is given to Tier 0 Xenomorphs.
+  - [color=Green][bold]Green[/bold][/color] is given to Tier 1 Xenomorphs.
+  - [color=Yellow][bold]Yellow[/bold][/color] is given to Tier 2 Xenoninds.
+  - [color=Red][bold]Red[/bold][/color] is given to Tier 3 Xenomorphs.
+
+  ## Leader Crown
+  Xenomorphs appointed as a [color=lightblue]Leader[/color] by the [textlink="Queen" link="RMCGuideRoleQueen"], will have a blue crown added to their map icon.
+  <GuideEntityEmbed Entity="RMCLeaderMapIcon"/>
+  ## Xenomorph Icons
+>>>>>>> upstream/master
   <Box>
     <Box Orientation="Vertical">
       <GuideEntityEmbed Entity="CMXenoLesserDrone" Caption=""/>
@@ -17,7 +32,11 @@
     </Box>
     <Box Orientation="Vertical">
       <GuideEntityEmbed Entity="CMXenoParasite" Caption=""/>
+<<<<<<< HEAD
       <GuideEntityEmbed Entity="RMCParasiteMapIcon" Caption="抱脸虫"/>
+=======
+      <GuideEntityEmbed Entity="RMCParasiteMapIcon" Caption="Child / Facehugger"/>
+>>>>>>> upstream/master
     </Box>
     <Box Orientation="Vertical">
       <GuideEntityEmbed Entity="CMXenoLarva" Caption=""/>
@@ -99,7 +118,11 @@
       <GuideEntityEmbed Entity="RMCQueenMapIcon"/>
     </Box>
   </Box>
+<<<<<<< HEAD
   ## 异形建筑图标 (Xenonid Structure Icons)
+=======
+  ## Xenomorph Structure Icons
+>>>>>>> upstream/master
   <Box>
     <Box Orientation="Vertical">
       <GuideEntityEmbed Entity="HiveCoreXeno" Caption=""/>

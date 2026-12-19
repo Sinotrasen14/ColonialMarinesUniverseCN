@@ -60,5 +60,12 @@ stamp-component-stamped-name-au14-iccl = 星际商务委员会联络员
 
 stamp-component-stamped-name-au14-clfcel = CLF 小组长
 
+<<<<<<< HEAD
 stamp-component-stamped-name-au14-approve = 已批准
 stamp-component-stamped-name-au14-deny = 已拒绝
+=======
+stamp-component-stamped-name-au14-approve = APPROVED
+stamp-component-stamped-name-au14-deny = DENIED
+
+stamp-component-stamped-name-cmu-lasalle-board = Lasalle Bionational Executive Board
+>>>>>>> upstream/master

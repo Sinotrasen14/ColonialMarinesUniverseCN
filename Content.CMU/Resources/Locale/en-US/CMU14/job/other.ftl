@@ -443,6 +443,7 @@ au14-job-greeting-IASFsurv = 你被困在这个殖民地，运输飞船燃料耗
 
     你是三世界帝国帝国武装太空部队的成员，你对平民和其他国家中立，对CLF敌对。
 
+<<<<<<< HEAD
 au14-job-rules-IASFsurv = 你是TWE IASF的成员，你对平民和其他国家中立，对CLF敌对。
     在目睹威胁数天后，你完全知晓其存在。
 cmu-job-name-iasf-mortar-gunner = 迫击炮手
@@ -451,3 +452,13 @@ cmu-ghost-name-iasf-mortar-gunner = IASF 迫击炮手
 cmu-ghost-name-iasf-mortar-loader = IASF 迫击炮装填手
 cmu-job-description-iasf-mortar = 你是来自第24伞兵团的IASF迫击炮小队成员，奉命前往战区为地面部队提供间接火力支援。
 cmu-job-greeting-iasf-mortar = 你的迫击炮小队已被派遣支援本次作战。寻找安全的开火阵地，架设好L53A1迫击炮，并接收地面部队指派的火力打击任务。
+=======
+au14-job-rules-IASFsurv = You are a member of the TWEs IASF, you are neutral to civilians and other countries. You have poor or tense relations with the CLF.
+    You are fully aware of the threat after having witnessed it for several days.
+cmu-job-name-iasf-mortar-gunner = Mortar Gunner
+cmu-job-name-iasf-mortar-loader = Mortar Loader
+cmu-ghost-name-iasf-mortar-gunner = IASF Mortar Gunner
+cmu-ghost-name-iasf-mortar-loader = IASF Mortar Loader
+cmu-job-description-iasf-mortar = You are part of an IASF mortar team from the 24th Parachute Regiment, sent in to give the forces on the ground indirect fire support.
+cmu-job-greeting-iasf-mortar = Your mortar team has been sent in to support the operation. Find a safe firing position, get the L53A1 set up and take fire missions from the forces on the ground.
+>>>>>>> upstream/master

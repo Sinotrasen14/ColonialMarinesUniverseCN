@@ -63,9 +63,12 @@ cm-chatsan-replacement-skrell = 青蛙宿主
 cm-chatsan-word-slopcade = slopcade
 cm-chatsan-replacement-slopcade = 劣质工事
 
+<<<<<<< HEAD
 cm-chatsan-word-admins-marine = admins
 cm-chatsan-replacement-admins-marine = 最高指挥部
 
+=======
+>>>>>>> upstream/master
 cm-chatsan-word-eorg-marine = eorg
 cm-chatsan-replacement-eorg-marine = 战争罪
 

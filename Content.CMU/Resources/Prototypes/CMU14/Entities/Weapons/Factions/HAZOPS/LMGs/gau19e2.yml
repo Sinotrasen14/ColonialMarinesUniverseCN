@@ -1,11 +1,16 @@
 - type: entity # note to self; add camo inhands to fix sprite bug
   parent: RMCSmartGun
   id: AU14SmartGunMinigunHAZOPS
+<<<<<<< HEAD
   name: GAU-19/H手持式迷你炮
   description: 一把野兽般的武器。这种迷你炮原本安装在飞机挂架上，如今已被改为手持式，不过敌我识别系统无法安全地集成到枪中。其射速和弹药容量无与伦比，但口径不得不降级，以使这把枪真正可用，导致其穿甲能力和停止作用不足。
+=======
+  name: GAU-19/H handheld minigun
+  description: Once mounted on aircraft hardpoints, this minigun was adapted for handheld use by HAZOPS. It fires slightly faster than the M56B and carries 1,500 rounds of 9mm in a single drum. The designers couldn't safely integrate IFF.
+>>>>>>> upstream/master
   components:
   - type: RMCSelectiveFire
-    baseFireRate: 11
+    baseFireRate: 9.3
   - type: Sprite
     sprite: CMU14/Weapons/Guns/HAZOPS/GAU19E2.rsi
     layers:

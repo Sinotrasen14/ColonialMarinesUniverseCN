@@ -43,6 +43,13 @@ cmu-medical-alert-transplant-rejection-desc = 你的身体正在排斥移植的�
 cmu-medical-alert-bone-regen-boost-name     = 骨骼再生
 cmu-medical-alert-bone-regen-boost-desc     = 骨钙素正在加速骨骼愈合。
 
+<<<<<<< HEAD
 cmu-medical-fracture-movement-complication  = 疼痛撕裂了未经固定的骨折处！
 cmu-medical-brain-disorientation             = 剧烈的头痛让你迷失了方向！
 cmu-medical-lungs-cough-blood                = 你咳出了血！
+=======
+cmu-medical-fracture-movement-complication  = Pain tears through the unstabilized fracture!
+cmu-medical-processor-disorientation         = A processing fault disrupts your coordination!
+cmu-medical-brain-disorientation             = A splitting headache leaves you disoriented!
+cmu-medical-lungs-cough-blood                = You cough up blood!
+>>>>>>> upstream/master

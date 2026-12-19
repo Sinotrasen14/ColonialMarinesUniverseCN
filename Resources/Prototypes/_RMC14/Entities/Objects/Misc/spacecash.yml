@@ -7,6 +7,16 @@
   name: 美元
   description: 十张百元美钞，由联合国财政部铸造。每张都饰有一位昔日强大星球上早已被遗忘的外交官的面孔。这些钞票不仅仅是货币，它们仿佛有生命，仿佛承载着古老历史的重量，以及那些曾掌控庞大帝国之人的评判。每张钞票上的面孔似乎都以无声的强烈注视着你，仿佛每一张都认为，只有它才应当归你所有。
   components:
+  # CMU14
+  - type: CMUBurnableCash
+  - type: Flammable
+    alwaysCombustible: true
+    fireSpread: false
+    damage: {}
+  - type: FireVisuals
+    sprite: Effects/fire.rsi
+    normalState: fire
+  # CMU14 end
   - type: Sprite
     sprite: _RMC14/Objects/Misc/spacecash.rsi
     layers:

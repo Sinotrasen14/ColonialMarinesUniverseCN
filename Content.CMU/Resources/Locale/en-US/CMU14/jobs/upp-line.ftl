@@ -19,6 +19,7 @@ cmu-uppline-prefix-commando = CMD
 cmu-uppline-prefix-commando-medic = CM
 cmu-uppline-prefix-commando-leader = CTL
 cmu-uppline-prefix-synthetic = SYN
+<<<<<<< HEAD
 cmu-uppline-leader = UPP 班组长
 cmu-uppline-rules = 你是进步人民联盟的一名士兵。跟随你的班组长，完成任务，并记住：联盟不会忘记自己人。你敌视TWE以及联盟的一切敌人，对其他人保持中立，除非受到挑衅。
 cmu-uppline-greeting = 你是进步人民联盟线列步兵的一名士兵。你的班组已被部署到该战区以确保联盟的利益。跟随你的班组长并完成任务。Slava！
@@ -26,6 +27,15 @@ cmu-upp-kommissar-name = UPP 政委
 cmu-upp-kommissar-description = 一名配属线列部队的联盟政治军官。革命给了你一把手枪和一项授权；今天哪个更有说服力由你决定。
 cmu-upp-division-kommissar-name = UPP 师级政委
 cmu-upp-division-kommissar-description = 一名师级的联盟高级政治军官。你走到哪里，指挥官们要么挺直腰板，要么给出解释。
+=======
+cmu-uppline-leader = the UPP squad leader
+cmu-uppline-rules = You are a soldier of the Union of Progressive Peoples. Follow your squad leader, complete your mission, and remember: the Union does not forget its own. You have poor or tense relations with the TWE and any enemy of the Union. Treat everyone else as neutral unless provoked.
+cmu-uppline-greeting = You are a soldier of the Union of Progressive Peoples line infantry. Your squad has been deployed to this theatre to secure Union interests. Follow your squad leader and complete the mission. Slava!
+cmu-upp-kommissar-name = UPP Kommissar
+cmu-upp-kommissar-description = A Union political officer attached to the line. The Revolution gave you a Mateba and a mandate; you decide which is more persuasive today.
+cmu-upp-division-kommissar-name = UPP Division Kommissar
+cmu-upp-division-kommissar-description = A senior Union political officer of division rank. Where you walk, commanders straighten their backs or explain themselves.
+>>>>>>> upstream/master
 cmu-upp-kommissar-prefix = KOM
 cmu-upp-division-kommissar-prefix = DKM
 cmu-upp-kommissar-supervisors = 联盟政治总局

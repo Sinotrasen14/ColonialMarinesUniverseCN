@@ -50,11 +50,20 @@
       # - RMCDividerConstruction
       # APC frame
       # Fire alarm frame
+<<<<<<< HEAD
     - RMCDividerConstruction
     - RMCFloorTileBuild
     - RMCMetalRodBuild
     - RMCWallGirderBuild
     - RMCWindowFrameBuild
+=======
+      - RMCDividerConstruction
+      - RMCFloorTileBuild
+      - RMCMetalRodBuild
+      - RMCWallGirderBuild
+      - CMUFalseWallBuild # CMU14
+      - RMCWindowFrameBuild
+>>>>>>> upstream/master
       # Airlock assembly
       # large airlock assembly
     - RMCDividerConstruction
