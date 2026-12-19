@@ -15,7 +15,7 @@ cmu-medical-alert-cardiac-arrest-desc       = 你的心脏已经停止跳动。
 cmu-medical-alert-pulmonary-edema-name      = 肺水肿
 cmu-medical-alert-pulmonary-edema-desc      = 肺部损伤正在妨碍呼吸。
 cmu-medical-alert-hepatic-failure-name      = 肝功能衰竭
-cmu-medical-alert-hepatic-failure-desc      = 肝脏损伤正在妨碍毒素伤清除。
+cmu-medical-alert-hepatic-failure-desc      = 肝脏损伤正在妨碍毒素清除。
 cmu-medical-alert-renal-failure-name        = 肾功能衰竭
 cmu-medical-alert-renal-failure-desc        = 肾脏损伤正在妨碍废物过滤。
 cmu-medical-alert-nausea-name               = 恶心
@@ -43,13 +43,7 @@ cmu-medical-alert-transplant-rejection-desc = 你的身体正在排斥移植的�
 cmu-medical-alert-bone-regen-boost-name     = 骨骼再生
 cmu-medical-alert-bone-regen-boost-desc     = 骨钙素正在加速骨骼愈合。
 
-<<<<<<< HEAD
 cmu-medical-fracture-movement-complication  = 疼痛撕裂了未经固定的骨折处！
+cmu-medical-processor-disorientation         = 处理器故障扰乱了你的协调能力！
 cmu-medical-brain-disorientation             = 剧烈的头痛让你迷失了方向！
 cmu-medical-lungs-cough-blood                = 你咳出了血！
-=======
-cmu-medical-fracture-movement-complication  = Pain tears through the unstabilized fracture!
-cmu-medical-processor-disorientation         = A processing fault disrupts your coordination!
-cmu-medical-brain-disorientation             = A splitting headache leaves you disoriented!
-cmu-medical-lungs-cough-blood                = You cough up blood!
->>>>>>> upstream/master

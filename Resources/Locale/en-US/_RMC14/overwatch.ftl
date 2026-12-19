@@ -98,13 +98,8 @@ rmc-overwatch-console-choose-marine-transfer = 选择要调动的陆战队员
 rmc-overwatch-console-pain-kicked-out = 疼痛把你从控制台前踢了出去！
 
 # Squad message announcements
-<<<<<<< HEAD
-rmc-overwatch-console-announce-message = [color=#3C70FF][bold]监视：[/bold] { $operatorName }发来：[font size=16][bold]{ $message }[/bold][/font][/color]
+rmc-overwatch-console-announce-message = [color={$color}][bold]监视：[/bold] {$operatorName}发来：[font size=16][bold]{$message}[/bold][/font][/color]
 rmc-overwatch-console-squad-message-sent = [bold][color=#6685F5]'{ $squadName }'小队消息已发送：'{ $message }'。[/color][/bold]
-=======
-rmc-overwatch-console-announce-message = [color={$color}][bold]Overwatch:[/bold] {$operatorName} transmits: [font size=16][bold]{$message}[/bold][/font][/color]
-rmc-overwatch-console-squad-message-sent = [bold][color=#6685F5]'{ $squadName }' squad message sent: '{ $message }'.[/color][/bold]
->>>>>>> upstream/master
 
 # Squad leader promotion messages
 rmc-overwatch-console-marine-unfit-to-lead = { $marineName }不适合领导！

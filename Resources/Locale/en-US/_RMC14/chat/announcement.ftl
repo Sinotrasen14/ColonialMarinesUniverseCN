@@ -76,10 +76,7 @@ rmc-announcement-unidentified-lifesigns = [color=#CECECE][font size=16][bold]不
 
 rmc-announcement-shipside-header = 请写一条要向全体船员公告的消息
 
-<<<<<<< HEAD
 cmu-announcement-queen-mother = [font size=16][bold][color=#7575F3]母后心灵指令[/color][/bold][/font][font size=16][color=red]
 # CMU14: Queen Mother psychic directive
 
     {$message}[/font][/color]
-=======
->>>>>>> upstream/master

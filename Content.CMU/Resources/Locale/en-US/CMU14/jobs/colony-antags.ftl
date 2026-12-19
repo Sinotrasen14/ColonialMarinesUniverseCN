@@ -178,16 +178,11 @@ cmu-runaway-synth-fax-title = Fugitive Alert
 cmu-runaway-synth-fax-body = A runaway Synthetic has been detected at your colony. Witnesses described the individuals below; one of them is the synth. Match the descriptions to colonists by examination, and liquidate it for the $2800 bounty.
 cmu-runaway-synth-fax-list = Witness descriptions:
 
-<<<<<<< HEAD
-    赏金：${$bounty}，捕获后支付。
-=======
 wanted-poster-verb-text = Print wanted posters
 wanted-poster-printed = Printed {$count} wanted posters.
 wanted-poster-none = No active bounties to print.
 wanted-poster-content = {$name} is wanted by the Colonial Marshal Bureau.
-
-    Bounty: ${$bounty}, payable on capture.
->>>>>>> upstream/master
+    赏金：${$bounty}，捕获后支付。
 
     {$reason}
 

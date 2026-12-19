@@ -135,12 +135,8 @@
 - type: entity
   parent: CMIDCardBase
   id: AU14IDCardMobBoss
-<<<<<<< HEAD
-  name: 生物首领ID卡
-=======
-  name: colonist ID card
-  suffix: Mob boss
->>>>>>> upstream/master
+  name: 殖民者 ID 卡
+  suffix: 帮派老大
   components:
   - type: Access
     groups:
@@ -151,12 +147,8 @@
 - type: entity
   parent: CMIDCardBase
   id: AU14IDCardMobGoon
-<<<<<<< HEAD
-  name: 生物打手ID卡
-=======
-  name: colonist ID card
-  suffix: Mob goon
->>>>>>> upstream/master
+  name: 殖民者 ID 卡
+  suffix: 帮派打手
   components:
   - type: Access
     groups:

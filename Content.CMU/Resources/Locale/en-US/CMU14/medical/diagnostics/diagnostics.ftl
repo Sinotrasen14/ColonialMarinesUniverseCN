@@ -36,30 +36,17 @@ cmu-medical-scanner-section-arms           = 手臂
 cmu-medical-scanner-section-legs           = 腿
 cmu-medical-scanner-section-organs         = 器官
 cmu-medical-scanner-hp                     = HP
-<<<<<<< HEAD
 cmu-medical-scanner-bone                   = 骨头
 cmu-medical-scanner-fracture               = 骨折: { $severity }
 cmu-medical-scanner-fracture-vague         = 骨折：已检测到
 cmu-medical-scanner-bleed-internal         = 内出血
+cmu-medical-scanner-bleed-internal-suppressed = 内出血 (已抑制)
 cmu-medical-scanner-pain-unknown           = 疼痛: ?
 cmu-medical-scanner-pain-none              = 疼痛: 无
 cmu-medical-scanner-pain-mild              = 疼痛: 轻微
 cmu-medical-scanner-pain-moderate          = 疼痛: 中等
 cmu-medical-scanner-pain-severe            = 疼痛: 严重
 cmu-medical-scanner-pain-shock             = 疼痛: 休克
-=======
-cmu-medical-scanner-bone                   = Bone
-cmu-medical-scanner-fracture               = Fracture: { $severity }
-cmu-medical-scanner-fracture-vague         = Fracture: detected
-cmu-medical-scanner-bleed-internal         = Internal Bleed
-cmu-medical-scanner-bleed-internal-suppressed = Internal Bleed (suppressed)
-cmu-medical-scanner-pain-unknown           = Pain: ?
-cmu-medical-scanner-pain-none              = Pain: None
-cmu-medical-scanner-pain-mild              = Pain: Mild
-cmu-medical-scanner-pain-moderate          = Pain: Moderate
-cmu-medical-scanner-pain-severe            = Pain: Severe
-cmu-medical-scanner-pain-shock             = Pain: Shock
->>>>>>> upstream/master
 cmu-medical-scanner-pain-risk-unknown      = ?
 cmu-medical-scanner-pain-risk-low          = 低
 cmu-medical-scanner-pain-risk-elevated     = 升高

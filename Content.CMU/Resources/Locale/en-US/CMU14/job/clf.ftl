@@ -34,16 +34,10 @@ au14-job-name-clfcellleader = CLF 小组长
 au14-job-description-clfcellleader = 带领你的手下并接管殖民地。出击、俘虏和/或击杀任何不投降的政府军。说服当地平民加入你的事业。
 au14-job-prefix-clfcellleader = CIV
 AU14JobCLFCellLeader = CLF 小组长
-
-<<<<<<< HEAD
-au14-clfsurv-greeting = 在经历了过去几天的恐怖之后，你的小组别无选择，只能暴露自己。
-=======
 au14-job-prefix-clfkommissar = KOMM
 au14-job-prefix-clfcombatlifesaver = CLS
 au14-job-prefix-clfrifleman = GRL
-
-au14-clfsurv-greeting = Your cell has had no choice but to expose itself after the horrors of the last few days.
->>>>>>> upstream/master
+au14-clfsurv-greeting = 在经历了过去几天的恐怖之后，你的小组别无选择，只能暴露自己。
 
     物资耗尽，人手不足，这是你的最后一战。
     为 CLF 而战，否则就是死。
@@ -52,8 +46,4 @@ au14-clfsurv-greeting = Your cell has had no choice but to expose itself after t
 
 au14-clfsurv-desription = 你是殖民解放阵线的一名战士。但此刻你正在为生存而战。
 
-<<<<<<< HEAD
 au14-clfsurv-rules = 你对 LOCAL 政府敌对，除 CLF 外不受任何其他势力管辖。在亲眼目睹了数天的当地威胁之后，你对其了如指掌。
-=======
-au14-clfsurv-rules = You have poor or tense relations with the local government. You answer only to the CLF. You are fully aware of the local threat after having witnessed it for several days.
->>>>>>> upstream/master

@@ -626,13 +626,8 @@
     layers:
     - map: [base]
       state: sppvan_prisoner
-<<<<<<< HEAD
     - map: [damaged_frame]
-      state: damaged_frame
-=======
-    - map: [ damaged_frame ]
       state: damaged_frame_prisoner #CM14: tweaked damaged sprite to take into account lightbar
->>>>>>> upstream/master
       visible: false
     - map: [rmc-wheels]
       state: wheels_1

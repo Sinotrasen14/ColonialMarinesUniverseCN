@@ -43,16 +43,8 @@ cmu-colony-name-riot-control-team-leader = 防暴控制小队队长
 cmu-colony-description-riot-control-team-leader = CMB防暴分队的负责军官。你的命令在两个频道之前就不再合理了，所以你自己做主。
 cmu-colony-prefix-riot-control-team-leader = RCL
 
-<<<<<<< HEAD
 cmu-cmb-name-bureau-observer = CMB局观察员
 cmu-cmb-description-bureau-observer = 殖民地法警局的实地观察员，被派来观察、记录并提供援助，绝不偏袒任何一方。
 cmu-cmb-prefix-bureau-observer = OBS
 cmu-cmb-supervisors-bureau = 殖民地法警局
 cmu-cmb-rules-bureau-observer = 你是局观察员。你对所有派系保持中立。观察、记录，并在需要时提供医疗援助，但不要在战斗中偏袒任何一方。
-=======
-cmu-cmb-name-bureau-observer = CMB Bureau Observer
-cmu-cmb-description-bureau-observer = A field observer of the Colonial Marshal Bureau, sent to watch, record, and render aid, never to take sides.
-cmu-cmb-prefix-bureau-observer = OBS
-cmu-cmb-supervisors-bureau = the Colonial Marshal Bureau
-cmu-cmb-rules-bureau-observer = You are a Bureau Observer. You are neutral to every faction. Observe, record, and render medical aid where needed, but do not take sides in the fighting.
->>>>>>> upstream/master
