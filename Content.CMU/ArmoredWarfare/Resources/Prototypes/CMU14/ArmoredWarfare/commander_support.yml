@@ -1,0 +1,71 @@
+- type: entity
+  abstract: true
+  parent: ActionMarineBase
+  id: CMUActionCommanderSupportBase
+  components:
+  - type: Action
+    enabled: false
+    checkCanInteract: false
+    itemIconStyle: NoItem
+  - type: TargetAction
+    range: 0
+    checkCanAccess: false
+  - type: CMUCommanderSupportAction
+
+- type: entity
+  parent: CMUActionCommanderSupportBase
+  id: CMUActionCommanderArtillery
+  name: 呼叫火炮支援
+  description: 消耗3.5支援点，向目标连续发射两发M889高爆迫击炮弹，落点横纵方向各最多偏离3格。
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _RMC14/Objects/Weapons/mortar.rsi
+      state: mortar_ammo_he
+      map: ["enum.ActionVisuals.Icon"]
+  - type: WorldTargetAction
+    rotateOnUse: false
+    event: !type:CommanderSupportActionEvent
+      kind: Artillery
+
+- type: entity
+  parent: CMUActionCommanderSupportBase
+  id: CMUActionCommanderIllumination
+  name: 呼叫照明弹
+  description: 消耗2支援点，向目标发射一发M853照明观测迫击炮弹。
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _RMC14/Objects/Weapons/mortar.rsi
+      state: mortar_ammo_flr
+      map: ["enum.ActionVisuals.Icon"]
+  - type: WorldTargetAction
+    rotateOnUse: false
+    event: !type:CommanderSupportActionEvent
+      kind: Illumination
+
+- type: entity
+  parent: CMUActionCommanderSupportBase
+  id: CMUActionCommanderSmoke
+  name: 呼叫烟雾弹
+  description: 消耗1支援点，向目标发射一发烟雾弹。
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _RMC14/Objects/Weapons/mortar.rsi
+      state: mortar_ammo_smk
+      map: ["enum.ActionVisuals.Icon"]
+  - type: WorldTargetAction
+    rotateOnUse: false
+    event: !type:CommanderSupportActionEvent
+      kind: Smoke
+
+- type: entity
+  parent: RMCMortarShellBase
+  id: CMUCommanderMortarShellSmoke
+  name: 支援烟雾迫击炮弹
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    state: mortar_ammo_smk
+  - type: CMUCommanderSmokeShell

@@ -10,35 +10,83 @@
       CMUProjectileLTBCannonHEAT: 0.80
       RMCProjectileLTBCannon: 0.80
       CMUProjectileLTBCannonHE: 0.90
-    # Placeholder armor by height band: the turret (upper), the hull (middle) and the running gear (lower).
-    # Tanks not listed use the rule's default.
+    hullDamageFractions:
+      CMUProjectileLTBCannonAPFSDS: 0.20
+      CMUProjectileLTBCannonHEAT: 0.20
+    marginalPenetrationThreshold: 1.2
+    marginalPenetrationDamage: 0.7
+    nonPenetrationArmorDamageFraction: 0.10
+    # Reference armor by height band: turret (upper), hull (middle) and lower hull/running gear (lower).
+    # Curved turret faces use fixed slope approximations. Tanks not listed use the rule's default.
     hulls:
+      # M60A1 reference for the M34A2 Longstreet.
+      VehicleTank:
+        upper:
+          front: { thickness: 250, slope: 30 }
+          side: { thickness: 75, slope: 15 }
+          rear: { thickness: 50, slope: 15 }
+        middle:
+          front: { thickness: 110, slope: 65 }
+          side: { thickness: 75 }
+          rear: { thickness: 35, slope: 15 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 50 }
+          rear: { thickness: 35, slope: 15 }
+      VehicleTankPMC:
+        upper:
+          front: { thickness: 250, slope: 30 }
+          side: { thickness: 75, slope: 15 }
+          rear: { thickness: 50, slope: 15 }
+        middle:
+          front: { thickness: 110, slope: 65 }
+          side: { thickness: 75 }
+          rear: { thickness: 35, slope: 15 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 50 }
+          rear: { thickness: 35, slope: 15 }
+      # T-55 reference for the Cheetah 2A.
       VehicleSPPTank:
         upper:
-          front: { thickness: 70, slope: 30 }
-          side: { thickness: 30 }
-          rear: { thickness: 20 }
+          front: { thickness: 200, slope: 30 }
+          side: { thickness: 135, slope: 15 }
+          rear: { thickness: 65, slope: 15 }
         middle:
-          front: { thickness: 60, slope: 55 }
-          side: { thickness: 30 }
-          rear: { thickness: 20 }
+          front: { thickness: 100, slope: 60 }
+          side: { thickness: 80 }
+          rear: { thickness: 45, slope: 8.5 }
         lower:
-          front: { thickness: 40, slope: 30 }
-          side: { thickness: 15 }
-          rear: { thickness: 15 }
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 20 }
+          rear: { thickness: 45, slope: 8.5 }
       VehicleSPPTankCommand:
         upper:
-          front: { thickness: 70, slope: 30 }
-          side: { thickness: 30 }
-          rear: { thickness: 20 }
+          front: { thickness: 200, slope: 30 }
+          side: { thickness: 135, slope: 15 }
+          rear: { thickness: 65, slope: 15 }
         middle:
-          front: { thickness: 60, slope: 55 }
-          side: { thickness: 30 }
-          rear: { thickness: 20 }
+          front: { thickness: 100, slope: 60 }
+          side: { thickness: 80 }
+          rear: { thickness: 45, slope: 8.5 }
         lower:
-          front: { thickness: 40, slope: 30 }
-          side: { thickness: 15 }
-          rear: { thickness: 15 }
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 20 }
+          rear: { thickness: 45, slope: 8.5 }
+      # Leopard 1 reference for the FV150 Hobelar.
+      VehicleTankTWE:
+        upper:
+          front: { thickness: 55, slope: 30 }
+          side: { thickness: 60, slope: 15 }
+          rear: { thickness: 60, slope: 15 }
+        middle:
+          front: { thickness: 70, slope: 60 }
+          side: { thickness: 35, slope: 50 }
+          rear: { thickness: 25, slope: 10 }
+        lower:
+          front: { thickness: 70, slope: 55 }
+          side: { thickness: 25 }
+          rear: { thickness: 25, slope: 10 }
 
 # The deflected path of a shell that glanced off armor: shown, never colliding.
 - type: entity

@@ -4,6 +4,7 @@ using Content.Server.CMU14.Round;
 using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.CMU14.RoundStatistics;
 using NUnit.Framework;
+using Robust.Shared.GameObjects;
 
 namespace Content.CMU.Tests.NuclearWar;
 
@@ -156,11 +157,28 @@ public sealed class NuclearWarTest
                 total += printer.CompleteStageAndGetReward(end);
             }
             printer.Printed = true;
-            printer.Disk = null;
+            printer.Disks.Clear();
             Assert.That(printer.CompleteStageAndGetReward(TimeSpan.FromHours(1)), Is.Zero);
         }
         // Three printers of five stages: 4 x 500 + 5000 each.
         Assert.That(total, Is.EqualTo(21000));
+    }
+
+    [Test]
+    public void CompletedPrinterCanReprintWithExistingOrSubmittedDisks()
+    {
+        var printer = RepairedPrinter();
+        printer.Completed = printer.Total;
+        printer.Printed = true;
+        printer.Disks.Add(new EntityUid(1));
+        printer.Disks.Add(new EntityUid(2));
+        Assert.That(printer.CanRun, Is.True);
+
+        printer.Submitted = true;
+        Assert.That(printer.CanRun, Is.True);
+
+        printer.Interrupt();
+        Assert.That(printer.CanRun, Is.False);
     }
 
     [Test]

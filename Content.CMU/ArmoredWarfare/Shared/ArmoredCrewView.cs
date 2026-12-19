@@ -1,16 +1,35 @@
 using System.Numerics;
+using Content.Shared._RMC14.Vehicle;
+using Content.Shared.Buckle.Components;
 using Content.Shared.Camera;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared.CMU14.ArmoredWarfare;
+
+[Serializable, NetSerializable]
+public enum ArmoredPost : byte
+{
+    Driver,
+    Gunner,
+    Commander,
+}
 
 public static class ArmoredRules
 {
     public const float CrewViewZoom = 3f;
     public const float TurretDegreesPerSecond = 50f;
+    public const float ObserverDegreesPerSecond = 100f;
+
+    public static Angle StepObserverAngle(Angle current, Angle target, float frameTime)
+    {
+        var delta = Angle.ShortestDistance(current, target).Theta;
+        var maxStep = MathHelper.DegreesToRadians(ObserverDegreesPerSecond) * frameTime;
+        return Math.Abs(delta) <= maxStep ? target : (current + Math.Sign(delta) * maxStep).Reduced();
+    }
 
     /// <summary>Map bearing of a world direction: north 0°, clockwise, so east is 90°.</summary>
     public static float Bearing(Vector2 direction)
@@ -30,6 +49,9 @@ public sealed partial class CMUArmoredCrewViewComponent : Component
 {
     [DataField, AutoNetworkedField]
     public EntityUid? Vehicle;
+
+    [AutoNetworkedField]
+    public ArmoredPost Post = ArmoredPost.Commander;
 
     [DataField, AutoNetworkedField]
     public float Zoom = ArmoredRules.CrewViewZoom;
@@ -51,16 +73,33 @@ public sealed partial class ArmoredCrewViewSystem : EntitySystem
     }
 
     /// <summary>Starts or retargets the crew view; the server decides who has it.</summary>
-    public void SetVehicle(EntityUid user, EntityUid vehicle, float zoom)
+    public ArmoredPost SetVehicle(EntityUid user, EntityUid vehicle, float zoom)
     {
+        var post = GetPost(user);
         var view = EnsureComp<CMUArmoredCrewViewComponent>(user);
-        if (view.Vehicle == vehicle && MathHelper.CloseTo(view.Zoom, zoom))
-            return;
+        if (view.Vehicle == vehicle && MathHelper.CloseTo(view.Zoom, zoom) && view.Post == post)
+            return post;
 
         view.Vehicle = vehicle;
         view.Zoom = zoom;
+        view.Post = post;
         Dirty(user, view);
         ApplyZoom((user, view));
+        return post;
+    }
+
+    private ArmoredPost GetPost(EntityUid user)
+    {
+        if (!TryComp(user, out BuckleComponent? buckle) || buckle.BuckledTo is not { } seat)
+            return ArmoredPost.Commander;
+
+        if (HasComp<VehicleDriverSeatComponent>(seat))
+            return ArmoredPost.Driver;
+
+        if (TryComp(seat, out VehicleWeaponsSeatComponent? weapons) && weapons.IsPrimaryOperatorSeat)
+            return ArmoredPost.Gunner;
+
+        return ArmoredPost.Commander;
     }
 
     private void OnStartup(Entity<CMUArmoredCrewViewComponent> ent, ref ComponentStartup args)

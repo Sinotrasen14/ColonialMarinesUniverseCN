@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared._RMC14.Projectiles;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared.CMU14.ArmoredWarfare;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Projectiles;
 using Content.Shared.Trigger.Components.Triggers;
 using Robust.Shared.Audio;
@@ -20,6 +21,8 @@ namespace Content.Server.CMU14.ArmoredWarfare;
 public sealed partial class CMUArmoredRicochetRollComponent : Component
 {
     public readonly Dictionary<EntityUid, ArmoredContact> Judged = new();
+    public readonly HashSet<EntityUid> ArmorWearApplied = new();
+    public readonly HashSet<EntityUid> MarginalPenetrations = new();
 }
 
 public enum ArmoredContact : byte
@@ -78,6 +81,8 @@ public sealed partial class ArmoredRicochetSystem : EntitySystem
         SubscribeLocalEvent<TankCookOffComponent, ProjectileReflectAttemptEvent>(OnReflectAttempt);
         SubscribeLocalEvent<TankCookOffComponent, ProjectileHitTargetEvent>(OnShellHit);
         SubscribeLocalEvent<TankCookOffProjectileComponent, BeforeProjectileHitEvent>(OnBeforeShellHit);
+        SubscribeLocalEvent<TankCookOffComponent, DamageModifyEvent>(OnArmoredHullDamage,
+            before: [typeof(HardpointSystem)], after: [typeof(DamageProtectionBuffSystem), typeof(VehicleMaintenanceSystem)]);
     }
 
     /// <summary>Shells that fly on the server meet the tank through physics, which asks first.</summary>
@@ -311,12 +316,12 @@ public sealed partial class ArmoredRicochetSystem : EntitySystem
     }
 
     private CMUArmoredHitReportEvent Report(EntityUid tank, CMUArmoredWarfareRuleComponent rule, Strike strike,
-        bool ricochet, bool stopped)
+        bool ricochet, bool stopped, bool marginal = false)
     {
         var hasTurret = _rules.TryGetTurretRotation(tank, out var turret);
         return new CMUArmoredHitReportEvent(strike.Hull, strike.Entry, Vector2.Normalize(strike.HullVelocity),
             strike.HullNormal, ricochet, stopped, strike.Zone, turret,
-            hasTurret ? TurretHalf(strike.Hull, rule) : 0f, rule.TurretFrontAngle);
+            hasTurret ? TurretHalf(strike.Hull, rule) : 0f, rule.TurretFrontAngle, marginal: marginal);
     }
 
     private static string FaceName(Vector2 normal) =>
@@ -354,7 +359,9 @@ public sealed partial class ArmoredRicochetSystem : EntitySystem
             FiringVehicle(projectile) is not { } firing || firing == ent.Owner)
             return;
 
-        SendReport(firing, Report(ent.Owner, rule, strike, false, impact.Stopped));
+        var marginal = !impact.Stopped && TryComp(args.Projectile, out CMUArmoredRicochetRollComponent? rolls) &&
+                       rolls.MarginalPenetrations.Contains(ent.Owner);
+        SendReport(firing, Report(ent.Owner, rule, strike, false, impact.Stopped, marginal));
     }
 
     private EntityUid? FiringVehicle(ProjectileComponent projectile) =>
@@ -524,7 +531,8 @@ public sealed partial class ArmoredRicochetSystem : EntitySystem
                 crew.AddPlayer(actor.PlayerSession);
         }
 
-        var kind = report.Missed ? "missed" : report.Ricochet ? "ricochet" : report.Stopped ? "stopped" : "penetrated";
+        var kind = report.Missed ? "missed" : report.Ricochet ? "ricochet" : report.Stopped ? "stopped"
+            : report.Marginal ? "marginal penetration" : "penetrated";
         Log.Info($"Hit report ({kind}) for {ToPrettyString(firing)} sent to {crew.Count} crew.");
         RaiseNetworkEvent(report, crew);
     }

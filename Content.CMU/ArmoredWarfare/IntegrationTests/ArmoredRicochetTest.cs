@@ -121,10 +121,15 @@ public sealed class ArmoredRicochetTest : GameTest
 
             var penetrated = Strike(open, openHull, out var penetratedLoss, openArmor);
             rule.Hulls[Tank].Middle.Front.Thickness = 1000;
+            var armorBefore = Integrity(thickArmor);
             var stopped = Strike(thick, thickHull, out var stoppedLoss, thickArmor);
 
-            Assert.That(penetrated.Stopped, Is.False, "120 mm of plain armor cannot stop a 300 mm penetrator.");
+            Assert.That(penetrated.Stopped, Is.False, "120 mm of plain armor cannot stop a 230 mm penetrator.");
             Assert.That(stopped.Stopped, Is.True, "Over a metre of armor stops it.");
+            var wear = SEntMan.GetComponent<HardpointIntegrityComponent>(thickArmor).MaxIntegrity *
+                       rule.NonPenetrationArmorDamageFraction;
+            Assert.That(armorBefore - Integrity(thickArmor), Is.GreaterThanOrEqualTo(wear),
+                "A stopped hull hit must wear its installed armor plating.");
             Assert.That(stoppedLoss, Is.LessThan(penetratedLoss / 3),
                 "A stopped round must do a fraction of a penetration's damage.");
             Assert.That(stopped.LocalNormal, Is.EqualTo(new Vector2(0, -1)), "It struck the front.");
@@ -139,6 +144,121 @@ public sealed class ArmoredRicochetTest : GameTest
                 loss = before - Integrity(tank) - Integrity(plate);
                 return SEntMan.GetComponent<CMUVehicleImpactComponent>(shell);
             }
+        });
+    }
+
+    [TestCase(VehicleHitZone.Upper, 0.05f)]
+    [TestCase(VehicleHitZone.Middle, 0.05f)]
+    [TestCase(VehicleHitZone.Lower, 0.05f)]
+    [TestCase(VehicleHitZone.Lower, 0.4f)]
+    public async Task PenetrationSpendsHullDamageOnTheStruckBandFirst(VehicleHitZone zone, float fraction)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var (tank, armor, hull) = SpawnArmoredTank(map, Vector2.Zero);
+            var shooter = SEntMan.SpawnEntity(Tank, map.GridCoords.Offset(new Vector2(0, -40)));
+            var rule = StartRule();
+            rule.HullDamageFractions[Shell] = fraction;
+
+            var slots = Server.System<ItemSlotsSystem>();
+            Assert.That(slots.TryGetSlot(tank, "primary", out var turretSlot) && turretSlot.Item != null, Is.True);
+            Assert.That(slots.TryGetSlot(tank, "wheel-1", out var wheelSlot) && wheelSlot.Item != null, Is.True);
+            var parts = new Dictionary<VehicleHitZone, EntityUid>
+            {
+                [VehicleHitZone.Upper] = turretSlot!.Item!.Value,
+                [VehicleHitZone.Middle] = armor,
+                [VehicleHitZone.Lower] = wheelSlot!.Item!.Value,
+            };
+            var before = parts.ToDictionary(pair => pair.Key, pair => Integrity(pair.Value));
+            var frame = SEntMan.GetComponent<HardpointIntegrityComponent>(tank);
+            var beforeHull = frame.Integrity;
+            var amount = frame.MaxIntegrity * fraction;
+
+            var shell = Fire(shooter, tank, new Vector2(0, hull.Bottom + 0.05f), Incoming(0));
+            SEntMan.EnsureComponent<CMUArmoredShotHeightComponent>(shell).Height = zone;
+            Server.System<SharedProjectileSystem>().ProjectileCollide(
+                (shell, SEntMan.GetComponent<ProjectileComponent>(shell),
+                    SEntMan.GetComponent<PhysicsComponent>(shell)), tank, predicted: true);
+
+            var impact = SEntMan.GetComponent<CMUVehicleImpactComponent>(shell);
+            Assert.That(impact.Zone, Is.EqualTo(zone));
+            Assert.That(impact.Stopped, Is.False);
+            Assert.That(beforeHull - frame.Integrity, Is.EqualTo(amount).Within(0.05f));
+            Assert.That(Integrity(parts[zone]), Is.LessThan(before[zone]));
+            Assert.That(Integrity(armor), Is.LessThan(before[VehicleHitZone.Middle]),
+                "Installed armor must share the hull chunk at every hit height.");
+
+            if (fraction < 0.1f)
+            {
+                foreach (var (otherZone, part) in parts)
+                {
+                    if (otherZone != zone && otherZone != VehicleHitZone.Middle)
+                        Assert.That(Integrity(part), Is.EqualTo(before[otherZone]).Within(0.01f));
+                }
+
+                if (zone == VehicleHitZone.Lower)
+                {
+                    Assert.That(before[VehicleHitZone.Lower] - Integrity(parts[VehicleHitZone.Lower]),
+                        Is.EqualTo(amount / 2f).Within(0.05f));
+                    Assert.That(before[VehicleHitZone.Middle] - Integrity(armor),
+                        Is.EqualTo(amount / 2f).Within(0.05f));
+                }
+            }
+            else
+            {
+                Assert.That(Integrity(parts[VehicleHitZone.Lower]), Is.Zero);
+                Assert.That(Integrity(armor), Is.LessThan(before[VehicleHitZone.Middle]));
+            }
+        });
+    }
+
+    [TestCase("CMUProjectileLTBCannonAPFSDS")]
+    [TestCase("CMUProjectileLTBCannonHEAT")]
+    public async Task AntiTankShellsUseTwentyPercentHullDamage(string prototype)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var (tank, _, hull) = SpawnArmoredTank(map, Vector2.Zero);
+            var shooter = SEntMan.SpawnEntity(Tank, map.GridCoords.Offset(new Vector2(0, -40)));
+            StartRule();
+
+            var frame = SEntMan.GetComponent<HardpointIntegrityComponent>(tank);
+            var before = frame.Integrity;
+            var shell = Fire(shooter, tank, new Vector2(0, hull.Bottom + 0.05f), Incoming(0), prototype);
+            Server.System<SharedProjectileSystem>().ProjectileCollide(
+                (shell, SEntMan.GetComponent<ProjectileComponent>(shell),
+                    SEntMan.GetComponent<PhysicsComponent>(shell)), tank, predicted: true);
+
+            Assert.That(SEntMan.GetComponent<CMUVehicleImpactComponent>(shell).Stopped, Is.False);
+            Assert.That(before - frame.Integrity, Is.EqualTo(frame.MaxIntegrity * 0.2f).Within(0.05f));
+        });
+    }
+
+    [TestCase("CMUProjectileLTBCannonAPFSDS", 160f)]
+    [TestCase("CMUProjectileLTBCannonHEAT", 100f)]
+    public async Task MarginalPenetrationsLoseThirtyPercentOfTheirHullDamage(string prototype, float thickness)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var (tank, _, hull) = SpawnArmoredTank(map, Vector2.Zero);
+            var shooter = SEntMan.SpawnEntity(Tank, map.GridCoords.Offset(new Vector2(0, -40)));
+            var rule = StartRule();
+            rule.DefaultHull.Middle.Front.Thickness = thickness;
+
+            var frame = SEntMan.GetComponent<HardpointIntegrityComponent>(tank);
+            var before = frame.Integrity;
+            var shell = Fire(shooter, tank, new Vector2(0, hull.Bottom + 0.05f), Incoming(0), prototype);
+            Server.System<SharedProjectileSystem>().ProjectileCollide(
+                (shell, SEntMan.GetComponent<ProjectileComponent>(shell),
+                    SEntMan.GetComponent<PhysicsComponent>(shell)), tank, predicted: true);
+
+            Assert.That(SEntMan.GetComponent<CMUVehicleImpactComponent>(shell).Stopped, Is.False);
+            Assert.That(SEntMan.GetComponent<CMUArmoredRicochetRollComponent>(shell).MarginalPenetrations.Contains(tank),
+                Is.True);
+            Assert.That(before - frame.Integrity, Is.EqualTo(frame.MaxIntegrity * 0.14f).Within(0.05f));
         });
     }
 
@@ -336,13 +456,13 @@ public sealed class ArmoredRicochetTest : GameTest
     private CMUArmoredWarfareRuleComponent Ricochet() => Server.System<ArmoredWarfareSystem>().ActiveRule()!;
 
     /// <summary>Fires a shell from <paramref name="gun"/> placed at a point local to the tank, along a local direction.</summary>
-    private EntityUid Fire(EntityUid gun, EntityUid tank, Vector2 localPoint, Vector2 localDirection)
+    private EntityUid Fire(EntityUid gun, EntityUid tank, Vector2 localPoint, Vector2 localDirection, string prototype = Shell)
     {
         var transform = Server.System<SharedTransformSystem>();
         var rotation = transform.GetWorldRotation(tank);
         var origin = transform.GetMapCoordinates(tank);
         var at = new MapCoordinates(origin.Position + rotation.RotateVec(localPoint), origin.MapId);
-        var shell = SEntMan.SpawnEntity(Shell, at);
+        var shell = SEntMan.SpawnEntity(prototype, at);
         Server.System<SharedGunSystem>().ShootProjectile(shell, rotation.RotateVec(localDirection), Vector2.Zero, gun,
             speed: Speed);
         return shell;

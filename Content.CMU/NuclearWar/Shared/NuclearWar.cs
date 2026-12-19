@@ -12,7 +12,7 @@ public static class NuclearRules
     public const int AdminMinuteSeconds = 60;
     public const int StageSeconds = 90;
     public const int FinalSeconds = 480;
-    public const int DisruptSeconds = 5;
+    public const int DisruptSeconds = 18;
     /// <summary>Govfor's requisitions budget when the war starts; the printers pay for the rest.</summary>
     public const int StartingFunds = 5000;
     /// <summary>Minutes into the round before the hive can turn a broken communication tower into a pylon.</summary>

@@ -46,7 +46,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
     [Dependency] private RMCPlanetSystem _planet = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     /// <summary>Game maps whose surface grid hosts the war; markers on it pick the sites.</summary>
-    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "HybrisaProsperaSmall", "FortMcNeilNuclear"];
+    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "ChancesClaimNuclear", "FortMcNeilNuclear"];
     private EntityUid? _surface;
     private string? _surfaceMap;
 
@@ -211,13 +211,13 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             _popup.PopupEntity(Loc.GetString("cmu-nw-need-power"), ent, args.User);
             return;
         }
-        else if (printer.Broken || HasComp<XenoComponent>(args.User) || printer.StageEnd != null || printer.Submitted || Exists(printer.Disk))
+        else if (HasComp<XenoComponent>(args.User) || !printer.CanRun)
             return;
         else if (printer.Completed < printer.Total)
             printer.StageEnd = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.StageSeconds);
         else
         {
-            printer.Disk = Spawn("CMUNuclearDisk" + printer.Channel, Transform(ent).Coordinates);
+            printer.Disks.Add(Spawn("CMUNuclearDisk" + printer.Channel, Transform(ent).Coordinates));
             printer.Printed = true;
         }
 
@@ -292,10 +292,8 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
     private string Status(CMUNuclearPrinterComponent printer, bool powered = true)
     {
-        var key = printer.Submitted ? "submitted" : Exists(printer.Disk) ? "issued" :
-            !powered ? "no-power" :
-            printer.Printed ? "replace" :
-            printer.Completed >= printer.Total ? "print" : "ready";
+        var key = printer.Submitted ? "submitted" : !powered ? "no-power" :
+            printer.Completed < printer.Total ? "ready" : printer.Printed ? "replace" : "print";
         var state = printer.StageEnd is { } end
             ? (end - Timing.CurTime).ToString(@"mm\:ss")
             : Loc.GetString(printer.Broken ? printer.RepairHint : "cmu-nw-" + key);
@@ -365,12 +363,15 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             var uid = rule.Printers[i];
             var printer = Comp<CMUNuclearPrinterComponent>(uid);
             GrantStageReward(uid, printer, printer.CompleteStageAndGetReward(Timing.CurTime));
-            if (printer.Disk is { } disk && (!Exists(disk) || Transform(disk).GridUid == null))
+            printer.Disks.RemoveAll(disk =>
             {
-                if (Exists(disk))
-                    QueueDel(disk);
-                printer.Disk = null;
-            }
+                if (!Exists(disk))
+                    return true;
+                if (Transform(disk).GridUid != null)
+                    return false;
+                QueueDel(disk);
+                return true;
+            });
             status.Rows[i] = Status(printer, _power.IsPowered(uid));
             var tint = Comp<CMUNuclearMarkerComponent>(uid).Tint;
             status.PrintProgress[tint] = printer.Progress(Timing.CurTime);

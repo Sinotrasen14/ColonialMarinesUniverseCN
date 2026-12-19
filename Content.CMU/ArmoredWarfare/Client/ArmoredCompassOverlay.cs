@@ -77,7 +77,16 @@ public sealed class ArmoredCompassOverlay : Overlay
                 DrawCentered(handle, center + direction * (radius + 12f), bearing.ToString(), Tick);
         }
 
-        if (!_look.TryGetLook(local, out _, out _, out var look))
+        if (_entities.TryGetComponent(local, out CMUCommanderSupportComponent? support) &&
+            support.ObservationVehicle == vehicle)
+        {
+            var points = Loc.GetString("cmu-armored-support-points",
+                ("points", $"{support.Points / 2f:0.0}"),
+                ("max", $"{CommanderSupportRules.MaxPoints / 2f:0.0}"));
+            DrawCentered(handle, center + new Vector2(0, radius + 60f), points, Marker);
+        }
+
+        if (!_look.TryGetLook(local, out var post, out _, out var look))
             return;
 
         var marker = ScreenDirection(look);
@@ -91,7 +100,7 @@ public sealed class ArmoredCompassOverlay : Overlay
         var label = $"{MathF.Round(ArmoredRules.Bearing(look)) % 360:000}°";
         DrawCentered(handle, center + marker * (radius - 28f), label, Marker);
 
-        if (_entities.TryGetComponent(local, out CMUArmoredGunnerComponent? gunner))
+        if (post == ArmoredPost.Gunner && _entities.TryGetComponent(local, out CMUArmoredGunnerComponent? gunner))
             DrawSpread(handle, center, radius, gunner, vehicle);
     }
 

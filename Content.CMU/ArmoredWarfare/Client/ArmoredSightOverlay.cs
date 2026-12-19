@@ -10,7 +10,7 @@ namespace Content.Client.CMU14.ArmoredWarfare;
 
 /// <summary>
 ///     What a tank crew post can see outside: its sector, with everything else darkened, and a clear range around
-///     the tank beyond which the view blurs. The driver sees 70° straight off the hull, the gunner 30° narrowing to
+///     the tank beyond which the view blurs. The driver sees 90° straight off the hull, the gunner 30° narrowing to
 ///     10° as they aim, and the commander's vision block 60° wherever they turn it, without blur. Distances are counted in screen distances: the reach of a
 ///     normal view from its centre to its edge. HUD overlays draw after this and stay sharp.
 /// </summary>
@@ -24,7 +24,7 @@ public sealed class ArmoredSightOverlay : Overlay
 
     private static readonly ProtoId<ShaderPrototype> Shader = "CMUArmoredSight";
 
-    private const float DriverSector = 70f;
+    private const float DriverSector = 90f;
     private const float GunnerSector = 30f;
     private const float AimedSector = 10f;
     private const float CommanderSector = 60f;
@@ -62,9 +62,14 @@ public sealed class ArmoredSightOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (ScreenTexture == null || args.Viewport.Eye is not { } eye || _player.LocalEntity is not { } local ||
-            !_look.TryGetLook(local, out var post, out var vehicle, out var look))
+        if (args.Viewport.Eye is not { } eye || _player.LocalEntity is not { } local)
             return;
+
+        if (!_look.TryGetLook(local, out var post, out var vehicle, out var look) || ScreenTexture == null)
+        {
+            Blackout(args);
+            return;
+        }
 
         var viewport = args.Viewport;
         var tank = _transform.GetMapCoordinates(vehicle);
@@ -81,7 +86,10 @@ public sealed class ArmoredSightOverlay : Overlay
         var origin = Pixel(tank.Position);
         var toward = Pixel(tank.Position + Vector2.Normalize(look)) - origin;
         if (toward.LengthSquared() < 0.0001f)
+        {
+            Blackout(args);
             return;
+        }
 
         var zoom = MathF.Max(eye.Zoom.X, 0.01f);
         var screenDistance = MathF.Min(viewport.Size.X, viewport.Size.Y) / 2f / zoom;
@@ -130,5 +138,43 @@ public sealed class ArmoredSightOverlay : Overlay
         handle.UseShader(_shader);
         handle.DrawRect(args.WorldBounds, Color.White);
         handle.UseShader(null);
+    }
+
+    private static void Blackout(in OverlayDrawArgs args)
+    {
+        var handle = args.WorldHandle;
+        handle.UseShader(null);
+        handle.DrawRect(args.WorldBounds, Color.Black);
+    }
+}
+
+/// <summary>Conceals the final composed game viewport when a crew sight cannot resolve its direction.</summary>
+public sealed class ArmoredSightBlackoutOverlay : Overlay
+{
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    private readonly ArmoredLookSystem _look;
+
+    public override OverlaySpace Space => OverlaySpace.ScreenSpace;
+
+    public ArmoredSightBlackoutOverlay()
+    {
+        IoCManager.InjectDependencies(this);
+        _look = _entities.System<ArmoredLookSystem>();
+        ZIndex = 1000;
+    }
+
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+    {
+        return args.ViewportControl != null && ReferenceEquals(args.ViewportControl, _eye.MainViewport) &&
+               _player.LocalEntity is { } local &&
+               _entities.HasComponent<CMUArmoredCrewViewComponent>(local) &&
+               !_look.TryGetLook(local, out _, out _, out _);
+    }
+
+    protected override void Draw(in OverlayDrawArgs args)
+    {
+        args.ScreenHandle.DrawRect(args.ViewportBounds, Color.Black);
     }
 }

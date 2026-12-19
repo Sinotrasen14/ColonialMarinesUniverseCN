@@ -91,9 +91,10 @@ public sealed partial class CMUNuclearPrinterComponent : Component
     public int Total = NuclearRules.Stages;
     public int Revision;
     public TimeSpan? StageEnd;
-    public EntityUid? Disk;
+    public readonly List<EntityUid> Disks = new();
     public bool Submitted;
     public bool Printed;
+    public bool CanRun => !Broken && StageEnd == null && (!Submitted || Completed >= Total);
 
     public float Progress(TimeSpan now)
     {

@@ -1774,6 +1774,10 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
                     continue;
                 }
 
+                if (RefreshNuclearObjectiveBlip(uid, map, comp.VisibleAsXenoStructure
+                        ? user.Comp.XenoStructureBlips : user.Comp.XenoBlips)) // CMU14
+                    continue;
+
                 if (user.Comp.XenoBlips.ContainsKey(uid.Id) || user.Comp.XenoStructureBlips.ContainsKey(uid.Id))
                     continue;
 
@@ -1810,6 +1814,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
             while (alwaysVisible.MoveNext(out var uid, out var comp))
             {
                 if (!comp.VisibleToMarines)
+                    continue;
+
+                if (RefreshNuclearObjectiveBlip(uid, map, user.Comp.MarineBlips)) // CMU14
                     continue;
 
                 if (user.Comp.MarineBlips.ContainsKey(uid.Id))
@@ -1878,6 +1885,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
             while (alwaysVisible.MoveNext(out var uid, out var comp))
             {
                 if (!comp.VisibleToGovfor)
+                    continue;
+
+                if (RefreshNuclearObjectiveBlip(uid, map, user.Comp.GovforBlips)) // CMU14
                     continue;
 
                 if (user.Comp.GovforBlips.ContainsKey(uid.Id))

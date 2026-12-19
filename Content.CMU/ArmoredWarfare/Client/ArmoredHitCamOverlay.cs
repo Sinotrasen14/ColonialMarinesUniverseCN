@@ -10,8 +10,8 @@ namespace Content.Client.CMU14.ArmoredWarfare;
 
 /// <summary>
 ///     The hit camera on the left of the screen: the struck tank drawn to scale with its front up, the shell's path
-///     coming in from the panel's edge, then a red mark for a penetration, a grey one for a round the armor stopped,
-///     or the bounce for a ricochet.
+///     coming in from the panel's edge, then a red mark for a penetration, orange for marginal penetration,
+///     grey when the armor stopped the round, or the bounce for a ricochet.
 /// </summary>
 public sealed class ArmoredHitCamOverlay : Overlay
 {
@@ -25,6 +25,7 @@ public sealed class ArmoredHitCamOverlay : Overlay
     private static readonly Color FrontEdge = Color.White;
     private static readonly Color Shell = Color.FromHex("#FFE08A");
     private static readonly Color HitMark = Color.FromHex("#FF3B3B");
+    private static readonly Color MarginalMark = Color.FromHex("#FF9B42");
     private static readonly Color RicochetText = Color.FromHex("#FFC24D");
     private static readonly Color StoppedMark = Color.FromHex("#C8CDD2");
 
@@ -81,6 +82,7 @@ public sealed class ArmoredHitCamOverlay : Overlay
         var (result, tint) = report.Missed ? ("cmu-armored-hitcam-missed", StoppedMark)
             : report.Ricochet ? ("cmu-armored-hitcam-ricochet", RicochetText)
             : report.Stopped ? ("cmu-armored-hitcam-stopped", StoppedMark)
+            : report.Marginal ? ("cmu-armored-hitcam-marginal", MarginalMark)
             : ("cmu-armored-hitcam-hit", HitMark);
         var title = Loc.GetString("cmu-armored-hitcam-title",
             ("zone", Loc.GetString(ArmoredHeights.LocId(report.Zone))), ("result", Loc.GetString(result)));
@@ -133,7 +135,7 @@ public sealed class ArmoredHitCamOverlay : Overlay
         // A miss flies straight on: with no normal, the bounce below is its own heading.
         if (!report.Ricochet && !report.Missed)
         {
-            handle.DrawCircle(impact, 5f, (report.Stopped ? StoppedMark : HitMark).WithAlpha(alpha));
+            handle.DrawCircle(impact, 5f, tint.WithAlpha(alpha));
             return;
         }
 

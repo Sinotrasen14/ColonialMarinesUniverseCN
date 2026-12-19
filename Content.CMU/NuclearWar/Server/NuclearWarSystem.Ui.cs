@@ -47,9 +47,6 @@ public sealed partial class NuclearWarSystem
             : -1;
     }
 
-    private static bool CanRun(CMUNuclearPrinterComponent printer, bool diskExists) =>
-        !printer.Broken && printer.StageEnd == null && !printer.Submitted && !diskExists;
-
     /// <summary>
     ///     The rule, when <paramref name="user"/> may press the bomb's controls. Like TGMC, everything except the disk
     ///     slots stays locked until all three disks are in.
@@ -194,7 +191,7 @@ public sealed partial class NuclearWarSystem
         if (HasComp<XenoComponent>(args.Actor))
             return;
 
-        if (!CanRun(printer, Exists(printer.Disk)))
+        if (!printer.CanRun)
         {
             _popup.PopupEntity(Status(printer), ent, args.Actor);
             return;
@@ -206,7 +203,7 @@ public sealed partial class NuclearWarSystem
             return;
         }
 
-        StartPrinterWork(ent, args.Actor, printer.Printed ? 60 : 15);
+        StartPrinterWork(ent, args.Actor, 15);
     }
 
     private void UpdateBombUi(Entity<CMUNuclearTargetComponent> ent, CMUNuclearWarRuleComponent rule)
@@ -231,7 +228,7 @@ public sealed partial class NuclearWarSystem
         _ui.SetUiState(ent.Owner, CMUNuclearUi.Printer, new CMUNuclearPrinterBuiState(printer.Channel,
             Comp<CMUNuclearMarkerComponent>(ent).Tint, printer.Completed, printer.Total, printer.StageEnd,
             Status(printer, powered),
-            Loc.GetString(action), powered && rule.Deadline == null && CanRun(printer, Exists(printer.Disk))));
+            Loc.GetString(action), powered && rule.Deadline == null && printer.CanRun));
     }
 
     private void UpdateOpenUis(CMUNuclearWarRuleComponent rule)

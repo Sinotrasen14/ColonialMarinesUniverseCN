@@ -11,7 +11,7 @@ namespace Content.Shared.CMU14.ArmoredWarfare;
 [Serializable, NetSerializable]
 public sealed class CMUArmoredHitReportEvent(Box2 hull, Vector2 impact, Vector2 direction, Vector2 normal,
     bool ricochet, bool stopped, VehicleHitZone zone, Angle turret, float turretHalf, float turretFrontAngle,
-    bool missed = false)
+    bool missed = false, bool marginal = false)
     : EntityEventArgs
 {
     /// <summary>The struck tank's hull box.</summary>
@@ -30,6 +30,9 @@ public sealed class CMUArmoredHitReportEvent(Box2 hull, Vector2 impact, Vector2 
 
     /// <summary>The shell struck but the armor stopped it.</summary>
     public readonly bool Stopped = stopped;
+
+    /// <summary>The shell penetrated but fell short of a clean penetration.</summary>
+    public readonly bool Marginal = marginal;
 
     /// <summary>The height band struck: turret, hull or running gear.</summary>
     public readonly VehicleHitZone Zone = zone;

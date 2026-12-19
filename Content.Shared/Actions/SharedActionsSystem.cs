@@ -520,6 +520,11 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
     public bool ValidateWorldTarget(EntityUid user, EntityCoordinates target, Entity<WorldTargetActionComponent> ent)
     {
+        // CMU14: commander support is aimed from the tank's exterior observation window.
+        if (HasComp<Content.Shared.CMU14.ArmoredWarfare.CMUCommanderSupportActionComponent>(ent))
+            return EntityManager.System<Content.Shared.CMU14.ArmoredWarfare.CommanderSupportTargetingSystem>()
+                .CanTarget(user, target);
+
         var targetAction = Comp<TargetActionComponent>(ent);
         return ValidateBaseTarget(user, target, (ent, targetAction));
     }

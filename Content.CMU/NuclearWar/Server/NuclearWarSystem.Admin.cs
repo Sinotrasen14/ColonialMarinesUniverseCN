@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
@@ -38,12 +39,12 @@ public sealed partial class NuclearWarSystem
                 foreach (var uid in rule.Printers)
                 {
                     var printer = Comp<CMUNuclearPrinterComponent>(uid);
-                    if (printer.Submitted || Exists(printer.Disk))
+                    if (printer.Submitted || printer.Disks.Any(disk => Exists(disk)))
                         continue;
 
                     printer.StageEnd = null;
                     printer.Completed = printer.Total;
-                    printer.Disk = Spawn("CMUNuclearDisk" + printer.Channel, Transform(ent).Coordinates);
+                    printer.Disks.Add(Spawn("CMUNuclearDisk" + printer.Channel, Transform(ent).Coordinates));
                     printer.Printed = true;
                     printer.Revision++;
                     issued++;

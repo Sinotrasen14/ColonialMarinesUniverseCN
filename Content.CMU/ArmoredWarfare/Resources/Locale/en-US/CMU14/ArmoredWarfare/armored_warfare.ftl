@@ -1,6 +1,7 @@
 ui-options-function-cmu-armored-toggle-aim = 坦克炮手：切换瞄准
 cmu-armored-aiming = 瞄准
 cmu-armored-hitcam-hit = 击穿
+cmu-armored-hitcam-marginal = 勉强穿甲
 cmu-armored-hitcam-stopped = 未击穿
 cmu-armored-hitcam-ricochet = 跳弹
 cmu-armored-hitcam-missed = 打偏
@@ -10,3 +11,6 @@ cmu-armored-height-middle = 车体
 cmu-armored-height-lower = 行走机构
 cmu-armored-aim-height = 高度：{ $height }
 cmu-armored-hitcam-title = { $zone } · { $result }
+cmu-armored-support-points = 支援点数：{ $points } / { $max }
+cmu-armored-support-invalid-target = 无法在该位置呼叫支援。
+cmu-armored-support-called = 支援已呼叫。

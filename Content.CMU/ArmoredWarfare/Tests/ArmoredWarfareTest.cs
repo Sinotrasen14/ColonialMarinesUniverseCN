@@ -11,6 +11,21 @@ namespace Content.CMU.Tests.ArmoredWarfare;
 public sealed class ArmoredWarfareTest
 {
     [Test]
+    public void ObserverTurnsAtMostOneHundredDegreesPerSecond()
+    {
+        var target = Angle.FromDegrees(90);
+        var step = ArmoredRules.StepObserverAngle(Angle.Zero, target, 0.25f);
+        Assert.That(Angle.ShortestDistance(Angle.Zero, step).Degrees, Is.EqualTo(25).Within(0.01));
+        Assert.That(ArmoredRules.StepObserverAngle(step, target, 1f), Is.EqualTo(target));
+
+        var start = Angle.FromDegrees(170);
+        var acrossNorth = Angle.FromDegrees(-170);
+        var wrapped = ArmoredRules.StepObserverAngle(start, acrossNorth, 0.1f);
+        Assert.That(Math.Abs(Angle.ShortestDistance(start, wrapped).Degrees), Is.EqualTo(10).Within(0.01));
+        Assert.That(Math.Abs(Angle.ShortestDistance(wrapped, acrossNorth).Degrees), Is.EqualTo(10).Within(0.01));
+    }
+
+    [Test]
     public void BearingsFollowTheMapCompass()
     {
         Assert.That(ArmoredRules.Bearing(new Vector2(0, 1)), Is.EqualTo(0f).Within(0.01f));

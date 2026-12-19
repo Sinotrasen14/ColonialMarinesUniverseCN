@@ -117,14 +117,30 @@ public sealed partial class CMUArmoredWarfareRuleComponent : Component
     [DataField]
     public Dictionary<EntProtoId, float> Penetration = new()
     {
-        ["CMUProjectileLTBCannonAPFSDS"] = 300,
-        ["CMUProjectileLTBCannonHEAT"] = 250,
+        ["CMUProjectileLTBCannonAPFSDS"] = 230,
+        ["CMUProjectileLTBCannonHEAT"] = 150,
         ["RMCProjectileLTBCannon"] = 60,
     };
+
+    /// <summary>Maximum hull integrity removed by a penetrating hit, overriding the round's ordinary hull fraction.</summary>
+    [DataField]
+    public Dictionary<EntProtoId, float> HullDamageFractions = new();
 
     /// <summary>Share of its damage a round the armor stopped still deals, to the struck face's modules.</summary>
     [DataField]
     public float NonPenetrationDamage = 0.1f;
+
+    /// <summary>Penetration must reach this multiple of effective armor to count as a clean penetration.</summary>
+    [DataField]
+    public float MarginalPenetrationThreshold = 1.2f;
+
+    /// <summary>Share of direct damage retained on a marginal penetration.</summary>
+    [DataField]
+    public float MarginalPenetrationDamage = 0.7f;
+
+    /// <summary>Share of its maximum integrity installed hull armor loses when it stops a shell.</summary>
+    [DataField]
+    public float NonPenetrationArmorDamageFraction;
 
     /// <summary>Whether a direct shell hit may roll to cook off a tank's ammunition.</summary>
     [DataField]
@@ -316,8 +332,8 @@ public sealed partial class ArmoredWarfareSystem : GameRuleSystem<CMUArmoredWarf
                 if (!IsTank(eye.Target))
                     continue;
 
-                _crewView.SetVehicle(uid, eye.Target!.Value, rule.CrewViewZoom);
-                if (HasComp<VehicleWeaponsSeatComponent>(Transform(uid).ParentUid))
+                var post = _crewView.SetVehicle(uid, eye.Target!.Value, rule.CrewViewZoom);
+                if (post == ArmoredPost.Gunner)
                 {
                     var gunner = EnsureComp<CMUArmoredGunnerComponent>(uid);
                     _gunners.SetSpreads((uid, gunner), rule.NormalSpread, rule.AimSpread, rule.MovingSpread,
