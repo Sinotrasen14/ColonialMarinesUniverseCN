@@ -38,6 +38,7 @@ public sealed class CMUFlamerDroneTest
         EntityUid user = default, hull = default, assembly = default, tank = default, tablet = default, drone = default;
         NetEntity netDrone = default;
         NetEntity netHull = default;
+        EntityUid mind = default; // CMU14: Track the original operator through the visit.
 
         await server.WaitAssertion(() =>
         {
@@ -45,7 +46,11 @@ public sealed class CMUFlamerDroneTest
             entities.AddComponent<CMUDroneOperatorComponent>(user);
             hull = entities.SpawnEntity("CMUFlamerDroneHull", map.GridCoords.Offset(new Vector2(0.8f, 0)));
             netHull = entities.GetNetEntity(hull);
-            server.PlayerMan.SetAttachedEntity(pair.Player!, user);
+            // CMU14: Use the same session-backed mind for the operator and the drone visit.
+            // server.PlayerMan.SetAttachedEntity(pair.Player!, user);
+            var minds = entities.System<SharedMindSystem>();
+            mind = minds.GetOrCreateMind(pair.Player!.UserId).Owner;
+            minds.TransferTo(mind, user);
             entities.GetComponent<CMUCombatDroneHullComponent>(hull).AssemblyDelay = TimeSpan.FromSeconds(0.1);
             assembly = entities.SpawnEntity("CMUCombatDroneTurretAssembly", map.GridCoords);
             Assert.That(entities.System<SharedHandsSystem>().TryPickupAnyHand(user, assembly, checkActionBlocker: false), Is.True);
@@ -92,10 +97,11 @@ public sealed class CMUFlamerDroneTest
             tablet = entities.SpawnEntity("CMUDroneControlTablet", map.GridCoords);
             Assert.That(entities.System<SharedHandsSystem>().TryPickupAnyHand(user, tablet, checkActionBlocker: false), Is.True);
             Interact(entities, user, tablet, drone);
-            server.PlayerMan.SetAttachedEntity(pair.Player!, null);
-            var minds = entities.System<SharedMindSystem>();
-            var mind = minds.CreateMind(null).Owner;
-            minds.TransferTo(mind, user);
+            // CMU14: The tablet transfers the operator's session through MindSystem.Visit.
+            // server.PlayerMan.SetAttachedEntity(pair.Player!, null);
+            // var minds = entities.System<SharedMindSystem>();
+            // var mind = minds.CreateMind(null).Owner;
+            // minds.TransferTo(mind, user);
             entities.EventBus.RaiseLocalEvent(tablet, new UseInHandEvent(user));
             Assert.That(entities.GetComponent<MindComponent>(mind).VisitingEntity, Is.EqualTo(drone));
 
@@ -111,7 +117,8 @@ public sealed class CMUFlamerDroneTest
             Assert.That(AmmoCount(entities, drone), Is.LessThan(200).And.GreaterThan(0));
             Assert.That(entities.GetComponent<CMUFlamerDroneComponent>(drone).FlameUntil, Is.GreaterThan(TimeSpan.Zero));
             netDrone = entities.GetNetEntity(drone);
-            server.PlayerMan.SetAttachedEntity(pair.Player!, drone);
+            // CMU14: server.PlayerMan.SetAttachedEntity(pair.Player!, drone);
+            Assert.That(pair.Player!.AttachedEntity, Is.EqualTo(drone));
         });
         await pair.RunUntilSynced();
         await pair.Client.WaitAssertion(() =>

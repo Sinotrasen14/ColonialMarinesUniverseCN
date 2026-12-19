@@ -65,6 +65,10 @@ public sealed partial class VehicleHardpointVisualsSystem : EntitySystem
         ItemSlotsComponent? itemSlots = null,
         VehicleHardpointVisualsComponent? visuals = null)
     {
+        // CMU14: Leave editor prototypes untouched until MapInit rebuilds their hardpoint layers.
+        if (LifeStage(vehicle) != EntityLifeStage.MapInitialized)
+            return;
+
         if (!Resolve(vehicle, ref hardpoints, ref itemSlots, ref visuals, logMissing: false))
             return;
 

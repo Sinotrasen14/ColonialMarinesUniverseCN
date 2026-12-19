@@ -177,7 +177,10 @@ public sealed partial class MappingState : GameplayStateBase
         Screen.EntityPlacementMode.OnItemSelected -= OnEntityPlacementSelected;
         Screen.EraseEntityButton.OnToggled -= OnEraseEntityPressed;
         Screen.EraseDecalButton.OnToggled -= OnEraseDecalPressed;
-        _placement.PlacementChanged -= OnPlacementChanged;
+        // CMU14: The world can shut down before the mapping state exits.
+        // _placement.PlacementChanged -= OnPlacementChanged;
+        if (_entityManager.TrySystem<PlacementSystem>(out var placement))
+            placement.PlacementChanged -= OnPlacementChanged;
         _prototypeManager.PrototypesReloaded -= OnPrototypesReloaded;
 
         UserInterfaceManager.ClearWindows();

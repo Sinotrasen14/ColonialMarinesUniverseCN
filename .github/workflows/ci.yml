@@ -484,9 +484,9 @@ jobs:
           CI_YAML_TOKEN: ${{ github.token }}
         run: python3 .ci/watch_yaml.py --check
 
-      # CMU14: install the SDK during the runtime downloads.
+      # CMU14: Let setup-dotnet read the event payload before concurrent artifact steps start.
       - name: Gameplay setup - install .NET
-        background: true
+        # background: true # CMU14: previously installed the SDK during runtime downloads.
         uses: actions/setup-dotnet@v6.1.0
         timeout-minutes: 3
         with:
