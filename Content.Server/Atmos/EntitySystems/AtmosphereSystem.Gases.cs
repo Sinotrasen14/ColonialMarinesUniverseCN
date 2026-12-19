@@ -287,9 +287,7 @@ namespace Content.Server.Atmos.EntitySystems
             var temperature = mixture.Temperature;
             var energy = GetThermalEnergy(mixture);
 
-            // CMU14: foreach (var prototype in GasReactions)
-            // Iterate the backing array directly to avoid allocating an enumerator for every active tile.
-            foreach (var prototype in _gasReactions)
+            foreach (var prototype in GasReactions)
             {
                 if (energy < prototype.MinimumEnergyRequirement ||
                     temperature < prototype.MinimumTemperatureRequirement ||
