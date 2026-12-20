@@ -30,7 +30,9 @@
   # At least one fixture is needed for the CanCollide field of the PhysicsComponent to not always be false.
   - type: Fixtures
     fixtures:
-      fix1: {}
+      # CMU14: fix1: {}
+      fix1:
+        shape: !type:PhysShapeAabb {}
 
 - type: entity
   name: lightning

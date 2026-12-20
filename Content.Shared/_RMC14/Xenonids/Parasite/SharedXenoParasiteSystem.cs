@@ -538,6 +538,10 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
 
     private void OnVictimInfectedRemoved(Entity<VictimInfectedComponent> victim, ref ComponentRemove args)
     {
+        // CMU14: Teardown and replicated state already remove the victim's status components.
+        if (TerminatingOrDeleted(victim.Owner) || _timing.ApplyingState)
+            return;
+
         if (_status.HasStatusEffect(victim, "Unconscious", null))
         {
             _status.TryRemoveStatusEffect(victim, "Unconscious");
