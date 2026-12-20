@@ -29,8 +29,9 @@ import time
 import urllib.error
 import urllib.request
 import zipfile
+from dataclasses import asdict
 from pathlib import Path
-from cdn_redirect import DownloadPolicy, target_signature
+from cdn_redirect import DownloadPolicy, TargetZip, configured_manual_zip, manual_object_name, target_signature
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -93,6 +94,17 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: file.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest().upper()
+
+
+def describe_zip(path: Path, manifest: bytes, object_name: str = "") -> dict:
+    """Validate a locally built ZIP against the live server's manifest before describing its object."""
+    inspect_zip(path, manifest_entries(manifest))
+    manifest_hash = hashlib.blake2b(manifest, digest_size=32).hexdigest().upper()
+    sha256 = sha256_file(path)
+    name = manual_object_name(object_name, manifest_hash, sha256)
+    return {"manual_manifest_hash": manifest_hash, "manual_zip_hash": sha256,
+            "manual_zip_size": path.stat().st_size,
+            "manual_zip_name": name, "object_name": name}
 
 
 def prepare_zip(destination: Path, entries: list[tuple[bytes, str]], dotnet: str) -> tuple[list[int], list[int]]:
@@ -219,6 +231,10 @@ def main():
     parser.add_argument("--no-delete", action="store_true", help="Publish without deleting older CDN objects")
     parser.add_argument("--republish", action="store_true", help="Recheck the stored objects even if marked uploaded")
     parser.add_argument("--verify-only", action="store_true", help="Check the existing CDN objects without uploading")
+    parser.add_argument("--describe-zip", type=Path, help="Validate a local ZIP and produce its manual CDN descriptor")
+    parser.add_argument("--manifest", type=Path, help="Local copy of the server manifest for --describe-zip")
+    parser.add_argument("--descriptor", type=Path, help="Write the manual CDN descriptor JSON to this path")
+    parser.add_argument("--object-name", default="", help="Existing CDN ZIP filename for --describe-zip (without bucket prefix)")
     parser.add_argument("--delete-delay-minutes", type=float,
                         help="Wait this long after switching builds before deleting old copies "
                              "(default: delete_delay_minutes in the config, or 15)")
@@ -227,6 +243,18 @@ def main():
     args = parser.parse_args()
     global LOG
     LOG = Path(args.log) if args.log else None
+    if args.describe_zip:
+        if args.manifest:
+            manifest = args.manifest.read_bytes()
+        else:
+            with fetch(args.server.rstrip("/") + "/manifest.txt") as response:
+                manifest = response.read()
+        descriptor = describe_zip(args.describe_zip, manifest, args.object_name)
+        if args.descriptor:
+            write_build(args.descriptor, descriptor)
+        else:
+            print(json.dumps(descriptor, indent=2))
+        return
     with publication_lock(Path(args.build).with_suffix(".lock")):
         cleanup = prepare(args)
     if cleanup:
@@ -287,8 +315,25 @@ def prepare(args):
     # The ZIP hash also identifies the object's exact bytes if the same manifest is packaged again.
     name = f"{manifest_hash}-{zip_hash}.zip"
     say(f"{path} ({path.stat().st_size / 1048576:.1f} MiB)")
+    server_zip = TargetZip(name, zip_hash, path.stat().st_size)
+    target_zips = {target: server_zip for target in requested_targets}
     manual_targets = [target for target in requested_targets if target not in auto_targets]
-    if manual_targets:
+    own_file_targets = []
+    for target in manual_targets:
+        try:
+            external_zip = configured_manual_zip(ini, target, manifest_hash)
+        except (ValueError, configparser.Error) as error:
+            say(f"target.{target}: {error}; awaiting a matching manual ZIP descriptor")
+            target_zips.pop(target, None)
+            continue
+        if external_zip is None:
+            own_file_targets.append(target)
+            external_zip = server_zip
+        target_zips[target] = external_zip
+        section = "upload.cn" if target == "cn" else "upload.r2"
+        prefix = ini.get(section, "prefix", fallback=ini.get("target." + target, "prefix", fallback=""))
+        say(f"Manual upload target.{target}: {prefix}{external_zip.name} ({external_zip.size} bytes)")
+    if own_file_targets:
         # A hard link gives the operator the exact object filename without another full ZIP copy.
         manual_file = path.with_name(name)
         if not manual_file.exists():
@@ -297,10 +342,6 @@ def prepare(args):
             except OSError:
                 manual_file = path
         say(f"Manual upload file: {manual_file}")
-        for target in manual_targets:
-            section = "upload.cn" if target == "cn" else "upload.r2"
-            prefix = ini.get(section, "prefix", fallback=ini.get("target." + target, "prefix", fallback=""))
-            say(f"Manual upload target.{target}: {prefix}{name}")
 
     # Both markers and deletion records belong to a particular set of storage destinations.
     marker_id = hashlib.sha256(f"{name}:{signature}:{','.join(auto_targets)}".encode()).hexdigest()
@@ -346,7 +387,10 @@ def prepare(args):
         if target_signature(current) != signature:
             sys.exit("CDN destinations changed during preparation; publish again")
         for target in requested_targets:
-            problems = check_targets(Path(args.config), name, path.stat().st_size, [target])
+            package = target_zips.get(target)
+            if package is None:
+                continue
+            problems = check_targets(Path(args.config), package.name, package.size, [target])
             if problems:
                 for problem in problems:
                     say("  " + problem)
@@ -367,7 +411,8 @@ def prepare(args):
         write_record(record, [previous for previous in read_record(record) if previous != name] + [name])
     write_build(build_path, {"manifest_hash": manifest_hash, "zip_hash": zip_hash, "zip_name": name,
                              "sizes": sizes, "blob_indices": blob_indices, "target_signature": signature,
-                             "ready_targets": ready_targets})
+                             "ready_targets": ready_targets,
+                             "target_zips": {target: asdict(target_zips[target]) for target in ready_targets}})
     say("Done: published CDN targets: " + (", ".join(ready_targets) or "none"))
     pending = [target for target in requested_targets if target not in ready_targets]
     if pending:

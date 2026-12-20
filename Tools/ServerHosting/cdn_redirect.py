@@ -22,6 +22,7 @@ import logging
 import os
 import itertools
 import json
+import re
 import struct
 import threading
 import time
@@ -129,6 +130,40 @@ class Quota:
 
 
 @dataclass(frozen=True)
+class TargetZip:
+    name: str
+    sha256: str
+    size: int
+
+
+def manual_object_name(value: str, manifest_hash: str, sha256: str) -> str:
+    name = value or f"{manifest_hash.upper()}-{sha256.upper()}.zip"
+    if not re.fullmatch(r"[A-Za-z0-9._-]+\.zip", name, flags=re.IGNORECASE):
+        raise ValueError("Manual ZIP object name must be a .zip filename without a folder")
+    return name
+
+
+def configured_manual_zip(ini: configparser.ConfigParser, target: str, manifest_hash: str) -> TargetZip | None:
+    section = "upload.cn" if target == "cn" else "upload.r2"
+    if ini.getboolean(section, "auto_upload", fallback=True):
+        return None
+    fields = [ini.get(section, key, fallback="").strip() for key in
+              ("manual_manifest_hash", "manual_zip_hash", "manual_zip_size")]
+    name = ini.get(section, "manual_zip_name", fallback="").strip()
+    if not any(fields) and not name:
+        return None
+    manifest, sha256, size = fields
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", manifest) or not re.fullmatch(r"[0-9a-fA-F]{64}", sha256):
+        raise ValueError("Invalid manual ZIP manifest hash or SHA256")
+    if manifest.upper() != manifest_hash.upper():
+        raise ValueError("Manual ZIP was verified against a different server manifest")
+    size = int(size)
+    if size <= 0:
+        raise ValueError("Manual ZIP size must be positive")
+    return TargetZip(manual_object_name(name, manifest_hash, sha256), sha256.upper(), size)
+
+
+@dataclass(frozen=True)
 class Build:
     manifest_hash: str
     zip_hash: str
@@ -137,6 +172,20 @@ class Build:
     blob_indices: tuple[int, ...]
     target_signature: str = ""
     ready_targets: tuple[str, ...] = ("cn", "default")
+    target_zips: dict[str, TargetZip] | None = None
+
+    def verified_zip(self, ini: configparser.ConfigParser, target: str) -> TargetZip | None:
+        if target not in self.ready_targets:
+            return None
+        selected = (self.target_zips.get(target) if self.target_zips is not None else
+                    TargetZip(self.zip_name, self.zip_hash, 0))
+        try:
+            expected = configured_manual_zip(ini, target, self.manifest_hash)
+        except (ValueError, configparser.Error):
+            return None
+        if expected is not None and expected != selected:
+            return None
+        return selected
 
     def missing(self, body: bytes) -> tuple[int, bool]:
         """Count the uncompressed bytes of each requested blob once, and identify a full download."""
@@ -171,9 +220,12 @@ class BuildCatalog:
                 self._build = None
                 data = json.loads(self.path.read_text(encoding="ascii"))
                 if data:
+                    target_zips = None
+                    if "target_zips" in data:
+                        target_zips = {target: TargetZip(**entry) for target, entry in data["target_zips"].items()}
                     build = Build(data["manifest_hash"], data["zip_hash"], data["zip_name"],
                                   tuple(data["sizes"]), tuple(data["blob_indices"]), data.get("target_signature", ""),
-                                  tuple(data.get("ready_targets", ("cn", "default"))))
+                                  tuple(data.get("ready_targets", ("cn", "default"))), target_zips)
                     if (not build.sizes or len(build.sizes) != len(build.blob_indices)
                             or any(not 0 <= i < len(build.sizes) for i in build.blob_indices)):
                         raise ValueError("Invalid CDN build index")
@@ -366,8 +418,10 @@ def make_handler(config: Config, quota: Quota, catalog: BuildCatalog, routes: Ro
                 if destination in ("origin", "blocked"):
                     return self._answer(418)
                 build = catalog.get()
-                if (build is None or build.target_signature != target_signature(ini)
-                        or destination not in build.ready_targets):
+                if build is None or build.target_signature != target_signature(ini):
+                    return self._answer(418)
+                selected_zip = build.verified_zip(ini, destination)
+                if selected_zip is None:
                     return self._answer(418)
 
                 address = self._address()
@@ -390,14 +444,17 @@ def make_handler(config: Config, quota: Quota, catalog: BuildCatalog, routes: Ro
                     else:
                         try:
                             target = ini["target." + destination]
-                            link = build_link(target, build.zip_name)
+                            link = build_link(target, selected_zip.name)
                         except Exception:
                             fallback = "blocked" if strict else "origin"
                             routes.set(address, record, fallback, window)
                             log.exception("Could not issue a CDN link for %s; fallback=%s", address, fallback)
                         else:
-                            engine_build.update(acz=False, download_url=link, hash=build.zip_hash,
+                            engine_build.update(acz=False, download_url=link,
                                                 manifest_url=None, manifest_download_url=None)
+                            # The archives can have different ZIP encodings for the same resource manifest.
+                            # Leave the optional archive hash absent; keep the content manifest identity.
+                            engine_build.pop("hash", None)
                             log.info("%s -> %s (ZIP on reconnect)", address, target.name)
                 self._answer(200, json.dumps(info, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
             except Exception:
@@ -470,7 +527,7 @@ def make_handler(config: Config, quota: Quota, catalog: BuildCatalog, routes: Ro
 
                 if destination == "blocked":
                     return self._paused(policy, "CDN disabled by administrator")
-                if destination not in build.ready_targets:
+                if build.verified_zip(ini, destination) is None:
                     if strict:
                         return self._paused(policy, "selected CDN has not been published")
                     log.info("%s -> game server (selected CDN has not been published)", address)

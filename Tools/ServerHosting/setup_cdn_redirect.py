@@ -282,9 +282,17 @@ reconnect_window_minutes = {reconnect_window}
 ; R2's settings, kept while it is off.
 [upload.cn]
 auto_upload = {get(old, 'upload.cn', 'auto_upload', 'true')}
+manual_manifest_hash = {get(old, 'upload.cn', 'manual_manifest_hash')}
+manual_zip_hash = {get(old, 'upload.cn', 'manual_zip_hash')}
+manual_zip_size = {get(old, 'upload.cn', 'manual_zip_size')}
+manual_zip_name = {get(old, 'upload.cn', 'manual_zip_name')}
 
 [upload.r2]
 auto_upload = {get(old, 'upload.r2', 'auto_upload', 'true')}
+manual_manifest_hash = {get(old, 'upload.r2', 'manual_manifest_hash')}
+manual_zip_hash = {get(old, 'upload.r2', 'manual_zip_hash')}
+manual_zip_size = {get(old, 'upload.r2', 'manual_zip_size')}
+manual_zip_name = {get(old, 'upload.r2', 'manual_zip_name')}
 account = {r2_account}
 bucket = {r2_bucket}
 prefix = {r2_prefix}

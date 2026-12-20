@@ -6,6 +6,7 @@ import io
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -17,7 +18,7 @@ from urllib.parse import urlsplit
 
 import setup_cdn_redirect as cdn
 import setup_download_proxy as proxy
-from cdn_redirect import DownloadPolicy, target_signature
+from cdn_redirect import BuildCatalog, DownloadPolicy, manual_object_name, target_signature
 from download_bandwidth import BandwidthSettings, SETTINGS_PATH, STATUS_PATH
 
 
@@ -54,6 +55,12 @@ PLATFORM = (
     ("profile", "AWS 密钥配置名"),
     ("key_id", "新 Access Key ID"), ("secret", "新 Secret Access Key"),
 )
+MANUAL_ZIP_FIELDS = (
+    ("manual_manifest_hash", "独立 ZIP 资源清单哈希"),
+    ("manual_zip_hash", "独立 ZIP SHA256"),
+    ("manual_zip_size", "独立 ZIP 文件大小 (字节)"),
+    ("manual_zip_name", "对象文件名（留空自动生成）"),
+)
 ROUTE_MODES = {"自动（按地区及缺失资源大小）": "auto", "全部从游戏服务器下载": "origin",
                "全部使用国内 CDN": "cn", "全部使用海外 CDN": "default"}
 CDN_ACTIONS = {"启用": "enabled", "禁用，转到另一个 CDN": "other",
@@ -87,7 +94,8 @@ def platform_values(ini, domestic):
                 "link": "signed", "public_url": "", "expires": "600", "expires_jitter": "60",
                 "max_requests": "1" if domestic else "0",
                 "max_requests_param": "x-bitiful-max-requests" if domestic else "",
-                "profile": "s4" if domestic else "r2", "key_id": "", "secret": ""}
+                "profile": "s4" if domestic else "r2", "key_id": "", "secret": "",
+                "manual_manifest_hash": "", "manual_zip_hash": "", "manual_zip_size": "", "manual_zip_name": ""}
     result = {key: ini.get(upload, key, fallback=ini.get(target, key, fallback=default))
               for key, default in defaults.items()}
     if not domestic and not result["endpoint"]:
@@ -130,8 +138,17 @@ def http_url(value, label):
 def platform_config(values, domestic, required):
     fields = {key: value.strip() for key, value in values.items()}
     fields.setdefault("auto_upload", "true")
+    for key, _ in MANUAL_ZIP_FIELDS:
+        fields.setdefault(key, "")
     if fields["auto_upload"] not in ("true", "false"):
         raise ValueError("自动上传必须为 true 或 false。")
+    if fields["auto_upload"] == "false" and any(fields[key] for key, _ in MANUAL_ZIP_FIELDS):
+        for key in ("manual_manifest_hash", "manual_zip_hash"):
+            if not re.fullmatch(r"[0-9a-fA-F]{64}", fields[key]):
+                raise ValueError("独立 ZIP 的资源清单哈希与 SHA256 均须为 64 位十六进制。")
+            fields[key] = fields[key].upper()
+        fields["manual_zip_size"] = numeric(fields["manual_zip_size"], "独立 ZIP 文件大小", 1, True)
+        manual_object_name(fields["manual_zip_name"], fields["manual_manifest_hash"], fields["manual_zip_hash"])
     if not domestic and fields["endpoint"]:
         fields["endpoint"] = cdn.r2_endpoint(fields["endpoint"])
     if fields["prefix"]:
@@ -276,6 +293,15 @@ class Manager:
                    wraplength=690, justify="left").grid(row=5, column=0, columnspan=2, sticky="w", pady=8)
         self.domestic = self.platform_tab(tabs, "国内平台", platform_values(ini, True))
         self.overseas = self.platform_tab(tabs, "海外平台", platform_values(ini, False))
+        manual = self.tab(tabs, "独立资源包")
+        for title, fields, values in (("国内平台", self.domestic, platform_values(ini, True)),
+                                      ("海外平台", self.overseas, platform_values(ini, False))):
+            ttk.Label(manual, text=title, font=("Microsoft YaHei UI", 11, "bold")).grid(
+                row=manual.grid_size()[1], column=0, sticky="w", pady=(8, 4))
+            for key, label in MANUAL_ZIP_FIELDS:
+                self.field(manual, fields, key, label, values[key])
+            ttk.Button(manual, text="导入独立 ZIP 校验信息", command=lambda f=fields: self.import_descriptor(f)).grid(
+                row=manual.grid_size()[1], column=1, sticky="w", pady=(4, 12))
         panel = self.tab(tabs, "代理设置")
         self.proxy_vars = {}
         for key, label, default in PROXY[:5]:
@@ -331,6 +357,7 @@ class Manager:
         panel.rowconfigure(1, weight=1)
         self.last_log = None
         self.status_prefix = ""
+        self.build_catalog = BuildCatalog(HERE / "cdn_build.json")
         bar = ttk.Frame(root)
         bar.grid(row=2, column=0, sticky="ew", padx=16, pady=8)
         for label, command in (("保存并应用", self.save), ("测试平台", self.test), ("重新发布资源", self.publish),
@@ -374,9 +401,29 @@ class Manager:
                        "auto_upload": ("true", "false")}.get(key)
             self.field(frame, fields, key, label, values[key], choices)
         ttk.Label(frame, text="密钥留空则继续使用已保存的 AWS 配置。\n"
-                  "auto_upload=false：手动上传生成的 ZIP，然后检查已上传资源。").grid(
+                  "独立打包的 ZIP 可导入校验信息；留空时使用服务器生成的 ZIP。").grid(
             row=frame.grid_size()[1], column=1, sticky="w", pady=8)
         return fields
+
+    def import_descriptor(self, fields):
+        path = filedialog.askopenfilename(filetypes=[("ZIP 校验 JSON", "*.json")])
+        if not path:
+            return
+        try:
+            info = json.loads(Path(path).read_text(encoding="utf-8"))
+            for key in ("manual_manifest_hash", "manual_zip_hash"):
+                if not re.fullmatch(r"[0-9a-fA-F]{64}", info[key]):
+                    raise ValueError("校验文件的哈希格式无效。")
+            size = numeric(str(info["manual_zip_size"]), "独立 ZIP 文件大小", 1, True)
+            name = manual_object_name(info.get("manual_zip_name", info.get("object_name", "")),
+                                      info["manual_manifest_hash"], info["manual_zip_hash"])
+            fields["manual_manifest_hash"].set(info["manual_manifest_hash"].upper())
+            fields["manual_zip_hash"].set(info["manual_zip_hash"].upper())
+            fields["manual_zip_size"].set(size)
+            fields["manual_zip_name"].set(name)
+            fields["auto_upload"].set("false")
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            messagebox.showerror("无法导入校验信息", str(error), parent=self.root)
 
     @staticmethod
     def values(fields):
@@ -462,12 +509,11 @@ class Manager:
                 policy = DownloadPolicy.load(ini["redirect"])
                 labels = {"cn": "国内 CDN", "default": "海外 CDN", "origin": "游戏服务器", "blocked": "暂停"}
                 route = f"国内 → {labels[policy.resolve(True, ini)]}；海外 → {labels[policy.resolve(False, ini)]}。"
-                path = HERE / "cdn_build.json"
-                build = json.loads(path.read_text(encoding="ascii")) if path.exists() else {}
-                ready = [labels[name] for name in build.get("ready_targets", ("cn", "default")) if name in labels
-                         ] if build.get("target_signature") == target_signature(ini) else []
+                build = self.build_catalog.get()
+                ready = [labels[name] for name in ("cn", "default") if build.verified_zip(ini, name) is not None
+                         ] if build is not None and build.target_signature == target_signature(ini) else []
                 state = route + (f" 已发布：{'、'.join(ready)}。" if ready else " 等待 CDN 资源发布。")
-        except (OSError, ValueError, configparser.Error):
+        except (OSError, ValueError, TypeError, KeyError, configparser.Error):
             state = "等待当前目标的资源发布。"
         self.status.set((prefix + "  " + state).strip())
 
