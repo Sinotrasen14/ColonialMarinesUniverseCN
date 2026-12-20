@@ -1,12 +1,13 @@
 @echo off
 rem Starts or stops what sits in front of the game server's HTTP port:
 rem   nginx            rate limits client downloads (nginx.conf)
-rem   cdn_redirect.py  sends new players' first download to a CDN (cdn_redirect.ini)
+rem   cdn_redirect.py  routes large ACZ downloads to a full CDN ZIP on reconnect (cdn_redirect.ini)
 rem The game server must run with --cvar status.bind=127.0.0.1:%STATUS_PORT% while nginx takes the public TCP
 rem port; both ports are also written in nginx.conf. Usage:
 rem   download_proxy.bat          ask the settings (Enter keeps the saved answer), then start
 rem   download_proxy.bat start    start with the saved answers; update_and_run_server.bat does this
 rem   download_proxy.bat stop     stop
+rem   download_proxy.bat gui      open the settings window
 rem The answers are saved in download_proxy.local.cmd next to this file. The questions are asked by
 rem setup_download_proxy.py; this file stays plain ASCII so it reads the same on any Windows language.
 
@@ -15,11 +16,19 @@ set "HERE=%~dp0"
 set "SAVED=%HERE%download_proxy.local.cmd"
 if exist "%SAVED%" call "%SAVED%"
 if not defined STATUS_PORT set STATUS_PORT=1214
+if not defined PORT set PORT=1212
+if not defined ROUTER_PORT set ROUTER_PORT=1219
+if not defined DOWNLOAD_RATE set DOWNLOAD_RATE=512
+if not defined DOWNLOAD_CONNECTIONS set DOWNLOAD_CONNECTIONS=4
 if not defined PYTHON set PYTHON=python
 set "PYTHON=%PYTHON:"=%"
 if not defined CDN set CDN=y
 
 if /i "%~1"=="stop" goto stop_command
+if /i "%~1"=="gui" (
+    call "%HERE%cdn_manager.bat"
+    exit /b
+)
 call :find_python
 set PAUSE_AT_END=
 if /i "%~1"=="start" goto start
@@ -68,38 +77,40 @@ if not exist "%NGINX_DIR%\nginx.exe" (
     echo nginx.exe not found in %NGINX_DIR%
     goto fail
 )
+set "NGINX_CONF=%HERE%nginx.conf"
+if defined HAVE_PYTHON (
+    "%PYTHON%" "%HERE%setup_download_proxy.py" --render-nginx || goto fail
+    set "NGINX_CONF=%HERE%nginx.local.conf"
+)
 call :stop
 
-rem The build may have changed since the last run, so the CDN redirect starts off until
-rem prepare_cdn_first_download.py has the current build uploaded. nginx needs both files to exist.
-> "%HERE%cdn_first_download.conf" (
-    echo # Redirects nothing until prepare_cdn_first_download.py runs.
-    echo map "$request_method $uri $content_length" $cdn_first_download { default ""; }
-)
+rem The build may have changed since the last run; clear the published CDN metadata until the ZIP is ready.
+> "%HERE%cdn_build.json" echo {}
 if not exist "%HERE%cn_ip_ranges.conf" type nul > "%HERE%cn_ip_ranges.conf"
 
 echo Starting nginx: download rate limits.
-start "nginx" /d "%NGINX_DIR%" "%NGINX_DIR%\nginx.exe" -p "%NGINX_DIR%" -c "%HERE%nginx.conf"
+start "nginx" /d "%NGINX_DIR%" "%NGINX_DIR%\nginx.exe" -p "%NGINX_DIR%" -c "%NGINX_CONF%"
 
-if /i "%CDN%"=="n" (
-    echo CDN redirect off: every download comes from the game server.
-    goto end
-)
 if not defined HAVE_PYTHON (
     echo CDN redirect not started: Python was not found. Install Python 3, then run %~nx0 without arguments.
     goto end
 )
+set "ORIGIN_ONLY="
+if /i "%CDN%"=="n" set "ORIGIN_ONLY=--origin-only"
 if not exist "%HERE%cdn_redirect.ini" (
-    echo No cdn_redirect.ini: run %~nx0 without arguments to set up the CDN redirect.
+    set "ORIGIN_ONLY=--origin-only"
+)
+start "cdn_redirect" /min "%PYTHON%" "%HERE%cdn_redirect.py" --server http://127.0.0.1:%STATUS_PORT% --listen 127.0.0.1:%ROUTER_PORT% --log "%HERE%cdn_redirect.log" --fixed-rate %DOWNLOAD_RATE% --max-connections %DOWNLOAD_CONNECTIONS% %ORIGIN_ONLY%
+if defined ORIGIN_ONLY (
+    echo CDN redirect off: the live bandwidth limiter serves downloads from the game server.
     goto end
 )
 rem The mainland address list picks each player's CDN. Refresh it in the background when it is missing or over
 rem 30 days old; nginx reloads it when done, and a failed download keeps the old list.
-start "cdn_ip_update" /min cmd /c ""%PYTHON%" -u "%HERE%update_cn_ip_ranges.py" --if-older-than 30 --nginx-exe "%NGINX_DIR%\nginx.exe" > "%HERE%cn_ip_update.log" 2>&1"
+start "cdn_ip_update" /min cmd /c ""%PYTHON%" -u "%HERE%update_cn_ip_ranges.py" --if-older-than 30 --nginx-exe "%NGINX_DIR%\nginx.exe" --nginx-conf "%NGINX_CONF%" > "%HERE%cn_ip_update.log" 2>&1"
 echo Starting the CDN redirect. It turns on once the game server is up and the current build is uploaded;
 echo upload progress shows in the cdn_prepare window, and each step in %HERE%cdn_prepare.log
-start "cdn_redirect" /min "%PYTHON%" "%HERE%cdn_redirect.py"
-start "cdn_prepare" "%PYTHON%" -u "%HERE%prepare_cdn_first_download.py" --wait --hold --log "%HERE%cdn_prepare.log" --server http://127.0.0.1:%STATUS_PORT% --nginx-exe "%NGINX_DIR%\nginx.exe"
+start "cdn_prepare" "%PYTHON%" -u "%HERE%prepare_cdn_first_download.py" --wait --hold --log "%HERE%cdn_prepare.log" --server http://127.0.0.1:%STATUS_PORT%
 goto end
 
 :find_python

@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """
-Sends new players' first client download to a CDN, with a link made for that one request.
+Routes large ACZ updates to a full CDN ZIP on the player's next connection.
 
-nginx hands this service only the one request a launcher with no content makes (see nginx.conf), with headers:
-    X-CDN-File       the object name of the current build's first-download copy
-    X-CDN-Mainland   1 for mainland China addresses, else 0
-    X-Real-IP        the player's address
-It answers 303 to the target's link, or 418 to have nginx serve the download from the game server instead:
-when redirects are off, the address has used up its quota, or anything goes wrong.
+nginx forwards /info and /download with X-Real-IP and X-CDN-Mainland.
+Small updates return 418 so nginx forwards the original request to the game server.
+Large updates return 409 and remember the address and manifest; the next /info advertises the CDN ZIP.
 
 Settings live in cdn_redirect.ini next to this file (see cdn_redirect.example.ini) and are re-read whenever the
 file changes. Secret keys never go in it: a target names an AWS CLI profile (the shared credentials file that
@@ -24,14 +21,36 @@ import hmac
 import logging
 import os
 import itertools
+import json
+import struct
 import threading
 import time
 import urllib.parse
+import urllib.request
+from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from download_bandwidth import BandwidthController, BandwidthSettings, SETTINGS_PATH, relay_download
 
 HERE = Path(__file__).resolve().parent
 log = logging.getLogger("cdn_redirect")
+MIB = 1024 * 1024
+MAX_REQUEST_BODY = 16 * MIB
+DEFAULT_THRESHOLD_MIB = 150
+DEFAULT_RECONNECT_MINUTES = 10
+
+
+def target_signature(ini: configparser.ConfigParser) -> str:
+    """Identify storage locations separately from hot-reloadable limits and link lifetimes."""
+    keys = ("type", "endpoint", "account", "region", "bucket", "prefix", "addressing", "base_url", "profile",
+            "access_key_env", "secret_key_env")
+    sections = ["target.cn", "target.default", "upload.cn"]
+    if ini.get("upload", "overseas", fallback="r2") == "r2":
+        sections.append("upload.r2")
+    values = {section: {key: ini.get(section, key, fallback="") for key in keys}
+              for section in sections if ini.has_section(section)}
+    values["upload"] = {"overseas": ini.get("upload", "overseas", fallback="")}
+    return hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
 
 
 def presign_s3_get(endpoint: str, region: str, bucket: str, key: str, access_key: str, secret_key: str,
@@ -78,13 +97,15 @@ class Config:
 
     def get(self) -> configparser.ConfigParser:
         with self._lock:
-            mtime = self.path.stat().st_mtime
+            mtime = self.path.stat().st_mtime_ns
             if mtime != self._mtime:
                 parser = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None)
                 with open(self.path, encoding="utf-8") as f:
                     parser.read_file(f)
                 self._parser, self._mtime = parser, mtime
-                log.info("Loaded %s", self.path)
+                policy = DownloadPolicy.load(parser["redirect"])
+                log.info("Loaded %s; route=%s domestic=%s overseas=%s",
+                         self.path, policy.mode, policy.cn, policy.default)
             return self._parser
 
 
@@ -105,6 +126,147 @@ class Quota:
                 return False
             times.append(now)
             return True
+
+
+@dataclass(frozen=True)
+class Build:
+    manifest_hash: str
+    zip_hash: str
+    zip_name: str
+    sizes: tuple[int, ...]
+    blob_indices: tuple[int, ...]
+    target_signature: str = ""
+    ready_targets: tuple[str, ...] = ("cn", "default")
+
+    def missing(self, body: bytes) -> tuple[int, bool]:
+        """Count the uncompressed bytes of each requested blob once, and identify a full download."""
+        if not body or len(body) % 4:
+            raise ValueError("Invalid ACZ request body")
+        requested = set()
+        blobs = set()
+        for (index,) in struct.iter_unpack("<i", body):
+            if not 0 <= index < len(self.sizes) or index in requested:
+                raise ValueError("Invalid or duplicate manifest index")
+            requested.add(index)
+            blobs.add(self.blob_indices[index])
+        return sum(self.sizes[index] for index in blobs), len(blobs) == len(set(self.blob_indices))
+
+
+class BuildCatalog:
+    """The atomically published, uploaded ZIP and its manifest index sizes."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self._mtime = None
+        self._build = None
+        self._lock = threading.Lock()
+
+    def get(self) -> Build | None:
+        with self._lock:
+            if not self.path.exists():
+                self._mtime, self._build = None, None
+                return None
+            mtime = self.path.stat().st_mtime_ns
+            if mtime != self._mtime:
+                self._build = None
+                data = json.loads(self.path.read_text(encoding="ascii"))
+                if data:
+                    build = Build(data["manifest_hash"], data["zip_hash"], data["zip_name"],
+                                  tuple(data["sizes"]), tuple(data["blob_indices"]), data.get("target_signature", ""),
+                                  tuple(data.get("ready_targets", ("cn", "default"))))
+                    if (not build.sizes or len(build.sizes) != len(build.blob_indices)
+                            or any(not 0 <= i < len(build.sizes) for i in build.blob_indices)):
+                        raise ValueError("Invalid CDN build index")
+                    self._build = build
+                self._mtime = mtime
+            return self._build
+
+
+class Routes:
+    """Short-lived address/build records. Only an actual /download can select a CDN route."""
+
+    def __init__(self):
+        self._routes = {}
+        self._lock = threading.Lock()
+
+    def observe(self, address: str, manifest: str, window: float) -> str:
+        now = time.monotonic()
+        with self._lock:
+            for key, (_, _, expiry) in list(self._routes.items()):
+                if expiry <= now:
+                    del self._routes[key]
+            previous = self._routes.get(address)
+            if previous is not None and previous[0] == manifest:
+                return previous[1]
+            self._routes[address] = (manifest, "probe", now + window)
+            return "probe"
+
+    def get(self, address: str, manifest: str) -> str | None:
+        with self._lock:
+            previous = self._routes.get(address)
+            if previous is not None and previous[0] == manifest and previous[2] > time.monotonic():
+                return previous[1]
+            return None
+
+    def set(self, address: str, manifest: str, route: str, window: float):
+        with self._lock:
+            self._routes[address] = (manifest, route, time.monotonic() + window)
+
+    def forget(self, address: str):
+        with self._lock:
+            self._routes.pop(address, None)
+
+
+@dataclass(frozen=True)
+class DownloadPolicy:
+    mode: str
+    cn: str
+    default: str
+    pause_message: str
+
+    @classmethod
+    def load(cls, settings):
+        mode = settings.get("route_mode", "auto") if settings.getboolean("enabled", True) else "origin"
+        return cls(mode, settings.get("cn_route", "enabled"), settings.get("default_route", "enabled"),
+                   settings.get("pause_message", "资源下载暂时不可用，请稍后重新连接服务器。"))
+
+    def resolve(self, mainland: bool, ini: configparser.ConfigParser) -> str:
+        """Resolve the global override and the disabled-CDN fallbacks without cycling."""
+        if self.mode == "origin":
+            return "origin"
+        target = self.mode if self.mode in ("cn", "default") else "cn" if mainland else "default"
+        if target == "cn" and not ini.has_section("target.cn"):
+            target = "default"
+        visited = set()
+        while target in ("cn", "default"):
+            # Older configurations can use the domestic platform for both regions.
+            if target == "default" and ini.get("upload", "overseas", fallback="r2") == "bitiful":
+                target = "cn"
+            if target in visited or not ini.has_section("target." + target):
+                return "blocked"
+            visited.add(target)
+            action = self.cn if target == "cn" else self.default
+            if action == "enabled":
+                return target
+            if action != "other":
+                return action if action in ("origin", "blocked") else "blocked"
+            target = "default" if target == "cn" else "cn"
+        return "blocked"
+
+    def record_key(self, manifest: str) -> str:
+        # Changes also invalidate an address's previous quota fallback or reconnect decision.
+        return f"{manifest}:{self.mode}:{self.cn}:{self.default}"
+
+    def strict(self, mainland: bool, ini: configparser.ConfigParser) -> bool:
+        if self.mode != "auto":
+            return True
+        domestic = mainland or ini.get("upload", "overseas", fallback="r2") == "bitiful"
+        return (self.cn if domestic and ini.has_section("target.cn") else self.default) != "enabled"
+
+    def enabled_targets(self, ini: configparser.ConfigParser) -> list[str]:
+        return [name for name, action in (("cn", self.cn), ("default", self.default))
+                if action == "enabled" and ini.has_section("target." + name)
+                and (name != "default" or ini.get("upload", "overseas", fallback="r2") != "bitiful")]
 
 
 _link_counter = itertools.count()
@@ -146,52 +308,186 @@ def build_link(target: configparser.SectionProxy, name: str) -> str:
     raise ValueError(f"Unknown target type {kind}")
 
 
-def make_handler(config: Config, quota: Quota):
+def make_handler(config: Config, quota: Quota, catalog: BuildCatalog, routes: Routes, upstream: str,
+                 bandwidth: BandwidthController | None = None, cdn_enabled: bool = True):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, format, *args):
             pass
 
-        def _answer(self, status: int, location: str | None = None):
-            self.send_response(status)
-            if location:
-                self.send_header("Location", location)
+        def _answer(self, status: int, body: bytes = b"", content_type: str = "text/plain; charset=utf-8",
+                    reason: str | None = None):
+            self.send_response(status, reason)
             self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", "0")
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
+            if body:
+                self.wfile.write(body)
+
+        def _address(self) -> str:
+            return self.headers.get("X-Real-IP", self.client_address[0])
+
+        def _policy_route(self, ini: configparser.ConfigParser):
+            policy = DownloadPolicy.load(ini["redirect"])
+            mainland = self.headers.get("X-CDN-Mainland") == "1"
+            return policy, policy.resolve(mainland, ini), policy.strict(mainland, ini)
+
+        def _paused(self, policy: DownloadPolicy, detail: str):
+            log.info("%s: download paused (%s)", self._address(), detail)
+            self._answer(409, policy.pause_message.encode("utf-8"),
+                         reason="Resource downloads temporarily unavailable; reconnect later")
+
+        def _engine_info(self, path: str) -> dict:
+            with urllib.request.urlopen(upstream + path, timeout=30) as response:
+                return json.load(response)
+
+        def _paced_request(self):
+            # Only nginx's internal origin location supplies this header.
+            return bandwidth is not None and self.headers.get("X-CMU-Origin") == "1" and (
+                urllib.parse.urlsplit(self.path).path in ("/download", "/manifest.txt"))
 
         def do_GET(self):
-            self._answer(200 if self.path == "/health" else 404)
+            if self._paced_request():
+                return relay_download(self, upstream, bandwidth)
+            url = urllib.parse.urlsplit(self.path)
+            if url.path == "/health":
+                return self._answer(200)
+            if url.path != "/info":
+                return self._answer(404)
+            if not cdn_enabled:
+                return self._answer(418)
+            if urllib.parse.parse_qs(url.query).get("can_skip_build") == ["1"]:
+                return self._answer(418)
 
-        def do_POST(self):
-            # nginx keeps the body for a fallback; it is not needed here.
-            length = int(self.headers.get("Content-Length") or 0)
-            while length > 0:
-                chunk = self.rfile.read(min(length, 1 << 16))
-                if not chunk:
-                    break
-                length -= len(chunk)
-
-            address = self.headers.get("X-Real-IP", self.client_address[0])
-            name = self.headers.get("X-CDN-File", "")
-            mainland = self.headers.get("X-CDN-Mainland") == "1"
             try:
                 ini = config.get()
                 settings = ini["redirect"]
-                if not settings.getboolean("enabled", True) or not name:
+                policy, destination, strict = self._policy_route(ini)
+                if destination in ("origin", "blocked"):
                     return self._answer(418)
-                if not quota.take(address, settings.getint("quota_per_ip", 3),
-                                  settings.getfloat("quota_window_minutes", 60) * 60):
-                    log.info("%s is over its quota; serving from the game server", address)
+                build = catalog.get()
+                if (build is None or build.target_signature != target_signature(ini)
+                        or destination not in build.ready_targets):
                     return self._answer(418)
-                section = "target.cn" if mainland and ini.has_section("target.cn") else "target.default"
-                if not ini.has_section(section):
+
+                address = self._address()
+                info = self._engine_info(self.path)
+                engine_build = info.get("build")
+                if not engine_build or engine_build.get("manifest_hash") != build.manifest_hash:
+                    routes.forget(address)
                     return self._answer(418)
-                link = build_link(ini[section], name)
-                # Never log the signed link itself.
-                log.info("%s -> %s", address, section)
-                self._answer(303, link)
+
+                window = settings.getfloat("reconnect_window_minutes", DEFAULT_RECONNECT_MINUTES) * 60
+                record = policy.record_key(build.manifest_hash)
+                route = routes.observe(address, record, window)
+                if route == "cdn":
+                    if not quota.take(address, settings.getint("quota_per_ip", 3),
+                                      settings.getfloat("quota_window_minutes", 60) * 60):
+                        # Preserve the configured origin fallback without repeatedly rejecting the download.
+                        fallback = "blocked" if strict else "origin"
+                        routes.set(address, record, fallback, window)
+                        log.info("%s is over its CDN quota; fallback=%s", address, fallback)
+                    else:
+                        try:
+                            target = ini["target." + destination]
+                            link = build_link(target, build.zip_name)
+                        except Exception:
+                            fallback = "blocked" if strict else "origin"
+                            routes.set(address, record, fallback, window)
+                            log.exception("Could not issue a CDN link for %s; fallback=%s", address, fallback)
+                        else:
+                            engine_build.update(acz=False, download_url=link, hash=build.zip_hash,
+                                                manifest_url=None, manifest_download_url=None)
+                            log.info("%s -> %s (ZIP on reconnect)", address, target.name)
+                self._answer(200, json.dumps(info, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
             except Exception:
-                log.exception("Could not make a link for %s; serving from the game server", address)
+                log.exception("Could not handle /info; forwarding to the game server")
+                self._answer(418)
+
+        def do_HEAD(self):
+            if self._paced_request():
+                return relay_download(self, upstream, bandwidth)
+            self._answer(418)
+
+        def do_OPTIONS(self):
+            if self._paced_request():
+                return relay_download(self, upstream, bandwidth)
+            self._answer(418)
+
+        def do_POST(self):
+            if urllib.parse.urlsplit(self.path).path != "/download":
+                return self._answer(404)
+            if self._paced_request():
+                return relay_download(self, upstream, bandwidth)
+            if not cdn_enabled:
+                # nginx sends the original request to the bandwidth-controlled origin location.
+                return self._answer(418)
+            policy = None
+            strict = False
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                if not 0 < length <= MAX_REQUEST_BODY:
+                    return self._answer(418)
+                body = self.rfile.read(length)
+                if len(body) != length or self.headers.get("X-Robust-Download-Protocol") != "1":
+                    return self._answer(418)
+
+                ini = config.get()
+                settings = ini["redirect"]
+                policy, destination, strict = self._policy_route(ini)
+                if destination == "origin":
+                    log.info("%s -> game server (configured route)", self._address())
+                    return self._answer(418)
+                build = catalog.get()
+                if build is None or build.target_signature != target_signature(ini):
+                    if destination == "blocked" or strict:
+                        return self._paused(policy, "CDN unavailable or publication pending")
+                    log.info("%s -> game server (CDN publication pending)", self._address())
+                    return self._answer(418)
+
+                address = self._address()
+                window = settings.getfloat("reconnect_window_minutes", DEFAULT_RECONNECT_MINUTES) * 60
+                record = policy.record_key(build.manifest_hash)
+                route = routes.get(address, record)
+                if route is None:
+                    # Normally /info already established the build. Check a standalone or resumed POST too.
+                    engine_build = self._engine_info("/info?can_skip_build=1").get("build")
+                    if not engine_build or engine_build.get("manifest_hash") != build.manifest_hash:
+                        if strict:
+                            return self._paused(policy, "CDN build differs from current game server")
+                        return self._answer(418)
+                    route = routes.observe(address, record, window)
+                if route == "origin":
+                    return self._answer(418)
+                if route == "blocked":
+                    return self._paused(policy, "CDN link unavailable")
+
+                missing, full = build.missing(body)
+                threshold = settings.getfloat("download_threshold_mib", DEFAULT_THRESHOLD_MIB) * MIB
+                if policy.mode == "auto" and not full and missing <= threshold:
+                    log.info("%s: %.1f MiB missing; incremental download", address, missing / MIB)
+                    return self._answer(418)
+
+                if destination == "blocked":
+                    return self._paused(policy, "CDN disabled by administrator")
+                if destination not in build.ready_targets:
+                    if strict:
+                        return self._paused(policy, "selected CDN has not been published")
+                    log.info("%s -> game server (selected CDN has not been published)", address)
+                    return self._answer(418)
+                routes.set(address, record, "cdn", window)
+                log.info("%s: %.1f MiB missing%s; reconnect required -> target.%s", address, missing / MIB,
+                         " (full download)" if full else "", destination)
+                self._answer(409, "请重新连接服务器，你会被分配到更快的下载线路。".encode("utf-8"),
+                             reason="Reconnect to use a faster download route")
+            except ValueError:
+                # Let the engine validate malformed requests according to its own protocol.
+                self._answer(418)
+            except Exception:
+                if policy is not None and strict:
+                    log.exception("Could not classify a download on the configured CDN route")
+                    return self._paused(policy, "CDN route unavailable")
+                log.exception("Could not classify download; forwarding to the game server")
                 self._answer(418)
 
     return Handler
@@ -200,13 +496,31 @@ def make_handler(config: Config, quota: Quota):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", default=str(HERE / "cdn_redirect.ini"))
+    parser.add_argument("--build", default=str(HERE / "cdn_build.json"))
+    parser.add_argument("--server", default="http://127.0.0.1:1214")
+    parser.add_argument("--listen", help="Override the router listen address for this process")
+    parser.add_argument("--log", help="Persistent router log file")
+    parser.add_argument("--origin-only", action="store_true", help="Run the download limiter without CDN routing")
+    parser.add_argument("--bandwidth-config", type=Path, default=SETTINGS_PATH)
+    parser.add_argument("--fixed-rate", type=int, default=512, help="Legacy fixed rate in KiB/s")
+    parser.add_argument("--max-connections", type=int, default=4, help="Legacy concurrent download count")
     args = parser.parse_args()
 
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    handlers = [logging.StreamHandler()]
+    if args.log:
+        from logging.handlers import RotatingFileHandler
+        handlers.append(RotatingFileHandler(args.log, maxBytes=2 * MIB, backupCount=3, encoding="utf-8"))
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", handlers=handlers)
     config = Config(Path(args.config))
-    listen = config.get()["redirect"].get("listen", "127.0.0.1:1219")
+    listen = args.listen or (config.get()["redirect"].get("listen", "127.0.0.1:1219")
+                             if not args.origin_only else "127.0.0.1:1219")
     host, port = listen.rsplit(":", 1)
-    server = ThreadingHTTPServer((host, int(port)), make_handler(config, Quota()))
+    bandwidth = BandwidthController(args.bandwidth_config, defaults=BandwidthSettings(
+        fixed_rate_kib=args.fixed_rate, max_connections=args.max_connections))
+    server = ThreadingHTTPServer((host, int(port)),
+                                 make_handler(config, Quota(), BuildCatalog(Path(args.build)), Routes(),
+                                              args.server.rstrip("/"), bandwidth, not args.origin_only))
+    bandwidth.start()
     log.info("Listening on %s", listen)
     server.serve_forever()
 

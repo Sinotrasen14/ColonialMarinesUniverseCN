@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Asks for the first-download CDN settings and writes cdn_redirect.ini, the AWS CLI profiles holding the keys
+Asks for the CDN reconnect settings and writes cdn_redirect.ini, the AWS CLI profiles holding the keys
 (s4 for Bitiful S4, r2 for Cloudflare R2) and the upload and delete commands. Every question shows the saved
 answer in brackets; Enter keeps it. download_proxy.bat runs this.
 
@@ -167,8 +167,11 @@ def main():
     creds = configparser.ConfigParser(interpolation=None)
     creds.read(credentials_file(), encoding="utf-8")
 
-    print("== 新玩家首次下载走 CDN：设置。方括号里是已保存的值，直接回车沿用。 ==\n")
-    enabled = ask_yes("启用？关掉后所有新玩家都从游戏服务器下载", get(old, "redirect", "enabled", "true") == "true")
+    print("== 大体积下载重连后走 CDN：设置。方括号里是已保存的值，直接回车沿用。 ==\n")
+    enabled = ask_yes("启用？关掉后所有玩家都从游戏服务器下载", get(old, "redirect", "enabled", "true") == "true")
+    threshold = ask_number("单次缺失资源的未压缩大小阈值（MiB，超过需重连；全量下载始终需重连）",
+                           get(old, "redirect", "download_threshold_mib", "150"))
+    reconnect_window = ask_number("IP 分流记录保留时间（分钟）", get(old, "redirect", "reconnect_window_minutes", "10"))
     quota = ask_number("每个 IP 每小时最多领取几个下载链接（超过就从游戏服务器下载）",
                        get(old, "redirect", "quota_per_ip", "3"))
 
@@ -260,9 +263,15 @@ def main():
 
 [redirect]
 enabled = {'true' if enabled else 'false'}
+route_mode = {get(old, 'redirect', 'route_mode', 'auto')}
+cn_route = {get(old, 'redirect', 'cn_route', 'enabled')}
+default_route = {get(old, 'redirect', 'default_route', 'enabled')}
+pause_message = {get(old, 'redirect', 'pause_message', '资源下载暂时不可用，请稍后重新连接服务器。')}
 listen = {get(old, 'redirect', 'listen', '127.0.0.1:1219')}
 quota_per_ip = {quota}
 quota_window_minutes = {get(old, 'redirect', 'quota_window_minutes', '60')}
+download_threshold_mib = {threshold}
+reconnect_window_minutes = {reconnect_window}
 
 ; Mainland China: Bitiful S4, one-download links.
 [target.cn]
@@ -271,7 +280,11 @@ quota_window_minutes = {get(old, 'redirect', 'quota_window_minutes', '60')}
 [target.default]
 {default_target}
 ; R2's settings, kept while it is off.
+[upload.cn]
+auto_upload = {get(old, 'upload.cn', 'auto_upload', 'true')}
+
 [upload.r2]
+auto_upload = {get(old, 'upload.r2', 'auto_upload', 'true')}
 account = {r2_account}
 bucket = {r2_bucket}
 prefix = {r2_prefix}

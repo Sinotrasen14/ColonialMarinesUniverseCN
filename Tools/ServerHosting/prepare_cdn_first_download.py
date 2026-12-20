@@ -1,38 +1,39 @@
 #!/usr/bin/env python3
 """
-Prepares a CDN copy of the first client download for the running server's build.
+Prepares a full client ZIP for the running server's build and an index of its resource sizes.
 
-A launcher with none of a build's files in its content database asks the server's /download for every distinct
-file, in manifest order: the same request body, and so the same reply, for every new player. This script makes
-that request once, saves the reply as <manifest hash>.bin, optionally uploads it, and then writes
-cdn_first_download.conf next to nginx.conf so nginx hands that one request to cdn_redirect.py, which sends the
-player to the copy on a CDN (see cdn_redirect.example.ini). Every other request, updates included, stays a normal
-incremental download from the server.
+Reuse an existing ZIP if it exactly matches the server's ACZ manifest, or package the existing client build
+using Content.Packaging. Publish each independently verified CDN in cdn_build.json for cdn_redirect.py.
 
-Every CDN in cdn_redirect.ini must hold the copy under <its prefix><manifest hash>.bin. The upload command
+Every CDN in cdn_redirect.ini must hold the copy under <its prefix><manifest hash>-<ZIP hash>.zip. The upload command
 (--upload, or upload in the [prepare] section of cdn_redirect.ini) runs once per build and may chain several
 uploads with &&. After a new build's copy is uploaded and live, the delete command in [prepare] removes every
 earlier build's copy from the buckets, once links to them have expired; the current copy is never deleted.
 
-update_and_run_server.bat runs this with --wait on every start. Until it finishes, new players download from the
-server. --clear writes the version that redirects nothing.
+download_proxy.bat runs this with --wait on every start. Until it finishes, players download from the server.
+--clear disables CDN routing until the next successful preparation.
 
-    python prepare_cdn_first_download.py --wait --nginx-exe D:/nginx/nginx.exe
+    python prepare_cdn_first_download.py --wait
 """
 import argparse
 import configparser
+import contextlib
 import hashlib
+import json
 import os
 import re
-import struct
+import shutil
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
+from cdn_redirect import DownloadPolicy, target_signature
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
 LOG: Path | None = None
 
 
@@ -44,76 +45,180 @@ def say(message: str):
             f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {message}\n")
 
 
-def fetch(url: str, data: bytes | None = None, headers: dict | None = None):
-    req = urllib.request.Request(url, data=data, headers=headers or {}, method="POST" if data else "GET")
-    return urllib.request.urlopen(req, timeout=300)
+def fetch(url: str):
+    return urllib.request.urlopen(url, timeout=300)
 
 
-def fresh_request_body(manifest: bytes) -> bytes:
-    """The body a launcher with an empty content database sends: each distinct hash once, first index first."""
-    lines = re.split(r"\r\n|\r|\n", manifest.decode("utf-8"))
-    if lines and lines[-1] == "":
-        lines.pop()
+def manifest_entries(manifest: bytes) -> list[tuple[bytes, str]]:
+    lines = manifest.decode("utf-8").splitlines()
     if not lines or lines[0] != "Robust Content Manifest 1":
-        sys.exit("Unknown manifest header")
+        raise ValueError("Unknown manifest header")
+    entries = []
+    for line in lines[1:]:
+        digest, path = line.split(" ", 1)
+        digest_bytes = bytes.fromhex(digest)
+        if len(digest_bytes) != 32 or not path:
+            raise ValueError("Invalid manifest entry")
+        entries.append((digest_bytes, path))
+    if not entries:
+        raise ValueError("Empty manifest")
+    return entries
 
-    seen = set()
+
+def inspect_zip(path: Path, entries: list[tuple[bytes, str]]) -> tuple[list[int], list[int]]:
+    """Verify every file against the live manifest and collect sizes and canonical blob indices."""
+    sizes = []
     indices = []
-    for index, line in enumerate(lines[1:]):
-        sep = line.find(" ")
-        if sep < 0:
-            sys.exit(f"Manifest line {index} has no file name")
-        key = bytes.fromhex(line[:sep])
-        if key in seen:
+    seen = {}
+    with zipfile.ZipFile(path) as archive:
+        files = [entry.filename for entry in archive.infolist() if not entry.is_dir()]
+        if len(files) != len(entries) or set(files) != {name for _, name in entries}:
+            raise ValueError("ZIP file list differs from the server manifest")
+        for index, (expected, name) in enumerate(entries):
+            info = archive.getinfo(name)
+            digest = hashlib.blake2b(digest_size=32)
+            with archive.open(info) as file:
+                for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                    digest.update(chunk)
+            if digest.digest() != expected:
+                raise ValueError(f"ZIP content differs from the server manifest: {name}")
+            sizes.append(info.file_size)
+            indices.append(seen.setdefault(expected, index))
+    return sizes, indices
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest().upper()
+
+
+def prepare_zip(destination: Path, entries: list[tuple[bytes, str]], dotnet: str) -> tuple[list[int], list[int]]:
+    candidates = [destination, ROOT / "bin/Content.Server/Content.Client.zip", ROOT / "release/SS14.Client.zip"]
+    partial = destination.with_suffix(".partial")
+    for candidate in candidates:
+        if not candidate.is_file():
             continue
-        seen.add(key)
-        indices.append(index)
-    return b"".join(struct.pack("<i", i) for i in indices)
+        try:
+            if candidate == destination:
+                return inspect_zip(candidate, entries)
+            shutil.copyfile(candidate, partial)
+            index = inspect_zip(partial, entries)
+            partial.replace(destination)
+            return index
+        except (ValueError, OSError, zipfile.BadZipFile) as error:
+            say(f"Ignoring {candidate}: {error}")
+            partial.unlink(missing_ok=True)
+
+    # The normal startup batch builds Content.Client and Content.Server, including Content.Packaging.
+    # --skip-build uses those exact binaries and --no-wipe-release preserves other release artifacts.
+    packaging = ROOT / "bin/Content.Server/Content.Packaging.dll"
+    say("Packaging the current client build as a ZIP...")
+    subprocess.run([dotnet, str(packaging), "client", "--skip-build", "--no-wipe-release"], cwd=ROOT, check=True)
+    generated = ROOT / "release/SS14.Client.zip"
+    shutil.copyfile(generated, partial)
+    index = inspect_zip(partial, entries)
+    partial.replace(destination)
+    return index
 
 
-def write_include(include: Path, what: str, request: tuple[int, str] | None):
-    """Defines $cdn_first_download: the copy's file name for the one matching request, empty otherwise."""
-    lines = [
-        f"# Generated by prepare_cdn_first_download.py: {what}",
-        'map "$request_method $uri $content_length" $cdn_first_download {',
-        '    default "";',
-    ]
-    if request:
-        lines.append(f'    "POST /download {request[0]}" "{request[1]}";')
-    lines.append("}")
-    temp = include.with_suffix(".tmp")
-    temp.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    os.replace(temp, include)
-    say(f"Wrote {include}")
+def write_build(path: Path, build: dict):
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(build, separators=(",", ":")), encoding="ascii")
+    os.replace(temp, path)
+    say(f"Wrote {path}")
 
 
-def reload_nginx(args):
-    if not args.nginx_exe:
-        return
-    prefix = args.nginx_prefix or str(Path(args.nginx_exe).parent)
-    subprocess.run([args.nginx_exe, "-p", prefix, "-c", args.nginx_conf, "-s", "reload"], check=True)
-    say("Reloaded nginx")
+def automatic_targets(ini: configparser.ConfigParser, enabled: list[str]) -> list[str]:
+    sections = {"cn": "upload.cn", "default": "upload.r2"}
+    return [name for name in enabled if ini.getboolean(sections[name], "auto_upload", fallback=True)]
+
+
+def transfer_destinations(ini: configparser.ConfigParser, enabled: list[str] | None = None) -> list[dict[str, str]]:
+    if not ini.has_section("redirect"):
+        return []
+    if enabled is None:
+        enabled = automatic_targets(ini, DownloadPolicy.load(ini["redirect"]).enabled_targets(ini))
+    upload_sections = {"cn": "upload.cn", "default": "upload.r2"}
+    if ini.get("prepare", "transfer_mode", fallback="") == "structured":
+        return [dict(ini[upload_sections[name]]) for name in enabled]
+    configured = [name for name in ("cn", "default") if ini.has_section("target." + name)
+                  and (name != "default" or ini.get("upload", "overseas", fallback="r2") != "bitiful")]
+    if enabled == configured:
+        return []  # Keep the original command for legacy configurations with no disabled CDN.
+    destinations = []
+    for name in enabled:
+        target = dict(ini["target." + name])
+        upload = upload_sections[name]
+        if ini.has_section(upload):
+            target.update(ini[upload])
+        if name == "default" and not target.get("endpoint") and target.get("account"):
+            from setup_cdn_redirect import r2_endpoint
+            target.update(endpoint=r2_endpoint(target["account"]), region="auto", addressing="path", profile="r2")
+        target.setdefault("addressing", "virtual")
+        if not all(target.get(key) for key in ("endpoint", "region", "bucket", "profile", "addressing")):
+            sys.exit("Save the active CDN's upload settings with cdn_manager.bat before publishing only that CDN.")
+        destinations.append(target)
+    return destinations
+
+
+def transfer_object(action: str, destinations: list[dict[str, str]], name: str,
+                    path: Path | None = None, speed: float = 0):
+    for dest in destinations:
+        command = [sys.executable, str(HERE / "s3_transfer.py"), action]
+        if path is not None:
+            command.append(str(path))
+        for key in ("endpoint", "region", "bucket", "profile", "addressing"):
+            command.extend(["--" + key, dest[key]])
+        command.extend(["--key", dest.get("prefix", "") + name])
+        if action == "upload":
+            command.extend(["--max-mb-per-second", str(speed)])
+        subprocess.run(command, check=True)
+
+
+@contextlib.contextmanager
+def publication_lock(path: Path):
+    """Only one preparation may write the build and its temporary files at a time."""
+    with path.open("a+b") as stream:
+        stream.seek(0, os.SEEK_END)
+        if stream.tell() == 0:
+            stream.write(b"0")
+            stream.flush()
+        stream.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            sys.exit("Another CDN preparation is running; try again when it finishes.")
+        yield
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--server", default="http://127.0.0.1:1214",
                         help="The server's own HTTP address (its status.bind), not nginx")
-    parser.add_argument("--clear", action="store_true", help="Only write a cdn_first_download.conf that redirects nothing")
+    parser.add_argument("--clear", action="store_true", help="Only clear the published CDN build")
     parser.add_argument("--out-dir", default=str(HERE / "cdn_first_download"),
                         help="Where to keep the generated files")
     parser.add_argument("--upload", help="Command that uploads one file; {file} is its path, {name} its name")
-    parser.add_argument("--include", default=str(HERE / "cdn_first_download.conf"),
-                        help="The nginx file to write")
-    parser.add_argument("--nginx-exe", help="Reload this nginx afterwards")
-    parser.add_argument("--nginx-prefix", help="nginx -p folder; defaults to the folder of --nginx-exe")
-    parser.add_argument("--nginx-conf", default=str(HERE / "nginx.conf"))
+    parser.add_argument("--build", default=str(HERE / "cdn_build.json"), help="Build metadata for cdn_redirect.py")
+    parser.add_argument("--dotnet", default=os.environ.get("DOTNET", "dotnet").strip('"'),
+                        help="dotnet executable used to package the existing client build")
     parser.add_argument("--config", default=str(HERE / "cdn_redirect.ini"),
                         help="Where to read the upload command from when --upload is not given")
     parser.add_argument("--wait", action="store_true", help="Wait up to 15 minutes for the server to come up")
     parser.add_argument("--log", help="Also append each step, timestamped, to this file")
     parser.add_argument("--hold", action="store_true", help="Wait for Enter before closing the window")
     parser.add_argument("--delete", help="Command that deletes one old copy from the buckets; {name} is its name")
+    parser.add_argument("--no-delete", action="store_true", help="Publish without deleting older CDN objects")
+    parser.add_argument("--republish", action="store_true", help="Recheck the stored objects even if marked uploaded")
+    parser.add_argument("--verify-only", action="store_true", help="Check the existing CDN objects without uploading")
     parser.add_argument("--delete-delay-minutes", type=float,
                         help="Wait this long after switching builds before deleting old copies "
                              "(default: delete_delay_minutes in the config, or 15)")
@@ -122,9 +227,15 @@ def main():
     args = parser.parse_args()
     global LOG
     LOG = Path(args.log) if args.log else None
+    with publication_lock(Path(args.build).with_suffix(".lock")):
+        cleanup = prepare(args)
+    if cleanup:
+        delete_old_uploads(*cleanup, build_path=Path(args.build))
 
+
+def prepare(args):
+    ini = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None)
     if Path(args.config).exists():
-        ini = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None)
         with open(args.config, encoding="utf-8") as f:
             ini.read_file(f)
         if not args.upload:
@@ -135,18 +246,24 @@ def main():
             args.delete = ini.get("prepare", "delete", fallback=None) or None
         if args.delete_delay_minutes is None:
             args.delete_delay_minutes = ini.getfloat("prepare", "delete_delay_minutes", fallback=15)
+    signature = target_signature(ini)
+    requested_targets = DownloadPolicy.load(ini["redirect"]).enabled_targets(ini) if ini.has_section("redirect") else []
+    auto_targets = automatic_targets(ini, requested_targets)
+    destinations = transfer_destinations(ini, auto_targets) if not args.verify_only else []
+    structured = ini.get("prepare", "transfer_mode", fallback="") == "structured"
+    speed = ini.getfloat("upload", "max_mb_per_second", fallback=0)
     if args.keep_days is None:
         args.keep_days = 7
     if args.delete_delay_minutes is None:
         args.delete_delay_minutes = 15
 
+    build_path = Path(args.build)
     if args.clear:
-        write_include(Path(args.include), "redirects nothing", None)
-        reload_nginx(args)
+        write_build(build_path, {})
         return
 
     server = args.server.rstrip("/")
-    say(f"=== Preparing new players' CDN download. Waiting for the game server at {server} ...")
+    say(f"=== Preparing the full CDN ZIP. Waiting for the game server at {server} ...")
 
     deadline = time.monotonic() + (15 * 60 if args.wait else 0)
     while True:
@@ -159,80 +276,113 @@ def main():
                 sys.exit(f"Could not reach the server at {server}: {e}")
             time.sleep(10)
     manifest_hash = hashlib.blake2b(manifest, digest_size=32).hexdigest().upper()
-    body = fresh_request_body(manifest)
-    say(f"Build {manifest_hash}: a new player's request is {len(body)} bytes ({len(body) // 4} files)")
+    entries = manifest_entries(manifest)
+    say(f"Build {manifest_hash}: {len(entries)} manifest entries")
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    name = manifest_hash + ".bin"
-    path = out_dir / name
-
-    if not path.exists():
-        say("Downloading the first-download reply from the server...")
-        partial = path.with_suffix(".partial")
-        with fetch(server + "/download", body, {
-            "X-Robust-Download-Protocol": "1",
-            "Content-Type": "application/octet-stream",
-            "Accept-Encoding": "zstd",
-        }) as r:
-            if r.headers.get("Content-Encoding"):
-                # The CDN would have to send the same Content-Encoding, which plain hosting does not.
-                sys.exit(f"The server compressed the stream ({r.headers['Content-Encoding']}); "
-                         "run it with acz.stream_compress off")
-            with open(partial, "wb") as f:
-                while chunk := r.read(1 << 20):
-                    f.write(chunk)
-        # The manifest could have changed while downloading; the copy must match the one it was made from.
-        with fetch(server + "/manifest.txt") as r:
-            if hashlib.blake2b(r.read(), digest_size=32).hexdigest().upper() != manifest_hash:
-                partial.unlink()
-                sys.exit("The server's build changed during the download; run this again")
-        partial.replace(path)
+    path = out_dir / (manifest_hash + ".zip")
+    sizes, blob_indices = prepare_zip(path, entries, args.dotnet)
+    zip_hash = sha256_file(path)
+    # The ZIP hash also identifies the object's exact bytes if the same manifest is packaged again.
+    name = f"{manifest_hash}-{zip_hash}.zip"
     say(f"{path} ({path.stat().st_size / 1048576:.1f} MiB)")
+    manual_targets = [target for target in requested_targets if target not in auto_targets]
+    if manual_targets:
+        # A hard link gives the operator the exact object filename without another full ZIP copy.
+        manual_file = path.with_name(name)
+        if not manual_file.exists():
+            try:
+                os.link(path, manual_file)
+            except OSError:
+                manual_file = path
+        say(f"Manual upload file: {manual_file}")
+        for target in manual_targets:
+            section = "upload.cn" if target == "cn" else "upload.r2"
+            prefix = ini.get(section, "prefix", fallback=ini.get("target." + target, "prefix", fallback=""))
+            say(f"Manual upload target.{target}: {prefix}{name}")
 
-    uploaded = path.with_suffix(".uploaded")
-    record = out_dir / "uploaded_builds.txt"
+    # Both markers and deletion records belong to a particular set of storage destinations.
+    marker_id = hashlib.sha256(f"{name}:{signature}:{','.join(auto_targets)}".encode()).hexdigest()
+    uploaded = out_dir / f"{manifest_hash}-{marker_id}.uploaded"
+    record = out_dir / f"uploaded_builds-{signature}.txt"
     newly_uploaded = False
-    if uploaded.exists():
+    if args.verify_only:
+        say("Verifying existing objects without uploading.")
+    elif uploaded.exists() and not args.republish:
         say("This build was uploaded before; not uploading it again.")
-    elif args.upload:
-        command = args.upload.format(file=str(path), name=name, python=sys.executable, here=f"{HERE}{os.sep}")
-        say(f"Uploading to the CDNs, progress below: {command}")
+    elif destinations or (args.upload and not structured and (auto_targets or not ini.has_section("redirect"))):
+        say("Uploading to the CDNs, progress below:")
         started = time.monotonic()
-        subprocess.run(command, shell=True, check=True)
-        say(f"Uploaded in {(time.monotonic() - started) / 60:.1f} minutes")
-        uploaded.touch()
-        names = read_record(record)
-        if name not in names:
-            write_record(record, names + [name])
-        newly_uploaded = True
-    else:
+        failed = False
+        if destinations:
+            for destination in destinations:
+                try:
+                    transfer_object("upload", [destination], name, path, speed)
+                except (subprocess.CalledProcessError, OSError) as error:
+                    say(f"Upload failed for {destination.get('bucket', '?')}: {error}")
+                    failed = True
+        else:
+            try:
+                command = args.upload.format(file=str(path), name=name, python=sys.executable, here=f"{HERE}{os.sep}")
+                subprocess.run(command, shell=True, check=True)
+            except (subprocess.CalledProcessError, OSError) as error:
+                say(f"Upload failed: {error}")
+                failed = True
+        if not failed:
+            say(f"Uploaded in {(time.monotonic() - started) / 60:.1f} minutes")
+            uploaded.touch()
+            newly_uploaded = True
+    elif requested_targets:
         say("No upload command ([prepare] upload in cdn_redirect.ini); the copy has to be on the CDNs already.")
+    else:
+        say("Both CDN targets are disabled; preparing the manifest index only.")
 
-    # Only once every CDN serves the copy does nginx send anyone to it. A redirect to a missing or wrong file
-    # would fail the player's download, while without it they just download from the game server.
+    # One unavailable target must not prevent a verified target from serving the same build.
+    ready_targets = []
     if Path(args.config).exists():
-        problems = check_targets(Path(args.config), name, path.stat().st_size)
-        if problems:
-            for problem in problems:
-                say("  " + problem)
-            # Upload again next time: the upload command may have finished without the file reaching a CDN.
-            uploaded.unlink(missing_ok=True)
-            write_include(Path(args.include), "redirects nothing", None)
-            reload_nginx(args)
-            sys.exit("A CDN does not serve the copy, so the redirect stays off and new players download from the "
-                     "game server. Fix the problem above, then run download_proxy.bat again.")
+        current = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None)
+        current.read(args.config, encoding="utf-8")
+        if target_signature(current) != signature:
+            sys.exit("CDN destinations changed during preparation; publish again")
+        for target in requested_targets:
+            problems = check_targets(Path(args.config), name, path.stat().st_size, [target])
+            if problems:
+                for problem in problems:
+                    say("  " + problem)
+                if target in auto_targets:
+                    uploaded.unlink(missing_ok=True)
+            else:
+                ready_targets.append(target)
+        current = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None)
+        current.read(args.config, encoding="utf-8")
+        if target_signature(current) != signature:
+            sys.exit("CDN destinations changed during verification; publish again")
 
-    write_include(Path(args.include), f"build {manifest_hash}", (len(body), name))
-    reload_nginx(args)
-    say("Done: new players' first download now goes to the CDN.")
+    with fetch(server + "/manifest.txt") as response:
+        if hashlib.blake2b(response.read(), digest_size=32).hexdigest().upper() != manifest_hash:
+            sys.exit("The server's build changed during preparation; run this again")
+
+    if uploaded.exists():
+        write_record(record, [previous for previous in read_record(record) if previous != name] + [name])
+    write_build(build_path, {"manifest_hash": manifest_hash, "zip_hash": zip_hash, "zip_name": name,
+                             "sizes": sizes, "blob_indices": blob_indices, "target_signature": signature,
+                             "ready_targets": ready_targets})
+    say("Done: published CDN targets: " + (", ".join(ready_targets) or "none"))
+    pending = [target for target in requested_targets if target not in ready_targets]
+    if pending:
+        say("Awaiting upload or verification: " + ", ".join(pending))
     remove_old_copies(out_dir, manifest_hash, args.keep_days)
 
-    if newly_uploaded and args.delete:
-        delete_old_uploads(record, name, args.delete, args.delete_delay_minutes)
+    if not args.verify_only and any(target in auto_targets for target in pending):
+        sys.exit("One or more automatic uploads could not be verified; verified targets remain available.")
+    configured_targets = ["cn", "default"] if ini.get("upload", "overseas", fallback="r2") == "r2" else ["cn"]
+    if (newly_uploaded and not args.no_delete and (args.delete or destinations)
+            and ready_targets == configured_targets and auto_targets == configured_targets):
+        return record, name, args.delete, args.delete_delay_minutes, destinations
 
 
-def check_targets(config: Path, name: str, size: int) -> list[str]:
+def check_targets(config: Path, name: str, size: int, ready_targets: list[str] | None = None) -> list[str]:
     """Fetches the copy's first byte through a real link from every target in cdn_redirect.ini. A link limited
     to one download is used up by this, which costs nothing."""
     from cdn_redirect import build_link
@@ -240,8 +390,10 @@ def check_targets(config: Path, name: str, size: int) -> list[str]:
     ini = configparser.ConfigParser(inline_comment_prefixes=(";", "#"), interpolation=None)
     with open(config, encoding="utf-8") as f:
         ini.read_file(f)
+    if ready_targets is None:
+        ready_targets = ["cn", "default"]
     problems = []
-    for section in ("target.cn", "target.default"):
+    for section in ("target." + target for target in ready_targets):
         if not ini.has_section(section):
             continue
         try:
@@ -274,7 +426,8 @@ def write_record(record: Path, names: list[str]):
     os.replace(temp, record)
 
 
-def delete_old_uploads(record: Path, current: str, command: str, delay_minutes: float):
+def delete_old_uploads(record: Path, current: str, command: str | None, delay_minutes: float,
+                       destinations: list[dict[str, str]], build_path: Path):
     """Deletes earlier builds' copies from the buckets, keeping the current one."""
     old = [n for n in read_record(record) if n != current]
     if not old:
@@ -283,23 +436,34 @@ def delete_old_uploads(record: Path, current: str, command: str, delay_minutes: 
     if delay_minutes > 0:
         say(f"Deleting {len(old)} old copies from the buckets in {delay_minutes:g} minutes")
         time.sleep(delay_minutes * 60)
-    remaining = [current]
-    for name in old:
-        result = subprocess.run(command.format(name=name, python=sys.executable, here=f"{HERE}{os.sep}"),
-                                shell=True)
-        if result.returncode == 0:
-            say(f"Deleted {name} from the buckets")
-        else:
-            say(f"Could not delete {name}; will try again after the next upload")
-            remaining.append(name)
-    write_record(record, remaining)
+    with publication_lock(build_path.with_suffix(".lock")):
+        # A new publication may have taken place while the old links were expiring.
+        names = read_record(record)
+        build = json.loads(build_path.read_text(encoding="ascii"))
+        if (not names or names[-1] != current or build.get("zip_name") != current
+                or record.stem != "uploaded_builds-" + build.get("target_signature", "")):
+            say("A newer copy was published; skipping old-object cleanup.")
+            return
+        remaining = [current]
+        for name in names[:-1]:
+            try:
+                if destinations:
+                    transfer_object("delete", destinations, name)
+                else:
+                    subprocess.run(command.format(name=name, python=sys.executable, here=f"{HERE}{os.sep}"),
+                                   shell=True, check=True)
+                say(f"Deleted {name} from the buckets")
+            except subprocess.CalledProcessError:
+                say(f"Could not delete {name}; will try again after the next upload")
+                remaining.insert(0, name)
+        write_record(record, remaining)
 
 
 def remove_old_copies(out_dir: Path, current: str, keep_days: float):
     """Each build leaves a full-size copy behind. Keep the current one whatever its age."""
     cutoff = time.time() - keep_days * 86400
     for old in out_dir.iterdir():
-        if old.name.startswith(current) or old.suffix not in (".bin", ".uploaded", ".partial"):
+        if old.name.startswith(current) or old.suffix not in (".bin", ".zip", ".uploaded", ".partial"):
             continue
         if old.stat().st_mtime < cutoff:
             old.unlink()
