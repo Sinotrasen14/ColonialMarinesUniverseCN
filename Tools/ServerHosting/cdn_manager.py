@@ -56,8 +56,8 @@ PLATFORM = (
     ("key_id", "新 Access Key ID"), ("secret", "新 Secret Access Key"),
 )
 MANUAL_ZIP_FIELDS = (
-    ("manual_manifest_hash", "独立 ZIP 资源清单哈希"),
-    ("manual_zip_hash", "独立 ZIP SHA256"),
+    ("manual_manifest_hash", "独立 ZIP 资源清单哈希（可选）"),
+    ("manual_zip_hash", "独立 ZIP SHA256（可选）"),
     ("manual_zip_size", "独立 ZIP 文件大小 (字节)"),
     ("manual_zip_name", "对象文件名（留空自动生成）"),
 )
@@ -144,8 +144,8 @@ def platform_config(values, domestic, required):
         raise ValueError("自动上传必须为 true 或 false。")
     if fields["auto_upload"] == "false" and any(fields[key] for key, _ in MANUAL_ZIP_FIELDS):
         for key in ("manual_manifest_hash", "manual_zip_hash"):
-            if not re.fullmatch(r"[0-9a-fA-F]{64}", fields[key]):
-                raise ValueError("独立 ZIP 的资源清单哈希与 SHA256 均须为 64 位十六进制。")
+            if fields[key] and not re.fullmatch(r"[0-9a-fA-F]{64}", fields[key]):
+                raise ValueError("独立 ZIP 的哈希若填写，须为 64 位十六进制。")
             fields[key] = fields[key].upper()
         fields["manual_zip_size"] = numeric(fields["manual_zip_size"], "独立 ZIP 文件大小", 1, True)
         manual_object_name(fields["manual_zip_name"], fields["manual_manifest_hash"], fields["manual_zip_hash"])
@@ -294,6 +294,9 @@ class Manager:
         self.domestic = self.platform_tab(tabs, "国内平台", platform_values(ini, True))
         self.overseas = self.platform_tab(tabs, "海外平台", platform_values(ini, False))
         manual = self.tab(tabs, "独立资源包")
+        ttk.Label(manual, text="手动 ZIP 可仅填写对象文件名和字节数。"
+                  "未填写资源清单哈希时，每次游戏版本变化后请重新检查已上传资源。",
+                  wraplength=690, justify="left").grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 6))
         for title, fields, values in (("国内平台", self.domestic, platform_values(ini, True)),
                                       ("海外平台", self.overseas, platform_values(ini, False))):
             ttk.Label(manual, text=title, font=("Microsoft YaHei UI", 11, "bold")).grid(

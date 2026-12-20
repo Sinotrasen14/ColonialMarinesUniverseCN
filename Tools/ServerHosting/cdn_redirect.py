@@ -137,6 +137,8 @@ class TargetZip:
 
 
 def manual_object_name(value: str, manifest_hash: str, sha256: str) -> str:
+    if not value and not sha256:
+        raise ValueError("Manual ZIP filename is required when its SHA256 is omitted")
     name = value or f"{manifest_hash.upper()}-{sha256.upper()}.zip"
     if not re.fullmatch(r"[A-Za-z0-9._-]+\.zip", name, flags=re.IGNORECASE):
         raise ValueError("Manual ZIP object name must be a .zip filename without a folder")
@@ -153,9 +155,10 @@ def configured_manual_zip(ini: configparser.ConfigParser, target: str, manifest_
     if not any(fields) and not name:
         return None
     manifest, sha256, size = fields
-    if not re.fullmatch(r"[0-9a-fA-F]{64}", manifest) or not re.fullmatch(r"[0-9a-fA-F]{64}", sha256):
+    if ((manifest and not re.fullmatch(r"[0-9a-fA-F]{64}", manifest))
+            or (sha256 and not re.fullmatch(r"[0-9a-fA-F]{64}", sha256))):
         raise ValueError("Invalid manual ZIP manifest hash or SHA256")
-    if manifest.upper() != manifest_hash.upper():
+    if manifest and manifest.upper() != manifest_hash.upper():
         raise ValueError("Manual ZIP was verified against a different server manifest")
     size = int(size)
     if size <= 0:

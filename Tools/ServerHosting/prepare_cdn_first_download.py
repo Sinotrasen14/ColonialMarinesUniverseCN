@@ -318,6 +318,16 @@ def prepare(args):
     server_zip = TargetZip(name, zip_hash, path.stat().st_size)
     target_zips = {target: server_zip for target in requested_targets}
     manual_targets = [target for target in requested_targets if target not in auto_targets]
+    # Name-and-size-only entries need the operator to confirm each new resource manifest.
+    # Keep that confirmation across proxy restarts, which clear the live build metadata.
+    confirmations_path = out_dir / "manual_cdn_confirmations.json"
+    try:
+        confirmations = json.loads(confirmations_path.read_text(encoding="utf-8"))
+        if not isinstance(confirmations, dict):
+            confirmations = {}
+    except (OSError, ValueError):
+        confirmations = {}
+    pending_confirmations = {}
     own_file_targets = []
     for target in manual_targets:
         try:
@@ -329,6 +339,16 @@ def prepare(args):
         if external_zip is None:
             own_file_targets.append(target)
             external_zip = server_zip
+        else:
+            section = "upload.cn" if target == "cn" else "upload.r2"
+            if not ini.get(section, "manual_manifest_hash", fallback="").strip():
+                confirmation = {"manifest_hash": manifest_hash, "target_signature": signature,
+                                "zip": asdict(external_zip)}
+                if confirmations.get(target) != confirmation and not (args.verify_only or args.republish):
+                    say(f"target.{target}: manual ZIP needs confirmation for this build; run Check uploaded resources")
+                    target_zips.pop(target, None)
+                    continue
+                pending_confirmations[target] = confirmation
         target_zips[target] = external_zip
         section = "upload.cn" if target == "cn" else "upload.r2"
         prefix = ini.get(section, "prefix", fallback=ini.get("target." + target, "prefix", fallback=""))
@@ -406,6 +426,12 @@ def prepare(args):
     with fetch(server + "/manifest.txt") as response:
         if hashlib.blake2b(response.read(), digest_size=32).hexdigest().upper() != manifest_hash:
             sys.exit("The server's build changed during preparation; run this again")
+
+    updated_confirmations = {target: confirmation for target, confirmation in pending_confirmations.items()
+                             if target in ready_targets and confirmations.get(target) != confirmation}
+    if updated_confirmations:
+        confirmations.update(updated_confirmations)
+        write_build(confirmations_path, confirmations)
 
     if uploaded.exists():
         write_record(record, [previous for previous in read_record(record) if previous != name] + [name])
