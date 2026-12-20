@@ -11,6 +11,7 @@ public sealed partial class AdminLogManager
 {
     internal sealed record ReplaySlice(long Center, long First, long Last, DateTime At, SharedAdminLog[] Logs, bool Limited);
     private const int ReplayQueryLimit = 1024;
+    private (int Round, DateTime First, DateTime Last, DateTime Expires)? _archivedReplayBounds;
 
     internal static ReplaySlice ReplayRange(DateTime eventTime, long offset, DateTime first, DateTime last)
     {
@@ -59,20 +60,32 @@ public sealed partial class AdminLogManager
             }
         }
 
-        Task<List<SharedAdminLog>> Read(DateOrder order, int limit, DateTime? before = null, DateTime? after = null) =>
+        Task<List<SharedAdminLog>> Read(DateOrder order, DateTime before, DateTime after) =>
             All(new LogFilter
             {
-                Round = round, IncludeNonPlayers = true, DateOrder = order, Limit = limit,
+                Round = round, IncludeNonPlayers = true, DateOrder = order, Limit = ReplayQueryLimit,
                 Before = before, After = after, CancellationToken = token,
             });
 
-        var first = await Read(DateOrder.Ascending, 1);
-        var last = await Read(DateOrder.Descending, 1);
-        var page = ReplayRange(eventTime, offset, first.Count == 0 ? eventTime : first[0].Date,
-            live ? DateTime.UtcNow : last.Count == 0 ? eventTime : last[0].Date);
+        // Adjacent replay pages share bounds. Retain only the last archived round and
+        // refresh it periodically in case the last log batch was still being flushed.
         token.ThrowIfCancellationRequested();
-        var left = await Read(DateOrder.Descending, ReplayQueryLimit, page.At, page.At.AddMilliseconds(-RadiusMs).AddTicks(-1));
-        var right = await Read(DateOrder.Ascending, ReplayQueryLimit, page.At.AddMilliseconds(RadiusMs).AddTicks(1), page.At.AddTicks(-1));
+        var bounds = _archivedReplayBounds;
+        if (live || bounds == null || bounds.Value.Round != round || bounds.Value.Expires <= DateTime.UtcNow)
+        {
+            var dates = await _db.GetCMUReplayBounds(round, token);
+            if (dates == null)
+                return ReplayRange(eventTime, offset, eventTime, live ? DateTime.UtcNow : eventTime);
+
+            bounds = (round, dates.Value.First, dates.Value.Last, DateTime.UtcNow.AddMinutes(1));
+            if (!live)
+                _archivedReplayBounds = bounds;
+        }
+
+        var page = ReplayRange(eventTime, offset, bounds.Value.First, live ? DateTime.UtcNow : bounds.Value.Last);
+        token.ThrowIfCancellationRequested();
+        var left = await Read(DateOrder.Descending, page.At, page.At.AddMilliseconds(-RadiusMs).AddTicks(-1));
+        var right = await Read(DateOrder.Ascending, page.At.AddMilliseconds(RadiusMs).AddTicks(1), page.At.AddTicks(-1));
         return page with
         {
             Logs = left.Concat(right).ToArray(),

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Numerics;
+using Content.Server.CMU14.ZLevels.Core;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Doors.Components;
 using Content.Shared.CMU14.ZLevels.Core.Components;
@@ -38,12 +39,19 @@ public sealed partial class CMUIncidentSceneSystem
 
     private void InitializeTerrain()
     {
+        SubscribeLocalEvent<CMUZLevelNetworkUpdatedEvent>(OnReplayNetworkUpdated);
         SubscribeLocalEvent<TileChangedEvent>(TilesChanged);
         SubscribeLocalEvent<AnchorStateChangedEvent>(ChangedAnchor);
         EntityManager.EntityInitialized += AddedToMap;
         EntityManager.EntityDeleted += RemovedFromMap;
         EntityManager.EntityDirtied += FixtureChanged;
         _transform.OnGlobalMoveEvent += MovedOnMap;
+    }
+
+    private void OnReplayNetworkUpdated(ref CMUZLevelNetworkUpdatedEvent args)
+    {
+        // Capture the new membership on the next sample, outside map setup or teardown.
+        _nextGridCheck = default;
     }
 
     private void ShutdownTerrain()

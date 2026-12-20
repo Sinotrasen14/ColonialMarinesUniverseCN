@@ -19,9 +19,7 @@ namespace Content.Client.Mapping;
 [GenerateTypedNameReferences]
 public sealed partial class MappingScreen : InGameScreen
 {
-    // CMU14
-    // [Dependency] private IPlacementManager _placement = default!;
-    [Dependency] private Robust.Shared.Reflection.IReflectionManager _placementReflection = default!;
+    [Dependency] private IPlacementManager _placement = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 
     public DecalPlacementSystem DecalSystem = default!;
@@ -93,8 +91,7 @@ public sealed partial class MappingScreen : InGameScreen
             UpdateDecal();
         };
 
-        // CMU14: var modes = _placement.AllModeNames;
-        var modes = PlacementSystem.GetAllModeNames(_placementReflection);
+        var modes = _placement.AllModeNames;
         for (var i = 0; i < modes.Length; i++)
         {
             EntityPlacementMode.AddItem(modes[i], i);

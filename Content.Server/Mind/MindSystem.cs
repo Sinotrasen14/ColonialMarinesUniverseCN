@@ -61,6 +61,10 @@ public sealed partial class MindSystem : SharedMindSystem
 
     private void OnMindContainerTerminating(EntityUid uid, MindContainerComponent component, ref EntityTerminatingEvent args)
     {
+        // CMU14: TryGetMind also finds visitors. VisitingMind handles their return to the owned body.
+        if (!component.HasMind)
+            return;
+
         if (!TryGetMind(uid, out var mindId, out var mind, component))
             return;
 
