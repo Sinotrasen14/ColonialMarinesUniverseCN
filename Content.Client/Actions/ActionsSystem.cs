@@ -380,19 +380,19 @@ namespace Content.Client.Actions
             if (args.Handled)
                 return;
 
+            // CMU14: defer to world targeting before consuming the click, including floor clicks.
+            var (uid, comp) = ent;
+            if (comp.Event is not {} ev)
+            {
+                DebugTools.Assert(HasComp<WorldTargetActionComponent>(ent), $"Action {ToPrettyString(ent)} requires WorldTargetActionComponent for entity-world targeting");
+                return;
+            }
+
             args.Handled = true;
 
             if (args.Input.EntityUid is not { Valid: true } entity)
             {
                 RaisePredictiveEvent(new RMCMissedTargetActionEvent(GetNetEntity(ent)));
-                return;
-            }
-
-            // Let world-target actions handle entity-world targeting, including floor clicks.
-            var (uid, comp) = ent;
-            if (comp.Event is not {} ev)
-            {
-                DebugTools.Assert(HasComp<WorldTargetActionComponent>(ent), $"Action {ToPrettyString(ent)} requires WorldTargetActionComponent for entity-world targeting");
                 return;
             }
 
