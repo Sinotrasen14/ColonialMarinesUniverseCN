@@ -128,3 +128,13 @@ cmu-dropship-track-ready = Tracking {$target}
 cmu-dropship-track-firing = AUTHORIZED {$target}
 cmu-dropship-track-lost = Target lock lost. Tracking and automatic fire stopped.
 cmu-dropship-track-invalid = No visible IFF-hostile target in range and inside the forward firing arc.
+
+cmu-omaha-primary-ready = Primary LZ 已指定
+cmu-omaha-primary-missing = Primary LZ 未指定
+cmu-omaha-auto-enable = 启用自动往返
+cmu-omaha-auto-disable = 关闭自动往返
+cmu-omaha-auto-off = 自动往返已关闭
+cmu-omaha-auto-refueling = 自动往返：等待着陆及加油完成
+cmu-omaha-auto-countdown = 距离下次起飞：{$seconds} 秒
+cmu-omaha-auto-retry-countdown = 降落点不可用，{$seconds} 秒后重试
+cmu-omaha-auto-departure-radio = Mohawk Omaha将在10秒后离开。

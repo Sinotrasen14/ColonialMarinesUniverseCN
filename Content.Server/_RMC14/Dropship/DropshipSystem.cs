@@ -7,6 +7,7 @@ using Content.Shared.CMU14.Dropship.Exchange; // CMU14
 using Content.Shared.CMU14.Dropship.GunshipControls; // CMU14
 using Content.Shared.CMU14.Dropship.MultiDeck; // CMU14
 using Content.Shared.CMU14.Dropship.Integrity;
+using Content.Shared.CMU14.Dropship;
 using Content.Server._RMC14.GameStates;
 using Content.Server._RMC14.Marines;
 using Content.Server.CMU14.Round;
@@ -154,6 +155,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 subs.Event<DropshipLaunchAlarmToggleMsg>(OnDropshipLaunchAlarmToggleMsg);
                 subs.Event<DropshipMasterAlarmToggleMsg>(OnDropshipMasterAlarmToggleMsg); // CMU14
                 subs.Event<DropshipWithdrawReturnMsg>(OnDropshipWithdrawReturn);
+                subs.Event<OmahaAutoShuttleToggleMsg>(OnOmahaAutoShuttleToggle);
+                subs.Event<OmahaAutoShuttleDelayMsg>(OnOmahaAutoShuttleDelay);
             });
 
         SubscribeLocalEvent<WithdrawFactionHijackLockEvent>(OnWithdrawHijackLock);
@@ -169,6 +172,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     // CMU14 method: use this ship's flight state and linked ground level.
     private void OnFTLStarted(Entity<DropshipComponent> ent, ref FTLStartedEvent args)
     {
+        OnOmahaAutoShuttleDeparted(ent);
         OnRefreshUI(ent, ref args);
 
         var map = args.FromMapUid;
@@ -240,6 +244,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         if (ent.Comp.RechargeTime is { } rechargeTime && TryComp(ent, out FTLComponent? ftl))
             ftl.StateTime = StartEndTime.FromCurTime(_timing, rechargeTime);
 
+        OnOmahaAutoShuttleLanded(ent);
         OnRefreshUI(ent, ref args);
 
         // var map = args.MapUid;
@@ -297,7 +302,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             ent.Comp.State = ftl.State;
             Dirty(ent);
 
-            if (ftl.State == FTLState.Starting && ent.Comp.LaunchAlarmEntity != null)
+            if (ftl.State == FTLState.Starting && ent.Comp.LaunchAlarmEntity != null &&
+                !(TryComp<OmahaAutoShuttleComponent>(ent, out var cycle) && cycle.Committed))
                 TryStopLaunchAlarm(ent);
         }
 
@@ -404,17 +410,25 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         }
         else
         {
-            var sound = Audio.PlayPvs(dropship.Comp.LaunchAlarmSound, dropship);
-            if (sound == null)
-                return;
-
-            _rmcPvs.AddGlobalOverride(sound.Value.Entity);
-            dropship.Comp.LaunchAlarmEntity = sound.Value.Entity;
-            ent.Comp.LaunchAlarmStatus = true;
-            Dirty(ent);
+            StartLaunchAlarm(dropship, ent);
         }
 
         RefreshUI();
+    }
+
+    private void StartLaunchAlarm(Entity<DropshipComponent> dropship, Entity<DropshipNavigationComputerComponent> console)
+    {
+        if (dropship.Comp.LaunchAlarmEntity != null)
+            return;
+
+        var sound = Audio.PlayPvs(dropship.Comp.LaunchAlarmSound, dropship);
+        if (sound == null)
+            return;
+
+        _rmcPvs.AddGlobalOverride(sound.Value.Entity);
+        dropship.Comp.LaunchAlarmEntity = sound.Value.Entity;
+        console.Comp.LaunchAlarmStatus = true;
+        Dirty(console);
     }
 
     // CMU14 method: gunship pilot firearm fire-control toggle
@@ -862,6 +876,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             EnsureComp<DropshipInFlyByComponent>(dropshipId.Value);
         dropship.RechargeTime = rechargeTime;
         Dirty(dropshipId.Value, dropship);
+        if (user != null && TryComp<OmahaAutoShuttleComponent>(dropshipId, out var autoShuttle) && autoShuttle.Enabled)
+            DisableOmahaAutoShuttle((dropshipId.Value, dropship), autoShuttle);
 
         if (TryComp(dropshipId, out PhysicsComponent? physics))
             _physics.SetLocalCenter(dropshipId.Value, physics, Vector2.Zero);
@@ -1110,6 +1126,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             // CMU14: the exchange is only offered while parked on the round-start pad
             var canExchangeMohawk = mohawkExchange is { Parked: true, Departing: false } && !tacticalHoverActive;
             var state = new DropshipNavigationDestinationsBuiState(flyBy, destinations, doorLockStatus, computer.Comp.RemoteControl, canTacticalLand, computer.Comp.LaunchAlarmStatus, canWithdrawReturn, tacticalHoverActive, gunshipControls != null, gunshipControls?.Armed ?? false, shipIntegrity != null, shipIntegrity?.MasterAlarmSilenced ?? false, canExchangeMohawk, mohawkExchange?.Pending ?? false); // CMU14: firearm + alarm + exchange state
+            state.OmahaAutoShuttle = GetOmahaAutoShuttleState(computer);
             _ui.SetUiState(computer.Owner, DropshipNavigationUiKey.Key, state);
             return;
         }
@@ -1129,6 +1146,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
 
         var travelState = new DropshipNavigationTravellingBuiState(ftl.State, ftl.StateTime, destinationName, departureName, doorLockStatus, computer.Comp.RemoteControl, computer.Comp.LaunchAlarmStatus, shipIntegrity != null, shipIntegrity?.MasterAlarmSilenced ?? false); // CMU14: alarm state
         travelState.CanCancelFlyby = dropship != null && CanCancelFlyby(dropship, ftl); // CMU14
+        travelState.OmahaAutoShuttle = GetOmahaAutoShuttleState(computer);
         _ui.SetUiState(computer.Owner, DropshipNavigationUiKey.Key, travelState);
     }
 
@@ -1615,6 +1633,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
 
         var time = _timing.CurTime;
         UpdateThirdPartyAutoReturn(time);
+        UpdateOmahaAutoShuttles(time);
 
         var dropships = EntityQueryEnumerator<DropshipComponent, FTLComponent>();
         while (dropships.MoveNext(out var uid, out var dropship, out var ftl))
