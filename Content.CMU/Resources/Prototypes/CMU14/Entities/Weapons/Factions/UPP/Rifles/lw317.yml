@@ -2,13 +2,13 @@
   parent: CMBaseWeaponRifle
   id: CMUWeaponRifleLW317
   name: LW-317 Carbine
-  description: Light Weapon, Type 317. Originating from Norcomm before the CANC's absorption, the Type 317 served the CANC's arsenals for close quarters battle. Also preferred for its ease of use among former CANC soldiers. Chambered in 6x38mm. Iron sights replace this unit's integrated 2x scope.
+  description: Light Weapon, Type 317. Originating from Norcomm before the CANC's absorption, the Type 317 served the CANC's arsenals for close quarters battle. Also preferred for its ease of use among former CANC soldiers. Chambered in 6x38mm with an integrated 2x scope.
   components:
   - type: Icon
-    sprite: CMU14/Weapons/Guns/UPP/LW-317.rsi
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/LW-317.rsi
     state: LW-317ICON
   - type: Sprite
-    sprite: CMU14/Weapons/Guns/UPP/LW-317.rsi
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/LW-317.rsi
     layers:
     - state: LW-317_UNLOADED
       map: [ "enum.GunVisualLayers.Base" ]
@@ -16,17 +16,17 @@
     visuals:
       enum.AmmoVisuals.MagLoaded:
         enum.GunVisualLayers.Base:
-          True: { state: LW-317_LOADED }
+          True: { state: LW-317_BASE }
           False: { state: LW-317_UNLOADED }
   - type: Item
-    sprite: CMU14/Weapons/Guns/UPP/LW-317.rsi
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/LW-317.rsi
     inhandVisuals:
       left:
       - state: LW-317_INHAND_LEFT
       right:
       - state: LW-317_INHAND_RIGHT
   - type: Clothing
-    sprite: CMU14/Weapons/Guns/UPP/LW-317.rsi
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/LW-317.rsi
   - type: Gun
     selectedMode: FullAuto
     availableModes:
@@ -41,7 +41,7 @@
     - SemiAuto
     - Burst
     - FullAuto
-    baseFireRate: 4
+    baseFireRate: 5.5
     burstFireRateMultiplier: 15
     scatterWielded: 6
     burstScatterMult: 1
@@ -53,6 +53,17 @@
     accuracyMultiplierUnwielded: 0.65
   - type: GunDamageModifier
     multiplier: 1.1
+  - type: Scope
+    scopePopup: null
+    unScopePopup: null
+    canUseInsideContainer: true
+    canUseNightVision: false
+    zoomLevels:
+    - name: 2x
+      zoom: 1
+      offset: 14
+      allowMovement: true
+      doAfter: 0
   - type: AttachableHolder
     slots:
       rmc-aslot-barrel:
@@ -63,22 +74,11 @@
           - RMCAttachmentExtendedCompensator
           - RMCAttachmentSuppressor
           - RMCM5Bayonet
-      rmc-aslot-rail:
-        whitelist:
-          tags:
-          - RMCAttachmentRailFlashlight
-          - RMCAttachmentMagneticHarness
-          - RMCAttachmentS5RedDotSight
-          - RMCAttachmentS6ReflexSight
-          - RMCAttachmentS84xTelescopicScope
-          - RMCAttachmentS42xTelescopicMiniscope
-          - RMCAttachmentB8SmartScope
       cmu-aslot-sling:
         startingAttachable: AU14AttachmentTwoPointSling
   - type: AttachableHolderVisuals
     offsets:
-      rmc-aslot-barrel: 0.75, 0.03
-      rmc-aslot-rail: -0.07, 0.18
+      rmc-aslot-barrel: 0.84, -0.02
   - type: RMCWeaponDamageFalloff
     falloffMultiplier: 1
   - type: ItemSlots
@@ -93,6 +93,107 @@
           tags:
           - CMUMagazineSMGLW317
           - CMUMagazineSMGLW317AP
+          - CMUMagazineSMGLW317Poison
+
+- type: entity
+  parent: CMUWeaponRifleLW317
+  id: CMUWeaponRifleType317
+  name: Type-317 assault carbine
+  description: The LW-317's latest iteration. Cheaper and simpler to produce, it is mass produced in workshops in small factories in UPP Colonies for defense against pirates and also sees limited use in the UPP Naval Infantry.
+  components:
+  - type: Gun
+    shotsPerBurst: 6
+    selectedMode: Burst
+    availableModes:
+    - SemiAuto
+    - Burst
+    soundGunshot:
+      path: /Audio/CMU14/Weapons/DogWar/gun_lw317.ogg
+  - type: RMCSelectiveFire
+    baseFireModes:
+    - SemiAuto
+    - Burst
+    recoilUnwielded: 3
+    scatterWielded: 10
+    scatterUnwielded: 12
+    baseFireRate: 5
+    burstScatterMult: 1
+    modifiers:
+      Burst:
+        fireDelay: 0.2331
+  - type: RMCWeaponAccuracy
+    accuracyMultiplier: 1.2
+    accuracyMultiplierUnwielded: 0.65
+  - type: GunDamageModifier
+    multiplier: 0.8
+
+- type: entity
+  parent: CMUWeaponRifleLW317
+  id: CMUWeaponRifleLW317DMR
+  name: LW-319 DMR
+  description: A modified LW-317 with a heavier barrel for sharpshooters and an integrated 4x optic.
+  components:
+  - type: Gun
+    shotsPerBurst: 3
+  - type: RMCSelectiveFire
+    recoilWielded: 3.4
+    recoilUnwielded: 4
+    scatterWielded: 4
+    scatterUnwielded: 20
+    baseFireRate: 3.5
+    burstFireRateMultiplier: 2
+    burstScatterMult: 1
+    modifiers:
+      Burst:
+        fireDelay: 0.1665
+        maxScatterModifier: 6
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 6
+      FullAuto:
+        fireDelay: 0
+        maxScatterModifier: 6
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 4
+  - type: RMCWeaponAccuracy
+    accuracyMultiplier: 1.5
+    accuracyMultiplierUnwielded: 0.75
+  - type: GunDamageModifier
+    multiplier: 1.25
+  - type: RMCWeaponDamageFalloff
+    falloffMultiplier: 0
+  - type: Scope
+    scopePopup: null
+    unScopePopup: null
+    canUseInsideContainer: true
+    canUseNightVision: true
+    zoomLevels: !Clear
+    - name: 4x
+      zoom: 1.6
+      offset: 14
+      allowMovement: false
+      doAfter: 0
+  - type: AttachableHolder
+    slots:
+      rmc-aslot-barrel:
+        locked: true
+        startingAttachable: RMCAttachmentExtendedBarrel
+        whitelist:
+          tags:
+          - RMCAttachmentExtendedBarrel
+      rmc-aslot-underbarrel:
+        locked: true
+        startingAttachable: RMCAttachmentVerticalGrip
+        whitelist:
+          tags:
+          - RMCAttachmentVerticalGrip
+      cmu-aslot-sling:
+        startingAttachable: AU14AttachmentTwoPointSling
+  - type: AttachableHolderVisuals
+    offsets:
+      rmc-aslot-barrel: 0.84, -0.02
+      rmc-aslot-underbarrel: 0.31, -0.283
 
 - type: entity
   parent: CMMagazineRifleBase
@@ -101,10 +202,10 @@
   description: "A 55-round magazine for the LW-317. This magazine is stamped with a worn golden star."
   components:
   - type: Icon
-    sprite: CMU14/Weapons/Guns/UPP/LW-317.rsi
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/LW-317.rsi
     state: LW-317_MAG
   - type: Sprite
-    sprite: CMU14/Weapons/Guns/UPP/LW-317.rsi
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/LW-317.rsi
     layers:
     - state: LW-317_MAG
       map: [ "enum.GunVisualLayers.Base" ]
@@ -136,8 +237,30 @@
       - CMUCartridgeRifle6x38AP
     proto: CMUCartridgeRifle6x38AP
 
+- type: entity
+  parent: CMUMagazineSMGLW317
+  id: CMUMagazineSMGLW317Poison
+  name: "LW-317 poison magazine (6x38mm)"
+  description: "A magazine for the LW-317, with its bullets dipped in rat poison and pesticides. Don't get caught with this."
+  suffix: Poison
+  components:
+  - type: Tag
+    tags:
+    - CMMagazineRifle
+    - CMUMagazineSMGLW317Poison
+  - type: BallisticAmmoProvider
+    mayTransfer: True
+    whitelist:
+      tags:
+      - CMUCartridgeRifle6x38Poison
+    proto: CMUCartridgeRifle6x38Poison
+    capacity: 55
+
 - type: Tag
   id: CMUMagazineSMGLW317
 
 - type: Tag
   id: CMUMagazineSMGLW317AP
+
+- type: Tag
+  id: CMUMagazineSMGLW317Poison

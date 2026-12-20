@@ -1,6 +1,11 @@
 using System.Numerics;
+using Content.Server.CMU14.Ops.ThirdParty;
+using Content.Server.CMU14.Round;
 using Content.Server.CMU14.Threats.Mobs.WorkingJoe;
+using Content.Server.GameTicking.Presets;
 using Content.Server.Ghost.Roles.Components;
+using Content.Shared.CCVar;
+using Content.Shared.CMU14.Threats;
 using Content.Shared.NPC;
 using Robust.UnitTesting.Pool;
 using Content.Server.NPC.HTN;
@@ -23,6 +28,7 @@ using Content.Shared.CMU14.Threats.Mobs.WorkingJoe;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -43,6 +49,7 @@ public sealed class CMUWorkingJoeHostileTest
             enabled: false
           - type: Door
             pryTime: 1
+            occludes: false # closing re-enables a door's occluder: the Joe must see the human to go for the door
 
         - type: entity
           parent: CMAirlockGlass
@@ -122,6 +129,38 @@ public sealed class CMUWorkingJoeHostileTest
     public void SlotCountScalesWithSurvivorsAndCaps(int survivors, int perSurvivors, int max, int expected)
     {
         Assert.That(CMUSurvivorJoeSystem.GetSlotCount(survivors, perSurvivors, max), Is.EqualTo(expected));
+    }
+
+    [TestCase("ColonyFall", "CMUMobWorkingJoeSurvivorRogueLasalle")]
+    [TestCase("DistressSignal", "CMUMobWorkingJoeSurvivorLasalle")]
+    [TestCase("Insurgency", "CMUMobWorkingJoeSurvivorLasalle")]
+    public async Task OnlyColonyFallCanGenerateRogueSurvivorJoes(string preset, string expected)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var map = await pair.CreateTestMap();
+        await pair.Server.WaitAssertion(() =>
+        {
+            var entities = pair.Server.EntMan;
+            var prototypes = pair.Server.ProtoMan;
+            entities.System<AuRoundSystem>().SetPreset(prototypes.Index<GamePresetPrototype>(preset));
+            // a planet with no survivorjoehostilechance of its own: a pooled server keeps the last test's planet
+            Assert.That(entities.System<AuRoundSystem>().SetPlanet("AUPlanetSorokyne"), Is.True);
+
+            var config = pair.Server.ResolveDependency<IConfigurationManager>();
+            config.SetCVar(CCVars.SurvivorJoeEnabled, true);
+            config.SetCVar(CCVars.SurvivorJoePerSurvivors, 1);
+            config.SetCVar(CCVars.SurvivorJoeMax, 1);
+            config.SetCVar(CCVars.SurvivorJoeHostileChance, 1f);
+
+            var survivor = entities.SpawnAtPosition(null, map.GridCoords);
+            var party = prototypes.Index<ThirdPartyPrototype>("CMULasalleSurvLarge");
+            var spawned = new CMUSurvivorPartySpawnedEvent(party, [survivor]);
+            entities.EventBus.RaiseEvent(EventSource.Local, ref spawned);
+
+            var joe = entities.QueryEntities<CMUSurvivorJoeSlotComponent>().Single();
+            Assert.That(entities.GetComponent<MetaDataComponent>(joe.Owner).EntityPrototype?.ID, Is.EqualTo(expected));
+        });
+        await pair.CleanReturnAsync();
     }
 
     [Test]
@@ -302,7 +341,8 @@ public sealed class CMUWorkingJoeHostileTest
         await using var pair = await PoolManager.GetServerClient();
         var joes = pair.Server.System<CMUSurvivorJoeSystem>();
 
-        Assert.That(joes.GetVariants("CMULasalleSurv")?.ID, Is.EqualTo("Lasalle"));
+        Assert.That(joes.GetVariants("CMULasalleSurvLarge")?.ID, Is.EqualTo("Lasalle"));
+        Assert.That(joes.GetVariants("CMULasalleSurvSmall")?.ID, Is.EqualTo("Lasalle"));
         Assert.That(joes.GetVariants("SomeOtherSurvivorParty")?.ID, Is.EqualTo("Default"));
 
         await pair.CleanReturnAsync();
@@ -396,6 +436,9 @@ public sealed class CMUWorkingJoeHostileTest
             {
                 while (steering.FindPryingTool(joe) is { } tool)
                     entMan.DeleteEntity(tool);
+
+                // the rare maintenance jack (5%) is handed over on the first update and pries doors too
+                entMan.GetComponent<CMUHostileWorkingJoeComponent>(joe).PendingWeapon = null;
             }
         });
 
@@ -849,8 +892,9 @@ public sealed class CMUWorkingJoeHostileTest
             entMan.System<SharedTransformSystem>().SetLocalRotation(door, Angle.FromDegrees(90));
             entMan.System<SharedTransformSystem>().AnchorEntity(door);
 
-            joe = entMan.SpawnEntity("CMUMobWorkingJoeHostile", map.GridCoords.Offset(new Vector2(0.5f, -5.5f)));
-            human = entMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(-0.5f, 5.5f)));
+            // Start on opposite sides of the door and within the Joe's sight range.
+            joe = entMan.SpawnEntity("CMUMobWorkingJoeHostile", map.GridCoords.Offset(new Vector2(0.5f, -2.5f)));
+            human = entMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(-0.5f, 4.5f)));
         });
 
         var through = false;
@@ -862,7 +906,7 @@ public sealed class CMUWorkingJoeHostileTest
             {
                 var xforms = server.System<SharedTransformSystem>();
                 // keep out of reach, but switch sides of the corridor so the Joe keeps re-targeting
-                xforms.SetCoordinates(human, map.GridCoords.Offset(new Vector2(step % 4 < 2 ? -0.5f : 0.5f, 6.5f)));
+                xforms.SetCoordinates(human, map.GridCoords.Offset(new Vector2(step % 4 < 2 ? -0.5f : 0.5f, 5.5f)));
                 through = xforms.GetWorldPosition(joe).Y > 1.5f;
             });
         }

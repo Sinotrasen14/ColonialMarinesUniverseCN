@@ -118,6 +118,7 @@
   - type: Fixtures
     fixtures:
       fix1:
+        shape: !type:PhysShapeAabb {} # CMU14: preserve the former default fixture shape.
         layer:     #removed opaque from the layer, allowing lasers to pass through glass airlocks
         - GlassAirlockLayer
 

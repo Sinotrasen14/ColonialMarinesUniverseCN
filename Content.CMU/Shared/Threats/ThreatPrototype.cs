@@ -7,6 +7,15 @@ namespace Content.Shared.CMU14.Threats;
 [Prototype]
 public sealed partial class ThreatPrototype : IPrototype
 {
+    [DataField]
+    public LocId? Name { get; private set; }
+
+    /// <summary>
+    /// Whether this threat can appear in threat votes.
+    /// </summary>
+    [DataField]
+    public bool VoteEnabled = true;
+
     /// <summary>
     ///     Shared vote cooldown identity for variants across game modes. Defaults to this prototype's ID.
     /// </summary>

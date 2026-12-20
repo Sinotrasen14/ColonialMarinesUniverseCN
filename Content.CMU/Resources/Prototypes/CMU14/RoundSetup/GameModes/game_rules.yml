@@ -21,7 +21,6 @@
       AU14JobGOVFOROfficerIntel: 1
       AU14JobGOVFORSquadSergeant: 3
       AU14JobGOVFORRadioTelephoneOperator: 3
-      AU14JobGOVFORRadioTrafficOperator: 3
       AU14JobGOVFORSquadRifleman: 75
       CMUJobGOVFORDroneOperator: 1
       AU14JobGOVFORWeaponsSpecialist: 3
@@ -63,7 +62,6 @@
       AU14JobOPFOROfficerIntel: 1
       AU14JobOPFORSquadSergeant: 3
       AU14JobOPFORRadioTelephoneOperator: 3
-      AU14JobOPFORRadioTrafficOperator: 3
       AU14JobOPFORSquadRifleman: 75
       CMUJobOPFORDroneOperator: 1
       AU14JobOPFORWeaponsSpecialist: 3
@@ -168,8 +166,6 @@
   - type: GameRule
   - type: DistressAntagsRule
 
-# Force on Force clears the planet's jobs like Distress Signal, so it rolls the ghost-role variants
-# from its own table. EWJoeFoF spawns 1-2 Joes scaled by player count.
 - type: entity
   id: FoFAntags
   parent: BaseGameRule
@@ -178,8 +174,7 @@
   components:
   - type: GameRule
   - type: DistressAntagsRule
-    rules:
-      EWJoeFoF: 0.10
+    rules: {} # An omitted table would use the Distress Signal rolls.
 
 - type: entity
   id: AuVoteRule
