@@ -204,7 +204,7 @@
     state: mcontroller
   - type: CMUDroneModule
     skills:
-      RMCSkillCqc: 4
+      RMCSkillCqc: 3
       RMCSkillFirearms: 3
       RMCSkillMeleeWeapons: 1
       RMCSkillEndurance: 2
@@ -219,9 +219,9 @@
     state: mcontroller
   - type: CMUDroneModule
     skills:
-      RMCSkillCqc: 4
-      RMCSkillMeleeWeapons: 3
-      RMCSkillEndurance: 4
+      RMCSkillCqc: 5
+      RMCSkillMeleeWeapons: 4
+      RMCSkillEndurance: 5
 
 - type: entity
   parent: CMUDroneModuleBase
