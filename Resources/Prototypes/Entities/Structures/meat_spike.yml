@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthFurniture]
   id: KitchenSpike
-  name: 肉叉 | meat spike
-  description: 用来从动物身上收集肉的尖刺。 | A spike for collecting meat from animals.
+  name: "meat spike"
+  description: "A spike for collecting meat from animals."
   components:
   - type: InteractionOutline
   - type: Sprite

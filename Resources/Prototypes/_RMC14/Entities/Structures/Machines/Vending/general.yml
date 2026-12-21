@@ -2,8 +2,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: CMVendorCassettes
-  name: 娱乐售货机
-  description: 包含经We-Yu认可的娱乐物品，如磁带播放器和卡牌。
+  name: "Rec-Vend"
+  description: "Contains We-Yu approved recreational items, like Cassette Players and Cards."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/cassette_player.rsi

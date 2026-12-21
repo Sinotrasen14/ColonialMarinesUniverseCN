@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Shared._RMC14.Localizations;
+using Robust.Shared;
+using Robust.Shared.Configuration;
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Localizations
@@ -9,9 +11,10 @@ namespace Content.Shared.Localizations
     public sealed partial class ContentLocalizationManager
     {
         [Dependency] private ILocalizationManager _loc = default!;
+        [Dependency] private IConfigurationManager _configuration = default!;
 
-        // If you want to change your codebase's language, do it here.
         private const string Culture = "en-US";
+        private const string ChineseCulture = "zh-CN";
 
         /// <summary>
         /// Custom format strings used for parsing and displaying minutes:seconds timespans.
@@ -26,9 +29,35 @@ namespace Content.Shared.Localizations
 
         public void Initialize()
         {
-            var culture = new CultureInfo(Culture);
+            var english = new CultureInfo(Culture);
+            var chinese = new CultureInfo(ChineseCulture);
+            InitializeCulture(english);
+            InitializeCulture(chinese);
 
-            _loc.LoadCulture(culture);
+            _loc.AddFunction(english, "MAKEPLURAL", FormatMakePlural);
+            _loc.AddFunction(english, "MANY", FormatMany);
+
+            // During migration, the existing UI translations still live in en-US.
+            _loc.SetFallbackCulture(english);
+            _configuration.OverrideDefault(CVars.LocCultureName, ChineseCulture);
+            _configuration.OnValueChanged(CVars.LocCultureName, OnCultureChanged, true);
+        }
+
+        private void OnCultureChanged(string name)
+        {
+            var culture = CultureInfo.GetCultureInfo(name);
+            if (_loc.DefaultCulture?.Name == culture.Name)
+                return;
+
+            _loc.SetCulture(culture);
+            // Entity names are cached by prototype ID, so invalidate them on a language change.
+            _loc.ReloadLocalizations();
+        }
+
+        private void InitializeCulture(CultureInfo culture)
+        {
+            if (!_loc.HasCulture(culture))
+                _loc.LoadCulture(culture);
             _loc.AddFunction(culture, "PRESSURE", FormatPressure);
             _loc.AddFunction(culture, "POWERWATTS", FormatPowerWatts);
             _loc.AddFunction(culture, "POWERJOULES", FormatPowerJoules);
@@ -43,16 +72,6 @@ namespace Content.Shared.Localizations
 
             // RMC14
             IoCManager.Resolve<RMCLocalizationManager>().Initialize(culture);
-
-            /*
-             * The following language functions are specific to the english localization. When working on your own
-             * localization you should NOT modify these, instead add new functions specific to your language/culture.
-             * This ensures the english translations continue to work as expected when fallbacks are needed.
-             */
-            var cultureEn = new CultureInfo("en-US");
-
-            _loc.AddFunction(cultureEn, "MAKEPLURAL", FormatMakePlural);
-            _loc.AddFunction(cultureEn, "MANY", FormatMany);
         }
 
         private ILocValue FormatMany(LocArgs args)

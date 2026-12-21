@@ -1,1 +1,1 @@
-tiles-au14-black-basalt-floor = black basalt floor
+tiles-au14-black-basalt-floor = 黑色玄武岩地板

@@ -379,7 +379,7 @@ namespace Content.Shared.Preferences
             {
                 "insurgency" => "Insurgency",
                 "colonyfall" => "ColonyFall",
-                "distresssignal" => "DistressSignal",
+                "distresssignal" or "nuclearwar" => "DistressSignal", // CMU14: share job and threat preferences.
                 // CMU14: Force on Force keeps its own preference store; military and colony
                 // role preferences are edited on the Force on Force tab directly.
                 "forceonforce" => "ForceOnForce",

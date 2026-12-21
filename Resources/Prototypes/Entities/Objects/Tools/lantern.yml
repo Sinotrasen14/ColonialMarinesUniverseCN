@@ -1,8 +1,8 @@
 - type: entity
-  name: 灯笼 | lantern
+  name: "lantern"
   parent: BaseItem
   id: Lantern
-  description: 圣光指引前路。 | The holy light guides the way.
+  description: "The holy light guides the way."
   components:
   - type: HandheldLight
     addPrefix: true

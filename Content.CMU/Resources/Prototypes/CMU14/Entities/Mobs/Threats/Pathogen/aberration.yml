@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoAberrationBase
-  name: 异变体
-  description: 如果你信仰神明，现在正是祈祷的好时机……
+  name: "Aberration"
+  description: "If you believe in a god, now would be a good time for prayer..."
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-aberration
@@ -157,7 +157,7 @@
 - type: entity
   parent: CMU14XenoAberrationBase
   id: CMU14XenoAberration
-  name: 异变体
+  name: "Aberration"
   components:
   - type: RMCGibOnDeath
     gibChance: 0.1

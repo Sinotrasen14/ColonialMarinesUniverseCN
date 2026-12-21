@@ -2,7 +2,7 @@
   abstract: true
   parent: [BaseStructureDynamic, BaseBagOpenClose]
   id: CMFilingCabinetBase
-  description: 一个带抽屉的大柜子。
+  description: "A large cabinet with drawers."
   suffix: Empty
   components:
   - type: CMULightObstacle # CMU14
@@ -68,7 +68,7 @@
 - type: entity
   parent: CMFilingCabinetBase
   id: CMFilingCabinet
-  name: 文件柜
+  name: "filing cabinet"
   components:
   - type: Sprite
     state: filingcabinet
@@ -80,7 +80,7 @@
 - type: entity
   parent: CMFilingCabinetBase
   id: CMFilingCabinetTall
-  name: 高文件柜
+  name: "tall filing cabinet"
   components:
   - type: Sprite
     state: tallcabinet
@@ -92,7 +92,7 @@
 - type: entity
   parent: CMFilingCabinetTall
   id: CMFilingCabinetTallWood
-  name: 高大的木制文件柜
+  name: "tall wooden filing cabinet"
   components:
   - type: Sprite
     state: tallcabinet
@@ -104,7 +104,7 @@
 - type: entity
   parent: CMFilingCabinetBase
   id: CMFilingCabinetChest
-  name: 抽屉柜
+  name: "chest drawer"
   components:
   - type: Storage
     grid:
@@ -140,7 +140,7 @@
 - type: entity
   parent: CMFilingCabinetChest
   id: CMFilingCabinetChestWood
-  name: 木箱抽屉
+  name: "wooden chest drawer"
   components:
   - type: Sprite
     state: chestdrawer
@@ -152,7 +152,7 @@
 - type: entity
   parent: CMFilingCabinetBase
   id: CMFilingCabinetChestAngled
-  name: 抽屉柜
+  name: "chest drawer"
   suffix: Angled
   components:
   - type: Sprite

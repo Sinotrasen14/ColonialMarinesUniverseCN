@@ -1,9 +1,9 @@
 - type: entity
   parent: MarkerBase
   id: RMCSpawnerShuttle
-  name: 穿梭机生成点 | shuttle spawner
+  name: "shuttle spawner"
   suffix: Generic
-  description: 定义穿梭机的生成位置。 | Defines a location to spawn a shuttle in.
+  description: "Defines a location to spawn a shuttle in."
   placement:
     mode: SnapgridCenter
   components:

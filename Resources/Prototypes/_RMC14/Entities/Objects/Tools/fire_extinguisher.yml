@@ -4,8 +4,8 @@
 - type: entity
   parent: FireExtinguisher
   id: CMFireExtinguisher
-  name: 灭火器
-  description: 传统的红色灭火器。
+  name: "fire extinguisher"
+  description: "A traditional red fire extinguisher."
   components:
   - type: Item
     sprite: _RMC14/Objects/fire_extinguisher.rsi
@@ -50,8 +50,8 @@
 - type: entity
   parent: CMFireExtinguisher
   id: CMFireExtinguisherPortable
-  name: 便携式灭火器
-  description: 一款轻便紧凑、采用玻璃纤维框架的模型灭火器。
+  name: "portable fire extinguisher"
+  description: "A light and compact fibreglass-framed model fire extinguisher."
   components:
   - type: Item
     sprite: _RMC14/Objects/fire_extinguisher_mini.rsi

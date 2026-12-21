@@ -30,8 +30,8 @@
 - type: entity
   parent: RUMCCableShaftBase
   id: RUMCCableShaftHV
-  name: high voltage cable shaft
-  description: A high voltage cable that goes through the floor and gives the power of its network to the high voltage cables in the same place on the level above and the level below.
+  name: 高压电缆竖井
+  description: 一种穿过地板的高压电缆，将其网络的电力输送给上一层和下一层同一位置的高压电缆。
   components:
   - type: Sprite
     state: shaft
@@ -46,8 +46,8 @@
 - type: entity
   parent: RUMCCableShaftBase
   id: RUMCCableShaftMV
-  name: medium voltage cable shaft
-  description: A medium voltage cable that goes through the floor and gives the power of its network to the medium voltage cables in the same place on the level above and the level below.
+  name: 中压电缆竖井
+  description: 一种穿过地板的中压电缆，将其网络的电力输送给上一层和下一层同一位置的中压电缆。
   components:
   - type: Sprite
     state: shaft
@@ -62,8 +62,8 @@
 - type: entity
   parent: RUMCCableShaftBase
   id: RUMCCableShaftLV
-  name: low voltage cable shaft
-  description: A low voltage cable that goes through the floor and gives the power of its network to the devices in the same place on the level above and the level below.
+  name: 低压电缆竖井
+  description: 一种穿过地板的低压电缆，将其网络的电力输送给上一层和下一层同一位置的设备。
   components:
   - type: Sprite
     state: shaft

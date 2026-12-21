@@ -1,4 +1,4 @@
-cmu-vehicle-resin-stuck = Resin has clogged the running gear! Clear it from outside to restore speed.
-cmu-vehicle-resin-examine = [color=yellow]Resin clogs the tracks or wheels, reducing speed by 60%. Clear it by hand from outside.[/color]
-cmu-vehicle-resin-clear = Clear resin from tracks / wheels
-cmu-vehicle-resin-cleared = You clear the resin from the running gear.
+cmu-vehicle-resin-stuck = 树脂堵塞了行走机构！从外部清除它以恢复速度。
+cmu-vehicle-resin-examine = [color=yellow]树脂堵塞了履带或车轮，使速度降低 60%。从外部徒手清除它。[/color]
+cmu-vehicle-resin-clear = 清除履带／车轮上的树脂
+cmu-vehicle-resin-cleared = 你清除了行走机构上的树脂。

@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerLarge
-  name: 大型计算机
+  name: "large computer"
   components:
   - type: Sprite
     state: largecomp
@@ -9,7 +9,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerLarge0
-  name: 大型计算机
+  name: "large computer"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -18,7 +18,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerLargeDark
-  name: 深色大型计算机
+  name: "dark large computer"
   components:
   - type: Sprite
     state: largecomp_dark
@@ -26,7 +26,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerLargeDark0
-  name: 深色大型计算机
+  name: "dark large computer"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -35,7 +35,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerMap
-  name: 地图计算机
+  name: "map computer"
   components:
   - type: Sprite
     state: map
@@ -43,7 +43,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerMap0
-  name: 地图计算机
+  name: "map computer"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -52,7 +52,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerEmbedded
-  name: 嵌入式计算机组
+  name: "embedded computer bank"
   components:
   - type: Sprite
     state: embedded computers
@@ -60,7 +60,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropAIWallMonitor
-  name: AI 壁挂式显示器
+  name: "AI wall monitor"
   components:
   - type: Sprite
     state: ai_wallmonitor
@@ -84,7 +84,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropRemoteFlightComputer
-  name: 远程飞行计算机
+  name: "remote flight computer"
   components:
   - type: Sprite
     state: remoteflightcomp
@@ -92,7 +92,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropRemoteFlightComputer0
-  name: 远程飞行计算机
+  name: "remote flight computer"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -101,7 +101,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropRemoteFlightComputerClosed
-  name: 远程飞行计算机
+  name: "remote flight computer"
   suffix: Prop, Closed
   components:
   - type: Sprite
@@ -110,7 +110,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropElevatorHandrail
-  name: 电梯扶手控制台
+  name: "elevator handrail console"
   components:
   - type: Sprite
     state: elevator_handrail
@@ -118,7 +118,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropElevatorHandrail0
-  name: 电梯扶手控制台
+  name: "elevator handrail console"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -127,7 +127,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropElevatorHandrailB
-  name: 电梯扶手控制台
+  name: "elevator handrail console"
   suffix: Prop, B
   components:
   - type: Sprite
@@ -136,7 +136,7 @@
 - type: entity
   parent: RMCOverwatchConsole
   id: RMCOverwatchConsoleTOCShuttle
-  name: 穿梭机战术操作控制台
+  name: "shuttle tactical operations console"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -176,7 +176,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerTOCShuttle0
-  name: 穿梭机战术操作控制台
+  name: "shuttle tactical operations console"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -185,7 +185,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerTOCShuttleB
-  name: 穿梭机战术操作控制台
+  name: "shuttle tactical operations console"
   suffix: Prop, B
   components:
   - type: Sprite
@@ -194,7 +194,7 @@
 - type: entity
   parent: RMCOverwatchConsole
   id: RMCOverwatchConsoleTOCMap
-  name: 战术地图操作控制台
+  name: "tactical map operations console"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -234,7 +234,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerTOCMap0
-  name: 战术地图操作控制台
+  name: "tactical map operations console"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -243,7 +243,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerTOCMapB
-  name: 战术地图操作控制台
+  name: "tactical map operations console"
   suffix: Prop, B
   components:
   - type: Sprite
@@ -252,7 +252,7 @@
 - type: entity
   parent: RMCOverwatchConsole
   id: RMCOverwatchConsoleTOCRailgun
-  name: 轨道炮战术作战控制台
+  name: "railgun tactical operations console"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -272,7 +272,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerTOCRailgun0
-  name: 电磁炮战术行动控制台
+  name: "railgun tactical operations console"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -281,7 +281,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerTOCRailgunB
-  name: 电磁炮战术作战控制台
+  name: "railgun tactical operations console"
   suffix: Prop, B
   components:
   - type: Sprite
@@ -290,7 +290,7 @@
 - type: entity
   parent: RMCOverwatchConsole
   id: RMCOverwatchConsoleTOCRailcannon
-  name: 轨道炮战术作战控制台
+  name: "railcannon tactical operations console"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -310,7 +310,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerTOCRailcannon0
-  name: 轨道炮战术操作控制台
+  name: "railcannon tactical operations console"
   suffix: Prop, 0
   components:
   - type: Sprite
@@ -319,7 +319,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropComputerTOCRailcannonB
-  name: 轨道炮战术操作控制台
+  name: "railcannon tactical operations console"
   suffix: Prop, B
   components:
   - type: Sprite

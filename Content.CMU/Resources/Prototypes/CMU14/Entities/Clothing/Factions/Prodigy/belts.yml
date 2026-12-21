@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBeltUtilityCombat
   id: AU14BeltUtilityCombatProdigyRU
-  name: L177 天才型战斗工具腰带挂具
-  description: “天才”武装维修队响应单位在战区执行维修任务时配备的皇家海军陆战队突击队标准装备。它包括一条模块化腰带，配有各种夹子和工具袋，以及一个副武器枪套。由于副武器和一个弹匣体积较大。
+  name: "L177 Prodigy pattern combat toolbelt rig"
+  description: "Standart-issue Royal Marines Commando rig of the Prodigy Armed Repair Teams for Response Units conducting repairs within combat zones. It consists of a modular belt with various clips and pouches for tools along with a holster for a sidearm. Due to the bulk of the sidearm and one magazine."
   components:
   - type: Storage
     maxItemSize: Large
@@ -77,8 +77,8 @@
 - type: entity
   parent: RMCBeltMedicBagSPP
   id: AU14BeltMedicBagProdigy
-  name: PSC-TM626型医疗包
-  description: PSC-TM626是奇才安保部队的标准承重装备。此配置搭载一个装有多种注射器和轻型医疗用品的行李袋，在医疗兵中很常见，有消息称这不过是瓦-Y TM625包，但奇才否认了这一说法。
+  name: "PSC-TM626 pattern medical bag"
+  description: "The PSC-TM626 is the standard load-bearing equipment of the Prodigy security forces. This configuration mounts a duffel bag filled with a range of injectors and light medical supplies, and is common among medics, sources say its just a W-Y TM625 bag, but Prodigy denies this claim."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Belt/medicbag/snow-urban.rsi
@@ -88,8 +88,8 @@
 - type: entity
   parent: AU14BeltMedicBagProdigy
   id: AU14BeltMedicBagProdigyFilled
-  name: PSC-TM626 迷彩医疗包
-  description: PSC-TM626是奇才安保部队的标准承重装备。此配置搭载一个装有多种注射器和轻型医疗用品的行李袋，在医疗兵中很常见，有消息称这不过是瓦-Y的TM625包，但奇才否认了这一说法。
+  name: "PSC-TM626 pattern medical bag"
+  description: "The PSC-TM626 is the standard load-bearing equipment of the Prodigy security forces. This configuration mounts a duffel bag filled with a range of injectors and light medical supplies, and is common among medics, sources say its just a W-Y TM625 bag, but Prodigy denies this claim."
   suffix: Filled, Pills
   components:
   - type: StorageFill
@@ -121,17 +121,17 @@
 - type: entity
   parent: CMBeltMedical
   id: CMUBeltMedicalProdigy
-  name: PSC-TM626/2 pattern medical storage rig
+  name: PSC-TM626/2 制式医疗携行装具
   suffix: CM14
-  description: The PSC-TM626/2 is the standard load-bearing equipment of the Prodigy security forces. It consists of a modular belt with various clips. This version is a less common configuration, designed to transport medical supplies. \nRight click its sprite and click \"toggle belt mode\" to take pills out of bottles by simply clicking them.
+  description: PSC-TM626/2 是 Prodigy 安保部队的标准负重装备。它由一条带有各种卡扣的模块化腰带组成。此版本是一种较少见的配置，专为运送医疗用品而设计。\n右键点击其图标并点击“切换腰带模式”，即可通过直接点击药瓶来取出药片。
 
 # PRODIGY_REDUX Belts
 
 - type: entity
   parent: CMUBeltCombatSidearmRig
   id: CMUProdigyBeltStandard
-  name: Prodigy standard load rig
-  description: Standard-issue Prodigy Security Forces combat belt with a sidearm holster and magazine pouches.
+  name: Prodigy 标准负重装具
+  description: Prodigy 安保部队的标准配发战斗腰带，配有侧臂枪套和弹匣袋。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/standardbelt.rsi
@@ -143,8 +143,8 @@
 - type: entity
   parent: RMCBeltUtilityGeneral
   id: CMUProdigyBeltGeneral
-  name: Prodigy general utility belt
-  description: A Prodigy Corporation load-bearing belt with general-purpose utility pouches.
+  name: Prodigy 通用工具腰带
+  description: Prodigy 公司的负重腰带，配有通用工具袋。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/generalbelt.rsi
@@ -156,8 +156,8 @@
 - type: entity
   parent: RMCBeltGrenade
   id: CMUProdigyBeltGrenade
-  name: Prodigy grenade rig
-  description: A Prodigy Corporation load-bearing belt designed to carry grenades.
+  name: Prodigy 手榴弹装具
+  description: Prodigy 公司设计的负重腰带，用于携带手榴弹。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/grenadebelt.rsi
@@ -169,8 +169,8 @@
 - type: entity
   parent: RMCBeltGrenade
   id: CMUProdigyBeltGrenadeSL
-  name: Prodigy squad leader grenade rig
-  description: A specialized Prodigy Corporation squad leader belt designed to carry grenades and an M420 grenade launcher.
+  name: Prodigy 班长手榴弹装具
+  description: Prodigy 公司设计的专用班长腰带，用于携带手榴弹和 M420 榴弹发射器。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/SLgrenadebelt.rsi
@@ -215,8 +215,8 @@
 - type: entity
   parent: RMCBeltHolsterPistol
   id: CMUProdigyBeltHandgun
-  name: Prodigy handgun holster rig
-  description: A Prodigy Corporation load-bearing belt with a pistol holster and side pouches for magazines.
+  name: Prodigy 手枪枪套挂具
+  description: 一条 Prodigy 公司的承重腰带，配有手枪枪套和用于弹匣的侧袋。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/handgunbelt.rsi
@@ -280,8 +280,8 @@
 - type: entity
   parent: CMBeltMarine
   id: CMUProdigyBeltMagazine
-  name: Prodigy magazine rig
-  description: A Prodigy Corporation load-bearing belt fitted with pouches for rifle magazines.
+  name: Prodigy 弹匣挂具
+  description: 一条 Prodigy 公司的承重腰带，配有用于步枪弹匣的袋子。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/magazinebelt.rsi
@@ -306,8 +306,8 @@
 - type: entity
   parent: CMBeltMedical
   id: CMUProdigyBeltMedical
-  name: Prodigy medical rig
-  description: A Prodigy Corporation load-bearing belt designed to carry medical supplies and injectors.
+  name: Prodigy 医疗挂具
+  description: 一条 Prodigy 公司的承重腰带，设计用于携带医疗用品和注射器。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/medicalbelt.rsi
@@ -319,8 +319,8 @@
 - type: entity
   parent: CMBeltUtility
   id: CMUProdigyBeltToolbelt
-  name: Prodigy toolbelt rig
-  description: A Prodigy Corporation load-bearing belt fitted with clips and pouches for engineering tools.
+  name: Prodigy 工具腰带挂具
+  description: 一条 Prodigy 公司的承重腰带，配有用于工程工具的卡扣和袋子。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/toolbelt.rsi
@@ -332,8 +332,8 @@
 - type: entity
   parent: CMBeltBaseStorage
   id: CMUProdigyBeltSword
-  name: Prodigy sword belt
-  description: A tactical belt and scabbard assembly issued to Prodigy Corporation officers and specialists for carrying a sword or wakizashi, along with pouches for three magazines or medium items.
+  name: Prodigy 剑带
+  description: 一套配发给 Prodigy 公司军官和专家的战术腰带与剑鞘组件，用于携带剑或胁差，并配有可容纳三个弹匣或中型物品的袋子。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/belts/swordbelt.rsi

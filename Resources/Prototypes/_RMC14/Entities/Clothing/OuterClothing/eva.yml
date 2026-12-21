@@ -2,8 +2,8 @@
 - type: entity
   parent: RMCBaseArmor
   id: RMCSuitEVABase
-  name: 压力服
-  description: 一套又重又笨的太空服。
+  name: "pressure suit"
+  description: "A heavy and bulky space suit."
   abstract: true
   components:
   - type: Sprite
@@ -63,8 +63,8 @@
   parent: RMCHardHat
   id: RMCHelmetEVABase
   categories: [ HideSpawnMenu ]
-  name: 压力头盔
-  description: 一个沉重的太空头盔，设计用来与压力服配合使用。
+  name: "pressure helmet"
+  description: "A heavy space helmet, designed to be coupled with a pressure suit."
   abstract: true
   components:
   - type: Sprite
@@ -110,9 +110,9 @@
 - type: entity
   parent: RMCSuitEVABase
   id: RMCSuitEVASGO
-  name: 智能枪兼容压力服
+  name: "smart gun compatable pressure suit"
   suffix: Smart Gun harness
-  description: 一个又重又笨的太空服。不知为何，这套服装似乎配备了智能武器系统的接口。
+  description: "A heavy and bulky space suit. For whatever reason, it seems this suit has the fittings for a smart weapon system."
   abstract: true
   components:
   - type: ClothingBlockBackpack
@@ -123,8 +123,8 @@
   parent: RMCSuitEVABase
   id: RMCSuitEVAUNMC
   # cmu edit start: generic, wearable over any uniform
-  name: "MK.35 压力服"
-  description: "一套厚重笨大的军用级宇航服。"
+  name: "UNMC MK.35 pressure suit"
+  description: "A heavy and bulky military-grade space suit utilized by the United Nations Marine Corps and a few other UN organizations."
   # cmu edit end
   components:
   # cmu edit start: no built-in helmet; the MK.35 pressure helmet is worn separately
@@ -166,8 +166,8 @@
 - type: entity
   parent: RMCSuitEVASGO
   id: RMCSuitEVAUNMCSGO
-  name: UNMC MK.35 ML66A 兼容压力服
-  description: 一套厚重笨重的军用级太空服，由联合国海军陆战队和其他一些联合国组织使用。看起来这套服装有必要的接口，可以兼容 ML66A 智能枪。
+  name: "UNMC MK.35 ML66A compatable pressure suit"
+  description: "A heavy and bulky military-grade space suit utilized by the United Nations Marine Corps and a few other UN organizations. Seems this suit has the required fittings to be compatable with an ML66A Smart Gun."
   components:
   - type: ContainerContainer
     containers:
@@ -186,8 +186,8 @@
   id: RMCHelmetEVAUNMC
   # cmu edit: worn on its own now, so it can be spawned (was HideSpawnMenu)
   # cmu edit start: generic, wearable over any uniform
-  name: "MK.35 压力头盔"
-  description: "一顶厚重的太空头盔，设计用于搭配 MK.35 压力服。"
+  name: "UNMC MK.35 pressure helmet"
+  description: "A heavy space helmet, designed to be coupled with the MK.35 pressure suit utilized by the United Nations Marine Corps and a few other UN organizations."
   # cmu edit end
   components:
   - type: Sprite
@@ -202,8 +202,8 @@
 - type: entity
   parent: RMCSuitEVABase
   id: RMCSuitEVASPP
-  name: SPP Type 2 压力服
-  description: 一款由社会主义进步人民和其他一些SPP组织使用的沉重笨重的军用太空服。
+  name: "SPP Type 2 pressure suit"
+  description: "A heavy and bulky military-grade space suit utilized by the Socialist Progressive People and a few other SPP organizations."
   components:
   - type: ContainerContainer
     containers:
@@ -229,8 +229,8 @@
   parent: RMCHelmetEVABase
   id: RMCHelmetEVASPP
   categories: [ HideSpawnMenu ]
-  name: SPP Type 2 压力头盔
-  description: 一个沉重的太空头盔，设计用于与社会主义进步人民及其他一些SPP组织使用的2型压力服配合。
+  name: "SPP Type 2 pressure helmet"
+  description: "A heavy space helmet, designed to be coupled with the Type 2 pressure suit utilized by the Socialist Progressive People and a few other SPP organizations."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/EVA/spp.rsi
@@ -248,7 +248,7 @@
 - type: entity
   parent: RMCSuitEVABase
   id: RMCSuitEVACivilian
-  name: 白色压力服
+  name: "white pressure suit"
   components:
   - type: ContainerContainer
     containers:
@@ -271,7 +271,7 @@
   parent: RMCHelmetEVABase
   id: RMCHelmetEVACivilian
   categories: [ HideSpawnMenu ]
-  name: 白色压力头盔
+  name: "white pressure helmet"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/EVA/white.rsi # TODO

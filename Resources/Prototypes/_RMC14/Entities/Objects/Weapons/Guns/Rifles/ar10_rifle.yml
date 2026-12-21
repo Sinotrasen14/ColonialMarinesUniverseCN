@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
-  name: AR10突击步枪
+  name: "AR10 assault rifle"
   id: WeaponRifleAR10
-  description: 更广泛使用的M16步枪的早期版本。被认为是20世纪步枪之父。这样一把枪最终出现在这里，本身就是个谜。它采用7.62×51毫米口径。
+  description: "An earlier version of the more widespread M16 rifle. Considered to be the father of the 20th century rifle. How one of these ended up here is a mystery of its own. It is chambered in 7.62x51mm."
   suffix: Filled
   components:
   - type: Sprite
@@ -113,8 +113,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleAR10
-  name: "AR10弹匣（7.62×51毫米）"
-  description: AR10步枪的20发弹匣。
+  name: "AR10 Magazine (7.62x51mm)"
+  description: "A 20-round magazine for the AR10 rifle."
   components:
   - type: Tag
     tags:
@@ -139,8 +139,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleAR10
-  name: 弹药（7.62x51mm）
-  description: 用于AR10步枪的7.62x51mm弹药。
+  name: "cartridge (7.62x51mm)"
+  description: "A 7.62x51mm cartridge for the AR10 rifle."
   components:
   - type: Tag
     tags:

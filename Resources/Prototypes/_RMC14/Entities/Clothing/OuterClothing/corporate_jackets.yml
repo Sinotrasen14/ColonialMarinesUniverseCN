@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCJacketCorporateBlack
-  name: 黑色西装外套
-  description: 一件黑色西装外套。
+  name: "black suit jacket"
+  description: "A black suit jacket."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -12,8 +12,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCJacketCorporateBlue
-  name: 蓝色西装外套
-  description: 一件蓝色西装外套。
+  name: "blue suit jacket"
+  description: "A blue suit jacket."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -23,8 +23,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCJacketCorporateBrown
-  name: 棕色西装外套
-  description: 一件棕色西装外套。
+  name: "brown suit jacket"
+  description: "A brown suit jacket."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -34,8 +34,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCJacketCorporateFormal
-  name: 正式西装外套
-  description: 一件正式西装外套。
+  name: "formal suit jacket"
+  description: "A formal suit jacket."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -45,8 +45,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCJacketCorporateKhaki
-  name: 卡其色夹克
-  description: 一件卡其色西装外套。
+  name: "khaki jacket"
+  description: "A khaki suit jacket."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -56,8 +56,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCWeYaBrownVest
-  name: WeYa棕色马甲
-  description: 一件棕色羽绒马甲。
+  name: "WeYa brown vest"
+  description: "A brown puffer vest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/weya_brown_vest.rsi
@@ -66,8 +66,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCWeYaBlueVest
-  name: WeYa蓝色马甲
-  description: 一件蓝色羽绒马甲。
+  name: "WeYa blue vest"
+  description: "A blue puffer vest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/weya_blue_vest.rsi
@@ -76,8 +76,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCWeYaRedVest
-  name: WeYa红色马甲
-  description: 一件红色羽绒马甲。
+  name: "WeYa red vest"
+  description: "A red puffer vest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/weya_red_vest.rsi
@@ -86,8 +86,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCWeYaWhiteVest
-  name: WeYa白色马甲
-  description: 一件白色羽绒马甲。
+  name: "WeYa white vest"
+  description: "A white puffer vest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/weya_white_vest.rsi
@@ -96,8 +96,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCVestTan
-  name: 棕褐色马甲
-  description: 一件休闲的棕褐色马甲。
+  name: "tan vest"
+  description: "A casual tan vest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/tan_vest.rsi
@@ -106,8 +106,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCVestGrey
-  name: 灰色背心
-  description: 一件休闲的灰色背心。
+  name: "grey vest"
+  description: "A casual grey vest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/grey_vest.rsi
@@ -116,8 +116,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCWeYaFurCoat
-  name: WeYa 毛皮大衣
-  description: 一件老旧、无标识的毛皮大衣，曾配发给驻守恶劣气候地区的企业联络员。它显然几经转手——面料磨损，带有一种独特的气味，任何厂商标签也早已褪色。上面仍留有一个模糊的企业徽记，缝在一张发黄的标签上方，标签上只写着：“仅限干洗。”
+  name: "WeYa fur coat"
+  description: "An old, unmarked fur coat once issued to corporate liaisons stationed in harsh climates. It has clearly changed hands many times — the fabric is worn, it carries a distinct smell, and any manufacturer tags have long since faded. A faint corporate insignia remains, stitched above a yellowing label that simply reads: \"Dry clean only.\""
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -127,8 +127,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCVestBrown
-  name: 棕色背心
-  description: 一件休闲的棕色背心。
+  name: "brown vest"
+  description: "A casual brown vest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/brown_vest.rsi
@@ -137,8 +137,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCCorporateLogisticsJacket
-  name: 企业物流夹克
-  description: 一件带有棕色点缀的白色夹克。WEYA物流经理的热门之选。
+  name: "corporate logistics jacket"
+  description: "A white jacket with brown accents. A popular choice among WEYA Logistic Managers."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -148,8 +148,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCCorporateDutyJacket
-  name: 企业执勤夹克
-  description: 一件棕色外套，专为抵御边疆、轨道空间站、飞船和殖民地等各种环境的严酷条件而打造。出乎意料地舒适保暖。
+  name: "corporate duty jacket"
+  description: "A brown coat, built to withstand the conditions of the frontier, to orbital space stations, ships, and colonies. Surprisingly comfortable and warm."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -159,8 +159,8 @@
 - type: entity
   parent: RMCJacketWindbreaker
   id: RMCFancySuitJacketBlack
-  name: 黑色华丽西装外套
-  description: 一件时髦的西装外套。
+  name: "black fancy suit jacket"
+  description: "A snappy dress jacket."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/black_fancy.rsi
@@ -169,7 +169,7 @@
 - type: entity
   parent: RMCFancySuitJacketBlack
   id: RMCFancySuitJacketBlue
-  name: 蓝色华丽西装外套
+  name: "blue fancy suit jacket"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/blue_fancy.rsi
@@ -178,7 +178,7 @@
 - type: entity
   parent: RMCFancySuitJacketBlack
   id: RMCFancySuitJacketPurp
-  name: 紫色华丽西装外套
+  name: "purple fancy suit jacket"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/purp_fancy.rsi
@@ -187,7 +187,7 @@
 - type: entity
   parent: RMCFancySuitJacketBlack
   id: RMCFancySuitJacketRed
-  name: 红色华丽西装外套
+  name: "red fancy suit jacket"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/red_fancy.rsi
@@ -196,7 +196,7 @@
 - type: entity
   parent: RMCFancySuitJacketBlack
   id: RMCFancySuitJacketBrown
-  name: 棕色华丽西装外套
+  name: "brown fancy suit jacket"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/brown_fancy.rsi
@@ -205,7 +205,7 @@
 - type: entity
   parent: RMCFancySuitJacketBlack
   id: RMCFancySuitJacketLightBrown
-  name: 浅棕色花式西装外套
+  name: "light-brown fancy suit jacket"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Corporate/lightbrown_fancy.rsi
@@ -214,8 +214,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCJacketCorporateManager
-  name: 经理夹克
-  description: 一件属于某位非常重要人物的夹克。它由绝缘材料制成，能对所有形式的伤害提供轻微防护。
+  name: "manager's jacket"
+  description: "A jacket that belongs to someone very important. It is made of insulating material and offers minor protection from all forms of damage."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -228,8 +228,8 @@
 - type: entity
   parent: RMCJacketWindbreaker
   id: RMCJacketWindbreakerWEYA
-  name: 维兰德-汤谷防风夹克
-  description: 一件企业风衣，在企业活动和会议上分发给重要高管。一件好到需要两个标志的夹克！
+  name: "Weyland-Yutani windbreaker"
+  description: "A corporate windbreaker, distributed to important executives at corporate events and conferences. A jacket so good it needs two logos!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Coats/Windbreakers/weya_windbreaker.rsi

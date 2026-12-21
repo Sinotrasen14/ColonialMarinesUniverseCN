@@ -2,8 +2,8 @@
   abstract: true
   parent: [CMBaseWeaponGun, BaseItem, RMCBaseAttachableHolder]
   id: RMCSmartGunNoCamo
-  name: M56B智能枪
-  description: 智能枪系统中的实际枪械。本质上是一挺重型、可移动的机枪。
+  name: "M56B smart gun"
+  description: "The actual firearm in the Smart Gun System. Essentially a heavy, mobile machinegun."
   components:
   # cmu edit start: built-in ammo counter
   - type: CMUAmmoCounter
@@ -192,8 +192,8 @@
 - type: entity
   parent: RMCSmartGun
   id: RMCSmartGunPMC
-  name: M56T 智能枪
-  description: 四件套 M56T 智能枪系统中的实际枪械。如果你持有它，就能让任何挡路的人尝到严重的苦头。你可以使用特殊动作来切换开火限制。
+  name: "M56T smart gun"
+  description: "The actual firearm in the 4-piece M56T Smartgun System. If you have this, you're about to bring some serious pain to anyone in your way. You may toggle firing restrictions by using a special action."
   components:
   - type: GunAimAssist
     active: true
@@ -249,8 +249,8 @@
 - type: entity
   parent: RMCSmartGunPMC
   id: RMCSmartGunWhiteOut
-  name: "ML79A“破坏者”智能枪"
-  description: 四件套 ML79A 智能枪系统中的实际枪械，经过改装以提高威力。如果你拥有它，就能给任何挡路的人带来重创。你可以使用特殊动作切换射击限制。
+  name: "ML79A 'Breaker' smart gun"
+  description: "The actual firearm in the 4-piece ML79A Smartgun System, modified for extra power. If you have this, you're about to bring some serious pain to anyone in your way. You may toggle firing restrictions by using a special action."
   suffix: Whiteout
   components:
   - type: RMCSelectiveFire
@@ -286,8 +286,8 @@
 - type: entity
   parent: RMCSmartGunNoCamo
   id: RMCSmartGunCO
-  name: M56C‘骑士’智能枪
-  description: 智能枪系统中的实际枪械。仅限缺货订购。除了更坚固的武器外壳、身份识别锁定系统和炫酷涂装外，该枪的性能与标准配发的 M56B 完全相同。
+  name: "M56C 'cavalier' smart gun"
+  description: "The actual firearm in the Smart Gun System. Back order only. Besides a more robust weapons casing, an ID lock system and a fancy paintjob, the gun's performance is identical to the standard-issue M56B."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/SmartGuns/CO.rsi
@@ -324,8 +324,8 @@
 - type: entity
   parent: RMCSmartGun
   id: RMCSmartGunCLF
-  name: M56B“自由”智能枪
-  description: 四件式M56B智能枪系统中的实际枪械。本质上是一挺重型、机动式机枪。这一把的制造印记上刻有CLF标志。
+  name: "M56B 'freedom' smart gun"
+  description: "The actual firearm in the 4-piece M56B Smartgun System. Essentially a heavy, mobile machinegun. This one has the CLF logo carved over the manufacturing stamp."
   components:
   - type: GunRequireEquipped
     whitelist: {}
@@ -333,8 +333,8 @@
 - type: entity
   parent: RMCSmartGunNoCamo
   id: RMCSmartGunRoyal
-  name: L56 智能枪
-  description: 两件式L56智能枪系统中的实际枪械。这种智能枪被三世界帝国的帝国太空武装部队和皇家海军陆战队突击队部队使用。你可以通过使用特殊行动来切换开火限制。
+  name: "L56 smart gun"
+  description: "The actual firearm in the 2-piece L56 Smart Gun System. This smartgun is used by Three World Empires Imperial Space Armed Forces and Royal Marine Commando units. You may toggle firing restrictions by using a special action."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/SmartGuns/ml66a_royal.rsi
@@ -368,7 +368,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSmartGun
-  name: "M56 弹鼓（10×30mm）"
+  name: "M56 drum magazine (10x30mm)"
   components:
   - type: Tag
     tags:
@@ -395,7 +395,7 @@
 - type: entity
   parent: RMCMagazineSmartGun
   id: RMCMagazineSmartGunirradiated
-  name: "M56弹鼓 辐射型（10×30毫米）"
+  name: "M56 drum magazine irradiated (10x30mm)"
   components:
   - type: BallisticAmmoProvider
     whitelist:
@@ -408,7 +408,7 @@
 - type: entity
   parent: RMCMagazineSmartGun
   id: RMCMagazineSmartGunHT
-  name: "全息瞄准智能枪弹鼓（10×30毫米）"
+  name: "holotargeting smart gun drum (10x30mm)"
   components:
   - type: BallisticAmmoProvider
     whitelist:
@@ -419,7 +419,7 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: CMCartridgeSmartGun10x30mm
-  name: 弹药筒（10×30毫米）
+  name: "cartridge (10x30mm)"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
@@ -436,7 +436,7 @@
 - type: entity
   parent: CMCartridgeSmartGun10x30mm
   id: RMCCartridgeSmartGun10x30mmirradiated
-  name: 辐照弹药（10×30mm）
+  name: "irradiated cartridge (10x30mm)"
   components:
   - type: CartridgeAmmo
     proto: RMCBulletSmartGun10x30mmirradiated
@@ -447,7 +447,7 @@
 - type: entity
   parent: CMCartridgeSmartGun10x30mm
   id: RMCCartridgeSmartGun10x30mmHT
-  name: HT柱（10x30mm）
+  name: "ht cartridge (10x30mm)"
   components:
   - type: CartridgeAmmo
     proto: RMCBulletSmartGun10x30mmHT
@@ -458,7 +458,7 @@
 - type: entity
   parent: CMBulletBase
   id: CMBulletSmartGun10x30mm
-  name: 子弹头（10x30mm）
+  name: "bullet (10x30mm)"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -494,7 +494,7 @@
 - type: entity
   parent: CMBulletSmartGun10x30mm
   id: RMCBulletSmartGun10x30mmirradiated
-  name: 辐照子弹（10×30毫米）
+  name: "irradiated bullet (10x30mm)"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile
@@ -505,7 +505,7 @@
 - type: entity
   parent: CMBulletSmartGun10x30mm
   id: RMCBulletSmartGun10x30mmHT
-  name: HT 子弹（10x30毫米）
+  name: "ht bullet (10x30mm)"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile

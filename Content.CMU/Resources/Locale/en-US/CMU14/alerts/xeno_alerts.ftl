@@ -1,13 +1,13 @@
 # CMU14: localized xeno energy and heat alert text.
-cmu-xeno-energy-alert-name = Energy reserves
-cmu-xeno-energy-alert-desc = Your stored energy. Used by different abilities.
-cmu-xeno-acid-alert-name = Acid reserves
-cmu-xeno-acid-alert-desc = Your stored acid. Used by different abilities. You can only passively generate up to 400.
-cmu-xeno-fury-alert-name = Fury
-cmu-xeno-fury-alert-desc = Your built-up rage. Used by different abilities.
-cmu-xeno-health-alert-name = Transferred health
-cmu-xeno-health-alert-desc = Your total health transferred. If full you'll revive after using sacrifice.
-cmu-xeno-shards-alert-name = Shards
-cmu-xeno-shards-alert-desc = Your built-up shards. Used by different abilities. You gain more armor with more shards.
-cmu-xeno-heat-alert-name = Heat
-cmu-xeno-heat-alert-desc = Your stored heat. Used by Heatshield abilities.
+cmu-xeno-energy-alert-name = 能量储备
+cmu-xeno-energy-alert-desc = 你储存的能量。用于不同的能力。
+cmu-xeno-acid-alert-name = 酸液储备
+cmu-xeno-acid-alert-desc = 你储存的酸液。用于不同的能力。你只能被动生成最多 400。
+cmu-xeno-fury-alert-name = 狂怒
+cmu-xeno-fury-alert-desc = 你积累的怒火。用于不同的能力。
+cmu-xeno-health-alert-name = 转移的生命值
+cmu-xeno-health-alert-desc = 你转移的生命值总量。若已满，使用牺牲后你会复活。
+cmu-xeno-shards-alert-name = 碎片
+cmu-xeno-shards-alert-desc = 你积累的碎片。用于不同的能力。碎片越多，你获得的护甲越多。
+cmu-xeno-heat-alert-name = 热量
+cmu-xeno-heat-alert-desc = 你储存的热量。用于隔热护盾能力。

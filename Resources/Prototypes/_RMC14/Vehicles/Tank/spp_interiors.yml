@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: VehicleSPPTankInteriorBase
-  name: UPP坦克内部装饰件
-  description: UPP坦克的内部装饰件。
+  name: "UPP tank interior piece"
+  description: "A decorative interior piece for an UPP tank."
   placement:
     mode: PlaceFree
   components:
@@ -17,8 +17,8 @@
 - type: entity
   abstract: true
   id: VehicleSPPTankChassisBase
-  name: UPP坦克内部底盘
-  description: UPP坦克内部底盘的一个底盘段。
+  name: "UPP tank interior chassis"
+  description: "A chassis segment for an UPP tank interior."
   placement:
     mode: PlaceFree
   components:
@@ -115,8 +115,8 @@
   abstract: true
   parent: CMClosetBase
   id: VehicleSPPTankLockerBase
-  name: UPP坦克储物柜
-  description: 用于UPP坦克内部的储物柜。
+  name: "UPP tank locker"
+  description: "A storage locker for UPP tank interiors."
   placement:
     mode: PlaceFree
   components:
@@ -143,14 +143,14 @@
 - type: entity
   parent: VehicleSPPTankLockerBase
   id: VehicleSPPTankLocker
-  name: UPP 储罐柜
+  name: "UPP tank locker"
 
 - type: entity
   abstract: true
   parent: CMClosetBase
   id: VehicleSPPTankSmallLockerBase
-  name: UPP坦克小型储物柜
-  description: 用于UPP坦克内部的小型储物柜。
+  name: "UPP tank small locker"
+  description: "A small storage locker for UPP tank interiors."
   placement:
     mode: PlaceFree
   components:
@@ -177,14 +177,14 @@
 - type: entity
   parent: VehicleSPPTankSmallLockerBase
   id: VehicleSPPTankSmallLocker
-  name: UPP储罐小型储物柜
+  name: "UPP tank small locker"
 
 - type: entity
   abstract: true
   parent: CMClosetBase
   id: VehicleSPPTankSmallLockerAltBase
-  name: UPP坦克小型储物柜（备选）
-  description: UPP坦克内部备选的小型储物柜。
+  name: "UPP tank small locker (alt)"
+  description: "An alternate small storage locker for UPP tank interiors."
   placement:
     mode: PlaceFree
   components:
@@ -211,14 +211,14 @@
 - type: entity
   parent: VehicleSPPTankSmallLockerAltBase
   id: VehicleSPPTankSmallLockerAlt
-  name: UPP 坦克小型储物柜（备用）
+  name: "UPP tank small locker (alt)"
 
 - type: entity
   abstract: true
   parent: CMClosetBase
   id: VehicleSPPTankAmmoStorageBase
-  name: UPP坦克弹药储存
-  description: UPP坦克内部的弹药储存。
+  name: "UPP tank ammunition storage"
+  description: "Ammunition storage for UPP tank interiors."
   placement:
     mode: PlaceFree
   components:
@@ -245,13 +245,13 @@
 - type: entity
   parent: VehicleSPPTankAmmoStorageBase
   id: VehicleSPPTankAmmoStorage
-  name: UPP坦克弹药储存
+  name: "UPP tank ammunition storage"
 
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleSPPTankAmmoLoader
-  name: UPP坦克弹药装填器
-  description: 用于UPP坦克挂载点弹药的装填器。
+  name: "UPP tank ammo loader"
+  description: "A loader for UPP tank hardpoint ammunition."
   components:
   - type: Sprite
     drawdepth: BelowMobs

@@ -1,6 +1,6 @@
 - type: entity
-  name: 高爆手雷 | explosive grenade
-  description: 制造小型但毁灭性爆炸的手雷。 | Grenade that creates a small but devastating explosion.
+  name: "explosive grenade"
+  description: "Grenade that creates a small but devastating explosion."
   parent: [VolatileGrenadeBase, TimerGrenadeBase, BaseSyndicateContraband]
   id: ExGrenade
   components:
@@ -22,7 +22,7 @@
     beepInterval: 2 # 2 beeps total (at 0 and 2)
 
 - type: entity
-  name: 闪光弹 | flashbang
+  name: "flashbang"
   description: Eeeeeeeeeeeeeeeeeeeeee.
   parent: [FragileGrenadeBase, TimerGrenadeBase, BaseSecurityContraband]
   id: GrenadeFlashBang
@@ -77,8 +77,8 @@
 # Tuned to be a general bomb that deals equipment damage without explicitly gibbing, however it will still gladly instakill anyone that mishandles it.
 # One of the few syndie bombs that should punch holes in space.
 - type: entity
-  name: 辛迪加迷你炸弹 | syndicate minibomb
-  description: 辛迪加制造的爆炸物，用于制造破坏并引发混乱。 | A syndicate-manufactured explosive used to stow destruction and cause chaos.
+  name: "syndicate minibomb"
+  description: "A syndicate-manufactured explosive used to stow destruction and cause chaos."
   parent: [VolatileGrenadeBase, TimerGrenadeBase, BaseSyndicateContraband]
   id: SyndieMiniBomb
   components:
@@ -106,8 +106,8 @@
     price: 2000
 
 - type: entity
-  name: 自毁 | self destruct
-  description: 按你自己的方式退场！ | Go out on your own terms!
+  name: "self destruct"
+  description: "Go out on your own terms!"
   parent: TimerGrenadeBase
   id: SelfDestructSeq
   categories: [HideSpawnMenu]
@@ -155,8 +155,8 @@
 - type: entity
   parent: [FragileGrenadeBase, TimerGrenadeBase, BaseSyndicateContraband]
   id: SingularityGrenade
-  name: 奇点手雷 | singularity grenade
-  description: 模拟奇点力量的榴弹，将物体拉成一堆。 | Grenade that simulates the power of a singularity, pulling things in a heap.
+  name: "singularity grenade"
+  description: "Grenade that simulates the power of a singularity, pulling things in a heap."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Grenades/singularitygrenade.rsi
@@ -225,8 +225,8 @@
     price: 1000
 
 - type: entity
-  name: 白洞手雷 | whitehole grenade
-  description: 能在一段时间内排斥周围一切的手雷。 | Grenade that repulses everything around for some time.
+  name: "whitehole grenade"
+  description: "Grenade that repulses everything around for some time."
   parent: SingularityGrenade
   id: WhiteholeGrenade
   components:
@@ -286,8 +286,8 @@
 
 - type: entity
   parent: [VolatileGrenadeBase, TimerGrenadeBase]
-  name: 核选项 | the nuclear option
-  description: 请不要扔掉它，想想孩子们。 | Please don't throw it, think of the children.
+  name: "the nuclear option"
+  description: "Please don't throw it, think of the children."
   id: NuclearGrenade
   components:
   - type: Sprite
@@ -310,8 +310,8 @@
 - type: entity
   parent: [BaseItem, BaseItemDestructible]
   id: ModularGrenade
-  name: 模块化手榴弹 | modular grenade
-  description: 一个手榴弹外壳。需要安装引信和装药。 | A grenade casing. Requires a trigger and a payload.
+  name: "modular grenade"
+  description: "A grenade casing. Requires a trigger and a payload."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Grenades/modular.rsi
@@ -351,8 +351,8 @@
     price: 75
 
 - type: entity
-  name: 电磁脉冲手雷 | EMP grenade
-  description: 一种旨在对电子系统造成严重破坏的手雷。 | A grenade designed to wreak havoc on electronic systems.
+  name: "EMP grenade"
+  description: "A grenade designed to wreak havoc on electronic systems."
   parent: [ImpactGrenadeBase, BaseSyndicateContraband]
   id: EmpGrenade
   components:
@@ -370,8 +370,8 @@
     price: 666 # 2000 for 3, I love fractions
 
 - type: entity
-  name: 神圣手榴弹 | holy hand grenade
-  description: 主啊，请赐福于这枚手榴弹，让你以慈悲之心，用它把敌人炸成碎片。 | O Lord, bless this thy hand grenade, that with it thou mayst blow thine enemies to tiny bits, in thy mercy.
+  name: "holy hand grenade"
+  description: "O Lord, bless this thy hand grenade, that with it thou mayst blow thine enemies to tiny bits, in thy mercy."
   parent: [TimerGrenadeBase, BaseSyndicateContraband]
   id: HolyHandGrenade
   components:
@@ -401,8 +401,8 @@
 # Non-explosive "dummy" grenades to use as a distraction.
 
 - type: entity
-  name: 诡雷 | trick grenade
-  description: 所有手雷的乐趣，没有爆炸的危险。 | All the grenade without any of the boom.
+  name: "trick grenade"
+  description: "All the grenade without any of the boom."
   parent: TimerGrenadeBase
   id: GrenadeDummy
   components:
@@ -428,8 +428,8 @@
       path: /Audio/Effects/countdown.ogg
 
 - type: entity
-  name: 辛迪加诡雷 | syndicate trickybomb
-  description: 辛迪加制造的炸药，用来制造绝佳的干扰。 | A syndicate-manufactured explosive used to make an excellent distraction.
+  name: "syndicate trickybomb"
+  description: "A syndicate-manufactured explosive used to make an excellent distraction."
   parent: [GrenadeDummy, BaseSyndicateContraband]
   id: SyndieTrickyBomb
   components:

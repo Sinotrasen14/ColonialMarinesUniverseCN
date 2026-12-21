@@ -1,9 +1,9 @@
 - type: entity
   parent: BaseMachinePowered
   id: RMCMedilathe
-  name: 医疗车床
+  name: "medilathe"
   suffix: Right Output
-  description: 一种专为打印医疗物品而设计的专用自动车床。
+  description: "A specialized autolathe made for printing medical items."
   components:
   - type: ApcPowerReceiver
     powerLoad: 0

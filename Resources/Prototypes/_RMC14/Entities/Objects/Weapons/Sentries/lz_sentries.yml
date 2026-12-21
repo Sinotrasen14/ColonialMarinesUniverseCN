@@ -2,7 +2,7 @@
   parent: BaseStructure
   abstract: true
   id: RMCBaseTurret
-  name: 炮塔
+  name: "turret"
   components:
   - type: Clickable
   - type: InteractionOutline
@@ -64,9 +64,9 @@
   parent: RMCBaseTurret
   id: RMCTurretGaussSpaceborne
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 577太空高斯炮塔
+  name: "577 spaceborne gauss turret"
   # cmu edit end
-  description: 一座全自动防御炮塔，具备中程瞄准能力。装备有一门经过改装的 M32-S 自动炮和内置弹链供弹。
+  description: "A fully-automated defence turret with mid-range targeting capabilities. Armed with a modified M32-S Autocannon and an internal belt feed."
   components:
   - type: CMUFobLegacyDefense # CMU14: replace only on validated, enabled FOB pilot maps.
   - type: UserIFF

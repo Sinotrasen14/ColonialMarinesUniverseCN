@@ -1,54 +1,54 @@
 ## Weyland-Yutani corporate structure
 
-cmu-job-supervisors-corporate-management = The Corporate Liaison and corporate management
-cmu-job-supervisors-corporate-division-manager = The Division Manager
-cmu-job-supervisors-corporate-chief-executive = The Chief Executive
-cmu-job-supervisors-corporate-directorate = The Weyland-Yutani Directorate
-cmu-job-supervisors-corporate-legal = The Legal Supervisor
-cmu-job-supervisors-lead-researcher = The Lead Researcher
+cmu-job-supervisors-corporate-management = 企业联络官与企业管理层
+cmu-job-supervisors-corporate-division-manager = 部门经理
+cmu-job-supervisors-corporate-chief-executive = 首席执行官
+cmu-job-supervisors-corporate-directorate = Weyland-Yutani 董事会
+cmu-job-supervisors-corporate-legal = 法务主管
+cmu-job-supervisors-lead-researcher = 首席研究员
 
-cmu-job-name-corporate-executive = Corporate Executive
-cmu-job-description-corporate-executive = Do the company's paperwork. File reports, process requests and work your way up the corporate ladder.
-cmu-job-prefix-corporate-executive = Corp. Exec.
+cmu-job-name-corporate-executive = 企业行政人员
+cmu-job-description-corporate-executive = 处理公司的文书工作。提交报告、处理申请，并在企业阶梯上步步高升。
+cmu-job-prefix-corporate-executive = 企业行政
 
-cmu-job-name-corporate-division-manager = Division Manager
-cmu-job-description-corporate-division-manager = Run the company's site on the colony. You claim the division the site works for, and you answer to the sector's Chief Executive.
-cmu-job-prefix-corporate-division-manager = Div. Mng.
+cmu-job-name-corporate-division-manager = 部门经理
+cmu-job-description-corporate-division-manager = 管理公司在殖民地的事务。你负责该站点所属的部门，并向该辖区的首席执行官汇报。
+cmu-job-prefix-corporate-division-manager = 部门经理
 
-cmu-job-name-corporate-chief-executive = Chief Executive
-cmu-job-description-corporate-chief-executive = Oversee every company site in the sector. The Division Manager runs this one day to day; you answer to the Directorate.
-cmu-job-prefix-corporate-chief-executive = Chief Exec.
+cmu-job-name-corporate-chief-executive = 首席执行官
+cmu-job-description-corporate-chief-executive = 监督该辖区内所有公司站点。部门经理负责此处的日常运营；你向董事会汇报。
+cmu-job-prefix-corporate-chief-executive = 首席执行官
 
-cmu-job-name-corporate-legal-specialist = Legal Specialist
-cmu-job-description-corporate-legal-specialist = Protect the company from liability. Draft contracts, review agreements and keep corporate staff within the law.
-cmu-job-prefix-corporate-legal-specialist = L. Spc.
+cmu-job-name-corporate-legal-specialist = 法务专员
+cmu-job-description-corporate-legal-specialist = 保护公司免受法律责任。起草合同、审查协议，并确保企业员工遵守法律。
+cmu-job-prefix-corporate-legal-specialist = 法务专员
 
-cmu-job-name-corporate-legal-supervisor = Legal Supervisor
-cmu-job-description-corporate-legal-supervisor = Lead corporate legal. Sign off on contracts and advise management on the company's legal standing.
-cmu-job-prefix-corporate-legal-supervisor = L. Spvsr.
+cmu-job-name-corporate-legal-supervisor = 法务主管
+cmu-job-description-corporate-legal-supervisor = 领导企业法务部门。签署合同，并就公司的法律状况向管理层提供建议。
+cmu-job-prefix-corporate-legal-supervisor = 法务主管
 
-cmu-job-name-corporate-lead-researcher = Lead Researcher
-cmu-job-description-corporate-lead-researcher = Head the corporate science team. Direct research and report findings to corporate management.
-cmu-job-prefix-corporate-lead-researcher = Lead Res.
+cmu-job-name-corporate-lead-researcher = 首席研究员
+cmu-job-description-corporate-lead-researcher = 领导企业科研团队。指导研究并向企业管理层汇报发现。
+cmu-job-prefix-corporate-lead-researcher = 首席研究
 
 ## Corporate security
 
-cmu-job-supervisors-corporate-security-sergeant = The Corporate Security Sergeant
-cmu-job-supervisors-corporate-ppc = The Personal Protection Coordinator
+cmu-job-supervisors-corporate-security-sergeant = 企业安保中士
+cmu-job-supervisors-corporate-ppc = 个人保护协调员
 
-cmu-job-name-corporate-security-sergeant = Corporate Security Sergeant
-cmu-job-description-corporate-security-sergeant = Lead corporate security. Assign your officers, protect company assets and answer to corporate management.
-cmu-job-prefix-corporate-security-sergeant = CSSgt.
+cmu-job-name-corporate-security-sergeant = 企业安保中士
+cmu-job-description-corporate-security-sergeant = 领导企业安保。分配你的警员、保护公司资产，并向企业管理层汇报。
+cmu-job-prefix-corporate-security-sergeant = 安保中士
 
-cmu-job-name-personal-protection = Personal Protection Officer
-cmu-job-description-personal-protection = Keep the Chief Executive alive. Stay close, stay sharp and stay out of the way until you're needed.
-cmu-job-prefix-personal-protection = PPO.
+cmu-job-name-personal-protection = 个人保护官
+cmu-job-description-personal-protection = 确保首席执行官活着。保持靠近、保持警觉，并在需要你之前不要碍事。
+cmu-job-prefix-personal-protection = 个保官
 
-cmu-job-name-personal-protection-coordinator = Personal Protection Coordinator
-cmu-job-description-personal-protection-coordinator = Lead the Chief Executive's protection detail. Plan routes, assign officers and decide when to pull your principal out.
-cmu-job-prefix-personal-protection-coordinator = PPC.
+cmu-job-name-personal-protection-coordinator = 个人保护协调员
+cmu-job-description-personal-protection-coordinator = 领导首席执行官的保护小组。规划路线、分配警员，并决定何时撤离你的保护对象。
+cmu-job-prefix-personal-protection-coordinator = 个保协调
 
 ## WY access tiers
-cmu-access-wy-security = WY Security
-cmu-access-wy-research = WY Research
-cmu-access-wy-armory = WY Armory
+cmu-access-wy-security = WY 安保
+cmu-access-wy-research = WY 科研
+cmu-access-wy-armory = WY 军械库

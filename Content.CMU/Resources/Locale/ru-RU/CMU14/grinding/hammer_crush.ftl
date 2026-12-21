@@ -1,1 +1,1 @@
-rumc-hammer-crush = Вы разбиваете «{ $ore }» молотком в порошок.
+rumc-hammer-crush = 您用锤子把“{ $ore }”砸成粉末。

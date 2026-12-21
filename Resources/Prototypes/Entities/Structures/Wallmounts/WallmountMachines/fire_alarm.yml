@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseWallmountMachine, StructureHealthMachineFlimsy]
   id: FireAlarm
-  name: 火警 | fire alarm
-  description: 火警。真够劲！ | A fire alarm. Spicy!
+  name: "fire alarm"
+  description: "A fire alarm. Spicy!"
   components:
   - type: LightningTarget
     priority: 0
@@ -107,8 +107,8 @@
 - type: entity
   parent: [BaseWallmountMetallic, StructureHealthMachineFlimsy]
   id: FireAlarmAssembly
-  name: 火灾报警装置 | fire alarm assembly
-  description: 火灾报警装置。非常轻微。 | A fire alarm assembly. Very mild.
+  name: "fire alarm assembly"
+  description: "A fire alarm assembly. Very mild."
   components:
   - type: Sprite
     sprite: Structures/Wallmounts/fire-alarm.rsi

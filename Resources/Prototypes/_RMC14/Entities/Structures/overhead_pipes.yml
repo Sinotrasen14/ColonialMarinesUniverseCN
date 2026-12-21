@@ -1,6 +1,6 @@
 - type: entity
   id: CMOverheadPipe
-  name: 架空管段
+  name: "overhead pipe segment"
   placement:
     mode: SnapgridCenter
     snap:
@@ -47,8 +47,8 @@
 - type: entity
   parent: CMOverheadPipe
   id: RMCOverheadFuelLine1
-  name: 高密度燃料管线
-  description: 很可能极其易燃。
+  name: "dense fuel line"
+  description: "Likely to be incredibly flammable."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/overhead_fuel.rsi

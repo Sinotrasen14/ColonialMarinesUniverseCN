@@ -1,7 +1,7 @@
 ﻿- type: entity
   parent: RMCCrateBase
   id: AU14CrateFOBTentCrate
-  name: forward operating base tent crate
+  name: "forward operating base tent crate"
   components:
   - type: StorageFill
     contents:
@@ -18,7 +18,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateMotionDetectors
-  name: motion detectors crate (x2 motion detector, x2 pocket motion detector)
+  name: "motion detectors crate (x2 motion detector, x2 pocket motion detector)"
   components:
   - type: StorageFill
     contents:
@@ -28,7 +28,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateTacticalMonocular
-  name: tactical monocular crate (x5 tactical monocular)
+  name: "tactical monocular crate (x5 tactical monocular)"
   components:
   - type: StorageFill
     contents:
@@ -38,7 +38,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateTacticalMonocularDesignator
-  name: tactical monocular designator crate (x4 tactical monocular designator)
+  name: "tactical monocular designator crate (x4 tactical monocular designator)"
   components:
   - type: StorageFill
     contents:
@@ -48,8 +48,8 @@
 - type: entity
   parent: RMCSecureCaseMedicalBig #Medical Vendor Crate
   id: AU14CrateMedicalVendor
-  name: We-Yu-Med Vendor crate
-  description: A crate containing one We-Yu-Med vendor.
+  name: "We-Yu-Med Vendor crate"
+  description: "A crate containing one We-Yu-Med vendor."
   components:
   - type: SpawnOnTerminate
     spawn: AU14GeneralMedicalVendorMovable
@@ -57,8 +57,8 @@
 - type: entity
   parent: RMCSecureCaseMedicalBig
   id: CMUCrateResearchTerminal
-  name: Weyland-Yutani research data terminal crate
-  description: A crate containing a computer linked to Weyland-Yutani's research servers.
+  name: "Weyland-Yutani research data terminal crate"
+  description: "A crate containing a computer linked to Weyland-Yutani's research servers."
   components:
   - type: SpawnOnTerminate
     spawn: CMUResearchDataTerminalCorporate
@@ -67,8 +67,8 @@
   parent: RMCSecureCaseMedicalBig
   id: CMUCrateXRF
   suffix: Corporate
-  name: x-ray fluorescence spectrometer crate
-  description: A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE.
+  name: "x-ray fluorescence spectrometer crate"
+  description: "A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE."
   components:
   - type: SpawnOnTerminate
     spawn: CMUXRFScanner
@@ -76,8 +76,8 @@
 - type: entity
   parent: RMCSecureCaseMedicalBig
   id: CMUCrateXRFGovfor
-  name: x-ray fluorescence spectrometer crate
-  description: A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE.
+  name: "x-ray fluorescence spectrometer crate"
+  description: "A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE."
   suffix: GOVFOR
   components:
   - type: SpawnOnTerminate
@@ -86,8 +86,8 @@
 - type: entity
   parent: RMCSecureCaseMedicalBig
   id: CMUCrateXRFOpfor
-  name: x-ray fluorescence spectrometer crate
-  description: A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE.
+  name: "x-ray fluorescence spectrometer crate"
+  description: "A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE."
   suffix: OPFOR
   components:
   - type: SpawnOnTerminate
@@ -96,8 +96,8 @@
 - type: entity
   parent: RMCSecureCaseMedicalBig
   id: CMUCrateXRFColony
-  name: x-ray fluorescence spectrometer crate
-  description: A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE.
+  name: "x-ray fluorescence spectrometer crate"
+  description: "A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE."
   suffix: Colony
   components:
   - type: SpawnOnTerminate
@@ -106,8 +106,8 @@
 - type: entity
   parent: RMCSecureCaseMedicalBig
   id: CMUCrateXRFNobody
-  name: x-ray fluorescence spectrometer crate
-  description: A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE.
+  name: "x-ray fluorescence spectrometer crate"
+  description: "A crate containing an X-Ray Fluorescence spectrometer machine. WARNING! CONTENTS ARE RADIOACTIVE."
   components:
   - type: SpawnOnTerminate
     spawn: CMUXRFScannerNobody
@@ -115,8 +115,8 @@
 - type: entity
   parent: RMCSecureCaseMedicalBig
   id: CMUCrateSim
-  name: synthesis simulator crate
-  description: A crate containing a specialized chemical synthesis machine linked to Weyland-Yutani's research servers.
+  name: "synthesis simulator crate"
+  description: "A crate containing a specialized chemical synthesis machine linked to Weyland-Yutani's research servers."
   components:
   - type: SpawnOnTerminate
     spawn: CMUChemSimulator
@@ -131,8 +131,8 @@
 - type: entity
   parent: RMCSecureCaseMedicalBig #Medical Vendor Crate
   id: AU14CrateMedicalBloodVendor
-  name: WeYu blood dispenser crate
-  description: A crate containing one We-Yu-Med vendor.
+  name: "WeYu blood dispenser crate"
+  description: "A crate containing one We-Yu-Med vendor."
   components:
   - type: SpawnOnTerminate
     spawn: AU14VendorBlood
@@ -140,8 +140,8 @@
 - type: entity
   parent: RMCCrateSecurePhoron
   id: CMUCratePreciousMetals #you shouldn't eat these, it will get you killed
-  name: precious metals crate
-  description: A crate containing gold, silver, and uranium
+  name: "precious metals crate"
+  description: "A crate containing gold, silver, and uranium"
   components:
   #TODO: stacks
   - type: StorageFill
@@ -158,8 +158,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateLabGlassware
-  name: laboratory glassware crate
-  description: A crate containing laboratory glassware.
+  name: "laboratory glassware crate"
+  description: "A crate containing laboratory glassware."
   components:
   - type: StorageFill
     contents:
@@ -179,8 +179,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateChemistryHotplate
-  name: chemistry hotplate crate
-  description: A crate containing a flatpacked chemistry hotplate for heating solutions.
+  name: 化学加热板箱
+  description: 一个装有用于加热溶液的平板包装化学加热板的箱子。
   components:
   - type: StorageFill
     contents:
@@ -190,8 +190,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateChemistryChiller
-  name: chemistry chiller crate
-  description: A crate containing a flatpacked chemistry chiller for cooling solutions.
+  name: 化学冷却器箱
+  description: 一个装有用于冷却溶液的平板包装化学冷却器的箱子。
   components:
   - type: StorageFill
     contents:
@@ -201,8 +201,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateChemGlasses
-  name: reagent scanner HUD goggles crate
-  description: A crate containing a pair of reagent scanner HUD goggles.
+  name: "reagent scanner HUD goggles crate"
+  description: "A crate containing a pair of reagent scanner HUD goggles."
   components:
   - type: StorageFill
     contents:
@@ -212,8 +212,8 @@
 - type: entity
   parent: RMCCrateBase
   id: CMUMonkeyCubeCrate
-  name: monkey cube crate (x4)
-  description: A crate containing 4 monkey cubes.
+  name: "monkey cube crate (x8)"
+  description: "A crate containing 8 monkey cubes."
   components:
   - type: StorageFill
     contents:
@@ -223,8 +223,8 @@
 - type: entity
   parent: RMCCrateBase
   id: CMUExoticCubeCrate
-  name: exotic fauna crate (x4)
-  description: A crate containing 4 exotic fauna cubes.
+  name: "exotic fauna crate (x4)"
+  description: "A crate containing 4 exotic fauna cubes."
   components:
   - type: StorageFill
     contents:
@@ -234,7 +234,7 @@
 - type: entity
   parent: RMCCrateWeapons
   id: AU14CrateM5A1SLAW
-  name: M5A1 SLAW disposable anti-tank launcher crate (x4 M5A1 SLAW)
+  name: "M5A1 SLAW disposable anti-tank launcher crate (x4 M5A1 SLAW)"
   components:
   - type: StorageFill
     contents:
@@ -244,8 +244,8 @@
 - type: entity
   parent: RMCCrateWeapons
   id: CMUCrateMk86
-  name: Mk86 Automatic Grenade Launcher crate (x1)
-  description: A crate containing one Mk86 case, a deployable mag-fed emplacement capable of firing airburst grenades.
+  name: "Mk86 Automatic Grenade Launcher crate (x1)"
+  description: "A crate containing one Mk86 case, a deployable mag-fed emplacement capable of firing airburst grenades."
   components:
   - type: StorageFill
     contents:
@@ -255,8 +255,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateMk86MagazineHornet
-  name: Mk86 AGM-H Magazine crate (x2)
-  description: A crate containing two magazines for the Mk86, loaded with AGM-H 40mm hornet airburst grenades.
+  name: "Mk86 AGM-H Magazine crate (x2)"
+  description: "A crate containing two magazines for the Mk86, loaded with AGM-H 40mm hornet airburst grenades."
   components:
   - type: StorageFill
     contents:
@@ -266,8 +266,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateMk86MagazineFrag
-  name: Mk86 AGM-F Magazine crate (x2)
-  description: A crate containing two magazines for the Mk86, loaded with AGM-F 40mm frag airburst grenades.
+  name: "Mk86 AGM-F Magazine crate (x2)"
+  description: "A crate containing two magazines for the Mk86, loaded with AGM-F 40mm frag airburst grenades."
   components:
   - type: StorageFill
     contents:
@@ -277,8 +277,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateMk86MagazineSmoke
-  name: Mk86 AGM-S Magazine crate (x2)
-  description: A crate containing two magazines for the Mk86, loaded with AGM-S 40mm smoke airburst grenades.
+  name: "Mk86 AGM-S Magazine crate (x2)"
+  description: "A crate containing two magazines for the Mk86, loaded with AGM-S 40mm smoke airburst grenades."
   components:
   - type: StorageFill
     contents:
@@ -288,7 +288,7 @@
 - type: entity
   parent: RMCCrateWeapons
   id: AU14CrateM7SLAW
-  name: M7-SMAW anti-tank launcher crate (x1 M7-SMAW, x2 84mm AP rocket, x2 84mm HE rocket)
+  name: "M7-SMAW anti-tank launcher crate (x1 M7-SMAW, x2 84mm AP rocket, x2 84mm HE rocket)"
   components:
   - type: StorageFill
     contents:
@@ -302,7 +302,7 @@
 - type: entity
   parent: RMCCrateWeapons
   id: AU14CrateL33DAAMSL
-  name: L33 DAAMSL disposable anti-tank launcher crate (x4 L33 DAAMSL)
+  name: "L33 DAAMSL disposable anti-tank launcher crate (x4 L33 DAAMSL)"
   components:
   - type: StorageFill
     contents:
@@ -312,7 +312,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateM7SLAWMixedRocket
-  name: 84mm mixed rocket crate (x2 84mm HE rocket, x2 84mm AP rocket)
+  name: "84mm mixed rocket crate (x2 84mm HE rocket, x2 84mm AP rocket)"
   components:
   - type: StorageFill
     contents:
@@ -324,7 +324,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateM7SLAWAPRocket
-  name: 84mm AP rocket crate (x4 84mm AP rocket)
+  name: "84mm AP rocket crate (x4 84mm AP rocket)"
   components:
   - type: StorageFill
     contents:
@@ -334,7 +334,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateM7SLAWHERocket
-  name: 84mm HE rocket crate (x4 84mm HE rocket)
+  name: "84mm HE rocket crate (x4 84mm HE rocket)"
   components:
   - type: StorageFill
     contents:
@@ -344,7 +344,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateCASNapalm
-  name: AGM-99 'Napalm' Munition
+  name: "AGM-99 'Napalm' Munition"
   components:
   - type: StorageFill
     contents:
@@ -354,7 +354,7 @@
 - type: entity
   parent: RMCCrateWeapons
   id: AU14CrateHJRA12
-  name: HJRA-12 anti-tank launcher crate (x1 HJRA-12, x2 AT rocket, x2 HE rocket)
+  name: "HJRA-12 anti-tank launcher crate (x1 HJRA-12, x2 AT rocket, x2 HE rocket)"
   components:
   - type: StorageFill
     contents:
@@ -368,7 +368,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateHJRA12MixedRocket
-  name: HJRA-12 mixed rocket crate (x2 HE rocket, x2 AT rocket)
+  name: "HJRA-12 mixed rocket crate (x2 HE rocket, x2 AT rocket)"
   components:
   - type: StorageFill
     contents:
@@ -380,7 +380,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateHJRA12ATRocket
-  name: HJRA-12 AT rocket crate (x4 AT rocket)
+  name: "HJRA-12 AT rocket crate (x4 AT rocket)"
   components:
   - type: StorageFill
     contents:
@@ -390,7 +390,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateHJRA12HERocket
-  name: HJRA-12 HE rocket crate (x4 HE rocket)
+  name: "HJRA-12 HE rocket crate (x4 HE rocket)"
   components:
   - type: StorageFill
     contents:
@@ -400,7 +400,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateHJRA12EIIRocket
-  name: HJRA-12 Extreme-Intensity Incendiary rocket crate (x4 EI-I rocket)
+  name: "HJRA-12 Extreme-Intensity Incendiary rocket crate (x4 EI-I rocket)"
   components:
   - type: StorageFill
     contents:
@@ -410,7 +410,7 @@
 - type: entity
   parent: RMCCrateWeapons
   id: AU14CrateOG60
-  name: OG60 rotary launcher crate (x1 OG60, x1 Frag Box, x1 Incend Box)
+  name: "OG60 rotary launcher crate (x1 OG60, x1 Frag Box, x1 Incend Box)"
   components:
   - type: StorageFill
     contents:
@@ -424,8 +424,8 @@
 - type: entity
   parent: CMUCrateResearchTerminal
   id: CMUCrateResearchTerminalGovfor
-  name: GOVFOR research data terminal crate
-  description: A crate containing a computer linked to the GOVFOR research network.
+  name: "GOVFOR research data terminal crate"
+  description: "A crate containing a computer linked to the GOVFOR research network."
   components:
   - type: SpawnOnTerminate
     spawn: CMUResearchDataTerminalGovfor
@@ -433,8 +433,8 @@
 - type: entity
   parent: CMUCrateResearchTerminal
   id: CMUCrateResearchTerminalOpfor
-  name: OPFOR research data terminal crate
-  description: A crate containing a computer linked to the OPFOR research network.
+  name: "OPFOR research data terminal crate"
+  description: "A crate containing a computer linked to the OPFOR research network."
   components:
   - type: SpawnOnTerminate
     spawn: CMUResearchDataTerminalOpfor
@@ -442,8 +442,8 @@
 - type: entity
   parent: CMUCrateResearchTerminal
   id: CMUCrateResearchTerminalColony
-  name: colony research data terminal crate
-  description: A crate containing a computer linked to the colony research network.
+  name: "colony research data terminal crate"
+  description: "A crate containing a computer linked to the colony research network."
   components:
   - type: SpawnOnTerminate
     spawn: CMUResearchDataTerminalColony
@@ -451,8 +451,8 @@
 - type: entity
   parent: RMCCrateMedical
   id: CMUCrateHyposprayStation
-  name: hypospray station crate
-  description: A tethered hypospray station built on a wheeled oxygen tank. Contains one station and three empty vials.
+  name: 喷射注射站箱
+  description: 一个固定在带轮氧气罐上的喷射注射站。包含一个注射站和三个空瓶。
   components:
   - type: StorageFill
     contents:

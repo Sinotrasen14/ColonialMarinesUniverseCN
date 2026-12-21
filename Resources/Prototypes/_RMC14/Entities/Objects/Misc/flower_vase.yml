@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RMCFlowerVase
-  name: 插有红白花的花瓶
-  description: 一个插满红白玫瑰的花瓶。
+  name: "vase of red and white flowers"
+  description: "A flower vase filled with red and white roses."
   components:
     - type: Sprite
       sprite: _RMC14/Objects/Misc/flower_vase.rsi
@@ -44,8 +44,8 @@
 - type: entity
   parent: RMCFlowerVase
   id: RMCFlowerVaseBlue
-  name: 装有蓝白花的花瓶
-  description: 一个装满蓝白玫瑰的花瓶。
+  name: "vase of blue and white flowers"
+  description: "A flower vase filled with blue and white roses."
   components:
   - type: Sprite
     state: bluewhiteflowers

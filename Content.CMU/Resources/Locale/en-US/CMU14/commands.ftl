@@ -105,10 +105,10 @@ cmu-cmd-nuke-lights-hint-map-id = mapId
 cmu-cmd-nuke-lights-hint-color = color
 
 # Life support dev toggle
-cmu-cmd-lifesupport-desc = Toggles the life support set (breathing, pressure damage, heat damage, crit asphyxiation) on you or a target mob. Off by default until the atmos repair loop ships.
+cmu-cmd-lifesupport-desc = 在你或目标生物上切换生命维持设置（呼吸、压力伤害、热量伤害、窒息昏迷）。在 atmos 修复循环发布之前默认关闭。
 cmu-cmd-lifesupport-help = cmulifesupport [NetEntity]
-cmu-cmd-lifesupport-player-only = Run it as a player or pass a NetEntity.
-cmu-cmd-lifesupport-bad-entity = Could not resolve '{ $entity }' to an entity.
-cmu-cmd-lifesupport-on = Life support on: { $target }
-cmu-cmd-lifesupport-off = Life support off: { $target }
-cmu-cmd-lifesupport-hint = NetEntity of the target mob, defaults to you
+cmu-cmd-lifesupport-player-only = 请以玩家身份运行或传入一个 NetEntity。
+cmu-cmd-lifesupport-bad-entity = 无法将“{ $entity }”解析为实体。
+cmu-cmd-lifesupport-on = 生命维持开启：{ $target }
+cmu-cmd-lifesupport-off = 生命维持关闭：{ $target }
+cmu-cmd-lifesupport-hint = 目标生物的 NetEntity，默认为你

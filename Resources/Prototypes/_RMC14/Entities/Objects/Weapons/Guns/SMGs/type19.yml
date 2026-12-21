@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWeaponSMG
-  name: 19型冲锋枪
+  name: "Type-19 Submachinegun"
   id: RMCWeaponSMGType19
-  description: 一种过时但可靠且威力强大的冲锋枪，源自进步人民联盟，如今仍在UPP中有限服役，但最常由准军事组织或企业安保部队使用。它通常使用35发直弹匣或71发弹鼓。
+  description: "An outdated, but reliable and powerful, submachinegun originating in the Union of Progressive Peoples, it is still in limited service in the UPP but is most often used by paramilitary groups or corporate security forces. It is usually used with a 35 round stick magazine, or a 71 round drum."
   suffix: Filled
   components:
   - type: Sprite
@@ -100,8 +100,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSMGType19
-  name: 19式长弹匣（7.62×25毫米）
-  description: 19式冲锋枪的35发长弹匣。
+  name: "Type-19 stick magazine (7.62x25mm)"
+  description: "A 35-round stick magazine for the Type-19 SMG."
   components:
   - type: Tag
     tags:
@@ -133,8 +133,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSMGType19Drum
-  name: 19式弹鼓（7.62×25毫米）
-  description: 19式冲锋枪的71发弹鼓。
+  name: "Type-19 drum magazine (7.62x25mm)"
+  description: "A 71-round drum magazine for the Type-19 SMG."
   components:
   - type: Tag
     tags:
@@ -166,8 +166,8 @@
 - type: entity
   parent: CMCartridge10x20mm
   id: RMCCartridge762x25mm
-  name: 7.62×25毫米冲锋枪弹
-  description: 19式冲锋枪使用的7.62×25毫米枪弹。
+  name: "cartridge (7.62x25mm SMG)"
+  description: "A 7.62x25mm cartridge for the Type-19 SMG."
   components:
   - type: Tag
     tags:

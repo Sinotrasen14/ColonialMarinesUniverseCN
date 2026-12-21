@@ -69,8 +69,8 @@
   abstract: true
   id: BaseSubstation
   parent: [CoreSubstation, BaseMachine, ConstructibleMachine, BaseConstructibleMachineDestructible]
-  name: 变电站 | substation
-  description: 降低输入电力的电压。 | Reduces the voltage of electricity put into it.
+  name: "substation"
+  description: "Reduces the voltage of electricity put into it."
   placement:
     mode: SnapgridCenter
   components:
@@ -132,8 +132,8 @@
   parent: [CoreSubstation, StructureHealthMachine]
   id: BaseSubstationWall
   categories: [HideSpawnMenu]
-  name: 壁挂式变电站 | wallmount substation
-  description: 一种为紧凑穿梭机和空间设计的变电站。 | A substation designed for compact shuttles and spaces.
+  name: "wallmount substation"
+  description: "A substation designed for compact shuttles and spaces."
   placement:
     mode: SnapgridCenter
   components:
@@ -236,8 +236,8 @@
 - type: entity
   id: BaseSubstationWallFrame
   categories: [HideSpawnMenu]
-  name: 壁挂式变电站框架 | wallmount substation frame
-  description: 用于施工的变电站框架。 | A substation frame for construction.
+  name: "wallmount substation frame"
+  description: "A substation frame for construction."
   placement:
     mode: SnapgridCenter
   components:

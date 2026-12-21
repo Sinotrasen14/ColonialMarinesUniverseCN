@@ -3,8 +3,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechSCTGear
-  name: ColMarTech小队战斗技术员装备架
-  description: 战斗技术员的自动化装备架。
+  name: "ColMarTech squad comtech gear rack"
+  description: "An automated gear rack for combat technicians."
   components:
   - type: AccessReader
     access: [["CMAccessCombatTechPrep"], ["AU14AccessGovforEngineering"], ["AU14AccessOpforEngineering"]]
@@ -207,8 +207,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechSCTEquipment
-  name: ColMarTech 小队战斗技术员装备架
-  description: 一台自动化装备架，连接着一个巨大的战斗技术员制式装备储备库。
+  name: "ColMarTech squad comtech equipment rack"
+  description: "An automated rack hooked up to a colossal storage of combat technician standard-issue equipment."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
@@ -332,8 +332,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechSCTTools
-  name: ColMarTech小队通讯技术工具自动售货机
-  description: 一台储存多种在实地实用的额外工具的自动售货机。
+  name: "ColMarTech squad comTech tools vendor"
+  description: "A vending machine that stores various extra tools that are useful on the field."
   components:
   - type: AccessReader
     access: [["CMAccessCombatTechPrep"], ["AU14AccessGovforEngineering"], ["AU14AccessOpforEngineering"]]

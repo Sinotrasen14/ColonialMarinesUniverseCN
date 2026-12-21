@@ -2,8 +2,8 @@
 - type: entity
   id: CMAPCElectronics
   parent: CMBaseElectronics
-  name: 功率控制模块
-  description: 用于APC构建的电路。
+  name: "power control module"
+  description: "Circuit used in APC construction."
   components:
   - type: ApcElectronics
   - type: Sprite

@@ -1,10 +1,10 @@
-cmu-dropship-radio-location = grid {$x}, {$y}, {$area}
+cmu-dropship-radio-location = 网格 {$x}, {$y}, {$area}
 cmu-dropship-radio-unknown-area = 未知区域
 # Nine-line precedence: critical patients are urgent, conscious ones priority, the dead routine.
 cmu-dropship-radio-patient-status = { $state ->
-    [dead] ROUTINE, KIA
-    [critical] URGENT
-   *[other] PRIORITY
+    [dead] 常规，阵亡
+    [critical] 紧急
+   *[other] 优先
 }
 
 cmu-dropship-radio-fulton-deployed = 富尔顿回收。包裹位于{$target}，在{$location}上升气球。回收时间窗口{$seconds}秒。完毕。

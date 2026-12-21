@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: RMCBarricadeRazorwire
-  name: 铁丝网
-  description: 一组铁丝网，能够减缓任何试图穿过它的东西。用钢丝钳剪断可使其失效，然后用扳手拆下即可回收。
+  name: "razorwire"
+  description: "A set of razorwire, able to slow down anything that tries to move through it. Cut with wirecutters to disable, then unwrench to recover."
   placement:
     mode: SnapgridCenter
   components:
@@ -90,8 +90,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: RMCBarricadeRazorwireCut
-  name: 被剪断的刀片刺网
-  description: 一套已被剪断的刀片刺网。已无法使用。使用扳手将其拆毁并回收剩余的金属丝。
+  name: "cut razorwire"
+  description: "A set of razorwire that has been cut. No longer functional. Use a wrench to tear it up and recover the remaining wire."
   placement:
     mode: SnapgridCenter
   components:

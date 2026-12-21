@@ -1,6 +1,6 @@
 - type: entity
   id: ActionWorkingJoeVoice
-  name: 语音合成器
+  name: "Voice Synthesizer"
   components:
   - type: Action
     checkCanInteract: false # Built-in speech still requires consciousness, not free hands.

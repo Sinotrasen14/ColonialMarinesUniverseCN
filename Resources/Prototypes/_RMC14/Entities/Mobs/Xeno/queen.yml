@@ -7,8 +7,8 @@
   - RMCXenoSpeechSounds
   - RMCXenoMobCollision
   id: RMCXenoQueenBase
-  name: 女王 | Queen
-  description: 一个巨大、逼近的外星生物。最大，也最凶恶。 | A huge, looming alien creature. The biggest and the baddest.
+  name: "Queen"
+  description: "A huge, looming alien creature. The biggest and the baddest."
   components:
   - type: CMUQueenSwarm # CMU14: queen-controlled lesser swarm
   - type: CanBuildThickFromConstructNode
@@ -381,8 +381,8 @@
 - type: entity
   parent: StationAiHolo
   id: RMCQueenEye
-  name: 女王之眼 | queen eye
-  description: 这似乎是某人的视觉投影。 | It seems to be a visual projection of someone.
+  name: "queen eye"
+  description: "It seems to be a visual projection of someone."
   categories: [HideSpawnMenu, DoNotMap]
   components:
   - type: Sprite

@@ -1,2 +1,2 @@
-cmu-chevron-hide-verb = Hide chevron
-cmu-chevron-show-verb = Show chevron
+cmu-chevron-hide-verb = 隐藏箭头
+cmu-chevron-show-verb = 显示箭头

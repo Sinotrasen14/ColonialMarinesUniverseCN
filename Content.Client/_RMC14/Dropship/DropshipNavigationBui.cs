@@ -26,6 +26,8 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
     private NetEntity? _selected;
     private bool _tacticalLandActive;
     private bool _tacticalHoverActive;
+    private OmahaAutoShuttleUiState? _omahaAutoShuttle;
+    private string? _omahaCountdownText;
 
     public DropshipNavigationBui(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -41,6 +43,12 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         OpenWindow();
+        SetOmahaAutoShuttle(state switch
+        {
+            DropshipNavigationDestinationsBuiState destinations => destinations.OmahaAutoShuttle,
+            DropshipNavigationTravellingBuiState travelling => travelling.OmahaAutoShuttle,
+            _ => null,
+        });
 
         switch (state)
         {
@@ -119,6 +127,14 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
         _window.LaunchAlarmButton.Button.OnPressed += _ => SendPredictedMessage(new DropshipLaunchAlarmToggleMsg());
         _window.FirearmButton.Button.OnPressed += _ => SendPredictedMessage(new GunshipFirearmToggleMsg()); // CMU14
         _window.MasterAlarmButton.Button.OnPressed += _ => SendPredictedMessage(new DropshipMasterAlarmToggleMsg()); // CMU14
+        _window.OmahaAutoShuttleToggle.Button.OnPressed += _ =>
+        {
+            if (_omahaAutoShuttle is { } state)
+                SendPredictedMessage(new OmahaAutoShuttleToggleMsg(!state.Enabled));
+        };
+        _window.OmahaDelay10.Button.OnPressed += _ => SendPredictedMessage(new OmahaAutoShuttleDelayMsg(10));
+        _window.OmahaDelay30.Button.OnPressed += _ => SendPredictedMessage(new OmahaAutoShuttleDelayMsg(30));
+        _window.OmahaDelay60.Button.OnPressed += _ => SendPredictedMessage(new OmahaAutoShuttleDelayMsg(60));
         _entities.System<DropshipSystem>().Uis.Add(this);
     }
 
@@ -566,12 +582,61 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
         _window?.MasterAlarmHeader.SetMarkup($"[color=#0BDC49][font size=16][bold]{label}[/bold][/font][/color]");
     }
 
+    private void SetOmahaAutoShuttle(OmahaAutoShuttleUiState? state)
+    {
+        _omahaAutoShuttle = state;
+        if (_window == null)
+            return;
+        _window.OmahaAutoShuttleRow.Visible = state != null;
+        if (state == null)
+            return;
+
+        var color = state.HasPrimary ? "#02E74E" : "#E25454";
+        var primary = Loc.GetString(state.HasPrimary ? "cmu-omaha-primary-ready" : "cmu-omaha-primary-missing");
+        _window.OmahaPrimaryLzStatus.SetMarkup($"[color={color}]●[/color] {primary}");
+        _window.OmahaAutoShuttleToggle.Text = Loc.GetString(state.Enabled
+            ? "cmu-omaha-auto-disable" : "cmu-omaha-auto-enable");
+        _window.OmahaAutoShuttleToggle.Disabled = !state.Enabled && !state.HasPrimary;
+        var selected = Color.FromHex("#177845");
+        var normal = Color.FromHex("#004E25");
+        _window.OmahaDelay10.BackgroundColor = state.DelaySeconds == 10 ? selected : normal;
+        _window.OmahaDelay30.BackgroundColor = state.DelaySeconds == 30 ? selected : normal;
+        _window.OmahaDelay60.BackgroundColor = state.DelaySeconds == 60 ? selected : normal;
+        UpdateOmahaCountdown();
+    }
+
+    private void UpdateOmahaCountdown()
+    {
+        if (_window == null || _omahaAutoShuttle is not { } state)
+            return;
+
+        var text = Loc.GetString(state.Enabled ? "cmu-omaha-auto-refueling" : "cmu-omaha-auto-off");
+        var ratio = 0f;
+        if (state.Enabled && state.DepartureAt is { } departure && state.CountdownStart is { } start)
+        {
+            if (state.Retrying)
+                departure -= TimeSpan.FromSeconds(10);
+            var seconds = Math.Max(0, Math.Ceiling((departure - _timing.CurTime).TotalSeconds));
+            text = Loc.GetString(state.Retrying ? "cmu-omaha-auto-retry-countdown" : "cmu-omaha-auto-countdown",
+                ("seconds", (int) seconds));
+            var duration = Math.Max(1, (departure - start).TotalSeconds);
+            ratio = (float) Math.Clamp((departure - _timing.CurTime).TotalSeconds / duration, 0, 1);
+        }
+        if (_omahaCountdownText != text)
+        {
+            _omahaCountdownText = text;
+            _window.OmahaAutoShuttleStatus.SetMarkup($"[color=#02E74E][bold]{text}[/bold][/color]");
+        }
+        _window.OmahaAutoShuttleProgress.SetAsRatio(ratio);
+    }
+
     public override void Update()
     {
         if (_window == null || _window.Disposed)
             return;
 
         UpdateOpeningDeparture(); // CMU14
+        UpdateOmahaCountdown();
         if (State is DropshipNavigationTravellingBuiState s)
             Set(s);
     }

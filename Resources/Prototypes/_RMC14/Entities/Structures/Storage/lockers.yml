@@ -2,8 +2,8 @@
 - type: entity
   parent: CMClosetBase
   id: CMLockerBase
-  name: 安全储物柜
-  description: 这是一个不可移动的、用卡片锁定的储物柜。
+  name: "secure locker"
+  description: "It's an immobile card-locked storage unit."
   components:
   - type: VehicleSmashable
     minDestroyWeightClass: Light
@@ -52,7 +52,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerCommander
-  name: 指挥官储物柜
+  name: "commanding officer's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/commander.rsi
@@ -62,8 +62,8 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerCommanderSecure
-  name: 指挥官的保险箱
-  description: 一个供指挥官存放任何需要随时待命使用的装备的保险箱。里面有一张便条，写着之前放在里面的东西都被移走了。
+  name: "commanding officer's secure box"
+  description: "A safe for the Commanding Officer to store any equipment they need to have ready at a moment's notice. There's a note inside saying that whatever was inside it before was moved out."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/safe.rsi
@@ -73,8 +73,8 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerSecureSafe
-  name: 安全保险箱
-  description: 一个供重要人物存放所需任何贵重物品或装备的保险箱。其铰链已经开始生锈。
+  name: "secure safe"
+  description: "A safe for an important person to store any valuables or equipment they need. The hinges have begun to rust."
   suffix: All Access
   components:
   - type: Sprite
@@ -83,8 +83,8 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerIntelSafe
-  name: 安全保险箱
-  description: 可能包含有价值的信息
+  name: "secure safe"
+  description: "May contain valuable information"
   suffix: Intel
   components:
   - type: UserInterface
@@ -107,7 +107,7 @@
 - type: entity
   parent: RMCLockerSecureSafe
   id: RMCLockerSecureSafeLiaison
-  description: 一大块金属，上面嵌有一个转盘。转盘上的小字写着“斯卡伯勒军械——双制栓保险箱，保证耐铝热剂且防爆。”
+  description: "A huge chunk of metal with a dial embedded in it. Fine print on the dial reads \"Scarborough Arms - 2 tumbler safe, guaranteed thermite resistant, and explosion resistant.\""
   suffix: Corporate Liaison
   components:
   - type: Sprite
@@ -118,7 +118,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerStaff
-  name: 参谋军官的储物柜
+  name: "staff officer's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/staff.rsi
@@ -128,7 +128,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerPilot
-  name: 飞行员储物柜
+  name: "pilot's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/pilot.rsi
@@ -138,7 +138,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerPolice
-  name: 宪兵的储物柜
+  name: "military police's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/police.rsi
@@ -148,13 +148,13 @@
 - type: entity
   parent: CMLockerPolice
   id: RMCLockerPoliceSoro
-  name: 保安储物柜
+  name: "security officer's locker"
 
 - type: entity
   parent: CMLockerBase
   id: RMCLockerGunBase
-  name: 枪柜
-  description: 这是一个不可移动的卡片锁定储物单元。
+  name: "gun cabinet"
+  description: "It's an immobile card-locked storage unit."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/gun_cabinet.rsi
@@ -169,8 +169,8 @@
 - type: entity
   parent: RMCLockerGunBase
   id: RMCLockerGunStorageBrig
-  name: 储物柜
-  description: 这是一个不可移动的刷卡锁定储物柜。
+  name: "Storage Cabinet"
+  description: "It's an immobile card-locked storage unit."
   components:
   - type: AccessReader
     access: [["CMAccessBrig"]]
@@ -178,8 +178,8 @@
 - type: entity
   parent: RMCLockerGunBase
   id: RMCLockerGunStorageCommand
-  name: 储物柜
-  description: 这是一个不可移动的卡锁储物柜。
+  name: "Storage Cabinet"
+  description: "It's an immobile card-locked storage unit."
   components:
   - type: AccessReader
     access: [["RMCAccessCommand"]]
@@ -187,8 +187,8 @@
 - type: entity
   parent: RMCLockerGunBase
   id: RMCLockerGun
-  name: 枪柜
-  description: 这是一个不可移动的、用卡片锁定的储物单元。
+  name: "gun cabinet"
+  description: "It's an immobile card-locked storage unit."
   suffix: Colony
   components:
   - type: AccessReader
@@ -199,7 +199,7 @@
 - type: entity
   parent: RMCLockerGunBase
   id: RMCLockerGunBlue
-  name: 防暴装备柜
+  name: "riot control equipment Cabinet"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/armory_locker.rsi
@@ -209,7 +209,7 @@
 - type: entity
   parent: RMCLockerGunBase
   id: RMCLockerGunRed
-  name: 红色警戒枪柜
+  name: "red alert gun cabinet"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/armory_locker.rsi
@@ -220,7 +220,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerCMP
-  name: 宪兵队长的储物柜
+  name: "chief MP's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/cmp.rsi
@@ -230,7 +230,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerWarden
-  name: 典狱长的储物柜
+  name: "warden's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/warden.rsi
@@ -240,7 +240,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerMedical
-  name: 医生的储物柜
+  name: "medical doctor's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/medical.rsi
@@ -250,7 +250,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerMedicalWhite
-  name: 医用柜
+  name: "medical locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/medical_white.rsi
@@ -260,7 +260,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerHydroResearch
-  name: 水培研究储物柜
+  name: "hydroponics research locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/medical_white.rsi
@@ -270,7 +270,7 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerHydro
-  name: 植物学家的储物柜
+  name: "botanist's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/hydro.rsi
@@ -280,7 +280,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerQM
-  name: 后勤官的储物柜
+  name: "Logistics Officer's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/qm.rsi
@@ -293,7 +293,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerCargo
-  name: 物资申领技术员的储物柜
+  name: "requisitions technician's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/cargo.rsi
@@ -303,7 +303,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerSEA
-  name: SEA的储物柜
+  name: "SEA's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/commander.rsi
@@ -313,7 +313,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerResearcher
-  name: 研究员的储物柜
+  name: "researcher's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/researcher.rsi
@@ -323,7 +323,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerCMO
-  name: 首席医疗官的储物柜
+  name: "chief medical officer's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/cmo.rsi
@@ -334,7 +334,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerCE
-  name: 轮机长储物柜
+  name: "chief engineer's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/ce.rsi
@@ -344,7 +344,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerEngineer
-  name: 工程师的储物柜
+  name: "engineer's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/engineer.rsi
@@ -354,7 +354,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerEngineerElectrical
-  name: 电气用品
+  name: "electrical supplies"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/engineer_electric.rsi
@@ -364,7 +364,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerEngineerWelder
-  name: 焊接用品
+  name: "welding supplies"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/engineer_welder.rsi
@@ -374,7 +374,7 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerEngineerGeneric
-  name: 工作坊材料
+  name: "workshop materials"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/engineer_generic.rsi
@@ -385,7 +385,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerAlpha
-  name: 阿尔法小队储物柜
+  name: "alpha squad locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/alpha.rsi
@@ -395,7 +395,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerBravo
-  name: 布拉沃小队储物柜
+  name: "bravo squad locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/bravo.rsi
@@ -405,7 +405,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerCharlie
-  name: 查理小队储物柜
+  name: "charlie squad locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/charlie.rsi
@@ -415,7 +415,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerDelta
-  name: 德尔塔小队储物柜
+  name: "delta squad locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/delta.rsi
@@ -427,7 +427,7 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerResearchDirector
-  name: 研究主任的储物柜
+  name: "research director's locker"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/rd.rsi
@@ -437,7 +437,7 @@
 - type: entity
   parent: CMLockerBase
   id: RMCCabinet
-  name: 柜子
+  name: "cabinet"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/cabinet.rsi
@@ -445,7 +445,7 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerDetective
-  name: 侦探的柜子
+  name: "detective's cabinet"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/detective.rsi
@@ -455,7 +455,7 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerSquadLeader
-  name: 分队长储物柜
+  name: "section sergeant locker"
   components:
   - type: AccessReader
     access: [["CMAccessSquadLeaderPrep"]]
@@ -467,7 +467,7 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerSmartGunOperatorOne
-  name: 第一小队智能枪操作员储物柜
+  name: "squad one smartgun operator locker"
   components:
   - type: AccessReader
     access: [["CMAccessSmartPrep"]]
@@ -479,22 +479,22 @@
 - type: entity
   parent: RMCLockerSmartGunOperatorOne
   id: RMCLockerSmartGunOperatorTwo
-  name: 第二小队智能枪操作员储物柜
+  name: "squad two smartgun operator locker"
 
 - type: entity
   parent: RMCLockerSmartGunOperatorOne
   id: RMCLockerSmartGunOperatorThree
-  name: 第三小队智能枪操作员储物柜
+  name: "squad three smartgun operator locker"
 
 - type: entity
   parent: RMCLockerSmartGunOperatorOne
   id: RMCLockerSmartGunOperatorFour
-  name: 第四小队智能枪操作员储物柜
+  name: "squad four smartgun operator locker"
 
 - type: entity
   parent: RMCLockerSquadLeader
   id: RMCLockerSquadLeaderPMC
-  name: 强力铅制储物柜
+  name: "force lead locker"
   components:
   - type: EntityTableContainerFill
     containers:
@@ -504,7 +504,7 @@
 - type: entity
   parent: RMCLockerSmartGunOperatorOne
   id: RMCLockerSmartGunOperatorPMCOne
-  name: 一号小队支援机枪手储物柜
+  name: "squad one support gunner locker"
   components:
   - type: EntityTableContainerFill
     containers:
@@ -514,12 +514,12 @@
 - type: entity
   parent: RMCLockerSmartGunOperatorPMCOne
   id: RMCLockerSmartGunOperatorPMCTwo
-  name: 第二班支援机枪手储物柜
+  name: "squad two support gunner locker"
 
 - type: entity
   parent: RMCLockerSmartGunOperatorOne
   id: RMCLockerHeavyGunnerCLF
-  name: 重型机枪手储物柜
+  name: "heavy gunner locker"
   components:
   - type: EntityTableContainerFill
     containers:
@@ -529,7 +529,7 @@
 - type: entity
   parent: RMCCabinet
   id: RMCCabinetTSEPAInspector
-  name: 检查员的柜子
+  name: "inspector's cabinet"
   components:
   - type: AccessReader
     access: [["RMCAccessTSEPAInspector"]]
@@ -537,7 +537,7 @@
 - type: entity
   parent: CMLockerBase
   id: RMCLockerTSEPASeniorConstable
-  name: 高级警员的储物柜
+  name: "senior constable's locker"
   components:
   - type: AccessReader
     access: [["RMCAccessTSEPABrig"]]
@@ -549,7 +549,7 @@
 - type: entity
   parent: CMLockerPolice
   id: RMCLockerTSEPA
-  name: 警官的储物柜
+  name: "constable's locker"
   components:
   - type: AccessReader
     access: [["RMCAccessTSEPA"]]
@@ -562,7 +562,7 @@
 - type: entity
   parent: RMCLockerSquadLeader
   id: RMCLockerSquadLeaderSPP
-  name: 部门主管储物柜
+  name: "section lead locker"
   components:
   - type: EntityTableContainerFill
     containers:
@@ -572,7 +572,7 @@
 - type: entity
   parent: RMCLockerSmartGunOperatorOne
   id: RMCLockerSmartGunOperatorSPPOne
-  name: 一号小队重机枪手储物柜
+  name: "squad one heavy gunner locker"
   components:
   - type: EntityTableContainerFill
     containers:
@@ -582,4 +582,4 @@
 - type: entity
   parent: RMCLockerSmartGunOperatorSPPOne
   id: RMCLockerSmartGunOperatorSPPTwo
-  name: 第二小队重机枪手储物柜
+  name: "squad two heavy gunner locker"

@@ -115,9 +115,9 @@
   parent: RMCBaseTesla
   id: RMCTesla
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 21S特斯拉线圈
+  name: "21S tesla coil"
   # cmu edit end
-  description: 一种产生高压、低电流和高频电力的完善方法。只需稍作修改，便可使其仅对敌对目标造成毁灭性电击。
+  description: "A perfected way of producing high-voltage, low-current and high-frequency electricity. Minor modifications allow it to only hit hostile targets with a devastating shock."
   components:
   - type: UserIFF
     factions: []
@@ -130,9 +130,9 @@
   parent: RMCTesla
   id: RMCTeslaMicro
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 25S微型特斯拉线圈
+  name: "25S micro tesla coil"
   # cmu edit end
-  description: 一种经过完善的产生高压、低电流和高频电力的方式。稍作改装后，它只会以毁灭性的电击命中敌对目标。这一台更小，也更轻。
+  description: "A perfected way of producing high-voltage, low-current and high-frequency electricity. Minor modifications allow it to only hit hostile targets with a devastating shock. This one is smaller and more lightweight."
   components:
   - type: UserIFF
     factions: []
@@ -190,9 +190,9 @@
   parent: RMCTesla
   id: RMCTeslaOverclocked
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 21S超频特斯拉线圈
+  name: "21S overclocked tesla coil"
   # cmu edit end
-  description: 一种经过完善的产生高压、低电流和高频电力的方法。稍作修改后，它便只会以毁灭性的电击击中敌对目标。这一台已大幅超频，以牺牲速度为代价，提供多得多的电压。
+  description: "A perfected way of producing high-voltage, low-current and high-frequency electricity. Minor modifications allow it to only hit hostile targets with a devastating shock. This one is significantly overclocked, providing a lot more voltage at the cost of speed."
   components:
   - type: UserIFF
     factions: []
@@ -232,7 +232,7 @@
 - type: entity
   parent: RMCTesla
   id: RMCTeslaTSE
-  name: L10D 特斯拉线圈
+  name: "L10D tesla coil"
   suffix: PVE, RCM IFF
   components:
   - type: EntityIFF

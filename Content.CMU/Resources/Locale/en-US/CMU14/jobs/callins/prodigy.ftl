@@ -1,38 +1,38 @@
 # Intel call-ins on the Other list (Prodigy).
 
 ## Shared Prodigy call-in text
-cmu-prodigy-callin-greeting = Your Prodigy team has been contracted to support the operation. Check in with the Prodigy command on the ground and get to work.
-cmu-prodigy-callin-supervisors = the Prodigy command on the ground
-cmu-prodigy-callin-rules = You are a Prodigy Security Corporation contractor. You are friendly to Prodigy, neutral to civilians. You have poor or tense relations with Prodigy's enemies.
+cmu-prodigy-callin-greeting = 你的 Prodigy 团队已受雇为此次行动提供支援。向地面的 Prodigy 指挥部报到并开始工作。
+cmu-prodigy-callin-supervisors = 地面的 Prodigy 指挥部
+cmu-prodigy-callin-rules = 你是 Prodigy 安全公司的承包商。你与 Prodigy 结盟，对平民保持中立，与 Prodigy 的敌人关系紧张或不佳。
 
 ## Prodigy security guard detail
-cmu-job-title-prodigy-guard-lead = Senior Guard
-cmu-job-title-prodigy-guard = Security Guard
-cmu-prodigy-guard-lead-name = Prodigy Senior Guard
-cmu-prodigy-guard-name = Prodigy Security Guard
-cmu-prodigy-guard-description = You are part of a Prodigy security guard detail, sent in to guard Prodigy sites, people and property and keep order around them.
+cmu-job-title-prodigy-guard-lead = 高级警卫
+cmu-job-title-prodigy-guard = 保安
+cmu-prodigy-guard-lead-name = Prodigy 高级警卫
+cmu-prodigy-guard-name = Prodigy 保安
+cmu-prodigy-guard-description = 你是 Prodigy 警卫分队的一员，被派来守卫 Prodigy 的设施、人员和财产，并维持其周边的秩序。
 
 ## Prodigy Security Forces squad
-cmu-job-title-prodigy-sf-leader = Squad Leader
-cmu-job-title-prodigy-sf-rifleman = Rifleman
-cmu-job-title-prodigy-sf-corpsman = Corpsman
-cmu-job-title-prodigy-sf-smartgunner = Smartgunner
-cmu-prodigy-sf-leader-name = Prodigy SF Squad Leader
-cmu-prodigy-sf-rifleman-name = Prodigy SF Rifleman
-cmu-prodigy-sf-corpsman-name = Prodigy SF Corpsman
-cmu-prodigy-sf-smartgunner-name = Prodigy SF Smartgunner
-cmu-prodigy-sf-description = You are part of a Prodigy Security Forces squad, sent in to reinforce the Prodigy forces in the area of operations.
+cmu-job-title-prodigy-sf-leader = 班长
+cmu-job-title-prodigy-sf-rifleman = 步枪手
+cmu-job-title-prodigy-sf-corpsman = 医护兵
+cmu-job-title-prodigy-sf-smartgunner = 智能枪手
+cmu-prodigy-sf-leader-name = Prodigy SF 班长
+cmu-prodigy-sf-rifleman-name = Prodigy SF 步枪手
+cmu-prodigy-sf-corpsman-name = Prodigy SF 医护兵
+cmu-prodigy-sf-smartgunner-name = Prodigy SF 智能枪手
+cmu-prodigy-sf-description = 你是 Prodigy 安全部队小队的一员，被派来增援作战区域内的 Prodigy 部队。
 
 ## Prodigy sniper overwatch
-cmu-job-title-prodigy-sniper = Marksman
-cmu-job-title-prodigy-spotter = Spotter
-cmu-prodigy-sniper-name = Prodigy Marksman
-cmu-prodigy-spotter-name = Prodigy Spotter
-cmu-prodigy-sniper-description = You are part of a Prodigy sniper overwatch pair, sent in with an M96S to cover the Prodigy forces and pick off high-value targets.
+cmu-job-title-prodigy-sniper = 射手
+cmu-job-title-prodigy-spotter = 观察手
+cmu-prodigy-sniper-name = Prodigy 射手
+cmu-prodigy-spotter-name = Prodigy 观察手
+cmu-prodigy-sniper-description = 你是 Prodigy 狙击掩护二人组的一员，携带 M96S 被派来掩护 Prodigy 部队并狙杀高价值目标。
 
 ## Prodigy construction crew
-cmu-job-title-prodigy-foreman = Foreman
-cmu-job-title-prodigy-builder = Builder
-cmu-prodigy-foreman-name = Prodigy Foreman
-cmu-prodigy-builder-name = Prodigy Builder
-cmu-prodigy-construction-description = You are part of a Prodigy construction crew, sent in to build, fortify and repair for the Prodigy forces in the area.
+cmu-job-title-prodigy-foreman = 工头
+cmu-job-title-prodigy-builder = 建筑工
+cmu-prodigy-foreman-name = Prodigy 工头
+cmu-prodigy-builder-name = Prodigy 建筑工
+cmu-prodigy-construction-description = 你是 Prodigy 施工队的一员，被派来为该地区的 Prodigy 部队建造、加固和维修。

@@ -1,0 +1,26 @@
+ent-RMCSpaceCash1 = { "1 dollar bill" }
+    .desc = { "A single one-dollar bill, minted by the United States Treasury. Its design features the image of a long-forgotten figure from a bygone era, a leader whose legacy now means little to the US populace. While it holds sentimental value for those from certain parts of the country, its actual worth is minimal. In most places, it might fetch you half a hot-dog or a similar low-value snack." }
+
+ent-RMCSpaceCash = { "dollars" }
+    .desc = { "Ten hundred-dollar bills, minted by the United Nations Treasury. Each are adorned with the face of a long-forgotten diplomat of a once-powerful planet. These bills are more than mere currency, they feel alive, as though they carry the weight of ancient history and the judgments of those who once controlled vast empires. The faces on each bill seem to watch you with silent intensity, as if each one believes it alone should be in your possession.." }
+
+ent-RMCSpaceCash10 = { "1 dollar bill" }
+    .desc = { "A single one-dollar bill, minted by the United States Treasury. Its design features the image of a long-forgotten figure from a bygone era, a leader whose legacy now means little to the US populace. While it holds sentimental value for those from certain parts of the country, its actual worth is minimal. In most places, it might fetch you half a hot-dog or a similar low-value snack." }
+
+ent-RMCSpaceCash100 = { "1 dollar bill" }
+    .desc = { "A single one-dollar bill, minted by the United States Treasury. Its design features the image of a long-forgotten figure from a bygone era, a leader whose legacy now means little to the US populace. While it holds sentimental value for those from certain parts of the country, its actual worth is minimal. In most places, it might fetch you half a hot-dog or a similar low-value snack." }
+
+ent-RMCSpaceCash1000 = { "1 dollar bill" }
+    .desc = { "A single one-dollar bill, minted by the United States Treasury. Its design features the image of a long-forgotten figure from a bygone era, a leader whose legacy now means little to the US populace. While it holds sentimental value for those from certain parts of the country, its actual worth is minimal. In most places, it might fetch you half a hot-dog or a similar low-value snack." }
+
+ent-RMCSpaceCash20 = { "1 dollar bill" }
+    .desc = { "A single one-dollar bill, minted by the United States Treasury. Its design features the image of a long-forgotten figure from a bygone era, a leader whose legacy now means little to the US populace. While it holds sentimental value for those from certain parts of the country, its actual worth is minimal. In most places, it might fetch you half a hot-dog or a similar low-value snack." }
+
+ent-RMCSpaceCash200 = { "1 dollar bill" }
+    .desc = { "A single one-dollar bill, minted by the United States Treasury. Its design features the image of a long-forgotten figure from a bygone era, a leader whose legacy now means little to the US populace. While it holds sentimental value for those from certain parts of the country, its actual worth is minimal. In most places, it might fetch you half a hot-dog or a similar low-value snack." }
+
+ent-RMCSpaceCash50 = { "1 dollar bill" }
+    .desc = { "A single one-dollar bill, minted by the United States Treasury. Its design features the image of a long-forgotten figure from a bygone era, a leader whose legacy now means little to the US populace. While it holds sentimental value for those from certain parts of the country, its actual worth is minimal. In most places, it might fetch you half a hot-dog or a similar low-value snack." }
+
+ent-RMCSpaceCash500 = { "1 dollar bill" }
+    .desc = { "A single one-dollar bill, minted by the United States Treasury. Its design features the image of a long-forgotten figure from a bygone era, a leader whose legacy now means little to the US populace. While it holds sentimental value for those from certain parts of the country, its actual worth is minimal. In most places, it might fetch you half a hot-dog or a similar low-value snack." }

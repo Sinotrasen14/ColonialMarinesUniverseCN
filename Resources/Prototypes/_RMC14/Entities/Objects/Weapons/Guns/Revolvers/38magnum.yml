@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCWeaponRevolverBase
   id: RMCWeaponRevolver38Magnum
-  name: .38特种左轮手枪
-  description: 一把轻巧的.38左轮手枪。永恒的经典，从古代到未来。这款特定型号以精准度极差著称，却极为致命。
+  name: ".38 special revolver"
+  description: "A lean .38 revolver. A timeless classic, from antiquity to the future. This specific model is known to be wildly inaccurate, yet extremely lethal."
   components:
   - type: Tag
     tags:
@@ -67,7 +67,7 @@
 
 - type: entity
   id: RMCBaseSpeedLoader38
-  name: "快速装弹器（.38）"
+  name: "Speed loader (.38)"
   parent: BaseItem
   abstract: true
   components:
@@ -92,8 +92,8 @@
 - type: entity
   parent: RMCBaseSpeedLoader38
   id: RMCSpeedLoader38
-  name: "快速装弹器（.38）"
-  description: 左轮手枪快速装弹器。
+  name: "Speed loader (.38)"
+  description: "A revolver speed loader."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/SpeedLoaders/38magnum.rsi
@@ -113,7 +113,7 @@
 
 - type: entity
   id: RMCCartridgeRevolver38
-  name: 弹药（.38）
+  name: "cartridge (.38)"
   parent: CMCartridgePistolBase
   components:
   - type: Tag
@@ -126,7 +126,7 @@
 - type: entity
   parent: CMBulletBase
   id: RMCBulletRevolver38
-  name: 子弹（.38）
+  name: "bullet (.38)"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile

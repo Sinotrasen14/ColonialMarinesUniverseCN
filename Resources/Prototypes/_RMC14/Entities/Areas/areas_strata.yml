@@ -3,7 +3,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaStrata
-  name: 索罗基内地层
+  name: "Sorokyne Strata"
   suffix: Sorokyne Strata
   components:
   - type: Sprite
@@ -17,7 +17,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorOutOfBounds
-  name: 越界
+  name: "Out of Bounds"
   components:
   - type: Sprite
     state: ag_i
@@ -41,7 +41,7 @@
 - type: entity
   parent: RMCAreaStrata
   id: RMCAreaStrataExterior
-  name: 外观
+  name: "Exterior"
   components:
   - type: Sprite
     state: ag_e
@@ -59,7 +59,7 @@
 - type: entity
   parent: RMCAreaStrata
   id: RMCAreaStrataInterior
-  name: 内部
+  name: "Interior"
   components:
   - type: Sprite
     state: ag_i
@@ -77,7 +77,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorLandingZones
-  name: 不要使用。
+  name: "Do not use."
   components:
   - type: Sprite
     state: landingzone_2
@@ -87,7 +87,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorLandingZones
-  name: 不要使用。
+  name: "Do not use."
   components:
   - type: Sprite
     state: landingzone_1
@@ -97,7 +97,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorLandingZones
   id: RMCAreaStrataExteriorLandingZonesLz2
-  name: 着陆区2号停机坪 - 岩石原野
+  name: "Landing Zone 2 Pad - Rocky Fields"
   components:
   - type: Area
     linkedLz: dropship_lz2
@@ -105,7 +105,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorLandingZones
   id: RMCAreaStrataExteriorLandingZonesNearLz2
-  name: 着陆区2——岩石地带
+  name: "Landing Zone 2 - Rocky Fields"
   components:
   - type: Sprite
     state: nearlz2
@@ -115,7 +115,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorLandingZones
   id: RMCAreaStrataInteriorLandingZonesLz1
-  name: 着陆区1停机坪 - 采矿机场
+  name: "Landing Zone 1 Pad - Mining Aerodrome"
   components:
   - type: Area
     linkedLz: dropship_lz1
@@ -123,7 +123,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorLandingZones
   id: RMCAreaStrataInteriorLandingZonesNearLz1
-  name: 着陆区1 - 采矿机场
+  name: "Landing Zone 1 - Mining Aerodrome"
   components:
   - type: Sprite
     state: nearlz1
@@ -133,7 +133,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorShedFiveCaves
-  name: 五号航站楼顶层通道
+  name: "Terminal Five Topside Pathway"
   components:
   - type: Sprite
     state: lzcaves
@@ -141,7 +141,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorLzCaves
-  name: 外部采矿机场通道
+  name: "External Mining Aerodrome Pathway"
   components:
   - type: Sprite
     state: lzcaves
@@ -151,7 +151,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorMarsh
-  name: 请勿使用
+  name: "Do not use."
   components:
   - type: Sprite
     state: marsh
@@ -159,7 +159,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorMarsh
   id: RMCAreaStrataExteriorMarshSpringMarshes
-  name: 地热泉沼泽
+  name: "Geothermal Springs Marshes"
   components:
   - type: Area
     linkedLz: dropship_lz1, dropship_lz2
@@ -167,7 +167,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorMarsh
   id: RMCAreaStrataExteriorMarshWaterMarshes
-  name: 地热水沼泽
+  name: "Geothermal Water Marshes"
   components:
   - type: Area
     linkedLz: dropship_lz2
@@ -175,7 +175,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorMarsh
   id: RMCAreaStrataExteriorMarshIslandMarshes
-  name: 地热岛沼泽
+  name: "Geothermal Island Marshes"
   components:
   - type: Area
     linkedLz: dropship_lz2
@@ -183,7 +183,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorMarsh
   id: RMCAreaStrataExteriorMarshRelayMarshes
-  name: 地热中继沼泽
+  name: "Geothermal Relay Marshes"
   components:
   - type: Area
     linkedLz: dropship_lz2
@@ -191,7 +191,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorMarsh
   id: RMCAreaStrataExteriorMarshCenter
-  name: 地热泉
+  name: "Geothermal Springs"
   components:
   - type: Sprite
     state: marshcenter
@@ -201,7 +201,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorMarsh
   id: RMCAreaStrataExteriorMarshRiver
-  name: 地热河
+  name: "Geothermal River"
   components:
   - type: Sprite
     state: marshriver
@@ -211,7 +211,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorMarsh
   id: RMCAreaStrataExteriorMarshCrash
-  name: 地热坠毁运输艇
+  name: "Geothermal Crashed Dropship"
   components:
   - type: Sprite
     state: marshship
@@ -221,7 +221,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorMarsh
   id: RMCAreaStrataExteriorMarshWater
-  name: 地热水
+  name: "Geothermal Water"
   components:
   - type: Sprite
     state: marshwater
@@ -231,7 +231,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorVanyard
-  name: 飞行控制车辆停放场
+  name: "Flight Control Vehicle Yard"
   components:
   - type: Sprite
     state: garage
@@ -241,7 +241,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorOutpostDecks
-  name: 前哨 - 牌组
+  name: "Outpost - Decks"
   components:
   - type: Sprite
     state: rdecks
@@ -251,7 +251,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorFlightControlExterior
-  name: 飞行控制外部
+  name: "Flight Control Exterior"
   components:
   - type: Sprite
     state: path
@@ -261,7 +261,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorMiningOutpostExterior
-  name: 采矿前哨站 - 外部
+  name: "Mining Outpost - Exterior"
   components:
   - type: Sprite
     state: path
@@ -271,7 +271,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorNorthOutpost
-  name: 前哨站 - 北入口通道
+  name: "Outpost - North Access Channel"
   components:
   - type: Sprite
     state: path
@@ -281,7 +281,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorFarNorthOutpost
-  name: 前哨站的极北之地
+  name: "Far North Of The Outpost"
   components:
   - type: Sprite
     state: path
@@ -289,7 +289,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorSouthOutpost
-  name: 前哨以南
+  name: "South Of The Outpost"
   components:
   - type: Sprite
     state: path
@@ -299,7 +299,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorTcommsMiningCaves
-  name: 矿用路径继电器
+  name: "Mining Pathway Relay"
   components:
   - type: Sprite
     state: tcomms1
@@ -307,7 +307,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorTcommsVehicleYard
-  name: 车辆段继电器
+  name: "Vehicle Yard Relay"
   components:
   - type: Sprite
     state: tcomms1
@@ -317,7 +317,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorTcommsCrashedDropship
-  name: 坠毁运输机中继站
+  name: "Crashed Dropship Relay"
   components:
   - type: Sprite
     state: tcomms1
@@ -325,7 +325,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorTcommsGeosprings
-  name: 地热泉驿站
+  name: "Geothermal Springs Relay"
   components:
   - type: Sprite
     state: tcomms1
@@ -333,7 +333,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorTcommsEngineeringPartsStorage
-  name: 工程 - 零件存储平台中继
+  name: "Engineering - Parts Storage Platform Relay"
   components:
   - type: Sprite
     state: tcomms1
@@ -344,7 +344,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorOutpost
-  name: 索罗基涅前哨站
+  name: "Sorokyne Outpost"
   components:
   - type: Sprite
     state: shed_x_ag
@@ -354,7 +354,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostFoyer
-  name: 前哨站 - 主门厅
+  name: "Outpost - Main Foyer"
   components:
   - type: Sprite
     state: outpost_gen_1
@@ -362,7 +362,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostMaint
-  name: 前哨站 - 食堂 - 东部维修区
+  name: "Outpost - Canteen - Eastern Maintenance"
   components:
   - type: Sprite
     state: outpost_maint
@@ -370,7 +370,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostMed
-  name: 前哨站 - 医疗
+  name: "Outpost - Medical"
   components:
   - type: Sprite
     state: outpost_med
@@ -380,7 +380,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostEngi
-  name: 前哨站 - 工程
+  name: "Outpost - Engineering"
   components:
   - type: Sprite
     state: outpost_engi_0
@@ -390,7 +390,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpostEngi
   id: RMCAreaStrataInteriorOutpostEngiDrome
-  name: 前哨站 - 机场
+  name: "Outpost - Aerodome"
   components:
   - type: Sprite
     state: outpost_engi_4
@@ -398,7 +398,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpostEngiDrome
   id: RMCAreaStrataInteriorOutpostEngiDromeShuttle
-  name: 已拆解的 VDVK Eagle Mk 4
+  name: "Dismantled VDVK Eagle Mk 4"
   components:
   - type: Sprite
     state: outpost_engi_3
@@ -406,7 +406,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpostEngiDrome
   id: RMCAreaStrataInteriorOutpostEngiDromeShuttleMK3
-  name: VDVK 鹰 Mk3
+  name: "VDVK Eagle Mk 3"
   components:
   - type: Sprite
     state: outpost_engi_3
@@ -414,7 +414,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorShuttleSof
-  name: UPP-DS-3 ‘乌鸦’
+  name: "UPP-DS-3 'Voron'"
   components:
   - type: Sprite
     state: outpost_engi_3
@@ -430,7 +430,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostSecurity
-  name: 前哨站 - 安保
+  name: "Outpost - Security"
   components:
   - type: Sprite
     state: outpost_sec_0
@@ -440,7 +440,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostAdmin
-  name: 前哨站 - 行政
+  name: "Outpost - Administration"
   components:
   - type: Sprite
     state: outpost_admin_0
@@ -459,7 +459,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostCanteen
-  name: 前哨站 - 食堂
+  name: "Outpost - Canteen"
   components:
   - type: Sprite
     state: outpost_canteen_0
@@ -477,7 +477,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorOutpostCanteen
   id: RMCAreaStrataInteriorOutpostCanteenBar
-  name: 前哨站 - 酒吧
+  name: "Outpost - Bar"
   components:
   - type: Sprite
     state: outpost_canteen_2
@@ -485,7 +485,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorMiningOutpost
-  name: 采矿前哨站 - 中部
+  name: "Mining Outpost - Central"
   components:
   - type: Sprite
     state: dorms_0
@@ -507,7 +507,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorMiningOutpost
   id: RMCAreaStrataInteriorMiningOutpostSouthDormitories
-  name: 采矿前哨站 - 南部宿舍
+  name: "Mining Outpost - South Dormitories"
   components:
   - type: Sprite
     state: dorms_3
@@ -527,7 +527,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorMiningOutpost
   id: RMCAreaStrataInteriorMiningOutpostMaintenance
-  name: 采矿前哨站——宿舍维护
+  name: "Mining Outpost - Dormitory Maintenance"
   components:
   - type: Sprite
     state: outpost_maint
@@ -547,7 +547,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorMiningOutpost
   id: RMCAreaStrataInteriorMiningOutpostHive
-  name: 采矿前哨站 - 宿舍地热储存室
+  name: "Mining Outpost - Dormitory Geothermal Storage"
   components:
   - type: Sprite
     state: dorms_beno
@@ -567,7 +567,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorMiningOutpost
   id: RMCAreaStrataInteriorMiningOutpostCanteen
-  name: 采矿前哨站 - 宿舍食堂
+  name: "Mining Outpost - Dormitory Canteen"
   components:
   - type: Sprite
     state: dorms_canteen
@@ -587,7 +587,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorMiningOutpost
   id: RMCAreaStrataInteriorMiningOutpostFlightControl
-  name: 采矿前哨站 - 飞行控制
+  name: "Mining Outpost - Flight Control"
   components:
   - type: Sprite
     state: dorms_lobby
@@ -607,7 +607,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorAdministration
-  name: 飞行控制办公室
+  name: "Flight Control Offices"
   components:
   - type: Sprite
     state: offices
@@ -618,7 +618,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorWoodenHospital
-  name: 木制医院——医院主体
+  name: "Wooden Hospital - Hospital Proper"
   components:
   - type: Sprite
     state: cabin3
@@ -628,7 +628,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorWoodenRuins
-  name: 老木楼
+  name: "Old Wooden Building"
   components:
   - type: Sprite
     state: cabin3
@@ -647,22 +647,22 @@
 - type: entity
   parent: RMCAreaStrataInteriorCheckpoints
   id: RMCAreaStrataInteriorCheckpointsNorthArmor
-  name: 北部安保装甲检查站
+  name: "North Security Armored Checkpoint"
 
 - type: entity
   parent: RMCAreaStrataInteriorCheckpoints
   id: RMCAreaStrataInteriorCheckpointsNorth
-  name: 着陆区北部安全检查站
+  name: "Landing Zone North Security Checkpoint"
 
 - type: entity
   parent: RMCAreaStrataInteriorCheckpoints
   id: RMCAreaStrataInteriorCheckpointsWest
-  name: 着陆区西侧安全检查站
+  name: "Landing Zone West Security Checkpoint"
 
 - type: entity
   parent: RMCAreaStrataInteriorCheckpoints
   id: RMCAreaStrataInteriorCheckpointsSouth
-  name: 着陆区南部安全检查站
+  name: "Landing Zone South Security Checkpoint"
   components:
   - type: Area
     linkedLz: dropship_lz2
@@ -670,7 +670,7 @@
 - type: entity
   parent: RMCAreaStrataInteriorCheckpoints
   id: RMCAreaStrataInteriorCheckpointsOutpost
-  name: 前哨站 - 甲板安全检查站
+  name: "Outpost - Deck Security Checkpoint"
   components:
   - type: Sprite
     state: rdecks_sec
@@ -678,7 +678,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorPartsStorage
-  name: 工程 - 零件存储
+  name: "Engineering - Parts Storage"
   components:
   - type: Sprite
     state: outpost_engi_1
@@ -688,7 +688,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorGeneratorSubstation
-  name: 工程 - 发电机变电站
+  name: "Engineering - Generator Substation"
   components:
   - type: Sprite
     state: outpost_engi_1
@@ -696,7 +696,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorPartsStorageExterior
-  name: 工程 - 零件存储外部
+  name: "Engineering - Parts Storage Exterior"
   components:
   - type: Sprite
     state: outpost_engi_4
@@ -714,7 +714,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorPartsStorageCave
-  name: 工程 - 零件存储区外部
+  name: "Engineering - Parts Storage Exterior"
   components:
   - type: Sprite
     state: outpost_engi_4
@@ -733,7 +733,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorBball
-  name: 前哨站 - 篮球场
+  name: "Outpost - Basket Ball Court"
   components:
   - type: Sprite
     state: outpost_gen_4
@@ -743,7 +743,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorBballCave
-  name: 前哨站 - 篮球洞穴
+  name: "Outpost - B-Ball Caves"
   components:
   - type: Sprite
     state: hive_1
@@ -762,7 +762,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorSecureCheckpoint
-  name: 安全检查点直通
+  name: "Secure Checkpoint Passthrough"
   components:
   - type: Sprite
     state: outpost_engi_0
@@ -781,7 +781,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorUndergroundDorms
-  name: 请勿使用。
+  name: "Do not use."
   components:
   - type: Sprite
     state: ug_jung_dorm
@@ -800,52 +800,52 @@
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsSec1
-  name: '丛林深处 - 安保宿舍 #1'
+  name: "Deep Jungle - Security Dorm \\#1"
 
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsSec2
-  name: '深丛林 - 安保宿舍 #2'
+  name: "Deep Jungle - Security Dorm \\#2"
 
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsAdmin1
-  name: 丛林深处 - 总参谋部1号宿舍
+  name: "Deep Jungle - General Staff Dorm \\#1"
 
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsAdmin2
-  name: 丛林深处－总参谋部宿舍2号
+  name: "Deep Jungle - General Staff Dorm \\#2"
 
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsAdmin3
-  name: 深丛林 - 总参谋部3号宿舍
+  name: "Deep Jungle - General Staff Dorm \\#3"
 
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsAdmin4
-  name: 丛林深处－总参谋部宿舍4号
+  name: "Deep Jungle - General Staff Dorm \\#4"
 
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsMed1
-  name: 深邃丛林 - 医疗宿舍1号
+  name: "Deep Jungle - Medical Dorm \\#1"
 
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsMed2
-  name: 深丛林 - 医疗宿舍2号
+  name: "Deep Jungle - Medical Dorm \\#2"
 
 - type: entity
   parent: RMCAreaStrataInteriorUndergroundDorms
   id: RMCAreaStrataInteriorUndergroundDormsBotany
-  name: 植物研究站
+  name: "Botanical Research Station"
 
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorOutpostPlatform
-  name: 深丛林 - 平台
+  name: "Deep Jungle - Platform"
   components:
   - type: Sprite
     state: ug_jung_1
@@ -855,7 +855,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorCarplakeCenter
-  name: 丛林深处 - 湖心岛
+  name: "Deep Jungle - Lake Center Island"
   components:
   - type: Sprite
     state: ug_jung_1
@@ -863,7 +863,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorDeepJungle
-  name: 请勿使用。
+  name: "Do not use."
   components:
   - type: Sprite
     state: ug_jung_0
@@ -883,7 +883,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleCarplakeNorth
-  name: 深丛林——鲤鱼湖以北
+  name: "Deep Jungle - North of Carp Lake"
   components:
   - type: Sprite
     state: ug_jung_6
@@ -891,7 +891,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleCarplakeEast
-  name: 丛林深处——鲤鱼湖以东
+  name: "Deep Jungle - East of Carp Lake"
   components:
   - type: Sprite
     state: ug_jung_5
@@ -899,7 +899,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJunglePlatform
-  name: 深丛林——平台以南
+  name: "Deep Jungle - South of the Platform"
   components:
   - type: Sprite
     state: ug_jung_4
@@ -907,7 +907,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJunglePlatformEast
-  name: 深丛林——平台以东
+  name: "Deep Jungle - East of the Platform"
   components:
   - type: Sprite
     state: ug_jung_0
@@ -925,7 +925,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleHotSprings
-  name: 密林深处－温泉
+  name: "Deep Jungle - Hot Springs"
   components:
   - type: Sprite
     state: ug_jung_4
@@ -935,7 +935,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleOldTunnels
-  name: 密林深处 - 旧路 - 机密研究站以西
+  name: "Deep Jungle - Old Path - West of Classified Research Station"
   components:
   - type: Sprite
     state: ug_jung_mine_1
@@ -954,7 +954,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleNorth
-  name: 深林 - 机密研究站以南
+  name: "Deep Jungle - South of Classified Research Station"
   components:
   - type: Sprite
     state: ug_jung_6
@@ -964,7 +964,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleWest
-  name: 深丛林——行星核心监测点以西
+  name: "Deep Jungle - West of Planetary Core Monitoring"
   components:
   - type: Sprite
     state: ug_jung_6
@@ -974,7 +974,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleSouth
-  name: 深丛林 - 行星核心监测点以南
+  name: "Deep Jungle - South of Planetary Core Monitoring"
   components:
   - type: Sprite
     state: ug_jung_7
@@ -984,7 +984,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleEast
-  name: 深邃丛林——行星核心监测点以东
+  name: "Deep Jungle - East of Planetary Core Monitoring"
   components:
   - type: Sprite
     state: ug_jung_8
@@ -994,7 +994,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJunglePlanetCoreResearchStationExterior
-  name: 深林 - 行星核心监测研究站
+  name: "Deep Jungle - Planetary Core Monitoring Research Station"
   components:
   - type: Sprite
     state: ug_jung_8
@@ -1004,7 +1004,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleRuin
-  name: 深林秘境 - 远古宿舍
+  name: "Deep Jungle - Ancient Dorms"
   components:
   - type: Sprite
     state: ug_jung_mine_4
@@ -1012,7 +1012,7 @@
 - type: entity
   parent: RMCAreaStrataExteriorDeepJungle
   id: RMCAreaStrataExteriorDeepJungleTearlake
-  name: 幽深丛林——哭泣之池
+  name: "Deep Jungle - Weeping Pool"
   components:
   - type: Sprite
     state: ug_jung_3
@@ -1020,7 +1020,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorPlanetCoreResearchStation
-  name: 深丛林——行星核心监测研究站
+  name: "Deep Jungle - Planetary Core Monitoring Research Station"
   components:
   - type: Sprite
     state: ug_jung_5
@@ -1039,7 +1039,7 @@
 - type: entity
   parent: RMCAreaStrataInterior
   id: RMCAreaStrataInteriorResearch
-  name: 丛林深处 - 机密研究站
+  name: "Deep Jungle - Classified Research Station"
   components:
   - type: Sprite
     state: ug_jung_2
@@ -1058,7 +1058,7 @@
 - type: entity
   parent: RMCAreaStrataExterior
   id: RMCAreaStrataExteriorRestricted
-  name: 超级秘密制作人员名单房间
+  name: "Super Secret Credits Room"
   components:
   - type: Sprite
     state: marshwater
@@ -1082,14 +1082,14 @@
 - type: entity
   parent: RMCAreaStrataInteriorCheckpoints
   id: RMCAreaStrataInteriorCheckpointsClf
-  name: 极北装甲检查站
+  name: "Far North Armored Checkpoint"
 
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostClfDorms
-  name: 远北宿舍
+  name: "Far North Dormitory"
 
 - type: entity
   parent: RMCAreaStrataInteriorOutpost
   id: RMCAreaStrataInteriorOutpostClfOffice
-  name: 远北办公室
+  name: "Far North Office"

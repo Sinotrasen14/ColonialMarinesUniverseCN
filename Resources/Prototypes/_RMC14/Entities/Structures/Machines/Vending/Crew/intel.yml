@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechIntelGear
-  name: ColMarTech情报官装备架
-  description: 一个供情报官使用的自动化装备架。
+  name: "ColMarTech intelligence officer gear rack"
+  description: "An automated gear rack for IOs."
   components:
   - type: AccessReader
     access:
@@ -112,8 +112,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechIntelEquipment
-  name: ColMarTech情报官装备架
-  description: 一个自动化装备架，与一个巨大的 IO 标准配发装备储存库相连。
+  name: "ColMarTech intelligence officer equipment rack"
+  description: "An automated rack hooked up to a colossal storage of IO standard-issue equipment."
   components:
   - type: AccessReader
     access:
@@ -229,8 +229,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechIntelWeapons
-  name: ColMarTech情报官武器架
-  description: 一个自动化武器架，连接着一处存放标准配发武器的小型储藏库。仅限情报官使用。
+  name: "ColMarTech intelligence officer weapons rack"
+  description: "An automated weapon rack hooked up to a small storage of standard-issue weapons. Can be accessed only by the Intelligence Officers."
   components:
   - type: AccessReader
     access:
@@ -309,8 +309,8 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCVendorBundleIntel
-  name: 必备情报套装
-  description: 包含撬棍、富尔顿回收装置、情报探测器和望远镜。
+  name: "essential intel set"
+  description: "Contains a crowbar, fultons, an intel detector, and binoculars."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/intel_detector.rsi
@@ -325,7 +325,7 @@
 - type: entity
   parent: RMCKitBase
   id: RMCKitIntel
-  name: 野战情报支援装备
+  name: "field intelligence support kit"
   components:
   - type: Storage
     maxItemSize: Huge

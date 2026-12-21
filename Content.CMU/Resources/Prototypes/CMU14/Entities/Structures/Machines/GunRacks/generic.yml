@@ -1,9 +1,9 @@
 - type: entity
   parent: RMCGunRackBase
   id: CMUGunRackGenericEmpty
-  name: 壁挂式枪架
+  name: "wall-mounted gun rack"
   suffix: Generic, Two Guns, Empty
-  description: 一个壁挂式枪架，可容纳两支枪械。
+  description: "A wall-mounted rack with room for two firearms."
   components:
   - type: Transform
     noRot: false

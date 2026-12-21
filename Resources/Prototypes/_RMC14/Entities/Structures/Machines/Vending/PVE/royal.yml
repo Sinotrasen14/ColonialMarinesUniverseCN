@@ -1,9 +1,9 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCRoyalAssaultEngineerVendor
-  name: 维-汤 工程装备架
+  name: "We-Yu section engineering equipment rack"
   suffix: PVE, RCM
-  description: 一个自动化装备架，连接着庞大的突击工程师制式装备储备库。
+  description: "An automated rack hooked up to a colossal storage of assault engineer standard-issue equipment."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
@@ -51,9 +51,9 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCRoyalMedicalAssistantVendor
-  name: 维-汤 医疗设备架
+  name: "We-Yu section medical equipment rack"
   suffix: PVE, RCM
-  description: 一个自动化设备架，连接着一个存放医疗助理标准配发设备的庞大储备库。
+  description: "An automated rack hooked up to a colossal storage of medical assistant standard-issue equipment."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/medical_gear.rsi
@@ -105,8 +105,8 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCRoyalBombSpecVendor
-  name: 维-汤 火力支援装备架                           # Labeled "OFS" in parity.
-  description: 一个与庞大的火力支援专家标准配发装备储备相连的自动化装备架。
+  name: "We-Yu Section Fire Support Gear Rack"                           # Labeled "OFS" in parity.
+  description: "An automated rack hooked up to a colossal storage of bombardment specialist standard-issue equipment."
   suffix: PVE, RCM
   components:
   - type: AccessReader
@@ -185,8 +185,8 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCRoyalScoutSniperVendor
-  name: 维-汤 侦察狙击装备架
-  description: 一个连接到庞大侦察狙击手标准配发装备储备库的自动化装备架。
+  name: "We-Yu Section Scout-Sniper Gear Rack"
+  description: "An automated rack hooked up to a colossal storage of scout-sniper standard-issue equipment."
   suffix: PVE, RCM
   components:
   - type: AccessReader
@@ -239,8 +239,8 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCColMarTechSurplusRCMPVE
-  name: 维-汤 剩余军服供应商
-  description: 一个自动挂架，连接着一个小型皇家王冠海军陆战队制服储存库。
+  name: "We-Yu Section Surplus Uniform Vendor"
+  description: "An automated rack hooked up to a small storage of Royal Crown Marines uniforms."
   suffix: PVE, RCM
   components:
   - type: Sprite
@@ -362,8 +362,8 @@
   parent: ColMarTechBase
   id: RMCColMarTechUtilitiesRCMPVE
   suffix: PVE, RCM
-  name: 维-汤自动公用设施区售货机
-  description: 一台自动补给架，连接着一个小型仓储，里面存放着各类公用设施、工具和医疗用品。任何皇家陆战队员都可以取用。
+  name: "We-Yu Automated Utilities Section Vendor"
+  description: "An automated supply rack hooked up to a small storage of various utilities, tools, and medical supplies. Can be accessed by any Royal marine."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/prep.rsi

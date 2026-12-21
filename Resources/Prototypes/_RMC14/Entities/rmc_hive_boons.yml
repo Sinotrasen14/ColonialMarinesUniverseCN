@@ -1,7 +1,7 @@
 - type: entity
   abstract: true
   id: RMCHiveBoonBase
-  name: 蜂巢恩赐
+  name: "hive boon"
   components:
   - type: HiveBoonDefinition
     cost: 1
@@ -9,8 +9,8 @@
 - type: entity
   parent: RMCHiveBoonBase
   id: RMCHiveBoonFireResistance
-  name: 火焰抗性恩赐
-  description: 使所有异形在5分钟内免疫火焰。
+  name: "Boon of Fire Resistance"
+  description: "Makes all xenomorphs immune to fire for 5 minutes."
   components:
   - type: HiveBoonDefinition
     duration: 5m
@@ -20,8 +20,8 @@
 - type: entity
   parent: RMCHiveBoonBase
   id: RMCHiveBoonEvolution
-  name: 次级进化恩赐
-  description: 使异形进化速度翻倍，持续5分钟。
+  name: "Minor Boon of Evolution"
+  description: "Doubles evolution speed for 5 minutes."
   components:
   - type: HiveBoonDefinition
     duration: 5m
@@ -33,8 +33,8 @@
 - type: entity
   parent: RMCHiveBoonBase
   id: RMCHiveBoonAggression
-  name: 次级攻击恩赐
-  description: 使所有异形造成的伤害提高5点，持续5分钟。
+  name: "Minor Boon of Aggression"
+  description: "Increases all xenomorph damage by 5 for 5 minutes."
   components:
   - type: HiveBoonDefinition
     duration: 5m
@@ -46,8 +46,8 @@
 - type: entity
   parent: RMCHiveBoonBase
   id: RMCHiveBoonEvolutionMajor
-  name: 强效进化恩赐
-  description: 使异形进化速度翻倍，持续10分钟，且无需产卵器即可推进进化进度。
+  name: "Major Boon of Evolution"
+  description: "Doubles evolution speed for 10 minutes, and allows evolution progress without an ovipositor."
   components:
   - type: HiveBoonDefinition
     cost: 2
@@ -63,8 +63,8 @@
 - type: entity
   parent: RMCHiveBoonBase
   id: RMCHiveBoonAggressionMajor
-  name: 强效攻击恩赐
-  description: 使所有异形造成的伤害提高10点，持续10分钟。
+  name: "Major Boon of Aggression"
+  description: "Increases all xenomorph damage by 10 for 10 minutes."
   components:
   - type: HiveBoonDefinition
     cost: 2
@@ -79,8 +79,8 @@
 - type: entity
   parent: RMCHiveBoonBase
   id: RMCHiveBoonAdaptability
-  name: 适应性恩赐
-  description: 允许每只异形转变为同阶级的其他种姓形态。
+  name: "Boon of Adaptability"
+  description: "Allows each xenomorph to change to a different caste of the same tier."
   components:
   - type: HiveBoonDefinition
     cost: 2
@@ -92,8 +92,8 @@
 - type: entity
   parent: RMCHiveBoonBase
   id: RMCHiveBoonLarvaSurge
-  name: 幼虫狂潮
-  description: 立即为蜂巢提供5只幼虫。
+  name: "Surge of Larva"
+  description: "Provides 5 larva instantly to the hive."
   components:
   - type: HiveBoonDefinition
     cost: 5
@@ -104,8 +104,8 @@
 - type: entity
   parent: RMCHiveBoonBase
   id: RMCHiveBoonKing
-  name: 唤醒异形国王
-  description: 唤醒一头庞大的异形巨兽，能一路撕裂防御工事与血肉之躯。需要蜂巢核心周围拥有开阔空间方可生成。
+  name: "His Grace"
+  description: "A huge behemoth of a xenomorph which can tear its way through defenses and flesh alike. Requires open space around the hive core to spawn."
   components:
   - type: HiveBoonDefinition
     cost: 0
@@ -121,8 +121,8 @@
 - type: entity
   parent: BaseHiveStructure
   id: RMCHiveCocoonKing
-  name: 异形茧
-  description: 一个巨大且正在搏动着的异形茧。
+  name: "alien cocoon"
+  description: "A large pulsating cocoon."
   components:
   - type: Transform
     anchored: true

@@ -18,8 +18,8 @@
 - type: entity
   parent: ColMarTechCargo
   id: ColMarTechCargoGuns
-  name: ASRS 自动军械售货机
-  description: 一个自动化补给架，连接着一个存放各类枪械、爆炸物、负载搬运装备及其他杂项物品的大型仓储。可由后勤官与军需技术员取用。
+  name: "ASRS automated armaments vendor"
+  description: "An automated supply rack hooked up to a big storage of various firearms, explosives, load carrying equipment, and other miscellaneous items. Can be accessed by the Logistics Officer and Requisitions Technicians."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_wall/guns.rsi
@@ -373,8 +373,8 @@
 - type: entity
   parent: ColMarTechCargo
   id: ColMarTechCargoAmmo
-  name: ASRS自动弹药售货机
-  description: 一个连接着可储存多种弹药的大型仓库的自动补给架。后勤官和军需技术员可以使用。
+  name: "ASRS automated munition vendor"
+  description: "An automated supply rack hooked up to a big storage of various ammunition types. Can be accessed by the Logistics Officer and Requisitions Technicians."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_wall/ammo.rsi
@@ -603,8 +603,8 @@
 - type: entity
   parent: ColMarTechCargo
   id: ColMarTechCargoAttachments
-  name: 神盾军械配件售货机
-  description: 一台自动补给架，连接着一个大型武器配件仓库。可由后勤官和军需技术员使用。
+  name: "AEGIS Armaments attachments vendor"
+  description: "An automated supply rack hooked up to a big storage of weapons attachments. Can be accessed by the Logistics Officer and Requisitions Technicians."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_wall/attachments.rsi
@@ -704,8 +704,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechCargoUniform
-  name: ASRS剩余制服售货机
-  description: 一台自动补给架，连接着一个存放标准海军陆战队制服的大型仓库。可由后勤军官和补给技术员使用。
+  name: "ASRS surplus uniform vendor"
+  description: "An automated supply rack hooked up to a big storage of standard marine uniforms. Can be accessed by the Logistics Officer and Requisitions Technicians."
   suffix: Requisitions
   components:
   - type: AccessReader

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMUDropshipAmmoHowitzerHE
   id: CMUDropshipAmmoHowitzerGPS
-  name: PGU-48/B 105mm GPS-guided High-Explosive shell
-  description: A GPS-guided 105mm high-explosive shell for the M137 Howitzer. Program it with a friendly ground rangefinder report before firing. It carries the same explosive payload as the standard HE shell.
+  name: PGU-48/B 105毫米GPS制导高爆弹
+  description: 一种用于M137榴弹炮的GPS制导105毫米高爆弹。发射前需使用友方地面测距仪报告进行编程。它携带与标准高爆弹相同的爆炸载荷。
   components:
   - type: DropshipAmmo
     ammoType: howitzer_105mm_gps
@@ -16,8 +16,8 @@
 - type: entity
   parent: CMUDropshipAmmoHowitzerRackHE
   id: CMUDropshipAmmoHowitzerRackGPS
-  name: M137 105mm GPS-guided HE shell rack
-  description: A heavy rack holding four PGU-48/B 105mm GPS-guided high-explosive shells for the M137 Howitzer. Too heavy to carry - drag it or move it with a powerloader.
+  name: M137 105毫米GPS制导高爆弹架
+  description: 一个重型弹架，可容纳四枚用于M137榴弹炮的PGU-48/B 105毫米GPS制导高爆弹。太重无法携带——请拖拽它或使用动力装载机移动。
   components:
   - type: ItemSlots
     slots:

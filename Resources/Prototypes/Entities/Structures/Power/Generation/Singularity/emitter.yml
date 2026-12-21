@@ -1,8 +1,8 @@
 - type: entity
   parent: [SmallConstructibleMachine, StructureHealthMachineStrong]
   id: Emitter
-  name: 发射器 | emitter
-  description: 重型工业激光器。开启后持续发射。 | A heavy duty industrial laser. Shoots non-stop when turned on.
+  name: "emitter"
+  description: "A heavy duty industrial laser. Shoots non-stop when turned on."
   placement:
     mode: SnapgridCenter
   components:

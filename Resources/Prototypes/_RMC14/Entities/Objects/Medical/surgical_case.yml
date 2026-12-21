@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStorageItem
   id: CMSurgicalCase
-  name: 手术器械箱
-  description: 这是一个用于存放基本手术器械的医疗箱。                                   # TODO RMC14 extended description with instructions for treating internal bleeds once those are added
+  name: "surgical case"
+  description: "It's a medical case for storing basic surgical tools."                                   # TODO RMC14 extended description with instructions for treating internal bleeds once those are added
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/surgical_case.rsi
@@ -75,8 +75,8 @@
 - type: entity
   parent: CMSurgicalCase
   id: RMCSurgicalCaseRCM
-  name: RCM外科手术箱
-  description: 一种供皇家皇冠海军陆战队使用的改进型外科手术箱，可容纳更多工具。
+  name: "RCM surgical case"
+  description: "An improved surgical case used by the Royal Crown Marines, capable of fitting more tools."
   suffix: RCM
   components:
   - type: Storage

@@ -4,15 +4,15 @@
 - type: stack
   parent: BaseMediumStack
   id: RUMCSharpStake
-  name: sharpened stake
+  name: 削尖的木桩
   icon: { sprite: CMU14/Objects/Tools/sharp_stake.rsi, state: icon }
   spawn: RUMCSharpStake
 
 - type: entity
   parent: BaseItem
   id: RUMCSharpStake
-  name: sharpened stake
-  description: "A stake with its end sharpened and fire-hardened. A palisade is made of them."
+  name: 削尖的木桩
+  description: "一根末端削尖并经火烤硬化的木桩。栅栏就是用它们制成的。"
   components:
   - type: Sprite
     noRot: true
@@ -54,8 +54,8 @@
 - type: entity
   parent: BaseStructure
   id: RUMCSpikes
-  name: spikes
-  description: Steel spikes set on the floor close together with their points up. Whoever falls onto them is run through, and the higher the fall the worse.
+  name: 尖刺
+  description: 紧密排列在地面上、尖端朝上的钢制尖刺。任何人跌落到上面都会被刺穿，跌落得越高伤势越重。
   placement:
     mode: SnapgridCenter
   components:
@@ -135,8 +135,8 @@
 
 - type: construction
   id: RUMCSpikesRecipe
-  name: spikes
-  description: Steel spikes set on the floor with their points up. Whoever falls onto them is run through, the harder the higher the fall.
+  name: 尖刺
+  description: 排列在地面上、尖端朝上的钢制尖刺。任何人跌落到上面都会被刺穿，跌落得越高刺得越深。
   graph: RUMCSpikesGraph
   startNode: start
   targetNode: built
@@ -155,8 +155,8 @@
 - type: entity
   parent: BaseStructure
   id: RUMCPalisade
-  name: palisade
-  description: A wall of sharpened stakes set close together and lashed with planks. Nothing gets through it without cutting or burning it.
+  name: 栅栏
+  description: 由紧密排列的削尖木桩组成、并用木板捆扎的墙。不砍断或烧毁它就无法通过。
   placement:
     mode: SnapgridCenter
   components:
@@ -244,8 +244,8 @@
 
 - type: construction
   id: RUMCPalisadeRecipe
-  name: palisade
-  description: A wall of sharpened stakes lashed with planks. It stops whoever goes at it.
+  name: 栅栏
+  description: 一排用木板绑扎的削尖木桩。它能挡住任何冲向它的人。
   graph: RUMCPalisadeGraph
   startNode: start
   targetNode: built

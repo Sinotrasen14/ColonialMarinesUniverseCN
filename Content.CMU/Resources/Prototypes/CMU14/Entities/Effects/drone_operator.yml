@@ -1,7 +1,7 @@
 - type: entity
   id: CMUDroneOperatorTransferEffect
   categories: [HideSpawnMenu]
-  name: 远程驾驶转移
+  name: "remote piloting transfer"
   components:
     - type: PointLight
       radius: 1.35
@@ -16,7 +16,7 @@
 - type: entity
   id: CMUDroneOperatorConnectBeamEffect
   categories: [HideSpawnMenu]
-  name: 远程驾驶连接光束
+  name: "remote piloting connect beam"
   components:
     - type: PointLight
       radius: 1.4
@@ -33,7 +33,7 @@
 - type: entity
   id: CMUDroneAndroidDisconnectBeamEffect
   categories: [HideSpawnMenu]
-  name: 远程驾驶断开光束
+  name: "remote piloting disconnect beam"
   components:
     - type: PointLight
       radius: 1.4
@@ -50,7 +50,7 @@
 - type: entity
   id: CMUDroneAndroidDormantEffect
   categories: [HideSpawnMenu]
-  name: 休眠安卓信号
+  name: "dormant android signal"
   components:
     - type: PointLight
       radius: 1.25

@@ -26,6 +26,18 @@ public sealed partial class CCVars
         CVarDef.Create("cmu.game.hostname_round_suffix", false, CVar.SERVERONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// Seconds the round-start planet vote stays open.
+    /// </summary>
+    public static readonly CVarDef<int> CMUPlanetVoteDuration =
+        CVarDef.Create("cmu.game.planet_vote_duration", 30, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Seconds the post-roundstart threat vote stays open.
+    /// </summary>
+    public static readonly CVarDef<int> CMUThreatVoteDuration =
+        CVarDef.Create("cmu.game.threat_vote_duration", 30, CVar.SERVERONLY);
+
+    /// <summary>
     /// Force on Force round time limit in minutes; 0 uses the FoFTimeLimitRule prototype value.
     /// </summary>
     public static readonly CVarDef<int> FoFTimeLimitMinutes =

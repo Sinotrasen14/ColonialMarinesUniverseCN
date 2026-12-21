@@ -1,7 +1,7 @@
 - type: entity
   parent: BaseItem
   id: FloorTileItemBase
-  description: 这些可以作为相当不错的投掷武器。 | These could work as a pretty decent throwing weapon.
+  description: "These could work as a pretty decent throwing weapon."
   abstract: true
   components:
   - type: Sprite
@@ -39,7 +39,7 @@
     - ExpandingRepairingStation
 
 - type: entity
-  name: 深色钢纹棋盘格瓷砖 | steel dark checker tile
+  name: "steel dark checker tile"
   parent: FloorTileItemSteel
   id: FloorTileItemSteelCheckerDark
   components:
@@ -53,7 +53,7 @@
     stackType: FloorTileSteelCheckerDark
 
 - type: entity
-  name: 钢光棋盘格瓷砖 | steel light checker tile
+  name: "steel light checker tile"
   parent: FloorTileItemSteel
   id: FloorTileItemSteelCheckerLight
   components:
@@ -67,7 +67,7 @@
     stackType: FloorTileSteelCheckerLight
 
 - type: entity
-  name: 暗色瓷砖 | dark tile
+  name: "dark tile"
   parent: FloorTileItemBase
   id: FloorTileItemDark
   components:
@@ -86,7 +86,7 @@
     node: darktile
 
 - type: entity
-  name: 深色钢人字纹 | dark steel herringbone
+  name: "dark steel herringbone"
   parent: FloorTileItemDark
   id: FloorTileItemDarkHerringbone
   components:
@@ -100,7 +100,7 @@
     stackType: FloorTileDarkHerringbone
 
 - type: entity
-  name: 暗钢迷你瓷砖 | dark steel mini tile
+  name: "dark steel mini tile"
   parent: FloorTileItemDark
   id: FloorTileItemDarkMini
   components:
@@ -114,7 +114,7 @@
     stackType: FloorTileDarkMini
 
 - type: entity
-  name: 暗钢单色瓷砖 | dark steel mono tile
+  name: "dark steel mono tile"
   parent: FloorTileItemDark
   id: FloorTileItemDarkMono
   components:
@@ -128,7 +128,7 @@
     stackType: FloorTileDarkMono
 
 - type: entity
-  name: 暗钢铺面 | dark steel pavement
+  name: "dark steel pavement"
   parent: FloorTileItemDark
   id: FloorTileItemDarkPavement
   components:
@@ -142,7 +142,7 @@
     stackType: FloorTileDarkPavement
 
 - type: entity
-  name: 深色钢制垂直铺面 | dark steel vertical pavement
+  name: "dark steel vertical pavement"
   parent: FloorTileItemDark
   id: FloorTileItemDarkPavementVertical
   components:
@@ -158,7 +158,7 @@
 - type: entity
   parent: FloorTileItemDark
   id: FloorTileItemDarkVerticalSlatsBordered
-  name: 深色钢边竖向板条瓷砖 | dark steel bordered vertical slat tile
+  name: "dark steel bordered vertical slat tile"
   components:
   - type: Sprite
     state: dark-vertical-slats
@@ -172,7 +172,7 @@
 - type: entity
   parent: FloorTileItemDark
   id: FloorTileItemDarkHorizontalSlatsBordered
-  name: 深色钢边水平板条瓷砖 | dark steel bordered horizontal slat tile
+  name: "dark steel bordered horizontal slat tile"
   components:
   - type: Sprite
     state: dark-horizontal-slats
@@ -184,7 +184,7 @@
     stackType: FloorTileDarkHorizontalSlatsBordered
 
 - type: entity
-  name: 钢砖 | steel tile
+  name: "steel tile"
   parent: FloorTileItemBase
   id: FloorTileItemSteel
   components:
@@ -203,7 +203,7 @@
     node: steeltile
 
 - type: entity
-  name: 钢单瓦 | steel mono tile
+  name: "steel mono tile"
   parent: FloorTileItemSteel
   id: FloorTileItemSteelMono
   components:
@@ -219,7 +219,7 @@
 - type: entity
   parent: FloorTileItemSteel
   id: FloorTileItemSteelVerticalSlatsBordered
-  name: 钢制竖边板条瓷砖 | steel vertical bordered slat tile
+  name: "steel vertical bordered slat tile"
   components:
   - type: Sprite
     state: steel-vertical-slats
@@ -233,7 +233,7 @@
 - type: entity
   parent: FloorTileItemSteel
   id: FloorTileItemSteelHorizontalSlatsBordered
-  name: 钢制水平带边框板条瓦 | steel horizontal bordered slat tile
+  name: "steel horizontal bordered slat tile"
   components:
   - type: Sprite
     state: steel-horizontal-slats
@@ -245,7 +245,7 @@
     stackType: FloorTileSteelHorizontalSlatsBordered
 
 - type: entity
-  name: 钢人字纹 | steel herringbone
+  name: "steel herringbone"
   parent: FloorTileItemSteel
   id: FloorTileItemSteelHerringbone
   components:
@@ -259,7 +259,7 @@
     stackType: FloorTileSteelHerringbone
 
 - type: entity
-  name: 钢制迷你瓷砖 | steel mini tile
+  name: "steel mini tile"
   parent: FloorTileItemSteel
   id: FloorTileItemSteelMini
   components:
@@ -273,7 +273,7 @@
     stackType: FloorTileSteelMini
 
 - type: entity
-  name: 钢制铺面 | steel pavement
+  name: "steel pavement"
   parent: FloorTileItemSteel
   id: FloorTileItemSteelPavement
   components:
@@ -287,7 +287,7 @@
     stackType: FloorTileSteelPavement
 
 - type: entity
-  name: 钢制垂直铺面 | steel vertical pavement
+  name: "steel vertical pavement"
   parent: FloorTileItemSteel
   id: FloorTileItemSteelPavementVertical
   components:
@@ -301,7 +301,7 @@
     stackType: FloorTileSteelPavementVertical
 
 - type: entity
-  name: 白色瓷砖 | white tile
+  name: "white tile"
   parent: FloorTileItemBase
   id: FloorTileItemWhite
   components:
@@ -320,7 +320,7 @@
     node: whitetile
 
 - type: entity
-  name: 白色钢人字纹 | white steel herringbone
+  name: "white steel herringbone"
   parent: FloorTileItemWhite
   id: FloorTileItemWhiteHerringbone
   components:
@@ -334,7 +334,7 @@
     stackType: FloorTileWhiteHerringbone
 
 - type: entity
-  name: 白色钢制迷你瓷砖 | white steel mini tile
+  name: "white steel mini tile"
   parent: FloorTileItemWhite
   id: FloorTileItemWhiteMini
   components:
@@ -348,7 +348,7 @@
     stackType: FloorTileWhiteMini
 
 - type: entity
-  name: 白钢单瓦 | white steel mono tile
+  name: "white steel mono tile"
   parent: FloorTileItemWhite
   id: FloorTileItemWhiteMono
   components:
@@ -362,7 +362,7 @@
     stackType: FloorTileWhiteMono
 
 - type: entity
-  name: 白钢路面 | white steel pavement
+  name: "white steel pavement"
   parent: FloorTileItemWhite
   id: FloorTileItemWhitePavement
   components:
@@ -376,7 +376,7 @@
     stackType: FloorTileWhitePavement
 
 - type: entity
-  name: 白钢立式铺面 | white steel vertical pavement
+  name: "white steel vertical pavement"
   parent: FloorTileItemWhite
   id: FloorTileItemWhitePavementVertical
   components:
@@ -392,7 +392,7 @@
 - type: entity
   parent: FloorTileItemWhite
   id: FloorTileItemWhiteVerticalSlatsBordered
-  name: 白色钢制竖边条纹瓷砖 | white steel vertical bordered slat tile
+  name: "white steel vertical bordered slat tile"
   components:
   - type: Sprite
     state: white-vertical-slats
@@ -406,7 +406,7 @@
 - type: entity
   parent: FloorTileItemWhite
   id: FloorTileItemWhiteHorizontalSlatsBordered
-  name: 白色钢质水平边框板条瓦 | white steel horizontal bordered slat tile
+  name: "white steel horizontal bordered slat tile"
   components:
   - type: Sprite
     state: white-horizontal-slats
@@ -418,7 +418,7 @@
     stackType: FloorTileWhiteHorizontalSlatsBordered
 
 - type: entity
-  name: 钢砖 | steel tile
+  name: "steel tile"
   parent: FloorTileItemBase
   id: FloorTileItemMetalDiamond
   components:
@@ -437,7 +437,7 @@
 #    node: steeltile
 
 - type: entity
-  name: 木地板 | wood floor
+  name: "wood floor"
   parent: FloorTileItemBase
   id: FloorTileItemWood
   components:
@@ -458,7 +458,7 @@
 - type: entity
   parent: FloorTileItemBase
   id: FloorTileItemTechmaintDark
-  name: 暗黑科技维护地板 | dark techmaint floor
+  name: "dark techmaint floor"
   components:
   - type: Sprite
     state: techfloordark
@@ -476,7 +476,7 @@
 - type: entity
   parent: FloorTileItemSteel
   id: FloorTileItemPlastic
-  name: 塑料地板 | plastic floor
+  name: "plastic floor"
   components:
   - type: Sprite
     state: steel-plastic
@@ -490,7 +490,7 @@
 - type: entity
   parent: FloorTileItemDark
   id: FloorTileItemDarkPlastic
-  name: 深色塑料地板 | dark plastic floor
+  name: "dark plastic floor"
   components:
   - type: Sprite
     state: dark-plastic
@@ -504,7 +504,7 @@
 - type: entity
   parent: FloorTileItemWhite
   id: FloorTileItemWhitePlastic
-  name: 白色塑料地板 | white plastic floor
+  name: "white plastic floor"
   components:
   - type: Sprite
     state: white-plastic
@@ -516,7 +516,7 @@
     stackType: FloorTileStackWhitePlastic
 
 - type: entity
-  name: 油毡地板 | linoleum floor
+  name: "linoleum floor"
   parent: FloorTileItemBase
   id: FloorTileItemLino
   components:
@@ -532,7 +532,7 @@
     stackType: FloorTileLino
 
 - type: entity
-  name: 蓝色瓷砖 | blue tile
+  name: "blue tile"
   parent: FloorTileItemBase
   id: FloorTileItemBlue
   components:
@@ -548,7 +548,7 @@
     stackType: FloorTileBlue
 
 - type: entity
-  name: 石灰瓦 | lime tile
+  name: "lime tile"
   parent: FloorTileItemBase
   id: FloorTileItemLime
   components:
@@ -565,7 +565,7 @@
 
 # Departmental
 - type: entity
-  name: 冷冻砖 | freezer tile
+  name: "freezer tile"
   parent: FloorTileItemBase
   id: FloorTileItemFreezer
   components:
@@ -581,7 +581,7 @@
     stackType: FloorTileFreezer
 
 - type: entity
-  name: 吧台瓷砖 | bar tile
+  name: "bar tile"
   parent: FloorTileItemBase
   id: FloorTileItemBar
   components:
@@ -597,7 +597,7 @@
     stackType: FloorTileBar
 
 - type: entity
-  name: 小丑瓷砖 | clown tile
+  name: "clown tile"
   parent: FloorTileItemBase
   id: FloorTileItemClown
   components:
@@ -613,7 +613,7 @@
     stackType: FloorTileClown
 
 - type: entity
-  name: mime 瓦片 | mime tile
+  name: "mime tile"
   parent: FloorTileItemBase
   id: FloorTileItemMime
   components:
@@ -629,7 +629,7 @@
     stackType: FloorTileMime
 
 - type: entity
-  name: 厨房瓷砖 | kitchen tile
+  name: "kitchen tile"
   parent: FloorTileItemBase
   id: FloorTileItemKitchen
   components:
@@ -645,7 +645,7 @@
     stackType: FloorTileKitchen
 
 - type: entity
-  name: 洗衣瓷砖 | laundry tile
+  name: "laundry tile"
   parent: FloorTileItemBase
   id: FloorTileItemLaundry
   components:
@@ -662,7 +662,7 @@
 
 # Carpets
 - type: entity
-  name: 蓝色街机地板 | blue arcade floor
+  name: "blue arcade floor"
   parent: FloorTileItemBase
   id: FloorTileItemArcadeBlue
   components:
@@ -678,7 +678,7 @@
     stackType: FloorTileStackArcadeBlue
 
 - type: entity
-  name: 红色街机地板 | red arcade floor
+  name: "red arcade floor"
   parent: FloorTileItemBase
   id: FloorTileItemArcadeRed
   components:
@@ -694,7 +694,7 @@
     stackType: FloorTileStackArcadeRed
 
 - type: entity
-  name: 小丑地毯地板 | clown carpet floor
+  name: "clown carpet floor"
   parent: FloorTileItemBase
   id: FloorTileItemCarpetClown
   components:
@@ -710,7 +710,7 @@
     stackType: FloorTileStackCarpetClown
 
 - type: entity
-  name: 办公室地毯地板 | office carpet floor
+  name: "office carpet floor"
   parent: FloorTileItemBase
   id: FloorTileItemCarpetOffice
   components:
@@ -726,7 +726,7 @@
     stackType: FloorTileStackCarpetOffice
 
 - type: entity
-  name: 拳击台地板 | boxing ring floor
+  name: "boxing ring floor"
   parent: FloorTileItemBase
   id: FloorTileItemBoxing
   components:
@@ -742,7 +742,7 @@
     stackType: FloorTileStackBoxing
 
 - type: entity
-  name: 健身房地板 | gym floor
+  name: "gym floor"
   parent: FloorTileItemBase
   id: FloorTileItemGym
   components:
@@ -759,7 +759,7 @@
 
 # Materials
 - type: entity
-  name: 金色楼层 | gold floor
+  name: "gold floor"
   parent: FloorTileItemBase
   id: FloorTileItemGold
   components:
@@ -775,7 +775,7 @@
     stackType: FloorTileGold
 
 - type: entity
-  name: 银色瓷砖 | silver tile
+  name: "silver tile"
   parent: FloorTileItemBase
   id: FloorTileItemSilver
   components:
@@ -792,7 +792,7 @@
 
 # Terrain
 - type: entity
-  name: 草地砖块 | grass tile
+  name: "grass tile"
   parent: FloorTileItemBase
   id: FloorTileItemGrass
   components:
@@ -808,7 +808,7 @@
     stackType: FloorTileGrass
 
 - type: entity
-  name: 丛林草地瓷砖 | jungle grass tile
+  name: "jungle grass tile"
   parent: FloorTileItemBase
   id: FloorTileItemGrassJungle
   components:
@@ -824,7 +824,7 @@
     stackType: FloorTileGrassJungle
 
 - type: entity
-  name: 雪砖 | snow tile
+  name: "snow tile"
   parent: FloorTileItemBase
   id: FloorTileItemSnow
   components:
@@ -840,7 +840,7 @@
     stackType: FloorTileSnow
 
 - type: entity
-  name: 木纹地板 | wood pattern floor
+  name: "wood pattern floor"
   parent: FloorTileItemBase
   id: FloorTileItemWoodPattern
   components:
@@ -858,7 +858,7 @@
 - type: entity
   id: FloorTileItemFlesh
   parent: FloorTileItemBase
-  name: 肉地板 | flesh floor
+  name: "flesh floor"
   components:
   - type: Sprite
     state: meat
@@ -875,7 +875,7 @@
     node: fleshTile
 
 - type: entity
-  name: 钢制维护地板 | steel maint floor
+  name: "steel maint floor"
   parent: FloorTileItemBase
   id: FloorTileItemSteelMaint
   components:
@@ -891,7 +891,7 @@
     stackType: FloorTileSteelMaint
 
 - type: entity
-  name: 光栅维护层 | grating maint floor
+  name: "grating maint floor"
   parent: FloorTileItemBase
   id: FloorTileItemGratingMaint
   components:
@@ -907,7 +907,7 @@
     stackType: FloorTileGratingMaint
 
 - type: entity
-  name: 网络瓦片 | web tile
+  name: "web tile"
   parent: FloorTileItemBase
   id: FloorTileItemWeb
   components:

@@ -1,2 +1,2 @@
-cmu-gloves-cut-take-off = Take them off first.
-cmu-gloves-cut-done = You cut the fingertips off the { $gloves }.
+cmu-gloves-cut-take-off = 先把它们取下来。
+cmu-gloves-cut-done = 你把 { $gloves } 的指尖剪掉了。

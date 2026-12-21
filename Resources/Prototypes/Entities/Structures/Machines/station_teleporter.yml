@@ -1,8 +1,8 @@
 - type: entity
   parent: [ConstructibleMachine, BaseMachinePowered]
   id: StationTeleporter
-  name: 传送器 | teleporter
-  description: 蓝空间技术的巅峰之作。一台巨大的传送器，能让你在眨眼间穿越广袤的距离。 | The peak of bluespace technology. A giant teleporter that allows you to travel vast distances in the blink of an eye.
+  name: "teleporter"
+  description: "The peak of bluespace technology. A giant teleporter that allows you to travel vast distances in the blink of an eye."
   suffix: Unknown Coordinates, Without Autolink
   components:
   - type: Machine

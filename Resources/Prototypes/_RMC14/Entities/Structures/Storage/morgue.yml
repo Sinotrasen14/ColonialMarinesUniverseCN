@@ -31,8 +31,8 @@
 - type: entity
   parent: RMCMorgueBase
   id: CMMorgue
-  name: 太平间
-  description: 用来存放尸体，直到有人来认领。
+  name: "morgue"
+  description: "Used to store bodies until someone fetches them."
   components:
   - type: Pullable
   - type: Clickable
@@ -102,8 +102,8 @@
 - type: entity
   parent: [Crematorium, RMCMorgueBase]
   id: CMCrematorium
-  name: 火葬场
-  description: 人体焚化炉。在烧烤之夜很好用。
+  name: "crematorium"
+  description: "A human incinerator. Works well on barbecue nights."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/morgue.rsi

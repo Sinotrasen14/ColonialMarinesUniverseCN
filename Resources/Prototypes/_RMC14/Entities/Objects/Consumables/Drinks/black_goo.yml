@@ -1,8 +1,8 @@
 - type: entity
   parent: DrinkBaseCup
   id: RMCBlackGooGlass
-  name: 奇怪的瓶子
-  description: 一个来历不明的奇怪瓶子。
+  name: "strange bottle"
+  description: "A strange bottle of unknown origin."
   components:
   - type: Solution
     solution:
@@ -47,8 +47,8 @@
   parent: RMCBlackGooGlass
   id: RMCBlackGooGlassAntiZedFull
   suffix: DO NOT MAP, AntiZed, full
-  name: 更奇怪的瓶子
-  description: 一瓶蓝色标签的治愈药水……
+  name: "even stranger bottle"
+  description: "A bottle of blue labeled CURE..."
   components:
   - type: Solution
     solution:

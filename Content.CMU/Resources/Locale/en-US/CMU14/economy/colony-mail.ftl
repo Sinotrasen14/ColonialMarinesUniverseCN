@@ -1,36 +1,36 @@
-cmu-colony-mail-order = Colony mail
-cmu-colony-mail-arrived = Colony mail has arrived on the ASRS. Deliver it and send the signed receipts back down.
-cmu-colony-mail-wrong-recipient = Only {$name} can open this parcel.
-cmu-colony-mail-parcel-name = parcel for {$name}
-cmu-colony-mail-parcel-desc = A parcel addressed to {$name}, {$job}. There's a delivery receipt for it in the mail crate.
-cmu-colony-mail-receipt-name = delivery receipt ({$name})
-cmu-colony-mail-receipt-content = [head=2]COLONY MAIL DELIVERY[/head]
-    Addressed to: {$name}, {$job}
-    Contents: {$item}
+cmu-colony-mail-order = 殖民地邮件
+cmu-colony-mail-arrived = 殖民地邮件已到达 ASRS。请投递并将签收单送回下方。
+cmu-colony-mail-wrong-recipient = 只有 {$name} 能打开这个包裹。
+cmu-colony-mail-parcel-name = 寄给 {$name} 的包裹
+cmu-colony-mail-parcel-desc = 一个寄给 {$name}（{$job}）的包裹。邮件箱里有它的投递回执。
+cmu-colony-mail-receipt-name = 投递回执（{$name}）
+cmu-colony-mail-receipt-content = [head=2]殖民地邮件投递[/head]
+    收件人：{$name}，{$job}
+    内容物：{$item}
 
-    Recipient's signature: ____________
+    收件人签名：____________
 
-    {"["}italic]Have the colonist it's addressed to sign this receipt, then send it down the ASRS for the delivery fee.[/italic]
-cmu-colony-mail-receipt-signed-content = [head=2]COLONY MAIL DELIVERY[/head]
-    Addressed to: {$name}
-    Contents: {$item}
+    {"["}italic]让收件人对应的殖民者在这张回执上签名，然后将其送回下方 ASRS 以领取投递费。[/italic]
+cmu-colony-mail-receipt-signed-content = [head=2]殖民地邮件投递[/head]
+    收件人：{$name}
+    内容物：{$item}
 
-    Recipient's signature: [italic]{$name}[/italic]
+    收件人签名：[italic]{$name}[/italic]
 
-    {"["}italic]Delivered and signed for. Send it down the ASRS for the delivery fee.[/italic]
-cmu-colony-mail-sign-verb = Sign receipt
-cmu-colony-mail-sign-wrong = This receipt is for {$name} to sign.
-cmu-colony-mail-signed = You sign for your mail.
-cmu-colony-mail-letter-name = letter
-cmu-colony-mail-letter-1 = Dear {$name},
-    Your mother says hello and asks when you're coming home. The harvest was poor again this year, but we're managing. Write back when you can.
-cmu-colony-mail-letter-2 = {$name},
-    Your back pay finally came through from the company. Don't spend it all at the bar. The paperwork is attached.
-cmu-colony-mail-letter-3 = To {$name}:
-    This is a reminder that your colony residency permit is due for renewal. Please present yourself to the colony administrator at your earliest convenience.
-cmu-colony-mail-letter-4 = Hey {$name},
-    The kids drew you a picture, it's on the back. We miss you. Stay safe out there and keep your head down.
-cmu-colony-mail-letter-5 = {$name},
-    Congratulations! You've been selected for this quarter's employee recognition. A certificate will follow. Keep up the good work.
-cmu-colony-mail-letter-6 = Dear {$name},
-    I'm sorry it's taken me so long to write. Things have been strange here. I'll explain when I see you. Burn this after reading.
+    {"["}italic]已投递并签收。将其送回下方 ASRS 以领取投递费。[/italic]
+cmu-colony-mail-sign-verb = 签署回执
+cmu-colony-mail-sign-wrong = 这张回执需要由 {$name} 签署。
+cmu-colony-mail-signed = 你签收了自己的邮件。
+cmu-colony-mail-letter-name = 信件
+cmu-colony-mail-letter-1 = 亲爱的 {$name}：
+    你母亲向你问好，还问什么时候回家。今年收成又不好，但我们还撑得住。有空就回信。
+cmu-colony-mail-letter-2 = {$name}：
+    公司拖欠你的工资终于发下来了。别全花在酒吧里。相关文件随信附上。
+cmu-colony-mail-letter-3 = 致 {$name}：
+    特此提醒，你的殖民地居留许可即将到期，需要续签。请尽快前往殖民地管理员处办理。
+cmu-colony-mail-letter-4 = 嘿 {$name}：
+    孩子们给你画了幅画，在背面。我们很想你。在外面注意安全，低调行事。
+cmu-colony-mail-letter-5 = {$name}：
+    恭喜！你被选为本季度的优秀员工。证书随后寄出。继续好好干。
+cmu-colony-mail-letter-6 = 亲爱的 {$name}：
+    很抱歉这么久才给你写信。这边情况有些奇怪。等见面我再解释。看完后烧掉。

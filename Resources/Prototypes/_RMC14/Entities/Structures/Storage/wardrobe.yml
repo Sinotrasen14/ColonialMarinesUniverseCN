@@ -2,12 +2,12 @@
   parent: CMClosetBase
   id: CMWardrobeBase
   abstract: true
-  description: 这是一个用于存放标准配发服装的存储单元。
+  description: "It's a storage unit for standard-issue attire."
 
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobeBlack
-  name: 黑色衣柜
+  name: "black wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/black.rsi
@@ -15,7 +15,7 @@
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobeBlue
-  name: 蓝色衣柜
+  name: "blue wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/blue.rsi
@@ -23,7 +23,7 @@
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobeGreen
-  name: 绿色衣柜
+  name: "green wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/green.rsi
@@ -31,7 +31,7 @@
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobeOrange
-  name: 橙色衣柜
+  name: "orange wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/orange.rsi
@@ -39,7 +39,7 @@
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobePink
-  name: 粉色衣柜
+  name: "pink wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/pink.rsi
@@ -47,7 +47,7 @@
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobePurple
-  name: 紫色衣柜
+  name: "purple wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/purple.rsi
@@ -55,7 +55,7 @@
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobeRed
-  name: 红色衣柜
+  name: "red wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/red.rsi
@@ -63,7 +63,7 @@
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobeWhite
-  name: 白色衣柜
+  name: "white wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/white.rsi
@@ -71,7 +71,7 @@
 - type: entity
   parent: CMWardrobeBase
   id: CMWardrobeYellow
-  name: 黄色衣柜
+  name: "yellow wardrobe"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/yellow.rsi

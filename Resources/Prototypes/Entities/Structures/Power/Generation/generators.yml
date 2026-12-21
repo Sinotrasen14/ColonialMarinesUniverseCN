@@ -4,8 +4,8 @@
   abstract: true
   parent: [BaseMachine, StructureHealthMachineWeak]
   id: BaseGenerator
-  description: 一种高效的热电发电机。 | A high efficiency thermoelectric generator.
-  name: 发电机 | generator
+  description: "A high efficiency thermoelectric generator."
+  name: "generator"
   components:
   - type: AmbientSound
     range: 5
@@ -76,8 +76,8 @@
   abstract: true
   id: BaseGeneratorWallmount
   parent: [BaseGenerator, BaseWallmount]
-  name: 壁挂式发电机 | wallmount generator
-  description: 一个塞在壁柜里的高效热电发电机。 | A high efficiency thermoelectric generator stuffed in a wall cabinet.
+  name: "wallmount generator"
+  description: "A high efficiency thermoelectric generator stuffed in a wall cabinet."
   components:
   - type: AmbientOnPowered
   - type: AmbientSound
@@ -122,8 +122,8 @@
   parent: [BaseWallmountMetallic, StructureHealthMachineFlimsy]
   categories: [HideSpawnMenu]
   id: BaseGeneratorWallmountFrame
-  name: 壁挂式发电机框架 | wallmount generator frame
-  description: 壁挂式发电机的建造框架。 | A construction frame for a wallmount generator.
+  name: "wallmount generator frame"
+  description: "A construction frame for a wallmount generator."
   components:
   - type: Sprite
     drawdepth: WallMountedItems
@@ -182,8 +182,8 @@
 - type: entity
   parent: BaseGeneratorWallmount
   id: GeneratorWallmountAPU
-  name: 航天飞机辅助动力装置 | shuttle APU
-  description: 航天飞机辅助动力装置——6千瓦。 | An auxiliary power unit for a shuttle - 6kW.
+  name: "shuttle APU"
+  description: "An auxiliary power unit for a shuttle - 6kW."
   suffix: APU, 6kW
   components:
   - type: PowerSupplier
@@ -206,8 +206,8 @@
 - type: entity
   parent: BaseGeneratorWallmount
   id: GeneratorWallmountAPULV
-  name: 航天飞机低压辅助动力装置 | shuttle LV APU
-  description: 航天飞机先进辅助动力装置。 | An advanced auxiliary power unit for a shuttle.
+  name: "shuttle LV APU"
+  description: "An advanced auxiliary power unit for a shuttle."
   components:
   - type: NodeContainer
     examinable: true
@@ -274,8 +274,8 @@
 - type: entity
   parent: [BaseRTG, StructureHealthMachineStrong]
   id: GeneratorRTG
-  name: 放射性同位素热电发生器 | RTG
-  description: 放射性同位素热电发生器，用于长期供电。 | A Radioisotope Thermoelectric Generator for long term power.
+  name: "RTG"
+  description: "A Radioisotope Thermoelectric Generator for long term power."
   suffix: 10kW
   components:
   - type: Sprite
@@ -304,8 +304,8 @@
 - type: entity
   parent: [BaseRTG, StructureHealthMachineFlimsy]
   id: GeneratorRTGDamaged
-  name: 受损的放射性同位素温差发电机 | damaged RTG
-  description: 一种用于长期供电的放射性同位素温差发电机。这一台的屏蔽层已受损。 | A Radioisotope Thermoelectric Generator for long term power. This one has damaged shielding.
+  name: "damaged RTG"
+  description: "A Radioisotope Thermoelectric Generator for long term power. This one has damaged shielding."
   suffix: 10kW
   components:
   - type: Sprite

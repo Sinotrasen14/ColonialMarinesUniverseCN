@@ -1,8 +1,8 @@
 - type: entity
   id: BaseCurtains
   parent: BaseStructure
-  name: 窗帘 | curtains
-  description: 隐藏不应被他人看到的东西。 | Hides what others shouldn't see.
+  name: "curtains"
+  description: "Hides what others shouldn't see."
   abstract: true
   placement:
     mode: SnapgridCenter
@@ -58,7 +58,7 @@
   id: HospitalCurtains
   parent: BaseCurtains
   suffix: Hospital
-  description: 汞含量低于1%。 | Contains less than 1% mercury.
+  description: "Contains less than 1% mercury."
   components:
   - type: Sprite
     sprite: Structures/Decoration/Curtains/hospital.rsi

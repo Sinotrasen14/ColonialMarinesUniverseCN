@@ -4,8 +4,8 @@
 - type: entity
   parent: BaseItem
   id: CMUDashCamera
-  name: Dash Camera
-  description: A rugged vehicle camera. Use it on a vehicle to fit it. It will then stream from the vehicle to the CMB security monitors. Taking it off needs a law enforcement ID and a screwdriver.
+  name: 行车记录仪
+  description: 一款坚固耐用的车载摄像头。将其安装在车辆上即可完成装配。随后它会从车辆向 CMB 安防监视器传输画面。拆卸它需要执法人员证件和一把螺丝刀。
   components:
   - type: Sprite
     sprite: Objects/Devices/camera_bug.rsi

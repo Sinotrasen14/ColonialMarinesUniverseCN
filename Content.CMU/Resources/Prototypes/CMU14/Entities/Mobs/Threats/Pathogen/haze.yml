@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoHazeBase
-  name: Haze
-  description: A supportive caste of the Confluence.
+  name: "Haze"
+  description: "A supportive strain of the Confluence, tending wounds and spreading spores in equal measure."
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-haze
@@ -206,7 +206,7 @@
 - type: entity
   parent: CMU14XenoHazeBase
   id: CMU14XenoHaze
-  name: Haze
+  name: "Haze"
   components:
   - type: RMCGibOnDeath
     gibChance: 0.1

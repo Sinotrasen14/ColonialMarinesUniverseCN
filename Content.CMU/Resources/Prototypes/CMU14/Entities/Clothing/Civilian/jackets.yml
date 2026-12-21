@@ -2,8 +2,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketBlueParka
-  name: 蓝色派克大衣
-  description: 一件不错的派克大衣，专为在寒冷天气中保暖而设计。
+  name: "Blue Parka"
+  description: "A nice parka, designed to keep you warm in cold weather."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -14,8 +14,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketGreenParka
-  name: 绿色派克大衣
-  description: 一件不错的派克大衣，专为在寒冷天气中保暖而设计。
+  name: "Green Parka"
+  description: "A nice parka, designed to keep you warm in cold weather."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -26,8 +26,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketRedParka
-  name: 红色派克大衣
-  description: 一件不错的派克大衣，专为在寒冷天气中保暖而设计。
+  name: "Red Parka"
+  description: "A nice parka, designed to keep you warm in cold weather."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -38,8 +38,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketYellowParka
-  name: 黄色派克大衣
-  description: 一件不错的派克大衣，专为在寒冷天气中保暖而设计。
+  name: "Yellow Parka"
+  description: "A nice parka, designed to keep you warm in cold weather."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -51,8 +51,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketGrayPufferJacket
-  name: 灰色羽绒夹克
-  description: 一件时尚的羽绒夹克。
+  name: "Gray Puffer Jacket"
+  description: "A stylish puffer jacket."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -63,8 +63,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketKhakiPufferJacket
-  name: 卡其色羽绒夹克
-  description: 一件时尚的羽绒夹克。
+  name: "Khaki Puffer Jacket"
+  description: "A stylish puffer jacket."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -75,8 +75,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketOrangePufferJacket
-  name: 橙色羽绒夹克
-  description: 一件时尚的羽绒夹克。
+  name: "Orange Puffer Jacket"
+  description: "A stylish puffer jacket."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -88,8 +88,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketGrayPufferVest
-  name: 灰色羽绒马甲
-  description: 一件时尚的羽绒马甲。
+  name: "Gray Puffer Vest"
+  description: "A stylish puffer vest."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/graypuffervest.rsi
@@ -99,8 +99,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketKhakiPufferVest
-  name: 卡其色羽绒马甲
-  description: 一件时尚的羽绒马甲。
+  name: "Khaki Puffer Vest"
+  description: "A stylish puffer vest."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/kahkipuffervest.rsi
@@ -110,8 +110,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketTanPufferVest
-  name: 棕褐色羽绒马甲
-  description: 一件时尚的羽绒马甲。
+  name: "Tan Puffer Vest"
+  description: "A stylish puffer vest."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/tanpuffervest.rsi
@@ -123,8 +123,8 @@
 - type: entity
   parent: RMCJacketWindbreaker
   id: AU14WindbreakerBlue
-  name: 蓝色风衣
-  description: 一件为在刮风天气中保暖而设计的防风夹克。它也是防水的。
+  name: "Blue Windbreaker"
+  description: "A windbreaker designed to keep you warm in windy conditions. Its also waterproof."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/bluewindbreaker.rsi
@@ -135,8 +135,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketBomberJacket
-  name: 飞行员夹克
-  description: 一件简单的飞行员夹克，最初为飞行员设计。
+  name: "Bomber Jacket"
+  description: "A simple bomber jacket, originally designed for pilots."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -147,8 +147,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketOldCoat
-  name: 旧外套
-  description: 一件非常旧的外套，像是你爷爷会穿的那种……
+  name: "Old Coat"
+  description: "A very old coat, something your grandpa would wear..."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -159,8 +159,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianJacketSnowSuit
-  name: 雪地夹克
-  description: 一件适合极寒条件的白色雪地夹克。
+  name: "Snow Jacket"
+  description: "A white snow jacket for very cold conditions."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -175,8 +175,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianTanTrenchCoat
-  name: 棕褐色风衣
-  description: 一件结实且做工精良的风衣，适合雨天穿着。
+  name: "Tan Trench Coat"
+  description: "A sturdy and well made trench coat, good for rainy weather."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -187,8 +187,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianGrayTrenchCoat
-  name: 灰色风衣
-  description: 一件结实且做工精良的风衣，适合雨天穿着。
+  name: "Gray Trench Coat"
+  description: "A sturdy and well made trench coat, good for rainy weather."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -199,8 +199,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianBrownTrenchCoat
-  name: 棕色风衣
-  description: 一件结实且做工精良的風衣，適合雨天穿着。
+  name: "Brown Trench Coat"
+  description: "A sturdy and well made trench coat, good for rainy weather."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -211,8 +211,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianBaristaApron
-  name: 咖啡师围裙
-  description: 一件结实且做工精良的围裙，能很好地保持你的衣服干净。
+  name: "Barista Apron"
+  description: "A sturdy and well made apron, good for keeping your clothes clean."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/cuppajoesapron.rsi
@@ -223,8 +223,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianTurnoutGear
-  name: 消防灭火防护装备
-  description: 一套阻燃战斗服，军用和民用领域均有使用。
+  name: "Firefighting Turnout Gear"
+  description: "A pair of fire resistant turnouts, used both in the military and civilian sectors."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/ServiceOuterJumpsuits/firefighterturnouts.rsi
@@ -241,8 +241,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianFullSuitParamedicRed
-  name: 红色急救员连身衣
-  description: 一件专为护理人员和急救员设计的防水连身衣。
+  name: "Red Paramedic Jumpsuit"
+  description: "A water proof jumpsuit designed for paramedics and EMTs."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/ServiceOuterJumpsuits/redparamedic.rsi
@@ -252,8 +252,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianFullSuitParamedicGreen
-  name: 绿色急救员连身衣
-  description: 一件专为护理人员和急救人员设计的防水连身衣。
+  name: "Green Paramedic Jumpsuit"
+  description: "A water proof jumpsuit designed for paramedics and EMTs."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/ServiceOuterJumpsuits/greenparamedic.rsi
@@ -263,8 +263,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianFullSuitSanitation
-  name: 环卫连身衣
-  description: 一件为勤劳男士设计的防水连身衣。
+  name: "Sanitation Jumpsuit"
+  description: "A water proof jumpsuit designed for the hardworking man."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/ServiceOuterJumpsuits/sanitation.rsi
@@ -274,8 +274,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUClothingOuterSuitEngineer
-  name: We-Yu工程师连身衣
-  description: 一件为辛勤工作的人设计的防水连身衣。
+  name: "WeYu Engineer Jumpsuit"
+  description: "A water proof jumpsuit designed for the hardworking man."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/ServiceOuterJumpsuits/wyengineer.rsi
@@ -286,8 +286,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianHazardVestParamedicGreen
-  name: 绿色急救员危险背心
-  description: 一件为医护人员在黑暗环境中安全工作而设计的反光背心。
+  name: "Green Paramedic Hazard Vest"
+  description: "A reflective vest made to keep paramedics safe while working in dark conditions."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/HazardVests/greenparamedichazardvest.rsi
@@ -297,8 +297,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianHazardVestParamedicWhite
-  name: 白色急救员危险背心
-  description: 一件为急救人员在黑暗环境中安全工作而设计的反光背心。
+  name: "White Paramedic Hazard Vest"
+  description: "A reflective vest made to keep paramedics safe while working in dark conditions."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/HazardVests/whiteparamedichazardvest.rsi
@@ -308,8 +308,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianHazardVestSanitation
-  name: 环卫危险防护背心
-  description: 一件反光背心，用于保障环卫工人在黑暗环境中工作时的安全。
+  name: "Sanitation Hazard Vest"
+  description: "A reflective vest made to keep sanitation workers safe while working in dark conditions."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/HazardVests/sanitationhazardvest.rsi
@@ -319,8 +319,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CivilianHazardVestKellandMiningCorporation
-  name: 凯兰矿业危险防护背心
-  description: 一件反光背心，用于保障凯兰德矿业公司工人在黑暗环境中工作时的安全。
+  name: "Kelland Mining Hazard Vest"
+  description: "A reflective vest made to keep Kelland Mining Corporation workers safe while working in dark conditions."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Jacket/HazardVests/kellandmininghazardvest.rsi

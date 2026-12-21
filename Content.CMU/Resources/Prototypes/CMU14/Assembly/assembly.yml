@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCAssemblyBlueprint
-  name: assembly blueprint
-  description: Activate it in hand to program which recipe it unlocks, then seat it in an assembly machine's blueprint slot.
+  name: 装配蓝图
+  description: 拿在手中激活以设定它解锁的配方，然后将其放入装配机的蓝图槽中。
   components:
   - type: GuideHelp
     guides:
@@ -24,8 +24,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCAssemblySpeedUpgrade
-  name: assembly speed module
-  description: Seated in an assembly machine's upgrade slot, this cuts how long every cycle takes.
+  name: 装配速度模块
+  description: 装入装配机的升级槽后，可缩短每个周期的耗时。
   components:
   - type: GuideHelp
     guides:
@@ -43,8 +43,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCAssemblyEfficiencyUpgrade
-  name: assembly efficiency module
-  description: Seated in an assembly machine's upgrade slot, this cuts how much battery charge every cycle costs.
+  name: 装配效率模块
+  description: 装入装配机的升级槽后，可减少每个周期消耗的电池电量。
   components:
   - type: GuideHelp
     guides:
@@ -62,8 +62,8 @@
 - type: entity
   parent: [ BaseMachine, BaseMachineDestructible ]
   id: RUMCMachineAssembly
-  name: assembly machine
-  description: A programmable fabricator - seat a programmed blueprint and a charged cell, then feed it exactly what it asks for.
+  name: 装配机
+  description: 一台可编程的制造机——放入已编程的蓝图和一块充满电的电池，然后按它的要求精确投料。
   components:
   - type: GuideHelp
     guides:

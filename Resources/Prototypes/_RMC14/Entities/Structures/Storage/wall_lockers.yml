@@ -1,9 +1,9 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerCMDCabinet
-  name: 指挥平板柜
+  name: "command tablet cabinet"
   suffix: Empty
-  description: 一个防弹柜，内含供指挥官使用的必需品。
+  description: "A bulletproof cabinet containing essentials for usage by a Commander."
   components:
   - type: WallMount
     arc: 175

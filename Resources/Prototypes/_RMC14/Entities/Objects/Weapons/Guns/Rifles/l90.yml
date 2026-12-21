@@ -3,8 +3,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
   id: RMCWeaponRifleL90A1
-  name: SLRA1步兵卡宾枪
-  description: SLRA1步兵卡宾枪。虽然模块化不足，且人机工效明显不如后续型号，但它依然威力十足。使用7×43毫米弹药。
+  name: "SLRA1 infantry carbine"
+  description: "The SLRA1 infantry carbine. While lacking in modularity and noticeably less ergonomic than later models, it still packs a punch. Chambered in 7x43mm."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Rifles/l90a1.rsi
@@ -104,8 +104,8 @@
 - type: entity
   parent: RMCWeaponRifleL90A1
   id: RMCWeaponRifleL90A2
-  name: SLRA2步兵卡宾枪
-  description: SLRA2步兵卡宾枪。高度模块化、易于操作且威力强劲，A2被用户广泛认为是一支优质步枪。采用7×43毫米口径。
+  name: "SLRA2 infantry carbine"
+  description: "The SLRA2 infantry carbine. Highly modular, easy to handle, and hard-hitting, the A2 is widely regarded as a quality rifle by its users. Chambered in 7x43mm."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Rifles/l90a2.rsi
@@ -178,8 +178,8 @@
 - type: entity
   parent: RMCWeaponRifleL90A2
   id: RMCWeaponRifleL91SWS
-  name: SLR支援武器系统
-  description: SLR支援武器系统配备的枪管比L90显著更长、更重。虽然这使其更难以操作，但增加的长度、重量和耐用性使其能够从固定位置进行精确且持续的射击。采用7×43毫米口径。
+  name: "SLR SWS"
+  description: "The SLR Support Weapon System features a significantly longer and heavier barrel than the L90. While this makes it more unwieldy, the added length, weight, and durability enable accurate and sustained fire from a stationary position. Chambered in 7x43mm."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Rifles/l91.rsi
@@ -568,8 +568,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleL90
-  name: SLR弹匣（7×43mm）
-  description: "用于SLR型步枪的7×43毫米弹药弹匣。"
+  name: "SLR magazine (7x43mm)"
+  description: "A magazine of 7x43mm rounds for use in SLR pattern rifles."
   components:
   - type: Tag
     tags:
@@ -596,8 +596,8 @@
 - type: entity
   parent: RMCMagazineRifleL90
   id: RMCMagazineRifleL90Drum
-  name: SLR 弹鼓（7x43mm）
-  description: "用于 SLR 型步枪的 7x43mm 弹药弹鼓。"
+  name: "SLR drum magazine (7x43mm)"
+  description: "A drum magazine of 7x43mm rounds for use in SLR pattern rifles."
   suffix: Drum
   components:
   - type: Tag
@@ -624,8 +624,8 @@
 - type: entity
   parent: RMCMagazineRifleL90
   id: RMCMagazineRifleL90AP
-  name: SLR 穿甲弹匣（7×43 毫米）
-  description: "用于SLR型步枪的7×43毫米穿甲弹弹匣。"
+  name: "SLR AP magazine (7x43mm)"
+  description: "A magazine of armor-piercing 7x43mm rounds for use in SLR pattern rifles."
   suffix: AP
   components:
   - type: Tag
@@ -653,8 +653,8 @@
 - type: entity
   parent: RMCMagazineRifleL90AP
   id: RMCMagazineRifleL90DrumAP
-  name: SLR 穿甲弹鼓（7×43毫米）
-  description: "用于 SLR 型步枪的 7×43 毫米穿甲弹鼓。"
+  name: "SLR AP drum magazine (7x43mm)"
+  description: "A drum magazine of armor-piercing 7x43mm rounds for use in SLR pattern rifles."
   suffix: Drum, AP
   components:
   - type: Tag
@@ -683,8 +683,8 @@
 - type: entity
   parent: RMCMagazineRifleL90
   id: RMCMagazineRifleL90HEAP
-  name: SLR高爆穿甲弹弹匣（7×43毫米）
-  description: "用于SLR型步枪的7×43毫米高爆穿甲弹弹匣。"
+  name: "SLR HEAP magazine (7x43mm)"
+  description: "A magazine of HEAP 7x43mm rounds for use in SLR pattern rifles."
   suffix: HEAP
   components:
   - type: Tag
@@ -710,8 +710,8 @@
 - type: entity
   parent: RMCMagazineRifleL90AP
   id: RMCMagazineRifleL90DrumHEAP
-  name: SLR高爆穿甲弹弹鼓（7×43毫米）
-  description: "用于SLR型步枪的7×43毫米高爆穿甲弹弹鼓。"
+  name: "SLR HEAP drum magazine (7x43mm)"
+  description: "A drum magazine of HEAP 7x43mm rounds for use in SLR pattern rifles."
   suffix: Drum, HEAP
   components:
   - type: Tag
@@ -738,8 +738,8 @@
 - type: entity
   parent: RMCMagazineRifleL90
   id: RMCMagazineRifleL90Incendiary
-  name: SLR燃烧弹弹匣（7×43毫米）
-  description: "用于SLR型步枪的7×43毫米燃烧弹弹匣。"
+  name: "SLR incendiary magazine (7x43mm)"
+  description: "A magazine of incendiary 7x43mm rounds for use in SLR pattern rifles."
   suffix: Incendiary
   components:
   - type: Tag
@@ -765,8 +765,8 @@
 - type: entity
   parent: RMCMagazineRifleL90Incendiary
   id: RMCMagazineRifleL90DrumIncendiary
-  name: SLR燃烧弹弹鼓（7×43毫米）
-  description: "用于SLR型步枪的7×43毫米燃烧弹弹鼓。"
+  name: "SLR incendiary drum magazine (7x43mm)"
+  description: "A drum magazine of incendiary 7x43mm rounds for use in SLR pattern rifles."
   suffix: Drum, Incendiary
   components:
   - type: Tag
@@ -795,8 +795,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL90
-  name: 枪弹（7×43毫米）
-  description: 一种为L90型步枪设计的7×43毫米步枪弹。
+  name: "cartridge (7x43mm)"
+  description: "A 7x43mm rifle cartridge designed for L90 pattern rifles."
   components:
   - type: Tag
     tags:
@@ -837,8 +837,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL90AP
-  name: 穿甲弹（7×43毫米）
-  description: 为L90型步枪设计的7×43毫米穿甲弹。
+  name: "AP cartridge (7x43mm)"
+  description: "A 7x43mm AP rifle cartridge designed for L90 pattern rifles."
   components:
   - type: Tag
     tags:
@@ -862,8 +862,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL90HEAP
-  name: 高爆穿甲弹（7×43毫米）
-  description: 一种为L90型步枪设计的7×43毫米高爆穿甲步枪弹。
+  name: "HEAP cartridge (7x43mm)"
+  description: "A 7x43mm HEAP rifle cartridge designed for L90 pattern rifles."
   components:
   - type: Tag
     tags:
@@ -886,8 +886,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL90Incendiary
-  name: 燃烧弹（7×43毫米）
-  description: 为L90型步枪设计的7×43毫米燃烧步枪弹。
+  name: "incendiary cartridge (7x43mm)"
+  description: "A 7x43mm incendiary rifle cartridge designed for L90 pattern rifles."
   components:
   - type: Tag
     tags:

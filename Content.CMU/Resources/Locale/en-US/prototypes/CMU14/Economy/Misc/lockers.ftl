@@ -1,0 +1,1 @@
+ent-CMULockerGunCWPS = { "gun cabinet" }

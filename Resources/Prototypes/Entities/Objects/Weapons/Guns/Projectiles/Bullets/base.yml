@@ -2,8 +2,8 @@
 - type: entity
   abstract: true
   id: BaseBullet
-  name: 基础子弹 | BaseBullet
-  description: 如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!
+  name: "BaseBullet"
+  description: "If you can see this you're probably dead!"
   components:
   - type: Sprite
     noRot: false
@@ -41,7 +41,7 @@
   parent: BaseBullet
   id: BaseBulletTrigger # Trigger-on-collide bullets
   categories: [HideSpawnMenu]
-  name: 基础子弹触发器 | base bullet trigger
+  name: "base bullet trigger"
   components:
   - type: TriggerOnCollide
     fixtureID: projectile
@@ -64,7 +64,7 @@
   parent: BaseBullet
   id: BaseBulletPractice
   categories: [HideSpawnMenu]
-  name: 基础子弹练习 | base bullet practice
+  name: "base bullet practice"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
@@ -79,7 +79,7 @@
   parent: BaseBullet
   id: BaseBulletIncendiary
   categories: [HideSpawnMenu]
-  name: 基础燃烧弹 | base bullet incendiary
+  name: "base bullet incendiary"
   components:
   - type: Projectile
     damage:
@@ -98,7 +98,7 @@
   parent: BaseBullet
   id: BaseBulletAP
   categories: [HideSpawnMenu]
-  name: 基础子弹穿甲 | base bullet AP
+  name: "base bullet AP"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
@@ -114,7 +114,7 @@
   parent: BaseBullet
   id: BaseBulletUranium
   categories: [HideSpawnMenu]
-  name: 基础子弹铀 | base bullet uranium
+  name: "base bullet uranium"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi

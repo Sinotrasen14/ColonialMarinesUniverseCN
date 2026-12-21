@@ -1,7 +1,7 @@
 - type: entity
   parent: BaseStatue
   id: XenoWardingTower
-  name: 异界守护塔 | xeno warding tower
+  name: "xeno warding tower"
   placement:
     mode: SnapgridCenter
     snap:
@@ -35,8 +35,8 @@
 - type: entity
   parent: XenoWardingTower
   id: CarpStatue
-  name: 鲤鱼雕像 | carp statue
-  description: 一座勇敢鲤鱼雕像，正是它成就了我们的今天。用真牙制成！ | A statue of one of the brave carp that got us where we are today. Made with real teeth!
+  name: "carp statue"
+  description: "A statue of one of the brave carp that got us where we are today. Made with real teeth!"
   components:
   - type: Sprite
     noRot: true
@@ -67,7 +67,7 @@
   parent: CarpStatue
   id: CarpStatueEmpty
   suffix: Empty
-  description: 一块贵金属，即将成为一尊璀璨的鲤鱼雕像。 | A lump of precious metals, soon to be a brilliant carp statue.
+  description: "A lump of precious metals, soon to be a brilliant carp statue."
   components:
   - type: Sprite
     layers:
@@ -79,7 +79,7 @@
   parent: CarpStatue
   id: CarpStatueEyes
   suffix: Eyes
-  description: 一尊勇敢鲤鱼雕像，正是它们成就了我们的今天。这一条需要看牙医…… | A statue of one of the brave carp that got us where we are today. This one needs a dentist...
+  description: "A statue of one of the brave carp that got us where we are today. This one needs a dentist..."
   components:
   - type: Sprite
     layers:

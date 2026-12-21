@@ -1,5 +1,11 @@
 version: 1 # Not used right now, whatever.
 binds:
+- function: CMUArmoredToggleAim # CMU14: tank gunner aim; listed before Z's other uses, which it passes on outside a tank.
+  type: State
+  key: Z
+- function: CMUArmoredCycleAimHeight # CMU14: tank gunner aim height; passes X on outside a tank.
+  type: State
+  key: X
 - function: CMUToggleFirstPersonMouse # CMU14: first-person mouse capture (rebindable).
   type: State
   key: F8

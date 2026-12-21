@@ -1,3 +1,3 @@
-cmu-emote-name-surrender = Surrender
-cmu-surrender-hands-raised = Lower your hands before taking an item.
-cmu-surrender-chat-raise = raises {POSS-ADJ($entity)} hands in surrender.
+cmu-emote-name-surrender = 投降
+cmu-surrender-hands-raised = 拿取物品前请先放下双手。
+cmu-surrender-chat-raise = 举起{POSS-ADJ($entity)}双手投降。

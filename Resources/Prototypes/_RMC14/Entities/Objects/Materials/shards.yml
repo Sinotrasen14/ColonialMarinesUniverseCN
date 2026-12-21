@@ -59,8 +59,8 @@
 - type: entity
   parent: CMShardBase
   id: CMShardGlass
-  name: 玻璃碎片
-  description: 一块碎玻璃。也许可以当作……投掷武器使用？
+  name: "glass shard"
+  description: "A shard of broken glass. Could probably be used as ... a throwing weapon?"
   components:
   - type: ToolRefinable
     refineResult:
@@ -73,8 +73,8 @@
 - type: entity
   parent: CMShardBase
   id: RMCShardIce
-  name: 冰碎片
-  description: 一块冰碎片。也许可以用作……投掷武器？
+  name: "ice shard"
+  description: "A shard of ice. Could probably be used as ... a throwing weapon?"
   components:
   - type: Tag
     tags:
@@ -83,8 +83,8 @@
 - type: entity
   parent: CMShardBase
   id: CMShardPhoron
-  name: 福龙Phoron碎片
-  description: 一块破碎的phoron玻璃碎片。比普通玻璃碎片坚固得多。显然还不够结实，当不了窗户。
+  name: "phoron shard"
+  description: "A shard of broken phoron glass. Considerably tougher than normal glass shards. Apparently not tough enough to be a window."
   components:
   - type: Sprite
     layers:

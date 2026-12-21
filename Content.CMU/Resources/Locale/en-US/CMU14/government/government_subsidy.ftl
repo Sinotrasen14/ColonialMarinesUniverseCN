@@ -1,63 +1,63 @@
 # The tabs
-rumc-government-tab-subsidies = Subsidies
-rumc-citizen-tab-subsidies = Subsidies
+rumc-government-tab-subsidies = 补贴
+rumc-citizen-tab-subsidies = 补贴
 
 # What the mayor sees
-rumc-subsidy-title = Subsidies for starting a business
-rumc-subsidy-hint = A townsman applies for a grant or a loan. The whole sum is held out of the budget at once, a part goes to the townsman at once, and the rest by the stages of the plan. If the plan is not done in time, what is left goes back to the budget, and what was paid becomes a loan at a high interest.
-rumc-subsidy-applications = Applications
-rumc-subsidy-applications-none = There are no applications.
-rumc-subsidy-application-line = { $name }: { $business }, { $form } { $sum }
-rumc-subsidy-plan-line = At once { $upfront }%. The plan: { $plan }. Time { $time }
-rumc-subsidy-approve = Approve
-rumc-subsidy-reject = Turn down
-rumc-subsidy-active = Subsidies at work
-rumc-subsidy-active-none = No subsidies are at work.
-rumc-subsidy-active-line = { $name }: { $business }, { $form }
-rumc-subsidy-money-line = Paid { $paid } of { $total }, held { $held }
-rumc-subsidy-stage-line = Stage: { $stage }. Done { $progress } of { $target }. { $time } left
-rumc-subsidy-cancel = Take the subsidy back
-rumc-subsidy-catalog = Kinds of business
-rumc-subsidy-catalog-line = Premises needed: { $zone }. Grant { $grant }, loan { $loan }, at once { $upfront }%
-rumc-subsidy-form-grant = grant
-rumc-subsidy-form-loan = loan
-rumc-subsidy-stage-done = every stage is done
-rumc-subsidy-plan-deliver = deliver { $target } pieces to the orders of the city ({ $percent }% of the sum)
-rumc-subsidy-plan-rent = pay the rent of the plot { $target } times ({ $percent }% of the sum)
-rumc-subsidy-plan-deals = seal { $target } deals at the notary ({ $percent }% of the sum)
+rumc-subsidy-title = 创业补贴
+rumc-subsidy-hint = 镇民申请补助或贷款。全部金额会立即从预算中预留，一部分立即支付给镇民，其余部分按计划的各个阶段支付。如果计划未按时完成，剩余部分将退回预算，已支付的部分将转为高息贷款。
+rumc-subsidy-applications = 申请
+rumc-subsidy-applications-none = 没有申请。
+rumc-subsidy-application-line = { $name }：{ $business }，{ $form } { $sum }
+rumc-subsidy-plan-line = 立即支付 { $upfront }%。计划：{ $plan }。时间 { $time }
+rumc-subsidy-approve = 批准
+rumc-subsidy-reject = 拒绝
+rumc-subsidy-active = 生效中的补贴
+rumc-subsidy-active-none = 没有生效中的补贴。
+rumc-subsidy-active-line = { $name }：{ $business }，{ $form }
+rumc-subsidy-money-line = 已支付 { $paid }，共 { $total }，已预留 { $held }
+rumc-subsidy-stage-line = 阶段：{ $stage }。已完成 { $progress }，目标 { $target }。剩余 { $time }
+rumc-subsidy-cancel = 收回补贴
+rumc-subsidy-catalog = 生意种类
+rumc-subsidy-catalog-line = 所需地块：{ $zone }。补助 { $grant }，贷款 { $loan }，立即支付 { $upfront }%
+rumc-subsidy-form-grant = 补助
+rumc-subsidy-form-loan = 贷款
+rumc-subsidy-stage-done = 所有阶段均已完成
+rumc-subsidy-plan-deliver = 向城市订单交付 { $target } 件（占金额的 { $percent }%）
+rumc-subsidy-plan-rent = 支付地块租金 { $target } 次（占金额的 { $percent }%）
+rumc-subsidy-plan-deals = 在公证处签订 { $target } 笔交易（占金额的 { $percent }%）
 
 # Why not
-rumc-subsidy-have = You have an application or a subsidy already.
-rumc-subsidy-full = The queue of applications is full.
-rumc-subsidy-need-plot = You need your own plot in the zone "{ $zone }": your business will be there.
-rumc-subsidy-no-account = A bank account is needed.
-rumc-subsidy-gone = The applicant is not available.
-rumc-subsidy-too-many = { $max } subsidies are at work already.
-rumc-subsidy-no-money = The budget has not the money for the whole sum.
+rumc-subsidy-have = 你已经有一份申请或补贴了。
+rumc-subsidy-full = 申请队列已满。
+rumc-subsidy-need-plot = 你需要在“{ $zone }”区域拥有自己的地块：你的生意将设在那里。
+rumc-subsidy-no-account = 需要银行账户。
+rumc-subsidy-gone = 申请人不可用。
+rumc-subsidy-too-many = 已有 { $max } 份补贴在生效中。
+rumc-subsidy-no-money = 预算中没有足够的钱支付全部金额。
 
 # What the townsman is told
-rumc-subsidy-sent = The application is sent to the mayor.
-rumc-subsidy-approved = The subsidy is approved. { $sum } is paid to you at once, the rest by the stages of the plan.
-rumc-subsidy-rejected = The mayor has turned down the application.
-rumc-subsidy-tranche = A stage of the plan is done. { $sum } is paid.
-rumc-subsidy-done-grant = The plan is done: the grant is yours.
-rumc-subsidy-done-loan = The plan is done: what was paid is now your loan, pay it in parts.
-rumc-subsidy-failed = The plan was not done in time. What was left went back to the budget, and what was paid became a loan at a high interest.
+rumc-subsidy-sent = 申请已发送给镇长。
+rumc-subsidy-approved = 补贴已批准。{ $sum } 立即支付给你，其余部分按计划的各个阶段支付。
+rumc-subsidy-rejected = 镇长已拒绝该申请。
+rumc-subsidy-tranche = 计划的一个阶段已完成。已支付 { $sum }。
+rumc-subsidy-done-grant = 计划已完成：补助归你了。
+rumc-subsidy-done-loan = 计划已完成：已支付的部分现在成为你的贷款，请分期偿还。
+rumc-subsidy-failed = 计划未按时完成。剩余部分已退回预算，已支付的部分转为高息贷款。
 
 # For the townsfolk
-rumc-citizen-subsidy-hint = Pick a business and apply. The mayor approves it or turns it down. You need your own plot in the right zone and a bank account. A grant is not paid back if the plan is done; a loan is paid back in parts.
-rumc-citizen-subsidy-yours = Your subsidy
-rumc-citizen-subsidy-warning = If you do not make it in time, what is left goes back to the budget, and what you got becomes a loan at 15%.
-rumc-citizen-subsidy-waiting = Your application
-rumc-citizen-subsidy-withdraw = Withdraw the application
-rumc-citizen-subsidy-premises = Your plot in the zone is needed: { $zone }
-rumc-citizen-subsidy-apply-grant = Grant { $sum }
-rumc-citizen-subsidy-apply-loan = Loan { $sum }
+rumc-citizen-subsidy-hint = 选择一门生意并申请。镇长会批准或拒绝。你需要在正确的区域拥有自己的地块和银行账户。如果计划完成，补助无需偿还；贷款需分期偿还。
+rumc-citizen-subsidy-yours = 你的补贴
+rumc-citizen-subsidy-warning = 如果你未能按时完成，剩余部分将退回预算，你已获得的部分将转为 15% 利率的贷款。
+rumc-citizen-subsidy-waiting = 你的申请
+rumc-citizen-subsidy-withdraw = 撤回申请
+rumc-citizen-subsidy-premises = 需要你在该区域的地块：{ $zone }
+rumc-citizen-subsidy-apply-grant = 补助 { $sum }
+rumc-citizen-subsidy-apply-loan = 贷款 { $sum }
 
 # The kinds of business
-rumc-business-stall-name = Stall
-rumc-business-stall-desc = A small point at the market: trade in small things. A small sum, an easy plan.
-rumc-business-shop-name = Shop
-rumc-business-shop-desc = A standing shop by the square. A plot in the trade zone is needed.
-rumc-business-workshop-name = Workshop
-rumc-business-workshop-desc = Production: equipment and materials. A plot in the production zone is needed.
+rumc-business-stall-name = 摊位
+rumc-business-stall-desc = 市场上的小摊点：做小商品买卖。金额小，计划简单。
+rumc-business-shop-name = 商店
+rumc-business-shop-desc = 广场旁的固定店铺。需要在商业区拥有地块。
+rumc-business-workshop-name = 工坊
+rumc-business-workshop-desc = 生产：设备和材料。需要在生产区拥有地块。

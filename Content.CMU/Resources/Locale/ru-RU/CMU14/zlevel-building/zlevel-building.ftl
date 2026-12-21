@@ -1,1 +1,1 @@
-cmu-construction-step-condition-zstair-up-allowed = Уровень назначения должен находиться в пределах допустимой высоты строительства.
+cmu-construction-step-condition-zstair-up-allowed = 目标层必须位于允许的建造高度范围内。

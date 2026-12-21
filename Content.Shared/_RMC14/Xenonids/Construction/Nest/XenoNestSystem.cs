@@ -376,6 +376,8 @@ public sealed partial class XenoNestSystem : EntitySystem
         var nestedComp = EnsureComp<XenoNestedComponent>(victim);
         nestedComp.Nest = nest;
         Dirty(victim, nestedComp);
+        var cmuNested = new Content.Shared.CMU14.Xenomorphs.Hive.CMUHostNestedEvent(args.User, victim); // CMU14
+        RaiseLocalEvent(ref cmuNested); // CMU14
 
         _transform.SetCoordinates(victim, nest.ToCoordinates());
         _transform.SetLocalRotation(victim, Angle.Zero);

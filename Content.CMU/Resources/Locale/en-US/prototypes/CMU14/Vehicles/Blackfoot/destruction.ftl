@@ -1,0 +1,1 @@
+ent-CMUBlackfootCrashEffect = crash explosion

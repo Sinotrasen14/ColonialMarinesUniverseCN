@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoGAU
   id: CMUDropshipAmmoGAUFragmentation
-  name: PGU-110 'Hornet' 30mm fragmentation ammo crate
-  description: Four hundred prefragmented 30mm rounds for the GAU-21. Forty-round bursts saturate a wide area with small explosive impacts, trading armor penetration for anti-infantry coverage.
+  name: PGU-110“大黄蜂”30毫米破片弹药箱
+  description: 四百发预破片30毫米弹药，用于GAU-21。四十发连射以小型爆炸冲击覆盖广阔区域，牺牲穿甲能力以换取反步兵覆盖。
   components:
   - type: DropshipAmmo
     ammoType: gau_fragmentation
@@ -28,8 +28,8 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoGAUAP
   id: CMUDropshipAmmoGAUArmorPiercing
-  name: PGU-115 'Lance' 30mm precision AP ammo crate
-  description: Four hundred heavy 30mm penetrators for the GAU-21. Focused forty-round bursts pierce armored targets and two levels of overhead cover, sacrificing area coverage for penetration.
+  name: PGU-115“长矛”30毫米精确穿甲弹药箱
+  description: 四百发重型30毫米穿甲弹，用于GAU-21。集中的四十发连射可穿透装甲目标和两层顶部掩体，牺牲区域覆盖以换取穿透力。
   components:
   - type: DropshipAmmo
     ammoType: gau_precision_ap
@@ -52,8 +52,8 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmoGAU
   id: CMUDropshipAmmoGAUIncendiary
-  name: PGU-120 'Cinder' 30mm incendiary ammo crate
-  description: Four hundred 30mm incendiary rounds for the GAU-21. Forty-round bursts ignite scattered impact sites for area denial, with reduced direct damage and no overhead penetration.
+  name: PGU-120“余烬”30毫米燃烧弹药箱
+  description: 四百发30毫米燃烧弹，用于GAU-21。四十发连射点燃分散的命中点以实施区域封锁，直接伤害降低且无法穿透顶部掩体。
   components:
   - type: DropshipAmmo
     ammoType: gau_incendiary

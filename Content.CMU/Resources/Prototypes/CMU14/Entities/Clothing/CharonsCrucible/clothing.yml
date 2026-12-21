@@ -3,8 +3,8 @@
 - type: entity
   parent: CMUSuitFirefighter
   id: CMUSuitProximityHZP12
-  name: "HZP-12 Entry-Type Proximity Suit"
-  description: "The 'HZP-12' is a bulky extreme environment suit manufactured by Lorenz SysTech Development under Seegson industrial contract for personnel operating in severe thermal hazard zones."
+  name: "HZP-12 进入型近接防护服"
+  description: "“HZP-12”是一款笨重的极端环境防护服，由 Lorenz SysTech Development 根据 Seegson 工业合同制造，供在严重热危害区域作业的人员使用。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CharonsCrucible/CMUSuitProximityHZP12.rsi
@@ -32,8 +32,8 @@
 - type: entity
   parent: CMUFireHelmet
   id: CMUHoodProximityHZP12
-  name: "HZP-12 Entry-Type Proximity Hood"
-  description: "A sealed thermal hood component of the HZP-12 proximity suit system. It provides head and neck protection against extreme heat."
+  name: "HZP-12 进入型近接头罩"
+  description: "HZP-12 近接防护服系统的密封隔热头罩组件。为头部和颈部提供极端高温防护。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CharonsCrucible/CMUHoodProximityHZP12.rsi
@@ -47,8 +47,8 @@
 - type: entity
   parent: CMHandsInsulated
   id: CMUGlovesProximityHZP12
-  name: "HZP-12 Entry-Type Proximity Gloves"
-  description: "Thermal-insulated boots designed for use with the HZP-12 proximity suit system."
+  name: "HZP-12 进入型近接手套"
+  description: "专为配合 HZP-12 近接防护服系统使用而设计的隔热靴。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CharonsCrucible/CMUGlovesProximityHZP12.rsi
@@ -60,8 +60,8 @@
 - type: entity
   parent: RMCBootsCBRN
   id: CMUBootsProximityHZP12
-  name: "HZP-12 Entry-Type Proximity Boots"
-  description: "Thermal-insulated boots designed for use with the HZP-12 proximity suit system."
+  name: "HZP-12 进入型近接靴"
+  description: "专为配合 HZP-12 近接防护服系统使用而设计的隔热靴。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CharonsCrucible/CMUBootsProximityHZP12.rsi

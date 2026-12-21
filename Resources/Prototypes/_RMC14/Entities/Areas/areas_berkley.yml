@@ -26,7 +26,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyBrig
-  name: 布里格
+  name: "Brig"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/savannah.rsi
@@ -35,19 +35,19 @@
 - type: entity
   parent: RMCAreaBerkleyBrig
   id: RMCAreaBerkleyBrigOB
-  name: 轨道炮室
+  name: "Orbital Cannon Room"
 
 - type: entity
   parent: RMCAreaBerkleyBrig
   id: RMCAreaBerkleyPointDefense
-  name: 点防御
+  name: "Point Defense"
 
 # COMMAND
 
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyCIC
-  name: 作战信息中心
+  name: "Combat Information Center"
   components:
   - type: Sprite
     state: command
@@ -57,22 +57,22 @@
 - type: entity
   parent: RMCAreaBerkleyCIC
   id: RMCAreaBerkleyLiaison
-  name: 联络处
+  name: "Liaison Office"
 
 - type: entity
   parent: RMCAreaBerkleyCIC
   id: RMCAreaBerkleyCICingOfficer
-  name: 指挥官铺位
+  name: "Commanding Officer Bunks"
 
 - type: entity
   parent: RMCAreaBerkleyCIC
   id: RMCAreaBerkleyCryo
-  name: 冷冻指令
+  name: "Command Cryo"
 
 - type: entity
   parent: RMCAreaBerkleyCIC
   id: RMCAreaBerkleyIO
-  name: IO办公室
+  name: "IO office"
   components:
   - type: Area
     retrieveItemObjective: true
@@ -82,7 +82,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyMedical
-  name: 医疗
+  name: "Medical"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/berkley.rsi
@@ -92,7 +92,7 @@
 - type: entity
   parent: RMCAreaBerkleyMedical
   id: RMCAreaBerkleyMedicalResearch
-  name: 研究
+  name: "Research"
   components:
   - type: Area
     retrieveItemObjective: true
@@ -102,7 +102,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyRequisitions
-  name: 请购单
+  name: "Requisitions"
   components:
   - type: Sprite
     state: requi
@@ -110,29 +110,29 @@
 - type: entity
   parent: RMCAreaBerkleyRequisitions
   id: RMCAreaBerkleyHangarPort
-  name: 机库港
+  name: "Hangar Port"
 
 - type: entity
   parent: RMCAreaBerkleyRequisitions
   id: RMCAreaBerkleyHangarStarboard
-  name: 右舷机库
+  name: "Hangar Starboard"
 
 - type: entity
   parent: RMCAreaBerkleyRequisitions
   id: RMCAreaBerkleyPilotsRoom
-  name: 飞行员室
+  name: "Pilots Room"
 
 - type: entity
   parent: RMCAreaBerkleyRequisitions
   id: RMCAreaBerkleyCanteen
-  name: 食堂
+  name: "Canteen"
 
 # PREP
 
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyAlphaBravo
-  name: 阿尔法-布拉沃准备
+  name: "Alpha-Bravo Preparation"
   components:
   - type: Sprite
     state: alpha_bravo
@@ -140,7 +140,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyAlpha
-  name: Alpha 准备
+  name: "Alpha Preparation"
   components:
   - type: Sprite
     state: alpha
@@ -148,7 +148,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyBravo
-  name: 布拉沃准备
+  name: "Bravo Preparation"
   components:
   - type: Sprite
     state: bravo
@@ -156,7 +156,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyCharlieDelta
-  name: 查理-德尔塔准备
+  name: "Charlie-Delta Preparation"
   components:
   - type: Sprite
     state: charlie_delta
@@ -164,7 +164,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyCharlie
-  name: 查理准备
+  name: "Charlie Preparation"
   components:
   - type: Sprite
     state: charlie
@@ -172,7 +172,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyDelta
-  name: Delta 准备
+  name: "Delta Preparation"
   components:
   - type: Sprite
     state: delta
@@ -182,7 +182,7 @@
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyEngineering
-  name: 工程
+  name: "Engineering"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/savannah.rsi
@@ -209,51 +209,51 @@
 - type: entity
   parent: RMCAreaBerkleyPumpBase
   id: RMCAreaBerkleyPumpStarboardBow
-  name: 右舷船首泵
+  name: "Starboard Bow Pump"
 
 - type: entity
   parent: RMCAreaBerkleyPumpBase
   id: RMCAreaBerkleyPumpStarboardQuarter
-  name: 右舷艉部泵
+  name: "Starboard Quarter Pump"
 
 - type: entity
   parent: RMCAreaBerkleyPumpBase
   id: RMCAreaBerkleyPumpPortBow
-  name: 左舷船首泵
+  name: "Port Bow Pump"
 
 - type: entity
   parent: RMCAreaBerkleyPumpBase
   id: RMCAreaBerkleyPumpPortQuarter
-  name: 左舷后部泵
+  name: "Port Quarter Pump"
 
 # OTHER
 
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyCorridor
-  name: 船舯走廊
+  name: "Amidship Corridor"
 
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleySEA
-  name: 东南亚办公室
+  name: "SEA Office"
 
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyBriefing
-  name: 简报
+  name: "Briefing"
 
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyLifeboat
-  name: 救生艇停靠
+  name: "Lifeboat Docking"
 
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleySynthetic
-  name: 合成存储
+  name: "Synthetic Storage"
 
 - type: entity
   parent: RMCAreaBerkley
   id: RMCAreaBerkleyPress
-  name: 通讯员
+  name: "Correspondent"

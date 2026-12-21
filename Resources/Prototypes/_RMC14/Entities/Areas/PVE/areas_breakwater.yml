@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaBreakwaterStrandExterior
-  name: 防波堤外部
+  name: "Breakwater Exterior"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_breakwater.rsi
@@ -13,7 +13,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaBreakwaterStrandInterior
-  name: 防波堤内部
+  name: "Breakwater Interior"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_breakwater.rsi

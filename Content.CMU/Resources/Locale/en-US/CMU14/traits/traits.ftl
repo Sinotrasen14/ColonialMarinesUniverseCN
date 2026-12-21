@@ -146,8 +146,8 @@ cmu-ui-options-tile-movement-walk-only-tooltip = 行走时按格移动，奔跑�
 cmu-trait-category-drinking = 酒精耐受
 cmu-trait-heavyweight-name = 千杯不醉
 cmu-trait-heavyweight-desc = 这是那种能喝的人。
-cmu-trait-category-addictions = Addictions
-cmu-trait-category-phobias = Fears and Phobias
+cmu-trait-category-addictions = 成瘾
+cmu-trait-category-phobias = 恐惧与恐惧症
 
 cmu-trait-opiate-receptor-deficiency-name = 阿片受体缺乏
 cmu-trait-opiate-receptor-deficiency-desc = 由于鸦片类药物的过度使用或基因突变，基本的止痛药（到曲马多为止）对你效果会差得多。

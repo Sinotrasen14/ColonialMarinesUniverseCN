@@ -1,9 +1,9 @@
 cmu-entity-effect-guidebook-solution-tile-fire =
     { $chance ->
-        [1] Sets
-        *[other] set
-    } the surrounding floor on fire in a circle that grows with the amount burning
+        [1] 以随燃烧量扩大的圆形范围点燃
+        *[other] 以随燃烧量扩大的圆形范围点燃
+    }周围的地面
 
-cmu-solution-ignition-fizzle = The mixture flashes and scorches into residue.
-reagent-name-cmu-scorched-residue = scorched residue
-reagent-desc-cmu-scorched-residue = Blackened flakes left behind when a combustible chemical flashes off without catching light.
+cmu-solution-ignition-fizzle = 混合物闪燃并烧焦成残渣。
+reagent-name-cmu-scorched-residue = 烧焦残渣
+reagent-desc-cmu-scorched-residue = 可燃化学物质闪燃而未起火时留下的焦黑碎片。

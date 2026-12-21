@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: CMIV
-  name: 静脉滴注
-  description: 允许你向患者注入血液，或从患者体内抽取血液，以进行输血。
+  name: "intravenous drip"
+  description: "Allows you to inject blood into a patient or extract blood from them to do a blood transfusion."
   suffix: IV, empty
   components:
   - type: Physics
@@ -60,8 +60,8 @@
 - type: entity
   parent: BaseItem
   id: CMBloodPack # TODO RMC14 blood types
-  name: 血袋
-  description: 血袋。含有液体，通常用于输血。
+  name: "blood pack"
+  description: "A blood pack. Contains fluids, typically used for transfusions."
   suffix: CM, empty
   components:
   - type: BloodPack
@@ -117,7 +117,7 @@
 - type: entity
   parent: CMBloodPack
   id: CMBloodPackFull # TODO RMC14 blood types
-  name: 血包 (O-) # CMU14: O-, the universal donor
+  name: "blood pack" # CMU14: O-, the universal donor
   suffix: CM, Full, O-
   components:
   - type: CMUBloodPackType # CMU14

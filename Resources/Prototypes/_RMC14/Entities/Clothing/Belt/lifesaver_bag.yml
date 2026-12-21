@@ -107,8 +107,8 @@
 - type: entity
   parent: CMBeltMedicBag
   id: RMCBeltMedicBagSPP
-  name: 41式救生包
-  description: 41式负载装具是UPP军队的标准承载装备。该配置挂载了一个装满各种注射器和轻型医疗用品的行李袋，在医疗兵中很常见。
+  name: "Type 41 pattern lifesaver bag"
+  description: "The Type 41 load rig is the standard load-bearing equipment of the UPP military. This configuration mounts a duffel bag filled with a range of injectors and light medical supplies, and is common among medics."
   components:
   - type: ItemCamouflage
     camouflageVariations: {}
@@ -135,8 +135,8 @@
 - type: entity
   parent: RMCBeltMedicBagSPP
   id: RMCBeltMedicBagPMC
-  name: WY-TM625型医疗包
-  description: WY-TM625是W-Y保安部队的标准承载装备。此配置搭载一个装有多种注射器和轻型医疗用品的行李袋，在医疗兵中十分常见。
+  name: "WY-TM625 pattern medical bag"
+  description: "The WY-TM625 is the standard load-bearing equipment of the W-Y security forces. This configuration mounts a duffel bag filled with a range of injectors and light medical supplies, and is common among medics."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Belt/medicbag_pmc.rsi

@@ -278,7 +278,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterOsteoCalc
-  name: OsteoCalc (骨钙素)药瓶
+  name: "osteocalc pill bottle"
   suffix: osteocalc, 16
   components:
   - type: Item
@@ -301,7 +301,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterCardiocaine
-  name: Cardiocaine (心卡因)药瓶
+  name: "cardiocaine pill bottle"
   suffix: cardiocaine, 16
   components:
   - type: Item
@@ -324,7 +324,7 @@
 - type: entity
   parent: CMPillCanister
   id: CMU14PillCanisterAlkysine
-  name: Alkysine (脑复新)药瓶
+  name: "alkysine pill bottle"
   suffix: alkysine, 16
   components:
   - type: Item
@@ -347,7 +347,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterNephronate
-  name: Nephronate (肾复宁)药瓶
+  name: "nephronate pill bottle"
   suffix: nephronate, 16
   components:
   - type: Item
@@ -370,7 +370,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterPulmovine
-  name: Pulmovine (肺复灵)药瓶
+  name: "pulmovine pill bottle"
   suffix: pulmovine, 16
   components:
   - type: Item
@@ -393,7 +393,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterHepatocytin
-  name: Hepatocytin (肝胞素)药瓶
+  name: "hepatocytin pill bottle"
   suffix: hepatocytin, 16
   components:
   - type: Item
@@ -416,8 +416,8 @@
 - type: entity
   parent: CMPacketPills
   id: AU14PacketPillsTramadol
-  name: Tramadol (曲马多)药板
-  description: 这个药板里有曲马多药片。可缓解中度疼痛。一旦取出，就无法放回。短时间内不要服用超过1片。
+  name: "tramadol pill packet"
+  description: "This packet contains tramadol pills. Alleviates moderate amounts of pain. Once you take them out, they don't go back in. Don't take more than 1 pill in a short period."
   components:
   - type: Sprite
     state: tramadol_packet
@@ -431,8 +431,8 @@
 - type: entity
   parent: CMPacketPills
   id: AU14PacketPillsEmpty
-  name: 空的药板
-  description: 一个空的药板。
+  name: "pill packet"
+  description: "An empty pills packet."
   components:
   - type: Sprite
     state: pill_packet
@@ -443,7 +443,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterParacetamol
-  name: Paracetamol (扑热息痛)药瓶
+  name: "paracetamol pill bottle"
   suffix: paracetamol, 16
   components:
   - type: Item
@@ -466,7 +466,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterTramadol
-  name: Tramadol (曲马多)药瓶
+  name: "tramadol pill bottle"
   suffix: tramadol, 16
   components:
   - type: Item
@@ -489,7 +489,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterOxycodone
-  name: Oxycodone (羟考酮)药瓶
+  name: "oxycodone pill bottle"
   suffix: oxycodone, 16
   components:
   - type: Item
@@ -512,7 +512,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterEthylredoxrazine
-  name: Ethylredoxrazine (乙基氧化嗪)药瓶
+  name: "ethylredoxrazine pill bottle"
   suffix: ethylredoxrazine, 16
   components:
   - type: Item
@@ -535,7 +535,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterDermaline
-  name: Dermaline (德马林)药瓶
+  name: "dermaline pill bottle"
   suffix: dermaline, 16
   components:
   - type: Item
@@ -558,7 +558,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterMeralyne
-  name: Meralyne (美拉林)药瓶
+  name: "meralyne pill bottle"
   suffix: meralyne, 16
   components:
   - type: Item
@@ -581,7 +581,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterImidazoline
-  name: Imidazoline (咪达唑啉)药瓶
+  name: "imidazoline pill bottle"
   suffix: imidazoline, 16
   components:
   - type: Item
@@ -604,7 +604,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterCryoxadone
-  name: Cryoxadone (冷冻酮)药瓶
+  name: "cryoxadone pill bottle"
   suffix: cryoxadone, 16
   components:
   - type: Item
@@ -627,7 +627,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterLeporazine
-  name: Leporazine (勒泊拉嗪)药瓶
+  name: "leporazine pill bottle"
   suffix: leporazine, 16
   components:
   - type: Item
@@ -650,7 +650,7 @@
 - type: entity
   parent: CMPillCanister
   id: AU14PillCanisterAlbuterol
-  name: Albuterol (沙丁胺醇)药瓶
+  name: "albuterol pill bottle"
   suffix: albuterol, 16
   components:
   - type: Item
@@ -792,8 +792,8 @@
 - type: entity
   parent: CMAutoInjector
   id: AU14NaloxoneAutoInjector
-  name: Naloxone (纳洛酮)自动注射器
-  description: 一支装有纳洛酮的自动注射器，用于立即抵消毒素伤。主要用于治疗用药过量。无需任何训练即可使用。
+  name: "naloxone autoinjector"
+  description: "An autoinjector loaded with naloxone, used to instantly counteract toxin damage. Primarily used to treat overdoses. Doesn't require any training to use."
   components:
   - type: Sprite
     sprite: CMU14/Items/naloxone_auto_injector.rsi
@@ -826,8 +826,8 @@
 - type: entity
   parent: CMAutoInjector
   id: CMUEpinephrineAutoInjector
-  name: Epinephrine (肾上腺素)自动注射器
-  description: 一种装有肾上腺素的自动注射器，有时被称为“EpiPen”。它用于治疗严重的过敏反应，不过也可用于帮助心脏重新跳动。无需任何培训即可使用。
+  name: "epinephrine autoinjector"
+  description: "An autoinjector loaded with epinephrine, sometimes referred to as an 'EpiPen'. It is used to treat severe allergic reactions, though it can also be used to help restart someone's heart. Doesn't require any training to use."
   components:
   - type: Sprite
     sprite: CMU14/Items/naloxone_auto_injector.rsi
@@ -860,8 +860,8 @@
 - type: entity
   parent: CMAutoInjector
   id: CMUAsthmaInhaler
-  name: 吸入器
-  description: 一个小型密封吸入器，预装单剂沙丁胺醇。无法重新装填，也无法取出其中的药物。
+  name: "inhaler"
+  description: "A small, sealed inhaler pre-loaded with a single dose of albuterol. It cannot be refilled or have its medication removed."
   components:
   - type: Item
     sprite: null
@@ -887,8 +887,8 @@
 - type: entity
   parent: CMTricordrazineAutoInjector
   id: AU14FirstAidAutoInjectorNoSkill
-  name: 急救自动注射器
-  description: 一个自动注射器，里面装有一剂三可拉嗪和少量扑热息痛及德沙林，供受伤的士兵自我使用。
+  name: "first-aid autoinjector"
+  description: "An autoinjector loaded with a dose of tricordrazine and a small ammount of dexalin for wounded soldiers to treat themselves with."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Medical/auto_injectors.rsi
@@ -926,8 +926,8 @@
 - type: entity
   parent: CMAutoInjector
   id: AU14MeraBicAutoInjector
-  name: Mera-Bica(美拉-比卡) 自动注射器
-  description: 一支自动注射器，装有3次用量的Meralyne(美拉林)和Bicaridine(比卡利啶)的混合液。
+  name: "mera-bic autoinjector"
+  description: "An autoinjector loaded with 3 uses of both Meralyne and Bicaridine."
   components:
   - type: Hypospray
     transferAmount: 30
@@ -950,8 +950,8 @@
 - type: entity
   parent: CMAutoInjector
   id: AU14KeloDermAutoInjector
-  name: Kelo-Derma(凯洛-德马) 自动注射器
-  description: 一支自动注射器，装有3次用量的 Kelotane(凯洛坦)和 Dermaline(德马林)的混合液。
+  name: "kelo-derm autoinjector"
+  description: "An autoinjector loaded with 3 uses of both Meralyne and Bicaridine."
   components:
   - type: Hypospray
     transferAmount: 30
@@ -974,8 +974,8 @@
 - type: entity
   parent: CMAutoInjector
   id: AU14RevivalMixAutoInjector
-  name: 复苏-混合自动注射器
-  description: 一支自动注射器，装有3次用量的Epinephrine(肾上腺素)、Inaprovaline(伊纳普伐林)和Tricordrazine(三可拉嗪)，用于复苏死者。
+  name: "revival mix autoinjector"
+  description: "An autoinjector loaded with 3 uses of Epinephrine, Inaprovaline and Tricordrazine."
   components:
   - type: Hypospray
     transferAmount: 30
@@ -1001,8 +1001,8 @@
 - type: entity
   parent: CMAutoInjector
   id: AU14AlbuDexAutoInjector
-  name: Albu-Dex(沙丁-德沙) 自动注射器
-  description: 一支自动注射器，装有3次用量的 Albuterol(沙丁胺醇)和 Dexalin(德沙林)，以及一份小剂量的 Dexalin Plus(德沙林 Plus)。
+  name: "albu-dex autoinjector"
+  description: "An autoinjector loaded with 3 uses of Albuterol and Dexalin as well as a small dose of Dexalin+."
   components:
   - type: Hypospray
     transferAmount: 30
@@ -1028,8 +1028,8 @@
 - type: entity
   parent: CMAutoInjector
   id: AU14OxycodoneAutoInjector
-  name: Oxycodone(羟考酮) 自动注射器
-  description: 一支装有3次使用量的羟考酮的自动注射器。
+  name: "oxycodone autoinjector"
+  description: "An autoinjector loaded with 3 uses of Oxycodone."
   components:
   - type: Hypospray
     transferAmount: 20
@@ -1049,8 +1049,8 @@
 - type: entity
   parent: CMAutoInjector
   id: AU14TramadolAutoInjector
-  name: Tramadol(曲马多) 自动注射器
-  description: 一支装有3剂曲马多的自动注射器。
+  name: "tramadol autoinjector"
+  description: "An autoinjector loaded with 3 uses of Tramadol."
   components:
   - type: Hypospray
     transferAmount: 20
@@ -1070,8 +1070,8 @@
 - type: entity
   parent: CMAutoInjector
   id: AU14ParacetamolAutoInjector
-  name: Paracetamol(扑热息痛) 自动注射器
-  description: 一支装有3次使用量扑热息痛的自动注射器。
+  name: "paracetamol autoinjector"
+  description: "An autoinjector loaded with 3 uses of Paracetamol."
   components:
   - type: Hypospray
     transferAmount: 20
@@ -1091,8 +1091,8 @@
 - type: entity
   parent: CMAutoInjector
   id: CMUFentanylAutoInjector
-  name: Fentanyl(芬太尼) 自动注射器
-  description: 一个装有3次使用量的芬太尼的自动注射器。
+  name: "fentanyl autoinjector"
+  description: "An autoinjector loaded with 3 uses of Fentanyl."
   components:
   - type: Hypospray
     transferAmount: 10
@@ -1112,8 +1112,8 @@
 - type: entity
   parent: CMAutoInjector
   id: CMUMethamphetamineAutoInjector
-  name: 甲基苯丙胺 自动注射器
-  description: 一支装有3次使用量的甲基苯丙胺自动注射器。
+  name: "methamphetamine autoinjector"
+  description: "An autoinjector loaded with 3 uses of Methamphetamine."
   components:
   - type: Hypospray
     transferAmount: 15
@@ -1135,8 +1135,8 @@
 - type: entity
   parent: CMBaseHealingItem
   id: AU14HemostaticGauzePacket
-  name: 止血纱布包
-  description: 一包真空密封的化学处理纱布，专为快速止住动脉出血而设计。那粉末烧得跟地狱一样疼，但确实管用。一次性使用。撕开，塞进去，然后祈祷好运。
+  name: "hemostatic gauze packet"
+  description: "A vacuum sealed packet of chemically treated gauze designed to stop arterial bleeding fast. The powder burns like hell, but it works. Single-use. Rip it open, jam it in, hope for the best."
   components:
   - type: Sprite
     sprite: CMU14/Items/quickclot.rsi
@@ -1165,8 +1165,8 @@
 - type: entity
   parent: CMBaseHealingItem
   id: AU14HemostaticGauzePacketTrash
-  name: 拆封的止血纱布包装
-  description: 一包真空密封的化学处理纱布，专为快速止住动脉出血而设计。粉末灼烧感极强，但确实有效。一次性使用。这包是垃圾，已经用过了！
+  name: "used hemostatic gauze packet"
+  description: "A vacuum sealed packet of chemically treated gauze designed to stop arterial bleeding fast. The powder burns like hell, but it works. Single-use. This one is trash, its already been used!"
   components:
   - type: Sprite
     sprite: CMU14/Items/quickclot.rsi
@@ -1185,8 +1185,8 @@
 - type: entity
   parent: CMBaseHealingItem
   id: AU14HemostaticGauze
-  name: 止血纱布
-  description: 一条浸有粉末状凝血剂的纱布条。一旦拆开包装，就意味着抢救时间开始倒数，把它深深塞进伤口，在还来得及之前止住出血。
+  name: "hemostatic gauze"
+  description: "A strip of gauze soaked with a powdery clotting agent. Once it’s out of the packet, the clock’s ticking, stuff it deep into the wound and stop the bleeding before it’s too late."
   components:
   - type: Tag
     tags:
@@ -1240,8 +1240,8 @@
 - type: entity
   parent: CMBaseHealingItem
   id: AU14Tourniquet
-  name: 止血带
-  description: 一种为在交火中自行使用而设计的战斗应用止血带。它使用高张力魔术贴束带和绞盘杆来切断四肢的动脉出血。有效、疼痛，而且并不温和。过度使用可能导致神经损伤或截肢。不过，残废总比死了好。设计为一次性使用，但紧急情况下也可以重复使用。
+  name: "CAT tourniquet"
+  description: "A single use tourniquet designed for self-application under fire. The CAT uses a high-tension Velcro strap and windlass rod to cut off arterial bleeding on limbs. Effective, painful and not exactly gentle. Overuse can lead to nerve damage or amputation. Still, better maimed than dead."
   components:
   - type: Tag
     tags:

@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseWallmountMachine, StructureHealthMachineWeak]
   id: Screen
-  name: 屏幕 | screen
-  description: 显示文本或时间。 | Displays text or time.
+  name: "screen"
+  description: "Displays text or time."
   components:
   - type: Rotatable
   - type: TextScreenVisuals
@@ -50,8 +50,8 @@
 - type: entity
   id: ArrivalsShuttleTimer
   parent: Screen
-  name: 到达屏幕 | arrivals screen
-  description: 显示到达穿梭机预计到达时间。 | Displays time of arrivals shuttle ETA.
+  name: "arrivals screen"
+  description: "Displays time of arrivals shuttle ETA."
   components:
   - type: DeviceNetwork
     deviceNetId: Private

@@ -1,2 +1,2 @@
-cmu-health-scanner-overdose = OD
-cmu-health-scanner-critical-overdose = CRIT OD
+cmu-health-scanner-overdose = 过量
+cmu-health-scanner-critical-overdose = 严重过量

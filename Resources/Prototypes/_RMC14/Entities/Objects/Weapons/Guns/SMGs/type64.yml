@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWeaponSMG
-  name: 64式冲锋枪
+  name: "Type 64 submachine gun"
   id: RMCWeaponSMGType64
-  description: UPP的标准冲锋枪，配备不寻常的64发螺旋弹匣，射速高，但异常精准。这一款笨重且不符合人体工学，表明其为民用或出口型号。
+  description: "The standard submachinegun of the UPP, sporting an unusual 64 round helical magazine, it has a high fire-rate, but is unusually accurate. This one is bulky and unergonomic, denoting it as civilian use or as an export model."
   components:
   - type: GunDamageModifier # CMU14
     multiplier: 1.15
@@ -98,7 +98,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSMGType64
-  name: "64式弹匣（10×20毫米）"
+  name: "Type 64 magazine (10x20mm)"
   components:
   - type: Tag
     tags:
@@ -129,7 +129,7 @@
 - type: entity
   parent: CMCartridgeSMGBase
   id: RMCCartridgeType64
-  name: 墨盒（10×20毫米）
+  name: "cartridge (10x20mm)"
   components:
   - type: Tag
     tags:

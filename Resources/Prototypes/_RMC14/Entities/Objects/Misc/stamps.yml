@@ -4,8 +4,8 @@
   parent: RubberStampBase
   id: CMStampBase
   abstract: true
-  name: 橡皮图章
-  description: 用于在重要文件上盖章的橡皮图章。
+  name: "rubber stamp"
+  description: "A rubber stamp for stamping important documents."
   suffix: RMC
   components:
   - type: Item
@@ -22,7 +22,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampXO
-  name: 执行官的橡皮图章
+  name: "executive officer's rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -35,7 +35,7 @@
 - type: entity
   parent: CMStampXO
   id: CMStampCO
-  name: 指挥官的橡皮图章
+  name: "commanding officer's rubber stamp"
   suffix: RMC
   components:
   - type: Stamp
@@ -44,7 +44,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampASO
-  name: 辅助支持官的橡皮图章
+  name: "auxiliary support officer's rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -57,7 +57,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampCMP
-  name: 宪兵队长的橡皮图章
+  name: "Chief MP's rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -70,7 +70,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampMW
-  name: 军事典狱长的橡皮图章
+  name: "Military Warden's rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -83,7 +83,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampCMO
-  name: 首席医疗官的橡皮图章
+  name: "chief medical officer's rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -96,7 +96,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampQM
-  name: 后勤军官的橡皮图章
+  name: "Logistics Officer's rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -109,7 +109,7 @@
 - type: entity
   parent: CMStampASO
   id: CMStampCE
-  name: 总工程师的橡皮图章
+  name: "chief engineer's rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -121,7 +121,7 @@
 - type: entity
   parent: CMStampBase
   id: RMCStampSEA
-  name: 高级士官顾问的橡皮图章
+  name: "senior enlisted advisor's rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -134,7 +134,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampLiaison
-  name: 企业联络橡皮图章
+  name: "corporate liaison rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -147,7 +147,7 @@
 - type: entity
   parent: CMStampBase
   id: RMCStampProvostInspector
-  name: 教务长督察橡皮图章
+  name: "provost inspector rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -163,7 +163,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampApproved
-  name: 已批准橡皮图章
+  name: "APPROVED rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -176,7 +176,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampDenied
-  name: 拒绝橡皮图章
+  name: "DENIED rubber stamp"
   suffix: RMC
   components:
   - type: Sprite
@@ -191,7 +191,7 @@
 - type: entity
   parent: CMStampLiaison
   id: CMStampWeYa
-  name: 维兰德-汤谷橡皮图章
+  name: "Weyland-Yutani rubber stamp"
   suffix: RMC, Admin
   components:
   - type: Stamp
@@ -200,7 +200,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampMarine
-  name: 海洋橡胶印章
+  name: "marine rubber stamp"
   suffix: RMC, Admin, UNMC
   components:
   - type: Sprite
@@ -213,7 +213,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampCMB
-  name: 殖民地执法官局橡皮图章
+  name: "colony marshal bureau rubber stamp"
   suffix: RMC, Admin, CMB
   components:
   - type: Sprite
@@ -226,7 +226,7 @@
 - type: entity
   parent: CMStampBase
   id: CMStampProvost
-  name: 教务长橡皮图章
+  name: "provost rubber stamp"
   suffix: RMC, Admin, Provost
   components:
   - type: Sprite
@@ -239,7 +239,7 @@
 - type: entity
   parent: CMStampBase
   id: RMCStampCLF
-  name: 殖民地解放阵线橡皮图章
+  name: "colony liberation front rubber stamp"
   suffix: RMC, Admin, CLF
   components:
   - type: Sprite
@@ -252,7 +252,7 @@
 - type: entity
   parent: CMStampBase
   id: RMCStampSPP
-  name: 社会主义进步人民橡皮图章
+  name: "socialist progressive peoples rubber stamp"
   suffix: RMC, Admin, SPP
   components:
   - type: Sprite
@@ -265,7 +265,7 @@
 - type: entity
   parent: CMStampBase
   id: RMCStampTSE
-  name: 三阳帝国橡皮图章
+  name: "three suns empire rubber stamp"
   suffix: RMC, Admin, TSE
   components:
   - type: Sprite
@@ -278,7 +278,7 @@
 - type: entity
   parent: CMStampBase
   id: RMCStampFreePress
-  name: 自由新闻橡皮图章
+  name: "free press rubber stamp"
   suffix: RMC, Admin, Press
   components:
   - type: Sprite

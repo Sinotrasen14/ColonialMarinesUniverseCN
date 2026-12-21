@@ -47,8 +47,8 @@
 - type: entity
   id: MachineElectrolysisUnit
   parent: BaseTabletopChemicalMachine
-  name: 电解装置 | electrolysis unit
-  description: 最先进的医疗电击技术。 | The latest in medicinal electrocution technology.
+  name: "electrolysis unit"
+  description: "The latest in medicinal electrocution technology."
   components:
   - type: SolutionContainerMixer
     mixDuration: 5
@@ -93,8 +93,8 @@
 - type: entity
   id: MachineCentrifuge
   parent: BaseTabletopChemicalMachine
-  name: 台式离心机 | tabletop centrifuge
-  description: 一圈又一圈地转…… | Around and around it goes...
+  name: "tabletop centrifuge"
+  description: "Around and around it goes..."
   components:
   - type: SolutionContainerMixer
     mixDuration: 10

@@ -3,8 +3,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYMainBakedSalmon
-  name: "CFR main dish (baked salmon)"
-  description: "An CFR entree component. Contains a luxurious well prepared main course, preserved using high-tech methods."
+  name: "CFR 主菜（烤三文鱼）"
+  description: "一份 CFR 主菜组件。包含一道精心烹制的奢华主菜，采用高科技方法保存。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -17,8 +17,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYMainSmokyRibs
-  name: "CFR main dish (smoky ribs)"
-  description: "An CFR entree component. Contains a luxurious well prepared main course, preserved using high-tech methods."
+  name: "CFR 主菜（烟熏排骨）"
+  description: "一份 CFR 主菜组件。包含一道精心烹制的奢华主菜，采用高科技方法保存。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -31,8 +31,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYMainBakedHam
-  name: "CFR main dish (baked ham)"
-  description: "An CFR entree component. Contains a luxurious well prepared main course, preserved using high-tech methods."
+  name: "CFR 主菜（烤火腿）"
+  description: "一份 CFR 主菜组件。包含一道精心烹制的奢华主菜，采用高科技方法保存。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -45,8 +45,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYMainBeefsteak
-  name: "CFR main dish (beefsteak)"
-  description: "An CFR entree component. Contains a luxurious well prepared main course, preserved using high-tech methods."
+  name: "CFR 主菜（牛排）"
+  description: "一份 CFR 主菜组件。包含一道精心烹制的奢华主菜，采用高科技方法保存。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -59,8 +59,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYSideCracker
-  name: "CFR side dish (cracker)"
-  description: "An CFR side component. Contains a side, to be eaten alongside the main."
+  name: "CFR 配菜（饼干）"
+  description: "一份 CFR 配菜组件。包含一份配菜，与主菜一同食用。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -72,8 +72,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYSideRisotto
-  name: "CFR side dish (risotto)"
-  description: "An CFR side component. Contains a side, to be eaten alongside the main."
+  name: "CFR 配菜（意式烩饭）"
+  description: "一个 CFR 配菜组件。内含一份配菜，可与主菜一同食用。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -85,8 +85,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYSideRiceOnigiri
-  name: "CFR side dish (rice onigiri)"
-  description: "An CFR side component. Contains a side, to be eaten alongside the main."
+  name: "CFR 配菜（饭团）"
+  description: "一个 CFR 配菜组件。内含一份配菜，可与主菜一同食用。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -98,8 +98,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYSideNigiriSushi
-  name: "CFR side dish (nigiri sushi)"
-  description: "An CFR side component. Contains a side, to be eaten alongside the main."
+  name: "CFR 配菜（握寿司）"
+  description: "一个 CFR 配菜组件。内含一份配菜，可与主菜一同食用。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -111,8 +111,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYSideTomatoChips
-  name: "CFR side dish (tomato chips)"
-  description: "An CFR side component. Contains a side, to be eaten alongside the main."
+  name: "CFR 配菜（番茄薯片）"
+  description: "一个 CFR 配菜组件。内含一份配菜，可与主菜一同食用。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -124,8 +124,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYSnackAlmonds
-  name: "CFR snack (almonds)"
-  description: "An CFR side component. Contains a sweet dessert, to be eaten after the main (or before, if you're rebellious)."
+  name: "CFR 零食（杏仁）"
+  description: "一个 CFR 配菜组件。内含一份甜点，可在主菜之后食用（如果你够叛逆，也可以在主菜之前吃）。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -137,8 +137,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYSnackPeanuts
-  name: "CFR snack (peanuts)"
-  description: "An CFR side component. Contains a sweet dessert, to be eaten after the main (or before, if you're rebellious)."
+  name: "CFR 零食（花生）"
+  description: "一种 CFR 配餐组件。内含一份甜点，可在主餐后食用（如果你够叛逆，也可以在主餐前吃）。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -150,8 +150,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYSnackPretzels
-  name: "CFR snack (pretzels)"
-  description: "An CFR side component. Contains a sweet dessert, to be eaten after the main (or before, if you're rebellious)."
+  name: "CFR 零食（椒盐卷饼）"
+  description: "一种 CFR 配餐组件。内含一份甜点，可在主餐后食用（如果你够叛逆，也可以在主餐前吃）。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -163,8 +163,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYDessertEclair
-  name: "CFR dessert (eclair)"
-  description: "An CFR side component. Contains a sweet dessert, to be eaten after the main (or before, if you're rebellious)."
+  name: "CFR 甜点（闪电泡芙）"
+  description: "一种 CFR 配餐组件。内含一份甜点，可在主餐后食用（如果你够叛逆，也可以在主餐前吃）。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -176,8 +176,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYDessertStrawberryCake
-  name: "CFR dessert (strawberry cake)"
-  description: "An CFR side component. Contains a sweet dessert, to be eaten after the main (or before, if you're rebellious)."
+  name: "CFR 甜点（草莓蛋糕）"
+  description: "一种 CFR 配餐组件。内含一份甜点，可在主餐后食用（如果你够叛逆，也可以在主餐前吃）。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -189,8 +189,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYDessertCherryPie
-  name: "CFR dessert (cherry pie)"
-  description: "An CFR side component. Contains a sweet dessert, to be eaten after the main (or before, if you're rebellious)."
+  name: "CFR 甜点（樱桃派）"
+  description: "一种 CFR 配餐组件。内含一份甜点，可在主餐后食用（如果你够叛逆，也可以在主餐前吃）。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -202,8 +202,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYDessertChocolateCroissant
-  name: "CFR dessert (chocolate croissant)"
-  description: "An CFR side component. Contains a sweet dessert, to be eaten after the main (or before, if you're rebellious)."
+  name: "CFR甜点（巧克力可颂）"
+  description: "CFR配餐组件。内含一份甜点，可在主餐后食用（如果你够叛逆，也可以在主餐前吃）。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -215,8 +215,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYDessertWhiteChocolateBar
-  name: "CFR dessert (white chocolate bar)"
-  description: "An CFR side component. Contains a sweet dessert, to be eaten after the main (or before, if you're rebellious)."
+  name: "CFR甜点（白巧克力棒）"
+  description: "CFR配餐组件。内含一份甜点，可在主餐后食用（如果你够叛逆，也可以在主餐前吃）。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -228,8 +228,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYColonistMainBonelessPorkRibs
-  name: "W-Y brand ration main dish (boneless pork ribs)"
-  description: "Probably the most edible component of it, contains main nutrition contents."
+  name: "W-Y品牌口粮主菜（无骨猪肋排）"
+  description: "大概是其中最能入口的组件，含有主要营养成分。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -242,8 +242,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYColonistMainGrilledChicken
-  name: "W-Y brand ration main dish (grilled chicken)"
-  description: "Probably the most edible component of it, contains main nutrition contents."
+  name: "W-Y品牌口粮主菜（烤鸡）"
+  description: "大概是其中最能入口的组件，含有主要营养成分。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -256,8 +256,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYColonistMainChickenTender
-  name: "W-Y brand ration main dish (chicken tender)"
-  description: "Probably the most edible component of it, contains main nutrition contents."
+  name: "W-Y品牌口粮主菜（鸡柳）"
+  description: "大概是其中最能入口的组件，含有主要营养成分。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -270,8 +270,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYColonistMainMeatSpaghetti
-  name: "W-Y brand ration main dish (meat spaghetti)"
-  description: "Probably the most edible component of it, contains main nutrition contents."
+  name: "W-Y牌口粮主菜（肉酱意面）"
+  description: "这大概是其中最能吃的部分，含有主要营养成分。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -284,8 +284,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYColonistMainGrilledChickenBreast
-  name: "W-Y brand ration main dish (grilled chicken breast)"
-  description: "Probably the most edible component of it, contains main nutrition contents."
+  name: "W-Y牌口粮主菜（烤鸡胸肉）"
+  description: "这大概是其中最能吃的部分，含有主要营养成分。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi
@@ -298,8 +298,8 @@
 - type: entity
   parent: CMMREComponentBase
   id: CMUMREPacketWYEmergencyWYBrandEmergencyNutritionBriquette
-  name: "emergency food packet (cookie briquette) (W-Y brand emergency nutrition briquette)"
-  description: "A brick of a cookie, designed to be stored for prolonged periods of time, in extreme conditions, but still tastes like a compressed buttery cookie."
+  name: "应急食品包（饼干砖）（W-Y牌应急营养砖）"
+  description: "一块砖状的饼干，专为在极端条件下长期储存而设计，但尝起来仍像压缩黄油饼干。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_wy.rsi

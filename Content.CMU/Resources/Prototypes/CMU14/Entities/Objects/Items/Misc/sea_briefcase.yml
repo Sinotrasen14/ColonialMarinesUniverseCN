@@ -1,9 +1,9 @@
 - type: entity
   parent: RMCPortableVendor
   id: AU14PortableVendorSEAUSCM
-  name: 高级顾问臂章公文包
+  name: "senior advisor chevrons briefcase"
   suffix: USCM
-  description: 一个手提箱大小的自动化存取系统。旨在高效存储并选择性分发小件物品。
+  description: "A suitcase-sized automated storage and retrieval system. Designed to efficiently store and selectively dispense small items."
   components:
   - type: CMAutomatedVendor
     jobs:
@@ -62,9 +62,9 @@
 - type: entity
   parent: RMCPortableVendor
   id: AU14PortableVendorRMCRanks
-  name: 皇家海军陆战队军衔臂章公文包
+  name: "royal marines rank chevrons briefcase"
   suffix: RMC
-  description: 一个紧凑的RMC配发军衔收纳盒。存放用于战场替换和仪式用途的标准化V形臂章。
+  description: "A compact RMC-issued rank storage case. Holds standardized chevrons for field replacement and ceremonial use."
   components:
   - type: CMAutomatedVendor
     jobs:
@@ -111,9 +111,9 @@
 - type: entity
   parent: RMCPortableVendor
   id: AU14PortableVendorUPPNIRanks
-  name: 海军陆战队军衔臂章公文包
+  name: "upp naval infantry rank chevrons briefcase"
   suffix: UPP
-  description: 一个紧凑的UPP制式军衔箱。沉重、盖着红色印章，在一切能想到的方面都政治正确地过了头。
+  description: "A compact UPP-issue rank case. Heavy, red-stamped, and politically overcorrect in every way imaginable."
   components:
   - type: CMAutomatedVendor
     jobs:
@@ -166,9 +166,9 @@
 - type: entity
   parent: RMCPortableVendor
   id: AU14PortableVendorWeYuRanks
-  name: weyu pmc 等级 臂章 公文包
+  name: "weyu pmc rank chevrons briefcase"
   suffix: WeYu
-  description: 公司配发的军衔存储装置。一切都按颜色分类、经过优化，还带着一丝威胁意味。
+  description: "A corporate-issued rank storage unit. Everything is color-coded, optimized, and slightly threatening."
   components:
   - type: CMAutomatedVendor
     jobs:
@@ -215,9 +215,9 @@
 - type: entity
   parent: RMCPortableVendor
   id: AU14PortableVendorPrDRanks
-  name: 公关响应单位军衔臂章公文包
+  name: "prd response unit rank chevrons briefcase"
   suffix: PrD
-  description: 一个廉价制造的契约特工公文包，里面装满了覆膜军衔臂章和企业式乐观精神。
+  description: "A cheaply manufactured contractor briefcase filled with laminated rank chevrons and corporate optimism."
   components:
   - type: CMAutomatedVendor
     jobs:
@@ -280,9 +280,9 @@
 - type: entity
   parent: RMCPortableVendor
   id: AU14PortableVendorSEALACN
-  name: 高级顾问 V 形臂章公文包
+  name: "senior advisor chevrons briefcase"
   suffix: LACN
-  description: 一个手提箱大小的自动化存取系统。旨在高效存储并选择性发放海军军衔徽章。
+  description: "A suitcase-sized automated storage and retrieval system. Designed to efficiently store and selectively dispense naval rank insignia."
   components:
   - type: CMAutomatedVendor
     jobs:

@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructure
   id: ContainmentFieldGenerator
-  name: 遏制场发生器 | containment field generator
-  description: 一种由发射器供电时生成遏制场的机器。使奇点保持温顺。 | A machine that generates a containment field when powered by an emitter. Keeps the Singularity docile.
+  name: "containment field generator"
+  description: "A machine that generates a containment field when powered by an emitter. Keeps the Singularity docile."
   components:
   - type: Fixtures
     fixtures:
@@ -72,8 +72,8 @@
 
 - type: entity
   id: ContainmentField
-  name: 约束场 | containment field
-  description: 一个排斥引力奇点的约束场。 | A containment field that repels gravitational singularities.
+  name: "containment field"
+  description: "A containment field that repels gravitational singularities."
   placement:
     mode: SnapgridCenter
   components:

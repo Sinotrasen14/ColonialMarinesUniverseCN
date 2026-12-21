@@ -1,0 +1,1 @@
+ent-ClothingOuterSuitBomb = { "bomb suit" }

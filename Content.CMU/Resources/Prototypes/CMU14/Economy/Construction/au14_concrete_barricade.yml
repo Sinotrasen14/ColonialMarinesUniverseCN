@@ -52,8 +52,8 @@
 - type: entity
   parent: BaseStructure
   id: AU14ConcreteBarricadeFrame
-  name: concrete barricade frame
-  description: A rebar frame shaped like a concrete barricade. Pour a concrete bag onto it to finish it.
+  name: 混凝土路障框架
+  description: 一个形状像混凝土路障的钢筋框架。将一袋混凝土倒在其上即可完成。
   components:
   - type: Sprite
     sprite: CMU14/Structures/concretebarrier.rsi
@@ -95,8 +95,8 @@
 - type: entity
   parent: AU14JerseyBarricade
   id: AU14ConcreteBarricadeWet
-  name: wet concrete barricade
-  description: A freshly poured concrete barricade. The concrete is still wet and soft, so it won't stop much until it hardens.
+  name: 湿混凝土路障
+  description: 一个新浇筑的混凝土路障。混凝土仍然湿润柔软，因此在硬化之前无法阻挡太多东西。
   suffix: Wet
   components:
   # Drained of colour so the wet, still-setting concrete reads paler and greyer than the hardened barricade.
@@ -169,8 +169,8 @@
 
 - type: construction
   id: AU14ConcreteBarricadeRecipe
-  name: concrete barricade
-  description: A frame of metal rods for a concrete barricade. Pour a concrete bag onto it to finish it.
+  name: 混凝土路障
+  description: 一个用于混凝土路障的金属杆框架。将一袋混凝土倒在其上即可完成。
   graph: AU14ConcreteBarricadeGraph
   startNode: start
   targetNode: built

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMPersonalStorageBase
   id: AU14SlingSatchelBlue
-  name: 蓝色单肩斜挎包
-  description: 一个非常结实的挎包。这个有一条斜挎带。
+  name: "Blue sling satchel"
+  description: "A very sturdy satchel. This one has a sling strap."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Satchel/blueslingsatchel.rsi
@@ -17,8 +17,8 @@
 - type: entity
   parent: CMPersonalStorageBase
   id: AU14SlingSatchelBlack
-  name: 黑色单肩斜挎包
-  description: 一个非常结实的挎包。这个有一条斜挎带。
+  name: "Black sling satchel"
+  description: "A very sturdy satchel. This one has a sling strap."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Civilian/Satchel/blackslingsatchel.rsi
@@ -34,8 +34,8 @@
 - type: entity
   parent: CMBackpack
   id: CMUPressBackpack
-  name: press backpack
-  description: A roomy civilian backpack with a reporter's kit in mind, wide enough for a set of press armor and a helmet on top of everything else.
+  name: 记者背包
+  description: 一款宽敞的民用背包，专为记者装备而设计，容量足以在装下其他所有物品后再放下一套记者护甲和一顶头盔。
   components:
   - type: Storage
     grid:

@@ -7,4 +7,10 @@
     <!-- CMU14: mirror the patched ImageSharp version used under central package management (CVE-2026-106118). -->
     <PackageReference Update="SixLabors.ImageSharp" Version="3.1.12" />
   </ItemGroup>
+  <!-- CMU14: compile the self-contained Nuclear War module in its matching assemblies. -->
+  <Import Project="$(MSBuildThisFileDirectory)Content.CMU/NuclearWar/NuclearWar.targets" />
+  <!-- CMU14: compile the self-contained Armored Warfare rule set in its matching assemblies. -->
+  <Import Project="$(MSBuildThisFileDirectory)Content.CMU/ArmoredWarfare/ArmoredWarfare.targets" />
+  <!-- CMU14: compile the xeno biomass and mutation rule set in its matching assemblies. -->
+  <Import Project="$(MSBuildThisFileDirectory)Content.CMU/XenoMutations/XenoMutations.targets" />
 </Project>

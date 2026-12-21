@@ -2,9 +2,9 @@
 - type: entity
   parent: CMPlatform
   id: RMCPlatformTyrargoRock
-  name: 岩石边缘
+  name: "rock edge"
   suffix: Tyrargo
-  description: 一块坚固的荒芜岩石。看起来你可以费些力气爬上去。
+  description: "A solid chunk of desolate rocks. Looks like you could climb it with some difficulty."
   components:
   - type: Sprite
     state: tyrargo_rock_platform
@@ -15,9 +15,9 @@
 - type: entity
   parent: CMPlatformBroken
   id: RMCPlatformTyrargoRockBroken
-  name: 被摧毁的岩石边缘
+  name: "destroyed rock edge"
   suffix: Tyrargo
-  description: 一块坚实、荒凉的岩石。看起来你可以费些力气爬上去。它已被摧毁。
+  description: "A solid chunk of desolate rocks. Looks like you could climb it with some difficulty. It has been destroyed."
   components:
   # CMU14: fallback for wreckage placed directly on a map.
   - type: RMCRepairableReplace
@@ -31,9 +31,9 @@
 - type: entity
   parent: RMCPlatformCornerSmall
   id: RMCPlatformTyrargoRockCornerSmall
-  name: 岩石角
+  name: "rock corner"
   suffix: Tyrargo
-  description: 一块坚实的荒芜岩石。
+  description: "A solid chunk of desolate rocks."
   components:
   - type: Sprite
     state: tyrargo_rock_platform_deco

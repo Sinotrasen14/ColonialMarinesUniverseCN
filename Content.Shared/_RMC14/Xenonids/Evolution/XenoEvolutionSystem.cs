@@ -715,6 +715,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
                     existing++;
             }
 
+            existing = Math.Max(0, existing - _xenoHive.CMUBonusTierSlots(oldHive.Owner, newXenoComp.Tier)); // CMU14
             if (total != 0 &&
                 existing / (float) total >= limit &&
                 (!slotCount.TryGetValue(newXeno, out var newXenoSlots) || newXenoSlots <= 0))

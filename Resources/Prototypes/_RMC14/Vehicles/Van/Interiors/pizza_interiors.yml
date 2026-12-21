@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: VehiclePizzaVanRoofBase
-  name: 披萨车内部车顶
-  description: 披萨车内部车顶的可拆卸部分。
+  name: "pizza van interior roof"
+  description: "A removable roof section for the pizza van interior."
   placement:
     mode: SnapgridCenter
   components:
@@ -99,8 +99,8 @@
 - type: entity
   abstract: true
   id: VehiclePizzaVanInteriorBase
-  name: 披萨车内部装饰件
-  description: 披萨车的内部装饰件。
+  name: "pizza van interior piece"
+  description: "A decorative interior piece for the pizza van."
   placement:
     mode: SnapgridCenter
   components:

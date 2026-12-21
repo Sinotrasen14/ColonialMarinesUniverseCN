@@ -1551,6 +1551,17 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
         }
         // CMU14 End
 
+        // CMU14: shared mission markers must survive the single-faction routing below.
+        if (TryComp(ent.Owner, out Content.Shared.CMU14.NuclearWar.CMUNuclearMarkerComponent? marker))
+        {
+            var objective = new TacticalMapBlip(indices, icon, marker.Tint, status, null, false);
+            tacticalMap.GovforBlips[ent.Owner.Id] = objective;
+            tacticalMap.XenoBlips[ent.Owner.Id] = objective;
+            tacticalMap.MapDirty = true;
+            return;
+        }
+        // CMU14 end
+
         // CMU14: the HIG and their handler only show on Lasalle computers
         if (!placed && _lasalleMapTrackedQuery.HasComp(ent))
         {
@@ -1763,6 +1774,10 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
                     continue;
                 }
 
+                if (RefreshNuclearObjectiveBlip(uid, map, comp.VisibleAsXenoStructure
+                        ? user.Comp.XenoStructureBlips : user.Comp.XenoBlips)) // CMU14
+                    continue;
+
                 if (user.Comp.XenoBlips.ContainsKey(uid.Id) || user.Comp.XenoStructureBlips.ContainsKey(uid.Id))
                     continue;
 
@@ -1799,6 +1814,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
             while (alwaysVisible.MoveNext(out var uid, out var comp))
             {
                 if (!comp.VisibleToMarines)
+                    continue;
+
+                if (RefreshNuclearObjectiveBlip(uid, map, user.Comp.MarineBlips)) // CMU14
                     continue;
 
                 if (user.Comp.MarineBlips.ContainsKey(uid.Id))
@@ -1867,6 +1885,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
             while (alwaysVisible.MoveNext(out var uid, out var comp))
             {
                 if (!comp.VisibleToGovfor)
+                    continue;
+
+                if (RefreshNuclearObjectiveBlip(uid, map, user.Comp.GovforBlips)) // CMU14
                     continue;
 
                 if (user.Comp.GovforBlips.ContainsKey(uid.Id))

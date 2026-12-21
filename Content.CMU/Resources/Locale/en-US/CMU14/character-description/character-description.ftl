@@ -75,26 +75,26 @@ cmu-edit-description-full = 完整角色描述
 cmu-edit-description-limit = { $count }/{ $max }
 cmu-edit-description-save = 保存
 cmu-edit-description-cancel = 取消
-faction-roster-dossier-print = PRINT FILE
-faction-roster-print-name = personnel file ({$name})
-faction-roster-print-content = [head=2]PERSONNEL FILE[/head]
-    {"["}bold]{$name}[/bold], {$job}
+faction-roster-dossier-print = 打印档案
+faction-roster-print-name = 人员档案（{$name}）
+faction-roster-print-content = [head=2]人员档案[/head]
+    {"["}bold]{$name}[/bold]，{$job}
 
-    Age: {$age}
-    Height: {$height}
-    Weight: {$weight}
-    Build: {$build}
-    Skin tone: {$skin}
-    Hair: {$hair}
-    Eyes: {$eyes}
-    Allegiance: {$allegiance}
-    Origin: {$origin}
-    Religion: {$religion}
-    {"["}bold]Description[/bold]
+    年龄：{$age}
+    身高：{$height}
+    体重：{$weight}
+    体型：{$build}
+    肤色：{$skin}
+    发色：{$hair}
+    瞳色：{$eyes}
+    效忠：{$allegiance}
+    出身：{$origin}
+    宗教：{$religion}
+    {"["}bold]描述[/bold]
     {$description}
-    {"["}bold]Medical record[/bold]
+    {"["}bold]医疗记录[/bold]
     {$medical}
-    {"["}bold]Criminal record[/bold]
+    {"["}bold]犯罪记录[/bold]
     {$criminal}
-    {"["}bold]General record[/bold]
+    {"["}bold]一般记录[/bold]
     {$general}

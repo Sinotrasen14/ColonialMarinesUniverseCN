@@ -23,7 +23,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCMortarExplosionHE
-  name: 高爆迫击炮爆炸
+  name: "he mortar explosion"
   suffix: Fires a mortar shell!
   placement:
     mode: SnapgridCenter
@@ -43,7 +43,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCMortarExplosionIncendiary
-  name: 燃烧迫击炮爆炸
+  name: "incendiary mortar explosion"
   suffix: Fires a mortar shell!
   placement:
     mode: SnapgridCenter
@@ -102,7 +102,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCMortarExplosionFlare
-  name: 迫击炮照明弹/相机
+  name: "mortar flare/camera"
   suffix: Fires a mortar shell!
   placement:
     mode: SnapgridCenter
@@ -116,7 +116,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCDropshipGauBurst
-  name: 运输机多用途GAU连射
+  name: "dropship Multi-Purpose GAU burst"
   suffix: Fires a GAU burst!
   placement:
     mode: SnapgridCenter
@@ -146,7 +146,7 @@
 - type: entity
   parent: RMCDropshipGauBurst
   id: RMCDropshipGauBurstAntiTank
-  name: 运输机反坦克 GAU 连射
+  name: "dropship Anti-Tank GAU burst"
   suffix: Fires a GAU burst!
   placement:
     mode: SnapgridCenter
@@ -164,7 +164,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCDropshipLaserFire
-  name: 激光代发
+  name: "dropship laser"
   suffix: Fires a laser!
   placement:
     mode: SnapgridCenter
@@ -213,7 +213,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionWidowmaker
-  name: AIM-224A“寡妇制造者”爆炸
+  name: "AIM-224A 'Widowmaker' explosion"
   components:
   - type: DropshipAmmo
     travelTime: 3
@@ -227,7 +227,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionKeeper
-  name: GBU-67“守护者 II”爆炸
+  name: "GBU-67 'Keeper II' explosion"
   components:
   - type: DropshipAmmo
     fallEffect: CMUDropshipRocketFallingKeeper # CMU14: particle explosions
@@ -242,7 +242,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionNapalm
-  name: AGM-99“凝固汽油弹”爆炸
+  name: "AGM-99 'Napalm' explosion"
   components:
   - type: DropshipAmmo
     fallEffect: CMUDropshipRocketFallingNapalm # CMU14: particle explosions
@@ -261,7 +261,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionHarpoon
-  name: AGM-184“鱼叉II”爆炸
+  name: "AGM-184 'Harpoon II' explosion"
   components:
   - type: DropshipAmmo
     fallEffect: CMUDropshipRocketFallingHarpoon # CMU14: particle explosions
@@ -276,7 +276,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionThermobaric
-  name: BLU-200“龙息”爆炸
+  name: "BLU-200 'Dragon's Breath' explosion"
   components:
   - type: DropshipAmmo
     fallEffect: CMUDropshipRocketFallingThermobaric # CMU14: particle explosions
@@ -297,7 +297,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionBanshee
-  name: AGM-227“女妖”爆炸
+  name: "AGM-227 'Banshee' explosion"
   components:
   - type: DropshipAmmo
     fallEffect: CMUDropshipRocketFallingBanshee # CMU14: particle explosions
@@ -335,7 +335,7 @@
 - type: entity
   parent: RMCDropshipMiniRocketExplosionBase
   id: RMCDropshipMiniRocketExplosionMiniMike
-  name: AGR-59“迷你迈克”爆炸
+  name: "AGR-59 'Mini-Mike' explosion"
   components:
   - type: DropshipAmmo
     explosion:
@@ -351,7 +351,7 @@
 - type: entity
   parent: RMCDropshipMiniRocketExplosionMiniMike
   id: RMCDropshipMiniRocketExplosionMiniMikeIncindiary
-  name: AGR-59-I“迷你迈克”爆炸
+  name: "AGR-59-I 'Mini-Mike' explosion"
   components:
   - type: DropshipAmmo
     fallEffect: CMUDropshipMiniRocketFallingIncendiary # CMU14: particle explosions
@@ -362,7 +362,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionBurningPostman # CMU14: Postman balance.
-  name: GBU-89B NT‘燃烧的邮差’爆炸
+  name: "GBU-89B NT 'Burning Postman' explosion"
   components:
   - type: DropshipAmmo
     travelTime: 12
@@ -384,7 +384,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionPostman # CMU14: Postman balance.
-  name: GBU-89B“邮差”爆炸
+  name: "GBU-89B 'Postman' explosion"
   components:
   - type: DropshipAmmo
     travelTime: 12
@@ -401,7 +401,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionDoubleWidow
-  name: AIM-224A “Double Widow”爆炸
+  name: "AIM-224A 'Double Widow' explosion"
   components:
   - type: DropshipAmmo
     rounds: 2
@@ -419,7 +419,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionDoubleWidowADMIN
-  name: "AIM-224A“八重寡妇”爆炸（请勿滥用）"
+  name: "AIM-224A 'Octuple Widow' explosion (DO NOT ABUSE)"
   components:
   - type: DropshipAmmo
     rounds: 8
@@ -437,7 +437,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionCBU250
-  name: "CBU-250“晚餐大放送”"
+  name: "CBU-250 'Dinner Spread'"
   components:
   - type: DropshipAmmo
     travelTime: 6
@@ -459,7 +459,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionOverpressure
-  name: BLU-176“超压”爆炸
+  name: "BLU-176 'Overpressure' explosion"
   components:
   - type: DropshipAmmo
     travelTime: 5
@@ -481,7 +481,7 @@
 - type: entity
   parent: RMCDropshipMissileExplosionBase
   id: RMCDropshipMissileExplosionBansheeHorde
-  name: CBU-607“飞碟射手”挂架爆炸
+  name: "CBU-607 'Skeet Shooter' Rack explosion"
   components:
   - type: DropshipAmmo
     travelTime: 4

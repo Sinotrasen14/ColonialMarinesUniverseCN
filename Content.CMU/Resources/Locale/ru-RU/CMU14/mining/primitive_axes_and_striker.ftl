@@ -1,13 +1,13 @@
-ent-RUMCWoodenAxe = деревянный топор
-    .desc = Топор целиком из твёрдого дерева, лезвие обожжено на огне. Валит дерево и колет брёвна, но надолго не хватит: около двадцати пяти ударов, и его нет.
-ent-RUMCStoneAxe = каменный топор
-    .desc = Топор с головкой из сколотого камня на топорище. Валит дерево и колет брёвна лучше деревянного и выдерживает около шестидесяти ударов.
-ent-RUMCFlintStriker = чиркало
-    .desc = Два камня, из которых высекают искру. Поднесите к костру или печи с топливом, либо к тому, что горит, и чиркните. Искра не всегда ловится, а камни стираются.
+ent-RUMCWoodenAxe = 木斧
+    .desc = 整把斧头由硬木制成，斧刃经过火烧。能砍树和劈木柴，但用不了多久：大约二十五下就坏了。
+ent-RUMCStoneAxe = 石斧
+    .desc = 斧头由打制的石头装在斧柄上制成。砍树和劈木柴比木斧更好，能承受大约六十下。
+ent-RUMCFlintStriker = 火镰
+    .desc = 两块用来击出火花的石头。把它凑近有燃料的篝火或炉子，或者凑近正在燃烧的东西，然后擦击。火花不总能引燃，而且石头会磨损。
 
-au14-craft-recipe-wooden-axe = Деревянный топор
-au14-craft-recipe-stone-axe = Каменный топор
-au14-craft-recipe-flint-striker = Чиркало
+au14-craft-recipe-wooden-axe = 木斧
+au14-craft-recipe-stone-axe = 石斧
+au14-craft-recipe-flint-striker = 火镰
 
-au14-striker-miss = Искра гаснет.
-au14-striker-set-fire = { $target } загорается.
+au14-striker-miss = 火花熄灭了。
+au14-striker-set-fire = { $target } 着火了。

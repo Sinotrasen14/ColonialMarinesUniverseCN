@@ -2,7 +2,7 @@
   abstract: true
   parent: MaterialBase
   id: ShardBase
-  description: 这是一些未知材料的碎片。 | It's a shard of some unknown material.
+  description: "It's a shard of some unknown material."
   components:
   - type: Tool
     qualities:
@@ -91,8 +91,8 @@
 - type: entity
   parent: ShardBase
   id: ShardGlass
-  name: 玻璃碎片 | glass shard
-  description: 一小块玻璃。 | A small piece of glass.
+  name: "glass shard"
+  description: "A small piece of glass."
   components:
   - type: Sprite
     color: "#bbeeff"
@@ -120,8 +120,8 @@
 - type: entity
   parent: ShardBase
   id: ShardGlassReinforced
-  name: 强化玻璃碎片 | reinforced glass shard
-  description: 一小块强化玻璃碎片。 | A small piece of reinforced glass.
+  name: "reinforced glass shard"
+  description: "A small piece of reinforced glass."
   components:
   - type: Sprite
     color: "#96cdef"
@@ -157,8 +157,8 @@
 - type: entity
   parent: ShardBase
   id: ShardGlassPlasma
-  name: 等离子玻璃碎片 | plasma glass shard
-  description: 一小块等离子玻璃碎片。 | A small piece of plasma glass.
+  name: "plasma glass shard"
+  description: "A small piece of plasma glass."
   components:
   - type: Sprite
     color: "#FF72E7"
@@ -192,8 +192,8 @@
 - type: entity
   parent: ShardBase
   id: ShardGlassUranium
-  name: 铀玻璃碎片 | uranium glass shard
-  description: 一小块铀玻璃。 | A small piece of uranium glass.
+  name: "uranium glass shard"
+  description: "A small piece of uranium glass."
   components:
   - type: Sprite
     color: "#8eff7a"
@@ -229,8 +229,8 @@
 - type: entity
   parent: ShardBase
   id: ShardGlassClockwork
-  name: 发条玻璃碎片 | clockwork glass shard
-  description: 一小块掺有黄铜的玻璃。 | A small piece of brass-infused glass.
+  name: "clockwork glass shard"
+  description: "A small piece of brass-infused glass."
   components:
   - type: Sprite
     color: "#e0aa36"

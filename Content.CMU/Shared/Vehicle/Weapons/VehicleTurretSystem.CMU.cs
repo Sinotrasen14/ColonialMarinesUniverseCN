@@ -3,6 +3,18 @@ namespace Content.Shared._RMC14.Vehicle;
 public sealed partial class VehicleTurretSystem
 {
     /// <summary>
+    /// CMU14: lets a game rule change how fast a turret traverses, in degrees per second.
+    /// </summary>
+    public void CMUSetRotationSpeed(Entity<VehicleTurretComponent> turret, float degreesPerSecond)
+    {
+        if (MathHelper.CloseTo(turret.Comp.RotationSpeed, degreesPerSecond))
+            return;
+
+        turret.Comp.RotationSpeed = degreesPerSecond;
+        Dirty(turret);
+    }
+
+    /// <summary>
     /// CMU14: keeps a turret's vehicle-relative aim inside its arc around the vehicle's front.
     /// </summary>
     private Angle CMUClampYaw(VehicleTurretComponent turret, EntityUid vehicle, Angle desired)

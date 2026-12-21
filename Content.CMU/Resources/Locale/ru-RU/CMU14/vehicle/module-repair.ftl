@@ -1,1 +1,1 @@
-cmu-hardpoint-broken = Этот модуль уничтожен. Замените его исправным.
+cmu-hardpoint-broken = 此模块已损坏。请更换为完好的模块。

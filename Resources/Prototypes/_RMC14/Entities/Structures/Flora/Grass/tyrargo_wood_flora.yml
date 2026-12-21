@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCBaseBush
   id: RMCTyrargoStick01
-  name: 棍子
+  name: "stick"
   suffix: RMCTyrargoStick01
   components:
   - type: Sprite
@@ -35,7 +35,7 @@
 - type: entity
   parent: RMCTyrargoStick01
   id: RMCTyrargoTrunk01
-  name: 树干
+  name: "trunk"
   suffix: RMCTyrargoTrunk01
   components:
   - type: Sprite

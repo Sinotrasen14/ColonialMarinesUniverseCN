@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Shared._RMC14.CameraShake;
 using Content.Shared._RMC14.Explosion;
 using Content.Shared._RMC14.Vehicle;
+using Content.Shared.CMU14.Vehicle;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.GameTicking;
@@ -66,9 +67,18 @@ public sealed partial class TankCookOffSystem : EntitySystem
         // The actual projectile is the tool, not its shooter or an unrelated splash explosion.
         if (args.Impact.Delivery == DamageImpactDelivery.Projectile &&
             args.Tool is { } tool && TryComp(tool, out TankCookOffProjectileComponent? projectile) &&
-            ent.Comp.Enabled && !HasComp<ActiveTankCookOffComponent>(ent) &&
+            !_hardpoints.CMUImpactStopped(ent, tool) && // a round the armor stopped rolls no cook-off
+            ent.Comp.Enabled && !HasComp<ActiveTankCookOffComponent>(ent) && ShellMayCookOff(ent, tool) &&
             _random.Prob(Math.Clamp(projectile.CriticalChance ?? ent.Comp.CriticalChance, 0, 1)))
             Start(ent);
+    }
+
+    /// <summary>Lets rules veto the chance a direct shell hit sets off the tank's ammunition.</summary>
+    private bool ShellMayCookOff(EntityUid tank, EntityUid shell)
+    {
+        var ev = new TankShellCookOffAttemptEvent(shell);
+        RaiseLocalEvent(tank, ref ev);
+        return !ev.Cancelled;
     }
 
     /// <summary>Starts an ammunition cook-off from an outside source, such as a lunge mine. False if it was disabled or already burning.</summary>

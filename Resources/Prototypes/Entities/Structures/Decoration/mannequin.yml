@@ -1,8 +1,8 @@
 - type: entity
   id: Mannequin
   parent: [BaseStructureDynamic, StripableInventoryBase, StructureHealthFurniture]
-  name: 人体模型 | mannequin
-  description: 它可以穿任何风格的服装。 | It can wear any clothing with style.
+  name: "mannequin"
+  description: "It can wear any clothing with style."
   components:
   - type: Appearance
   - type: Sprite

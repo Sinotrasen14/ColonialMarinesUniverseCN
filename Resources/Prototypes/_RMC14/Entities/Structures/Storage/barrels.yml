@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: RMCBarrelPileBase
-  name: 桶堆
-  description: 大堆能量。
+  name: "barrel pile"
+  description: "big pile energy."
   placement:
     mode: SnapgridCenter
   components:
@@ -41,9 +41,9 @@
 - type: entity
   parent: BaseStructureDynamic
   id: RMCBarrelBase
-  name: 木桶
+  name: "barrel"
   categories: [HideSpawnMenu]
-  description: 一个储物桶。
+  description: "A storage barrel."
   components:
   - type: XenoCrusherChargable
     instantDestroy: true
@@ -91,8 +91,8 @@
 - type: entity
   parent: RMCBarrelBase
   id: RMCBarrelBlue
-  name: 蓝色储物桶
-  description: 一个蓝色储物桶。
+  name: "blue barrel"
+  description: "A blue storage barrel."
   components:
   - type: Sprite
     state: barrel_blue
@@ -100,8 +100,8 @@
 - type: entity
   parent: RMCBarrelBase
   id: RMCBarrelGreen
-  name: 绿色桶
-  description: 一个绿色储物桶。
+  name: "green barrel"
+  description: "A green storage barrel."
   components:
   - type: Sprite
     state: barrel_green
@@ -109,8 +109,8 @@
 - type: entity
   parent: RMCBarrelBase
   id: RMCBarrelRed
-  name: 红色桶
-  description: 一个红色的储物桶。
+  name: "red barrel"
+  description: "A red storage barrel."
   components:
   - type: Sprite
     state: barrel_red
@@ -118,8 +118,8 @@
 - type: entity
   parent: RMCBarrelBase
   id: RMCBarrelWhite
-  name: 白色桶
-  description: 一个白色储物桶。
+  name: "white barrel"
+  description: "A white storage barrel."
   components:
   - type: Sprite
     state: barrel_white
@@ -127,8 +127,8 @@
 - type: entity
   parent: RMCBarrelBase
   id: RMCBarrelYellow
-  name: 黄色桶
-  description: 一个黄色的储物桶。
+  name: "yellow barrel"
+  description: "A yellow storage barrel."
   components:
   - type: Sprite
     state: barrel_yellow

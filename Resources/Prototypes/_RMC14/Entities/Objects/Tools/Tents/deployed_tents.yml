@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseStructure
   id: RMCTentBase
-  name: 野战帐篷
-  description: 标准帐篷。这只是通用版本。在合适的位置展开，营造微型前沿作战基地的氛围。不包含通信技术。入口朝南。
+  name: "Field Tent"
+  description: "A standard Tent. This one is just a general purpose version. Unfold in a suitable location for micro-FOB vibes. ComTech not included. ENTRANCE TO THE SOUTH."
   placement:
     mode: SnapgridCenter
     snap:
@@ -106,8 +106,8 @@
 - type: entity
   parent: RMCTentBase
   id: RMCTentUNMCBig
-  name: 大帐篷
-  description: 标准野战帐篷。这一顶只是通用的大型版本。在合适的地点展开，营造微型前进基地的氛围。不包含通讯设备。入口朝南。
+  name: "Big Tent"
+  description: "A standard Field Tent. This one is just a general purpose, large version. Unfold in a suitable location for micro-FOB vibes. ComTech not included. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tents/deployed_tents.rsi
@@ -162,8 +162,8 @@
 - type: entity
   parent: RMCTentBase
   id: AU14TentBigMedical
-  name: 大型医疗帐篷
-  description: 一座大型医疗野战帐篷。在合适位置展开，营造微型前沿作战基地的氛围。不含通信技术。入口朝南。
+  name: "Big Medical Tent"
+  description: "A large medical Field Tent. Unfold in a suitable location for micro-FOB vibes. ComTech not included. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tents/deployed_tents.rsi
@@ -226,8 +226,8 @@
 - type: entity
   parent: RMCTentBase
   id: RMCTentUNMCStandardCommand
-  name: 指挥帐篷
-  description: 一顶标准的指挥帐篷。这顶配备了一台自供电的监视控制台和一部电话。在合适的地点展开，以发挥最大作用。不含参谋军官。入口朝南。
+  name: "Command Tent"
+  description: "A standard Command Tent. This one comes equipped with a self-powered Overwatch Console and a Telephone. Unfold in a suitable location to maximize usefulness. Staff Officer not included. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     layers:
@@ -241,8 +241,8 @@
 - type: entity
   parent: RMCTentBase
   id: RMCTentUNMCStandardMedical
-  name: 医疗帐篷
-  description: 标准医疗帐篷。这一顶配备了先进的野战手术设施。请在合适的位置展开，以最大化生命值增益。不含手术托盘。入口朝南。
+  name: "Medical Tent"
+  description: "A standard Medical Tent. This one comes equipped with advanced field surgery facilities. Unfold in a suitable location to maximize health gains. Surgical Tray not included. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     layers:
@@ -264,8 +264,8 @@
 - type: entity
   parent: RMCTentBase
   id: RMCTentUNMCExtended
-  name: 扩展野战帐篷
-  description: 标准帐篷。这只是扩展通用型版本。在合适的位置展开，营造大型前进作战基地的氛围。不含炊事技术员。入口朝南。
+  name: "Extended Field Tent"
+  description: "A standard Tent. This one is just an extended general purpose version. Unfold in a suitable location for mega FOB vibes. Mess Tech not included. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     layers:
@@ -356,8 +356,8 @@
 - type: entity
   parent: RMCTentUNMCExtended
   id: RMCTentUNMCExtendedReq
-  name: 补给帐篷
-  description: 一顶标准补给帐篷。现在，无论走到哪里都能享受补给申请服务！在合适位置展开，以最大化资源分发。不包含 ASRS。入口朝南。
+  name: "Requisitions Tent"
+  description: "A standard Requisitions Tent. Now, you can enjoy req line anywhere you go! Unfold in a suitable location to maximize resource distribution. ASRS not included. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     layers:
@@ -385,8 +385,8 @@
 - type: entity
   parent: RMCTentUNMCExtended
   id: RMCTentUNMCExtendedMess
-  name: 食堂帐篷
-  description: 一个标准的食堂帐篷。这个帐篷配备了厨房和用餐设施。在合适的位置展开，以最大化餐食发放。入口朝南。
+  name: "Mess Tent"
+  description: "A standard Mess Tent. This one comes equipped with a kitchen and dining utilities. Unfold in a suitable location to maximize meal handouts. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     layers:
@@ -414,8 +414,8 @@
 - type: entity
   parent: RMCTentUNMCExtended
   id: RMCTentUNMCExtendedMP
-  name: 宪兵帐篷
-  description: 标准的宪兵帐篷。此帐篷配备一间拘留室和囚犯处理设备。在合适的位置展开，以最大限度地维持秩序。入口朝南。
+  name: "Military Police Tent"
+  description: "A standard Military Police Tent. This one comes equipped with a single detention cell and detainee handling equipment. Unfold in a suitable location to maximize order enforcement. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     layers:

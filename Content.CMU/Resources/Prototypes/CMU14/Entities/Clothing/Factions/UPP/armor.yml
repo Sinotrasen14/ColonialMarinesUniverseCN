@@ -1,8 +1,8 @@
 - type: entity
   parent: AU14BaseArmor
   id: AU14UPPArmor
-  name: UM5 personal armor
-  description: A set of Union of Progressive Peoples armor.
+  name: "UM5 personal armor"
+  description: "A set of Union of Progressive Peoples armor."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/armor/uppstandardarmor.rsi
@@ -10,8 +10,8 @@
 - type: entity
   parent: AU14BaseArmorLight
   id: AU14UPPArmorMinimalistic
-  name: UL6 personal armor
-  description: A set of Minimalistic Union of Progressive Peoples armor. This pair is quite small compared to the standard, and will provide less protection.
+  name: "UL6 personal armor"
+  description: "A set of Minimalistic Union of Progressive Peoples armor. This pair is quite small compared to the standard, and will provide less protection."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/armor/upplightarmor.rsi
@@ -19,8 +19,8 @@
 - type: entity
   parent: AU14BaseArmor
   id: AU14UPPArmorBulky
-  name: UH7 heavy plated armor
-  description: A set of quite bulky Union of Progressive Peoples armor.
+  name: "UH7 heavy plated armor"
+  description: "A set of quite bulky Union of Progressive Peoples armor."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/armor/upplargearmor.rsi
@@ -28,9 +28,9 @@
 - type: entity
   parent: [ RMCAllowSuitStorageClothingSmartgunner, AU14BaseArmor ]
   id: AU14ArmorSmartGunDesertCombatHarnessUPP
-  name: RVS-37 armoured automated machinegun harness
+  name: "RVS-37 armoured automated machinegun harness"
   suffix: AU14
-  description: Harness harness specially made for RVS-37 automated machinegun.
+  description: "Harness harness specially made for RVS-37 automated machinegun."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/armor/upplargearmor.rsi
@@ -50,8 +50,8 @@
   parent: AU14BaseArmorVest
   id: AU14ArmorArmyUPP
   suffix: AU14
-  name: 6B80 personal armor
-  description: An older UPP personal armor system that's since been replaced by the UPP Army Standard 6B90 body armor. It is still used by certain UPP Army units that the UPP doesn't expect to see much combat.
+  name: "6B80 personal armor"
+  description: "An older UPP personal armor system that's since been replaced by the UPP Army Standard 6B90 body armor. It is still used by certain UPP Army units that the UPP doesn't expect to see much combat."
   components:
   - type: ClothingSpeedModifier
     walkModifier: 1
@@ -64,26 +64,26 @@
 - type: entity
   parent: RMCCoatSPP
   id: AU14CoatUPP
-  name: UL4 officer jacket
-  description: A lightweight jacket, issued to officers of the UPP's military. Slightly protective from incoming damage, best off with proper armor however.
+  name: "UL4 officer jacket"
+  description: "A lightweight jacket, issued to officers of the UPP's military. Slightly protective from incoming damage, best off with proper armor however."
 
 - type: entity
   parent: RMCCoatSPPSenior
   id: AU14CoatUPPSenior
-  name: UL4 senior officer jacket
-  description: A lightweight jacket, issued to senior officers of the UPP's military. Made of high-quality materials, even going as far as having the ranks and insignia of the Kapitan and their Company emblazoned on the shoulders and front of the jacket. Slightly protective from incoming damage, best off with proper armor however.
+  name: "UL4 senior officer jacket"
+  description: "A lightweight jacket, issued to senior officers of the UPP's military. Made of high-quality materials, even going as far as having the ranks and insignia of the Kapitan and their Company emblazoned on the shoulders and front of the jacket. Slightly protective from incoming damage, best off with proper armor however."
 
 - type: entity
   parent: RMCCoatSPPMP
   id: AU14CoatUPPMP
-  name: UL4 camouflaged jacket
-  description: A lightweight jacket, issued to troops when they're not expected to engage in combat. Still studded to the brim with kevlar shards, though the synthread construction reduces its effectiveness.
+  name: "UL4 camouflaged jacket"
+  description: "A lightweight jacket, issued to troops when they're not expected to engage in combat. Still studded to the brim with kevlar shards, though the synthread construction reduces its effectiveness."
 
 - type: entity
   parent: AU14BaseArmor
   id: AU146B79
-  name: 6B79-D "Minquanzhuyi"
-  description: A set of modified ICSC Pattern armor. Outfitted with ceramic plating and identification marks. Standard issue for NRA soldiers.
+  name: 6B79-D“Minquanzhuyi”
+  description: 一套改装过的ICSC型护甲。配备陶瓷护板和识别标记。NRA士兵的标准配发装备。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/armor/6B79D.rsi
@@ -96,7 +96,7 @@
   parent: AU14BaseArmorLight
   id: AU14UPPArmorMinimalisticNRA
   name: UL-4M
-  description: A modified set of UPP armor, outfitted with shoulderpads and a groinpad. Issued to NRA recruits.
+  description: 一套改装过的UPP护甲，配备护肩和护裆。配发给NRA新兵。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/UPP/armor/UL4M.rsi

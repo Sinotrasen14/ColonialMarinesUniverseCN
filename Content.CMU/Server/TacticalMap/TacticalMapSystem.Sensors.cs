@@ -4,6 +4,7 @@ using Content.Shared._RMC14.Sensor;
 using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Xenonids.Construction.Tunnel;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.CMU14.NuclearWar;
 
 namespace Content.Server._RMC14.TacticalMap;
 
@@ -33,11 +34,16 @@ public sealed partial class TacticalMapSystem
         }
     }
 
+    /// <summary>
+    ///     Map features every side keeps seeing without sensors. Nuclear War objectives count: they sit in the xeno
+    ///     bucket too, and would otherwise vanish from human maps whenever the sensor array is down.
+    /// </summary>
     private bool IsTacticalInfrastructure(int id)
     {
         var uid = new EntityUid(id);
         return (HasComp<CommunicationsTowerComponent>(uid) ||
-                HasComp<SensorTowerComponent>(uid) || HasComp<XenoTunnelComponent>(uid))
+                HasComp<SensorTowerComponent>(uid) || HasComp<XenoTunnelComponent>(uid) ||
+                HasComp<CMUNuclearMarkerComponent>(uid))
             && !MetaData(uid).EntityPaused;
     }
 

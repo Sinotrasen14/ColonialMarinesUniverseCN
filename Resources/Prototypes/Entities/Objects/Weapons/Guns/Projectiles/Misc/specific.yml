@@ -2,7 +2,7 @@
   parent: BaseBullet
   id: BulletAcid
   categories: [HideSpawnMenu]
-  name: 酸性唾液 | acid spit
+  name: "acid spit"
   components:
   - type: Projectile
     damage:
@@ -19,7 +19,7 @@
   parent: [SolutionVapor, SolutionSmall]
   id: BulletWaterShot
   categories: [HideSpawnMenu]
-  name: 水 | water
+  name: "water"
   components:
   - type: Clickable
   - type: Physics
@@ -58,7 +58,7 @@
   parent: BaseBullet
   id: BulletHivebot
   categories: [HideSpawnMenu]
-  name: 蜂巢机器人子弹 | hivebot bullet
+  name: "hivebot bullet"
   components:
   - type: Projectile
     damage:
@@ -68,7 +68,7 @@
 - type: entity
   id: GrapplingHook
   categories: [HideSpawnMenu]
-  name: 抓钩 | grappling hook
+  name: "grappling hook"
   components:
   - type: EmbeddableProjectile
     deleteOnRemove: true
@@ -103,7 +103,7 @@
   parent: GrapplingHook
   id: StickyHandPalm
   categories: [HideSpawnMenu]
-  name: 粘手手掌 | sticky hand palm
+  name: "sticky hand palm"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/sticky_hand.rsi

@@ -1,1 +1,1 @@
-cmu-platform-repair-examine = Use a lit [color=lightgreen]welder[/color] to rebuild this platform.
+cmu-platform-repair-examine = 使用点燃的[color=lightgreen]焊接器[/color]重建此平台。

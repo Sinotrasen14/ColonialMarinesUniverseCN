@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructure
   id: CryogenicSleepUnit
-  name: 低温休眠舱 | cryogenic sleep unit
-  description: 一个超低温容器，在太空旅行期间保障船员安全。 | A super-cooled container that keeps crewmates safe during space travel.
+  name: "cryogenic sleep unit"
+  description: "A super-cooled container that keeps crewmates safe during space travel."
   components:
   - type: Anchorable
     flags:

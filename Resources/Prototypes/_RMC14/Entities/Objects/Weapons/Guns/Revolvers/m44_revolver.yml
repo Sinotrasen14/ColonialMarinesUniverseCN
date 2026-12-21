@@ -1,8 +1,8 @@
 - type: entity
   parent: [RMCBaseSlideMagazineVisualsBallistic, RMCWeaponRevolverBase]
   id: RMCWeaponRevolverM44
-  name: M44战斗左轮手枪
-  description: 一把笨重的左轮手枪，突击部队、海军陆战队军官以及民间执法部门偶尔会携带。发射.44马格南子弹。
+  name: "M44 combat revolver"
+  description: "A bulky revolver, occasionally carried by assault troops and officers in the Marine Corps, as well as civilian law enforcement. Fires .44 Magnum rounds."
   components:
   - type: Tag
     tags:
@@ -80,7 +80,7 @@
 
 - type: entity
   id: RMCBaseSpeedLoader44
-  name: "M44 快速装弹器（.44）"
+  name: "M44 speed loader (.44)"
   parent: BaseItem
   abstract: true
   components:
@@ -105,8 +105,8 @@
 - type: entity
   parent: RMCBaseSpeedLoader44
   id: RMCSpeedLoaderM44
-  name: "M44快速装弹器（.44）"
-  description: 左轮手枪快速装弹器。
+  name: "M44 speed loader (.44)"
+  description: "A revolver speed loader."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/SpeedLoaders/m44.rsi
@@ -127,8 +127,8 @@
 - type: entity
   parent: RMCSpeedLoaderM44
   id: RMCSpeedLoader44Marksman
-  name: "M44 神射手快速装弹器（.44）"
-  description: 一个装满神射手弹药的左轮手枪快速装弹器。
+  name: "M44 marksman speed loader (.44)"
+  description: "A revolver speed loader filled with Marksman ammo."
   components:
   - type: Tag
     tags:
@@ -150,7 +150,7 @@
 
 - type: entity
   id: RMCCartridgeRevolver44
-  name: 弹药（.44）
+  name: "cartridge (.44)"
   parent: CMCartridgePistolBase
   components:
   - type: Tag
@@ -162,7 +162,7 @@
 
 - type: entity
   id: RMCCartridgeRevolver44Marksman
-  name: 弹药（.44）
+  name: "cartridge (.44)"
   parent: CMCartridgePistolBase
   components:
   - type: Tag
@@ -175,7 +175,7 @@
 - type: entity
   parent: CMBulletBase
   id: CMBulletRevolver44
-  name: 子弹（.44）
+  name: "bullet (.44)"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile
@@ -190,7 +190,7 @@
 - type: entity
   parent: CMBulletBase
   id: RMCBulletRevolver44Marksman
-  name: 子弹（.44 神射手）
+  name: "bullet (.44 Marksman)"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile

@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachine, BaseMachineDestructible, BaseXenoborgContraband]
   id: XenoborgExtractor
-  name: 异星体提取器 | xenoborg extractor
-  description: 从电网中抽取电力，通过核聚变生产异星体晶体。 | Drains electricity from the grid to produce xenoborg crystals via nuclear fusion.
+  name: "xenoborg extractor"
+  description: "Drains electricity from the grid to produce xenoborg crystals via nuclear fusion."
   suffix: Unanchored
   placement:
     mode: PlaceFree

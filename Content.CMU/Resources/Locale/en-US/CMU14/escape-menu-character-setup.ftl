@@ -1,1 +1,1 @@
-cmu-ui-escape-character-setup = Character Setup
+cmu-ui-escape-character-setup = 角色设置

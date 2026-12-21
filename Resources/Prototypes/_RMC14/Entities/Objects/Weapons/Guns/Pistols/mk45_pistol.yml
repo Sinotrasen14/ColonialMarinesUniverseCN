@@ -1,8 +1,8 @@
 - type: entity
   parent: [RMCBaseSlideMagazineVisuals, CMWeaponPistolBase]
   id: RMCWeaponPistolMK45
-  name: "MK-45“大威力”自动马格南"
-  description: 该武器最初设计用于替代 USCM 的 M44 战斗左轮手枪，但在最后一刻被委员会否决，理由是每次更换弹匣后都需要重新上膛，过于繁琐且过时。
+  name: "MK-45 'high-power' automagnum"
+  description: "Originally designed as a replacement for the UNMC's M44 combat revolver, it was rejected at the last minute by a committee, citing its need to be cocked after every loaded magazine to be too cumbersome and antiquated."
   suffix: Filled
   components:
   - type: RMCSelectiveFire
@@ -78,8 +78,8 @@
 - type: entity
   parent: CMBaseMagazinePistol
   id: RMCMagazinePistolMK45
-  name: MK-45自动马格南弹匣（.45）
-  description: 手枪弹匣。
+  name: "MK-45 automagnum magazine (.45)"
+  description: "A pistol magazine."
   components:
   - type: Tag
     tags:
@@ -107,7 +107,7 @@
 - type: entity
   parent: CMCartridgePistolBase
   id: CMCartridgePistolMK45
-  name: 子弹（.45自动马格南）
+  name: "Cartridge (.45 Automagnum)"
   components:
   - type: Tag
     tags:
@@ -119,7 +119,7 @@
 - type: entity
   parent: CMBulletBase
   id: CMBulletPistolMK45
-  name: 高威力手枪子弹（.45）
+  name: "high-powered pistol bullet (.45)"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile

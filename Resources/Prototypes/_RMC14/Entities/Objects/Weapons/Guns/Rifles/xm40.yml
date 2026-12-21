@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
-  name: XM40突击步枪
+  name: "XM40 assault rifle"
   id: RMCWeaponRifleXM40
-  description: M41A系列的实验性前身之一，除精英海军陆战队外从未被广泛采用。在USCM库存中仍在生产的步枪中，这是唯一一款配备一体化消音器的。它可以使用M41A MK2弹匣，但也拥有自己的专有弹匣系统。在点射模式下极其致命。
+  description: "One of the experimental predecessors to the M41A line that never saw widespread adoption beyond elite marine units. Of the rifles in the USCM inventory that are still in production, this is the only one to feature an integrated suppressor. It can accept M41A MK2 magazines, but also features its own proprietary magazine system. Extremely lethal in burstfire mode."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Rifles/xm40.rsi
@@ -92,7 +92,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleXM40AP
-  name: "XM40 AP弹匣（10x24毫米）"
+  name: "XM40 AP magazine (10x24mm)"
   components:
   - type: Tag
     tags:
@@ -123,7 +123,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleXM40HEAP
-  name: "XM40高爆穿甲弹匣（10×24毫米）"
+  name: "XM40 HEAP magazine (10x24mm)"
   components:
   - type: Tag
     tags:

@@ -1,0 +1,1 @@
+ent-RMCTablePoolTable = { "pool table" }

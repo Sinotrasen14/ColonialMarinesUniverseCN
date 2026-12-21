@@ -1,0 +1,1 @@
+ent-ClothingShoesLeather = { "leather shoes" }

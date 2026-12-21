@@ -787,9 +787,13 @@ public abstract partial class SharedRMCFlamerSystem : EntitySystem
 
     private void OnBroilerAction(Entity<RMCBroilerComponent> ent, ref RMCBroilerActionEvent args)
     {
+        var tankCount = BroilerListTanks(ent).Count;
+        if (tankCount == 0)
+            return;
+
         args.Handled = true;
 
-        ent.Comp.ActiveTank = (ent.Comp.ActiveTank + 1) % BroilerListTanks(ent).Count;
+        ent.Comp.ActiveTank = (ent.Comp.ActiveTank + 1) % tankCount;
         Dirty(ent);
 
         var n = ent.Comp.ActiveTank + 1;

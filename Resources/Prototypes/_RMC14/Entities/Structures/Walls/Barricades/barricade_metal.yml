@@ -4,8 +4,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: CMBarricadeMetal
-  name: 金属路障
-  description: 一种由金属板制成的坚固且易于组装的路障，常用于快速构建防御工事。使用喷灯进行修理。
+  name: "metal barricade"
+  description: "A sturdy and easily assembled barricade made of metal plates, often used for quick fortifications. Use a blowtorch to repair."
   components:
   - type: VehicleSmashable
     minDestroyWeightClass: Light
@@ -189,8 +189,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: CMBarricadeTurnstile
-  name: 十字转门
-  description: 用于防止海军陆战队员走出队列的栏杆。
+  name: "turnstile"
+  description: "A railing to prevent marines from stepping out of line."
   components:
     # CMU14: retain the original cover for turnstiles.
     - type: BarricadeBlock
@@ -224,8 +224,8 @@
 - type: entity
   parent: CMBarricadeTurnstile
   id: CMBarricadeTurnstileMed
-  name: 旋转闸门
-  description: 一种防止陆战队员脱离队列的栏杆。这一款专为医疗设计。
+  name: "turnstile"
+  description: "A railing to prevent marines from stepping out of line. This one is designed specifically for medical."
   components:
     - type: Sprite
       sprite: _RMC14/Structures/Walls/Barricades/barricade.rsi
@@ -240,8 +240,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: RMCBarricadeHandrail
-  name: 扶手
-  description: 扶手，给你的手用的。哇哦。
+  name: "handrail"
+  description: "A railing, for your hands. Woooow."
   components:
     # CMU14: variants and boxing ring ropes inherit the original handrail cover.
     - type: BarricadeBlock
@@ -413,7 +413,7 @@
 - type: entity
   parent: RMCBarricadeHandrail
   id: RMCBarricadeHybrisaPlasticRoadBarrier
-  name: 塑料路障
+  name: "plastic road barrier"
   components:
     - type: Sprite
       layers:
@@ -445,8 +445,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: CMBarricadeMetalDoor
-  name: 折叠金属路障
-  description: 一种比非折叠式同类更脆弱的折叠金属路障。能够随时开合。用焊枪修理。
+  name: "folding metal barricade"
+  description: "A folding metal barricade weaker than the non-folding counterpart. Able to be opened and closed at a moment's notice. Repair with a welder."
   components:
   - type: VehicleSmashable
     requiredVehicleTag: VehicleHeavy

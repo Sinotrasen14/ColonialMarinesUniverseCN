@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoHarbingerBase
-  name: 先驱
-  description: 末日正在逼近。
+  name: "Harbinger"
+  description: "Doom is walking."
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-harbinger
@@ -174,7 +174,7 @@
 - type: entity
   parent: CMU14XenoHarbingerBase
   id: CMU14XenoHarbinger
-  name: 先驱
+  name: "Harbinger"
   components:
   - type: RMCGibOnDeath
     gibChance: 0.1

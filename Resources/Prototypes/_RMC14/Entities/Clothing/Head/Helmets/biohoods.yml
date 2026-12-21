@@ -3,8 +3,8 @@
   - ClothingHeadBase
   - CMUBaseGasMaskFilterSlot
   id: RMCHoodBioGeneral
-  name: 生物防护头罩
-  description: 保护头部和面部免受生物污染物侵害的头罩。
+  name: "bio hood"
+  description: "A hood that protects the head and face from biological contaminants."
   suffix: Generic, RMC
   components:
   - type: Sprite
@@ -68,7 +68,7 @@
 - type: entity
   parent: RMCHoodBioGeneral
   id: RMCHoodBioWeYa
-  name: WeYu-TSS MK II - 生物防护头罩
+  name: "WeYu-TSS MK II - bio hood"
   description: The 'Weyland-Yutani TerraScientia bio-suit MK II'. An advanced light-weight
     bio-suit developed in-house by Weyland-Yutani. It's a hood that protects the head
     and face from biological contaminants, synthetic compliant. Offers no real protection.
@@ -83,7 +83,7 @@
 - type: entity
   parent: RMCHoodBioWeYa
   id: RMCHoodBioWeYaAlt
-  name: WeYu-TSS MK I－生物防护头罩
+  name: "WeYu-TSS MK I - bio hood"
   description: The 'Weyland-Yutani TerraScientia bio-suit MK I'. An advanced light-weight
     bio-suit developed in-house by Weyland-Yutani. It's a hood that protects the head
     and face from biological contaminants.

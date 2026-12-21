@@ -276,6 +276,8 @@ public abstract partial class SharedDropshipSystem : EntitySystem
         if (lockedOutRemaining <= TimeSpan.Zero && isHijacker && !hijackerComp!.IsHumanHijacker)
         {
             args.Cancel();
+            if (!CMUHijackAllowed(ent, args.User)) // CMU14
+                return;
 
             var ev = new DropshipLockoutDoAfterEvent();
             var doAfter = new DoAfterArgs(EntityManager, args.User, TimeSpan.FromSeconds(3), ev, ent, ent)
@@ -1249,6 +1251,18 @@ public abstract partial class SharedDropshipSystem : EntitySystem
         return true;
     }
 
+    // CMU14: lets game rules refuse a hijack with their own reason.
+    private bool CMUHijackAllowed(EntityUid computer, EntityUid user)
+    {
+        var ev = new Content.Shared.CMU14.Dropship.CMUDropshipHijackAttemptEvent(computer, user);
+        RaiseLocalEvent(ref ev);
+        if (ev.Reason == null)
+            return true;
+
+        _popup.PopupEntity(ev.Reason, computer, user, PopupType.MediumCaution);
+        return false;
+    }
+
     protected bool TryDropshipHijackPopup(EntityUid computer, Entity<DropshipHijackerComponent?> user, bool predicted)
     {
         // CMU14: no hijack in Force on Force, both factions need their carrier for the whole round.
@@ -1328,7 +1342,8 @@ public abstract partial class SharedDropshipSystem : EntitySystem
             return false;
         }
 
-        return true;
+        // CMU14: game rules may restrict hijacking further.
+        return CMUHijackAllowed(computer, user);
     }
 
     public bool TryDesignatePrimaryLZ(

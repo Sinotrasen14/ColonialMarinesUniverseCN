@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RMCIntelDetector
-  name: 数据探测器
-  description: 一种用于探测可能有助于情报收集的物体的装置。
+  name: "data detector"
+  description: "A device that detects objects that may be useful for intel gathering."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/intel_detector.rsi

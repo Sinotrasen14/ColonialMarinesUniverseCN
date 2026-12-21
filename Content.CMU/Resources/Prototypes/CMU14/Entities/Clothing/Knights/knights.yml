@@ -1,8 +1,8 @@
 - type: entity
   parent: AU14BaseArmorVest
   id: CMUKnightSoldierCuirass
-  name: Footman's Cuirass
-  description: An ornate cuirass adorned with engraved crosses, worn by higher ranked footsoldiers of the order. Endure in his name, Soldier.
+  name: 步兵胸甲
+  description: 一件装饰有雕刻十字架的华丽胸甲，由教团中级别较高的步兵穿着。以他的名义忍耐吧，士兵。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Armor/SoldierCuirass.rsi
@@ -29,8 +29,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: CMUKnightJaegerCoat
-  name: Confessor's coat
-  description: A sturdy raincoat draped atop of a tightly-fastened boiled leather cuirass. The Order's trainees often fashion little pieces of memorabilia and stitch it into the lower pockets of the coat to remind the confessors that their cause is virtuous, and that they mustn’t lose sight of what matters.
+  name: 忏悔者外套
+  description: 一件结实的雨衣披在紧紧系牢的煮硬皮革胸甲之上。教团的受训者常常制作一些小纪念品并缝进外套下方的口袋里，以提醒忏悔者们他们的事业是正义的，且他们绝不能忘记真正重要的事。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Armor/JaegerCoat.rsi
@@ -53,8 +53,8 @@
 - type: entity
   parent: AU14BaseArmorVest
   id: CMUKnightFlutedCuirass
-  name: Fluted Cuirass
-  description: An expertly smithed form-fitting steel cuirass that is much lighter and agile, but breaks with much more ease. It's thinner, but backed with silk and leather.
+  name: 凹槽胸甲
+  description: 一件由专家锻造的贴身钢制胸甲，更轻便灵活，但也更容易破损。它更薄，但内衬有丝绸和皮革。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Armor/FlutedCuirass.rsi
@@ -72,8 +72,8 @@
 - type: entity
   parent: AU14BaseArmorVest
   id: CMUKnightGothicPlate
-  name: Ordinator's half-plate
-  description: A relic that is said to have survived the early years of the Order, refurbished and repurposed to slay the arch-enemy in his name. A fluted cuirass that has been reinforced with thick padding and an additional shoulder piece. You will endure.
+  name: 教团执事半身甲
+  description: 一件据说从教团早期留存下来的遗物，经过翻新和改造，以他的名义斩杀宿敌。这是一件凹槽胸甲，用厚衬垫和额外的肩甲进行了加固。你将忍耐到底。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Armor/GothicPlate.rsi
@@ -91,8 +91,8 @@
 - type: entity
   parent: AU14BaseArmorVest
   id: CMUKnightVampireHunterCoat
-  name: Armored Inquisitor's Duster
-  description: Metal plates reinforce this heavy coat, worn over the top of the finest steel plate. Death has come to your little town, sheriff. Now, you can either ignore it, or you can help me to stop it.
+  name: 装甲审判官防尘大衣
+  description: 金属板加固了这件厚重的大衣，穿在最精良的钢板甲之上。死亡已经降临到你的小镇，警长。现在，你可以选择无视它，或者你可以帮我阻止它。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Armor/VampireHunterCoat.rsi
@@ -110,8 +110,8 @@
 - type: entity
   parent: AU14BaseArmorVest
   id: CMUKnightLightSoldierVest
-  name: Cuir bouilli
-  description: A lightweight vest made from boiled leather, reinforced with small metal plates. Worn by footmen.
+  name: 熟皮甲
+  description: 一件由煮硬皮革制成并以小金属片加固的轻便背心，供步兵穿着。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Armor/LightSoldierVest.rsi
@@ -129,8 +129,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUKnightSoldierHat
-  name: Tricorne
-  description: A leather tricorne with a silver skull emblem, worn by the footmen of the Order.
+  name: 三角帽
+  description: 一顶带有银色骷髅徽记的皮革三角帽，由教团的步兵佩戴。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Helmets/SoldierHat.rsi
@@ -140,8 +140,8 @@
 - type: entity
   parent: RMCHelmetBase
   id: CMUKnightPrussianSallet
-  name: Ornate Sallet
-  description: Headwear commonly worn by Templars in service to the Oratorium. The helmet is made of a silver-steel alloy and has a small purity seal embedded. Purge the profane in his name.
+  name: 华丽轻盔
+  description: 侍奉圣言院的圣殿骑士常戴的头盔。头盔由银钢合金制成，内嵌一枚小型纯洁封印。以他的名义肃清亵渎者。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Helmets/PrussianSallet.rsi
@@ -156,8 +156,8 @@
 - type: entity
   parent: RMCHelmetBase
   id: CMUKnightOrdinatorHelmet
-  name: Ordinator's helmet
-  description: A design suggested by a German smith, inspired by an eccentric count who insisted on sleeping in a coffin. A steel casket with thin slits that allow for deceptively clear vision. The tainted will drown in the blood you bring their way, while this high helm keeps it out of your face.
+  name: 仲裁者头盔
+  description: 由一位德国铁匠提出的设计，灵感来自一位坚持睡在棺材里的古怪伯爵。一只钢制匣盔，开有细长缝隙，却能提供出人意料的清晰视野。受污染者将淹没在你带去的血泊中，而这顶高盔则让血不溅到你的脸上。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Helmets/OrdinatorHelmet.rsi
@@ -172,8 +172,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUKnightWideBrimmedHunterHat
-  name: Inquisitorial hat
-  description: A wide-brimmed leather hat, adorned with a crimson-dyed feather. Death has come to your little town.
+  name: 审判官帽
+  description: 一顶宽檐皮革帽，饰有一根深红色羽毛。死亡已降临你的小镇。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/Knights/Helmets/WideBrimmedHunterHat.rsi

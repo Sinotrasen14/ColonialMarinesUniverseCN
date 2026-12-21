@@ -1,8 +1,8 @@
 - type: entity
   id: Wristwatch
   parent: [BaseItem, BaseItemDestructible]
-  name: 手表 | wristwatch
-  description: 一块用来看时间的廉价手表。你在玩太空站14上浪费了多少时间？ | A cheap watch for telling time. How much did you waste playing Space Station 14?
+  name: "wristwatch"
+  description: "A cheap watch for telling time. How much did you waste playing Space Station 14?"
   components:
   - type: Sprite
     sprite: Objects/Devices/wristwatch.rsi
@@ -39,8 +39,8 @@
 - type: entity
   id: WristwatchGold
   parent: Wristwatch
-  name: 金表 | gold watch
-  description: 一块比你的肾还值钱的高级手表。它曾属于臭名昭著的辛迪加黑帮分子武尼巴尔多“两百磅马肉绞肉机”弗雷迪亚尼。 | A fancy watch worth more than your kidney. It was owned by the notorious Syndicate mobster Vunibaldo "200 Pound Horse Meat Grinder" Frediani.
+  name: "gold watch"
+  description: "A fancy watch worth more than your kidney. It was owned by the notorious Syndicate mobster Vunibaldo \"200 Pound Horse Meat Grinder\" Frediani."
   components:
   - type: Sprite
     sprite: Objects/Devices/goldwatch.rsi

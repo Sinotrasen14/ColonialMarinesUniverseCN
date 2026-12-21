@@ -2,8 +2,8 @@
   abstract: true
   parent: RMCBaseUniformAccessory
   id: RMCTieBase
-  name: 联系
-  description: 一种抽象的联系。
+  name: "tie"
+  description: "An abstract tie."
   components:
   - type: UniformAccessory
     category: Tie
@@ -12,8 +12,8 @@
 - type: entity
   parent: RMCTieBase
   id: RMCTie
-  name: 蓝色领带
-  description: 一条新丝质夹扣式领带。
+  name: "blue tie"
+  description: "A neosilk clip-on tie."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ties/blue.rsi
@@ -25,7 +25,7 @@
 - type: entity
   parent: RMCTie
   id: RMCTieBlack
-  name: 黑色领结
+  name: "black tie"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ties/black.rsi
@@ -37,7 +37,7 @@
 - type: entity
   parent: RMCTie
   id: RMCTieGold
-  name: 金色领带
+  name: "gold tie"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ties/gold.rsi
@@ -49,7 +49,7 @@
 - type: entity
   parent: RMCTie
   id: RMCTieGreen
-  name: 绿色领带
+  name: "green tie"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ties/green.rsi
@@ -61,7 +61,7 @@
 - type: entity
   parent: RMCTie
   id: RMCTiePurple
-  name: 紫色领带
+  name: "purple tie"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ties/purple.rsi
@@ -73,7 +73,7 @@
 - type: entity
   parent: RMCTie
   id: RMCTieRed
-  name: 红色领带
+  name: "red tie"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ties/red.rsi
@@ -85,7 +85,7 @@
 - type: entity
   parent: RMCTie
   id: RMCTieHorrible
-  name: 糟糕的领带
+  name: "horrible tie"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Ties/horrible.rsi

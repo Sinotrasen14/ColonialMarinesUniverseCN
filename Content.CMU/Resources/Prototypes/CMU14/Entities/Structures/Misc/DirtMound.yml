@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: AU14DirtMound
-  name: 土堆
-  description: 一堆匆忙堆起的泥土。它比正规的沙袋路障脆弱得多，也无法用铁丝网加固。
+  name: "dirt mound"
+  description: "A hasty mound of dirt. It is much weaker than a proper sandbag barricade and can't be reinforced with barbed wire."
   components:
   - type: DirtMound
   - type: Climbable

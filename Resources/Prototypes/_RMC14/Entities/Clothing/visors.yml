@@ -13,8 +13,8 @@
   - RMCVisorBase
   - RMCPowerCellSlotUnremovableSuper
   id: RMCVisorNightVision
-  name: 夜视光学设备
-  description: 一种可插入标准UNMC头盔的面罩式平视显示器。此型号可提供一种夜视能力，是经费正常的部队中标准配发的装备。可将其插入充电器，为内部电池充电。
+  name: "night vision optic"
+  description: "An insertable visor HUD into a standard UNMC helmet. This type gives a form of night vision and is standard issue in units with regular funding. It can be inserted into a recharger to recharge its internal battery."
   components:
   - type: Sprite
     state: nvg_sight
@@ -41,8 +41,8 @@
 - type: entity
   parent: RMCVisorBase
   id: RMCVisorMedical
-  name: 基础医疗光学目镜
-  description: 一种可插入标准UNMC头盔的护目镜式平视显示器。此类型可提供抬头显示，显示附近类人生物的健康状态数据。
+  name: "basic medical optic"
+  description: "An insertable visor HUD into a standard UNMC helmet. This type gives a heads-up display that shows data about nearby humanoids health status."
   components:
   - type: Sprite
     state: med_sight
@@ -65,8 +65,8 @@
 - type: entity
   parent: RMCVisorMedical
   id: RMCVisorMedicalAdvanced
-  name: 高级医疗光学目镜
-  description: 一种可插入标准UNMC头盔的护目镜式HUD。该型号提供平视显示，可显示附近类人生物的健康状况与研究笔记数据。
+  name: "advanced medical optic"
+  description: "An insertable visor HUD into a standard UNMC helmet. This type gives a heads-up display that shows data about nearby humanoids health status and research notes."
   components:
   - type: Sprite
     state: med_adv_sight
@@ -90,8 +90,8 @@
 - type: entity
   parent: RMCVisorBase
   id: RMCVisorWelding
-  name: 焊接护目镜
-  description: 可插入标准UNMC头盔的护目镜式HUD。此类型可保护眼睛免受焊接作业伤害。
+  name: "welding visor"
+  description: "An insertable visor HUD into a standard UNMC helmet. This type protects the eyes from welders."
   components:
   - type: Sprite
     state: sight_empty
@@ -115,8 +115,8 @@
 - type: entity
   parent: RMCVisorBase
   id: RMCVisorSquad
-  name: 小队光学目镜
-  description: 一种可插入标准UNMC头盔的护目镜式HUD。该型号可为海军陆战队小队提供平视显示。
+  name: "squad optic"
+  description: "An insertable visor HUD into a standard UNMC helmet. This type gives a heads-up display of marine squads."
   components:
   - type: Sprite
     state: hud_sight
@@ -150,8 +150,8 @@
 - type: entity
   parent: RMCVisorBase
   id: RMCVisorPilotBlack
-  name: MK30黑色飞行护目镜
-  description: UNMC 空降艇飞行员使用的标准配发卡扣式护目镜。采用偏光设计以减少眩光，并在大气层再入和轨道部署期间保护眼睛。
+  name: "MK30 black flight visor"
+  description: "A standard issue snap-on visor used by UNMC dropship pilots. Polarized to reduce glare and protect the eyes during atmospheric re-entry and orbital deployment."
   components:
   - type: Sprite
     state: po_visor
@@ -171,7 +171,7 @@
 - type: entity
   parent: RMCVisorPilotBlack
   id: RMCVisorPilotDarkblue
-  name: MK30深蓝色飞行遮阳板
+  name: "MK30 dark blue flight visor"
   components:
   - type: Sprite
     state: po_visor_darkblue
@@ -189,7 +189,7 @@
 - type: entity
   parent: RMCVisorPilotBlack
   id: RMCVisorPilotLightblue
-  name: MK30浅蓝色飞行遮阳板
+  name: "MK30 light blue flight visor"
   components:
   - type: Sprite
     state: po_visor_lightblue
@@ -207,7 +207,7 @@
 - type: entity
   parent: RMCVisorPilotBlack
   id: RMCVisorPilotPurple
-  name: MK30 紫色飞行面罩
+  name: "MK30 purple flight visor"
   components:
   - type: Sprite
     state: po_visor_purple
@@ -225,7 +225,7 @@
 - type: entity
   parent: RMCVisorPilotBlack
   id: RMCVisorPilotRed
-  name: MK30红色飞行面罩
+  name: "MK30 red flight visor"
   components:
   - type: Sprite
     state: po_visor_red
@@ -243,7 +243,7 @@
 - type: entity
   parent: RMCVisorPilotBlack
   id: RMCVisorPilotYellow
-  name: MK30黄色飞行遮阳板
+  name: "MK30 yellow flight visor"
   components:
   - type: Sprite
     state: po_visor_yellow
@@ -261,18 +261,18 @@
 - type: entity
   parent: RMCVisorSquad
   id: AU14VisorSquadRMC
-  description: 可插入标准 RMC 头盔的护目镜式 HUD。
+  description: "An insertable visor HUD into a standard RMC helmet."
 - type: entity
   parent: RMCVisorSquadIntegrated
   id: AU14VisorSquadIntegratedRMC
-  description: 一种可插入标准RMC头盔的面罩式HUD。
+  description: "An insertable visor HUD into a standard RMC helmet."
 - type: entity
   parent: RMCVisorMedical
   id: AU14VisorMedicalRMC
-  name: HBVS 面罩
-  description: 作为2170年代中期开展的、除此之外堪称灾难的“突击队升级计划”中少数成功的组件之一，这种头戴式生物监测视觉系统是所有RMC头盔的标准配置。
+  name: "HBVS visor"
+  description: "One of the few successful components from the otherwise disastrous Commando Upgrade Program ran in the mid 2170s, the head-mounted, biomonitor vision system comes as standard in all RMC helmets."
 - type: entity
   parent: RMCVisorMedicalAdvancedIntegrated
   id: AU14VisorMedicalAdvancedIntegratedRMC
-  name: HBVS-A面罩
-  description: 作为2170年代中期开展的、除此之外堪称灾难的“突击队升级计划”中少数成功的组件之一，这种头戴式生物监测视觉系统是所有RMC头盔的标准配置。
+  name: "HBVS-A visor"
+  description: "One of the few successful components from the otherwise disastrous Commando Upgrade Program ran in the mid 2170s, the head-mounted, biomonitor vision system comes as standard in all RMC helmets."

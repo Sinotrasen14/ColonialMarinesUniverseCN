@@ -19,8 +19,8 @@ cmu-xeno-direct-spore-infect-dead = 你的目标已经死了。
 cmu-xeno-direct-spore-infect-already = 你的目标已经被感染了。
 cmu-xeno-direct-spore-infect-blocked = 有什么东西阻止了你的孢子附着！
 cmu-xeno-direct-spore-infect-hit = 你将孢子强行注入{$target}体内！
-cmu-pathogen-mask-rip-self = You tear { POSS-ADJ($target) } {$mask} off!
-cmu-pathogen-mask-rip-others = { CAPITALIZE(THE($xeno)) } tears { POSS-ADJ($target) } {$mask} off!
+cmu-pathogen-mask-rip-self = 你扯下了{POSS-ADJ($target)}的{$mask}！
+cmu-pathogen-mask-rip-others = { CAPITALIZE(THE($xeno)) }扯下了{POSS-ADJ($target)}的{$mask}！
 
 # Blight Wave
 cmu14-xeno-blight-wave-self = 你发出一声嘶哑的低沉咆哮！
@@ -61,10 +61,10 @@ cmu-xeno-infection-burst-now-xeno-back = 我们从{THE($victim)}的背部扯出{
 
 cmu-pathogen-words-of-the-overmind-header = 主脑的思想在汇流中回荡……
 
-cmu-neo-capture-struggle = {CAPITALIZE(THE($marine))} struggles against {THE($neo)}'s grip!
-cmu-root-reserve-name = Mycelial reserve
-cmu-root-reserve-desc = Absorbs damage to linked allies and nearby critical neomorphs. Recovers 10 points per second after 10 seconds without taking or absorbing damage.
-cmu-root-reserve-empty = Your mycelial reserve is empty.
-cmu-walker-host-not-critical = This host must be critical or dead before you can inject it.
-cmu-walker-host-spent = A bloodburster has already emerged from this host.
-cmu-weed-path-severed = These weeds have no living connection to a friendly node.
+cmu-neo-capture-struggle = {CAPITALIZE(THE($marine))}挣扎着对抗{THE($neo)}的钳制！
+cmu-root-reserve-name = 菌丝储备
+cmu-root-reserve-desc = 吸收伤害以保护相连的盟友和附近的濒危新变体。在10秒内未承受或吸收伤害后，每秒恢复10点。
+cmu-root-reserve-empty = 你的菌丝储备已耗尽。
+cmu-walker-host-not-critical = 该宿主必须处于濒危或死亡状态才能被注射。
+cmu-walker-host-spent = 已有一只血爆体从该宿主体内破出。
+cmu-weed-path-severed = 这些菌草与友方节点之间没有活体连接。

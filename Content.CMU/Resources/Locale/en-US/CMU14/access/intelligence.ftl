@@ -1,1 +1,1 @@
-cmu-access-govfor-intel-room = GOVFOR Intelligence Office
+cmu-access-govfor-intel-room = GOVFOR 情报办公室

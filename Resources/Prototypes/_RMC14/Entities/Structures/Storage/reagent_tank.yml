@@ -1,8 +1,8 @@
 - type: entity
   parent: [StorageTank, StructureWheeled]
   id: RMCTankReagentEmpty
-  name: 试剂罐
-  description: 试剂罐，通常用于储存大量化学品。
+  name: "reagent tank"
+  description: "A reagent tank, typically used to store large quantities of chemicals."
   suffix: Empty
   components:
   - type: Sprite
@@ -94,8 +94,8 @@
 - type: entity
   parent: RMCTankReagentEmpty
   id: RMCTankReagentFuel
-  name: 燃料罐
-  description: 燃料罐，通常用于盛装焊接燃料。它被涂成红色，并带有爆炸警告标签。
+  name: "fuel tank"
+  description: "A fuel tank, normally used to hold welding fuel. It's painted red with explosive warning labels."
   suffix: Fuel
   components:
   - type: Sprite

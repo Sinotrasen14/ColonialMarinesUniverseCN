@@ -1,7 +1,7 @@
 - type: entity
   id: ActionGunshipDoorGunnerHangOut
-  name: Hang Out
-  description: Hang out of the side of the gunship to fire the door gun. Rotates the gun 90 degrees outward and positions you forward.
+  name: 探身
+  description: 探出炮艇侧面以操作舱门机枪射击。将机枪向外旋转90度，并将你置于前方位置。
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Dropship.AttachmentPoint.GunshipDoorGunnerHangOutActionEvent
@@ -16,8 +16,8 @@
 
 - type: entity
   id: ActionGunshipDoorGunnerHangBack
-  name: Hang Back
-  description: Pull yourself back inside the gunship. Restores the gun to its normal position.
+  name: 缩回
+  description: 将自己拉回炮艇内部。将机枪恢复到正常位置。
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Dropship.AttachmentPoint.GunshipDoorGunnerHangBackActionEvent

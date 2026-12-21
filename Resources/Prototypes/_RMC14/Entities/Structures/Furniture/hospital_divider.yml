@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructureDynamic
   id: RMCHospitalDivider
-  name: 医用隔帘
-  description: 用于保护隐私的医院隔帘。
+  name: "hospital divider"
+  description: "A hospital divider for privacy."
   components:
   - type: XenoCrusherChargable
     instantDestroy: true

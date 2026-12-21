@@ -1,8 +1,8 @@
 - type: entity
   parent: CMWeaponPistolBase
   id: RMCWeaponPistolPK7
-  name: PK-7静电手枪
-  description: 一把由韦兰-尤塔尼制造的低致命性手枪。PK-7静电手枪最初于2080年代制造，可发射带电子弹，精度很高，但其成本高昂且需要不断清洁，使其十分罕见。
+  name: "PK-7 electrostatic pistol"
+  description: "A Weyland-Yutani manufactured less-than-lethal pistol. Originally manufactured in the 2080s, the PK-7 electrostatic pistol fires electrically-charged bullets with high accuracy, though its cost and constant need for cleaning makes it a rare sight."
   components:
   - type: Tag
     tags:
@@ -55,8 +55,8 @@
 - type: entity
   parent: CMBaseMagazinePistol
   id: RMCMagazinePistolPK7
-  name: PK-7静电弹匣（9毫米）
-  description: 可容纳9发特制导电9毫米弹药。PK-7的静电推进通过发射cV9mm弹来实现，以相对更慢的速度保持更高的动能传递率。这一切将穿透弹转变为低致命性弹。
+  name: "PK-7 electrostatic magazine (9mm)"
+  description: "Holds 9 rounds of specialized Conductive 9mm. Electrostatic propulsion in the PK-7 functions by propelling an cV9mm round, at a proportionally slower velocity to maintain a higher kinetic energy transfer rate. All this turns a penetrative round into a less-than-lethal round."
   components:
   - type: Tag
     tags:
@@ -81,7 +81,7 @@
 
 - type: entity
   id: RMCCartridgePistol9mmElectrostatic
-  name: 静电弹药（9毫米）
+  name: "electrostatic cartridge (9mm)"
   parent: CMCartridgePistolBase
   components:
   - type: Tag
@@ -94,7 +94,7 @@
 - type: entity
   parent: RMCProjectileTaser
   id: RMCBulletPistol9mmElectrostatic
-  name: 静电子弹（9毫米）
+  name: "electrostatic bullet (9mm)"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile

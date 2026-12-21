@@ -1,1 +1,1 @@
-cmu-meal-too-full = You feel too full for another bite.
+cmu-meal-too-full = 你觉得太饱了，一口也吃不下了。

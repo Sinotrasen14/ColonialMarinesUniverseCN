@@ -1,0 +1,1 @@
+ent-CMUShipGravityGenerator = { "gravity generator" }

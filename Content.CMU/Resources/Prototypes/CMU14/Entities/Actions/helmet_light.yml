@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseAction
   id: CMUActionToggleHelmetLight
-  name: Toggle Helmet Light
-  description: Turn the light stored in your helmet on and off.
+  name: 切换头盔灯
+  description: 打开或关闭头盔中储存的灯。
   components:
   - type: Action
     useDelay: 1

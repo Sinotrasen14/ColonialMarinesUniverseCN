@@ -45,8 +45,8 @@
 - type: entity
   parent: [BaseHydroponicsSoil, StructureHealthContainer]
   id: hydroponicsSoil
-  name: 土壤 | soil
-  description: 一种由有机物和矿物质混合而成的土壤，可在太空中种植植物。看起来是干燥的。 | A mix of organic matter and minerals creating a soil to grow your plant in space. Seems to be dry.
+  name: "soil"
+  description: "A mix of organic matter and minerals creating a soil to grow your plant in space. Seems to be dry."
   components:
   - type: Damageable
     damageModifierSet: RockMod
@@ -65,8 +65,8 @@
 - type: entity
   parent: hydroponicsSoil
   id: FungalSoil
-  name: 真菌土壤 | fungal soil
-  description: 一种由有机物和真菌根系混合而成的土壤，可在太空中种植植物。看起来是干燥的。 | A mix of organic matter and fungal root creating a soil to grow your plant in space. Seems to be dry.
+  name: "fungal soil"
+  description: "A mix of organic matter and fungal root creating a soil to grow your plant in space. Seems to be dry."
   components:
   - type: Construction
     graph: Soil

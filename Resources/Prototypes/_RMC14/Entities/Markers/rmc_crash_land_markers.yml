@@ -23,13 +23,13 @@
 - type: entity
   parent: RMCBarrierBase
   id: RMCCrashLandBarrier
-  name: 触碰屏障时坠毁 | crash land on touch barrier
+  name: "crash land on touch barrier"
   components:
   - type: CrashLandOnTouch
 
 - type: entity
   parent: RMCBarrierBase
   id: RMCDeleteCrashLandBarrier
-  name: 触碰屏障时删除可坠毁着陆物 | delete crash landable on touch barrier
+  name: "delete crash landable on touch barrier"
   components:
   - type: DeleteCrashLandableOnTouch

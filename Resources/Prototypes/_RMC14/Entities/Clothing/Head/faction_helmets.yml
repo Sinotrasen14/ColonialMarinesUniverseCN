@@ -1,8 +1,8 @@
 - type: entity
   parent: ArmorHelmetM10
   id: RMCArmorHelmetMARSOC
-  name: SOF干员头盔
-  description: 一种由USCM SOF干员佩戴的M10型头盔的特殊变体。
+  name: "SOF operator helmet"
+  description: "A special variant of the M10 Pattern Helmet worn by USCM SOF."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/marsoc.rsi
@@ -18,7 +18,7 @@
   parent: ArmorHelmetM10
   id: RMCArmorHelmetDutch
   name: dutch's dozen helmet
-  description: 一顶由一些经验极其丰富的雇佣兵佩戴的防护头盔。
+  description: "A protective helmet worn by some seriously experienced mercs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Dutch/helmet.rsi
@@ -33,8 +33,8 @@
 - type: entity
   parent: RMCArmorHelmetDutch
   id: RMCArmorHelmetDutchCap
-  name: 荷兰人的十二人队帽子
-  description: 一顶由某些经验极为丰富的雇佣兵佩戴的防护帽。
+  name: "dutch's dozen cap"
+  description: "A protective cap worn by some seriously experienced mercs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Dutch/cap.rsi
@@ -44,7 +44,7 @@
   parent: RMCArmorHelmetDutch
   id: RMCArmorHelmetDutchBand
   name: dutch's dozen band
-  description: 一些经验极其丰富的佣兵佩戴的防护带。
+  description: "A protective band worn by some seriously experienced mercs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Dutch/band.rsi
@@ -53,8 +53,8 @@
 - type: entity
   parent: RMCArmorHelmetDutch
   id: RMCArmorHelmetBear
-  name: 铁熊头盔
-  description: 很适合冬天，因为它有个洞，可以把伏特加灌进去。
+  name: "iron bear helmet"
+  description: "Is good for winter, because it has hole to put vodka through."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Dutch/helmet.rsi
@@ -66,7 +66,7 @@
   - RMCFoldableHelmetBase
   id: RMCArmorHelmetSkullcap
   name: skullcap
-  description: 有助于防止汗水流入眼睛。
+  description: "Good for keeping sweat out of your eyes."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/skullcap.rsi
@@ -82,8 +82,8 @@
 - type: entity
   parent: RMCArmorHelmetSkullcap
   id: RMCArmorHelmetSkullcapCowl
-  name: M8射手兜帽
-  description: 用于在丛林中遮住射手面部的兜帽。
+  name: "M8 marksman cowl"
+  description: "A cowl worn to conceal the face of a marksman in the jungle."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/skullcapm.rsi
@@ -92,8 +92,8 @@
 - type: entity
   parent: ArmorHelmetM10
   id: RMCArmorHelmetMercenary
-  name: 雇佣兵K12陶瓷头盔
-  description: 一顶结实的头盔，由一个未知的雇佣兵组织佩戴。
+  name: "mercenary K12 ceramic helmet"
+  description: "A sturdy helmet worn by an unknown mercenary group."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Mercenary/heavy.rsi
@@ -109,8 +109,8 @@
 - type: entity
   parent: RMCArmorHelmetMercenary
   id: RMCArmorHelmetMercenaryReinforced
-  name: 佣兵改装的K12陶瓷头盔
-  description: 一顶由不明佣兵团体佩戴的坚固头盔。用额外的装甲板加固。
+  name: "mercenary modified K12 ceramic helmet"
+  description: "A sturdy helmet worn by an unknown mercenary group. Reinforced with extra plating."
   components:
   - type: CMArmor
     melee: 50
@@ -119,8 +119,8 @@
 - type: entity
   parent: RMCArmorHelmetMercenary
   id: RMCArmorHelmetMercenaryMiner
-  name: 佣兵Y8矿工头盔
-  description: 一顶坚固的头盔，专为采矿设计，由一支身份不明的佣兵团佩戴。
+  name: "mercenary Y8 miner helmet"
+  description: "A sturdy helmet, specialised for mining, worn by an unknown mercenary group."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Mercenary/miner.rsi
@@ -129,8 +129,8 @@
 - type: entity
   parent: RMCArmorHelmetMercenary
   id: RMCArmorHelmetMercenarySupport
-  name: 雇佣兵Z7支援头盔
-  description: 一顶由未知雇佣兵组织佩戴的坚固头盔。
+  name: "mercenary Z7 support helmet"
+  description: "A sturdy helmet worn by an unknown mercenary group."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Mercenary/engi.rsi
@@ -139,8 +139,8 @@
 - type: entity
   parent: RMCArmorHelmetMercenarySupport
   id: RMCArmorHelmetMercenaryEngineer
-  name: 雇佣兵Z7工程师头盔
-  description: 一顶由未知雇佣兵组织佩戴的坚固头盔。这顶配有防护焊接面罩。
+  name: "mercenary Z7 engineer helmet"
+  description: "A sturdy helmet worn by an unknown mercenary group. This one includes a protective welding visor."
   components:
   - type: CycleableVisor
     containers:
@@ -154,8 +154,8 @@
 - type: entity
   parent: RMCArmorHelmetM3G4
   id: RMCArmorHelmetHEFA
-  name: HEFA头盔
-  description: 不知为何，看到这顶头盔会让你感到极度痛苦。
+  name: "HEFA helmet"
+  description: "For some reason, seeing this helmet causes you to feel extremely distressed."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Mercenary/hefa.rsi
@@ -171,9 +171,8 @@
 - type: entity
   parent: ArmorHelmetM10
   id: RMCArmorHelmetCBRN
-  name: CBRN M3 MOPP 防毒面具
-  description: M3 MOPP 防毒面具包含一个全覆盖式头罩，可牢固连接到 MOPP 服。该面具可过滤空气中的有害颗粒，使佩戴者能在野外安全呼吸。根据污染区域的危险程度，面具滤毒罐平均可使用
-    12 小时或更短时间。
+  name: "CBRN M3 MOPP mask"
+  description: "The M3 MOPP mask includes a full covering cowl that securely attaches to the MOPP suit. The mask filters out harmful particles in the air to allow the wearer to breathe safely in the field. Depending on the hostility of the contaminated area the mask’s filter will last an average of 12 hours or less."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/cbrn.rsi

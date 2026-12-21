@@ -1,7 +1,7 @@
 - type: entity
   id: HiveAcidPillarXeno
-  name: 酸液柱
-  description: 一座能够喷射弱酸的高柱。
+  name: "acid pillar"
+  description: "A tall pillar that is capable of firing weak acid."
   components:
   - type: CMUThreatStructure # CMU14: counted by the Early Warning Joe's Purge the Nest
   - type: Transform

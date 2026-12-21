@@ -2,8 +2,8 @@
   abstract: true
   parent: [BaseDeltaPressureGlass, BaseStructure]
   id: BaseWindowStructure
-  name: 窗户 | window
-  description: 别把下面的玻璃弄脏了。 | Don't smudge up the glass down there.
+  name: "window"
+  description: "Don't smudge up the glass down there."
   placement:
     mode: SnapgridCenter
     snap:
@@ -102,7 +102,7 @@
 - type: entity
   parent: Window
   id: TintedWindow
-  name: 有色车窗 | tinted window
+  name: "tinted window"
   components:
   - type: Sprite
     sprite: Structures/Windows/window-tinted.rsi
@@ -133,8 +133,8 @@
   abstract: true
   parent: [BaseDeltaPressureGlassQuarter, BaseStructure]
   id: BaseWindowStructureDirectional
-  name: 定向窗 | directional window
-  description: 别把下面的玻璃弄脏了。 | Don't smudge up the glass down there.
+  name: "directional window"
+  description: "Don't smudge up the glass down there."
   placement:
     mode: SnapgridCenter
     snap:
@@ -254,8 +254,8 @@
 - type: entity
   id: WindowFrostedDirectional
   parent: WindowDirectional
-  name: 定向磨砂窗 | directional frosted window
-  description: 别把下面的玻璃弄脏了。 | Don't smudge up the glass down there.
+  name: "directional frosted window"
+  description: "Don't smudge up the glass down there."
   placement:
     mode: SnapgridCenter
     snap:

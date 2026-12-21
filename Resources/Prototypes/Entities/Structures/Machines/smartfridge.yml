@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructureDynamic, ConstructibleMachine, BaseMachinePowered, BaseConstructibleMachineDestructible]
   id: SmartFridge
-  name: 智能冰箱 | SmartFridge
-  description: 用于保持物品冷藏新鲜的冷藏储存单元。 | A refrigerated storage unit for keeping items cold and fresh.
+  name: "SmartFridge"
+  description: "A refrigerated storage unit for keeping items cold and fresh."
   components:
   - type: StationAiWhitelist
   - type: Vocalizer

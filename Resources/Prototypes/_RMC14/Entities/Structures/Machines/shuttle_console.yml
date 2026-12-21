@@ -13,8 +13,8 @@
 - type: entity
   parent: CMComputerDropship
   id: CMComputerDropshipNavigation
-  name: 运输机导航计算机
-  description: 一种可用于自动驾驶或长途飞行的飞行计算机。
+  name: "dropship navigation computer"
+  description: "A flight computer that can be used for autopilot or long-range flights."
   components:
   - type: Sprite
     state: console
@@ -34,7 +34,7 @@
 - type: entity
   parent: CMComputerDropshipNavigation
   id: CMComputerDropshipNavigationOpfor
-  name: 运输机导航计算机
+  name: "dropship navigation computer"
   suffix: Opfor
   components:
   - type: AccessReader
@@ -46,8 +46,8 @@
 - type: entity
   parent: CMComputerDropshipNavigation
   id: CMComputerDropshipNavigationERT
-  name: 运输穿梭机
-  description: 运输穿梭机的飞行计算机。
+  name: "transport shuttle"
+  description: "A transport shuttle flight computer."
   components:
   - type: Sprite
     state: syndishuttle
@@ -57,8 +57,8 @@
 - type: entity
   parent: CMComputerDropshipNavigation
   id: CMComputerDropshipNavigationERTTSE
-  name: 运输穿梭机
-  description: 运输穿梭机的飞行计算机。
+  name: "transport shuttle"
+  description: "A transport shuttle flight computer."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/hybrisa_computer_props.rsi
@@ -71,8 +71,8 @@
 - type: entity
   parent: CMComputerDropshipNavigation
   id: CMComputerDropshipNavigationERTCLF
-  name: 运输穿梭机
-  description: 运输穿梭机的飞行计算机。
+  name: "transport shuttle"
+  description: "A transport shuttle flight computer."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/clf.rsi
@@ -121,8 +121,8 @@
 - type: entity
   parent: CMComputerDropship
   id: CMComputerDropshipNavigationPlanetside
-  name: 运输机导航计算机
-  description: 一种可用于指挥已链接运输机的飞行计算机。
+  name: "dropship navigation computer"
+  description: "A flight computer that can be used to direct linked dropships."
   suffix: Planetside
   components:
   - type: Sprite
@@ -142,8 +142,8 @@
 - type: entity
   parent: CMBaseStructure
   id: RMCComputerDropshipNavigationSmall
-  name: 运输船导航计算机
-  description: 一种可用于自动驾驶或远程飞行的飞行计算机。
+  name: "dropship navigation computer"
+  description: "A flight computer that can be used for autopilot or long-range flights."
   components:
   - type: Transform
     anchored: false
@@ -185,8 +185,8 @@
 - type: entity
   parent: CMBaseStructure
   id: RMCComputerDropshipWeaponsSmall
-  name: 运输机武器计算机
-  description: 一种紧凑型计算机，可管理运输机上安装的设备、武器和模拟程序。
+  name: "dropship weapons computer"
+  description: "A compact computer that can manage equipment, weapons and simulations installed on the dropship."
   components:
   - type: Transform
     anchored: false
@@ -234,8 +234,8 @@
 - type: entity
   parent: CMComputerDropship
   id: CMComputerDropshipCamerasAlamo
-  name: 摄像头控制
-  description: 一台用于监控与运输舰相连的摄像头的计算机。
+  name: "camera controls"
+  description: "A computer to monitor cameras linked to the dropship."
   components:
   - type: GuideHelp
     guides:
@@ -256,8 +256,8 @@
 - type: entity
   parent: CMComputerDropshipCamerasAlamo
   id: RMCComputerDropshipCamerasNormandy
-  name: 摄像机控制
-  description: 一台用于监控与运输舰相连的摄像头的计算机。
+  name: "camera controls"
+  description: "A computer to monitor cameras linked to the dropship."
   suffix: Normandy
   components:
   - type: RMCCameraComputer
@@ -268,8 +268,8 @@
 - type: entity
   parent: CMComputerDropship
   id: CMComputerDropshipWeapons
-  name: 武器控制
-  description: 用于管理运输机上安装的装备、武器和模拟程序的计算机。
+  name: "weapons controls"
+  description: "A computer to manage equipment, weapons and simulations installed on the dropship."
   components:
   - type: Sprite
     state: consoleright
@@ -291,9 +291,9 @@
 - type: entity
   parent: CMBaseStructure
   id: AU14GovforComputerDropshipWeaponsSmall
-  name: 运输机武器计算机
+  name: "dropship weapons computer"
   suffix: Govfor, small
-  description: 一种紧凑型计算机，可管理运输机上安装的设备、武器和模拟系统。
+  description: "A compact computer that can manage equipment, weapons and simulations installed on the dropship."
   components:
   - type: Transform
     anchored: false
@@ -346,8 +346,8 @@
 - type: entity
   parent: CMComputerDropship
   id: CMComputerDropshipWeaponsGovfor
-  name: 武器控制
-  description: 一台用于管理安装在政府军运输舰上的装备、武器和模拟系统的计算机。
+  name: "weapons controls"
+  description: "A computer to manage equipment, weapons and simulations installed on the govfor dropship."
   suffix: Govfor
   components:
   - type: Sprite
@@ -375,8 +375,8 @@
 - type: entity
   parent: CMComputerDropship
   id: CMComputerDropshipWeaponsOpfor
-  name: 武器控制
-  description: 一台用于管理安装在假想敌运输舰上的装备、武器和模拟系统的计算机。
+  name: "weapons controls"
+  description: "A computer to manage equipment, weapons and simulations installed on the opfor dropship."
   suffix: Opfor
   components:
   - type: Sprite
@@ -404,8 +404,8 @@
 - type: entity
   parent: MarkerBase
   id: CMDropshipDestination
-  name: 运输船目的地
-  description: 定义运输船在被驾驶时可进行超光速跃迁前往的有效位置。
+  name: "dropship destination"
+  description: "Defines a valid location for the dropships to FTL to when piloted."
   placement:
     mode: SnapgridCenter
   components:
@@ -419,8 +419,8 @@
 - type: entity
   parent: MarkerBase
   id: CMDropshipDestinationHome
-  name: 运输舰目的地（家园）
-  description: 定义运输舰在有人驾驶时可进行超光速跃迁前往的有效位置。（家园）
+  name: "dropship destination(home)"
+  description: "Defines a valid location for the dropships to FTL to when piloted. (home)"
   placement:
     mode: SnapgridCenter
   components:
@@ -435,8 +435,8 @@
 - type: entity
   parent: MarkerBase
   id: CMDropshipDestinationOpforWhitelist
-  name: 运输机目的地
-  description: 定义运输机在被驾驶时进行超光速跳跃前往的有效位置。
+  name: "dropship destination"
+  description: "Defines a valid location for the dropships to FTL to when piloted."
   placement:
     mode: SnapgridCenter
   components:
@@ -451,8 +451,8 @@
 - type: entity
   parent: MarkerBase
   id: CMDropshipHijackDestination
-  name: 劫持目的地
-  description: 定义运输舰被劫持时可超光速跃迁前往的有效地点。
+  name: "hijack destination"
+  description: "Defines a valid location for the dropships to FTL to when hijacked."
   placement:
     mode: SnapgridCenter
   components:
@@ -466,8 +466,8 @@
 - type: entity
   parent: MarkerBase
   id: CMDropshipDestinationThirdPartyWhitelist
-  name: 运输艇目的地（第三方）
-  description: 定义第三方运输艇在有人驾驶时可超光速跃迁前往的有效位置。
+  name: "dropship destination (third party)"
+  description: "Defines a valid location for third party dropships to FTL to when piloted."
   placement:
     mode: SnapgridCenter
   components:
@@ -482,14 +482,14 @@
 - type: entity
   parent: CMDropshipDestinationThirdPartyWhitelist
   id: CMDropshipDestinationThirdPartyReturn
-  name: 返回深空
-  description: 将第三方运输舰送回其等待航线。
+  name: "Return to Deep Space"
+  description: "Sends a third party dropship back to its holding pattern."
 
 - type: entity
   parent: MarkerBase
   id: CMDropshipDestinationGovforWhitelist
-  name: 运输舰目的地（政府军）
-  description: 定义第三方运输舰由驾驶员操控时能够跃迁前往的有效地点。
+  name: "dropship destination (govfor)"
+  description: "Defines a valid location for third party dropships to FTL to when piloted."
   placement:
     mode: SnapgridCenter
   components:
@@ -504,7 +504,7 @@
 - type: entity
   parent: CMComputerDropshipNavigation
   id: CMComputerDropshipNavigationGovfor
-  name: 运输机导航计算机（政府军）
+  name: "dropship navigation computer (govfor)"
   components:
   - type: AccessReader
     access: [["AU14AccessGovforFTL"], ["AU14AccessGovforPilot"]]
@@ -515,9 +515,9 @@
 - type: entity
   parent: CMComputerDropshipNavigation
   id: AU14GovforComputerDropshipPilotSmall
-  name: 空投艇导航计算机
+  name: "dropship navigation computer"
   suffix: Govfor, small
-  description: 一种紧凑型计算机，能够驾驶空投艇并指定战术着陆点。
+  description: "A compact computer that can pilot the dropship and designate tactical landings."
   components:
   - type: Transform
     anchored: false
@@ -556,7 +556,7 @@
 - type: entity
   parent: CMComputerDropshipNavigation
   id: CMComputerDropshipNavigationThirdParty
-  name: 运输机导航计算机（第三方）
+  name: "dropship navigation computer (Third Party)"
   components:
   - type: WhitelistedShuttle
     faction: thirdparty

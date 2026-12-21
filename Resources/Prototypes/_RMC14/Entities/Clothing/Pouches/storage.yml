@@ -2,8 +2,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchGeneral
-  name: 轻型通用袋
-  description: 一种通用袋，用于携带一件小物品或两件微小物品。
+  name: "light general pouch"
+  description: "A general-purpose pouch used to carry a small item, or two tiny ones."
   components:
   - type: Storage
     maxItemSize: Normal
@@ -21,8 +21,8 @@
 - type: entity
   parent: RMCPouchGeneral
   id: RMCPouchGeneralMedium
-  name: 中型通用袋
-  description: 用于携带各种不同尺寸物品的通用袋。
+  name: "medium general pouch"
+  description: "A general-purpose pouch used to carry a variety of differently sized items."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/medium_drop.rsi
@@ -34,8 +34,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchSurvival
-  name: 生存袋
-  description: 在紧急情况下发给殖民者的袋子。
+  name: "survival pouch"
+  description: "A pouch given to colonists in the event of an emergency."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/survivalpouch_brown.rsi
@@ -71,8 +71,8 @@
 - type: entity
   parent: RMCPouchSurvival
   id: RMCPouchSurvivalSynth
-  name: 合成生存袋
-  description: 在紧急情况下发放给硅基生物的应急袋。
+  name: "synth survival pouch"
+  description: "An emergency pouch given to silicons in the event of an emergency."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/survivalpouch_grey.rsi
@@ -94,8 +94,8 @@
 - type: entity
   parent: [RMCPouchClosed, RMCPouchStorage]
   id: RMCPouchCommand
-  name: 指挥袋
-  description: 一种配发给指挥官的专用坚固袋。可容纳其随身武器、指挥平板和一副双筒望远镜。
+  name: "command pouch"
+  description: "A specialized, sturdy pouch issued to Commanding Officers. Can hold their sidearm, the command tablet and a set of binoculars."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/command.rsi
@@ -160,8 +160,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchMagazine
-  name: 弹匣袋
-  description: 它可以携带弹匣。
+  name: "magazine pouch"
+  description: "It can carry magazines."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/medium_ammo_mag.rsi
@@ -186,8 +186,8 @@
 - type: entity
   parent: RMCPouchMagazine
   id: RMCPouchMagazineLarge
-  name: 大型弹匣袋
-  description: 它可以携带许多弹匣。
+  name: "large magazine pouch"
+  description: "It can carry many magazines."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/large_ammo_mag.rsi
@@ -217,8 +217,8 @@
 - type: entity
   parent: RMCPouchMagazine
   id: RMCPouchMagazinePistol
-  name: 手枪弹匣袋
-  description: 可携带手枪弹匣和左轮手枪快速装弹器。
+  name: "pistol magazine pouch"
+  description: "It can carry pistol magazines and revolver speedloaders."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/pistol_mag.rsi
@@ -234,8 +234,8 @@
 - type: entity
   parent: RMCPouchMagazinePistol
   id: RMCPouchMagazinePistolLarge
-  name: 大型手枪弹匣袋
-  description: 它可以携带许多手枪弹匣或左轮手枪快速装弹器。
+  name: "large pistol magazine pouch"
+  description: "It can carry many pistol magazines or revolver speedloaders."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/large_pistol_mag.rsi
@@ -257,8 +257,8 @@
 - type: entity
   parent: [RMCPouchStorage]
   id: RMCPouchShotgun
-  name: 霰弹袋
-  description: 它可以容纳几把弹壳。 #, or bullets if you choose to for some reason. # TODO RMC14
+  name: "shotgun shell pouch"
+  description: "It can contain handfuls of shells." #, or bullets if you choose to for some reason. # TODO RMC14
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/medium_shotshells.rsi
@@ -305,8 +305,8 @@
 - type: entity
   parent: RMCPouchShotgun
   id: RMCPouchShotgunLarge
-  name: 大型霰弹枪弹壳袋
-  description: 它能容纳更多把霰弹枪弹壳。 #, or bullets if you choose to for some reason. TODO RMC14
+  name: "large shotgun shell pouch"
+  description: "It can contain more handfuls of shells." #, or bullets if you choose to for some reason. TODO RMC14
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/large_shotshells.rsi
@@ -351,8 +351,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchDocument
-  name: 大号文件袋
-  description: 它可以容纳纸张、文件夹、磁盘、技术手册和写字板。
+  name: "large document pouch"
+  description: "It can contain papers, folders, disks, technical manuals, and clipboards."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/document.rsi
@@ -377,8 +377,8 @@
 - type: entity
   parent: RMCPouchDocument
   id: RMCPouchDocumentSmall
-  name: 小文件袋
-  description: 文件袋的较小版本。可容纳纸张、文件夹、磁盘、技术手册和写字板。
+  name: "small document pouch"
+  description: "A smaller version of the document pouch. It can contain papers, folders, disks, technical manuals, and clipboards."
   components:
   - type: Storage
     grid:
@@ -388,8 +388,8 @@
 - type: entity
   parent: RMCPouchFill
   id: RMCPouchFlare
-  name: 信号弹袋
-  description: 一个用于装信号弹的袋子。可使用 M94 信号弹包补充。
+  name: "flare pouch"
+  description: "A pouch designed to hold flares. Refillable with an M94 flare pack."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/flare.rsi
@@ -412,8 +412,8 @@
 - type: entity
   parent: RMCPouchFlare
   id: RMCPouchFlareL96
-  name: L96 信号弹袋
-  description: 一个用于存放皇家皇冠海军陆战队所用信号弹的袋子。可使用L96信号弹包补充。
+  name: "L96 flare pouch"
+  description: "A pouch designed to hold flares used by the Royal Crown Marines. Refillable with an L96 flare pack."
   components:
   - type: CMItemSlots
     cooldown: 1
@@ -429,8 +429,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchRadio
-  name: 对讲机袋
-  description: 它可以容纳两部手持对讲机。
+  name: "radio pouch"
+  description: "It can contain two handheld radios."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/radio.rsi
@@ -446,8 +446,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchElectronics
-  name: 电子器件袋
-  description: 它设计用于容纳大多数电子设备、电池和电路板。
+  name: "electronics pouch"
+  description: "It is designed to hold most electronics, power cells and circuit boards."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/electronics.rsi
@@ -470,8 +470,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchEngineerKit
-  name: 工程师工具袋
-  description: 它专门用于存放工程学物品。需要工程学技能才能有效使用。
+  name: "engineer kit pouch"
+  description: "It's specifically made to hold engineering items. Requires engineering skills to use effectively."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/engineerpouch.rsi
@@ -527,8 +527,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchTools
-  name: 工具袋
-  description: 它用于存放维修工具——螺丝刀、扳手、电缆线圈等。它还配有一个挂钩，可挂放工兵铲或灯泡更换器。
+  name: "tools pouch"
+  description: "It's designed to hold maintenance tools - screwdriver, wrench, cable coil, etc. It also has a hook for an entrenching tool or light replacer."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/tools.rsi
@@ -562,8 +562,8 @@
 - type: entity
   parent: RMCPouchTools
   id: RMCPouchToolsSoc
-  name: 战术工具袋
-  description: 这个装满锋利沉重物件的特殊工具包，设计初衷是破开东西，而不是修理东西。不过，它用来修理也相当不错。
+  name: "tactical tools pouch"
+  description: "This particular toolkit full of sharp, heavy objects was designed for breaking into things rather than fixing them. Still does the latter pretty well, though."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/soctools.rsi
@@ -619,8 +619,8 @@
 - type: entity
   parent: [RMCPouchClosed, RMCPouchStorage]
   id: RMCPouchSling
-  name: "固定背带"
-  description: 使单个物品保持固定在一条背带上。
+  name: "sling strap"
+  description: "Keeps a single item attached to a strap."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/sling.rsi
@@ -664,8 +664,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchCassette
-  name: 磁带袋
-  description: 一个精心制作的磁带袋，专为在战时保护磁带安全而制。
+  name: "cassette pouch"
+  description: "A finely crafted pouch, made specifically to keep cassettes safe during wartime."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/cassette.rsi
@@ -688,8 +688,8 @@
 - type: entity
   parent: [RMCPouchOpenClosed, RMCPouchStorage]
   id: RMCPouchDrumPMC
-  name: 智能枪弹鼓袋
-  description: 一个用于携带大量智能枪弹鼓的重型袋。
+  name: "smartgun drum pouch"
+  description: "A heavy pouch designed for carrying a surplus of smartgun drums."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Pouches/wy_sgdrums_ammo.rsi

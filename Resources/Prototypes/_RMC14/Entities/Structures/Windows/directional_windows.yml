@@ -2,8 +2,8 @@
   id: CMWindowDirectionalBase
   parent: BaseWindowStructureDirectional
   abstract: true
-  name: 窗户
-  description: 一扇玻璃窗。它看起来又薄又脆弱。用任何东西敲几下应该就能把它打碎。
+  name: "window"
+  description: "A glass window. It looks thin and flimsy. A few knocks with anything should shatter it."
   components:
   - type: Transform
     anchored: true
@@ -83,8 +83,8 @@
 - type: entity
   id: CMWindowReinforcedDirectional
   parent: CMWindowDirectionalBase
-  name: 加固窗户
-  description: 一扇用支撑杆加固的玻璃窗。看起来相当坚固。可能需要猛击几下才能将其打碎。
+  name: "reinforced window"
+  description: "A glass window reinforced with bracing rods. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -125,8 +125,8 @@
 - type: entity
   id: CMWindowStrongReinforcedDirectional
   parent: CMWindowDirectionalBase
-  name: 坚固的加固窗
-  description: 一扇用支撑杆加固的玻璃窗。它看起来非常坚固。你用拳头打不破它。
+  name: "strong reinforced window"
+  description: "A glass window reinforced with bracing rods. It looks very strong. You can't break it with your fists."
   components:
   - type: Sprite
     state: rwindow
@@ -159,8 +159,8 @@
 - type: entity
   id: CMWindowTintedDirectional
   parent: CMWindowDirectional
-  name: 有色玻璃窗
-  description: 一扇有色玻璃窗。它看起来相当坚固且不透明。可能需要几下重击才能将其打碎。
+  name: "tinted window"
+  description: "A tinted glass window. It looks rather strong and opaque. Might take a few good hits to shatter it."
   components:
   - type: Sprite
     state: twindow
@@ -187,8 +187,8 @@
 - type: entity
   id: CMWindowUltraDirectional
   parent: CMWindowDirectional
-  name: 超强化窗户
-  description: 一扇旨在使简报讲台保持为安全区域的超强化窗户。
+  name: "ultra-reinforced window"
+  description: "An ultra-reinforced window designed to keep the briefing podium a secure area."
   components:
   - type: Sprite
     state: fwindow

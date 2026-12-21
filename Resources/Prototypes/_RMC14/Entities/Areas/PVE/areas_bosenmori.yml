@@ -14,7 +14,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoOob
-  name: 界外
+  name: "Out Of Bounds"
   components:
   - type: Sprite
     state: unknown
@@ -38,7 +38,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoLZ1
-  name: 博森莫里·芭蕉——枢纽着陆
+  name: "Bosenmori Basho - Nexus Landing"
   components:
   - type: Sprite
     state: noop
@@ -50,7 +50,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoLZ1
   id: RMCAreaBosenmoriBashoLZ2
-  name: Bosenmori Basho——企业落地页
+  name: "Bosenmori Basho - Corporate Landing"
   components:
   - type: Area
     linkedLz: dropship_lz2
@@ -58,7 +58,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoLZ1
   id: RMCAreaBosenmoriBashoLZ3
-  name: Bosenmori Basho - 洞穴入口
+  name: "Bosenmori Basho - Cave Entry"
   components:
   - type: Area
     linkedLz: dropship_lz3
@@ -66,7 +66,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoUnknownCaves
-  name: 未知
+  name: "Unknown"
   components:
   - type: Sprite
     state: cave
@@ -92,7 +92,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoFirstLevelCaves
-  name: 地下洞穴网络
+  name: "Underground Cave Network"
   components:
   - type: Sprite
     state: away2
@@ -102,7 +102,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoRuinsInternal
-  name: 因特拉尔遗迹
+  name: "Ruins Interal"
   components:
   - type: Sprite
     state: away
@@ -112,7 +112,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoAbandonedSector
-  name: 废弃区域
+  name: "Abandoned Sector"
   components:
   - type: Sprite
     state: cave
@@ -122,7 +122,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoAbandonedDome
-  name: 废弃穹顶
+  name: "Abandoned Dome"
   components:
   - type: Sprite
     state: cave
@@ -130,7 +130,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoPilgrimPath
-  name: 朝圣之路
+  name: "Pilgrim Path"
   components:
   - type: Sprite
     state: away1
@@ -138,7 +138,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoPilgrimPath
   id: RMCAreaBosenmoriBashoDrowningCrow
-  name: 溺水的乌鸦
+  name: "The Drowning Crow"
   components:
   - type: Sprite
     state: away1
@@ -157,7 +157,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoFieldResearchSite
-  name: 实地研究地点
+  name: "Field Research Site"
   components:
   - type: Sprite
     state: away2
@@ -165,7 +165,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoFieldResearchSiteInside
-  name: 实地研究场所
+  name: "Field Research Site"
   suffix: Bosenmori Basho Area, Inside
   components:
   - type: Sprite
@@ -174,7 +174,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoNorthBarrens
-  name: 北部荒地
+  name: "North Barrens"
   components:
   - type: Sprite
     state: red
@@ -182,7 +182,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoFiltration
-  name: 过滤行业
+  name: "Filtration Sector"
   components:
   - type: Sprite
     state: bluenew
@@ -190,7 +190,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoFiltrationInside
-  name: 过滤部
+  name: "Filtration Department"
   components:
   - type: Sprite
     state: bluenew
@@ -198,7 +198,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoCavernRiver
-  name: 洞穴河
+  name: "Cavern River"
   components:
   - type: Sprite
     state: red
@@ -206,7 +206,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoRiver
-  name: 博森莫里河
+  name: "Bosenmori River"
   components:
   - type: Sprite
     state: bluenew
@@ -214,7 +214,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoWestSector
-  name: 西区
+  name: "West Sector"
   components:
   - type: Sprite
     state: west
@@ -224,7 +224,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoWestBarrens
-  name: 西部荒原
+  name: "West Barrens"
   components:
   - type: Sprite
     state: west
@@ -234,7 +234,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoSecuredArmory
-  name: 安全军械库
+  name: "Secure Armory"
   components:
   - type: Sprite
     state: storage
@@ -244,7 +244,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoSouthWestSector
-  name: 西南区
+  name: "Southwest Sector"
   components:
   - type: Sprite
     state: southwest
@@ -254,7 +254,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoSouthEastSector
-  name: 东南区
+  name: "Southeast Sector"
   components:
   - type: Sprite
     state: southeast
@@ -264,7 +264,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoEastSector
-  name: 东区
+  name: "East Sector"
   components:
   - type: Sprite
     state: east
@@ -274,7 +274,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoNorthSector
-  name: 北区
+  name: "North Sector"
   components:
   - type: Sprite
     state: north
@@ -284,7 +284,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoMountainClearing
-  name: 山间空地
+  name: "Mountain Clearing"
   components:
   - type: Sprite
     state: away1
@@ -294,7 +294,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoCorporateDome
-  name: 维兰德-汤谷企业穹顶
+  name: "Weyland-Yutani Corporate Dome"
   components:
   - type: Sprite
     state: bluenew
@@ -304,7 +304,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoTelecomms
-  name: 电信部
+  name: "Telecommunication Department"
   components:
   - type: Sprite
     state: yellow
@@ -312,17 +312,17 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoTelecomms
   id: RMCAreaBosenmoriBashoEngineering
-  name: 工程部
+  name: "Engineering Department"
 
 - type: entity
   parent: RMCAreaBosenmoriBashoCorporateDome
   id: RMCAreaBosenmoriBashoHumanResources
-  name: 人力资源部
+  name: "Human Resources Department"
 
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoTerrarnium
-  name: 生态缸
+  name: "Terrarium"
   components:
   - type: Area
     weatherEnabled: true
@@ -332,7 +332,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoLivingSector
-  name: 居住板块
+  name: "Living Sector"
   components:
   - type: Sprite
     state: crew_quarters
@@ -342,7 +342,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoResearch
-  name: 研究部
+  name: "Research Department"
   components:
   - type: Sprite
     state: research
@@ -350,7 +350,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoGym
-  name: 健身房
+  name: "Gym"
   components:
   - type: Sprite
     state: fitness
@@ -358,7 +358,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoMedical
-  name: 医疗
+  name: "Medical"
   components:
   - type: Sprite
     state: medbay3
@@ -366,7 +366,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoFoodProcessing
-  name: 食品加工部
+  name: "Food Porcessing Department"
   components:
   - type: Sprite
     state: hydro
@@ -374,7 +374,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoConstruction
-  name: 建筑工地
+  name: "Construction Site"
   components:
   - type: Sprite
     state: storage
@@ -382,7 +382,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriBashoCargo
-  name: 货运部
+  name: "Cargo Department"
   components:
   - type: Sprite
     state: storage
@@ -392,12 +392,12 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoCargo
   id: RMCAreaBosenmoriBashoShipment
-  name: 装运部
+  name: "Shipment Department"
 
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriKitchen
-  name: 厨房部
+  name: "Kitchen Department"
   components:
   - type: Sprite
     state: kitchen
@@ -407,7 +407,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriNexusMain
-  name: 枢纽主厅
+  name: "Nexus Main Hall"
   components:
   - type: Sprite
     state: hallc1
@@ -417,7 +417,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriSecurityDepartment
-  name: 安全部
+  name: "Security Department"
   components:
   - type: Sprite
     state: security
@@ -427,7 +427,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriArmory
-  name: 军械库
+  name: "Armory"
   components:
   - type: Sprite
     state: armory
@@ -437,7 +437,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriSurplusStore
-  name: 剩余物资商店
+  name: "Surplus Store"
   components:
   - type: Sprite
     state: bunker01_storage
@@ -447,7 +447,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoDrowningCrow
   id: RMCAreaBosenmoriColonyOperation
-  name: 殖民地运营中心
+  name: "Colony Operation center"
   components:
   - type: Sprite
     state: bluenew
@@ -457,7 +457,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoMaintenanceSegment
-  name: 维护段
+  name: "Maintenance Segment"
   components:
   - type: Sprite
     state: away1
@@ -467,7 +467,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoCorporateLow
-  name: 企业下级
+  name: "Corporate Lower Level"
   components:
   - type: Sprite
     state: bluenew
@@ -477,7 +477,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoSecuredArmoryLow
-  name: 安全军械库下层
+  name: "Secure Armory Lower Level"
   components:
   - type: Sprite
     state: storage
@@ -487,7 +487,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoEngineeringLow
-  name: 工程楼低层
+  name: "Engineering Lower Level"
   components:
   - type: Sprite
     state: yellow
@@ -497,12 +497,12 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoUndergroundCaveNetwork
-  name: 地下本地洞穴网络
+  name: "Underground Local Cave Network"
 
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoShipmentLow
-  name: 货件下级
+  name: "Shipment Lower Level"
   components:
   - type: Sprite
     state: storage
@@ -512,7 +512,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoNexusLow
-  name: Nexus下层
+  name: "Nexus Lower Level"
   components:
   - type: Sprite
     state: hallc1
@@ -522,7 +522,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoArmoryLow
-  name: 军械库下层
+  name: "Armory Lower Level"
   components:
   - type: Sprite
     state: armory
@@ -532,7 +532,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoEmergencyOpLow
-  name: 应急行动下层
+  name: "Emergency Operations Lower Level"
   components:
   - type: Sprite
     state: hallc1
@@ -542,12 +542,12 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoEngineeringLow
   id: RMCAreaBosenmoriBashoSewageSystem
-  name: 博森莫里污水系统
+  name: "Bosenmori Sewage System"
 
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoResearchLow
-  name: 研究区下层
+  name: "Research Lower Level"
   components:
   - type: Sprite
     state: research
@@ -555,7 +555,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoTerraniumLow
-  name: 生态缸下层
+  name: "Terrarium Lower Level"
   components:
   - type: Sprite
     state: away2
@@ -563,7 +563,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoFoodLow
-  name: 食品加工下层
+  name: "Food Processing Lower Level"
   components:
   - type: Sprite
     state: away3
@@ -571,7 +571,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoCargoLow
-  name: 货运下层
+  name: "Cargo Lower Level"
   components:
   - type: Sprite
     state: storage
@@ -581,7 +581,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoSandTemple
-  name: 沙之神殿
+  name: "Sand Temple"
   components:
   - type: Sprite
     state: away3
@@ -589,7 +589,7 @@
 - type: entity
   parent: RMCAreaBosenmoriBasho
   id: RMCAreaBosenmoriBashoRuinsPerimeter
-  name: 遗迹外围
+  name: "Ruins Perimeter"
   components:
   - type: Sprite
     state: away
@@ -597,4 +597,4 @@
 - type: entity
   parent: RMCAreaBosenmoriBashoUnknownCaves
   id: RMCAreaBosenmoriBashoMining
-  name: 采矿业
+  name: "Mining Sector"

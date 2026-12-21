@@ -1,8 +1,8 @@
 - type: entity
   parent: CMHeadCapMP
   id: RMCHeadCapTSEPA
-  name: NSPA帽子
-  description: 一顶供 Neroid 星区治安局警员佩戴的帽子。
+  name: "NSPA cap"
+  description: "A cap for Neroid Sector Policing Authority constables."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/TSE/tsepa_cap.rsi
@@ -11,7 +11,7 @@
 - type: entity
   parent: CMHeadBeret
   id: RMCHeadBeretTSE
-  name: NSPA 贝雷帽
+  name: "NSPA beret"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/TSE/tse_beret.rsi
@@ -20,7 +20,7 @@
 - type: entity
   parent: CMHeadBeret
   id: RMCHeadBeretTSEPA
-  name: NSPA贝雷帽
+  name: "NSPA beret"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/TSE/tsepa_beret.rsi
@@ -29,7 +29,7 @@
 - type: entity
   parent: RMCHeadCapTSEPA
   id: RMCHeadCapTSEPAPeaked
-  name: NSPA大檐帽
+  name: "peaked NSPA cap"
   description: A dark peaked cap enscribed with the powerful silver & red Sakura flower
     shaped emblem of the Neroid Sector Policing Authority. Empire and Honor, Bound
     by Duty. Duty Beyond Borders, Justice Across Worlds.
@@ -42,7 +42,7 @@
 - type: entity
   parent: RMCHeadCapTSEPAPeaked
   id: RMCHeadCapTSEPAPeakedGoldSilver
-  description: 一顶深色大檐帽，饰有尼罗伊德星区治安管理局威严的银金色樱花形徽章。帝国与荣耀，为职责所系。职责无疆，正义遍诸世界。
+  description: "A dark peaked cap enscribed with the powerful silver & gold Sakura flower shaped emblem of the Neroid Sector Policing Authority. Empire and Honor, Bound by Duty. Duty Beyond Borders, Justice Across Worlds."
   suffix: Silver and Gold
   components:
   - type: Sprite

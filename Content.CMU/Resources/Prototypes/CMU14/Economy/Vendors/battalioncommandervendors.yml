@@ -3,16 +3,16 @@
 - type: entity
   parent: ColMarTechBase
   id: CMUBattalionCommanderVendor
-  name: Battalion Commander Vendor
+  name: 营长供应商
   description: >-
-    An automated dispenser rack stocked with dress blues, service uniforms and ceremonial attire for the Battalion Commander.
+    一个自动售货架，备有营长的礼服蓝制服、常服和礼仪服装。
 
-    Only use your current faction.
+    仅使用你当前的阵营。
   components:
   - type: AccessReader
     access:
-    - [ "AU14AccessGovforCommand" ]
-    - [ "AU14AccessOpforCommand" ]
+    - ["AU14AccessGovforCommand"]
+    - ["AU14AccessOpforCommand"]
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/dress.rsi
   - type: CMAutomatedVendor
@@ -24,7 +24,7 @@
     - AU14JobGOVFORPlatCoUPP
     - AU14JobGOVFORPlatCoWYPMC
     sections:
-    - name: Dress Blues
+    - name: 蓝色礼服
       takeAll: CMUBattalionCommanderDressBlues
       entries:
       - id: RMCMarineUniformDressGeneral
@@ -32,8 +32,8 @@
       - id: CMHeadDressBluesOfficer
       - id: CMHandsWhiteDress
       - id: RMCShoesLaceup
-    - name: Uniforms
-      choices: { CMUBattalionCommanderUniform: 1 }
+    - name: 制服
+      choices: {CMUBattalionCommanderUniform: 1}
       entries:
       - id: CMJumpsuitCOService
         recommended: true
@@ -43,16 +43,16 @@
       - id: RMCJumpsuitCOUniformGray
       - id: CMJumpsuitBO
       - id: CMJumpsuitOperations
-    - name: Jackets
-      choices: { CMUBattalionCommanderCoat: 1 }
+    - name: 夹克
+      choices: {CMUBattalionCommanderCoat: 1}
       entries:
       - id: CMCoatCOBomber
         recommended: true
       - id: RMCCoatService
       - id: RMCCoatAllWeather
       - id: CMCoatXOFormal
-    - name: Headgear
-      choices: { CMUBattalionCommanderHat: 1 }
+    - name: 头饰
+      choices: {CMUBattalionCommanderHat: 1}
       entries:
       - id: CMHeadCapCO
         recommended: true
@@ -64,22 +64,22 @@
       - id: CMHeadBeretCOWhite
       - id: CMHeadBeretCOLtCol
       - id: CMHeadBeretCOCol
-    - name: Footwear and Gloves
+    - name: 鞋类与手套
       takeAll: CMUBattalionCommanderFootwear
       entries:
       - id: CMShoesLaceupCommander
       - id: RMCHandsDeluxeMarine
-    - name: Accessories
+    - name: 配饰
       takeAll: CMUBattalionCommanderAccessories
       entries:
       - id: RMCSunglassesBig
-    - name: Ceremonial Weapon
-      choices: { CMUBattalionCommanderCeremonial: 1 }
+    - name: 礼仪武器
+      choices: {CMUBattalionCommanderCeremonial: 1}
       entries:
       - id: RMCScabbardCeremonialFilled
-        name: Commander's Ceremonial Sabre
+        name: 指挥官礼仪军刀
     # Other factions' commander apparel (from each faction's command vendor). Only take your own faction's.
-    - name: UPP Commander Apparel (only use your current faction)
+    - name: UPP指挥官服装（仅使用你当前阵营的）
       entries:
       - id: AU14JumpsuitOfficerUPP
       - id: AU14ServiceFatiguesUPP
@@ -91,7 +91,7 @@
       - id: RuMCUPPNavalInfantryCapUshankaCommander
       - id: CMHeadCapSPPPeaked
       - id: RMCHeadCapSPPPolKomWhite
-    - name: LACN Commander Apparel (only use your current faction)
+    - name: LACN 指挥官服装（仅限使用你当前的阵营）
       entries:
       - id: AU14LACNUniform
       - id: CMULACNServiceUniform
@@ -104,21 +104,21 @@
       - id: CMULACNOfficerCap
       - id: CMULACNOfficerHeadsetCap
       - id: CMULACNCommandingOfficerCap
-    - name: CMB CIU Commander Apparel (only use your current faction)
+    - name: CMB CIU 指挥官服装（仅限使用你当前的阵营）
       entries:
       - id: AU14UniversalBlackFatigues
       - id: AU14CMBUniform
       - id: AU14CMBMarshalWindbreaker
       - id: RMCBootsPMCFilled
-    - name: TWE Royal Marines Commander Apparel (only use your current faction)
+    - name: TWE 皇家海军陆战队指挥官服装（仅限使用你当前的阵营）
       entries:
       - id: AU14FatiguesServiceRMC
       - id: CMUFatiguesRMCTeamlead
       - id: RMCBootsRoyalFilled
       - id: AU14HeadCapOfficerRMC
       - id: AU14HeadBeretRMCOfficer
-        name: Officer Beret
-    - name: WY Commander Apparel (only use your current faction)
+        name: 军官贝雷帽
+    - name: WY 指挥官服装（仅限使用你当前的阵营）
       entries:
       - id: RMCJumpsuitVeteranPMCLeaderNoWebbing
       - id: RMCJumpsuitVeteranPMCDirector
@@ -132,8 +132,8 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMUBattalionCommanderBundleM59A
-  name: M59A rifle kit
-  description: Contains an M59A prototype rifle loaded with an AP magazine, a spare AP magazine, three extended magazines and an M42 scout sight (night vision).
+  name: M59A 步枪套件
+  description: 包含一把装有 AP 弹匣的 M59A 原型步枪、一个备用 AP 弹匣、三个加长弹匣和一个 M42 侦察瞄具（夜视）。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Rifles/m59a/desert.rsi
@@ -152,8 +152,8 @@
 - type: entity
   parent: CMUBattalionCommanderBundleM59A
   id: CMUBattalionCommanderBundleM59AVisor
-  name: M59A rifle kit with visor
-  description: Contains an M59A prototype rifle loaded with an AP magazine, a spare AP magazine, three extended magazines, an M42 scout sight (night vision) and the Brand New M3A4 Multi Visor - Prototype (clips onto a helmet).
+  name: 带面罩的 M59A 步枪套件
+  description: 包含一把装有 AP 弹匣的 M59A 原型步枪、一个备用 AP 弹匣、三个加长弹匣、一个 M42 侦察瞄具（夜视）以及全新 M3A4 多用途面罩 - 原型（可夹装在头盔上）。
   components:
   - type: CMVendorBundle
     bundle:
@@ -168,8 +168,8 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMUBattalionCommanderBundleM56C
-  name: M56C kit
-  description: Contains an M56C 'cavalier' smart gun, its combat harness and ten drum magazines. Teaches you how to use the smart gun.
+  name: M56C 套件
+  description: 包含一把 M56C“骑士”智能枪、其战斗背带和十个弹鼓。教你如何使用智能枪。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/SmartGuns/CO.rsi
@@ -193,8 +193,8 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMUBattalionCommanderBundleCombatSpec
-  name: combat grenade set
-  description: Contains two R2175/A HEDP grenade packets and two R2175/B HIDP incendiary grenade packets.
+  name: 战斗手榴弹套装
+  description: 包含两包 R2175/A HEDP 手榴弹和两包 R2175/B HIDP 燃烧手榴弹。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/SmartGuns/CO.rsi
@@ -216,8 +216,8 @@
   components:
   - type: AccessReader
     access:
-    - [ "AU14AccessGovforCommand" ]
-    - [ "AU14AccessOpforCommand" ]
+    - ["AU14AccessGovforCommand"]
+    - ["AU14AccessOpforCommand"]
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/guns.rsi
   # Picking the smart gun kit teaches the skill needed to fire it.
@@ -234,57 +234,57 @@
     - AU14JobGOVFORPlatCoUPP
     - AU14JobGOVFORPlatCoWYPMC
     sections:
-    - name: Armor
-      choices: { CMUBattalionCommanderArmor: 1 }
+    - name: 护甲
+      choices: {CMUBattalionCommanderArmor: 1}
       entries:
       - id: RMCArmorM3SO
       - id: RMCArmorVestCommandingOfficer
       - id: RMCArmorVestSeniorOfficer
       - id: RMCArmorM3CO
-    - name: Primary Weapon
-      choices: { CMUBattalionCommanderPrimary: 1 }
+    - name: 主武器
+      choices: {CMUBattalionCommanderPrimary: 1}
       entries:
       - id: CMUBattalionCommanderBundleM59A
         recommended: true
       - id: CMUBattalionCommanderBundleM56C
-    - name: Secondary Weapon
-      choices: { CMUBattalionCommanderSidearm: 1 }
+    - name: 副武器
+      choices: {CMUBattalionCommanderSidearm: 1}
       entries:
       - id: RMCMatebaBeltFilled
-        name: Mateba revolver
+        name: Mateba 左轮手枪
         recommended: true
       - id: RMCMK80BeltFilled
-        name: MK80 pistol
+        name: MK80 手枪
       - id: RMCM1984BeltFilled
-        name: M1984 service pistol
+        name: M1984 制式手枪
       - id: RMCM77BeltFilled
-        name: M77 pistol
+        name: M77 手枪
       - id: RMCM44BeltFilled
-        name: M44 revolver
-    - name: Additional Ammunition
+        name: M44 左轮手枪
+    - name: 额外弹药
       takeAll: CMUBattalionCommanderAmmo
       entries:
       - id: RMCSpeedLoaderMatebaHighImpact
-        name: Mateba high impact speedloader (x4)
+        name: Mateba 高冲击快速装弹器（x4）
         spawn: 4
       - id: CMMagazineRifleM54CMK1
-        name: M41A MK1 magazine (x10)
+        name: M41A MK1 弹匣（x10）
         spawn: 10
-    - name: Belt
-      choices: { CMUBattalionCommanderBelt: 1 }
+    - name: 腰带
+      choices: {CMUBattalionCommanderBelt: 1}
       entries:
       - id: RMCBeltUtilityGeneral
         recommended: true
       - id: CMBeltMarine
       - id: CMBeltUtilityCombat
       - id: CMBeltMedicBagFilled
-        name: M276 pattern lifesaver bag (Full)
+        name: M276 型救生包（满）
       - id: CMBeltMedicalFilled
-        name: M276 pattern medical storage rig (Full)
+        name: M276 型医疗储存挂具（满）
       - id: CMBeltSmartGunOperatorFilled
-        name: M280 pattern smart gun operator drum belt (Full)
-    - name: Pouches
-      choices: { CMUBattalionCommanderPouch: 2 }
+        name: M280 型智能枪操作员弹鼓腰带（满）
+    - name: 小袋
+      choices: {CMUBattalionCommanderPouch: 2}
       entries:
       - id: RMCPouchMagazineLarge
         recommended: true
@@ -293,16 +293,16 @@
         recommended: true
       - id: RMCPouchPistol
       - id: RMCPouchFirstAidPills
-        name: first-aid pouch (pills)
+        name: 急救袋（药丸）
       - id: RMCPouchMedkit
       - id: RMCPouchAutoinjectorFill
       - id: RMCPouchToolsFill
       - id: RMCPouchGeneralLargeFilledSmartGunDrums
-        name: large general pouch (smart gun drums)
+        name: 大型通用袋（智能枪弹鼓）
       - id: AU14PouchIFAKFill
-        name: IFAK pouch
-    - name: Webbing
-      choices: { CMUBattalionCommanderWebbing: 1 }
+        name: IFAK 急救包
+    - name: 织带
+      choices: {CMUBattalionCommanderWebbing: 1}
       entries:
       - id: CMWebbing
         recommended: true
@@ -310,83 +310,83 @@
       - id: RMCWebbingGrenade
       - id: CMWebbingHolster
     # One specialization kit, reusing the corpsman and combat technician essentials bundles.
-    - name: Specialization
-      choices: { CMUBattalionCommanderSpecialization: 1 }
+    - name: 专精
+      choices: {CMUBattalionCommanderSpecialization: 1}
       entries:
       - id: AU14VendorBundleCorpsmanEssentials
-        name: Medical (Hospital Corpsman set)
+        name: 医疗（医院 Corpsman 套装）
       - id: AU14VendorBundleCombatTechnicianEssentials
-        name: Combat Technician (engineer set)
+        name: 战斗技术员（工程师套装）
       - id: CMUBattalionCommanderBundleCombatSpec
-        name: Combat (grenade packets)
+        name: 战斗（手榴弹包）
 
 # Distress Signal and Force on Force
 - type: entity
   parent: CMUBattalionCommanderCombatVendorBase
   id: CMUBattalionCommanderCombatVendorDistressFOF
-  name: Battalion Commander Combat Vendor (Distress / FOF)
-  description: An automated combat equipment rack stocked with armor and weapons for the Battalion Commander. Issued for Distress Signal and Force on Force operations.
+  name: 营长战斗补给商（求救信号 / 友军火力）
+  description: 一个自动化战斗装备架，为营长配备护甲和武器。用于求救信号和友军火力行动。
 
 # Insurgency
 - type: entity
   parent: CMUBattalionCommanderCombatVendorBase
   id: CMUBattalionCommanderCombatVendorInsurgency
-  name: Battalion Commander Combat Vendor (Insurgency)
-  description: An automated combat equipment rack stocked with armor and weapons for the Battalion Commander. Issued for Insurgency operations.
+  name: 营长战斗补给商（叛乱）
+  description: 为营长配备的自动化战斗装备架，存放有护甲和武器。配发用于平叛行动。
   components:
   - type: CMAutomatedVendor
     sections:
-    - name: Armor
-      choices: { CMUBattalionCommanderArmor: 1 }
+    - name: 护甲
+      choices: {CMUBattalionCommanderArmor: 1}
       entries:
       - id: RMCArmorM3SO
       - id: RMCArmorVestCommandingOfficer
       - id: RMCArmorVestSeniorOfficer
       - id: RMCArmorM3CO
-    - name: Primary Weapon
-      choices: { CMUBattalionCommanderPrimary: 1 }
+    - name: 主武器
+      choices: {CMUBattalionCommanderPrimary: 1}
       entries:
       - id: CMUBattalionCommanderBundleM59AVisor
         recommended: true
       - id: CMUBattalionCommanderBundleM56C
-    - name: Secondary Weapon
-      choices: { CMUBattalionCommanderSidearm: 1 }
+    - name: 副武器
+      choices: {CMUBattalionCommanderSidearm: 1}
       entries:
       - id: RMCMatebaBeltFilled
-        name: Mateba revolver
+        name: 马特巴左轮手枪
         recommended: true
       - id: RMCMK80BeltFilled
-        name: MK80 pistol
+        name: MK80手枪
       - id: RMCM1984BeltFilled
-        name: M1984 service pistol
+        name: M1984制式手枪
       - id: RMCM77BeltFilled
-        name: M77 pistol
+        name: M77手枪
       - id: RMCM44BeltFilled
-        name: M44 revolver
-    - name: Additional Ammunition
+        name: M44左轮手枪
+    - name: 额外弹药
       takeAll: CMUBattalionCommanderAmmo
       entries:
       - id: RMCSpeedLoaderMatebaHighImpact
-        name: Mateba high impact speedloader (x4)
+        name: Mateba 高冲击快速装弹器（x4）
         spawn: 4
       - id: CMMagazineRifleM54CMK1
-        name: M41A MK1 magazine (x10)
+        name: M41A MK1 弹匣（x10）
         spawn: 10
-    - name: Belt
-      choices: { CMUBattalionCommanderBelt: 1 }
+    - name: 腰带
+      choices: {CMUBattalionCommanderBelt: 1}
       entries:
       - id: RMCBeltUtilityGeneral
         recommended: true
       - id: CMBeltMarine
       - id: CMBeltUtilityCombat
       - id: CMBeltMedicBagFilled
-        name: M276 pattern lifesaver bag (Full)
+        name: M276 型救生包（满）
       - id: CMBeltMedicalFilled
-        name: M276 pattern medical storage rig (Full)
+        name: M276 型医疗储存挂具（满）
       - id: CMBeltSmartGunOperatorFilled
-        name: M280 pattern smart gun operator drum belt (Full)
-    - name: Pouches
-      choices: { CMUBattalionCommanderPouch: 2 }
+        name: M280 型智能枪操作员弹鼓腰带（满）
+    - name: 小袋
+      choices: {CMUBattalionCommanderPouch: 2}
       entries:
       - id: RMCPouchMagazineLarge
         recommended: true
@@ -395,16 +395,16 @@
         recommended: true
       - id: RMCPouchPistol
       - id: RMCPouchFirstAidPills
-        name: first-aid pouch (pills)
+        name: 急救袋（药丸）
       - id: RMCPouchMedkit
       - id: RMCPouchAutoinjectorFill
       - id: RMCPouchToolsFill
       - id: RMCPouchGeneralLargeFilledSmartGunDrums
-        name: large general pouch (smart gun drums)
+        name: 大型通用袋（智能枪弹鼓）
       - id: AU14PouchIFAKFill
-        name: IFAK pouch
-    - name: Webbing
-      choices: { CMUBattalionCommanderWebbing: 1 }
+        name: IFAK 袋
+    - name: 织带
+      choices: {CMUBattalionCommanderWebbing: 1}
       entries:
       - id: CMWebbing
         recommended: true
@@ -412,71 +412,71 @@
       - id: RMCWebbingGrenade
       - id: CMWebbingHolster
     # One specialization kit, reusing the corpsman and combat technician essentials bundles.
-    - name: Specialization
-      choices: { CMUBattalionCommanderSpecialization: 1 }
+    - name: 专精
+      choices: {CMUBattalionCommanderSpecialization: 1}
       entries:
       - id: AU14VendorBundleCorpsmanEssentials
-        name: Medical (Hospital Corpsman set)
+        name: 医疗（医院医护兵套装）
       - id: AU14VendorBundleCombatTechnicianEssentials
-        name: Combat Technician (engineer set)
+        name: 战斗技术员（工程师套装）
       - id: CMUBattalionCommanderBundleCombatSpec
-        name: Combat (grenade packets)
+        name: 战斗（手榴弹包）
 
 # WY PMC ONLY
 
 - type: entity
   parent: CMUBattalionCommanderCombatVendorBase
   id: CMUWYPMCBattalionCommanderCombatVendor
-  name: Corporate Battalion Commander Combat Vendor
-  description: An automated combat equipment rack stocked with armor and weapons for the Battalion Commander.
+  name: 企业营长战斗供应商
+  description: 一个自动战斗装备架，为营长配备护甲和武器。
   components:
   - type: CMAutomatedVendor
     sections:
-    - name: Armor
-      choices: { CMUBattalionCommanderArmor: 1 }
+    - name: 护甲
+      choices: {CMUBattalionCommanderArmor: 1}
       entries:
       - id: CMU14KitWYPMCCOArmor
-    - name: Primary Weapon
-      choices: { CMUBattalionCommanderPrimary: 1 }
+    - name: 主武器
+      choices: {CMUBattalionCommanderPrimary: 1}
       entries:
       - id: CMUBattalionCommanderBundleM59AVisor
         recommended: true
-    - name: Secondary Weapon
-      choices: { CMUBattalionCommanderSidearm: 1 }
+    - name: 副武器
+      choices: {CMUBattalionCommanderSidearm: 1}
       entries:
       - id: RMCMatebaBeltLuxuriousFilled
-        name: Mateba revolver
+        name: 马特巴左轮手枪
         recommended: true
       - id: RMCMK80BeltFilled
-        name: MK80 pistol
+        name: MK80手枪
       - id: RMCM1984BeltFilled
-        name: M1984 service pistol
+        name: M1984制式手枪
       - id: RMCM77BeltFilled
-        name: M77 pistol
+        name: M77手枪
       - id: RMCM44BeltFilled
-        name: M44 revolver
-    - name: Additional Ammunition
+        name: M44左轮手枪
+    - name: 额外弹药
       takeAll: CMUBattalionCommanderAmmo
       entries:
       - id: RMCSpeedLoaderMatebaHighImpact
-        name: Mateba high impact speedloader (x4)
+        name: 马特巴高冲击快速装弹器（x4）
         spawn: 4
       - id: CMMagazineRifleM54CMK1
-        name: M41A MK1 magazine (x10)
+        name: M41A MK1弹匣（x10）
         spawn: 10
-    - name: Belt
-      choices: { CMUBattalionCommanderBelt: 1 }
+    - name: 腰带
+      choices: {CMUBattalionCommanderBelt: 1}
       entries:
       - id: RMCBeltUtilityGeneral
         recommended: true
       - id: RMCBeltPMC
       - id: CMBeltUtilityCombat
       - id: AU14BeltMedicBagSupportSynthBlack
-        name: M276 pattern lifesaver bag (Full)
+        name: M276型救生包（满）
       - id: RMCBeltMedicalDefibAnalyzerFilled
-        name: M276 pattern medical storage rig (Full)
-    - name: Pouches
-      choices: { CMUBattalionCommanderPouch: 2 }
+        name: M276 医疗储存挂具（全套）
+    - name: 小包
+      choices: {CMUBattalionCommanderPouch: 2}
       entries:
       - id: RMCPouchMagazineLargePMC
         recommended: true
@@ -485,14 +485,14 @@
         recommended: true
       - id: RMCPouchPistol
       - id: RMCPouchFirstAidPills
-        name: first-aid pouch (pills)
+        name: 急救小包（药丸）
       - id: RMCPouchMedkitPMC
       - id: RMCPouchAutoinjectorFill
       - id: RMCPouchToolsFill
       - id: AU14PouchIFAKFill
-        name: IFAK pouch
-    - name: Webbing
-      choices: { CMUBattalionCommanderWebbing: 1 }
+        name: IFAK 小包
+    - name: 织带
+      choices: {CMUBattalionCommanderWebbing: 1}
       entries:
       - id: CMWebbing
         recommended: true
@@ -500,12 +500,12 @@
       - id: RMCWebbingGrenade
       - id: RMCWebbingHolsterBlack
     # One specialization kit, reusing the corpsman and combat technician essentials bundles.
-    - name: Specialization
-      choices: { CMUBattalionCommanderSpecialization: 1 }
+    - name: 专精
+      choices: {CMUBattalionCommanderSpecialization: 1}
       entries:
       - id: AU14VendorBundleCorpsmanEssentials
-        name: Medical (Hospital Corpsman set)
+        name: 医疗（医院医护兵套装）
       - id: AU14VendorBundleCombatTechnicianEssentials
-        name: Combat Technician (engineer set)
+        name: 战斗技术员（工程师套装）
       - id: CMUBattalionCommanderBundleCombatSpec
-        name: Combat (grenade packets)
+        name: 战斗（手榴弹包）

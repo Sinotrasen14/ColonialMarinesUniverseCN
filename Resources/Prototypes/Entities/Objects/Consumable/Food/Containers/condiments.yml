@@ -26,9 +26,9 @@
 - type: entity
   parent: BaseFoodCondiment
   id: BaseFoodCondimentPacket
-  name: 调料包 | condiment packet
+  name: "condiment packet"
   abstract: true
-  description: 一小包塑料包装的调料，用来撒在食物上。 | A small plastic pack with condiments to put on your food.
+  description: "A small plastic pack with condiments to put on your food."
   components:
   - type: Item
     size: Tiny
@@ -87,8 +87,8 @@
 - type: entity
   parent: BaseFoodCondimentPacket
   id: FoodCondimentPacketAstrotame
-  name: 阿斯巴甜 | Astrotame
-  description: 千糖之甜，零卡之轻。 | The sweetness of a thousand sugars but none of the calories.
+  name: "Astrotame"
+  description: "The sweetness of a thousand sugars but none of the calories."
   components:
   - type: Solution
     solution:
@@ -113,8 +113,8 @@
 - type: entity
   parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketBbq
-  name: 烧烤酱 | BBQ sauce
-  description: 不包含湿巾。 | Hand wipes not included.
+  name: "BBQ sauce"
+  description: "Hand wipes not included."
   components:
   - type: Solution
     solution:
@@ -131,8 +131,8 @@
 - type: entity
   parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketCornoil
-  name: 玉米油 | corn oil
-  description: 玉米油。一种用于烹饪的美味油。由玉米制成。 | Corn oil. A delicious oil used in cooking. Made from corn.
+  name: "corn oil"
+  description: "Corn oil. A delicious oil used in cooking. Made from corn."
   components:
   - type: Solution
     solution:
@@ -149,8 +149,8 @@
 - type: entity
   parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketColdsauce
-  name: 冷酱 | coldsauce
-  description: 冷酱。入口时让舌头麻木。 | Coldsauce. Leaves the tongue numb in its passage.
+  name: "coldsauce"
+  description: "Coldsauce. Leaves the tongue numb in its passage."
   components:
   - type: Solution
     solution:
@@ -167,8 +167,8 @@
 - type: entity
   parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketHorseradish
-  name: 辣根酱 | horseradish sauce
-  description: 一包气味刺鼻的辣根酱。 | A packet of smelly horseradish sauce.
+  name: "horseradish sauce"
+  description: "A packet of smelly horseradish sauce."
   components:
   - type: Solution
     solution:
@@ -185,8 +185,8 @@
 - type: entity
   parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketHotsauce
-  name: 辣椒酱 | hotsauce
-  description: 你现在几乎能“尝到”胃溃疡的滋味了！ | You can almost TASTE the stomach ulcers now!
+  name: "hotsauce"
+  description: "You can almost TASTE the stomach ulcers now!"
   components:
   - type: Solution
     solution:
@@ -203,8 +203,8 @@
 - type: entity
   parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketKetchup
-  name: 番茄酱 | ketchup
-  description: 你已经感觉更像美国人了。 | You feel more American already.
+  name: "ketchup"
+  description: "You feel more American already."
   components:
   - type: Solution
     solution:
@@ -222,8 +222,8 @@
 - type: entity
   parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketMustard
-  name: 芥末 | mustard
-  description: 一种由芥菜籽磨碎制成的调味品。 | A condiment made from the ground-up seeds of the Mustard plant.
+  name: "mustard"
+  description: "A condiment made from the ground-up seeds of the Mustard plant."
   components:
   - type: Solution
     solution:
@@ -240,8 +240,8 @@
 - type: entity
   parent: BaseFoodCondimentPacket
   id: FoodCondimentPacketPepper
-  name: 黑胡椒 | black pepper
-  description: 常用于给食物调味或让人打喷嚏。 | Often used to flavor food or make people sneeze.
+  name: "black pepper"
+  description: "Often used to flavor food or make people sneeze."
   components:
   - type: Solution
     solution:
@@ -258,8 +258,8 @@
 - type: entity
   parent: BaseFoodCondimentPacket
   id: FoodCondimentPacketSalt
-  name: 盐 | salt
-  description: 盐。大概来自太空海洋。 | Salt. From space oceans, presumably.
+  name: "salt"
+  description: "Salt. From space oceans, presumably."
   components:
   - type: Solution
     solution:
@@ -285,8 +285,8 @@
 - type: entity
   parent: BaseFoodCondimentPacketDrink
   id: FoodCondimentPacketSoy
-  name: 酱油 | soy sauce
-  description: 一种以酱油为基础的咸味调味品。 | A salty soy-based flavoring.
+  name: "soy sauce"
+  description: "A salty soy-based flavoring."
   components:
   - type: Solution
     solution:
@@ -303,8 +303,8 @@
 - type: entity
   parent: BaseFoodCondimentPacket
   id: FoodCondimentPacketSugar
-  name: 糖 | sugar
-  description: 美味的太空糖！ | Tasty spacey sugar!
+  name: "sugar"
+  description: "Tasty spacey sugar!"
   components:
   - type: Solution
     solution:
@@ -324,8 +324,8 @@
   parent: BaseFoodCondiment
   id: BaseFoodCondimentBottle
   abstract: true
-  name: 调料瓶 | condiment bottle
-  description: 用来存放调料的细长玻璃瓶。 | A thin glass bottle used to store condiments.
+  name: "condiment bottle"
+  description: "A thin glass bottle used to store condiments."
   components:
   - type: Edible
     edible: Drink
@@ -366,8 +366,8 @@
 - type: entity
   parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleColdsauce
-  name: 感冒酱瓶 | coldsauce bottle
-  description: 让舌头在滑过时变得麻木。 | Leaves the tongue numb in its passage.
+  name: "coldsauce bottle"
+  description: "Leaves the tongue numb in its passage."
   components:
   - type: Solution
     solution:
@@ -391,8 +391,8 @@
 - type: entity
   parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleEnzyme
-  name: 通用酶 | universal enzyme
-  description: 用于烹饪各种菜肴。 | Used in cooking various dishes.
+  name: "universal enzyme"
+  description: "Used in cooking various dishes."
   components:
   - type: Solution
     solution:
@@ -416,8 +416,8 @@
 - type: entity
   parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleVinegar
-  name: 醋瓶 | vinegar bottle
-  description: 用于烹饪以提升风味。 | Used in cooking to enhance flavor.
+  name: "vinegar bottle"
+  description: "Used in cooking to enhance flavor."
   components:
   - type: Solution
     solution:
@@ -438,8 +438,8 @@
 - type: entity
   parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleHotsauce
-  name: 辣椒酱瓶 | hotsauce bottle
-  description: 你现在几乎都能“尝到”胃溃疡的味道了！ | You can almost TASTE the stomach ulcers now!
+  name: "hotsauce bottle"
+  description: "You can almost TASTE the stomach ulcers now!"
   components:
   - type: Solution
     solution:
@@ -463,8 +463,8 @@
 - type: entity
   parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleKetchup
-  name: 番茄酱瓶 | ketchup bottle
-  description: 你已经感觉更像美国人了。 | You feel more American already.
+  name: "ketchup bottle"
+  description: "You feel more American already."
   components:
   - type: Solution
     solution:
@@ -488,8 +488,8 @@
 - type: entity
   parent: BaseFoodCondimentBottle
   id: FoodCondimentBottleBBQ
-  name: 烧烤酱瓶 | BBQ sauce bottle
-  description: 不包括湿巾。 | Hand wipes not included.
+  name: "BBQ sauce bottle"
+  description: "Hand wipes not included."
   components:
   - type: Solution
     solution:
@@ -517,8 +517,8 @@
   parent: [SolutionVeryTiny, BaseFoodCondiment] # TODO: This should not inherit TrashOnSolutionEmpty, SpaceGarbage and the price of 0
   id: BaseFoodShaker
   abstract: true
-  name: 空调料瓶
-  description: 用于储存和分发香料的摇瓶。
+  name: "empty shaker"
+  description: "A shaker used to store and dispense spices."
   components:
   - type: Item
     size: Tiny
@@ -556,8 +556,8 @@
 - type: entity
   parent: BaseFoodShaker
   id: FoodShakerSalt
-  name: 盐瓶 | salt shaker
-  description: 盐。大概来自太空海洋。 | Salt. From space oceans, presumably.
+  name: "salt shaker"
+  description: "Salt. From space oceans, presumably."
   components:
   - type: Solution
     solution:
@@ -575,8 +575,8 @@
 - type: entity
   parent: BaseFoodShaker
   id: FoodShakerPepper
-  name: 胡椒瓶 | pepper shaker
-  description: 常用于给食物调味或让人打喷嚏。 | Often used to flavor food or make people sneeze.
+  name: "pepper shaker"
+  description: "Often used to flavor food or make people sneeze."
   components:
   - type: Solution
     solution:

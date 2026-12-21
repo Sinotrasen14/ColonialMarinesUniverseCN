@@ -2,8 +2,8 @@
 - type: entity
   parent: CMPlatform
   id: RMCPlatformShivaRock
-  name: 冰岩边缘
-  description: 一大块荒凉的岩石和冰。看起来你可以费点劲爬上去。
+  name: "ice rock edge"
+  description: "A solid chunk of desolate rocks and ice. Looks like you could climb it with some difficulty."
   components:
   - type: Sprite
     state: strata_platform
@@ -14,8 +14,8 @@
 - type: entity
   parent: CMPlatformBroken
   id: RMCPlatformShivaRockBroken
-  name: 被摧毁的冰岩边缘
-  description: 一大块坚实的荒岩与冰。看起来你得费点劲才能爬上去。它已被摧毁。
+  name: "destroyed ice rock edge"
+  description: "A solid chunk of desolate rocks and ice. Looks like you could climb it with some difficulty. It has been destroyed."
   components:
   # CMU14: fallback for wreckage placed directly on a map.
   - type: RMCRepairableReplace
@@ -29,8 +29,8 @@
 - type: entity
   parent: RMCPlatformCornerSmall
   id: RMCPlatformShivaRockCornerSmall
-  name: 冰岩角
-  description: 一块由荒凉岩石和冰组成的坚固块状物。
+  name: "ice rock corner"
+  description: "A solid chunk of desolate rocks and ice."
   components:
   - type: Sprite
     state: strata_platform_deco

@@ -15,5 +15,5 @@ cmu-ghost-call-deny-dead = 死亡玩家还不够：已有 {$dead} 人，需要 {
 cmu-ghost-call-deny-time = 回合时间太早：请在 {$minutes} 分钟后重试。
 cmu-ghost-call-deny-none = 本回合目前没有可用的随机增援。
 cmu-ghost-call-sent = {$party} 正在途中。
-cmu-force-interest-complete-help = Admin: deploy this force now with its current interest, skipping the wait.
-  You may call in a small group of random arrivals.
+cmu-force-interest-complete-help = 管理员：立即按当前意向部署此部队，跳过等待。
+  你可以呼叫一小队随机抵达的增援。

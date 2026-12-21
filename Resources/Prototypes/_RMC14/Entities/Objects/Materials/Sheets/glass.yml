@@ -72,8 +72,8 @@
 - type: entity
   parent: CMSheetGlassBase
   id: CMSheetGlass
-  name: 玻璃
-  description: 玻璃是一种非晶态固体，由硅酸盐构成，而硅酸盐是沙子的主要成分。它因透明而受到重视，尽管它不太耐损坏。
+  name: "glass"
+  description: "Glass is a non-crystalline solid, made out of silicate, the primary constituent of sand. It is valued for its transparency, albeit it is not too resistant to damage."
   suffix: Filled
   components:
   - type: RMCConstructionItem
@@ -170,8 +170,8 @@
 - type: entity
   parent: CMSheetGlassBase
   id: CMSheetGlassReinforced
-  name: 强化玻璃
-  description: 一块强化玻璃。
+  name: "reinforced glass"
+  description: "A sheet of reinforced glass."
   suffix: Filled
   components:
   - type: RMCConstructionItem
@@ -269,8 +269,8 @@
 - type: entity
   parent: CMSheetGlassBase
   id: CMSheetGlassPhoron
-  name: 福龙玻璃phoron glass
-  description: 福龙玻璃是一种由硅酸盐-福龙合金转化而成的非晶态固体。它像玻璃一样透明，即使明显染有粉色，也非常耐损伤和耐热。
+  name: "phoron glass"
+  description: "Phoron glass is a silicate-phoron alloy turned into a non-crystalline solid. It is transparent just like glass, even if visibly tainted pink, and very resistant to damage and heat."
   suffix: Filled
   components:
   - type: Material
@@ -354,8 +354,8 @@
 - type: entity
   parent: CMSheetGlassBase
   id: CMSheetGlassPhoronReinforced
-  name: 强化福龙玻璃PhoronGlass
-  description: 一块强化福龙玻璃
+  name: "reinforced phoron glass"
+  description: "A sheet of reinforced phoron glass."
   suffix: Filled
   components:
   - type: Material

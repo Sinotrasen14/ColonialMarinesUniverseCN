@@ -1,4 +1,4 @@
 chat-radio-cmu-wendigo-pack = PACK
 
-cmu-wendigo-pack-death-announce = The pack feels {$wendigo} fall silent in {$location}.
-cmu-wendigo-pack-unknown-location = Unknown
+cmu-wendigo-pack-death-announce = 狼群感到 {$wendigo} 在 {$location} 沉寂下来。
+cmu-wendigo-pack-unknown-location = 未知

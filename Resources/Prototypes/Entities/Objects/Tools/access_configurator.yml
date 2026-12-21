@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: AccessConfigurator
-  name: 访问配置器 | access configurator
-  description: 用于修改气闸和其他可锁定设备的访问权限等级要求。 | Used to modify the access level requirements for airlocks and other lockable devices.
+  name: "access configurator"
+  description: "Used to modify the access level requirements for airlocks and other lockable devices."
   components:
   - type: EmitSoundOnLand
     sound:
@@ -79,9 +79,9 @@
 - type: entity
   parent: AccessConfigurator
   id: AccessConfiguratorUniversal
-  name: 通用访问配置器 | universal access configurator
+  name: "universal access configurator"
   suffix: Admin
-  description: 仅由神秘的管理员使用的改装访问配置器。 | A modified access configurator used only by the mythical Administrator.
+  description: "A modified access configurator used only by the mythical Administrator."
   components:
   - type: Sprite
     sprite: Objects/Tools/universal_access_configurator.rsi
@@ -146,8 +146,8 @@
 - type: entity
   parent: AccessConfigurator
   id: AccessConfiguratorXenoborg
-  name: 异星生化机械体访问配置器 | xenoborg access configurator
-  description: 异星生化机械体使用的改装访问配置器。 | A modified access configurator used by the xenoborgs.
+  name: "xenoborg access configurator"
+  description: "A modified access configurator used by the xenoborgs."
   components:
   - type: Sprite
     sprite: Objects/Tools/access_configurator.rsi

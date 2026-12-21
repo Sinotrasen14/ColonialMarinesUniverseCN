@@ -3,8 +3,8 @@
 - type: entity
   parent: CMUMRESpreadBase
   id: CMUMRESpreadCheese
-  name: "spread packet (cheese)"
-  description: "A creamy and cheesy spread, made out of a processed cheese, combines well with tortillas and other snacks."
+  name: "涂抹酱包（奶酪）"
+  description: "一种由再制奶酪制成的细腻浓郁涂抹酱，与玉米饼和其他零食搭配良好。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_uscm.rsi
@@ -26,8 +26,8 @@
 - type: entity
   parent: CMUMRESpreadBase
   id: CMUMRESpreadJalapeno
-  name: "spread packet (jalapeno cheese)"
-  description: "A creamy and cheesy spread, made out of a processed cheese, combines well with tortillas and other snacks, this one has a spicy jalapeno flavor."
+  name: "涂抹酱包（墨西哥辣椒奶酪）"
+  description: "一种由再制奶酪制成的细腻浓郁涂抹酱，与玉米饼和其他零食搭配良好，这款带有辛辣的墨西哥辣椒风味。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_uscm.rsi
@@ -49,8 +49,8 @@
 - type: entity
   parent: CMUMRESpreadBase
   id: CMUMRESpreadPeanutButter
-  name: "spread packet (peanut butter)"
-  description: "A creamy and nutty spread, made out of a processed peanuts, combines well with tortillas and other snacks."
+  name: "涂抹酱包（花生酱）"
+  description: "一种由再制花生制成的细腻坚果涂抹酱，与玉米饼和其他零食搭配良好。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_uscm.rsi
@@ -72,8 +72,8 @@
 - type: entity
   parent: CMUMRETubeBase
   id: CMUMRETubeStrawberry
-  name: "ORP spread tube (strawberry)"
-  description: "Contains strawberry food spread, good to combine with a sandwich."
+  name: "ORP 涂抹酱管（草莓）"
+  description: "内含草莓食品涂抹酱，适合搭配三明治食用。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_twe.rsi
@@ -94,8 +94,8 @@
 - type: entity
   parent: CMUMRETubeBase
   id: CMUMRETubeVegemite
-  name: "ORP spread tube (vegemite)"
-  description: "Contains a very salty food spread, good to combine with a sandwich, however, not everyone is fond of the taste and looks of it."
+  name: "ORP 涂抹酱管（维吉麦）"
+  description: "内含一种非常咸的食品涂抹酱，适合搭配三明治食用，不过并非所有人都喜欢它的味道和外观。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_twe.rsi
@@ -114,8 +114,8 @@
 - type: entity
   parent: CMUMRETubeBase
   id: CMUMRETubeBlackberry
-  name: "ORP spread tube (blackberry)"
-  description: "Contains blackberry food spread, good to combine with a sandwich."
+  name: "ORP 涂抹酱管（黑莓）"
+  description: "含有黑莓食品涂抹酱，适合搭配三明治食用。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_twe.rsi
@@ -136,8 +136,8 @@
 - type: entity
   parent: RMCMREInstantPowderBase
   id: CMUMREBeverageGrape
-  name: "electrolyte beverage powder packet (grape)"
-  description: "A packet of an electrolyte beverage, to be mixed with water, makes a ready-in-a-field drink. Has a grape flavor."
+  name: "电解质饮料粉包（葡萄）"
+  description: "一包电解质饮料，与水混合后可制成即饮的野外饮品。具有葡萄风味。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_uscm.rsi
@@ -152,8 +152,8 @@
 - type: entity
   parent: RMCMREInstantPowderBase
   id: CMUMREBeverageOrange
-  name: "electrolyte beverage powder packet (orange)"
-  description: "A packet of an electrolyte beverage, to be mixed with water, makes a ready-in-a-field drink. Has a citrusy orange flavor."
+  name: "电解质饮料粉包（橙子）"
+  description: "一包电解质饮料，与水混合后可制成即饮的野外饮品。具有柑橘橙子风味。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_uscm.rsi
@@ -168,8 +168,8 @@
 - type: entity
   parent: RMCMREInstantPowderBase
   id: CMUMREBeverageLemonlime
-  name: "electrolyte beverage powder packet (lemon-lime)"
-  description: "A packet of an electrolyte beverage, to be mixed with water, makes a ready-in-a-field drink. Has a citrusy lemon-lime flavor."
+  name: "电解质饮料粉包（柠檬-青柠）"
+  description: "一包电解质饮料，与水混合后可制成即饮的野外饮品。具有柑橘柠檬-青柠风味。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_uscm.rsi
@@ -184,8 +184,8 @@
 - type: entity
   parent: RMCMREInstantPowderBase
   id: CMUMREBeverageChocolate
-  name: "protein drink beverage powder packet (milk chocolate)"
-  description: "A packet of a protein drink, to be mixed with water, makes a ready-in-a-field drink. Has a chocolate flavor."
+  name: "蛋白质饮品粉包（牛奶巧克力）"
+  description: "一包蛋白质饮品，与水混合后可制成即饮的野外饮品。具有巧克力风味。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_uscm.rsi
@@ -200,8 +200,8 @@
 - type: entity
   parent: RMCMREInstantPowderBase
   id: CMUMREBeverageChocolateHazelnut
-  name: "protein drink beverage powder packet (chocolate hazelnut)"
-  description: "A packet of a protein drink, to be mixed with water, makes a ready-in-a-field drink. Has a chocolate hazelnut flavor."
+  name: "蛋白饮料冲剂包（巧克力榛子味）"
+  description: "一包蛋白饮料，与水混合后可制成即饮饮品。巧克力榛子味。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Consumable/MRE/mre_uscm.rsi

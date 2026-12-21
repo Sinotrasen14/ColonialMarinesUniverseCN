@@ -2,7 +2,7 @@
   id: RMCBaseBush
   suffix: RMCBaseBush
   abstract: true
-  name: 布什
+  name: "bush"
   components:
   - type: SpriteFade
   - type: Clickable
@@ -41,7 +41,7 @@
   id: RMCBaseGrass
   suffix: RMCBaseGrass
   abstract: true
-  name: 草
+  name: "grass"
   components:
   - type: ResinClearable # CMU14
   - type: Sprite
@@ -52,7 +52,7 @@
   id: RMCBaseFlowers
   suffix: RMCBaseFlowers
   abstract: true
-  name: 花朵
+  name: "flowers"
   components:
   - type: Sprite
     sprite: Decals/Flora/flora_flowers.rsi
@@ -62,7 +62,7 @@
   id: RMCBaseRock
   suffix: RMCBaseRock
   abstract: true
-  name: 岩石
+  name: "rocks"
   components:
   - type: Sprite
     sprite: Decals/Flora/flora_rocks.rsi
@@ -852,8 +852,8 @@
   parent: RMCBaseBush
   id: RMCAlienBush1
   suffix: RMCAlienBush1
-  name: 奇怪的树
-  description: 某种怪异的外星树。它渗出病态的黄色汁液。
+  name: "strange tree"
+  description: "Some kind of bizarre alien tree. It oozes with a sickly yellow sap."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Flora/flora_plantalien.rsi
@@ -867,8 +867,8 @@
   parent: RMCBaseBush
   id: RMCStump1
   suffix: RMCStump1
-  name: 树桩
-  description: 这里曾经有一棵树。
+  name: "tree stump"
+  description: "There used to be a tree here."
   components:
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_treessnow.rsi

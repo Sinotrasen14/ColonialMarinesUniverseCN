@@ -2,7 +2,7 @@
   abstract: true
   parent: [BaseItem, BaseMagicalContraband]
   id: BaseSpellbook
-  name: 魔法书 | spellbook
+  name: "spellbook"
   components:
   - type: Sprite
     sprite: Objects/Misc/books.rsi
@@ -24,9 +24,9 @@
 - type: entity
   parent: [BaseItem, StorePresetSpellbook, BaseMagicalContraband]
   id: WizardsGrimoire
-  name: 巫师的法术书 | wizard's grimoire
+  name: "wizard's grimoire"
   suffix: Wizard
-  description: 一本厚重的典籍，记载着复杂的奥术公式，用于准备法术和召唤超自然装备。数十年的研究才成就了这卷神秘秘密的合集；现在去用它们毁掉某人的一天吧。 | A heavy tome containing complicated arcane formulae for preparing magic spells and conjuring supernatural equipment. Decades of study went into researching this collection of mystical secrets; now go use them to ruin someone's day.
+  description: "A heavy tome containing complicated arcane formulae for preparing magic spells and conjuring supernatural equipment. Decades of study went into researching this collection of mystical secrets; now go use them to ruin someone's day."
   components:
   - type: Sprite
     sprite: Objects/Misc/books.rsi
@@ -64,7 +64,7 @@
   parent: WizardsGrimoire
   id: WizardsGrimoireDebug
   suffix: Wizard, DEBUG
-  description: 一本厚重的典籍，记载着用于准备法术和召唤超自然装备的复杂奥术公式。有人在封内写下了“仅供实验使用”。 | A heavy tome containing complicated arcane formulae for preparing magic spells and conjuring supernatural equipment. Someone wrote "FOR EXPERIMENTAL USE ONLY" on the inside cover.
+  description: "A heavy tome containing complicated arcane formulae for preparing magic spells and conjuring supernatural equipment. Someone wrote \"FOR EXPERIMENTAL USE ONLY\" on the inside cover."
   components:
   - type: Store
     ownerOnly: false   # For ease of debugging.
@@ -75,7 +75,7 @@
 - type: entity
   parent: BaseSpellbook
   id: SpawnSpellbook
-  name: 生成法术书 | spawn spellbook
+  name: "spawn spellbook"
   components:
   - type: Spellbook
     spellActions:
@@ -84,7 +84,7 @@
 - type: entity
   parent: BaseSpellbook
   id: ForceWallSpellbook
-  name: 力量之墙法术书 | force wall spellbook
+  name: "force wall spellbook"
   components:
   - type: Sprite
     sprite: Objects/Misc/books.rsi
@@ -107,7 +107,7 @@
 - type: entity
   parent: BaseSpellbook
   id: BlinkBook
-  name: 闪烁法术书 | blink spellbook
+  name: "blink spellbook"
   components:
   - type: Sprite
     sprite: Objects/Misc/books.rsi
@@ -128,7 +128,7 @@
 - type: entity
   parent: BaseSpellbook
   id: SmiteBook
-  name: 惩戒法术书 | smite spellbook
+  name: "smite spellbook"
   components:
   - type: Sprite
     sprite: Objects/Misc/books.rsi
@@ -151,7 +151,7 @@
 - type: entity
   parent: BaseSpellbook
   id: KnockSpellbook
-  name: 敲击法术书 | knock spellbook
+  name: "knock spellbook"
   components:
   - type: Sprite
     sprite: Objects/Misc/books.rsi
@@ -173,7 +173,7 @@
 - type: entity
   parent: BaseSpellbook
   id: FireballSpellbook
-  name: 火焰球法术书 | fireball spellbook
+  name: "fireball spellbook"
   components:
   - type: Sprite
     sprite: Objects/Misc/books.rsi
@@ -197,7 +197,7 @@
 - type: entity
   parent: BaseSpellbook
   id: ScrollRunes
-  name: 符文卷轴 | scroll of runes
+  name: "scroll of runes"
   components:
   - type: Item
     size: Normal

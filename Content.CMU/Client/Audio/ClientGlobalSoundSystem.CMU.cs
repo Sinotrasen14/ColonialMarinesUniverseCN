@@ -6,7 +6,7 @@ public sealed partial class ClientGlobalSoundSystem
 {
     private void OnCMUStopAdminSound(CMUStopAdminSoundEvent ev)
     {
-        foreach (var stream in _adminAudio)
+        foreach (var stream in _adminAudio.Keys)
         {
             _audio.Stop(stream);
         }

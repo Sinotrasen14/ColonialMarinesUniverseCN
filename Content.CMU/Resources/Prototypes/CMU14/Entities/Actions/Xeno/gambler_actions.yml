@@ -1,8 +1,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionXenoGamble
-  name: Just one more spin
-  description: I LOST IT ALL. ITS OVER
+  name: 再来一次
+  description: 我全输光了。结束了
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -18,8 +18,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionXenoGambleReel
-  name: Spinning...
-  description: Round and round it goes.
+  name: 旋转中……
+  description: 转啊转，转个不停。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -43,8 +43,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionXenoGambleRetrieve
-  name: Retrieve (180)
-  description: Pulls a xenonid to you if they are still, with a 0.6 second doafter. You can't pull very big xenonids unless they are downed.
+  name: 拉取（180）
+  description: 如果异形虫静止不动，就将其拉向你，需要0.6秒的施法时间。除非异形虫已倒地，否则你无法拉动体型很大的异形虫。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -67,8 +67,8 @@
   abstract: true
   parent: ActionXenoBase
   id: CMUActionXenoGambleMysteryBase
-  name: Mystery Ability
-  description: Who knows what this does?
+  name: 神秘能力
+  description: 谁知道这有什么用？
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -88,8 +88,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionXenoGambleFruitRain
-  name: Fruit Rain
-  description: Make it rain ripe resin fruit around you.
+  name: 水果雨
+  description: 让成熟的树脂果在你周围如雨般落下。
   components:
   - type: Action
     itemIconStyle: NoItem

@@ -1,0 +1,2 @@
+ent-ClothingBackpackSatchelSmuggler =
+    .suffix = { "Empty" }

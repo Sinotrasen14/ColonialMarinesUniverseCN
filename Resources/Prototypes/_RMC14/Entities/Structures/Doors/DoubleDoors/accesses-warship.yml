@@ -2,8 +2,8 @@
   parent: RMCDoubleDoorAlmayerGlass
   id: RMCDoubleDoorAlmayerGlassRequisitions
   suffix: Almayer, Glass, Locked, Req & Command
-  name: 军需处双开门
-  description: 一扇锁着的通往军需处的玻璃门。
+  name: "Requisitions Double Door"
+  description: "A glass door locked to Requisitions."
   components:
   - type: AccessReader
     access: [["RMCAccessCommand"], ["CMAccessRequisitions"]]
@@ -12,8 +12,8 @@
   parent: RMCDoubleDoorAlmayerGlass
   id: RMCDoubleDoorAlmayerGlassCommand
   suffix: Almayer, Glass, Locked, Command
-  name: 指挥中心双开门
-  description: 一扇仅限指挥中心开启的玻璃门。
+  name: "Command Double Door"
+  description: "A glass door locked to Command."
   components:
   - type: AccessReader
     access: [["RMCAccessCommand"]]
@@ -22,8 +22,8 @@
   parent: RMCDoubleDoorAlmayerGlass
   id: RMCDoubleDoorAlmayerGlassSEA
   suffix: Almayer, Glass, Locked, SEA & Command
-  name: 双开门
-  description: 一扇仅限高级士官顾问开启的玻璃门。
+  name: "Double Door"
+  description: "A glass door locked to Senior Enlisted Advisors."
   components:
   - type: AccessReader
     access: [["CMAccessSEA"], ["RMCAccessCommand"]]
@@ -32,8 +32,8 @@
   parent: RMCDoubleDoorAlmayerSolid
   id: RMCDoubleDoorAlmayerSolidRequisitions
   suffix: Almayer, Solid, Locked, Req & Command
-  name: 征用室双开门
-  description: 一扇锁着的征用室门。
+  name: "Requisitions Double Door"
+  description: "A door locked to Requisitions."
   components:
   - type: AccessReader
     access: [["RMCAccessCommand"], ["CMAccessRequisitions"]]
@@ -42,8 +42,8 @@
   parent: RMCDoubleDoorAlmayerSolid
   id: RMCDoubleDoorAlmayerSolidCommand
   suffix: Almayer, Solid, Locked, Command
-  name: 指挥室双开门
-  description: 一扇锁定到指挥室的门。
+  name: "Command Double Door"
+  description: "A door locked to Command."
   components:
   - type: AccessReader
     access: [["RMCAccessCommand"]]
@@ -52,8 +52,8 @@
   parent: RMCDoubleDoorAlmayerSolid
   id: RMCDoubleDoorAlmayerSolidSEA
   suffix: Almayer, Solid, Locked, SEA & Command
-  name: 双开门
-  description: 一扇对高级士兵顾问锁住的门。
+  name: "Double Door"
+  description: "A door locked to Senior Enlisted Advisors."
   components:
   - type: AccessReader
     access: [["CMAccessSEA"], ["RMCAccessCommand"]]
@@ -62,8 +62,8 @@
   parent: RMCDoubleDoorAlmayerGlass
   id: RMCDoubleDoorAlmayerGlassCO
   suffix: Almayer, Glass, Locked, CO
-  description: 一扇仅限指挥官开启的玻璃门。
-  name: 指挥官双开门
+  description: "A glass door locked to the Commanding Officer."
+  name: "Commanding Officers Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessCO"]]
@@ -72,8 +72,8 @@
   parent: RMCDoubleDoorAlmayerSolid
   id: RMCDoubleDoorAlmayerSolidCO
   suffix: Almayer, Glass, Locked, CO
-  description: 一扇仅限指挥官打开的门。
-  name: 指挥官双开门
+  description: "A door locked to the Commanding Officer."
+  name: "Commanding Officers Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessCO"]]
@@ -82,8 +82,8 @@
   parent: RMCDoubleDoorAlmayerGlass
   id: RMCDoubleDoorAlmayerGlassHC
   suffix: Almayer, Glass, Locked, CO
-  description: 一扇上锁的玻璃门，仅限高级指挥部开启。
-  name: 高级指挥部双开门
+  description: "A glass door locked to High Command."
+  name: "High Command Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessHighCommand"]]
@@ -92,8 +92,8 @@
   parent: RMCDoubleDoorAlmayerSolid
   id: RMCDoubleDoorAlmayerSolidHC
   suffix: Almayer, Glass, Locked, HighComm
-  description: 一扇仅限高级指挥部开启的门
-  name: 高级指挥部双开门
+  description: "A door locked to High Command"
+  name: "High Command Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessHighCommand"]]
@@ -102,8 +102,8 @@
   parent: RMCDoubleDoorAlmayerGlass
   id: RMCDoubleDoorAlmayerGlassSynth
   suffix: Almayer, Glass, Locked, Synth
-  description: 一扇只有合成人能打开的玻璃门。
-  name: 合成人双开门
+  description: "A glass door locked to Synths."
+  name: "Synthetics Double Door"
   components:
   - type: AccessReader
     access: [["RMCAccessSynth"]]
@@ -112,8 +112,8 @@
   parent: RMCDoubleDoorAlmayerSolid
   id: RMCDoubleDoorAlmayerSolidSynth
   suffix: Almayer, Glass, Locked, Synth
-  description: 一扇对合成人锁住的门。
-  name: 合成人双开门
+  description: "A door locked to the Synths."
+  name: "Synthetics Double Door"
   components:
   - type: AccessReader
     access: [["RMCAccessSynth"]]
@@ -124,8 +124,8 @@
   parent: RMCDoubleDoorCommandGlass
   id: RMCDoubleDoorCommandGlassCommand
   suffix: Almayer, Glass, Locked, Command
-  name: 指挥部双开门
-  description: 一扇仅限指挥部打开的玻璃门。
+  name: "Command Double Door"
+  description: "A glass door locked to Command."
   components:
   - type: AccessReader
     access: [["RMCAccessCommand"]]
@@ -134,7 +134,7 @@
   parent: RMCDoubleDoorCommandSolid
   id: RMCDoubleDoorCommandSolidCommand
   suffix: Almayer, Glass, Locked, Command
-  description: 一扇仅限指挥部开启的门
+  description: "A door locked to Command."
   components:
   - type: AccessReader
     access: [["RMCAccessCommand"]]
@@ -143,8 +143,8 @@
   parent: RMCDoubleDoorCommandGlass
   id: RMCDoubleDoorCommandGlassSeniorCommand
   suffix: Almayer, Glass, Locked, Senior Command
-  description: 一扇仅限高级指挥部开启的玻璃门。
-  name: 指挥部双开门
+  description: "A glass door locked to Senior Command."
+  name: "Command Double Door"
   components:
   - type: AccessReader
     access: [["RMCAccessSeniorCommand"]]
@@ -153,8 +153,8 @@
   parent: RMCDoubleDoorCommandSolid
   id: RMCDoubleDoorCommandSolidSeniorCommand
   suffix: Almayer, Glass, Locked, Senior Command
-  description: 一扇仅限高级指挥部开启的门。
-  name: 双开门
+  description: "A door locked to Senior Command."
+  name: "Double Door"
   components:
   - type: AccessReader
     access: [["RMCAccessSeniorCommand"]]
@@ -163,8 +163,8 @@
   parent: RMCDoubleDoorCommandGlass
   id: RMCDoubleDoorCommandGlassCO
   suffix: Almayer, Glass, Locked, CO
-  description: 一扇仅限指挥官打开的玻璃门。
-  name: 指挥官双开门
+  description: "A glass door locked to the Commanding Officer."
+  name: "Commanding Officers Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessCO"]]
@@ -173,8 +173,8 @@
   parent: RMCDoubleDoorCommandSolid
   id: RMCDoubleDoorCommandSolidCO
   suffix: Almayer, Glass, Locked, CO
-  description: 一扇锁定为指挥官专用的门。
-  name: 指挥官双开门
+  description: "A door locked to the Commanding Officer."
+  name: "Commanding Officers Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessCO"]]
@@ -185,8 +185,8 @@
   parent: RMCDoubleDoorEngineerGlass
   id: RMCDoubleDoorEngineerGlassEngineering
   suffix: Engineer, Glass, Locked, Engineering
-  description: 一扇仅限工程部打开的玻璃门。
-  name: 工程部双开门
+  description: "A glass door locked to Engineering."
+  name: "Engineering Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessEngineering"], ["RMCAccessCommand"]]
@@ -195,8 +195,8 @@
   parent: RMCDoubleDoorEngineerSolid
   id: RMCDoubleDoorEngineerSolidEngineering
   suffix: Engineer, Solid
-  description: 一扇仅限工程部解锁的门。
-  name: 工程部双开门
+  description: "A door locked to Engineering."
+  name: "Engineering Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessEngineering"], ["RMCAccessCommand"]]
@@ -205,8 +205,8 @@
   parent: RMCDoubleDoorEngineerGlass
   id: RMCDoubleDoorEngineerGlassSeniorCommand
   suffix: Engineer, Glass, Locked, Senior Command
-  description: 一扇锁住的玻璃门，仅限高级指挥部打开。
-  name: 高级指挥部双开门
+  description: "A glass door locked to Senior Command."
+  name: "Senior Command Double Door"
   components:
   - type: AccessReader
     access: [["RMCAccessSeniorCommand"]]
@@ -215,8 +215,8 @@
   parent: RMCDoubleDoorEngineerSolid
   id: RMCDoubleDoorEngineerSolidSeniorCommand
   suffix: Engineer, Solid, Senior Command
-  description: 一扇仅限高级指挥部打开的门
-  name: 高级指挥部双开门
+  description: "A door locked to Senior Command."
+  name: "Senior Command Double Door"
   components:
   - type: AccessReader
     access: [["RMCAccessSeniorCommand"]]
@@ -227,8 +227,8 @@
   parent: RMCDoubleDoorGenericGlass
   id: RMCDoubleDoorGenericGlassPress
   suffix: Generic, Glass, Locked, Press
-  description: 一扇锁定到Press的玻璃门。
-  name: Press双开门
+  description: "A glass door locked to Press."
+  name: "Press Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessPress"], ["RMCAccessCommand"]]
@@ -237,8 +237,8 @@
   parent: RMCDoubleDoorGenericSolid
   id: RMCDoubleDoorGenericSolidPress
   suffix: Generic, Solid, Locked, Press
-  description: 一扇对媒体锁住的门。
-  name: 媒体双开门
+  description: "A door locked to Press."
+  name: "Press Double Door"
   components:
   - type: AccessReader
     access: [["CMAccessPress"], ["RMCAccessCommand"]]

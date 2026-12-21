@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CLFWeaponsVendor
-  name: CLF Weapons Rack
-  description: An automated weapons rack, hooked up to a small armory of Colonial Liberation Front weaponry. The armory contains enough firepower to arm a small but capable insurgent army withstanding mightier foes and asymmetrical warfare.
+  name: "CLF Weapons Rack"
+  description: "An automated weapons rack, hooked up to a small armory of Colonial Liberation Front weaponry. The armory contains enough firepower to arm a small but capable insurgent army withstanding mightier foes and asymmetrical warfare."
   suffix: CLF
   components:
   - type: CMUVendGunsOnSafety
@@ -13,11 +13,11 @@
       map: [ "enum.VendingMachineVisualLayers.BaseUnshaded", "enum.VendingMachineVisualLayers.Base" ]
   - type: CMAutomatedVendor
     sections:
-    - name: Rail Attachments
+    - name: 导轨配件
       entries:
       - id: CMUAttachmentNightVisionScope
         amount: 3
-    - name: Rifles
+    - name: 步枪
       entries:
       - id: AU14WeaponRifleM16A1
         amount: 2
@@ -31,7 +31,7 @@
         amount: 2
       - id: RMCWeaponRifleType71C
         amount: 1
-    - name: Shotguns
+    - name: 霰弹枪
       entries:
       - id: RMCWeaponShotgunHG3712
         amount: 1
@@ -39,7 +39,7 @@
         amount: 2
       - id: WeaponShotgunM357
         amount: 3
-    - name: Handguns
+    - name: 手枪
       entries:
       - id: CMWeaponPistolM1984Empty
         amount: 3
@@ -51,7 +51,7 @@
         amount: 6
       - id: RMCWeaponPistolD18
         amount: 7
-    - name: Special Weapons
+    - name: 特殊武器
       entries:
       - id: CMStunbaton
         amount: 3
@@ -59,7 +59,7 @@
         amount: 1
       - id: RMCWeaponMar50LMG
         amount: 1
-    - name: Rifle Ammunition
+    - name: 步枪弹药
       entries:
       - id: RMCMagazineRifleM16
         amount: 85
@@ -75,7 +75,7 @@
         amount: 5
       - id: RMCMagazineRifleType71
         amount: 9
-    - name: Shotgun Ammunition
+    - name: 霰弹枪弹药
       entries:
       - id: RMCBoxShotgunFlechette
         amount: 7
@@ -83,7 +83,7 @@
         amount: 6
       - id: RMCBoxShotgunSlugs
         amount: 6
-    - name: Handgun Ammunition
+    - name: 手枪弹药
       entries:
       - id: CMMagazinePistolM1984
         amount: 30
@@ -97,7 +97,7 @@
         amount: 2
       - id: RMCMagazinePistolD18
         amount: 35
-    - name: Explosives
+    - name: 爆炸物
       entries:
       - id: RMCGrenadeMolotov
         amount: 10
@@ -111,7 +111,7 @@
         amount: 2
       - id: RMCRocketHJRA12HE
         amount: 2
-    - name: Improvised Explosive Devices
+    - name: 简易爆炸装置
       entries:
       - id: AU14IEDGuide
         amount: 5
@@ -129,8 +129,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CLFEquipmentVendor
-  name: CLF Equipment Rack
-  description: An automated dispenser rack, hooked up to a small storage of standard Colonial Liberation Front equipment. Enough to satisfy your guerrilla insurgent needs.
+  name: "CLF Equipment Rack"
+  description: "An automated dispenser rack, hooked up to a small storage of standard Colonial Liberation Front equipment. Enough to satisfy your guerrilla insurgent needs."
   suffix: CLF
   components:
   - type: Sprite
@@ -140,11 +140,11 @@
       map: [ "enum.VendingMachineVisualLayers.BaseUnshaded", "enum.VendingMachineVisualLayers.Base" ]
   - type: CMAutomatedVendor
     sections:
-    - name: Identifiers
+    - name: 标识符
       entries:
       - id: RMCCLFArmband
         amount: 20
-    - name: Webbings
+    - name: 织带
       entries:
       - id: AU14WebbingMagazine
         amount: 6
@@ -154,19 +154,19 @@
         amount: 4
       - id: AU14WebbingDumpPouch
         amount: 1
-    - name: Helmets and Hats
+    - name: 头盔和帽子
       entries:
       - id: RMCHardhatWhite
         amount: 2
       - id: AU14HeadBeanieclava
         amount: 10
-    - name: External Wear
+    - name: 外穿装备
       entries:
       - id: RMCCoatMilitiaVest
         amount: 1
       - id: AU14ExternalWebbing
         amount: 8
-    - name: Backpack
+    - name: 背包
       entries:
       - id: CMBackpackMarine
         amount: 2
@@ -180,7 +180,7 @@
         amount: 1
       - id: RMCScabbardShotgun
         amount: 3
-    - name: Belts
+    - name: 腰带
       entries:
       - id: CMBeltMarine
         amount: 5
@@ -195,17 +195,17 @@
 #      - id: M276 Pattern M82F Holster Rig
 #        amount: 5
       - id: CMBeltKnifeFilled
-        name: M276 Knife Rig (Full)
+        name: M276 刀具挂具（满）
         amount: 1
       - id: RMCBeltUtilityGeneral
         amount: 3
-    - name: Pouches
+    - name: 小袋
       entries:
       - id: RMCPouchBayonet
-        name: Bayonet Sheath
+        name: 刺刀刀鞘
         amount: 12
       - id: RMCPouchFlareFilled
-        name: Flare Pouch (Full)
+        name: 信号弹袋（满）
         amount: 2
       - id: RMCPouchDocumentSmall
         amount: 1
@@ -231,7 +231,7 @@
         amount: 3
 #      - id: Sling Pouch
 #        amount: 1
-    - name: Mask
+    - name: 面具
       entries:
       - id: CMMaskCoif
         amount: 10
@@ -243,13 +243,13 @@
         amount: 10
       - id: RMCMaskTornScarfBlack
         amount: 10
-    - name: Food
+    - name: 食物
       entries:
       - id: RMCMRECLF
         amount: 24
       - id: CMCanteen
         amount: 24
-    - name: Tools
+    - name: 工具
       entries:
       - id: RMCM5Bayonet
         amount: 30
@@ -269,7 +269,7 @@
         amount: 5
       - id: CMWelder
         amount: 5
-    - name: Flare and light
+    - name: 信号弹与照明
       entries:
       - id: RMCFlashlight # Combat Flashlight
         amount: 15
@@ -277,7 +277,7 @@
 #      #  amount: 1
       - id: CMPackFlare
         amount: 2
-    - name: Miscellaneous
+    - name: 杂项
       entries:
       - id: ANPRCFillCardCLF
         amount: 3
@@ -300,7 +300,7 @@
       - id: CMRollerBedSpawnFolded
         amount: 1
       - id: RMCScabbardMacheteFilled
-        name: machete scabbard (Full)
+        name: 砍刀刀鞘（满）
         amount: 5
       - id: RMCBinoculars
         amount: 2
@@ -316,7 +316,7 @@
         amount: 30
       - id: AU14Wheelchair
         amount: 6
-    - name: Medical Supplies
+    - name: 医疗用品
       entries:
       - id: AU14HemostaticGauzePacket
         amount: 24
@@ -328,8 +328,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CLFphysicianvendor
-  name: CLF physician vendor
-  description: An automated medical rack, hooked up to a compact stock of trauma supplies for Colonial Liberation Front physicians.
+  name: "CLF physician vendor"
+  description: "An automated medical rack, hooked up to a compact stock of trauma supplies for Colonial Liberation Front physicians."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/medical_gear.rsi
@@ -339,32 +339,32 @@
       entries:
       - id: RMCPouchReagentCanister
         amount: 1
-    - name: Medical Pouches
+    - name: 医疗袋
       entries:
       - id: RMCPouchAutoinjector
         amount: 2
       - id: RMCPouchFirstResponder
         amount: 2
       - id: RMCPouchVialFill
-        name: vial pouch (Full)
+        name: 药瓶袋（满）
         amount: 2
       - id: RMCPouchMedical
         amount: 2
       - id: RMCPouchSyringeFill
         amount: 2
       - id: RMCPouchFirstAidSplintsGauzeOintment
-        name: first-aid pouch (gauze, ointment) # TODO RMC14 splints
+        name: 急救袋（纱布、药膏） # TODO RMC14 splints
         amount: 2
       - id: RMCPouchFirstAidPills
-        name: first-aid pouch (pills)
+        name: 急救袋（药片）
         amount: 2
-    - name: Medical Belts
+    - name: 医疗腰带
       entries:
       - id: CMBeltMedical
         amount: 1
       - id: CMBeltMedicBag
         amount: 1
-    - name: General Medical Supplies
+    - name: 通用医疗用品
       entries:
       - id: CMOintment10
         amount: 60
@@ -382,7 +382,7 @@
         amount: 6
       - id: CMSyringe
         amount: 10
-    - name: Pill Bottles
+    - name: 药瓶
       entries:
       - id: CMPillCanisterBicaridine
         amount: 10
@@ -408,7 +408,7 @@
         amount: 1
 #      - id: CMPillCanisterPeridaxon
 #      - id: CMPillCanisterTramadol
-    - name: Injectors
+    - name: 注射器
       entries:
       - id: CMEpinephrineAutoInjector
         amount: 3
@@ -420,7 +420,7 @@
         amount: 15
       - id: CMTricordrazineAutoInjector
         amount: 15
-    - name: Medical Utilities
+    - name: 医疗用品
       entries:
      #    CMMS11SmartRefillTank
      # FixOVien
@@ -444,13 +444,13 @@
         amount: 1
       - id: RMCVial
         amount: 10
-    - name: Medical Gloves
+    - name: 医用手套
       entries:
       - id: CMHandsLatex
         amount: 1
       - id: ClothingHandsGlovesNitrile
         amount: 1
-    - name: Medical Masks
+    - name: 医用口罩
       entries:
       - id: CMMaskSterile
         amount: 1

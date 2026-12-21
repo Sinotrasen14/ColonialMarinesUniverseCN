@@ -1,0 +1,2 @@
+ent-AU14WeaponRifleM41AE2Recon = { "M41AE2 heavy pulse rifle" }
+    .desc = { "Heavy barreled higher capacity variant of the M41A. Greater sustained firepower and total ammunition carried, offset by removal of the grenade launcher and worsened handling. This one is painted in a fresh coat of the newer Humbrol 76 camouflage and is used by Force Reconnaissance units, while sporting a vertical grip in place of an integrated bipod." }

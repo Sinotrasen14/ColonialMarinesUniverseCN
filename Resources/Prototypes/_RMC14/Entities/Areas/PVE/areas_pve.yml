@@ -14,7 +14,7 @@
 - type: entity
   parent: RMCAreaPVE
   id: RMCAreaPVEOOB
-  name: 越界
+  name: "Out Of Bounds"
   components:
   - type: Sprite
     state: oob
@@ -36,7 +36,7 @@
 - type: entity
   parent: RMCAreaPVE
   id: RMCAreaPVEOutdoors
-  name: 户外
+  name: "Outdoors"
   components:
   - type: Sprite
     state: base_icon
@@ -55,7 +55,7 @@
 - type: entity
   parent: RMCAreaPVEOutdoors
   id: RMCAreaPVELZ
-  name: 登陆区
+  name: "Landing Zone"
   components:
   - type: Sprite
     state: base_icon
@@ -75,7 +75,7 @@
 - type: entity
   parent: RMCAreaPVE
   id: RMCAreaPVEIndoors
-  name: 室内
+  name: "Indoors"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_kutjevo.rsi
@@ -95,7 +95,7 @@
 - type: entity
   parent: RMCAreaPVEIndoors
   id: RMCAreaPVEShuttle
-  name: 穿梭巴士
+  name: "Shuttle"
   components:
   - type: Area
     alwaysPowered: true

@@ -1,37 +1,37 @@
-cmu-photo-camera-verb-frame = Frame {$size}x{$size}
-cmu-photo-camera-frame-set = Frame set to {$size}x{$size} tiles.
-cmu-photo-camera-examine = The viewfinder frames a [color=yellow]{$size}x{$size}[/color] area. Click a tile to take a photo. Alt-click to change the frame or right-click the camera in hand to set the signature.
-cmu-photo-camera-too-far = That is too far away to photograph.
-cmu-photo-camera-not-in-view = You can't see that area to photograph it.
-cmu-photo-camera-set-signature = Set photo signature
-cmu-photo-camera-reset-signature = Use photographer's name
-cmu-photo-camera-signature-prompt = Sign prints as (leave blank for unsigned prints)
-cmu-photo-camera-signature-auto = Prints are signed with the photographer's name.
-cmu-photo-camera-signature-blank = Prints are unsigned.
-cmu-photo-camera-signature-custom = Prints are signed “{$name}”.
-cmu-photo-examine = A {$size}x{$size} photograph signed by {$photographer}. Use it to look closer.
-cmu-photo-examine-unsigned = An unsigned {$size}x{$size} photograph. Use it to look closer.
+cmu-photo-camera-verb-frame = 取景框 {$size}x{$size}
+cmu-photo-camera-frame-set = 取景框已设为 {$size}x{$size} 格。
+cmu-photo-camera-examine = 取景器框住了一个 [color=yellow]{$size}x{$size}[/color] 的区域。点击一个格子来拍照。按住 Alt 点击可更改取景框，或右键点击手中的相机来设置签名。
+cmu-photo-camera-too-far = 那太远了，无法拍摄。
+cmu-photo-camera-not-in-view = 你看不到那个区域，无法拍摄。
+cmu-photo-camera-set-signature = 设置照片签名
+cmu-photo-camera-reset-signature = 使用摄影师的名字
+cmu-photo-camera-signature-prompt = 照片上的签名（留空则不签名）
+cmu-photo-camera-signature-auto = 照片将签上摄影师的名字。
+cmu-photo-camera-signature-blank = 照片不签名。
+cmu-photo-camera-signature-custom = 照片签名为“{$name}”。
+cmu-photo-examine = 一张 {$size}x{$size} 的照片，由 {$photographer} 签名。用它来仔细查看。
+cmu-photo-examine-unsigned = 一张未签名的 {$size}x{$size} 照片。用它来仔细查看。
 cmu-photo-window-signed = - {$photographer}
-cmu-photo-window-close = Put it away
-cmu-photo-shows = It shows: {$contents}.
-cmu-photo-shows-nothing = Nothing in it can be made out.
-cmu-photo-person-dead = {$name} (dead)
-cmu-photo-person-critical = {$name} (badly hurt)
+cmu-photo-window-close = 收起来
+cmu-photo-shows = 照片中显示：{$contents}。
+cmu-photo-shows-nothing = 照片中无法辨认出任何东西。
+cmu-photo-person-dead = {$name}（死亡）
+cmu-photo-person-critical = {$name}（重伤）
 cmu-photo-object-count = {$count}x {$name}
-cmu-photo-window-caption = In the photo: {$contents}
-cmu-photo-window-caption-nothing = nothing that can be made out
+cmu-photo-window-caption = 照片中：{$contents}
+cmu-photo-window-caption-nothing = 无法辨认出任何东西
 cmu-photo-camera-shots = { $shots ->
-    [0] Film: [color=red]out of film[/color]. Use a roll of camera film on it to reload.
-    [1] Film: [color=yellow]1/{$max}[/color] shot left.
-   *[other] Film: [color=yellow]{$shots}/{$max}[/color] shots left.
+    [0] 胶卷：[color=red]已用完[/color]。将一卷相机胶卷用在上面以重新装填。
+    [1] 胶卷：还剩 [color=yellow]1/{$max}[/color] 张。
+   *[other] 胶卷：还剩 [color=yellow]{$shots}/{$max}[/color] 张。
 }
-cmu-photo-camera-no-film = *click* The camera is out of film. Load a fresh roll.
-cmu-photo-camera-film-full = The roll in the camera is still full.
-cmu-photo-camera-film-loaded = You load a fresh roll: {$shots} shots.
-cmu-photo-camera-verb-photo-mode = Switch to photo mode
-cmu-photo-camera-verb-video-mode = Switch to video mode
-cmu-photo-camera-photo-mode-on = Photo mode. Wield it and click a tile to take a photo; it keeps broadcasting.
-cmu-photo-camera-photo-mode-off = Video mode.
-cmu-photo-camera-examine-photo-mode = It's in [color=yellow]photo mode[/color].
-cmu-photo-camera-examine-video-mode = It's in [color=yellow]video mode[/color]. Switch to photo mode from the right click menu to take photos.
-cmu-photo-camera-not-wielded = You need to hold {THE($camera)} in both hands to take a photo.
+cmu-photo-camera-no-film = *咔嚓* 相机没有胶卷了。装上一卷新的。
+cmu-photo-camera-film-full = 相机里的胶卷还是满的。
+cmu-photo-camera-film-loaded = 你装上了一卷新胶卷：{$shots} 张。
+cmu-photo-camera-verb-photo-mode = 切换到拍照模式
+cmu-photo-camera-verb-video-mode = 切换到录像模式
+cmu-photo-camera-photo-mode-on = 拍照模式。手持它并点击一个格子来拍照；它会持续广播。
+cmu-photo-camera-photo-mode-off = 录像模式。
+cmu-photo-camera-examine-photo-mode = 它处于[color=yellow]拍照模式[/color]。
+cmu-photo-camera-examine-video-mode = 它处于[color=yellow]录像模式[/color]。从右键菜单切换到拍照模式以拍照。
+cmu-photo-camera-not-wielded = 你需要双手握住 {THE($camera)} 才能拍照。

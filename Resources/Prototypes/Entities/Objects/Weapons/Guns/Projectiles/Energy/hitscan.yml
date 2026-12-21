@@ -18,7 +18,7 @@
 
 - type: entity
   id: BasicHitscan
-  name: 基础即时命中 | basic hitscan
+  name: "basic hitscan"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanAmmo
@@ -39,7 +39,7 @@
 - type: entity
   parent: BasicHitscan
   id: LaserHitscanBase
-  name: 基础激光射线 | basic laser ray
+  name: "basic laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: LaserProjectile
@@ -47,7 +47,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: RedLightLaser
-  name: 红光激光射线 | red light laser ray
+  name: "red light laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -58,7 +58,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: RangeLaser
-  name: 绿色激光 | green laser
+  name: "green laser"
   categories: [HideSpawnMenu]
   components:
   - type: TargetFinderHitscan
@@ -76,7 +76,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: RedLaser
-  name: 红色激光射线 | red laser ray
+  name: "red laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -87,7 +87,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: RedMediumLaser
-  name: 红色放大激光射线 | red amplified laser ray
+  name: "red amplified laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -98,7 +98,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: XenoborgLaser
-  name: 蓝色放大激光射线 | blue amplified laser ray
+  name: "blue amplified laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -119,7 +119,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: RedHeavyLaser
-  name: 红色高能激光射线 | red high-energy laser ray
+  name: "red high-energy laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -140,7 +140,7 @@
 - type: entity
   parent: RedMediumLaser
   id: XenoborgFireLaser
-  name: 异星机械体发射激光射线 | xenoborg fire laser ray
+  name: "xenoborg fire laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -163,7 +163,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: XenoborgHeavyLaser
-  name: 蓝色高能激光射线 | blue high-energy laser ray
+  name: "blue high-energy laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -184,7 +184,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: RedLaserPractice
-  name: 红色练习激光射线 | red practice laser ray
+  name: "red practice laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -195,7 +195,7 @@
 - type: entity
   parent: BasicHitscan
   id: XrayLaser
-  name: X射线脉冲束 | X-ray pulse beam
+  name: "X-ray pulse beam"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -217,7 +217,7 @@
 - type: entity
   parent: BasicHitscan
   id: Pulse
-  name: 蓝色高能激光射线 | blue high-energy laser ray
+  name: "blue high-energy laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicDamage
@@ -238,7 +238,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: RedShuttleLaser
-  name: 穿梭级红色激光射线 | shuttle class red laser ray
+  name: "shuttle class red laser ray"
   categories: [HideSpawnMenu]
   components:
   - type: HitscanBasicRaycast
@@ -262,7 +262,7 @@
 - type: entity
   parent: LaserHitscanBase
   id: DebugLaser
-  name: 调试激光射线 | debug laser ray
+  name: "debug laser ray"
   suffix: DEBUG
   categories: [HideSpawnMenu]
   components:
@@ -284,7 +284,7 @@
 - type: entity
   parent: DebugLaser
   id: DebugLaserGib
-  name: 调试射线 | debug gibbing ray
+  name: "debug gibbing ray"
   suffix: DEBUG
   categories: [HideSpawnMenu]
   components:

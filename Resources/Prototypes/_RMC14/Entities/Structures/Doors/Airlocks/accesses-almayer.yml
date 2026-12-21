@@ -2,7 +2,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockRequisitionsLocked
-  name: 领用区
+  name: "requisitions bay"
   suffix: Requisitions, Locked
   components:
   - type: AccessReader
@@ -168,7 +168,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockLiaisonLocked
-  name: 企业联络官住所
+  name: "Corporate Liaison's Quarters"
   suffix: Liaison, Locked
   components:
   - type: AccessReader
@@ -186,7 +186,7 @@
 - type: entity
   parent: CMAirlock
   id: AUAirlockPrisonStaffLocked
-  name: 员工门
+  name: "Staff Door"
   suffix: Liaison, Locked
   components:
   - type: AccessReader

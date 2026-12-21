@@ -115,7 +115,7 @@
 
 - type: entity
   id: PuddleSparkle
-  name: 闪耀 | sparkle
+  name: "sparkle"
   placement:
     mode: SnapgridCenter
   components:
@@ -136,8 +136,8 @@
 - type: entity
   parent: SolutionTile
   id: Puddle
-  name: 水洼 | puddle
-  description: 一滩液体。 | A puddle of liquid.
+  name: "puddle"
+  description: "A puddle of liquid."
   placement:
     mode: SnapgridCenter
   components:

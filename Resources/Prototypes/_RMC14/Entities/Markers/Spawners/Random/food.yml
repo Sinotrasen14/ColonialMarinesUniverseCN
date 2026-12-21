@@ -1,7 +1,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCDrinkSpawner
-  name: 随机饮料生成器 | Random Drink Spawner
+  name: "Random Drink Spawner"
   components:
   - type: Sprite
     layers:
@@ -53,7 +53,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCFoodSpawner
-  name: 随机食物生成器 | Random Food Spawner
+  name: "Random Food Spawner"
   components:
   - type: Sprite
     layers:

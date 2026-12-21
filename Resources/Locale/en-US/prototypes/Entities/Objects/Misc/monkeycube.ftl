@@ -1,0 +1,19 @@
+ent-KoboldCubeWrapped = { "kobold cube" }
+    .desc = { "Unwrap this to get a kobold cube." }
+
+ent-MonkeyCubeBox = { "monkey cube box" }
+    .desc = { "Drymate brand monkey cubes. Just add water!" }
+
+ent-VariantCubeBox = { "variant cube box" }
+    .desc = { "Both kobold cubes and monkey cubes. Just add water!" }
+
+ent-SyndicateSpongeBox = { "monkey cube box" }
+    .desc = { "Drymate brand monkey cubes. Just add water!" }
+
+ent-SyndicateSpongeWrapped = { "monkey cube" }
+
+ent-MonkeyCubeWrapped = { "monkey cube" }
+    .desc = { "Unwrap this to get a monkey cube." }
+
+ent-KoboldCubeBox = { "kobold cube box" }
+    .desc = { "Condensed kobolds in a cube. Just add water!" }

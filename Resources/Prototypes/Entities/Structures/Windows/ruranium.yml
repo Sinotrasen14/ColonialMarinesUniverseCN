@@ -1,7 +1,7 @@
 - type: entity
   parent: [BaseDeltaPressureReinforcedPlasma, BaseWindowStructure, BaseRCDResistant, StructureHealthBarrierStrong]
   id: ReinforcedUraniumWindow
-  name: 强化铀窗 | reinforced uranium window
+  name: "reinforced uranium window"
   components:
   - type: Sprite
     sprite: Structures/Windows/window-uranium-reinf.rsi
@@ -46,7 +46,7 @@
 - type: entity
   parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant, StructureHealthBarrier]
   id: UraniumReinforcedWindowDirectional
-  name: 定向增强铀窗 | directional reinforced uranium window
+  name: "directional reinforced uranium window"
   components:
   - type: Sprite
     sprite: Structures/Windows/directional.rsi

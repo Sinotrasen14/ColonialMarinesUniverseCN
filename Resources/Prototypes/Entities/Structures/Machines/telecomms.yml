@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
   id: TelecomServer
-  name: 电信服务器 | telecommunication server
-  description: 通电并填入加密密钥后，它可实现无线电耳机通信。 | When powered and filled with encryption keys it allows radio headset communication.
+  name: "telecommunication server"
+  description: "When powered and filled with encryption keys it allows radio headset communication."
   components:
   - type: Sprite
     sprite: Structures/Machines/telecomms.rsi

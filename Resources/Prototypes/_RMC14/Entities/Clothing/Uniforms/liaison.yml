@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCUniformBase
   id: CMJumpsuitLiaison
-  name: 联络员的棕褐色西装
-  description: 一套挺括、时髦的棕褐色西装，威宇公司的商务人士常穿。做工精良，只为让你看起来像个混蛋。
+  name: "liaison's tan suit"
+  description: "A stiff, stylish tan suit commonly worn by businessmen from the We-Yu corporation. Expertly crafted to make you look like a prick."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/liaison_regular.rsi
@@ -11,7 +11,7 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonCharcoal
-  name: 联络员的炭灰色西装
+  name: "liaison's charcoal suit"
   description: A stiff, stylish charcoal suit commonly worn by businessmen from the
     We-Yu corporation. Expertly crafted to make you look like a prick.
   components:
@@ -22,7 +22,7 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonCharcoalSuitskirt
-  name: 联络员的炭灰色西装裙
+  name: "liaison's charcoal suitskirt"
   description: A stiff, stylish charcoal suit commonly worn by businesswomen from
     the We-Yu corporation. Expertly crafted to make you look like a prick.
   components:
@@ -33,8 +33,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonOuting
-  name: 联络员的服装
-  description: 一套由有领衬衫和马甲组成的休闲装。看上去像是你周末会穿的，或是去探访废弃殖民地时会穿的。
+  name: "liaison's outfit"
+  description: "A casual outfit consisting of a collared shirt and a vest. Looks like something you might wear on the weekends, or on a visit to a derelict colony."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/liaison_outing.rsi
@@ -51,7 +51,7 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonFormal
-  name: 联络员的白色西装
+  name: "liaison's white suit"
   description: A formal, white suit. Looks like something you'd wear to a funeral,
     a We-Yu corporate dinner, or both. Stiff as a board, but makes you feel like rolling
     out of a Rolls-Royce.
@@ -63,8 +63,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonSuspenders
-  name: 联络员的装束
-  description: 一件
+  name: "liaison's attire"
+  description: "A collared shirt, complimented by a pair of suspenders. Worn by We-Yu employees who ask the tough questions. Smells faintly of cigars and bad acting."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/liaison_suspenders.rsi
@@ -73,7 +73,7 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonBlazer
-  name: 联络员的蓝色西装外套
+  name: "liaison's blue blazer"
   description: A stiff but casual blue blazer. Similar can be found in any We-Yu office.
     Only the finest wear for the galaxy's most cunning.
   components:
@@ -84,8 +84,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonField
-  name: 企业休闲装
-  description: 深棕色休闲裤搭配深蓝色系扣衬衫。在企业界中，那些大部分业务都在夜总会进行的人里，这是一种流行的造型。
+  name: "corporate casual"
+  description: "A pair of dark brown slacks paired with a dark blue button-down shirt. A popular look among those in the corporate world that conduct the majority of their business from night clubs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/corporate_field.rsi
@@ -94,8 +94,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonFieldSuitskirt
-  name: 企业外勤西装裙
-  description: 黑色铅笔裙搭配深蓝色系扣衬衫。这是企业界人士中很流行的造型，他们的大部分业务都是在夜总会里进行的。
+  name: "corporate field suitskirt"
+  description: "A black pencil skirt paired with a dark blue button-down shirt. A popular look among those in the corporate world that conduct the majority of their business from night clubs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/corporate_field_suitskirt.rsi
@@ -104,8 +104,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonIvy
-  name: 乡村俱乐部服装
-  description: 一条卡其色休闲裤搭配一件浅蓝色纽扣领衬衫。企业界中大部分业务都在乡村俱乐部进行的人士很喜欢这种装扮。
+  name: "country club outfit"
+  description: "A pair of khaki slacks paired with a light blue button-down shirt. A popular look with those in the corporate world that conduct the majority of their business from country clubs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/corporate_ivy.rsi
@@ -114,8 +114,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonCorporateFormal
-  name: 白色西装裤
-  description: 一条象牙白色西装裤搭配一件白衬衫。这是正式企业活动中很受欢迎的搭配。
+  name: "white suit pants"
+  description: "A pair of ivory slacks paired with a white shirt. A popular pairing for formal corporate events."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/corporate_formal.rsi
@@ -124,8 +124,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonBlack
-  name: 黑色西装裤
-  description: 一条黑色西裤搭配一件白衬衫。这是企业员工中最常见的搭配。
+  name: "black suit pants"
+  description: "A pair of black slacks paired with a white shirt. The most common pairing among corporate workers."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/corporate_black.rsi
@@ -134,8 +134,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonBlackSuitskirt
-  name: 黑色西装裙
-  description: 简约的黑色铅笔裙搭配一件白衬衫。这是企业职员中常见的搭配。
+  name: "black suitskirt"
+  description: "A simple black pencil skirt paired with a white shirt. A common pairing among corporate workers."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/corporate_black_suitskirt.rsi
@@ -144,8 +144,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonBrown
-  name: 棕色西装裤
-  description: 一条棕色西装裤搭配一件白衬衫。企业职员中常见的搭配。
+  name: "brown suit pants"
+  description: "A pair of brown slacks paired with a white shirt. A common pairing among corporate workers."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/corporate_brown.rsi
@@ -163,8 +163,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: CMJumpsuitLiaisonBlue
-  name: 蓝色西装裤
-  description: 一条蓝色西装裤搭配一件白衬衫。这是公司职员中常见的搭配。
+  name: "blue suit pants"
+  description: "A pair of blue slacks paired with a white shirt. A common pairing among corporate workers."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/corporate_blue.rsi
@@ -182,8 +182,8 @@
   - CMJumpsuitLiaison
   - RMCAlternateFoldableUniformBase
   id: RMCJumpsuitLiaisonOrange
-  name: 橙色服装
-  description: 一条黑色裤子搭配一件非常“We-Yu”的橙色衬衫。在企业界，那些大部分业务都在维兰德-汤谷公司办公室进行的人中，这是一种很受欢迎的装扮。
+  name: "orange outfit"
+  description: "A pair of black pants paired with a very We-Yu orange shirt. A popular look with those in the corporate world that conduct the majority of their business from WeyLand-Yutani offices."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/orange.rsi
@@ -194,8 +194,8 @@
   - CMJumpsuitLiaison
   - RMCAlternateFoldableUniformBase
   id: RMCJumpsuitLiaisonGreenWorkwear
-  name: 绿色工作服
-  description: 一条棕色帆布工装裤搭配一件绿色工作衬衫。蓝领工人中常见的搭配。
+  name: "green workwear"
+  description: "A pair of brown canvas workpants paired with a green workshirt. An common pairing among blue-collar workers."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/green_workwear.rsi
@@ -211,8 +211,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonExpensiveSuit
-  name: 昂贵的西装
-  description: 一件奢华的设计师西装，普通人难以企及。它是高层管理人员和富裕精英的专属选择。
+  name: "expensive suit"
+  description: "A luxurious designer suit, beyond the reach of the average person. It's an exclusive choice for high-level executives and the affluent elite."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/expensive_suit.rsi
@@ -297,8 +297,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonPilot
-  name: 维兰德-汤谷飞行员制服
-  description: 一条灰色长裤和一件白色纽扣衬衫，配深灰色领带和象征职级的金色肩章；这是维兰德-汤谷下属商业级飞行员的标准制服。
+  name: "Weyland-Yutani Pilot uniform"
+  description: "A pair of grey slacks and a white button-down shirt with a dark-grey tie and golden epaulettes signifying rank; a standard uniform for a commercial grade Weyland-Yutani affiliated Pilot."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/pilot.rsi
@@ -307,8 +307,8 @@
 - type: entity
   parent: RMCJumpsuitLiaisonGreenWorkwear
   id: RMCJumpsuitLiaisonKhakiWorkwear
-  name: 卡其色工作服
-  description: 一条牛仔裤搭配一件卡其色工作服。由于外观单调，这是蓝领工人中常见的搭配。
+  name: "khaki workwear"
+  description: "A pair of jeans paired with a khaki workshirt. A common pairing among blue-collar workers due to its drab look."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/khaki_workwear.rsi
@@ -317,8 +317,8 @@
 - type: entity
   parent: RMCJumpsuitLiaisonGreenWorkwear
   id: RMCJumpsuitLiaisonPinkWorkwear
-  name: 粉色工作服
-  description: 一条牛仔裤搭配一件卡其色工作衬衫。由于外观单调，这是蓝领工人中常见的搭配。
+  name: "pink workwear"
+  description: "A pair of jeans paired with a khaki workshirt. A common pairing among blue-collar workers due to its drab look."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/pink_workwear.rsi
@@ -327,8 +327,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonGreyWorkwear
-  name: 灰色工作服
-  description: 一条黑色长裤和一件灰色短袖工作服。维兰德-汤谷公司殖民地运营与行政员工的标准制服。
+  name: "grey workwear"
+  description: "A pair of black slacks and a short-sleeve grey workshirt. Standard uniform for Weyland-Yutani employees working in colony operations and administration."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/grey_workwear.rsi
@@ -337,8 +337,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonStowaway
-  name: 脏西装
-  description: 一套硬挺、时髦的棕褐色西装，维兰德-汤谷公司的商人常穿。做工精良，只为让你看起来像个混蛋。
+  name: "dirty suit"
+  description: "A stiff, stylish tan suit commonly worn by businessmen from the Weyland-Yutani corporation. Expertly crafted to make you look like a prick."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/stowaway.rsi
@@ -347,8 +347,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonManager
-  name: 经理的西装
-  description: 这是那些具备晋升到“公司经理”职位所需本领的人所穿的西装。
+  name: "manager's suit"
+  description: "It's a suit worn by those with the know-how to achieve the position of \"Corporate Manager\"."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/managers_uniform.rsi
@@ -357,8 +357,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonSkirt
-  name: 联络员的裙子
-  description: 一件黑色开衫搭配红色裙子，相当华丽！
+  name: "liaison's skirt"
+  description: "A black cardigan with a red skirt, quite fancy!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/liaison_skirt.rsi
@@ -367,8 +367,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitWEYATrainee
-  name: 实习生的制服
-  description: 这是一件带有WEYA徽记的制服，下方印有“实习生”字样。
+  name: "trainee's uniform"
+  description: "It's a uniform with the WEYA insignia on it, with the words \"Trainee\" stamped below."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/trainee.rsi
@@ -377,8 +377,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitBlackTailored
-  name: 黑色定制西装
-  description: 一套黑色西装和红色领带。非常正式。
+  name: "black tailored suit"
+  description: "A black suit and red tie. Very formal."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/black_tailored.rsi
@@ -387,8 +387,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitBurgundyTailored
-  name: 酒红色定制西装
-  description: 一套酒红色西装和黑色领带。略显正式。
+  name: "burgundy tailored suit"
+  description: "A burgundy suit and black tie. Somewhat formal."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/burgundy_tailored.rsi
@@ -397,8 +397,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitCharcoalTailored
-  name: 炭灰色定制西装
-  description: 炭灰色西装搭配红领带。非常专业。
+  name: "charcoal tailored suit"
+  description: "A charcoal suit and red tie. Very professional."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/charcoal_tailored.rsi
@@ -407,8 +407,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitNavyTailored
-  name: 藏青色定制西装
-  description: 藏青色西装和红色领带，专为船上最优秀的人准备。
+  name: "navy tailored suit"
+  description: "A navy suit and red tie, intended for the ship's finest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/navy_tailored.rsi
@@ -417,8 +417,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitCheckeredTailored
-  name: 格纹定制西装
-  description: 你身上这套西装真不错。要是它出了什么事，那就太可惜了，是吧？
+  name: "checkered tailored suit"
+  description: "That's a very nice suit you have there. Shame if something were to happen to it, eh?"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/checkered_tailored.rsi
@@ -427,8 +427,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitJetblackExecutiveSuit
-  name: 乌黑高管西装
-  description: 一套正式的黑色西装和红色领带，专为船上最优秀的人准备。
+  name: "jet-black executive suit"
+  description: "A formal black suit and red tie, intended for the ship's finest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/jetblack_suit.rsi
@@ -437,8 +437,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitFemJetblackExecutiveSuit
-  name: 女性款乌黑高管西装
-  description: 女士正式长裤套装，专为船上最精英的人士打造。
+  name: "fem jet-black executive suit"
+  description: "A formal trouser suit for women, intended for the ship's finest."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/jetblack_suit_fem.rsi
@@ -447,8 +447,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitBlackPantsUniform
-  name: 简约白衬衫配黑裤子
-  description: 这是一件看起来非常简约的白衬衫和黑裤子。
+  name: "simple white shirt with black pants"
+  description: "It's a very simple looking white shirt and black pants."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/black_pants_uniform.rsi
@@ -457,8 +457,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitBluePantsUniform
-  name: 简约白衬衫配蓝裤子
-  description: 优雅的衬衫配领带。
+  name: "simple white shirt with blue pants"
+  description: "A classy shirt and tie."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/blue_pants_uniform.rsi
@@ -467,8 +467,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitWornSuit
-  name: 破旧西装
-  description: 一件洗得发白的白衬衫，配着黑色领带和棕色长裤。
+  name: "worn suit"
+  description: "A washed out white shirt with a black tie and brown slacks."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/detective_brown.rsi
@@ -477,8 +477,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitGreySuitPants
-  name: 灰色西装裤
-  description: 一件洗得发白的白衬衫，搭配红色领带和黑色西装裤。
+  name: "grey suit pants"
+  description: "A washed out white shirt with a red tie and black slacks."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/detective_grey.rsi
@@ -487,8 +487,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonCargoShorts
-  name: 工装短裤
-  description: 一条卡其色短裤和一件短袖正装衬衫。这是派驻气候较温暖殖民地的管理人员常见的选择。
+  name: "cargo shorts"
+  description: "A pair of Khaki shorts, and a short-sleeve dress shirt. A common choice for Executives working on warmer colonies."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/cargo_shorts.rsi
@@ -497,8 +497,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonLegalUniform
-  name: 法务部连体服
-  description: 一件灰白相间、带有蓝色点缀的连体服，通常配发给在边境工作的法务主管。这套制服可防刺穿与割伤，适合律师们需要前往的各种险恶之地。
+  name: "legal division jumpsuit"
+  description: "A grey and white jumpsuit with blue accents, often distributed to Legal Executives working in the frontier. Puncture and slash resistant, this uniform is fit for all the nasty places lawyers need to be."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/legal_uniform.rsi
@@ -507,8 +507,8 @@
 - type: entity
   parent: CMJumpsuitLiaison
   id: RMCJumpsuitLiaisonDisco
-  name: 时尚正装衬衫
-  description: 一件粉紫色正装衬衫，搭配灰色正装长裤。大胆宣示了迪斯科的经久不衰。
+  name: "stylish dress shirt"
+  description: "A pink and purple dress shirt, coupled with grey dress pants. Makes a bold statement about the longevity of disco."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/disco_uniform.rsi
@@ -517,8 +517,8 @@
 - type: entity
   parent: RMCJumpsuitLiaisonKhakiWorkwear
   id: RMCJumpsuitLiaisonBlueGreyAdmin
-  name: 蓝灰色行政制服
-  description: 一条蓝色长裤和一件蓝灰色衬衫。殖民地行政部门文员的常见装扮。
+  name: "blue-grey administrative uniform"
+  description: "A pair of blue pants and a blue-grey shirt. A common look for colonial administration clerks."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Liaison/bluegrey_admin.rsi

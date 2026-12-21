@@ -1,0 +1,1 @@
+ent-CMDoubleDoorResearchGlassLocked = { "Research Airlock" }

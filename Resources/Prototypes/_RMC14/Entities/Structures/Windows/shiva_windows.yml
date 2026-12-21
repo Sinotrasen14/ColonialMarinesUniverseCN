@@ -21,8 +21,8 @@
 - type: entity
   parent: CMBaseWindow
   id: CMWindowShiva
-  name: 聚凯夫龙框窗户
-  description: 一块半透明（并非完全不透明）的材料板，嵌在聚凯夫龙框中。非常容易砸碎。
+  name: "poly-kevlon framed window"
+  description: "A semi-transparent (not entirely opaque) pane of material set into a poly-kevlon frame. Very smashable."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/shiva_window.rsi
@@ -73,8 +73,8 @@
 - type: entity
   parent: CMBaseWindow
   id: CMWindowShivaIce
-  name: 薄冰墙
-  description: 它非常薄。
+  name: "thin ice wall"
+  description: "It is very thin."
   components:
   - type: Corrodible
     isCorrodible: true

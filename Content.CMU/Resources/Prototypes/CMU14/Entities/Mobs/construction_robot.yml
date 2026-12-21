@@ -1,8 +1,8 @@
 - type: entity
   id: CMUConstructionRobot
   parent: BaseMob
-  name: construction UGV
-  description: An autonomous construction UGV with room for 20 stacks of materials and 1000 units of welding fuel.
+  name: 建造无人地面车
+  description: 一辆自主建造无人地面车，可容纳20堆材料和1000单位焊接燃料。
   suffix: CM14
   components:
   - type: RMCNightVisionVisible
@@ -76,8 +76,8 @@
 - type: entity
   id: CMUConstructionRobotWreck
   parent: BaseStructureDynamic
-  name: wrecked construction UGV
-  description: A burnt-out construction UGV chassis.
+  name: 损毁的建造无人地面车
+  description: 一具烧毁的建造无人地面车底盘。
   components:
   - type: Sprite
     sprite: CMU14/Mobs/CombatDrone/ugv.rsi
@@ -86,8 +86,8 @@
 - type: entity
   id: CMUConstructionRobotKit
   parent: BaseItem
-  name: construction UGV kit
-  description: Contains a construction UGV deployment unit and a smart-welding visor.
+  name: 建造无人地面车套件
+  description: 内含一个建造无人地面车部署单元和一副智能焊接护目镜。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/procase_mini.rsi
@@ -99,8 +99,8 @@
 - type: entity
   id: CMUConstructionRobotDeployer
   parent: BaseItem
-  name: construction UGV deployment unit
-  description: Deploy this unit to release a construction UGV.
+  name: 建造无人地面车部署单元
+  description: 部署此单元以释放一辆建造无人地面车。
   components:
   - type: Sprite
     sprite: CMU14/Mobs/CombatDrone/ugv.rsi
@@ -144,8 +144,8 @@
 - type: entity
   parent: RMCWeldingGoggles
   id: CMUSmartWeldingVisor
-  name: smart-welding visor
-  description: Welding goggles with a construction UGV status display and camera link.
+  name: 智能焊接护目镜
+  description: 带有建造无人地面车状态显示和摄像头连接的焊接护目镜。
   components:
   - type: CMUSmartWeldingVisor
   - type: ActionGrant
@@ -163,8 +163,8 @@
 - type: entity
   parent: BaseAction
   id: CMUActionConstructionRobotStatus
-  name: Construction UGV status
-  description: Open the smart-welding visor's UGV status and controls.
+  name: 建筑无人车状态
+  description: 打开智能焊接面罩的建筑无人车状态与控制。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Eyes/Glasses/welding_goggles.rsi
@@ -177,8 +177,8 @@
 - type: entity
   parent: BaseAction
   id: CMUActionConstructionRobotRepairArea
-  name: Assign C-UGV repair area
-  description: Order the selected construction UGV to repair structures and synthetics near the selected area.
+  name: 指派 C-UGV 维修区域
+  description: 命令所选建筑无人车维修所选区域附近的结构和合成材料。
   components:
   - type: Sprite
     sprite: CMU14/Mobs/CombatDrone/ugv.rsi
@@ -192,8 +192,8 @@
 - type: entity
   parent: BaseAction
   id: CMUActionConstructionRobotHold
-  name: Order UGV to position
-  description: Select where the chosen construction UGV should wait while idle.
+  name: 命令无人车前往位置
+  description: 选择所选建筑无人车空闲时应等待的位置。
   components:
   - type: Sprite
     sprite: CMU14/Mobs/CombatDrone/ugv.rsi

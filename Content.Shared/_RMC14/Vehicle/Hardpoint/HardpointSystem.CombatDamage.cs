@@ -82,7 +82,7 @@ public sealed partial class HardpointSystem
                 // CMU14: filter protected targets only for direct hits. Blasts split their budget before
                 // module protection; excluding immune parts first increases every other part's share.
                 parts = vulnerableParts;
-                var primary = SelectDamageHardpoint(ent.Owner, parts, args.Origin);
+                var primary = SelectDamageHardpoint(ent.Owner, parts, args.Origin, args.Tool);
                 var spillover = parts.Count > 1 ? Math.Clamp(ent.Comp.DamageSpilloverFraction, 0f, 1f) : 0f;
                 ApplyRoutedDamage(ent.Owner, primary, ScaleDamage(args.Damage, 1f - spillover));
                 if (spillover > 0f)
@@ -102,12 +102,16 @@ public sealed partial class HardpointSystem
         }
     }
 
-    private EntityUid SelectDamageHardpoint(EntityUid vehicle, List<EntityUid> parts, EntityUid? origin)
+    private EntityUid SelectDamageHardpoint(EntityUid vehicle, List<EntityUid> parts, EntityUid? origin,
+        EntityUid? tool = null)
     {
         // Damage events provide an attacker, not a precise projectile contact point.
         // Use the approach side to select exposed mounts, with a fallback for blast/environment damage.
         var direction = System.Numerics.Vector2.Zero;
-        if (origin is { } source && Exists(source))
+        // CMU14: a rule that worked out the struck face routes the hit by that face instead.
+        if (CMUTryGetImpactApproach(vehicle, tool, out var struck))
+            direction = struck;
+        else if (origin is { } source && Exists(source))
         {
             var vehicleMap = _transform.GetMapCoordinates(vehicle);
             var sourceMap = _transform.GetMapCoordinates(source);
@@ -117,7 +121,8 @@ public sealed partial class HardpointSystem
 
         var best = new List<EntityUid>();
         var bestScore = float.MinValue;
-        foreach (var part in parts)
+        // CMU14: a recorded impact's height band narrows the parts it can reach.
+        foreach (var part in CMUPartsForImpactZone(vehicle, parts, tool))
         {
             var region = CompOrNull<HardpointItemComponent>(part)?.DamageRegion ?? VehicleDamageRegion.Exterior;
             var score = VehicleDamageRules.GetRegionPriority(region, direction);

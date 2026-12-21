@@ -55,7 +55,7 @@
 - type: entity
   id: DisposalHolder
   categories: [HideSpawnMenu]
-  name: 废弃物容器 | disposal holder
+  name: "disposal holder"
   components:
   - type: DisposalHolder
     traversalSpeed: 10
@@ -81,8 +81,8 @@
 - type: entity
   id: DisposalPipeBroken
   parent: DisposalPipeBase
-  name: 破损的处置管 | broken disposal pipe
-  description: 一根BBP（大型破损管道）。 | A BBP (big broken pipe).
+  name: "broken disposal pipe"
+  description: "A BBP (big broken pipe)."
   components:
   - type: Sprite
     layers:
@@ -95,8 +95,8 @@
 - type: entity
   id: DisposalPipe
   parent: DisposalPipeBase
-  name: 废弃管道段 | disposal pipe segment
-  description: 用于建造废弃处理系统的巨大管道段。 | A huge pipe segment used for constructing disposal systems.
+  name: "disposal pipe segment"
+  description: "A huge pipe segment used for constructing disposal systems."
   components:
   - type: Sprite
     layers:
@@ -119,8 +119,8 @@
 - type: entity
   id: DisposalTagger
   parent: DisposalPipeBase
-  name: 处置管道标记器 | disposal pipe tagger
-  description: 一种用于标记实体以便进行路由的管道。 | A pipe that tags entities for routing.
+  name: "disposal pipe tagger"
+  description: "A pipe that tags entities for routing."
   components:
   - type: Sprite
     layers:
@@ -150,8 +150,8 @@
 - type: entity
   id: DisposalSignaller
   parent: DisposalPipeBase
-  name: 处置信号器 | disposal signaller
-  description: 一个管道，当物品通过时会发出信号。 | A pipe that emits a signal when in item goes through it.
+  name: "disposal signaller"
+  description: "A pipe that emits a signal when in item goes through it."
   components:
   - type: Sprite
     layers:
@@ -183,8 +183,8 @@
 - type: entity
   id: DisposalTrunk
   parent: DisposalPipeBase
-  name: 排污干管 | disposal trunk
-  description: 用作排污系统入口的干管。 | A pipe trunk used as an entry point for disposal systems.
+  name: "disposal trunk"
+  description: "A pipe trunk used as an entry point for disposal systems."
   components:
   - type: Sprite
     layers:
@@ -212,8 +212,8 @@
 - type: entity
   id: DisposalRouter
   parent: DisposalPipeBase
-  name: 处置路由器 | disposal router
-  description: 一个三路路由器。具有匹配标签的实体会通过可配置的过滤器被路由到对应的一侧。 | A three-way router. Entities with matching tags get routed to the side via configurable filters.
+  name: "disposal router"
+  description: "A three-way router. Entities with matching tags get routed to the side via configurable filters."
   components:
   - type: Sprite
     layers:
@@ -252,7 +252,7 @@
 
 - type: entity
   id: DisposalRouterFlipped
-  description: 一个三向路由器。具有匹配标签的实体会被路由到对应的一侧。 | A three-way router. Entities with matching tags get routed to the side.
+  description: "A three-way router. Entities with matching tags get routed to the side."
   parent: DisposalRouter
   suffix: flipped
   components:
@@ -286,8 +286,8 @@
 - type: entity
   id: DisposalJunction
   parent: DisposalPipeBase
-  name: 处置交汇处 | disposal junction
-  description: 一个三向交汇处。箭头指示物品的出口位置。 | A three-way junction. The arrow indicates where items exit.
+  name: "disposal junction"
+  description: "A three-way junction. The arrow indicates where items exit."
   components:
   - type: Sprite
     layers:
@@ -320,7 +320,7 @@
 
 - type: entity
   id: DisposalJunctionFlipped
-  description: 三岔路口。箭头指示物品出口位置。 | A three-way junction. The arrow indicates where items exit.
+  description: "A three-way junction. The arrow indicates where items exit."
   parent: DisposalJunction
   suffix: flipped
   components:
@@ -355,8 +355,8 @@
 - type: entity
   id: DisposalYJunction
   parent: DisposalPipeBase
-  name: 处置Y形交叉口 | disposal y-junction
-  description: 带有另一个出口点的三向交叉口。 | A three-way junction with another exit point.
+  name: "disposal y-junction"
+  description: "A three-way junction with another exit point."
   components:
   - type: Sprite
     layers:
@@ -387,8 +387,8 @@
 - type: entity
   id: DisposalXJunction
   parent: DisposalPipeBase
-  name: 处置交叉路口 | disposal x-junction
-  description: 一个四向交叉路口。箭头指示物品出口的位置。 | A four-way junction. The arrow indicates where items exit.
+  name: "disposal x-junction"
+  description: "A four-way junction. The arrow indicates where items exit."
   components:
   - type: Sprite
     layers:
@@ -421,8 +421,8 @@
 - type: entity
   id: DisposalBend
   parent: DisposalPipeBase
-  name: 处理弯管 | disposal bend
-  description: 一根弯曲成90度角的管子。 | A tube bent at a 90 degree angle.
+  name: "disposal bend"
+  description: "A tube bent at a 90 degree angle."
   components:
   - type: Sprite
     layers:
@@ -452,8 +452,8 @@
 - type: entity
   parent: DisposalJunction
   id: DisposalSignalRouter
-  name: 处置信号路由器 | disposal signal router
-  description: 一种信号控制的三通路由器。 | A signal-controlled three-way router.
+  name: "disposal signal router"
+  description: "A signal-controlled three-way router."
   components:
   - type: Sprite
     layers:

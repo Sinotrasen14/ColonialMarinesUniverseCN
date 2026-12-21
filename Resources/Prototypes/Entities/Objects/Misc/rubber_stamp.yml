@@ -1,8 +1,8 @@
 - type: entity
-  name: 普通橡皮图章 | generic rubber stamp
+  name: "generic rubber stamp"
   parent: BaseItem
   id: RubberStampBase
-  description: 用于在重要文件上盖章的橡皮图章。 | A rubber stamp for stamping important documents.
+  description: "A rubber stamp for stamping important documents."
   abstract: true
   components:
   - type: Stamp
@@ -39,7 +39,7 @@
     - Stamp
 
 - type: entity
-  name: 备用橡皮图章 | alternate rubber stamp
+  name: "alternate rubber stamp"
   parent: RubberStampBase
   id: RubberStampBaseAlt
   abstract: true
@@ -54,7 +54,7 @@
         maxDistance: 5
 
 - type: entity
-  name: 船长的橡皮图章 | captain's rubber stamp
+  name: "captain's rubber stamp"
   parent: [RubberStampBase, BaseCommandContraband]
   id: RubberStampCaptain
   categories: [DoNotMap]
@@ -77,7 +77,7 @@
         color: "#3681bb"
 
 - type: entity
-  name: 中央指挥部橡皮图章 | CentComm rubber stamp
+  name: "CentComm rubber stamp"
   parent: RubberStampBase
   id: RubberStampCentcom
   categories: [DoNotMap]
@@ -100,7 +100,7 @@
         color: "#006600"
 
 - type: entity
-  name: 牧师橡皮图章 | chaplain's rubber stamp
+  name: "chaplain's rubber stamp"
   parent: RubberStampBase
   id: RubberStampChaplain
   categories: [DoNotMap]
@@ -123,7 +123,7 @@
         color: "#7f7f7f"
 
 - type: entity
-  name: 律师的橡皮图章 | lawyer's rubber stamp
+  name: "lawyer's rubber stamp"
   parent: RubberStampBase
   id: RubberStampLawyer
   categories: [DoNotMap]
@@ -146,7 +146,7 @@
         color: "#162742"
 
 - type: entity
-  name: 小丑的橡皮图章 | clown's rubber stamp
+  name: "clown's rubber stamp"
   parent: RubberStampBase
   id: RubberStampClown
   categories: [DoNotMap]
@@ -169,7 +169,7 @@
         color: "#ff33cc"
 
 - type: entity
-  name: 总工程师的橡皮图章 | chief engineer's rubber stamp
+  name: "chief engineer's rubber stamp"
   parent: [RubberStampBase, BaseCommandContraband]
   id: RubberStampCE
   categories: [DoNotMap]
@@ -192,7 +192,7 @@
         color: "#e09e00"
 
 - type: entity
-  name: 首席医疗官的橡皮图章 | chief medical officer's rubber stamp
+  name: "chief medical officer's rubber stamp"
   parent: [RubberStampBase, BaseCommandContraband]
   id: RubberStampCMO
   categories: [DoNotMap]
@@ -215,7 +215,7 @@
         color: "#3366ff"
 
 - type: entity
-  name: 人事主管的橡皮图章 | head of personnel's rubber stamp
+  name: "head of personnel's rubber stamp"
   parent: [RubberStampBase, BaseCommandContraband]
   id: RubberStampHop
   categories: [DoNotMap]
@@ -238,7 +238,7 @@
         color: "#004f71"
 
 - type: entity
-  name: 保安主管的橡皮图章 | head of security's rubber stamp
+  name: "head of security's rubber stamp"
   parent: [RubberStampBase, BaseCommandContraband]
   id: RubberStampHos
   categories: [DoNotMap]
@@ -261,7 +261,7 @@
         color: "#cc0000"
 
 - type: entity
-  name: 模仿的橡皮图章 | mime's rubber stamp
+  name: "mime's rubber stamp"
   parent: RubberStampBase
   id: RubberStampMime
   categories: [DoNotMap]
@@ -285,7 +285,7 @@
         color: "#777777"
 
 - type: entity
-  name: 军需官的橡皮图章 | quartermaster's rubber stamp
+  name: "quartermaster's rubber stamp"
   parent: [RubberStampBase, BaseCommandContraband]
   id: RubberStampQm
   categories: [DoNotMap]
@@ -308,7 +308,7 @@
         color: "#906633"
 
 - type: entity
-  name: 研究主任的橡皮图章 | research director's rubber stamp
+  name: "research director's rubber stamp"
   parent: [RubberStampBase, BaseCommandContraband]
   id: RubberStampRd
   categories: [DoNotMap]
@@ -331,7 +331,7 @@
         color: "#7e59bb"
 
 - type: entity
-  name: 商人的橡皮图章 | trader's rubber stamp
+  name: "trader's rubber stamp"
   parent: RubberStampBase
   id: RubberStampTrader
   components:
@@ -353,7 +353,7 @@
         color: "#000000"
 
 - type: entity
-  name: 辛迪加橡皮图章 | syndicate rubber stamp
+  name: "syndicate rubber stamp"
   parent: [RubberStampBase, BaseSyndicateContraband]
   id: RubberStampSyndicate
   categories: [DoNotMap]
@@ -378,7 +378,7 @@
         color: "#850000"
 
 - type: entity
-  name: 典狱长的橡皮图章 | warden's rubber stamp
+  name: "warden's rubber stamp"
   parent: [RubberStampBase, BaseSecurityContraband]
   id: RubberStampWarden
   categories: [DoNotMap]
@@ -401,7 +401,7 @@
         color: "#7b1d1f"
 
 - type: entity
-  name: 已批准橡皮图章 | APPROVED rubber stamp
+  name: "APPROVED rubber stamp"
   parent: RubberStampBaseAlt
   id: RubberStampApproved
   components:
@@ -423,7 +423,7 @@
         color: "#00be00"
 
 - type: entity
-  name: 拒绝橡皮图章 | DENIED rubber stamp
+  name: "DENIED rubber stamp"
   parent: RubberStampBaseAlt
   id: RubberStampDenied
   components:
@@ -445,7 +445,7 @@
         color: "#7d0b00"
 
 - type: entity
-  name: 侦探的橡皮图章 | detective's rubber stamp
+  name: "detective's rubber stamp"
   parent: [RubberStampBase, BaseSecurityContraband]
   id: RubberStampDetective
   categories: [DoNotMap]
@@ -468,10 +468,10 @@
         color: "#754731"
 
 - type: entity
-  name: 灰潮的橡皮图章 | greytide's rubber stamp
+  name: "greytide's rubber stamp"
   parent: RubberStampBase
   id: RubberStampGreytide
-  description: 用来给重要文件盖章的橡皮图章。光是看着它，灰潮便涌上心头…… | A rubber stamp for stamping important documents. The tide washes over you, just looking at it...
+  description: "A rubber stamp for stamping important documents. The tide washes over you, just looking at it..."
   components:
   - type: Stamp
     stampedName: stamp-component-stamped-name-greytide
@@ -491,11 +491,11 @@
         color: "#323232"
 
 - type: entity
-  name: 心理学家的橡皮图章 | psychologist's rubber stamp
+  name: "psychologist's rubber stamp"
   parent: RubberStampBase
   id: RubberStampPsychologist
   categories: [DoNotMap]
-  description: 用来给重要文件盖章的橡皮图章。开那些处方吧！ | A rubber stamp for stamping important documents. Prescribe those treatments!
+  description: "A rubber stamp for stamping important documents. Prescribe those treatments!"
   components:
   - type: Stamp
     stampedName: stamp-component-stamped-name-psychologist
@@ -515,10 +515,10 @@
         color: "#5B97BC"
 
 - type: entity
-  name: 巫师的橡皮图章 | wizard's rubber stamp
+  name: "wizard's rubber stamp"
   parent: [RubberStampBase, BaseMagicalContraband]
   id: RubberStampWizard
-  description: 一个为处理井然有序的文件而设的混乱巫师印章，真是讽刺。 | A chaotic wizard stamp for serving unchaotic paperwork, how ironic.
+  description: "A chaotic wizard stamp for serving unchaotic paperwork, how ironic."
   categories: [DoNotMap]
   components:
   - type: Stamp

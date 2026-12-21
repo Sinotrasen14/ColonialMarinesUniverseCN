@@ -1,7 +1,7 @@
 - type: entity
   abstract: true
   id: CMVinesBase
-  name: 藤蔓
+  name: "vines"
   placement:
     mode: SnapgridCenter
     snap:
@@ -81,8 +81,8 @@
 - type: entity
   parent: CMVinesBase
   id: CMVinesLight
-  name: 藤蔓
-  description: 一团缠绕的藤蔓。
+  name: "vines"
+  description: "A mass of twisted vines."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/vines.rsi
@@ -97,8 +97,8 @@
 - type: entity
   parent: CMVinesBase
   id: CMVinesHeavy
-  name: 藤蔓
-  description: 一大团粗壮盘绕的扭曲藤蔓。
+  name: "vines"
+  description: "A thick, coiled mass of twisted vines."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/vines.rsi

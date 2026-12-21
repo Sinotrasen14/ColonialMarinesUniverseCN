@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
   id: RMCWeaponRifleSSG45NoLock
-  name: NSG-23 突击步枪
-  description: 由维兰德-汤谷公司开发，作为老旧 M5 平台的现代后继型号，SpezialSturmGewehr 专为精准的中远距离作战而设计。它是维兰德-汤谷公司私人军事承包商的主力步枪。
+  name: "NSG-23 Assault Rifle"
+  description: "Developed by Weyland-Yutani as a modern successor to the aging M5 platform, the SpezialSturmGewehr is engineered for precision mid-to-long range combat. The primary rifle of the Weyland-Yutani PMCs."
   suffix: No ID Lock
   components:
   # cmu edit start: built-in ammo counter
@@ -175,7 +175,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleSSG45
-  name: "NSG-23 弹匣（10x24mm）"
+  name: "NSG-23 magazine (10x24mm)"
   components:
   - type: Tag
     tags:
@@ -202,7 +202,7 @@
 - type: entity
   parent: RMCMagazineRifleSSG45
   id: RMCMagazineRifleSSG45Extended
-  name: "NSG-23加长弹匣（10x24mm）"
+  name: "NSG-23 extended magazine (10x24mm)"
   components:
   - type: Tag
     tags:
@@ -230,7 +230,7 @@
 - type: entity
   parent: RMCMagazineRifleSSG45
   id: RMCMagazineRifleSSG45AP
-  name: "NSG-23 AP弹匣（10×24毫米）"
+  name: "NSG-23 AP magazine (10x24mm)"
   components:
   - type: Tag
     tags:
@@ -258,7 +258,7 @@
 - type: entity
   parent: RMCMagazineRifleSSG45
   id: RMCMagazineRifleSSG45HEAP
-  name: "NSG-23 高爆穿甲弹匣（10×24毫米）"
+  name: "NSG-23 HEAP magazine (10x24mm)"
   components:
   - type: Tag
     tags:
@@ -294,7 +294,7 @@
 - type: entity
   parent: RMCMagazineRifleSSG45
   id: RMCMagazineRifleSSG45Incend
-  name: "NSG-23 燃烧弹匣（10×24毫米）"
+  name: "NSG-23 Incendiary magazine (10x24mm)"
   components:
   - type: Tag
     tags:

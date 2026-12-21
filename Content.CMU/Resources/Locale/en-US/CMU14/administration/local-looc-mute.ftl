@@ -1,9 +1,9 @@
-cmu-local-looc-mute-button = Local LOOC Mute
-cmu-local-looc-mute-tooltip = Mute LOOC for the other players currently on your screen for five minutes.
-cmu-local-looc-mute-notice = An admin has muted your LOOC for five minutes.
-cmu-local-looc-mute-remaining = Your LOOC mute expires in { $seconds } seconds.
+cmu-local-looc-mute-button = 本地 LOOC 静音
+cmu-local-looc-mute-tooltip = 对当前屏幕上的其他玩家静音 LOOC 五分钟。
+cmu-local-looc-mute-notice = 管理员已将你的 LOOC 静音五分钟。
+cmu-local-looc-mute-remaining = 你的 LOOC 静音将在 { $seconds } 秒后到期。
 cmu-local-looc-mute-result = { $count ->
-    [0] No players in view to mute.
-    [one] Muted LOOC for one player for five minutes.
-   *[other] Muted LOOC for { $count } players for five minutes.
+    [0] 视野内没有可静音的玩家。
+    [one] 已对一名玩家静音 LOOC 五分钟。
+   *[other] 已对 { $count } 名玩家静音 LOOC 五分钟。
 }

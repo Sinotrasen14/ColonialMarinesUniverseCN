@@ -17,7 +17,7 @@ cmu-iv-pressure-bag-examine = 一个 [color=lightblue]加压袋[/color] 正在�
 cmu-health-analyzer-blood-type = 血 ({ $type }):
 cmu-health-analyzer-saline = { $percent }% 盐水
 cmu-health-analyzer-advice-blood-types = [color=red][font="Emoji"]🩸[/font][/color] 兼容的血液：{ $blood }。兼容的血浆：{ $plasma }。
-cmu-health-analyzer-blood = Blood:
+cmu-health-analyzer-blood = 血液：
 
 cmu-blood-pack-examine-spoiled = [color=#8a6d3b]它在冰箱外放太久，已经坏了。[/color]
 cmu-blood-pack-examine-warm = [color=#d9a03f]天气变暖了。快用掉它或把它冷藏起来。[/color]

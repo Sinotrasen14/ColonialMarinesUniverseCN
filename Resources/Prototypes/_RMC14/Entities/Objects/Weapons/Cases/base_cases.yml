@@ -2,7 +2,7 @@
   abstract: true
   parent: BaseStorageItem
   id: RMCCaseBase
-  name: 案例
+  name: "case"
   components:
   - type: Sprite
     noRot: true
@@ -36,8 +36,8 @@
   parent: RMCCaseBase
   id: RMCGunCaseBase
   abstract: true
-  name: 基础枪盒
-  description: 一个枪盒。
+  name: "base gun case"
+  description: "A gun case."
   components:
   - type: RMCUnfoldCardboard
     spawns:
@@ -47,8 +47,8 @@
   parent: RMCCaseBase
   id: RMCBaseEquipmentCase
   abstract: true
-  name: 基础装备箱
-  description: 一个装备配置箱。
+  name: "base equipment case"
+  description: "A loadout case."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/loadout_kits.rsi

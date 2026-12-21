@@ -1,0 +1,80 @@
+ent-RMCPropVehicleVanCandy = { "van" }
+    .desc = { "An old van, seems to be filled with... Candy?" }
+
+ent-RMCPropVehicleTractorSnow = { "tractor" }
+    .desc = { "An old cargo truck, seems to be broken down." }
+
+ent-RMCPropVehicleTractor = { "tractor" }
+    .desc = { "An old tractor, seems to be broken down." }
+
+ent-RMCPropVehicleCrawlerCrate2 = { "colony crawler" }
+    .desc = { "It is a tread bound crawler used in harsh conditions. Supplied by Orbital Blue International; 'Your friends, in the Aerospace business.' A subsidiary of We-Yu." }
+
+ent-RMCPropVehicleCrawlerFuel = { "colony crawler" }
+    .desc = { "It is a tread bound crawler used in harsh conditions. Supplied by Orbital Blue International; 'Your friends, in the Aerospace business.' A subsidiary of We-Yu." }
+
+ent-RMCPropVehicleCargoCraneCargoSnow = { "cargo crane" }
+    .desc = { "A crane used for loading and unloading cargo." }
+
+ent-RMCPropVehicleCrawler = { "colony crawler" }
+    .desc = { "It is a tread bound crawler used in harsh conditions. Supplied by Orbital Blue International; 'Your friends, in the Aerospace business.' A subsidiary of We-Yu." }
+
+ent-RMCPropVehicleCrawlerCrate3 = { "colony crawler" }
+    .desc = { "It is a tread bound crawler used in harsh conditions. Supplied by Orbital Blue International; 'Your friends, in the Aerospace business.' A subsidiary of We-Yu." }
+
+ent-RMCPropVehicleCrawlerCrate = { "colony crawler" }
+    .desc = { "It is a tread bound crawler used in harsh conditions. Supplied by Orbital Blue International; 'Your friends, in the Aerospace business.' A subsidiary of We-Yu." }
+
+ent-RMCPropVehicleVanDamaged = { "van" }
+    .desc = { "An old van, seems to be broken down." }
+
+ent-RMCPropVehicleTruckCargoSnow = { "truck" }
+    .desc = { "An old cargo truck, seems to be broken down." }
+
+ent-RMCPropVehicleTruckMining = { "truck" }
+    .desc = { "An old mining truck, seems to be broken down." }
+
+ent-RMCPropVehicleCargoCrane = { "cargo crane" }
+    .desc = { "A crane used for loading and unloading cargo." }
+
+ent-RMCPropVehicleTractorDamaged = { "tractor" }
+    .desc = { "An old cargo truck, seems to be broken down." }
+
+ent-RMCPropVehicleTruckCargo = { "truck" }
+    .desc = { "An old cargo truck, seems to be broken down." }
+
+ent-RMCPropVehicleCargoCraneCargo = { "cargo crane" }
+    .desc = { "A crane used for loading and unloading cargo." }
+
+ent-RMCPropVehicleTruck = { "truck" }
+    .desc = { "An old truck, seems to be broken down." }
+
+ent-RMCPropVehicleTruckSnow = { "truck" }
+    .desc = { "An old truck, seems to be broken down." }
+
+ent-RMCPropVehicleCrawlerCrateWY = { "colony crawler" }
+    .desc = { "It is a tread bound crawler used in harsh conditions. Supplied by Orbital Blue International; 'Your friends, in the Aerospace business.' A subsidiary of We-Yu." }
+
+ent-RMCPropVehicleCargoCraneSnow = { "cargo crane" }
+    .desc = { "A crane used for loading and unloading cargo." }
+
+ent-RMCPropVehicleCargoCraneDestroyed = { "cargo crane" }
+    .desc = { "A crane used for loading and unloading cargo." }
+
+ent-RMCPropVehicleCrawlerCovered = { "colony crawler" }
+    .desc = { "It is a tread bound crawler used in harsh conditions. Supplied by Orbital Blue International; 'Your friends, in the Aerospace business.' A subsidiary of We-Yu." }
+
+ent-RMCPropVehicleVan = { "van" }
+    .desc = { "An old van, seems to be broken down." }
+
+ent-RMCPropVehicleVanSnow = { "van" }
+    .desc = { "An old van, seems to be broken down." }
+
+ent-RMCPropVehicleTruckBroken = { "truck" }
+    .desc = { "An old truck, seems to be broken down." }
+
+ent-RMCPropVehicleCargoCraneAltHitbox = { "cargo crane" }
+    .desc = { "A crane used for loading and unloading cargo." }
+
+ent-RMCPropVehicleCargoCraneAltHitboxWest = { "cargo crane" }
+    .desc = { "A crane used for loading and unloading cargo." }

@@ -4,7 +4,7 @@
   - AppearanceVulpkanin
   - RMCBaseMobSpeciesOrganic
   id: RMCMobVulpkanin
-  name: 乌里斯特·C.M·麦克沃尔普 | Urist C.M McVulp
+  name: "Urist C.M McVulp"
   suffix: RMC14
   components:
   - type: HumanoidProfile
@@ -56,10 +56,10 @@
 
 - type: entity
   parent: AppearanceVulpkanin
-  name: 狐人占位角色 | Vulpkanin Dummy
+  name: "Vulpkanin Dummy"
   id: MobVulpkaninDummy
   categories: [HideSpawnMenu]
-  description: 用于角色设置界面的狐人占位角色。 | A dummy vulpkanin meant to be used in character setup.
+  description: "A dummy vulpkanin meant to be used in character setup."
   components:
   - type: HumanoidProfile
     species: Vulpkanin

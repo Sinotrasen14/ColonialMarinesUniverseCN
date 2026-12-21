@@ -2,7 +2,7 @@
 - type: entity
   parent: PottedPlantRandom
   id: CMPottedPlantRandom
-  name: 随机盆栽生成器
+  name: "random potted plant spawner"
   suffix: RMC
   components:
   - type: RandomSpawner
@@ -46,7 +46,7 @@
   parent: PottedPlantBase
   id: CMPottedPlantBase
   abstract: true
-  name: 盆栽植物
+  name: "potted plant"
   description: ""
   suffix: RMC
   components:

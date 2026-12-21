@@ -4,8 +4,8 @@
   parent: [BaseStructure, StructureHealthFurnitureWeak]
   id: TableFrame
   # BaseStructure and not BaseTable, since these shouldn't be climbable/placeable.
-  name: 桌架 | table frame
-  description: 构成桌架的金属件。 | Pieces of metal that make the frame of a table.
+  name: "table frame"
+  description: "Pieces of metal that make the frame of a table."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/frame.rsi
@@ -49,8 +49,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthFurnitureWeak]
   id: CounterWoodFrame
-  name: 木制柜台框架 | wooden counter frame
-  description: 构成桌子框架的木块。 | Pieces of wood that make the frame of a table.
+  name: "wooden counter frame"
+  description: "Pieces of wood that make the frame of a table."
   components:
   - type: SpriteFade
   - type: Sprite
@@ -94,8 +94,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthFurnitureWeak]
   id: CounterMetalFrame
-  name: 金属柜台框架 | metal counter frame
-  description: 构成桌子框架的金属件。 | Pieces of metal that make the frame of a table.
+  name: "metal counter frame"
+  description: "Pieces of metal that make the frame of a table."
   components:
   - type: SpriteFade
   - type: Sprite
@@ -138,8 +138,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurniture]
   id: Table
-  name: 桌子 | table
-  description: 一块方形的金属板，由四条金属腿支撑。 | A square piece of metal standing on four metal legs.
+  name: "table"
+  description: "A square piece of metal standing on four metal legs."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/generic.rsi
@@ -170,8 +170,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurniture]
   id: TableReinforced
-  name: 加固桌 | reinforced table
-  description: 一块方形金属板，由四条金属腿支撑。格外坚固。 | A square piece of metal standing on four metal legs. Extra robust.
+  name: "reinforced table"
+  description: "A square piece of metal standing on four metal legs. Extra robust."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/reinforced.rsi
@@ -209,8 +209,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurnitureWeak]
   id: TableGlass
-  name: 玻璃桌 | glass table
-  description: 一块方形玻璃，立在四条金属腿上。 | A square piece of glass, standing on four metal legs.
+  name: "glass table"
+  description: "A square piece of glass, standing on four metal legs."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/glass.rsi
@@ -251,8 +251,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurnitureWeak]
   id: TableCard
-  name: 纸板桌 | cardboard table
-  description: 纸板包裹在金属桌架上。 | Cardboard sheets wrapped around a metal table frame.
+  name: "cardboard table"
+  description: "Cardboard sheets wrapped around a metal table frame."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/card.rsi
@@ -292,8 +292,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurniture]
   id: TableReinforcedGlass
-  name: 强化玻璃桌 | reinforced glass table
-  description: 一块方形玻璃，立于四条金属腿上。格外坚固。 | A square piece of glass, standing on four metal legs. Extra robust.
+  name: "reinforced glass table"
+  description: "A square piece of glass, standing on four metal legs. Extra robust."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/r_glass.rsi
@@ -335,8 +335,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurnitureWeak]
   id: TablePlasmaGlass
-  name: 等离子玻璃桌 | plasma glass table
-  description: 一块方形的等离子玻璃，立在四条金属腿上。真漂亮！ | A square piece of plasma glass, standing on four metal legs. Pretty!
+  name: "plasma glass table"
+  description: "A square piece of plasma glass, standing on four metal legs. Pretty!"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/plasma.rsi
@@ -378,8 +378,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurniture]
   id: TableBrass
-  name: 黄铜桌 | brass table
-  description: 一张闪亮、耐腐蚀的黄铜桌。蒸汽朋克！ | A shiny, corrosion resistant brass table. Steampunk!
+  name: "brass table"
+  description: "A shiny, corrosion resistant brass table. Steampunk!"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/brass.rsi
@@ -407,8 +407,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurniture]
   id: TableWood
-  name: 木桌 | wood table
-  description: 不要对它使用火。传言说它很容易燃烧。 | Do not apply fire to this. Rumour says it burns easily.
+  name: "wood table"
+  description: "Do not apply fire to this. Rumour says it burns easily."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/wood.rsi
@@ -439,8 +439,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurnitureWeak]
   id: TableCarpet
-  name: 赌桌 | gambling table
-  description: 来赌一把吧，牛仔。 | Play em' cowboy.
+  name: "gambling table"
+  description: "Play em' cowboy."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/carpet.rsi
@@ -477,8 +477,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurniture]
   id: TableStone
-  name: 石桌 | stone table
-  description: 毫不夸张地说，这是你见过的最结实的东西。 | Literally the sturdiest thing you have ever seen.
+  name: "stone table"
+  description: "Literally the sturdiest thing you have ever seen."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/stone.rsi
@@ -502,8 +502,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurniture]
   id: TableWeb
-  name: 网页表格 | web table
-  description: 真的很顺滑，而且耐用得出奇。 | Really smooth and surprisingly durable.
+  name: "web table"
+  description: "Really smooth and surprisingly durable."
   components:
   - type: Damageable
     damageModifierSet: ThreadMod
@@ -537,8 +537,8 @@
 - type: entity
   parent: [TableBase, StructureHealthFurniture]
   id: TableXeno
-  name: 异形桌 | xeno table
-  description: 我不会把餐具放在上面。 | I wouldn't put the silverware on it.
+  name: "xeno table"
+  description: "I wouldn't put the silverware on it."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/xeno.rsi
@@ -567,8 +567,8 @@
   abstract: true
   parent: [TableBase, StructureHealthFurnitureWeak]
   id: TableFancyBase
-  name: 华丽桌子 | fancy table
-  description: 昂贵而华丽。 | Expensive and rich.
+  name: "fancy table"
+  description: "Expensive and rich."
   components:
   - type: Damageable
     damageModifierSet: WoodMod
@@ -813,8 +813,8 @@
 - type: entity
   parent: [TableBase, BaseStructureHealth]
   id: TableDebug
-  name: 桌子 | table
-  description: 穿上编程袜！！ | PUT ON THEM CODERSOCKS!!
+  name: "table"
+  description: "PUT ON THEM CODERSOCKS!!"
   suffix: DEBUG
   components:
   - type: Sprite
@@ -834,8 +834,8 @@
 - type: entity
   parent: [CounterBase, StructureHealthFurniture]
   id: TableCounterWood
-  name: 木制柜台 | wood counter
-  description: 不要对此使用火。传言说它很容易燃烧。 | Do not apply fire to this. Rumour says it burns easily.
+  name: "wood counter"
+  description: "Do not apply fire to this. Rumour says it burns easily."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/counterwood.rsi
@@ -876,8 +876,8 @@
 - type: entity
   parent: [CounterBase, StructureHealthFurniture]
   id: TableCounterMetal
-  name: 金属柜台 | metal counter
-  description: 看起来是个放饮料的好地方。 | Looks like a good place to put a drink down.
+  name: "metal counter"
+  description: "Looks like a good place to put a drink down."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Tables/countermetal.rsi

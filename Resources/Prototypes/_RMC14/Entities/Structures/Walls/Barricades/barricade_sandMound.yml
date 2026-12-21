@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCBarricadeSnow
   id: sandMound
-  name: 沙堆
-  description: 一堆沙子，可用作掩体。从统计数据来看，作为掩体，它比稀薄的空气更好。
+  name: "sand mound"
+  description: "A pile of sand that can be used as cover. Statistically better than thin air as cover."
   components:
   - type: Sprite
     color: "#cc7939"

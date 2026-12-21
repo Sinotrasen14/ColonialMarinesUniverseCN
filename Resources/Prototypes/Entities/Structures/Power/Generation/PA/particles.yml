@@ -1,6 +1,6 @@
 - type: entity
-  name: 粒子 | particles
-  description: 加速粒子。 | Accelerated particles.
+  name: "particles"
+  description: "Accelerated particles."
   id: ParticlesProjectile
   parent: BaseBullet
   categories: [HideSpawnMenu]
@@ -51,8 +51,8 @@
     - Power
 
 - type: entity
-  name: 反粒子 | anti particles
-  description: 加速的负粒子。 | Accelerated negative particles.
+  name: "anti particles"
+  description: "Accelerated negative particles."
   id: AntiParticlesProjectile
   parent: ParticlesProjectile
   categories: [HideSpawnMenu]

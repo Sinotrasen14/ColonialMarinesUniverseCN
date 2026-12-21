@@ -1,1 +1,1 @@
-cmu-verb-categories-gestures = Gestures
+cmu-verb-categories-gestures = 手势

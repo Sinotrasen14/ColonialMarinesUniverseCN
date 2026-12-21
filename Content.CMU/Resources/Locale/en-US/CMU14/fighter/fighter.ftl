@@ -250,10 +250,8 @@ cmu-fighter-eject-self-warning = 这将单独弹射【你】的座椅.飞行员�
 cmu-fighter-eject-cancel = 坚守岗位
 cmu-fighter-eject-confirm = 确认弹射！
 cmu-fighter-eject-fired = 弹射离机！降落伞已展开！
-ent-CMUFighterManpad = EMBLR 便携防空导弹
-    .desc = 一种单兵肩扛式防空发射器.装入 EMBLR 70mm 防空火箭弹后，双手持握并选择“瞄准空域”动作，可拦截穿过你所在扇区的敌机.放下发射器将取消锁定.每次发射后需重新装填.
-ent-CMUActionManpadAim = 瞄准空域
-    .desc = 举起双手持握的便携式防空导弹，警戒你当前的空域扇区.当导弹发现掠过的敌机时会自动捕获并开火.再次切换可放下武器并取消目标捕获.
+
+
 cmu-manpad-requires-wield = 请先将便携防空导弹置于主手，然后双手持握举起.
 cmu-manpad-aiming = 防空导弹已举起.正在警戒搜寻你所在扇区内的敌机.
 cmu-manpad-lowered = 防空导弹已放下.目标搜索捕获已取消.
@@ -261,9 +259,7 @@ cmu-manpad-examine-safe = [color=gray]发射器已放下.双手持握并使用�
 cmu-manpad-examine-aimed = [color=orange]发射器已举起.正在警戒当前区域.[/color]
 cmu-manpad-iff-unknown = 无法验证敌我识别.防空导弹保持安全锁定.
 cmu-manpad-empty = 防空发射器已空.请先装填一枚 EMBLR 70mm 防空火箭.
-ent-CMUFighterManpadNoIFF = EMBLR 便携式防空导弹
-    .suffix = 无敌我识别，攻击所有空域目标
-    .desc = 已短接绕过敌我识别（IFF）互锁的单兵肩射防空发射器.双手持握并瞄准空域时，会自动拦截射击穿过该扇区的【任何】有人驾驶战机，包括友军战机！使用 EMBLR 70mm 弹药.
+
 cmu-manpad-aiming-all = 防空导弹已举起.敌我识别已关闭：将攻击此扇区内任何战机，包括友机！
 cmu-manpad-examine-no-iff = [color=red]敌我识别已短接跳过.该发射器极度危险，会向包括友机在内的所有目标开火！[/color]
 cmu-manpad-radar-title = 便携防空雷达 / 空域扫描
@@ -279,8 +275,7 @@ cmu-manpad-radar-scanning = 防空警戒中 · 正在搜寻当前区域空中目
 cmu-manpad-radar-legend = 绿色：友军 | 红色：敌对目标 | 黄色：未知目标
     青色：你 / 你的防区 | 圆环：正在锁定
 cmu-manpad-radar-height = 飞行高度 { $height } 米
-ent-CMUActionBoilerWatchAirspace = 瞄准空域
-    .desc = 警戒你所在的扇区，并向掠过空域的飞行器自动喷射等离子球.开阔露天下静止 2 秒即可捕获空中目标.每次喷射消耗 200 点等离子体，冷却时间 15 秒.再次点击可停止警戒.
+
 cmu-boiler-air-watching = 你抬头仰望天空，准备向穿越这个扇区的战机喷吐炽热等离子体.
 cmu-boiler-air-lowered = 你收回目光，停止搜寻空域目标.
 cmu-boiler-air-title = 锅炉异形 / 空域

@@ -1,13 +1,13 @@
-cmu-govfor-low-pop-armor = Armored support is limited due to low population. Govfor can unlock APCs and tanks through Intel.
-cmu-govfor-low-pop-apc = Due to low population, Govfor must unlock APCs through Intel.
-cmu-govfor-low-pop-tank = Due to low population, Govfor must unlock tanks through Intel.
+cmu-govfor-low-pop-armor = 由于人口稀少，装甲支援有限。Govfor 可以通过 Intel 解锁 APC 和坦克。
+cmu-govfor-low-pop-apc = 由于人口稀少，Govfor 必须通过 Intel 解锁 APC。
+cmu-govfor-low-pop-tank = 由于人口稀少，Govfor 必须通过 Intel 解锁坦克。
 
-cmu-tech-insurgency-apc = Authorize APC deployment
-cmu-tech-insurgency-apc-desc = Use intel to unlock your platoon’s APCs at the vehicle lift.
-cmu-tech-insurgency-tank = Authorize tank deployment
-cmu-tech-insurgency-tank-desc = Use intel to unlock your platoon’s tank at the vehicle lift.
+cmu-tech-insurgency-apc = 授权部署 APC
+cmu-tech-insurgency-apc-desc = 使用 intel 在载具升降点解锁你排的 APC。
+cmu-tech-insurgency-tank = 授权部署坦克
+cmu-tech-insurgency-tank-desc = 使用 intel 在载具升降点解锁你排的坦克。
 
-cmu-tech-govfor-apc = Authorize APC deployment
-cmu-tech-govfor-apc-desc = Use intel to unlock your platoon’s APCs at the vehicle lift.
-cmu-tech-govfor-tank = Authorize tank deployment
-cmu-tech-govfor-tank-desc = Use intel to unlock your platoon’s tank at the vehicle lift.
+cmu-tech-govfor-apc = 授权部署 APC
+cmu-tech-govfor-apc-desc = 使用 intel 在载具升降点解锁你排的 APC。
+cmu-tech-govfor-tank = 授权部署坦克
+cmu-tech-govfor-tank-desc = 使用 intel 在载具升降点解锁你排的坦克。

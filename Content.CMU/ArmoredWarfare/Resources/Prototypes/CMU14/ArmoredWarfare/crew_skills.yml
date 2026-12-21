@@ -1,0 +1,17 @@
+- type: entity
+  parent: RMCSkillBase
+  id: CMUSkillTankCommander
+  name: 车长
+  categories: [HideSpawnMenu]
+
+- type: entity
+  parent: RMCPamphletAdmin
+  id: CMUPamphletAdminTankCommander1
+  name: 车长1教学手册
+  description: 阅读后可获得一级车长技能和二级医疗技能，并领取一个急救医疗包。
+  components:
+  - type: SkillPamphlet
+    addSkills:
+      CMUSkillTankCommander: 1
+      RMCSkillMedical: 2
+  - type: CMUCommanderPamphletReward

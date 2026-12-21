@@ -7,8 +7,8 @@
 - type: entity
   parent: CMBaseMachineCircuitboard
   id: CMUChemSynthesizerMachineCircuitboard
-  name: chemical synthesizer machine board
-  description: A machine printed circuit board for a chemical synthesizer.
+  name: 化学合成机电路板
+  description: 用于化学合成机的机器印刷电路板。
   components:
   - type: Sprite
     state: power_mod
@@ -22,8 +22,8 @@
 - type: entity
   parent: CMBaseMachineCircuitboard
   id: CMUTrayArmHarvesterMachineCircuitboard
-  name: harvester arm machine board
-  description: A machine printed circuit board for a hydroponics harvester arm.
+  name: 采收臂机电路板
+  description: 用于水培采收臂的机器印刷电路板。
   components:
   - type: Sprite
     state: power_mod
@@ -36,8 +36,8 @@
 - type: entity
   parent: CMBaseMachineCircuitboard
   id: CMUTrayArmPlanterMachineCircuitboard
-  name: planter arm machine board
-  description: A machine printed circuit board for a hydroponics planter arm.
+  name: 种植臂机电路板
+  description: 用于水培种植臂的机器印刷电路板。
   components:
   - type: Sprite
     state: power_mod

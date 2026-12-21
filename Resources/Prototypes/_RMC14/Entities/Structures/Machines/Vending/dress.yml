@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCAutomatedPersonalUniformCloset
-  name: 自动个人制服衣柜
-  description: 一个自动衣柜，与一个存放大量标准制式礼服款式的巨大储存库相连。
+  name: "automated personal uniform closet"
+  description: "An automated closet hooked up to a colossal storage of standard-issue dress uniform variants."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/dress.rsi
@@ -496,8 +496,8 @@
 - type: entity
   parent: RMCGunCaseBase
   id: RMCUniformCaseDressEnlisted
-  name: 士兵礼服制服箱
-  description: 一个装有士兵礼服制服的箱子。
+  name: "enlisted dress uniform case"
+  description: "A case containing the dress uniform for an enlisted person."
   components:
   - type: Storage
     maxItemSize: Normal
@@ -517,8 +517,8 @@
 - type: entity
   parent: RMCGunCaseBase
   id: RMCUniformCaseDressNCO
-  name: 士官礼服箱
-  description: 装有士官礼服的箱子。
+  name: "nco dress uniform case"
+  description: "A case containing the dress uniform for a non-commissioned officer."
   components:
   - type: Storage
     maxItemSize: Normal
@@ -538,8 +538,8 @@
 - type: entity
   parent: RMCGunCaseBase
   id: RMCUniformCaseDressOfficer
-  name: 军官礼服箱
-  description: 一个装有军官礼服的箱子。
+  name: "officer dress uniform case"
+  description: "A case containing the dress uniform for a commissioned officer."
   components:
   - type: Storage
     maxItemSize: Normal
@@ -559,8 +559,8 @@
 - type: entity
   parent: RMCGunCaseBase
   id: RMCUniformCaseService
-  name: 制服箱
-  description: 一个装有标准配发制服的箱子。
+  name: "service uniform case"
+  description: "A case containing a standard-issue service uniform."
   components:
   - type: Storage
     maxItemSize: Normal

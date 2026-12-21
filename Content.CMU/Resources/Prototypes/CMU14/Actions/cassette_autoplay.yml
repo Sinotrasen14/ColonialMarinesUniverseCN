@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCActionCassetteBase
   id: CMUActionCassetteAutoplay
-  name: Autoplay
-  description: Toggles moving on to the next song by itself when the current one ends.
+  name: 自动播放
+  description: 切换为在当前歌曲结束后自动进入下一首。
   components:
   - type: Action
   - type: Sprite

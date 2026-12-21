@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: CMSoap
-  name: 肥皂
-  description: 一块便宜的肥皂。没有气味。
+  name: "soap"
+  description: "A cheap bar of soap. Doesn't smell."
   components:
   - type: Tag
     tags:
@@ -44,10 +44,10 @@
     residueColor: residue-green
 
 - type: entity
-  name: 肥皂
+  name: "soap"
   id: CMSoapDeluxe
   parent: CMSoap
-  description: 一块豪华的 Waffle Co. 品牌肥皂。闻起来有草莓味。
+  description: "A deluxe Waffle Co. brand bar of soap. Smells of strawberries."
   components:
   - type: Sprite
     state: soap_deluxe
@@ -58,10 +58,10 @@
     residueColor: residue-brown
 
 - type: entity
-  name: 肥皂
+  name: "soap"
   id: CMSoapSyndie
   parent: CMSoap
-  description: 一块不可信的肥皂。散发着恐惧的气味。
+  description: "An untrustworthy bar of soap. Smells of fear."
   components:
   - type: Sprite
     state: soap_syndie
@@ -76,10 +76,10 @@
     - punishment
 
 - type: entity
-  name: 肥皂
+  name: "soap"
   id: CMSoapNT
   parent: CMSoap
-  description: 一块WeYa牌肥皂。闻起来有福龙的味道。
+  description: "A WeYa brand bar of soap. Smells of phoron."
   components:
   - type: Sprite
     state: soap_nt

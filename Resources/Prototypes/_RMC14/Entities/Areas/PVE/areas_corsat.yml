@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaCorsat
-  name: 科萨特
+  name: "CORSAT"
   suffix: CORSAT Area
   components:
   - type: Sprite
@@ -23,7 +23,7 @@
 - type: entity
   parent: RMCAreaCorsat
   id: RMCAreaCorsatLandingConsole
-  name: "LZ1 ‘伽马’"
+  name: "LZ1 'Gamma'"
   components:
   - type: Sprite
     state: corsat_telecomms
@@ -33,7 +33,7 @@
 - type: entity
   parent: RMCAreaCorsat
   id: RMCAreaCorsatLandingConsole2
-  name: "LZ2 ‘西格玛’"
+  name: "LZ2 'Sigma'"
   components:
   - type: Sprite
     state: corsat_telecomms
@@ -43,7 +43,7 @@
 - type: entity
   parent: RMCAreaCorsat
   id: RMCAreaCorsatEmergencyAccess
-  name: 未知区域
+  name: "Unknown Area"
   components:
   - type: Sprite
     state: corsat_hull
@@ -62,7 +62,7 @@
 - type: entity
   parent: RMCAreaCorsat
   id: RMCAreaCorsatSigma
-  name: 西格玛区
+  name: "Sigma Sector"
   components:
   - type: Sprite
     state: corsat_hull
@@ -70,7 +70,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaNorth
-  name: 西格玛区北走廊
+  name: "Sigma Sector North Hallway"
   components:
   - type: Sprite
     state: sigma_hallway_north
@@ -80,7 +80,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaHangar
-  name: 西格玛登陆湾
+  name: "Landing Bay Sigma"
   components:
   - type: Sprite
     state: sigma_hangar
@@ -91,7 +91,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangar
   id: RMCAreaCorsatSigmaHangarMonorail
-  name: 西格玛单轨站
+  name: "Sigma Monorail Station"
   components:
   - type: Sprite
     state: monorail
@@ -101,7 +101,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangarMonorail
   id: RMCAreaCorsatSigmaHangarMonorailControl
-  name: Sigma单轨控制
+  name: "Sigma Monorail Control"
   components:
   - type: Sprite
     state: monorail
@@ -111,7 +111,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangarMonorail
   id: RMCAreaCorsatSigmaHangarMonorailRailcart
-  name: CORSAT单轨列车
+  name: "CORSAT Monorail"
   components:
   - type: Sprite
     state: railcart
@@ -130,7 +130,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangarMonorail
   id: RMCAreaCorsatSigmaHangarMonorailRailcart_transit
-  name: CORSAT单轨交通
+  name: "CORSAT Monorail transit"
   components:
   - type: Sprite
     state: railcart
@@ -149,7 +149,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangar
   id: RMCAreaCorsatSigmaHangarCargo
-  name: 西格玛机库货物检查站
+  name: "Sigma Hangar Cargo Checkpoint"
   components:
   - type: Sprite
     state: sigma_hangar
@@ -157,7 +157,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangar
   id: RMCAreaCorsatSigmaHangarCheckpoint
-  name: 西格玛机库检查点
+  name: "Sigma Hangar Checkpoint"
   components:
   - type: Sprite
     state: sigma_hangar
@@ -167,7 +167,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangar
   id: RMCAreaCorsatSigmaHangarId
-  name: 西格玛机库 ID 检查点
+  name: "Sigma Hangar ID Checkpoint"
   components:
   - type: Sprite
     state: corsat_id
@@ -177,7 +177,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangar
   id: RMCAreaCorsatSigmaHangarArrivals
-  name: 西格玛到达
+  name: "Sigma Arrivals"
   components:
   - type: Sprite
     state: sigma_arrivals
@@ -187,7 +187,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangar
   id: RMCAreaCorsatSigmaHangarOffice
-  name: 西格玛机库办公室
+  name: "Sigma Hangar Office"
   components:
   - type: Sprite
     state: sigma_hangar_office
@@ -197,7 +197,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaHangar
   id: RMCAreaCorsatSigmaHangarSecurity
-  name: 西格玛机库安保
+  name: "Sigma Hangar Security"
   components:
   - type: Sprite
     state: sigma_hangar_security
@@ -207,7 +207,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaAirlockEast
-  name: 西格玛穹顶东气闸
+  name: "Sigma Dome East Airlock"
   components:
   - type: Sprite
     state: sigma_airlock_east
@@ -217,7 +217,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaAirlockEast
   id: RMCAreaCorsatSigmaAirlockEastId
-  name: 西格玛东区身份检查站
+  name: "Sigma East ID Checkpoint"
   components:
   - type: Sprite
     state: corsat_id
@@ -227,7 +227,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaAirlockSouth
-  name: 西格玛穹顶南气闸
+  name: "Sigma Dome South Airlock"
   components:
   - type: Sprite
     state: sigma_airlock_south
@@ -235,7 +235,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaAirlockSouth
   id: RMCAreaCorsatSigmaAirlockSouthId
-  name: 西格玛南部身份检查站
+  name: "Sigma South ID Checkpoint"
   components:
   - type: Sprite
     state: corsat_id
@@ -243,7 +243,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaAirlockControl
-  name: 西格玛穹顶控制模块
+  name: "Sigma Dome Control Module"
   components:
   - type: Sprite
     state: sigma_control
@@ -251,7 +251,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaCargo
-  name: 西格玛货运
+  name: "Sigma Cargo"
   components:
   - type: Sprite
     state: sigma_cargo
@@ -261,7 +261,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaLaundry
-  name: 西格玛洗衣店
+  name: "Sigma Laundry"
   components:
   - type: Sprite
     state: sigma_laundry
@@ -271,7 +271,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaLavatory
-  name: 西格玛盥洗室
+  name: "Sigma Lavatory"
   components:
   - type: Sprite
     state: sigma_lavatory
@@ -281,7 +281,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaCafe
-  name: 西格玛咖啡馆
+  name: "Sigma Cafe"
   components:
   - type: Sprite
     state: sigma_cafe
@@ -291,7 +291,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaDorms
-  name: Sigma住宅模块
+  name: "Sigma Residential Module"
   components:
   - type: Sprite
     state: sigma_residential
@@ -301,7 +301,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaCheckpoint
-  name: Sigma安全检查站
+  name: "Sigma Security Checkpoint"
   components:
   - type: Sprite
     state: sigma_security_checkpoint
@@ -311,7 +311,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaSoutheast
-  name: 西格玛区东南走廊
+  name: "Sigma Sector Southeast Hallways"
   components:
   - type: Sprite
     state: sigma_hallway_southeast
@@ -319,7 +319,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSoutheast
   id: RMCAreaCorsatSigmaSoutheastGenerator
-  name: CORSAT 次级发电机
+  name: "CORSAT Secondary Generators"
   components:
   - type: Sprite
     state: secondary_core
@@ -338,7 +338,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSoutheast
   id: RMCAreaCorsatSigmaSoutheastTelecomm
-  name: CORSAT电信
+  name: "CORSAT Telecommunications"
   components:
   - type: Sprite
     state: corsat_telecomms
@@ -356,7 +356,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSoutheast
   id: RMCAreaCorsatSigmaSoutheastDatalab
-  name: 西格玛数据实验室
+  name: "Sigma Data Laboratory"
   components:
   - type: Sprite
     state: sigma_data_lab
@@ -374,7 +374,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSoutheast
   id: RMCAreaCorsatSigmaSoutheastDataoffice
-  name: 西格玛数据办公室
+  name: "Sigma Data Office"
   components:
   - type: Sprite
     state: sigma_data_offices
@@ -382,7 +382,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSoutheast
   id: RMCAreaCorsatSigmaSoutheastDatamaint
-  name: Sigma数据维护
+  name: "Sigma Data Maintenance"
   components:
   - type: Sprite
     state: sigma_data_lab
@@ -390,7 +390,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaSouth
-  name: 西格玛区南走廊
+  name: "Sigma Sector South Hallways"
   components:
   - type: Sprite
     state: sigma_hallway_south
@@ -398,7 +398,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSouth
   id: RMCAreaCorsatSigmaSouthComplex
-  name: 西格玛研究综合体
+  name: "Sigma Research Complex"
   components:
   - type: Sprite
     state: sigma_complex
@@ -408,7 +408,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSouthComplex
   id: RMCAreaCorsatSigmaSouthComplexTeleporter
-  name: 西格玛传送器
+  name: "Sigma Teleporter"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas.rsi
@@ -427,7 +427,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSouth
   id: RMCAreaCorsatSigmaSouthRobotics
-  name: 西格玛机器人实验室
+  name: "Sigma Robotics Laboratory"
   components:
   - type: Sprite
     state: robotics
@@ -437,7 +437,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSouth
   id: RMCAreaCorsatSigmaSouthEngineering
-  name: 西格玛工程
+  name: "Sigma Engineering"
   components:
   - type: Sprite
     state: sigma_engineering
@@ -447,7 +447,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSouth
   id: RMCAreaCorsatSigmaSouthSecurity
-  name: 西格玛安全中心
+  name: "Sigma Security Hub"
   components:
   - type: Sprite
     state: sigma_security
@@ -457,7 +457,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaSouth
   id: RMCAreaCorsatSigmaSouthOffices
-  name: 西格玛办公室
+  name: "Sigma Offices"
   components:
   - type: Sprite
     state: sigma_offices
@@ -465,7 +465,7 @@
 - type: entity
   parent: RMCAreaCorsatSigma
   id: RMCAreaCorsatSigmaBiodome
-  name: 生物穹顶西格玛
+  name: "Biodome Sigma"
   components:
   - type: Sprite
     state: sigma_biodome
@@ -473,7 +473,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaBiodome
   id: RMCAreaCorsatSigmaBiodomeIce
-  name: 西格玛生物穹顶
+  name: "Biodome Sigma"
   components:
   - type: Sprite
     state: sigma_biodome
@@ -481,7 +481,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaBiodome
   id: RMCAreaCorsatSigmaBiodomeTestgrounds
-  name: Sigma生物穹顶试验场
+  name: "Sigma Biodome Testing Grounds"
   components:
   - type: Sprite
     state: sigma_testgrounds
@@ -489,7 +489,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaBiodome
   id: RMCAreaCorsatSigmaBiodomeGunrange
-  name: 西格玛生物穹顶射击场
+  name: "Sigma Biodome Firing Range"
   components:
   - type: Sprite
     state: sigma_gunrange
@@ -497,7 +497,7 @@
 - type: entity
   parent: RMCAreaCorsatSigmaBiodome
   id: RMCAreaCorsatSigmaBiodomeScrapyard
-  name: 西格玛生物穹顶废料场
+  name: "Sigma Biodome Scrapyard"
   components:
   - type: Sprite
     state: sigma_scrapyard
@@ -505,7 +505,7 @@
 - type: entity
   parent: RMCAreaCorsat
   id: RMCAreaCorsatGamma
-  name: 伽马区
+  name: "Gamma Sector"
   components:
   - type: Sprite
     state: corsat_hull
@@ -513,7 +513,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaHangar
-  name: 伽马着陆湾
+  name: "Landing Bay Gamma"
   components:
   - type: Sprite
     state: gamma_hangar
@@ -524,7 +524,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangar
   id: RMCAreaCorsatGammaHangarMonorail
-  name: 伽马单轨站
+  name: "Gamma Monorail Station"
   components:
   - type: Sprite
     state: monorail
@@ -534,7 +534,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangarMonorail
   id: RMCAreaCorsatGammaHangarMonorailControl
-  name: 伽马单轨控制
+  name: "Gamma Monorail Control"
   components:
   - type: Sprite
     state: monorail
@@ -542,7 +542,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangarMonorail
   id: RMCAreaCorsatGammaHangarMonorailRailcart
-  name: CORSAT 轨道车
+  name: "CORSAT Railcart"
   components:
   - type: Sprite
     state: railcart
@@ -561,7 +561,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangar
   id: RMCAreaCorsatGammaHangarCargo
-  name: 伽马机库货物检查站
+  name: "Gamma Hangar Cargo Checkpoint"
   components:
   - type: Sprite
     state: gamma_hangar
@@ -571,7 +571,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangar
   id: RMCAreaCorsatGammaHangarCheckpoint
-  name: 伽马机库检查点
+  name: "Gamma Hangar Checkpoint"
   components:
   - type: Sprite
     state: gamma_hangar
@@ -581,7 +581,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangar
   id: RMCAreaCorsatGammaHangarOffice
-  name: 伽马机库办公室
+  name: "Gamma Hangar Office"
   components:
   - type: Sprite
     state: gamma_hangar_office
@@ -591,7 +591,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangar
   id: RMCAreaCorsatGammaHangarFlightcontrol
-  name: CORSAT飞行控制中心
+  name: "CORSAT Flight Control Center"
   components:
   - type: Sprite
     state: flight_center
@@ -601,7 +601,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangar
   id: RMCAreaCorsatGammaHangarSecurity
-  name: 伽马机库安保
+  name: "Gamma Hangar Security"
   components:
   - type: Sprite
     state: gamma_hangar_security
@@ -611,7 +611,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaHangar
   id: RMCAreaCorsatGammaHangarArrivals
-  name: 伽马到达
+  name: "Gamma Arrivals"
   components:
   - type: Sprite
     state: gamma_arrivals
@@ -621,7 +621,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaFoyer
-  name: 伽马门厅
+  name: "Gamma Foyer"
   components:
   - type: Sprite
     state: gamma_foyer
@@ -631,7 +631,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaHallwaymain
-  name: 伽马区西走廊
+  name: "Gamma Sector West Hallway"
   components:
   - type: Sprite
     state: gamma_hallway_main
@@ -639,7 +639,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaHallwaysouth
-  name: 伽马扇区南走廊
+  name: "Gamma Sector South Hallways"
   components:
   - type: Sprite
     state: gamma_hallway_south
@@ -647,7 +647,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaResidential
-  name: 伽马宿舍走廊
+  name: "Gamma Residential Hallway"
   components:
   - type: Sprite
     state: gamma_hallway_main
@@ -657,7 +657,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaResidential
   id: RMCAreaCorsatGammaResidentialWest
-  name: CORSAT学院
+  name: "CORSAT Academy"
   components:
   - type: Sprite
     state: gamma_residential_west
@@ -665,7 +665,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaResidential
   id: RMCAreaCorsatGammaResidentialEast
-  name: 伽马北住宅区
+  name: "Gamma North Residential"
   components:
   - type: Sprite
     state: gamma_residential_east
@@ -675,7 +675,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaResidential
   id: RMCAreaCorsatGammaResidentialMaint
-  name: 伽马住宅维护
+  name: "Gamma Residential Maintenance"
   components:
   - type: Sprite
     state: gamma_residential_maint
@@ -683,7 +683,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaResidential
   id: RMCAreaCorsatGammaResidentialResearcher
-  name: 研究员宿舍
+  name: "Researcher Quarters"
   components:
   - type: Sprite
     state: researcher_quarters
@@ -691,7 +691,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaResidential
   id: RMCAreaCorsatGammaResidentialLounge
-  name: 研究员休息室
+  name: "Researcher Lounge"
   components:
   - type: Sprite
     state: researcher_lounge
@@ -699,7 +699,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaResidential
   id: RMCAreaCorsatGammaResidentialLavatory
-  name: 伽马盥洗室
+  name: "Gamma Lavatory"
   components:
   - type: Sprite
     state: gamma_lavatory
@@ -707,7 +707,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaResidential
   id: RMCAreaCorsatGammaResidentialShowers
-  name: 伽马簇射
+  name: "Gamma Showers"
   components:
   - type: Sprite
     state: gamma_showers
@@ -717,7 +717,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaResidential
   id: RMCAreaCorsatGammaResidentialLaundry
-  name: 伽马洗衣
+  name: "Gamma Laundry"
   components:
   - type: Sprite
     state: gamma_laundry
@@ -725,7 +725,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaCargo
-  name: 伽马货运
+  name: "Gamma Cargo"
   components:
   - type: Sprite
     state: gamma_cargo
@@ -735,7 +735,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaCargo
   id: RMCAreaCorsatGammaCargoLobby
-  name: 伽马货运大厅
+  name: "Gamma Cargo Lobby"
   components:
   - type: Sprite
     state: gamma_cargo_lobby
@@ -745,7 +745,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaCargo
   id: RMCAreaCorsatGammaCargoDisposal
-  name: 伽马处置
+  name: "Gamma Disposals"
   components:
   - type: Sprite
     state: gamma_disposals
@@ -753,7 +753,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaMedbay
-  name: CORSAT医疗舱
+  name: "CORSAT Medbay"
   components:
   - type: Sprite
     state: corsat_medbay
@@ -763,7 +763,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaMedbay
   id: RMCAreaCorsatGammaMedbayMorgue
-  name: CORSAT 太平间
+  name: "CORSAT Morgue"
   components:
   - type: Sprite
     state: corsat_morgue
@@ -771,7 +771,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaMedbay
   id: RMCAreaCorsatGammaMedbayChemistry
-  name: CORSAT 化学
+  name: "CORSAT Chemistry"
   components:
   - type: Sprite
     state: corsat_chemistry
@@ -779,7 +779,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaMedbay
   id: RMCAreaCorsatGammaMedbaySurgery
-  name: CORSAT手术
+  name: "CORSAT Surgery"
   components:
   - type: Sprite
     state: corsat_surgery
@@ -787,7 +787,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaMedbay
   id: RMCAreaCorsatGammaMedbayLobby
-  name: CORSAT医疗舱大厅
+  name: "CORSAT Medbay Lobby"
   components:
   - type: Sprite
     state: medbay_lobby
@@ -795,7 +795,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaHydroponics
-  name: CORSAT水培
+  name: "CORSAT Hydroponics"
   components:
   - type: Sprite
     state: corsat_hydroponics
@@ -805,7 +805,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaCanteen
-  name: CORSAT食堂
+  name: "CORSAT Canteen"
   components:
   - type: Sprite
     state: corsat_canteen
@@ -813,7 +813,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaKitchen
-  name: CORSAT厨房
+  name: "CORSAT Kitchen"
   components:
   - type: Sprite
     state: corsat_kitchen
@@ -821,7 +821,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaFreezer
-  name: CORSAT 食品储存
+  name: "CORSAT Food Storage"
   components:
   - type: Sprite
     state: food_storage
@@ -831,7 +831,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaAdministration
-  name: CORSAT 行政中心
+  name: "CORSAT Administration Center"
   components:
   - type: Sprite
     state: corsat_administration
@@ -841,7 +841,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaSecurity
-  name: CORSAT 安全中心
+  name: "CORSAT Security Hub"
   components:
   - type: Sprite
     state: gamma_security
@@ -852,7 +852,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaSecurity
   id: RMCAreaCorsatGammaSecurityCells
-  name: CORSAT安全小组
+  name: "CORSAT Security Cells"
   components:
   - type: Sprite
     state: security_cell
@@ -862,7 +862,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaSecurity
   id: RMCAreaCorsatGammaSecurityArmory
-  name: CORSAT 军械库
+  name: "CORSAT Armory"
   components:
   - type: Sprite
     state: corsat_armory
@@ -872,7 +872,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaRnr
-  name: CORSAT休整
+  name: "CORSAT R&R"
   components:
   - type: Sprite
     state: corsat_rnr
@@ -882,7 +882,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaRnr
   id: RMCAreaCorsatGammaRnrBar
-  name: CORSAT酒吧
+  name: "CORSAT Bar"
   components:
   - type: Sprite
     state: corsat_bar
@@ -892,7 +892,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaRnr
   id: RMCAreaCorsatGammaRnrArcade
-  name: CORSAT 街机
+  name: "CORSAT Arcade"
   components:
   - type: Sprite
     state: corsat_arcade
@@ -902,7 +902,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaRnr
   id: RMCAreaCorsatGammaRnrLibrary
-  name: CORSAT图书馆
+  name: "CORSAT Library"
   components:
   - type: Sprite
     state: corsat_library
@@ -910,7 +910,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaEngineering
-  name: 伽马工程
+  name: "Gamma Engineering"
   components:
   - type: Sprite
     state: gamma_engineering
@@ -921,7 +921,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaEngineering
   id: RMCAreaCorsatGammaEngineeringLobby
-  name: 伽马工程大堂
+  name: "Gamma Engineering Lobby"
   components:
   - type: Sprite
     state: gamma_engineering
@@ -929,7 +929,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaEngineering
   id: RMCAreaCorsatGammaEngineeringAtmos
-  name: CORSAT大气环境
+  name: "CORSAT Atmospherics"
   components:
   - type: Sprite
     state: gamma_atmos
@@ -937,7 +937,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaEngineering
   id: RMCAreaCorsatGammaEngineeringCore
-  name: CORSAT 发电机核心
+  name: "CORSAT Generator Core"
   components:
   - type: Sprite
     state: corsat_core
@@ -947,7 +947,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaSigmaremote
-  name: Sigma远程综合体
+  name: "Sigma Remote Complex"
   components:
   - type: Sprite
     state: sigma_complex_remote
@@ -957,7 +957,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaSigmaremote
   id: RMCAreaCorsatGammaSigmaremoteTeleporter
-  name: 西格玛远程传送器
+  name: "Sigma Remote Teleporter"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas.rsi
@@ -976,7 +976,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaAirlockNorth
-  name: 伽马穹顶北气闸
+  name: "Gamma Dome North Airlock"
   components:
   - type: Sprite
     state: gamma_airlock_north
@@ -994,7 +994,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaAirlockNorth
   id: RMCAreaCorsatGammaAirlockNorthId
-  name: 伽马北身份检查站
+  name: "Gamma North ID Checkpoint"
   components:
   - type: Sprite
     state: corsat_id
@@ -1002,7 +1002,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaAirlockSouth
-  name: 伽马穹顶南气闸
+  name: "Gamma Dome South Airlock"
   components:
   - type: Sprite
     state: gamma_airlock_south
@@ -1010,7 +1010,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaAirlockSouth
   id: RMCAreaCorsatGammaAirlockSouthId
-  name: 伽马南部身份检查站
+  name: "Gamma South ID Checkpoint"
   components:
   - type: Sprite
     state: corsat_id
@@ -1018,7 +1018,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaAirlockControl
-  name: 伽马穹顶控制模块
+  name: "Gamma Dome Control Module"
   components:
   - type: Sprite
     state: gamma_control
@@ -1036,7 +1036,7 @@
 - type: entity
   parent: RMCAreaCorsatGamma
   id: RMCAreaCorsatGammaBiodome
-  name: 生物穹顶伽马
+  name: "Biodome Gamma"
   components:
   - type: Sprite
     state: gamma_biodome
@@ -1054,7 +1054,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaBiodome
   id: RMCAreaCorsatGammaBiodomeComplex
-  name: 伽马研究综合体
+  name: "Gamma Research Complex"
   components:
   - type: Sprite
     state: gamma_complex
@@ -1064,7 +1064,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaBiodome
   id: RMCAreaCorsatGammaBiodomeVirology
-  name: 伽马病毒学翼楼
+  name: "Gamma Virology Wing"
   components:
   - type: Sprite
     state: gamma_virology
@@ -1074,7 +1074,7 @@
 - type: entity
   parent: RMCAreaCorsatGammaBiodome
   id: RMCAreaCorsatGammaBiodomeToxins
-  name: 伽马毒素联队
+  name: "Gamma Toxins Wing"
   components:
   - type: Sprite
     state: gamma_toxin
@@ -1084,7 +1084,7 @@
 - type: entity
   parent: RMCAreaCorsat
   id: RMCAreaCorsatTheta
-  name: 西塔领域
+  name: "Theta Sector"
   components:
   - type: Sprite
     state: corsat_hull
@@ -1102,7 +1102,7 @@
 - type: entity
   parent: RMCAreaCorsatTheta
   id: RMCAreaCorsatThetaBiodome
-  name: 西塔生物穹顶
+  name: "Biodome Theta"
   components:
   - type: Sprite
     state: theta_biodome
@@ -1110,7 +1110,7 @@
 - type: entity
   parent: RMCAreaCorsatThetaBiodome
   id: RMCAreaCorsatThetaBiodomeComplex
-  name: 西塔研究综合体
+  name: "Theta Research Complex"
   components:
   - type: Sprite
     state: theta_complex
@@ -1120,7 +1120,7 @@
 - type: entity
   parent: RMCAreaCorsatThetaBiodome
   id: RMCAreaCorsatThetaBiodomeHydroeast
-  name: 西塔东水培翼楼
+  name: "Theta East Hydroponics Wing"
   components:
   - type: Sprite
     state: theta_hydro_east
@@ -1130,7 +1130,7 @@
 - type: entity
   parent: RMCAreaCorsatThetaBiodome
   id: RMCAreaCorsatThetaBiodomeHydrowest
-  name: 西塔西水培区
+  name: "Theta West Hydroponics Wing"
   components:
   - type: Sprite
     state: theta_hydro_west
@@ -1138,7 +1138,7 @@
 - type: entity
   parent: RMCAreaCorsatTheta
   id: RMCAreaCorsatThetaAirlockWest
-  name: 西塔穹顶西侧气闸
+  name: "Theta Dome West Airlock"
   components:
   - type: Sprite
     state: theta_airlock_west
@@ -1146,7 +1146,7 @@
 - type: entity
   parent: RMCAreaCorsatThetaAirlockWest
   id: RMCAreaCorsatThetaAirlockWestId
-  name: 西塔西部身份检查站
+  name: "Theta West ID Checkpoint"
   components:
   - type: Sprite
     state: corsat_id
@@ -1154,7 +1154,7 @@
 - type: entity
   parent: RMCAreaCorsatTheta
   id: RMCAreaCorsatThetaAirlockEast
-  name: 西塔穹顶东气闸
+  name: "Theta Dome East Airlock"
   components:
   - type: Sprite
     state: theta_airlock_east
@@ -1162,7 +1162,7 @@
 - type: entity
   parent: RMCAreaCorsatThetaAirlockEast
   id: RMCAreaCorsatThetaAirlockEastId
-  name: 西塔东部身份检查站
+  name: "Theta East ID Checkpoint"
   components:
   - type: Sprite
     state: corsat_id
@@ -1170,7 +1170,7 @@
 - type: entity
   parent: RMCAreaCorsatTheta
   id: RMCAreaCorsatThetaAirlockControl
-  name: 西塔穹顶控制模块
+  name: "Theta Dome Control Module"
   components:
   - type: Sprite
     state: theta_control
@@ -1178,7 +1178,7 @@
 - type: entity
   parent: RMCAreaCorsat
   id: RMCAreaCorsatOmega
-  name: 欧米伽区
+  name: "Sector Omega"
   components:
   - type: Sprite
     state: corsat_hull
@@ -1196,7 +1196,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaBiodome
-  name: 欧米伽生物穹顶
+  name: "Biodome Omega"
   components:
   - type: Sprite
     state: omega_biodome
@@ -1204,7 +1204,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaHangar
-  name: 欧米伽着陆湾
+  name: "Landing Bay Omega"
   components:
   - type: Sprite
     state: omega_hangar
@@ -1212,7 +1212,7 @@
 - type: entity
   parent: RMCAreaCorsatOmegaHangar
   id: RMCAreaCorsatOmegaHangarOffice
-  name: 欧米伽机库办公室
+  name: "Omega Hangar Office"
   components:
   - type: Sprite
     state: omega_hangar_office
@@ -1220,7 +1220,7 @@
 - type: entity
   parent: RMCAreaCorsatOmegaHangar
   id: RMCAreaCorsatOmegaHangarSecurity
-  name: 欧米伽机库安保
+  name: "Omega Hangar Security"
   components:
   - type: Sprite
     state: omega_hangar_security
@@ -1228,7 +1228,7 @@
 - type: entity
   parent: RMCAreaCorsatOmegaHangar
   id: RMCAreaCorsatOmegaHangarCorporate_shuttle
-  name: 欧米伽机库企业穿梭机
+  name: "Omega Hangar Corporate Shuttle"
   components:
   - type: Sprite
     state: corporate_shuttle
@@ -1236,7 +1236,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaHallways
-  name: 欧米伽区走廊
+  name: "Omega Sector Hallways"
   components:
   - type: Sprite
     state: omega_hallway
@@ -1244,7 +1244,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaComplex
-  name: 欧米伽研究综合体
+  name: "Omega Research Complex"
   components:
   - type: Sprite
     state: omega_complex
@@ -1254,7 +1254,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaContainment
-  name: 欧米伽研究收容
+  name: "Omega Research Containment"
   components:
   - type: Sprite
     state: omega_containment
@@ -1262,7 +1262,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaSecurity
-  name: 欧米伽安全中心
+  name: "Omega Security Hub"
   components:
   - type: Sprite
     state: omega_security
@@ -1272,7 +1272,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaCheckpoint
-  name: 欧米伽访问检查点
+  name: "Omega Access Checkpoint"
   components:
   - type: Sprite
     state: omega_checkpoint
@@ -1282,7 +1282,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaOffices
-  name: 欧米茄办公室
+  name: "Omega Offices"
   components:
   - type: Sprite
     state: omega_offices
@@ -1290,7 +1290,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaCargo
-  name: 欧米伽货运
+  name: "Omega Cargo"
   components:
   - type: Sprite
     state: omega_cargo
@@ -1298,7 +1298,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaMaint
-  name: Omega 维护
+  name: "Omega Maintenance"
   components:
   - type: Sprite
     state: omega_maintenance
@@ -1306,7 +1306,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaAirlocknorth
-  name: 欧米伽穹顶北气闸
+  name: "Omega Dome North Airlock"
   components:
   - type: Sprite
     state: omega_airlock
@@ -1314,7 +1314,7 @@
 - type: entity
   parent: RMCAreaCorsatOmegaAirlocknorth
   id: RMCAreaCorsatOmegaAirlocknorthId
-  name: 欧米伽北身份检查站
+  name: "Omega North ID Checkpoint"
   components:
   - type: Sprite
     state: corsat_id
@@ -1322,7 +1322,7 @@
 - type: entity
   parent: RMCAreaCorsatOmega
   id: RMCAreaCorsatOmegaControl
-  name: 欧米伽穹顶控制模块
+  name: "Omega Dome Control Module"
   components:
   - type: Sprite
     state: omega_control
@@ -1330,7 +1330,7 @@
 - type: entity
   parent: RMCAreaCorsat
   id: RMCAreaCorsatInaccessible
-  name: 未知位置
+  name: "Unknown Location"
   components:
   - type: Sprite
     state: corsat_hull

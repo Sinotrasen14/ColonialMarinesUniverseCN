@@ -2,8 +2,8 @@
 - type: entity
   parent: BaseFenceMetal
   id: CMFence
-  name: 铁丝网
-  description: 一张横跨在两根杆子之间的大金属网。旨在以廉价的方式分隔区域，同时让人能透过它看到另一边。
+  name: "fence"
+  description: "A large metal mesh strewn between two poles. Intended as a cheap way to separate areas, while allowing one to see through it."
   components:
   - type: Transform
     anchored: true
@@ -65,8 +65,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: RMCFenceBroken
-  name: 破损的栅栏
-  description: 两根柱子之间散落着一团乱糟糟的破铁丝，并没有挡住任何人的去路。
+  name: "broken fence"
+  description: "A mess of broken wire strewn between two poles, it's not blocking anyone's way through."
   components:
   - type: Corrodible # CMU14: match the intact fence's acid application time.
     timeToApply: 1

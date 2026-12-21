@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseItem, SolutionDart]
   id: Dart
-  name: 飞镖 | dart
-  description: 用于玩飞镖的轻型投掷飞镖。别扎到眼睛！ | Light throwing dart for playing darts. Don't get in the eye!
+  name: "dart"
+  description: "Light throwing dart for playing darts. Don't get in the eye!"
   components:
   - type: EmbeddableProjectile
     minimumSpeed: 3
@@ -129,10 +129,10 @@
     maxTransferAmount: 10
 
 - type: entity
-  name: 飞镖盘 | dartboard
+  name: "dartboard"
   id: TargetDarts
   parent: BaseStructureDynamic
-  description: 一个用于玩飞镖的靶子。 | A target for playing darts.
+  description: "A target for playing darts."
   components:
   - type: Sprite
     sprite: Objects/Fun/Darts/target.rsi
@@ -185,9 +185,9 @@
 - type: entity
   parent: [BaseItem, BaseSyndicateContraband]
   id: HypoDartBox
-  name: 皮下注射器盒 | hypodart box
+  name: "hypodart box"
   suffix: HypoDart
-  description: 一个装有皮下注射器的小盒子。包装在打开时会分解，不留任何痕迹。 | A small box containing a hypodart. Packaging disintegrates when opened, leaving no evidence behind.
+  description: "A small box containing a hypodart. Packaging disintegrates when opened, leaving no evidence behind."
   components:
   - type: Sprite
     sprite: Objects/Fun/Darts/dartbox.rsi

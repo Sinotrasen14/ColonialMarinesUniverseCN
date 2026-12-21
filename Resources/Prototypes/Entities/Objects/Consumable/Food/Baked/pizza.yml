@@ -55,10 +55,10 @@
 # Pizza
 
 - type: entity
-  name: 玛格丽特披萨 | margherita pizza
+  name: "margherita pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaMargherita
-  description: 意大利的风味。 | The flavor of Italy.
+  description: "The flavor of Italy."
   components:
   - type: FlavorProfile
     flavors:
@@ -74,10 +74,10 @@
       amount: 8
 
 - type: entity
-  name: 一片玛格丽特披萨 | slice of margherita pizza
+  name: "slice of margherita pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaMargheritaSlice
-  description: 一片意大利风情。 | A slice of Italy.
+  description: "A slice of Italy."
   components:
   - type: FlavorProfile
     flavors:
@@ -91,10 +91,10 @@
     heldPrefix: margherita-slice
 
 - type: entity
-  name: 肉披萨 | meat pizza
+  name: "meat pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaMeat
-  description: 油腻的披萨配上美味的肉。 | Greasy pizza with delicious meat.
+  description: "Greasy pizza with delicious meat."
   components:
   - type: FlavorProfile
     flavors:
@@ -115,10 +115,10 @@
     - Pizza
 
 - type: entity
-  name: 一片肉披萨 | slice of meat pizza
+  name: "slice of meat pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaMeatSlice
-  description: 一片营养丰富的肉披萨。 | A nutritious slice of meatpizza.
+  description: "A nutritious slice of meatpizza."
   components:
   - type: FlavorProfile
     flavors:
@@ -139,10 +139,10 @@
 # Tastes like crust, tomato, cheese, meat.
 
 - type: entity
-  name: 蘑菇披萨 | mushroom pizza
+  name: "mushroom pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaMushroom
-  description: 非常特别的披萨。 | Very special pizza.
+  description: "Very special pizza."
   components:
   - type: FlavorProfile
     flavors:
@@ -158,10 +158,10 @@
       amount: 8
 
 - type: entity
-  name: 一块蘑菇披萨 | slice of mushroom pizza
+  name: "slice of mushroom pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaMushroomSlice
-  description: 也许这是你人生中最后一块披萨。 | Maybe it is the last slice of pizza in your life.
+  description: "Maybe it is the last slice of pizza in your life."
   components:
   - type: FlavorProfile
     flavors:
@@ -176,10 +176,10 @@
 # Tastes like crust, tomato, cheese, mushroom.
 
 - type: entity
-  name: 蔬菜披萨 | vegetable pizza
+  name: "vegetable pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaVegetable
-  description: 站里的素食者会感谢你做这个。 | The station's vegetarians will thank you for making this.
+  description: "The station's vegetarians will thank you for making this."
   components:
   - type: FlavorProfile
     flavors:
@@ -198,10 +198,10 @@
       amount: 8
 
 - type: entity
-  name: 一片蔬菜披萨 | slice of vegetable pizza
+  name: "slice of vegetable pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaVegetableSlice
-  description: 一片这样的披萨就足以让最挑剔的空间站人员也感到满足。 | A slice of this is enough to satisfy even the pickiest station personnel.
+  description: "A slice of this is enough to satisfy even the pickiest station personnel."
   components:
   - type: FlavorProfile
     flavors:
@@ -221,10 +221,10 @@
 # Tastes like crust, tomato, cheese, carrot.
 
 - type: entity
-  name: 唐克口袋披萨 | donk-pocket pizza
+  name: "donk-pocket pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaDonkpocket
-  description: 谁会觉得这是个好主意？ | Who thought this would be a good idea?
+  description: "Who thought this would be a good idea?"
   components:
   - type: FlavorProfile
     flavors:
@@ -251,10 +251,10 @@
     - Pizza
 
 - type: entity
-  name: 一片donk-pocket披萨 | slice of donk-pocket pizza
+  name: "slice of donk-pocket pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaDonkpocketSlice
-  description: 闻起来像donk-pocket。 | Smells like donk-pocket.
+  description: "Smells like donk-pocket."
   components:
   - type: FlavorProfile
     flavors:
@@ -281,10 +281,10 @@
 # Tastes like crust, tomato, cheese, meat, laziness.
 
 - type: entity
-  name: 丹克披萨 | dank pizza
+  name: "dank pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaDank
-  description: 嬉皮士的首选披萨。 | The hippie's pizza of choice.
+  description: "The hippie's pizza of choice."
   components:
   - type: FlavorProfile
     flavors:
@@ -310,10 +310,10 @@
         Quantity: 30
 
 - type: entity
-  name: 一块潮湿的披萨 | slice of dank pizza
+  name: "slice of dank pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaDankSlice
-  description: 太好吃了，伙计…… | So good, man...
+  description: "So good, man..."
   components:
   - type: FlavorProfile
     flavors:
@@ -338,10 +338,10 @@
 # Tastes like crust, tomato, cheese, meat, satisfaction.
 
 - type: entity
-  name: 傲慢鼠尾草披萨 | sassysage pizza
+  name: "sassysage pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaSassysage
-  description: 你真的能闻到那股傲慢劲儿。 | You can really smell the sassiness.
+  description: "You can really smell the sassiness."
   components:
   - type: FlavorProfile
     flavors:
@@ -362,10 +362,10 @@
     - Pizza
 
 - type: entity
-  name: 一块俏皮香肠披萨 | slice of sassysage pizza
+  name: "slice of sassysage pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaSassysageSlice
-  description: 美味又俏皮。 | Deliciously sassy.
+  description: "Deliciously sassy."
   components:
   - type: FlavorProfile
     flavors:
@@ -386,10 +386,10 @@
 # Tastes like crust, tomato, cheese, sausage, sass.
 
 - type: entity
-  name: 夏威夷披萨 | Hawaiian pizza
+  name: "Hawaiian pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaPineapple
-  description: 让人泪流满面。是喜悦的泪水还是悲伤的泪水，取决于这个人对菠萝的喜爱程度。 | Makes people burst into tears. Tears of joy or sadness depends on the person's fondness for pineapple.
+  description: "Makes people burst into tears. Tears of joy or sadness depends on the person's fondness for pineapple."
   components:
   - type: FlavorProfile
     flavors:
@@ -411,10 +411,10 @@
     - Pizza
 
 - type: entity
-  name: 一块夏威夷披萨 | slice of Hawaiian pizza
+  name: "slice of Hawaiian pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaPineappleSlice
-  description: 一片快乐／罪恶。 | A slice of joy/sin.
+  description: "A slice of joy/sin."
   components:
   - type: FlavorProfile
     flavors:
@@ -437,10 +437,10 @@
 
 #TODO: This is a meme pizza from /tg/. It has specially coded mechanics.
 - type: entity
-  name: 阿诺德的披萨 | Arnold's pizza
+  name: "Arnold's pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaArnold
-  description: 你好，你已接通阿诺德的披萨店。我现在不在，我出去杀意大利辣香肠了。 | Hello, you've reached Arnold's pizza shop. I'm not here now, I'm out killing pepperoni.
+  description: "Hello, you've reached Arnold's pizza shop. I'm not here now, I'm out killing pepperoni."
   components:
   - type: FlavorProfile
     flavors:
@@ -475,10 +475,10 @@
     - Pizza
 
 - type: entity
-  name: 阿诺德披萨的一块 | slice of Arnold's pizza
+  name: "slice of Arnold's pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaArnoldSlice
-  description: 我过来，也许给你一块披萨，也许把你的胳膊拧下来。 | I come over, maybe I give you a pizza, maybe I break off your arm.
+  description: "I come over, maybe I give you a pizza, maybe I break off your arm."
   components:
   - type: FlavorProfile
     flavors:
@@ -514,10 +514,10 @@
 
 #TODO: Make this do poison damage and make cut pizza slices eventually rot into this.
 - type: entity
-  name: 一片发霉的披萨 | slice of moldy pizza
+  name: "slice of moldy pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaMoldySlice
-  description: 曾经是一片完好的披萨，如今却躺在这里，腐臭不堪，孢子遍布。 | Once a perfectly good slice of pizza pie, but now it lies here, rancid and bursting with spores.
+  description: "Once a perfectly good slice of pizza pie, but now it lies here, rancid and bursting with spores."
   components:
   - type: FlavorProfile
     flavors:
@@ -544,10 +544,10 @@
 # Tastes like stale crust, rancid cheese, mushroom.
 
 - type: entity
-  name: 辣味岩石披萨 | spicy rock pizza
+  name: "spicy rock pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaUranium
-  description: 辣味披萨，上面铺满了辣椒和铀。 | Spicy pizza covered in peppers and uranium.
+  description: "Spicy pizza covered in peppers and uranium."
   components:
   - type: FlavorProfile
     flavors:
@@ -584,10 +584,10 @@
         Quantity: 16
 
 - type: entity
-  name: 一块发光的辣味岩石披萨 | slice of spicy rock pizza
+  name: "slice of spicy rock pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaUraniumSlice
-  description: 一块发光的辣味岩石披萨。 | A glowing slice of spicy rock pizza.
+  description: "A glowing slice of spicy rock pizza."
   components:
   - type: FlavorProfile
     flavors:
@@ -625,10 +625,10 @@
 # Tastes like crust, tomato, cheese, radiation.
 
 - type: entity
-  name: 棉质比萨 | cotton pizza
+  name: "cotton pizza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaCotton
-  description: 用棉质面料制成的扁平棉布饼底，上面铺着棉花配料。不可思议。 | Flat fabric cotton dough with cotton topping. Incredible.
+  description: "Flat fabric cotton dough with cotton topping. Incredible."
   components:
   - type: FlavorProfile
     flavors:
@@ -658,10 +658,10 @@
         Quantity: 20
 
 - type: entity
-  name: 一块棉花披萨 | slice of cotton pizza
+  name: "slice of cotton pizza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaCottonSlice
-  description: 一块棉花披萨。内含棉花。 | A slice of cotton pizza. Cotton included.
+  description: "A slice of cotton pizza. Cotton included."
   components:
   - type: FlavorProfile
     flavors:
@@ -688,10 +688,10 @@
         Quantity: 2.66
 
 - type: entity
-  name: 世界和平广场 | world peazza
+  name: "world peazza"
   parent: [FoodPizzaBase, BaseSlicingRefinableFood]
   id: FoodPizzaWorldpeas
-  description: 现代外交，呈圆盘之形。 | Modern diplomacy in the shape of a disc.
+  description: "Modern diplomacy in the shape of a disc."
   components:
   - type: FlavorProfile
     flavors:
@@ -715,10 +715,10 @@
         Quantity: 15
 
 - type: entity
-  name: 世界和平的一角 | slice of world peazza
+  name: "slice of world peazza"
   parent: FoodPizzaSliceBase
   id: FoodPizzaWorldpeasSlice
-  description: 为了和谐，分割世界只是小小的代价。 | Dividing the world up is a small price to pay for harmony.
+  description: "Dividing the world up is a small price to pay for harmony."
   components:
   - type: FlavorProfile
     flavors:

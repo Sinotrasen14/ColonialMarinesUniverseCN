@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWallXeno
   id: WallXenoResin
-  name: 树脂墙
-  description: 奇怪的黏液凝固成了一堵墙。
+  name: "resin wall"
+  description: "Weird slime solidified into a wall."
   components:
   - type: CMUVehicleStickyResin # CMU14
   - type: Sprite
@@ -52,8 +52,8 @@
 - type: entity
   parent: WallXenoResinThick
   id: WallXenoResinImpenetrable
-  name: 不可穿透的树脂墙
-  description: 完全无敌。经过足够时间后，它应该会退化为可受伤的状态。
+  name: "impenetrable resin wall"
+  description: "Completely invulnerable. It should degrade into a vulnerable state given enough time."
   suffix: Invincible, 25 minutes
   components:
   - type: InvincibleHiveStructure
@@ -62,8 +62,8 @@
 - type: entity
   parent: DoorXenoResinThick
   id: DoorXenoResinImpenetrable
-  name: 坚不可摧的树脂门
-  description: 完全不可摧毁。经过足够时间后，它应该会退化为可被破坏的状态。
+  name: "impenetrable resin door"
+  description: "Completely invulnerable. It should degrade into a vulnerable state given enough time."
   suffix: Invincible, 25 minutes
   components:
   - type: InvincibleHiveStructure
@@ -72,7 +72,7 @@
 
 - type: entity
   id: RMCBlockerMarine
-  name: 海洋阻断剂
+  name: "marine blocker"
   suffix: DO NOT MAP
   categories: [HideSpawnMenu]
   components:
@@ -91,8 +91,8 @@
 - type: entity
   parent: WallXenoResin
   id: WallXenoResinThick
-  name: 厚树脂墙
-  description: 奇怪的黏液凝固成了一堵厚墙。
+  name: "thick resin wall"
+  description: "Weird slime solidified into a thick wall."
   components:
   - type: CMUVehicleStickyResin # CMU14
     chance: 0.6
@@ -139,7 +139,7 @@
 - type: entity
   parent: CMBaseWallXeno
   id: BaseMembraneXeno
-  name: 树脂膜
+  name: "resin membrane"
   abstract: true
   components:
   - type: Destructible
@@ -176,8 +176,8 @@
 - type: entity
   parent: BaseMembraneXeno
   id: WallXenoMembrane
-  name: 树脂膜
-  description: 奇怪的黏液，半透明得足以让光线透过。
+  name: "resin membrane"
+  description: "Weird slime translucent enough to let light pass through."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/xeno_resin_wall.rsi
@@ -201,8 +201,8 @@
 - type: entity
   parent: BaseMembraneXeno
   id: WallXenoMembraneThick
-  name: 厚树脂膜
-  description: 奇怪的浓稠黏液，半透明得刚好能让光线透过。
+  name: "thick resin membrane"
+  description: "Weird thick slime just translucent enough to let light pass through."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/xeno_resin_wall.rsi
@@ -230,8 +230,8 @@
 - type: entity
   parent: WallXenoResin
   id: WallXenoResinWeak
-  name: 脆弱的树脂墙
-  description: 奇怪的黏液凝固成了一堵墙。它看起来已经摇摇欲坠……
+  name: "weak resin wall"
+  description: "Weird slime solidified into a wall. It already looks on the verge of collapsing..."
   components:
   - type: Destructible
     thresholds:
@@ -248,8 +248,8 @@
 - type: entity
   parent: WallXenoResin
   id: WallXenoResinWeedbound
-  name: 菌毯缠绕的树脂墙
-  description: 奇怪的黏液凝固成墙，被菌毯缠绕。
+  name: "weedbound resin wall"
+  description: "Weird slime solidified into a wall, bound to weeds."
   components:
   - type: GuideHelp
     guides:
@@ -270,8 +270,8 @@
 - type: entity
   parent: WallXenoResinThick
   id: WallXenoResinThickWeedbound
-  name: 厚实的缠满菌毯的树脂墙
-  description: 奇怪的黏液凝固成一道厚墙，上面缠满了菌毯。
+  name: "thick weedbound resin wall"
+  description: "Weird slime solidified into a thick wall, bound to weeds."
   components:
   - type: GuideHelp
     guides:
@@ -291,8 +291,8 @@
   abstract: true
   parent: WallXenoResin
   id: BaseWallXenoResinReflective
-  name: 反光树脂墙
-  description: 奇怪的硬化黏液凝固成了一面细腻光滑的墙。
+  name: "reflective resin wall"
+  description: "Weird hardened slime solidified into a fine, smooth wall."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/bone_resin.rsi
@@ -334,8 +334,8 @@
 - type: entity
   parent: WallXenoResinReflective
   id: WallXenoResinReflectiveUnstable
-  name: 弱化的反射墙
-  description: 奇怪的史莱姆带着奇特的硬化碎片凝固成了一堵墙。看起来它只能维持片刻，随后就会崩塌。
+  name: "weakened reflective wall"
+  description: "Weird slime with strange hardened fragments solidified into a wall. It looks like it last for moment before it will collapse."
   components:
   - type: TimedDespawn
     lifetime: 13.0

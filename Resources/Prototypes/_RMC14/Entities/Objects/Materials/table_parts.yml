@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseItem
   id: RMCTablePartBase
-  name: 桌子部件
-  description: 一套桌子组件，包括一个大而平的金属台面和四条腿。需要自行组装。
+  name: "table parts"
+  description: "A kit for a table, including a large, flat metal surface and four legs. Some assembly required."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Materials/table_parts.rsi
@@ -30,7 +30,7 @@
 - type: entity
   parent: RMCTablePartBase
   id: RMCTablePartTan
-  name: 棕褐色桌子部件
+  name: "tan table parts"
   components:
   - type: Sprite
     state: tan
@@ -51,8 +51,8 @@
 - type: entity
   parent: RMCTablePartBase
   id: RMCTablePartReinforced
-  name: 加固桌部件
-  description: 桌子套件，包括一大块平整的金属台面和四条桌腿。此套件带有侧板。需要部分组装。
+  name: "reinforced table parts"
+  description: "A kit for a table, including a large, flat metal surface and four legs. This kit has side panels. Some assembly required."
   components:
   - type: Sprite
     state: reinforced
@@ -79,8 +79,8 @@
 - type: entity
   parent: RMCTablePartBase
   id: RMCTablePartWood
-  name: 木桌部件
-  description: 一套桌子组件，包括一块大而平的木质表面和四条桌腿。需要一些组装。
+  name: "wooden table parts"
+  description: "A kit for a table, including a large, flat wooden surface and four legs. Some assembly required."
   components:
   - type: Sprite
     state: wood
@@ -103,8 +103,8 @@
 - type: entity
   parent: RMCTablePartWood
   id: RMCTablePartWoodPoor
-  name: 劣质木桌部件
-  description: 一套劣质木桌套件，包含一块大而平整的木质表面和四条桌腿。需要自行进行部分组装。
+  name: "poor wooden table parts"
+  description: "A kit for a poorly crafted table, including a large, flat wooden surface and four legs. Some assembly required."
   components:
   - type: Sprite
     state: poor_wood
@@ -125,8 +125,8 @@
 - type: entity
   parent: RMCTablePartWood
   id: RMCTablePartWoodFancy
-  name: 精美木桌部件
-  description: 一套用于组装精美红木桌的套件，包含一块宽大平整的木质桌面和四条桌腿。需自行组装。
+  name: "fancy wooden table parts"
+  description: "A kit for a finely crafted mahogany table, including a large, flat wooden surface and four legs. Some assembly required."
   components:
   - type: Sprite
     state: fancy_wood
@@ -147,7 +147,7 @@
 - type: entity
   parent: RMCTablePartBase
   id: RMCTablePartGambling
-  name: 赌桌部件
+  name: "gambling table parts"
   components:
   - type: Sprite
     state: gamble
@@ -170,7 +170,7 @@
 - type: entity
   parent: RMCTablePartBase
   id: RMCTablePartAlmayer
-  name: 灰色桌子零件
+  name: "gray table parts"
   components:
   - type: Sprite
     state: almayer

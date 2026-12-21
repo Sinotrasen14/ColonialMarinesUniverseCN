@@ -6,8 +6,8 @@
 - type: entity
   parent: XenoWeeds
   id: CMU14XenoMyceliumWeeds
-  name: 真菌菌毯
-  description: 苍白的纤维状真菌在地面上蔓延。踩上去感觉像海绵一样松软。
+  name: "mycelium weeds"
+  description: "Pale fibrous mycelium threads spreading across the floor. They feel spongy underfoot."
   components:
   - type: NpcFactionMember
     factions:
@@ -73,8 +73,8 @@
 - type: entity
   parent: CMU14XenoMyceliumWeeds
   id: CMU14XenoMyceliumWeedsSource
-  name: 真菌节点
-  description: 一团搏动的真菌结。它缓缓地将孢子散布到地板上。
+  name: "mycelium node"
+  description: "A pulsating knot of mycelium threads. It slowly spreads spores across the floor."
   components:
   - type: Sprite
     sprite: CMU14/Structures/Xeno/Pathogen/pathogen_weeds.rsi
@@ -145,7 +145,7 @@
 - type: entity
   parent: CMU14XenoMyceliumWeeds
   id: CMU14XenoMyceliumHiveWeeds
-  name: 密集真菌菌毯
+  name: "dense mycelium weeds"
   components:
   - type: Sprite
     sprite: CMU14/Structures/Xeno/Pathogen/pathogen_weeds.rsi
@@ -226,8 +226,8 @@
 - type: entity
   parent: CMU14XenoMyceliumHiveWeeds
   id: CMU14XenoMyceliumHiveWeedsSource
-  name: 密集真菌节点
-  description: 一大团脉动着的密集真菌体。它向周围区域散播孢子。
+  name: "dense mycelium node"
+  description: "A large, pulsating knot of dense mycelium. It floods the surrounding area with spores."
   components:
   - type: Sprite
     sprite: CMU14/Structures/Xeno/Pathogen/pathogen_weeds.rsi
@@ -291,7 +291,7 @@
 
 - type: entity
   id: CMU14XenoMyceliumWeedsWall
-  name: 真菌菌毯
+  name: "mycelium weeds"
   placement:
     mode: SnapgridCenter
     snap:

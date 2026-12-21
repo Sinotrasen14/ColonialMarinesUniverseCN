@@ -1,7 +1,7 @@
 - type: entity
   id: RMCKeycardDevice
-  name: 钥匙卡认证设备
-  description: 该设备用于触发站点功能，这些功能需要多次刷身份卡才能认证。
+  name: "keycard authentication device"
+  description: "This device is used to trigger station functions, which require multiple swipes of an ID card to authenticate."
   placement:
     mode: SnapgridCenter
   components:

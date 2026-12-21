@@ -1,0 +1,2 @@
+ent-RUMCCokeCoal =
+    .suffix = { "Full" }

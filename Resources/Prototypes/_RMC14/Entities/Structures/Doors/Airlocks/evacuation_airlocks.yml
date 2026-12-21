@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCBaseDoorInvincible
   id: RMCAirlockEvacuation
-  name: 撤离气闸 PL-6
-  description: 它会打开和关闭。
+  name: "Evacuation Airlock PL-6"
+  description: "It opens and closes."
   placement:
     mode: SnapgridCenter
   components:
@@ -61,8 +61,8 @@
 - type: entity
   parent: RMCBaseDoorInvincible
   id: RMCAirlockLifeboat
-  name: 救生艇停靠舱口
-  description: 救生艇用的厚重舱壁。
+  name: "lifeboat docking hatch"
+  description: "A heavyset bulkhead for a lifeboat."
   placement:
     mode: SnapgridCenter
   components:

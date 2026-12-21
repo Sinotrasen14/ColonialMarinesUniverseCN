@@ -6,7 +6,7 @@
   abstract: true
   parent: BaseItem
   id: RMCIntelBase
-  name: 情报物品
+  name: "intel item"
   components:
   - type: Corrodible
     isCorrodible: false
@@ -28,8 +28,8 @@
 - type: entity
   parent: RMCIntelReadableBase
   id: RMCIntelPaperScrap
-  name: 废纸
-  description: 一张废纸，你觉得有些字可能还看得懂。
+  name: "paper scrap"
+  description: "A scrap of paper, you think some of the words might still be readable."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/paper.rsi
@@ -44,8 +44,8 @@
 - type: entity
   parent: RMCIntelReadableBase
   id: RMCIntelProgressReport
-  name: 进展报告
-  description: 某人给他们的主管写的一份关于某个项目状态的书面报告。
+  name: "progress report"
+  description: "A written report from someone for their supervisor about the status of some kind of project."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/paper.rsi
@@ -62,8 +62,8 @@
 - type: entity
   parent: RMCIntelReadableBase
   id: RMCIntelFolder
-  name: 情报文件夹
-  description: 一个里面有些文件的文件夹。
+  name: "intel folder"
+  description: "A folder with some documents inside."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/paper.rsi
@@ -92,8 +92,8 @@
 - type: entity
   parent: RMCIntelReadableBase
   id: RMCIntelTechnicalManual
-  name: 技术手册
-  description: 一本高度专业化的技术手册，可能对相关领域的某些人有用。
+  name: "technical manual"
+  description: "A highly specified technical manual, may be of use to someone in the relevant field."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/Books/Other/book.rsi
@@ -132,8 +132,8 @@
 - type: entity
   parent: RMCCommunicationsConsoleBase
   id: RMCTechTreeConsole
-  name: 情报科技树控制台
-  description: 一个用来购买科技产品的机器。
+  name: "tech tree console"
+  description: "A console used to make tech purchases."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -154,8 +154,8 @@
 - type: entity
   parent: RMCCommunicationsConsoleBase
   id: RMCComputerIntel
-  name: 情报英特尔电脑
-  description: 一台 UNMC Intel 电脑，用于数据编目和分发。
+  name: "intel computer"
+  description: "An UNMC Intel Computer for data cataloguing and distribution."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi

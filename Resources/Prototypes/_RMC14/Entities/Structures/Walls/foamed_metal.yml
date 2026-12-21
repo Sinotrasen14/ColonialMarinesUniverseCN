@@ -1,6 +1,6 @@
 - type: entity
   id: RMCBaseFoamedMetal
-  name: RMC基泡沫金属
+  name: "RMC base foamed metal"
   abstract: true
   placement:
     mode: SnapgridCenter
@@ -59,7 +59,7 @@
 - type: entity
   parent: MetalFoam
   id: RMCAluminiumMetalFoamEffect
-  name: 泡沫铝
+  name: "aluminium metal foam"
   categories: [HideSpawnMenu]
   components:
   - type: SpawnOnDespawn
@@ -68,7 +68,7 @@
 - type: entity
   parent: MetalFoam
   id: RMCIronMetalFoamEffect
-  name: 铁金属泡沫
+  name: "iron metal foam"
   categories: [HideSpawnMenu]
   components:
   - type: SpawnOnDespawn
@@ -77,8 +77,8 @@
 - type: entity
   parent: RMCBaseFoamedMetal
   id: RMCFoamedAluminiumMetal
-  name: 泡沫铝金属
-  description: 轻质泡沫金属墙。
+  name: "foamed aluminium metal"
+  description: "A lightweight foamed metal wall."
   suffix: RMC
   components:
   - type: Sprite
@@ -100,8 +100,8 @@
 - type: entity
   parent: RMCBaseFoamedMetal
   id: RMCFoamedIronMetal
-  name: 泡沫铁金属
-  description: 一种稍微更坚固的轻质泡沫铁墙。
+  name: "foamed iron metal"
+  description: "A slightly stronger lightweight foamed iron wall."
   suffix: RMC
   components:
   - type: Sprite

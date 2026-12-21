@@ -2,7 +2,7 @@
   parent: BaseBullet
   id: WatcherBolt
   categories: [HideSpawnMenu]
-  name: 看守螺栓 | watcher bolt
+  name: "watcher bolt"
   components:
   - type: FlyBySound
     sound:
@@ -42,7 +42,7 @@
   parent: WatcherBolt
   id: WatcherBoltMagmawing
   categories: [HideSpawnMenu]
-  name: 岩浆翼监视者闪电 | magmawing watcher bolt
+  name: "magmawing watcher bolt"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
@@ -65,7 +65,7 @@
   parent: BaseBullet
   id: BasiliskRay
   categories: [HideSpawnMenu]
-  name: 巴西利斯克鳐 | basilisk ray
+  name: "basilisk ray"
   components:
   - type: FlyBySound
     sound:

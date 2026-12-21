@@ -1,7 +1,7 @@
 - type: entity
   parent: MarkerBase
   id: PlaqueAtmos
-  name: 大气牌匾生成器 | atmos plaque spawner
+  name: "atmos plaque spawner"
   suffix: Spawner
   components:
   - type: Sprite
@@ -27,7 +27,7 @@
 - type: entity
   parent: BaseSign
   id: PlaqueAtmosFEA
-  name: 大气部FEA纪念牌 | FEA Atmospherics Division plaque
+  name: "FEA Atmospherics Division plaque"
   description: This plaque commemorates the fall of the Atmos FEA division. For all the charred, dizzy, and brittle men who have died in its hands.
   categories: [HideSpawnMenu]
   components:
@@ -37,7 +37,7 @@
 - type: entity
   parent: PlaqueAtmosFEA
   id: PlaqueAtmosLINDA
-  name: 琳达大气部门纪念牌 | LINDA Atmospherics Division plaque
+  name: "LINDA Atmospherics Division plaque"
   description: This plaque commemorates the fall of the Atmos LINDA division. For all the charred, dizzy, and brittle men who have died in its hands.
   categories: [HideSpawnMenu]
 

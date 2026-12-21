@@ -11,9 +11,9 @@
 - type: entity
   parent: BaseItem
   id: AU14ConcreteBag
-  name: concrete bag
+  name: 混凝土袋
   # RUMC was: description: A heavy bag of dry concrete mix. Pour it onto a concrete barricade frame to finish the barricade.
-  description: A heavy bag of dry concrete mix. Pour it onto a concrete barricade frame to finish the barricade, or hold it and pick a concrete wall to build from the bags.
+  description: 一袋沉重的干混凝土混合物。将其倒在混凝土路障框架上以完成路障，或手持它并选择一面混凝土墙来用这些袋子建造。
   components:
   - type: Sprite
     sprite: CMU14/Items/cement.rsi

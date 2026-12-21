@@ -2,7 +2,7 @@
 - type: entity
   parent: CMAlamoDoorPort
   id: RMCERTDoorPort
-  name: ERT 乘员舱门
+  name: "ERT crew hatch"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/ert_doubledoor.rsi
@@ -10,7 +10,7 @@
 - type: entity
   parent: CMAlamoDoorPort
   id: RMCSPPDoorPort
-  name: SPP乘员舱门
+  name: "SPP crew hatch"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/spp_doubledoor.rsi
@@ -19,7 +19,7 @@
 - type: entity
   parent: CMAlamoDoorAft
   id: RMCERTDoorAft
-  name: ERT货舱门
+  name: "ERT cargo door"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/ert_cargo.rsi
@@ -27,7 +27,7 @@
 - type: entity
   parent: CMAlamoDoorAft
   id: RMCSPPDoorAft
-  name: SPP货舱门
+  name: "SPP cargo door"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/spp_cargo.rsi
@@ -35,7 +35,7 @@
 - type: entity
   parent: CMAlamoDoorAft
   id: RMCTSEDoorAft
-  name: TSE货舱门
+  name: "TSE cargo door"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/tse_cargo.rsi
@@ -43,7 +43,7 @@
 - type: entity
   parent: CMAlamoDoorAft
   id: RMCPMCDoorAft
-  name: PMC货舱门
+  name: "PMC cargo door"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/pmc_cargo.rsi
@@ -52,7 +52,7 @@
 - type: entity
   parent: CMAlamoDoor
   id: RMCTSECrewHatch
-  name: TSE 乘员舱口
+  name: "TSE crew hatch"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/tse_airlock.rsi
@@ -60,7 +60,7 @@
 - type: entity
   parent: CMAlamoDoor
   id: RMCCLFCrewHatch
-  name: CLF乘员舱门
+  name: "CLF crew hatch"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/clf_airlock.rsi
@@ -68,7 +68,7 @@
 - type: entity
   parent: CMAlamoDoor
   id: RMCPMCCrewHatch
-  name: PMC 乘员舱口
+  name: "PMC crew hatch"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Dropships/Airlocks/pmc_airlock.rsi

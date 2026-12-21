@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructureDynamic
   id: RMCStructureLattice
-  name: 结构格栅
-  description: 像钢筋，但在太空中。
+  name: "structural lattice"
+  description: "Like rebar, but in space."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/structure_lattice.rsi
@@ -75,8 +75,8 @@
 - type: entity
   parent: BaseStructureDynamic
   id: RMCStructureLatticeDouble
-  name: 结构格构
-  description: 像钢筋，但在太空中。
+  name: "structural lattice"
+  description: "Like rebar, but in space."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/double_structure_lattice.rsi

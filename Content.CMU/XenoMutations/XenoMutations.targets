@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Content.Server' Or '$(MSBuildProjectName)' == 'Content.Shared' Or '$(MSBuildProjectName)' == 'Content.Client' Or '$(MSBuildProjectName)' == 'Content.Tests' Or '$(MSBuildProjectName)' == 'Content.IntegrationTests'">
+    <Compile Include="$(MSBuildThisFileDirectory)$(MSBuildProjectName.Substring(8))/**/*.cs" Link="CMU14/XenoMutations/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,8 +1,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenAcidNormal
-  name: Corrosive Acid (100)
-  description: Melts down a structure or item over time.
+  name: "Corrosive Acid (100)"
+  description: "Melts down a structure or item over time."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -27,8 +27,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenAcidNormal
   id: CMU14ActionXenoPathogenAcidWeak
-  name: Weak Corrosive Acid (75)
-  description: Melts down a structure or item over time.
+  name: "Weak Corrosive Acid (75)"
+  description: "Melts down a structure or item over time."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -52,8 +52,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenAcidNormal
   id: CMU14ActionXenoPathogenAcidStrong
-  name: Strong Corrosive Acid (125)
-  description: Melts down a structure or item over time.
+  name: "Strong Corrosive Acid (125)"
+  description: "Melts down a structure or item over time."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -77,8 +77,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenAcidNormal
   id: CMU14ActionXenoPathogenAcidAcider
-  name: Strong Corrosive Acid (100 acid)
-  description: Melts down barricades or items over time. You cannot melt structures.
+  name: "Strong Corrosive Acid (100 acid)"
+  description: "Melts down barricades or items over time. You cannot melt structures."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -104,8 +104,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenRegurgitate
   parent: ActionXenoBase
-  name: Regurgitate
-  description: Eject any devoured marines.
+  name: "Regurgitate"
+  description: "Eject any devoured marines."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -121,8 +121,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailStab
   parent: ActionXenoBase
-  name: Tail Stab
-  description: Launches an attack towards a given direction. The cooldown is faster if you miss.
+  name: "Tail Stab"
+  description: "Launches an attack towards a given direction. The cooldown is faster if you miss."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -147,13 +147,13 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailSlam
   parent: CMU14ActionXenoPathogenTailStab
-  name: Tail Slam
+  name: "Tail Slam"
  
 - type: entity
   parent: CMU14ActionXenoPathogenTailStab
   id: CMU14ActionXenoPathogenTailStabCorrosive
-  name: Corrosive Tail Stab
-  description: Launches an attack towards a given direction. The cooldown is faster if you miss. [color=red]It also injects diluted molecular acid into the target, dealing damage over time.[/color]
+  name: "Corrosive Tail Stab"
+  description: "Launches an attack towards a given direction. The cooldown is faster if you miss. [color=red]It also injects diluted molecular acid into the target, dealing damage over time.[/color]"
   components:
   - type: Action
   - type: Sprite
@@ -165,14 +165,14 @@
 - type: entity
   parent: CMU14ActionXenoPathogenTailStabCorrosive
   id: CMU14ActionXenoPathogenTailStabBoiler
-  name: Corrosive Tail Stab
-  description: Launches an attack towards a given direction. The cooldown is faster if you miss. [color=red]It also injects diluted molecular acid or neurotoxin into the target, dealing damage or stunning over time. Which type depends on current gas type.[/color]
+  name: "Corrosive Tail Stab"
+  description: "Launches an attack towards a given direction. The cooldown is faster if you miss. [color=red]It also injects diluted molecular acid or neurotoxin into the target, dealing damage or stunning over time. Which type depends on current gas type.[/color]"
  
 - type: entity
   id: CMU14ActionXenoPathogenLeap
   parent: ActionXenoBase
-  name: Leap
-  description: Jump towards a given location and knock down the first enemy hit.
+  name: "Leap"
+  description: "Jump towards a given location and knock down the first enemy hit."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -192,8 +192,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenRush
   parent: CMU14ActionXenoPathogenLeap
-  name: Rush
-  description: Jump towards a given location and slash the enemy you hit, shaking their screen.
+  name: "Rush"
+  description: "Jump towards a given location and slash the enemy you hit, shaking their screen."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -206,8 +206,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenLeap
   id: CMU14ActionXenoPathogenPounce
-  name: Pounce (20)
-  description: Jump towards a given location and knock down the first enemy hit [color=red]if you are invisible.[/color]
+  name: "Pounce (20)"
+  description: "Jump towards a given location and knock down the first enemy hit [color=red]if you are invisible.[/color]"
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -226,8 +226,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenLeap
   id: CMU14ActionXenoPathogenAssault
-  name: Assault (25)
-  description: Charge towards a location. Destroys some objects in your path. Melee slashes reduce assault's cooldown. If Super-Empowered, stuns and flings back the first enemy hit.
+  name: "Assault (25)"
+  description: "Charge towards a location. Destroys some objects in your path. Melee slashes reduce assault's cooldown. If Super-Empowered, stuns and flings back the first enemy hit."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -245,8 +245,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenLeap
   id: CMU14ActionXenoPathogenDash
-  name: Dash (40)
-  description: Dash a short distance towards a given location.
+  name: "Dash (40)"
+  description: "Dash a short distance towards a given location."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -264,8 +264,8 @@
 - type: entity  
   id: CMU14ActionXenoPathogenPierceLeap  
   parent: ActionXenoBase  
-  name: Flurry Rush  
-  description: Leap through enemies in a given direction, then strike them all when the leap ends.
+  name: 疾风连击  
+  description: 朝指定方向跃过敌人，并在跳跃结束时攻击所有敌人。
   components:  
   - type: Action  
     itemIconStyle: NoItem  
@@ -285,8 +285,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenHeadbutt
   parent: ActionXenoBase
-  name: Headbutt (10)
-  description: Charge towards the targeted enemy and push back the first enemy hit, piercing armor slightly. Does less damage but has more knockback when crest is lowered.
+  name: "Headbutt (10)"
+  description: "Charge towards the targeted enemy and push back the first enemy hit, piercing armor slightly. Does less damage but has more knockback when crest is lowered."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -308,8 +308,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailSweep
   parent: ActionXenoBase
-  name: Tail Sweep (10)
-  description: Knock down any enemies close to you.
+  name: "Tail Sweep (10)"
+  description: "Knock down any enemies close to you."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -326,8 +326,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenSlowingSpit
   parent: ActionXenoBase
-  name: Slowing Spit (20)
-  description: Launches a damageless projectile that will slow the first enemy that it hits, and paralyze them if they have no armor. It'll also drain helpful substances from their body.
+  name: "Slowing Spit (20)"
+  description: "Launches a damageless projectile that will slow the first enemy that it hits, and paralyze them if they have no armor. It'll also drain helpful substances from their body."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -349,8 +349,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenScatteredSpit
   parent: ActionXenoBase
-  name: Scattered Spit (20)
-  description: Launches multiple damageless projectiles that will briefly paralyze any enemies they hit.
+  name: "Scattered Spit (20)"
+  description: "Launches multiple damageless projectiles that will briefly paralyze any enemies they hit."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -372,8 +372,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenSpit
   parent: ActionXenoBase
-  name: Xeno Spit (25)
-  description: Launches a projectile that will deal damage to the first enemy that it hits.
+  name: "Xeno Spit (25)"
+  description: "Launches a projectile that will deal damage to the first enemy that it hits."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -403,8 +403,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenChargeSpit
   parent: ActionXenoBase
-  name: Charge Spit (50)
-  description: Charges up your next spit, making it deal more damage and coat the enemy in acid, but have less range. Increases your movement speed until the ability expires.
+  name: "Charge Spit (50)"
+  description: "Charges up your next spit, making it deal more damage and coat the enemy in acid, but have less range. Increases your movement speed until the ability expires."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -422,8 +422,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenSprayAcid
-  name: Spray Acid (40)
-  description: Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]
+  name: "Spray Acid (40)"
+  description: "Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid and significantly strengthen acid inflicted from Charge Spit![/color]"
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -442,7 +442,7 @@
 - type: entity
   parent: CMU14ActionXenoPathogenSprayAcid
   id: CMU14ActionXenoPathogenSprayAcidBoiler
-  description: Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]
+  description: "Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]"
   components:
   - type: Action
     useDelay: 10
@@ -456,8 +456,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenSprayAcid
   id: CMU14ActionXenoPathogenSprayAcidPraetorian
-  name: Spray Acid (80)
-  description: Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]
+  name: "Spray Acid (80)"
+  description: "Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]"
   components:
   - type: Action
     useDelay: 10
@@ -465,7 +465,7 @@
 - type: entity
   parent: CMU14ActionXenoPathogenSprayAcidPraetorian
   id: CMU14ActionXenoPathogenSprayAcidWarden
-  name: Spray Acid (130)
+  name: "Spray Acid (130)"
   components:
   - type: Action
     useDelay: 13
@@ -473,8 +473,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenAcidMine
   parent: ActionXenoBase
-  name: Acid Mine (40)
-  description: Cause an acid explosion at the targeted location.
+  name: "Acid Mine (40)"
+  description: "Cause an acid explosion at the targeted location."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -499,8 +499,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenAcidShotgun
   parent: ActionXenoBase
-  name: Acid Shotgun (40)
-  description: Launches multiple acid projectiles that deal increased damage to trapped targets.
+  name: "Acid Shotgun (40)"
+  description: "Launches multiple acid projectiles that deal increased damage to trapped targets."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -522,8 +522,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenDeployTraps
   parent: ActionXenoBase
-  name: Deploy Traps (60)
-  description: Deploys a line of snaring traps.
+  name: "Deploy Traps (60)"
+  description: "Deploys a line of snaring traps."
   components:
   - type: Action
     useDelay: 20.5
@@ -549,8 +549,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailLance
   parent: CMU14ActionXenoPathogenTailStab
-  name: Tail Lance
-  description: Launches a fast tail thrust. The cooldown is shorter if you miss.
+  name: "Tail Lance"
+  description: "Launches a fast tail thrust. The cooldown is shorter if you miss."
   components:
   - type: Action
   - type: Sprite
@@ -564,8 +564,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenVenatorCorrosiveSpit
   parent: ActionXenoBase
-  name: Corrosive Spit (45)
-  description: Spit concentrated acid that leaves a small corrosive pool.
+  name: "Corrosive Spit (45)"
+  description: "Spit concentrated acid that leaves a small corrosive pool."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -596,8 +596,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenVenatorAcidBlob
   parent: CMU14ActionXenoPathogenVenatorCorrosiveSpit
-  name: Acid Blob (65)
-  description: Lob a heavier glob of acid that knocks down a direct hit and spreads pools around impact.
+  name: "Acid Blob (65)"
+  description: "Lob a heavier glob of acid that knocks down a direct hit and spreads pools around impact."
   components:
   - type: Action
   - type: Sprite
@@ -624,8 +624,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenVenatorEnzymaticBreath
   parent: CMU14ActionXenoPathogenVenatorCorrosiveSpit
-  name: Enzymatic Breath (55)
-  description: Spit a short spread of acid that marks an area with corrosive pools.
+  name: "Enzymatic Breath (55)"
+  description: "Spit a short spread of acid that marks an area with corrosive pools."
   components:
   - type: Action
   - type: Sprite
@@ -651,8 +651,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenPlateBash
   parent: ActionXenoBase
-  name: Plate Bash
-  description: Bash a nearby enemy with your crest plates.
+  name: "Plate Bash"
+  description: "Bash a nearby enemy with your crest plates."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -674,8 +674,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenBulwarkTailSwing
   parent: ActionXenoBase
-  name: Tail Swing
-  description: Sweep nearby enemies with your tail.
+  name: "Tail Swing"
+  description: "Sweep nearby enemies with your tail."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -693,8 +693,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailInjection
   parent: ActionXenoBase
-  name: Tail Injection
-  description: Inject your stored chemical mixture into a nearby target.
+  name: "Tail Injection"
+  description: "Inject your stored chemical mixture into a nearby target."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -716,8 +716,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenRapture
   parent: ActionXenoBase
-  name: Rapture
-  description: Rip flesh resin from a nearby enemy.
+  name: "Rapture"
+  description: "Rip flesh resin from a nearby enemy."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -739,8 +739,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenReaperRedGas
   parent: ActionXenoBase
-  name: Red Gas
-  description: Spend flesh resin to send a widening cloud of toxic gas marching toward a target.
+  name: "Red Gas"
+  description: "Spend flesh resin to send a widening cloud of toxic gas marching toward a target."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -763,8 +763,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenParalyzingSlash
   parent: ActionXenoBase
-  name: Blight Slash
-  description: Prime your next strike to slow the target for 3 seconds. After a hit, wait 6 seconds to arm it again.
+  name: "Blight Slash"
+  description: "Prime your next strike to slow the target on hit."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -783,8 +783,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenPlaceSporeSac
   parent: ActionXenoBase
-  name: Place Spore Sac
-  description: Plant a sac that will burst into a cloud of toxic spores.
+  name: "Place Spore Sac"
+  description: "Plant a sac that will burst into a cloud of toxic spores."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -804,8 +804,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenDirectSporeInfect
   parent: ActionXenoBase
-  name: Direct Infect
-  description: Press a handful of spores against an adjacent target, directly infecting them.
+  name: "Direct Infect"
+  description: "Press a handful of spores against an adjacent target, directly infecting them."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -826,8 +826,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenBlightWave
   parent: ActionXenoBase
-  name: Blight Wave
-  description: Emit a raspy guttural roar that extinguishes lights and overwhelms nearby enemies.
+  name: "Blight Wave"
+  description: "Emit a raspy guttural roar that extinguishes lights and overwhelms nearby enemies."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -843,8 +843,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenCyclone
   parent: ActionXenoBase
-  name: Cyclone
-  description: Channel briefly then spin in a devastating circle. Hit two distinct targets during the three opening pulses to trigger three more cycles.
+  name: "Cyclone"
+  description: "Channel briefly then spin in a devastating circle. Hit enough targets to trigger additional expanding spin cycles."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -860,8 +860,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenMycotoxinInject
   parent: ActionXenoBase
-  name: Mycotoxin Injection
-  description: Skewer a dead target with your tail, injecting mycotoxin. They will rise again to serve the Confluence.
+  name: "Mycotoxin Injection"
+  description: "Skewer a dead target with your tail, injecting mycotoxin. They will rise again to serve the Confluence."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -881,8 +881,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenMycotoxinInjectMatriarch
   parent: CMU14ActionXenoPathogenMycotoxinInject
-  name: Mycotoxin Injection
-  description: Skewer a critically wounded or dead target with your tail, injecting mycotoxin. They will rise again to serve the Confluence.
+  name: "Mycotoxin Injection"
+  description: "Skewer a critically wounded or dead target with your tail, injecting mycotoxin. They will rise again to serve the Confluence."
   components:
   - type: Action
     useDelay: 180
@@ -893,8 +893,8 @@
 - type: entity
   parent: ActionXenoStomp
   id: CMU14ActionXenoPathogenCrush
-  name: Crush (25)
-  description: Slam the ground around you to slow and disarm enemies. Deals heavy damage to targets underfoot. Shares a 15-second cooldown with Stomp.
+  name: "Crush (25)"
+  description: "Slam the ground with a 7x7 AOE, slowing down and disarming all enemies in range. Deals heavy damage to targets you are on top of."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -913,8 +913,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenDirectionalStomp
   parent: ActionXenoBase
-  name: Stomp (30)
-  description: Slam the ground in a cone in front of you, dealing heavy damage and knocking enemies back. Shares a 15-second cooldown with Crush.
+  name: "Stomp (30)"
+  description: "Slam the ground in a cone in front of you, dealing heavy damage and knocking back all enemies caught in the blast."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -937,8 +937,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenStomp
   parent: ActionXenoBase
-  name: Stomp (30)
-  description: Slam the ground with a 5x5 AOE, slowing down and disarming all enemies in range. Deals heavy damage to targets you are on top of.
+  name: "Stomp (30)"
+  description: "Slam the ground with a 5x5 AOE, slowing down and disarming all enemies in range. Deals heavy damage to targets you are on top of."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -954,8 +954,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenImpale
-  name: Impale (80)
-  description: Impales an adjacent enemy with your tail. Penetrates armor.
+  name: "Impale (80)"
+  description: "Impales an adjacent enemy with your tail. Hits twice on a marked target and removes the mark. Pierces armor."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -981,14 +981,14 @@
 - type: entity
   parent: CMU14ActionXenoPathogenImpale
   id: CMU14ActionXenoPathogenImpaleBloodletter  
-  name: Open Vein (80)
-  description: Strike directly at a vulnerable vein, causing major blood loss. Penetrates armor.
+  name: 切开静脉（80）
+  description: 直接攻击脆弱的静脉，造成大量失血。穿透护甲。
 
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenSpikeShed
-  name: Spike Shed (all shards)
-  description: Shred all of your shards to launch them all in all directions around yourself. Lose the bonus armor in the process while also gaining a speed boost. This will disable you from gaining any shards for 30 seconds. Requires 50 shards minimum
+  name: "Spike Shed (all shards)"
+  description: "Shred all of your shards to launch them all in all directions around yourself. Lose the bonus armor in the process while also gaining a speed boost. This will disable you from gaining any shards for 30 seconds. Requires 50 shards minimum"
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1006,8 +1006,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenBoneChips
   parent: ActionXenoBase
-  name: Bone Chips
-  description: Launch a projectile that will damage and slow down the first enemy it hits.
+  name: "Bone Chips"
+  description: "Launch a projectile that will damage and slow down the first enemy it hits."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1026,8 +1026,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenHeadbite
-  name: Headbite
-  description: Instantly kills unconscious targets and heals you for 150 HP.
+  name: "Headbite"
+  description: "Instantly kills unconscious targets and heals you for 150 HP."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1049,14 +1049,14 @@
 - type: entity  
   parent: CMU14ActionXenoPathogenHeadbite  
   id: CMU14ActionXenoPathogenHeadbiteBloodletter  
-  name: Exsanguinate
-  description: Execute a critically injured target, causing massive blood loss and healing you for 150 HP.
+  name: 放血
+  description: 处决一名重伤目标，造成大量失血并为你恢复 150 点生命值。
 
 - type: entity
   id: CMU14ActionXenoPathogenDislocate
   parent: ActionXenoBase
-  name: Dislocate (55)
-  description: Punch a targeted enemy, doing some damage and pushing them back. If the target is slowed, stunned, downed, or rooted, instead roots and completely pierces armor. Reduces the cooldown of Abduct and Tail Lash.
+  name: "Dislocate (55)"
+  description: "Punch a targeted enemy, doing some damage and pushing them back. If the target is slowed, stunned, downed, or rooted, instead roots and completely pierces armor. Reduces the cooldown of Abduct and Tail Lash."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1079,8 +1079,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenAbduct
-  name: Tentacle Grab
-  description: Cast out a line that after a small doafter pulls in enemies towards you, disarming them. Catching 1 target slows them, 2 roots them, and 3 or more stuns them.
+  name: "Tentacle Grab"
+  description: "Cast out a line that after a small doafter pulls in enemies towards you, disarming them. Catching 1 target slows them, 2 roots them, and 3 or more stuns them."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1102,8 +1102,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenScissorCut
-  name: Savage (25)
-  description: Cuts enemies in an area in front of you.
+  name: "Savage (25)"
+  description: "Cuts enemies and fences in a straight line. If Super-Empowered, slows enemies hit too."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1125,14 +1125,14 @@
 - type: entity
   parent: CMU14ActionXenoPathogenScissorCut
   id: CMU14ActionXenoPathogenScissorCutBloodletter
-  name: Ravage (25)
-  description: Cuts enemies in an area in front of you, causing slight blood loss. Also slows targets.
+  name: 蹂躏（25）
+  description: 切割你前方区域内的敌人，造成轻微失血。同时减缓目标速度。
 
 - type: entity  
   parent: ActionXenoBase  
   id: CMU14ActionXenoPathogenGuardianSweep  
-  name: Tentacle Sweep  
-  description: Swing your tentacles in a wide arc, knocking enemies away and slowing them down. 
+  name: 触手横扫  
+  description: 以宽弧形挥动你的触手，将敌人击退并减缓其速度。 
   components:  
   - type: Action  
     itemIconStyle: NoItem
@@ -1151,8 +1151,8 @@
 - type: entity  
   id: CMU14ActionXenoPathogenGuardianFling
   parent: ActionXenoBase  
-  name: Tentacle Slam
-  description: Smash a target with your tentacles and send them flying away. Also heals you.
+  name: 触手猛击
+  description: 用触手猛击目标并将其击飞。同时治疗你。
   components:  
   - type: Action  
     itemIconStyle: NoItem
@@ -1174,8 +1174,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenGrapple
   parent: ActionXenoBase
-  name: Grapple
-  description: Lift up a close range target with your appendages and fling them behind you.
+  name: 擒抓
+  description: 用你的附肢举起近距离目标并将其甩到身后。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1197,8 +1197,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenRend
-  name: Whirl
-  description: Whirl your blades in a wide arc, hitting enemies around you.
+  name: 旋舞
+  description: 以宽弧形旋转你的刀刃，击中周围的敌人。
   components:
   - type: Action
     itemIconStyle: NoItem

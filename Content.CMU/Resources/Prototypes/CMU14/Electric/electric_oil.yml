@@ -6,8 +6,8 @@
 # ---------------------------------------------------------------- the deposit
 - type: entity
   id: RUMCOilDeposit
-  name: oil deposit
-  description: A seep of crude oil under the stone. Set an oil pump on it.
+  name: 油藏
+  description: 石头下渗出的一处原油。在上面放置一台抽油机。
   placement:
     mode: SnapgridCenter
   components:
@@ -38,8 +38,8 @@
 - type: entity
   parent: [ BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineOilPump
-  name: oil pump
-  description: A pump that goes down into a deposit of crude oil and brings it up into its tank. Set it on a deposit, give it power, and join a pipe to its outlet with a screwdriver.
+  name: 抽油机
+  description: 一台深入原油矿藏并将其抽入自身储罐的泵。将其放置在矿藏上，为其供电，并用螺丝刀将管道连接到其出口。
   components:
   - type: GuideHelp
     guides:
@@ -96,8 +96,8 @@
 - type: entity
   parent: RUMCSteamMachineBase
   id: RUMCOilTank
-  name: oil tank
-  description: A big tank for liquids, two tiles wide, made for oil and fuel. Pour a canister into it, draw from it with a container in the hand using the right click, or join pipes to its inlet and outlet with a screwdriver. It takes any liquid.
+  name: 油罐
+  description: 一个用于液体的大罐，两格宽，专为油和燃料设计。可将油桶倒入其中，手持容器右键点击从中取用，或用螺丝刀将管道连接到其入口和出口。它可容纳任何液体。
   components:
   - type: GuideHelp
     guides:
@@ -158,8 +158,8 @@
 - type: entity
   parent: RUMCSteamMachineBase
   id: RUMCOilBarrel
-  name: oil barrel
-  description: A barrel of oil or fuel, small enough to roll. Pour into it, draw from it with a container in the hand using the right click, or join pipes with a screwdriver.
+  name: 油桶
+  description: 一桶油或燃料，小到可以滚动。可倒入其中，手持容器右键点击从中取用，或用螺丝刀连接管道。
   components:
   - type: GuideHelp
     guides:
@@ -208,8 +208,8 @@
 - type: entity
   parent: [ SolutionBeaker, SolutionNormal, BaseItem ]
   id: RUMCFuelCanister
-  name: fuel canister
-  description: A canister for fuel. Pour it into a generator, or draw it full from a tank with the right click.
+  name: 燃料罐
+  description: 一个用于燃料的罐子。可将其倒入发电机，或右键点击从储罐中将其装满。
   components:
   - type: GuideHelp
     guides:
@@ -241,8 +241,8 @@
 - type: entity
   parent: [ BaseGenerator ]
   id: RUMCMachineDieselGenerator
-  name: diesel generator
-  description: A generator that burns diesel. Pour diesel into it from a canister (or pipe it in), join a high voltage cable, and it makes power for as long as the fuel lasts.
+  name: 柴油发电机
+  description: 燃烧柴油的发电机。从油罐向其中倒入柴油（或用管道输入），接上高压电缆，只要燃料持续，它就能发电。
   components:
   - type: GuideHelp
     guides:
@@ -304,8 +304,8 @@
 - type: entity
   parent: [ BaseGenerator ]
   id: RUMCMachineGasTurbine
-  name: gas turbine
-  description: A turbine that burns the gas of the refinery, benzene or naphtha. Join the pipes with the fuel to its inlets (or pour it in), join a high voltage cable, and it makes power for as long as the fuel lasts.
+  name: 燃气轮机
+  description: 燃烧炼油厂燃气、苯或石脑油的涡轮机。将输送燃料的管道接到其入口（或直接倒入），接上高压电缆，只要燃料持续，它就能发电。
   components:
   - type: GuideHelp
     guides:
@@ -373,8 +373,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineDistillationTower
-  name: distillation tower
-  description: A tower that splits crude oil into naphtha, light fuel, heavy fuel and gas, each coming out of a port of its own. Join the pipe with the oil to the inlet.
+  name: 蒸馏塔
+  description: 将原油分离为石脑油、轻质燃料、重质燃料和燃气的塔，每种产物各自从专属端口输出。将输油管道接到入口。
   components:
   - type: GuideHelp
     guides:
@@ -449,8 +449,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineFuelBlender
-  name: fuel blender
-  description: Mixes light and heavy fuel into diesel in the right proportion.
+  name: 燃料混合器
+  description: 按正确比例将轻质燃料和重质燃料混合成柴油。
   components:
   - type: GuideHelp
     guides:
@@ -500,8 +500,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineSteamCracker
-  name: steam cracker
-  description: Breaks naphtha and gas apart with steam into ethylene, the gas that plastic is made of.
+  name: 蒸汽裂解装置
+  description: 用蒸汽将石脑油和燃气裂解为乙烯，即制造塑料所用的气体。
   components:
   - type: GuideHelp
     guides:
@@ -554,8 +554,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachinePolymerizer
-  name: polymerizer
-  description: Turns ethylene into plastic pellets. The pellets are pressed into sheets in the bending machine.
+  name: 聚合机
+  description: 将乙烯转化为塑料颗粒。颗粒在压弯机中被压制成片材。
   components:
   - type: GuideHelp
     guides:

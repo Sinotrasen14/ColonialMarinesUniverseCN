@@ -1,297 +1,297 @@
-ent-RUMCSaltpeterPowderItem = порошок селитры
-    .desc = Мелкоизмельчённый порошок селитры.
+ent-RUMCSaltpeterPowderItem = 硝石粉
+    .desc = 磨细的硝石粉。
 
-ent-RUMCCinnabarPowderItem = порошок киновари
-    .desc = Мелкоизмельчённый порошок киновари.
+ent-RUMCCinnabarPowderItem = 朱砂粉
+    .desc = 磨细的朱砂粉。
 
-ent-RUMCAsbestosPowderItem = порошок асбеста
-    .desc = Мелкоизмельчённый порошок асбеста.
+ent-RUMCAsbestosPowderItem = 石棉粉
+    .desc = 磨细的石棉粉。
 
-ent-RUMCFluoritePowderItem = порошок флюорита
-    .desc = Мелкоизмельчённый порошок флюорита.
+ent-RUMCFluoritePowderItem = 萤石粉
+    .desc = 磨细的萤石粉。
 
-ent-RUMCBerylliumPowderItem = порошок бериллия
-    .desc = Мелкоизмельчённый порошок бериллия.
+ent-RUMCBerylliumPowderItem = 铍粉
+    .desc = 磨细的铍粉。
 
-ent-RUMCColtanPowderItem = порошок колтана
-    .desc = Мелкоизмельчённый порошок колтана.
+ent-RUMCColtanPowderItem = 钶钽铁矿粉
+    .desc = 磨细的钶钽铁矿粉。
 
-ent-RUMCAlexandritePowderItem = порошок александрита
-    .desc = Мелкоизмельчённый порошок александрита.
+ent-RUMCAlexandritePowderItem = 变石粉
+    .desc = 磨细的变石粉。
 
-ent-RUMCRawDiamondPowderItem = алмазная пыль
-    .desc = Мелкоизмельчённая алмазная пыль.
+ent-RUMCRawDiamondPowderItem = 金刚石粉
+    .desc = 磨细的金刚石粉。
 
-ent-RUMCEmeraldPowderItem = порошок изумруда
-    .desc = Мелкоизмельчённый порошок изумруда.
+ent-RUMCEmeraldPowderItem = 祖母绿粉
+    .desc = 磨细的祖母绿粉。
 
-ent-RUMCRubyPowderItem = порошок рубина
-    .desc = Мелкоизмельчённый порошок рубина.
+ent-RUMCRubyPowderItem = 红宝石粉
+    .desc = 磨细的红宝石粉。
 
-ent-RUMCPhosphorusPowderItem = порошок фосфора
-    .desc = Мелкоизмельчённый порошок фосфора.
+ent-RUMCPhosphorusPowderItem = 磷粉
+    .desc = 磨细的磷粉。
 
-ent-RUMCTrimoridPowderItem = порошок триморида
-    .desc = Мелкоизмельчённый порошок триморида.
+ent-RUMCTrimoridPowderItem = 三莫里德粉
+    .desc = 磨细的三莫里德粉。
 
-ent-RUMCLaxanitePowderItem = порошок лаксанита
-    .desc = Мелкоизмельчённый порошок лаксанита.
+ent-RUMCLaxanitePowderItem = 拉克萨尼特粉
+    .desc = 磨细的拉克萨尼特粉。
 
-ent-RUMCLaytoitePowderItem = порошок лейтоита
-    .desc = Мелкоизмельчённый порошок лейтоита, всё ещё слабо светящийся.
+ent-RUMCLaytoitePowderItem = 莱托石粉
+    .desc = 磨细的莱托石粉，仍微微发光。
 
-ent-RUMCQuartzPowderItem = порошок кварца
-    .desc = Мелкоизмельчённый порошок кварца.
+ent-RUMCQuartzPowderItem = 石英粉
+    .desc = 磨细的石英粉。
 
-ent-RUMCSaltpeterCrystal = кристалл селитры
-    .desc = Грубое серно-жёлтое скопление кристаллов селитры в породе.
+ent-RUMCSaltpeterCrystal = 硝石晶体
+    .desc = 岩石中粗糙的硫黄色硝石晶簇。
 
-ent-RUMCCinnabarCrystal = кристалл киновари
-    .desc = Тёмно-красное скопление кристаллов киновари в породе, на вид слегка ядовитое.
+ent-RUMCCinnabarCrystal = 朱砂晶体
+    .desc = 岩石中暗红色的朱砂晶簇，看起来略带毒性。
 
-ent-RUMCAsbestosCrystal = кристалл асбеста
-    .desc = Тусклое тёмно-серое волокнистое скопление асбеста в породе.
+ent-RUMCAsbestosCrystal = 石棉晶体
+    .desc = 岩石中暗淡的深灰色纤维状石棉簇。
 
-ent-RUMCFluoriteCrystal = кристалл флюорита
-    .desc = Тёмно-фиолетовое стекловидное скопление кристаллов флюорита в породе.
+ent-RUMCFluoriteCrystal = 萤石晶体
+    .desc = 岩石中深紫色的玻璃状萤石晶簇。
 
-ent-RUMCBerylliumCrystal = кристалл бериллия
-    .desc = Бирюзовое скопление шестигранных кристаллов бериллия в породе.
+ent-RUMCBerylliumCrystal = 铍晶体
+    .desc = 岩石中青绿色的六棱铍晶簇。
 
-ent-RUMCColtanCrystal = кристалл колтана
-    .desc = Тусклое буровато-серое скопление колтана в породе.
+ent-RUMCColtanCrystal = 钶钽铁矿晶体
+    .desc = 岩石中暗淡的褐灰色钶钽铁矿簇。
 
-ent-RUMCAlexandriteCrystal = кристалл александрита
-    .desc = Хрупкое светло-розовое скопление кристаллов александрита в породе.
+ent-RUMCAlexandriteCrystal = 变石晶体
+    .desc = 岩石中脆弱的浅粉色变石晶簇。
 
-ent-RUMCRawDiamondCrystal = кристалл необработанного алмаза
-    .desc = Бледно-голубое скопление необработанных алмазов в породе.
+ent-RUMCRawDiamondCrystal = 未加工金刚石晶体
+    .desc = 岩石中淡蓝色的未加工金刚石簇。
 
-ent-RUMCEmeraldCrystal = кристалл изумруда
-    .desc = Ярко-зелёное скопление кристаллов изумруда в породе.
+ent-RUMCEmeraldCrystal = 祖母绿晶体
+    .desc = 岩石中鲜绿色的祖母绿晶簇。
 
-ent-RUMCRubyCrystal = кристалл рубина
-    .desc = Насыщенно-красное скопление кристаллов рубина в породе.
+ent-RUMCRubyCrystal = 红宝石晶体
+    .desc = 岩石中浓郁红色的红宝石晶簇。
 
-ent-RUMCPhosphorusCrystal = кристалл фосфора
-    .desc = Бледно-жёлтое восковидное скопление фосфора в породе.
+ent-RUMCPhosphorusCrystal = 磷晶体
+    .desc = 岩石中淡黄色的蜡状磷簇。
 
-ent-RUMCTrimoridCrystal = кристалл триморида
-    .desc = Плотное, почти чёрное скопление кристаллов триморида в породе.
+ent-RUMCTrimoridCrystal = 三莫里德晶体
+    .desc = 岩石中致密、近乎黑色的三莫里德晶簇。
 
-ent-RUMCLaxaniteCrystal = кристалл лаксанита
-    .desc = Светло-оранжевое восковидное скопление кристаллов лаксанита в породе.
+ent-RUMCLaxaniteCrystal = 拉克萨尼特晶体
+    .desc = 岩石中浅橙色的蜡状拉克萨尼特晶簇。
 
-ent-RUMCLaytoiteCrystal = кристалл лейтоита
-    .desc = Светло-бирюзовое скопление кристаллов лейтоита в породе, испускающее слабое свечение.
+ent-RUMCLaytoiteCrystal = 莱托石晶体
+    .desc = 岩石中浅青绿色的莱托石晶簇，散发着微弱的光芒。
 
-ent-RUMCCrucible = тигель
-    .desc = Тяжёлый глиняный тигель для плавки металла. Загрузите руду или лом, поставьте в горящий огонь и, когда содержимое раскалится, вылейте его в форму.
+ent-RUMCCrucible = 坩埚
+    .desc = 用于熔炼金属的厚重陶土坩埚。装入矿石或废料，放到燃烧的火上，待内容物烧红后倒入模具。
 
-ent-RUMCIngotMold = форма для слитков
-    .desc = Простая песчаная форма. Залейте в неё расплавленную медь, цинк или стекло из тигля и дайте немного остыть, чтобы получить медный слиток, цинковый слиток или лист стекла. Если расплавить медь и цинк в равных долях, получится латунный слиток.
+ent-RUMCIngotMold = 锭模
+    .desc = 简单的砂模。将坩埚中熔化的铜、锌或玻璃倒入其中，稍作冷却，即可得到铜锭、锌锭或玻璃板。若将铜和锌按等比例熔化，可得到黄铜锭。
 
-ent-RUMCForgeTongs = кузнечные клещи
-    .desc = Железные клещи с длинными рукоятями для работы с раскалённым тиглем без ожогов рук.
+ent-RUMCForgeTongs = 锻钳
+    .desc = 带长柄的铁钳，用于操作烧红的坩埚而不烫伤双手。
 
-ent-RUMCForgeHammer = кузнечный молот
-    .desc = Тяжёлый молот для обработки горячего металла на наковальне.
+ent-RUMCForgeHammer = 锻锤
+    .desc = 用于在铁砧上加工炽热金属的重锤。
 
-ent-RUMCForgeChisel = зубило
-    .desc = Острое зубило для придания деталей металлическим заготовкам на наковальне.
+ent-RUMCForgeChisel = 凿子
+    .desc = 用于在铁砧上为金属坯料加工细节的锋利凿子。
 
-ent-RUMCMachineSmeltery = глиняная плавильная печь
-    .desc = Печь из обожжённой глины, рассчитанная на тигель. Загрузите топливо, разожгите и работайте кузнечными клещами. Нагревается до 1500 градусов.
+ent-RUMCMachineSmeltery = 陶土熔炉
+    .desc = 用烧制陶土制成的炉子，可容纳坩埚。装入燃料，点燃后用锻钳操作。最高可加热至 1500 度。
 
-ent-RUMCMachineStoneSmeltery = каменная плавильная печь
-    .desc = Печь из тёсаного камня, рассчитанная на тигель. Загрузите топливо, разожгите и работайте кузнечными клещами. Нагревается до 2000 градусов.
+ent-RUMCMachineStoneSmeltery = 石制熔炉
+    .desc = 用琢石制成的炉子，可容纳坩埚。装入燃料，点燃后用锻钳操作。最高可加热至 2000 度。
 
-ent-RUMCMachineAnvil = наковальня
-    .desc = Массивная стальная наковальня для ковки горячего металла. Положите на неё нагретый слиток клещами и нажмите на неё, чтобы выбрать изделие.
+ent-RUMCMachineAnvil = 铁砧
+    .desc = 用于锻造炽热金属的厚重钢制铁砧。用钳子将加热的锭放到上面并按下，以选择制品。
 
-ent-RUMCForgedPartsItem = кованые детали
-    .desc = Небольшие металлические детали ручной ковки для изготовления более сложных изделий.
+ent-RUMCForgedPartsItem = 锻造零件
+    .desc = 手工锻造的小型金属零件，用于制作更复杂的物品。
 
-ent-RUMCForgedNailsItem = кованые гвозди
-    .desc = Горсть гвоздей ручной ковки.
+ent-RUMCForgedNailsItem = 锻造钉子
+    .desc = 一把手工锻造的钉子。
 
-ent-RUMCArmourPlatesItem = бронепластины
-    .desc = Толстые металлические пластины, обработанные молотом и зубилом и готовые к установке на броню.
+ent-RUMCArmourPlatesItem = 装甲板
+    .desc = 经锤子和凿子加工的厚金属板，可直接安装到装甲上。
 
 ent-RUMCIronOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCIronOre.desc }
 
 ent-RUMCAluminumOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCAluminumOre.desc }
 
 ent-RUMCChromeOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCChromeOre.desc }
 
 ent-RUMCCobaltOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCCobaltOre.desc }
 
 ent-RUMCCopperOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCCopperOre.desc }
 
 ent-RUMCGoldOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCGoldOre.desc }
 
 ent-RUMCLeadOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCLeadOre.desc }
 
 ent-RUMCSilverOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCSilverOre.desc }
 
 ent-RUMCTitaniumOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCTitaniumOre.desc }
 
 ent-RUMCTungstenOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCTungstenOre.desc }
 
 ent-RUMCPlatinumOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCPlatinumOre.desc }
 
 ent-RUMCUraniumOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCUraniumOre.desc }
 
-ent-RUMCIronPowderItem = порошок железа
-    .desc = Мелкоизмельчённый порошок железа.
+ent-RUMCIronPowderItem = 铁粉
+    .desc = 磨细的铁粉。
 
-ent-RUMCAluminumPowderItem = порошок алюминия
-    .desc = Мелкоизмельчённый порошок алюминия.
+ent-RUMCAluminumPowderItem = 铝粉
+    .desc = 磨细的铝粉。
 
-ent-RUMCChromePowderItem = порошок хрома
-    .desc = Мелкоизмельчённый порошок хрома.
+ent-RUMCChromePowderItem = 铬粉
+    .desc = 磨细的铬粉。
 
-ent-RUMCCobaltPowderItem = порошок кобальта
-    .desc = Мелкоизмельчённый порошок кобальта.
+ent-RUMCCobaltPowderItem = 钴粉
+    .desc = 磨细的钴粉。
 
-ent-RUMCCopperPowderItem = порошок меди
-    .desc = Мелкоизмельчённый порошок меди.
+ent-RUMCCopperPowderItem = 铜粉
+    .desc = 磨细的铜粉。
 
-ent-RUMCGoldPowderItem = порошок золота
-    .desc = Мелкоизмельчённый порошок золота.
+ent-RUMCGoldPowderItem = 金粉
+    .desc = 磨细的金粉。
 
-ent-RUMCLeadPowderItem = порошок свинца
-    .desc = Мелкоизмельчённый порошок свинца.
+ent-RUMCLeadPowderItem = 铅粉
+    .desc = 磨细的铅粉。
 
-ent-RUMCPlastitanPowderItem = порошок пластитана
-    .desc = Мелкоизмельчённый порошок пластитана.
+ent-RUMCPlastitanPowderItem = 塑钛粉
+    .desc = 磨细的塑钛粉。
 
-ent-RUMCSilverPowderItem = порошок серебра
-    .desc = Мелкоизмельчённый порошок серебра.
+ent-RUMCSilverPowderItem = 银粉
+    .desc = 磨细的银粉。
 
-ent-RUMCTitaniumPowderItem = порошок титана
-    .desc = Мелкоизмельчённый порошок титана.
+ent-RUMCTitaniumPowderItem = 钛粉
+    .desc = 磨细的钛粉。
 
-ent-RUMCTungstenPowderItem = порошок вольфрама
-    .desc = Мелкоизмельчённый порошок вольфрама.
+ent-RUMCTungstenPowderItem = 钨粉
+    .desc = 磨细的钨粉。
 
-ent-RUMCWeaponSteelPowderItem = порошок оружейной стали
-    .desc = Мелкоизмельчённый порошок оружейной стали.
+ent-RUMCWeaponSteelPowderItem = 武器钢粉
+    .desc = 磨细的武器钢粉。
 
-ent-RUMCPlatinumPowderItem = порошок платины
-    .desc = Мелкоизмельчённый порошок платины.
+ent-RUMCPlatinumPowderItem = 铂粉
+    .desc = 磨细的铂粉。
 
-ent-RUMCUraniumPowderItem = порошок урана
-    .desc = Мелкоизмельчённый порошок урана.
+ent-RUMCUraniumPowderItem = 铀粉
+    .desc = 磨细的铀粉。
 
-ent-RUMCAluminumSheet = лист алюминия
-    .desc = Лист алюминия.
+ent-RUMCAluminumSheet = 铝板
+    .desc = 铝板。
 
-ent-RUMCChromeSheet = лист хрома
-    .desc = Лист хрома.
+ent-RUMCChromeSheet = 铬板
+    .desc = 铬板。
 
-ent-RUMCCobaltSheet = лист кобальта
-    .desc = Лист кобальта.
+ent-RUMCCobaltSheet = 钴板
+    .desc = 钴板。
 
-ent-RUMCCopperSheet = лист меди
-    .desc = Лист меди.
+ent-RUMCCopperSheet = 铜板
+    .desc = 铜板。
 
-ent-RUMCGoldSheet = лист золота
-    .desc = Лист золота.
+ent-RUMCGoldSheet = 金板
+    .desc = 金板。
 
-ent-RUMCLeadSheet = лист свинца
-    .desc = Лист свинца.
+ent-RUMCLeadSheet = 铅板
+    .desc = 铅板。
 
-ent-RUMCSilverSheet = лист серебра
-    .desc = Лист серебра.
+ent-RUMCSilverSheet = 银板
+    .desc = 银板。
 
-ent-RUMCTitaniumSheet = лист титана
-    .desc = Лист титана.
+ent-RUMCTitaniumSheet = 钛板
+    .desc = 钛板。
 
-ent-RUMCTungstenSheet = лист вольфрама
-    .desc = Лист вольфрама.
+ent-RUMCTungstenSheet = 钨板
+    .desc = 钨板。
 
-ent-RUMCPlatinumSheet = лист платины
-    .desc = Лист платины.
+ent-RUMCPlatinumSheet = 铂板
+    .desc = 铂板。
 
-ent-RUMCPlastitanSheet = лист пластитана
-    .desc = Лист пластитана.
+ent-RUMCPlastitanSheet = 塑钛板
+    .desc = 塑钛板。
 
-ent-RUMCWeaponSteelSheet = лист оружейной стали
-    .desc = Лист оружейной стали.
+ent-RUMCWeaponSteelSheet = 武器钢板
+    .desc = 武器钢板。
 
-ent-RUMCPlasteelSheet = лист пластали
-    .desc = Лист пластали.
+ent-RUMCPlasteelSheet = 塑钢板
+    .desc = 塑钢板。
 
-ent-RUMCUraniumSheet = лист урана
-    .desc = Лист урана.
+ent-RUMCUraniumSheet = 铀板
+    .desc = 铀板。
 
-ent-RUMCIronIngot = слиток железа
-    .desc = Грубый литой железный слиток, ещё тёплый после извлечения из формы.
+ent-RUMCIronIngot = 铁锭
+    .desc = 粗糙的铸铁锭，从模具中取出后仍有余温。
 
-ent-RUMCAluminumIngot = слиток алюминия
-    .desc = Лёгкий матово-серый слиток литого алюминия, ещё тёплый после извлечения из формы.
+ent-RUMCAluminumIngot = 铝锭
+    .desc = 轻质哑光灰色的铸铝锭，从模具中取出后仍有余温。
 
-ent-RUMCChromeIngot = слиток хрома
-    .desc = Твёрдый, зеркально блестящий слиток литого хрома, ещё тёплый после извлечения из формы.
+ent-RUMCChromeIngot = 铬锭
+    .desc = 坚硬、镜面般闪亮的铸铬锭，从模具中取出后仍有余温。
 
-ent-RUMCCobaltIngot = слиток кобальта
-    .desc = Плотный серовато-синий слиток литого кобальта, ещё тёплый после извлечения из формы.
+ent-RUMCCobaltIngot = 钴锭
+    .desc = 致密的灰蓝色铸钴锭，从模具中取出后仍有余温。
 
-ent-RUMCCopperIngot = слиток меди
-    .desc = Красновато-оранжевый слиток литой меди, ещё тёплый после извлечения из формы.
+ent-RUMCCopperIngot = 铜锭
+    .desc = 红橙色的铸铜锭，从模具中取出后仍有余温。
 
-ent-RUMCGoldIngot = слиток золота
-    .desc = Мягкий блестящий слиток литого золота, ещё тёплый после извлечения из формы.
+ent-RUMCGoldIngot = 金锭
+    .desc = 柔软闪亮的铸金锭，从模具中取出后仍有余温。
 
-ent-RUMCLeadIngot = слиток свинца
-    .desc = Тяжёлый тусклый слиток литого свинца, ещё тёплый после извлечения из формы.
+ent-RUMCLeadIngot = 铅锭
+    .desc = 沉重暗淡的铸铅锭，从模具中取出后仍有余温。
 
-ent-RUMCPlastitanIngot = слиток пластитана
-    .desc = Лёгкий голубоватый слиток литого пластитана — титанополимерного композита, ценимого в производстве брони.
+ent-RUMCPlastitanIngot = 塑钛锭
+    .desc = 轻质淡蓝色的铸塑钛锭——一种在装甲制造中备受青睐的钛聚合物复合材料。
 
-ent-RUMCSilverIngot = слиток серебра
-    .desc = Яркий светлый слиток литого серебра, ещё тёплый после извлечения из формы.
+ent-RUMCSilverIngot = 银锭
+    .desc = 明亮浅色的铸银锭，从模具中取出后仍有余温。
 
-ent-RUMCTitaniumIngot = слиток титана
-    .desc = Лёгкий серовато-фиолетовый слиток литого титана, ещё тёплый после извлечения из формы.
+ent-RUMCTitaniumIngot = 钛锭
+    .desc = 轻质灰紫色的铸钛锭，从模具中取出后仍有余温。
 
-ent-RUMCTungstenIngot = слиток вольфрама
-    .desc = Плотный тёмный слиток литого вольфрама, ещё тёплый после извлечения из формы.
+ent-RUMCTungstenIngot = 钨锭
+    .desc = 致密深色的铸钨锭，从模具中取出后仍有余温。
 
-ent-RUMCWeaponSteelIngot = слиток оружейной стали
-    .desc = Плотный слиток литой оружейной стали с тёмной закалённой поверхностью, ещё тёплый после извлечения из формы.
+ent-RUMCWeaponSteelIngot = 武器钢锭
+    .desc = 表面经暗色淬火的致密铸武器钢锭，从模具中取出后仍有余温。
 
-ent-RUMCPlatinumIngot = слиток платины
-    .desc = Тяжёлый серебристо-белый слиток литой платины, ещё тёплый после извлечения из формы.
+ent-RUMCPlatinumIngot = 铂锭
+    .desc = 沉重的银白色铸铂锭，从模具中取出后仍有余温。
 
-ent-RUMCPlasteelIngot = слиток пластали
-    .desc = Плотный матово-серый слиток литой пластали — стали, упрочнённой плазмой, ещё тёплый после извлечения из формы.
+ent-RUMCPlasteelIngot = 塑钢锭
+    .desc = 致密哑光灰色的铸塑钢锭——经等离子强化的钢，从模具中取出后仍有余温。
 
 ent-RUMCZincOre1 =
-    .suffix = Один
+    .suffix = 单个
     .desc = { ent-RUMCZincOre.desc }

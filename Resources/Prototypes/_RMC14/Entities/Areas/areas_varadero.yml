@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaVaradero
-  name: 新巴拉德罗
+  name: "New Varadero"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -14,7 +14,7 @@
 - type: entity
   parent: RMCAreaShuttleDrop1
   id: RMCAreaShuttleDrop1Varadero
-  name: 新巴拉德罗——阿拉莫号运输机着陆区
+  name: "New Varadero - Dropship Alamo Landing Zone"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -27,7 +27,7 @@
 - type: entity
   parent: RMCAreaShuttleDrop2
   id: RMCAreaShuttleDrop2Varadero
-  name: 新巴拉德罗——空降艇诺曼底登陆区
+  name: "New Varadero - Dropship Normandy Landing Zone"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -40,7 +40,7 @@
 - type: entity
   parent: RMCAreaVaradero
   id: RMCAreaVaraderoExterior
-  name: 新巴拉德罗 - 外部
+  name: "New Varadero - Exterior"
   components:
   - type: Area
     CAS: true
@@ -56,7 +56,7 @@
 - type: entity
   parent: RMCAreaVaradero
   id: RMCAreaVaraderoInterior
-  name: 新巴拉德罗 - 内陆
+  name: "New Varadero - Interior"
   components:
   - type: Area
     CAS: true
@@ -73,7 +73,7 @@
 - type: entity
   parent: RMCAreaVaradero
   id: RMCAreaVaraderoInteriorProtected
-  name: 新巴拉德罗 - 内陆
+  name: "New Varadero - Interior"
   components:
 #  - type: Sprite
 #    state: nv_no_cas
@@ -92,7 +92,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorComms1
-  name: 新巴拉德罗 - 货物发电机
+  name: "New Varadero - Cargo Generator"
   components:
   - type: Sprite
     state: comms1
@@ -103,7 +103,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorComms2
-  name: 新巴拉德罗 - 通信项目现场
+  name: "New Varadero - Communications Project Site"
   components:
   - type: Sprite
     state: comms2
@@ -114,7 +114,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorComms3
-  name: 新巴拉德罗 - 工程通信
+  name: "New Varadero - Engineering Communications"
   components:
   - type: Sprite
     state: comms3
@@ -125,7 +125,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorComms4
-  name: 新巴拉德罗—步道延伸段
+  name: "New Varadero - Walkway Extension"
   components:
   - type: Sprite
     state: comms4
@@ -136,7 +136,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorOob
-  name: 新巴拉德罗 - 界外
+  name: "New Varadero - Out Of Bounds"
   components:
   - type: Sprite
     state: oob
@@ -159,7 +159,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorLz1Console
-  name: 新巴拉德罗－浮筒码头
+  name: "New Varadero - Pontoon Dock"
   components:
   - type: Area
     minimapColor: '#EBE5E5E3'
@@ -169,7 +169,7 @@
 - type: entity
   parent: RMCAreaVaraderoExteriorLz1Console
   id: RMCAreaVaraderoExteriorLz1ConsoleTwo
-  name: 新巴拉德罗——棕榈机场
+  name: "New Varadero - Palm Airfield"
   components:
   - type: Area
     minimapColor: '#EBE5E5E3'
@@ -177,7 +177,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorLz1Near
-  name: 新巴拉德罗－浮筒机场
+  name: "New Varadero - Pontoon Airfield"
   components:
   - type: Sprite
     state: lz1
@@ -189,7 +189,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorLz2Near
-  name: 新巴拉德罗－棕榈机场
+  name: "New Varadero - Palm Airfield"
   components:
   - type: Sprite
     state: lz2
@@ -201,7 +201,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorPontoonBeach
-  name: 新巴拉德罗—洛卡比里海滩
+  name: "New Varadero - Rockabilly Beach"
   components:
   - type: Sprite
     state: varadero0
@@ -220,7 +220,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorEastbeach
-  name: 新巴拉德罗 - 东海滩
+  name: "New Varadero - East Beach"
   components:
   - type: Sprite
     state: varadero1
@@ -231,7 +231,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorMonsoon
-  name: 新巴拉德罗 - 季风
+  name: "New Varadero - Monsoon"
   components:
   - type: Sprite
     state: varadero1
@@ -241,7 +241,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorPool
-  name: 新巴拉德罗 - 室内泳池
+  name: "New Varadero - Interior Pool"
   components:
   - type: Sprite
     state: varadero1
@@ -251,7 +251,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorEastocean
-  name: 新瓦拉德罗 - 东海
+  name: "New Varadero - East Ocean"
   components:
   - type: Sprite
     state: varadero2
@@ -265,7 +265,7 @@
 - type: entity
   parent: RMCAreaVaraderoExterior
   id: RMCAreaVaraderoExteriorFarocean
-  name: 新巴拉德罗 - 远洋
+  name: "New Varadero - Far Ocean"
   components:
   - type: Sprite
     state: varadero3
@@ -278,7 +278,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorBeachBar
-  name: 新巴拉德罗 - 海滩酒吧
+  name: "New Varadero - Beach Bar"
   components:
   - type: Sprite
     state: varadero4
@@ -289,7 +289,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorDockControl
-  name: 新巴拉德罗 - 码头控制
+  name: "New Varadero - Dock Control"
   components:
   - type: Sprite
     state: varadero3
@@ -301,7 +301,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorCargo
-  name: 新巴拉德罗 - 货运
+  name: "New Varadero - Cargo"
   components:
   - type: Sprite
     state: req0
@@ -312,7 +312,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorHallNW
-  name: 新巴拉德罗 - 西北走廊
+  name: "New Varadero - Hallway NW"
   components:
   - type: Sprite
     state: hall0
@@ -320,7 +320,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorHallN
-  name: 新巴拉德罗 - N走廊
+  name: "New Varadero - Hallway N"
   components:
   - type: Sprite
     state: hall2
@@ -330,7 +330,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorHallSE
-  name: 新瓦拉德罗 - 东南走廊
+  name: "New Varadero - Hallway SE"
   components:
   - type: Sprite
     state: hall1
@@ -338,7 +338,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorChapel
-  name: 新瓦尔德罗 - 礼拜堂
+  name: "New Vardero - Chapel"
   components:
   - type: Sprite
     state: offices1
@@ -349,7 +349,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorMorgue
-  name: 新巴拉德罗 - 太平间
+  name: "New Varadero - Morgue"
   components:
   - type: Sprite
     state: offices0
@@ -360,7 +360,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorMedical
-  name: 新巴拉德罗 - 医疗
+  name: "New Varadero - Medical"
   components:
   - type: Sprite
     state: offices2
@@ -370,7 +370,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorMaintenance
-  name: 新巴拉德罗 - 中央维修
+  name: "New Varadero - Central Maintenance"
   components:
   - type: Sprite
     state: tunnels0
@@ -378,7 +378,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorMaintenance
   id: RMCAreaVaraderoInteriorMaintenanceNorth
-  name: 新巴拉德罗 - 北部维护
+  name: "New Varadero - Northern Maintenance"
   components:
   - type: Sprite
     state: tunnels1
@@ -388,7 +388,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorMaintenance
   id: RMCAreaVaraderoInteriorMaintenanceResearch
-  name: 新巴拉德罗-研究维护
+  name: "New Varadero - Research Maintenance"
   components:
   - type: Sprite
     state: tunnels1
@@ -398,7 +398,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorMaintenance
   id: RMCAreaVaraderoInteriorMaintenanceSecurity
-  name: 新巴拉德罗 - 维修科
+  name: "New Varadero - Sec. Maintenance"
   components:
   - type: Sprite
     state: tunnels2
@@ -408,7 +408,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorMaintenanceSecurity
   id: RMCAreaVaraderoInteriorMaintenanceSecurityNorth
-  name: 新巴拉德罗 - 北区维护
+  name: "New Varadero - North Sec. Maintenance"
   components:
   - type: Area
     linkedLz: dropship_lz2
@@ -416,12 +416,12 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorMaintenanceSecurity
   id: RMCAreaVaraderoInteriorMaintenanceSecuritySouth
-  name: 新巴拉德罗 - 南区维护
+  name: "New Varadero - South Sec. Maintenance"
 
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorResearch
-  name: 新巴拉德罗——研究办公室
+  name: "New Varadero - Research Offices"
   components:
   - type: Sprite
     state: offices4
@@ -431,7 +431,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorElectrical
-  name: 新巴拉德罗 - 电气附楼
+  name: "New Varadero - Electrical Annex"
   components:
   - type: Sprite
     state: req4
@@ -442,7 +442,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorToilets
-  name: 新巴拉德罗 - 洗手间
+  name: "New Varadero - Restrooms"
   components:
   - type: Sprite
     state: req0
@@ -450,7 +450,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorTechnicalStorage
-  name: 新巴拉德罗 - 技术存储
+  name: "New Varadero - Technical Storage"
   components:
   - type: Sprite
     state: req3
@@ -460,7 +460,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorLaundry
-  name: 新巴拉德罗 - 洗衣房
+  name: "New Varadero - Laundry"
   components:
   - type: Sprite
     state: req2
@@ -468,7 +468,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorDisposals
-  name: 新巴拉德罗 - 处置
+  name: "New Varadero - Disposals"
   components:
   - type: Sprite
     state: offices4
@@ -478,7 +478,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorAdministration
-  name: 新巴拉德罗 - 行政办公室
+  name: "New Varadero - Administrative Offices"
   components:
   - type: Sprite
     state: offices2
@@ -488,7 +488,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorLibrary
-  name: 新瓦拉德罗 - 图书馆
+  name: "New Varadero - Library"
   components:
   - type: Sprite
     state: offices0
@@ -499,7 +499,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorRestaurant
-  name: 新巴拉德罗 - 餐厅
+  name: "New Varadero - Restaurant"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -511,7 +511,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorCourt
-  name: 新巴拉德罗 - 篮球场
+  name: "New Varadero - Basketball Court"
   components:
   - type: Sprite
     state: req4
@@ -521,7 +521,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorMess
-  name: 新巴拉德罗 - 食堂
+  name: "New Varadero - Mess Hall"
   components:
   - type: Sprite
     state: req2
@@ -531,7 +531,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorBunks
-  name: 新巴拉德罗 - 1级宿舍
+  name: "New Varadero - Level 1 Quarters"
   components:
   - type: Sprite
     state: req3
@@ -541,7 +541,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorSecurity
-  name: 新巴拉德罗 - 安保办公室
+  name: "New Varadero - Security Offices"
   components:
   - type: Sprite
     state: offices0
@@ -551,7 +551,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorRecords
-  name: 新巴拉德罗 - 记录
+  name: "New Varadero - Records"
   components:
   - type: Sprite
     state: offices2
@@ -559,7 +559,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorRearElevator
-  name: 新巴拉德罗 - 主电梯
+  name: "New Varadero - Main Lift"
   components:
   - type: Sprite
     state: req3
@@ -567,7 +567,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorCaves
-  name: 新巴拉德罗 - 父类型洞穴
+  name: "New Varadero - PARENT TYPE CAVES"
   components:
   - type: Sprite
     state: tunnels0
@@ -577,7 +577,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorCaves
   id: RMCAreaVaraderoInteriorCavesNorthResearch
-  name: 新巴拉德罗 - 北部研究洞穴
+  name: "New Varadero - North Research Caves"
   components:
   - type: Sprite
     state: tunnels4
@@ -585,7 +585,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorCaves
   id: RMCAreaVaraderoInteriorCavesEast
-  name: 新巴拉德罗 - 海滩洞穴
+  name: "New Varadero - Beach Caves"
   components:
   - type: Sprite
     state: tunnels2
@@ -593,7 +593,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorProtected
   id: RMCAreaVaraderoInteriorProtectedCaves
-  name: 新巴拉德罗 - 南部研究洞穴
+  name: "New Varadero - South Research Caves"
   components:
   - type: Sprite
     state: deepcaves0
@@ -603,7 +603,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorProtectedCaves
   id: RMCAreaVaraderoInteriorProtectedCavesCentral
-  name: 新巴拉德罗－草洞
+  name: "New Varadero - Grass Caves"
   components:
   - type: Sprite
     state: deepcaves2
@@ -613,7 +613,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorProtectedCaves
   id: RMCAreaVaraderoInteriorProtectedCavesDigsite
-  name: 新巴拉德罗 - 挖掘场
+  name: "New Varadero - Dig Site"
   components:
   - type: Sprite
     state: deepcaves3
@@ -621,7 +621,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorProtectedCaves
   id: RMCAreaVaraderoInteriorProtectedCavesSwcaves
-  name: 新巴拉德罗 - 西南洞穴
+  name: "New Varadero - Southwest Caves"
   components:
   - type: Sprite
     state: deepcaves3
@@ -634,7 +634,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorProtectedMaintenance
   id: RMCAreaVaraderoInteriorProtectedMaintenanceSouth
-  name: 新巴拉德罗 - 南部维护
+  name: "New Varadero - Southern Maintenance"
   components:
   - type: Sprite
     state: deepcaves4
@@ -644,7 +644,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorProtected
   id: RMCAreaVaraderoInteriorProtectedVessel
-  name: 新巴拉德罗 - 未知船只
+  name: "New Varadero - Unknown Vessel"
   components:
   - type: Sprite
     state: predship
@@ -654,7 +654,7 @@
 - type: entity
   parent: RMCAreaVaraderoInterior
   id: RMCAreaVaraderoInteriorUnregisteredShuttle
-  name: 新巴拉德罗 - 未注册班车
+  name: "New Varadero - Unregistered Shuttle"
   components:
   - type: Sprite
     state: offices0

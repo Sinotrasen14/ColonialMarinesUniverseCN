@@ -1,9 +1,9 @@
 - type: entity
   parent: BaseItem
   id: RMCCorrespondentMicrophone
-  name: 麦克风
+  name: "microphone"
   suffix: RMC
-  description: 报道其他记者从未涉足的事件。现在有声音了！
+  description: "To report on the events where no other correspondent has gone before. Now with sound!"
   components:
   - type: Sprite
     sprite: Objects/Fun/Instruments/microphone.rsi

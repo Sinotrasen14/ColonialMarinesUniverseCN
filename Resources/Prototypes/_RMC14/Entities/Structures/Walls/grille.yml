@@ -1,8 +1,8 @@
 - type: entity
   id: RMCGrille
   parent: CMBaseStructure
-  name: 格栅
-  description: 一个由金属杆组成的脆弱格栅。
+  name: "grille"
+  description: "A flimsy lattice of metal rods."
   components:
   - type: MeleeSound
     soundGroups:
@@ -94,8 +94,8 @@
 - type: entity
   id: RMCGrilleBroken
   parent: CMBaseStructure
-  name: 格栅
-  description: 由金属杆组成的脆弱格栅。它已风光不再。
+  name: "grille"
+  description: "A flimsy lattice of metal rods. It has seen better days."
   components:
   - type: Sprite
     drawdepth: Walls
@@ -129,8 +129,8 @@
 - type: entity
   id: RMCGrilleElectrified
   parent: RMCGrille
-  name: 带电格栅
-  description: 深色加固网状格栅，带有警示条纹，并配备类似特斯拉线圈的线圈，用于调节高压电流。通电时，它会高度带电且十分危险。
+  name: "electrified grille"
+  description: "A dark reinforced mesh grille with warning stripes, equipped with Tesla-like coils to regulate high voltage current. It is highly electrified and dangerous when powered."
   components:
   - type: Sprite
     drawdepth: Walls
@@ -165,8 +165,8 @@
 - type: entity
   id: RMCGrilleElectrifiedBroken
   parent: RMCGrilleBroken
-  name: 损坏的带电格栅
-  description: 一个带有警告条纹的深色加固网状格栅，配备类似特斯拉线圈的线圈来调节高压电流。通电时它高度带电，十分危险。它已经破旧不堪。
+  name: "broken electrified grille"
+  description: "A dark reinforced mesh grille with warning stripes, equipped with Tesla-like coils to regulate high voltage current. It is highly electrified and dangerous when powered. It has seen better days."
   components:
   - type: Sprite
     drawdepth: Walls

@@ -1,1 +1,1 @@
-rumc-hammer-crush = You beat the { $ore } into powder with the hammer.
+rumc-hammer-crush = 你用锤子把 { $ore } 砸成了粉末。

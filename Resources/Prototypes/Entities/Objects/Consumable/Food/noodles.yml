@@ -5,7 +5,7 @@
   abstract: true
   parent: [SolutionSmall, FoodInjectableBase]
   id: FoodNoodlesBase
-  description: 这真是一道美味的意面！ | Now that's a nice pasta!
+  description: "Now that's a nice pasta!"
   components:
   - type: Item
     shape:
@@ -23,8 +23,8 @@
 - type: entity
   parent: FoodNoodlesBase
   id: FoodNoodlesBoiled
-  name: 煮意大利面 | boiled spaghetti
-  description: 一盘普通的面条，还需要更多配料。 | A plain dish of noodles, this needs more ingredients.
+  name: "boiled spaghetti"
+  description: "A plain dish of noodles, this needs more ingredients."
   components:
   - type: Item
     storedOffset: 0,-4
@@ -38,8 +38,8 @@
 - type: entity
   parent: FoodNoodlesBase
   id: FoodNoodles
-  name: 意大利面 | spaghetti
-  description: 意大利面配碎番茄。就像你那个虐待狂父亲以前做的一样！ | Spaghetti and crushed tomatoes. Just like your abusive father used to make!
+  name: "spaghetti"
+  description: "Spaghetti and crushed tomatoes. Just like your abusive father used to make!"
   components:
   - type: Item
     storedOffset: 0,-4
@@ -64,8 +64,8 @@
 - type: entity
   parent: [SolutionNormal, FoodNoodlesBase]
   id: FoodNoodlesCopy
-  name: 复制粘贴文 | copypasta
-  description: 你可能不该尝试这个，你总是听人说它有多糟糕…… | You probably shouldn't try this, you always hear people talking about how bad it is...
+  name: "copypasta"
+  description: "You probably shouldn't try this, you always hear people talking about how bad it is..."
   components:
   - type: Item
     size: Normal
@@ -92,8 +92,8 @@
 - type: entity
   parent: FoodNoodlesBase
   id: FoodNoodlesMeatball
-  name: 意大利面配肉丸 | spaghetti and meatballs
-  description: 这才是个好肉丸！ | Now that's a nice-a meatball!
+  name: "spaghetti and meatballs"
+  description: "Now that's a nice-a meatball!"
   components:
   - type: Item
     storedOffset: 0,-4
@@ -118,8 +118,8 @@
 - type: entity
   parent: FoodNoodlesBase
   id: FoodNoodlesSpesslaw
-  name: 斯佩斯劳 | spesslaw
-  description: 律师的最爱。 | A lawyer's favourite.
+  name: "spesslaw"
+  description: "A lawyer's favourite."
   components:
   - type: Item
     storedOffset: 0,-4
@@ -132,10 +132,10 @@
 # Tastes like pasta, meat.
 
 - type: entity
-  name: 炒面 | chow mein
+  name: "chow mein"
   parent: FoodNoodlesBase
   id: FoodNoodlesChowmein
-  description: 美味的面条和炒蔬菜的完美结合。 | A nice mix of noodles and fried vegetables.
+  description: "A nice mix of noodles and fried vegetables."
   components:
   - type: FlavorProfile
     flavors:
@@ -157,8 +157,8 @@
 - type: entity
   parent: FoodNoodlesBase
   id: FoodNoodlesButter
-  name: 黄油面条 | butter noodles
-  description: 裹着咸香黄油的面条。简单顺滑，却十分美味。 | Noodles covered in savory butter. Simple and slippery, but delicious.
+  name: "butter noodles"
+  description: "Noodles covered in savory butter. Simple and slippery, but delicious."
   components:
   - type: Item
     storedOffset: 0,-4

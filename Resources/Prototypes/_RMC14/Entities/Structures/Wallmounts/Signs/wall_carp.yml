@@ -2,8 +2,8 @@
   parent: [BaseWallmountMetallic, BaseSignIndestructible]
   id: AUWallCarpBase
   abstract: true
-  name: 适应墙壁的鲤鱼
-  description: 在向上游迁徙时被捕获。
+  name: "Wall-adapted Carp"
+  description: "Caught migrating uphill."
   components:
   - type: WallMount
     arc: 360
@@ -39,8 +39,8 @@
 - type: entity
   parent: AUWallCarpBase
   id: AUWallCarpDamaged
-  name: 空牌匾
-  description: 那条鲤鱼现在去哪儿了？
+  name: "empty plaque"
+  description: "Now where did that carp go?"
   components:
   - type: Sprite
     drawdepth: WallTops
@@ -66,7 +66,7 @@
 - type: entity
   parent: AUWallCarpBase
   id: AUWallCarpBroken
-  name: 破损的牌匾
+  name: "broken plaque"
   description: ""
   components:
   - type: Sprite

@@ -1,1 +1,1 @@
-cmu-gunship-autoload-reloaded = {CAPITALIZE(THE($weapon))} reloads from the ammunition rack.
+cmu-gunship-autoload-reloaded = {CAPITALIZE(THE($weapon))} 从弹药架重新装填。

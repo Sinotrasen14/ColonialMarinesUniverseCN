@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
-  name: M41A MK2脉冲步枪
+  name: "M41A MK2 pulse rifle"
   id: RMCWeaponRifleM54C
-  description: UA的标准配发步枪。大多数战斗人员通常会携带。使用10×24毫米无壳弹药。
+  description: "The standard issue rifle of the UA. Commonly carried by most combat personnel. Uses 10x24mm caseless ammunition."
   components:
   # cmu edit start: M41s have a built-in ammo counter
   - type: CMUAmmoCounter
@@ -256,7 +256,7 @@
 - type: entity
   parent: RMCWeaponRifleM54CSemiStripped
   id: RMCWeaponRifleM54CWhiteNoLock
-  description: 一把机匣上印有维兰德-汤谷标志的M41A Mk2。主要由维兰德-汤谷的企业安保部队使用，并配备了单调的企业白色涂装。
+  description: "A M41A Mk2 with a Weyland-Yutani logo imprinted on the reciever. Used primarily by Weyland-Yutani's corporate security forces, and comes equipped with a drab corproate white paint job."
   suffix: Corporate, No UGL, No ID lock
   components:
   - type: Sprite
@@ -312,7 +312,7 @@
 - type: entity
   parent: RMCWeaponRifleM54CWhite
   id: RMCWeaponRifleM54CWhiteCommando
-  description: 维兰德-汤谷的造物，这把M54C MK2配备了企业白色涂装。使用10×24毫米无壳弹药。
+  description: "A Weyland-Yutani creation, this M54C MK2 comes equipped in corporate white. Uses 10x24mm caseless ammunition."
   suffix: Commando
   components:
   - type: ItemSlots
@@ -381,7 +381,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: CMMagazineRifleM54C
-  name: "M41A MK2 弹匣（10x24mm）"
+  name: "M41A MK2 magazine (10x24mm)"
   components:
   - type: Tag
     tags:
@@ -408,7 +408,7 @@
 - type: entity
   parent: CMMagazineRifleM54C
   id: CMMagazineRifleM54CAP
-  name: "M41A MK2 穿甲弹匣（10×24毫米）"
+  name: "M41A MK2 AP magazine (10x24mm)"
   suffix: AP
   components:
   - type: Tag
@@ -437,7 +437,7 @@
 - type: entity
   parent: CMMagazineRifleM54C
   id: RMCMagazineRifleM54CIncendiary
-  name: "M41A MK2 燃烧弹弹匣（10x24毫米）"
+  name: "M41A MK2 Incendiary magazine (10x24mm)"
   suffix: Incendiary
   components:
   - type: Tag
@@ -464,7 +464,7 @@
 - type: entity
   parent: CMMagazineRifleM54C
   id: RMCMagazineRifleM54CHEAP
-  name: "M41A MK2 高爆穿甲弹匣（10×24毫米）"
+  name: "M41A MK2 HEAP magazine (10x24mm)"
   suffix: HEAP
   components:
   - type: Tag
@@ -526,7 +526,7 @@
 - type: entity
   parent: CMMagazineRifleM54C
   id: CMMagazineRifleM54CExt
-  name: "M41A MK2 加长弹匣（10×24毫米）"
+  name: "M41A MK2 extended magazine (10x24mm)"
   components:
   - type: Tag
     tags:
@@ -555,8 +555,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: CMCartridgeRifle10x24mm
-  name: 弹药（10×24毫米）
-  description: 10×24毫米弹药。可装入10×24毫米弹匣。
+  name: "cartridge (10x24mm)"
+  description: "A 10x24mm cartridge. Fits in 10x24mm magazines."
   components:
   - type: Tag
     tags:
@@ -569,8 +569,8 @@
 - type: entity
   parent: CMCartridgeRifle10x24mm
   id: CMCartridgeRifle10x24mmAP
-  name: 穿甲弹（10x24毫米）
-  description: 一种10x24毫米穿甲弹。可装入10x24毫米穿甲弹弹匣。
+  name: "AP cartridge (10x24mm)"
+  description: "An armor piercing 10x24mm cartridge. Fits in 10x24mm AP magazines."
   components:
   - type: Tag
     tags:
@@ -582,8 +582,8 @@
 - type: entity
   parent: CMCartridgeRifle10x24mm
   id: CMCartridgeRifle10x24mmTracer
-  name: 曳光弹（10x24mm）
-  description: 一枚10x24毫米曳光弹。可装入10x24毫米曳光弹弹匣。
+  name: "tracer cartridge (10x24mm)"
+  description: "An tracer 10x24mm cartridge. Fits in 10x24mm tracer magazines."
   components:
   - type: Tag
     tags:
@@ -595,8 +595,8 @@
 - type: entity
   parent: CMCartridgeRifle10x24mm
   id: RMCCartridgeRifle10x24mmIncendiary
-  name: 燃烧弹（10×24毫米）
-  description: 一枚10×24毫米燃烧弹。可装入10×24毫米燃烧弹弹匣。
+  name: "Incendiary cartridge (10x24mm)"
+  description: "An incendiary 10x24mm cartridge. Fits in 10x24mm Incendiary magazines."
   components:
   - type: Tag
     tags:
@@ -608,8 +608,8 @@
 - type: entity
   parent: CMCartridgeRifle10x24mm
   id: RMCCartridgeRifle10x24mmHEAP
-  name: 高爆穿甲弹（10×24毫米）
-  description: 一种10×24毫米穿甲弹。可装入10×24毫米高爆穿甲弹弹匣。
+  name: "HEAP cartridge (10x24mm)"
+  description: "An armor piercing 10x24mm cartridge. Fits in 10x24mm HEAP magazines."
   components:
   - type: Tag
     tags:
@@ -621,8 +621,8 @@
 - type: entity
   parent: CMCartridgeRifle10x24mm
   id: RMCCartridgeRifle10x24mmWP
-  name: WP弹药（10×24毫米）
-  description: 一种可穿甲并穿透墙壁的10×24毫米弹药。可装入10×24毫米WP弹匣。
+  name: "WP cartridge (10x24mm)"
+  description: "An armor piercing wall-penetrating 10x24mm cartridge. Fits in 10x24mm WP magazines."
   components:
   - type: Tag
     tags:

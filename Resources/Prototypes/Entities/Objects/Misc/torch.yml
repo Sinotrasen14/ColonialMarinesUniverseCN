@@ -1,8 +1,8 @@
 - type: entity
-  name: 火把 | torch
+  name: "torch"
   parent: BaseItem
   id: Torch
-  description: 一根用木头制成的火把。 | A torch fashioned from some wood.
+  description: "A torch fashioned from some wood."
   components:
   - type: ExpendableLight
     refuelMaterialID: WoodPlank

@@ -44,8 +44,8 @@
 - type: entity
   parent: RMCUniversalRecorderBase
   id: RMCUniversalRecorderEmpty
-  name: 通用录音机
-  description: 一种可以将对话录制在磁带上并回放的设备。适合用于上诉或证人陈述。
+  name: "universal recorder"
+  description: "A device that can record dialogue on magnetic tape and play it back. Good for appeals or witness statements."
   suffix: Empty
   components:
   - type: ItemSlots
@@ -71,8 +71,8 @@
 - type: entity
   parent: RMCUniversalRecorderBase
   id: RMCUniversalRecorder
-  name: 通用录音机
-  description: 一种可在磁带上录制对话并回放的设备。适合用于上诉或证人陈述。
+  name: "universal recorder"
+  description: "A device that can record dialogue on magnetic tape and play it back. Good for appeals or witness statements."
   components:
   - type: ItemSlots
     allowSmartEquip: False
@@ -149,14 +149,14 @@
 - type: entity
   parent: RMCUniversalRecorderTapeBase
   id: RMCUniversalRecorderTape
-  name: 标准磁带
-  description: 一种每面最多可容纳二十分钟内容的磁带。
+  name: "regulation tape"
+  description: "A magnetic tape that can hold up to twenty minutes of content on either side."
 
 - type: entity
   parent: RMCBoxCardboard
   id: RMCBoxRegulationTapesEmpty
-  name: 一盒调节磁带（x5）
-  description: 一盒用于通用记录器的调节磁带。
+  name: "box of regulation tapes (x5)"
+  description: "A box of regulation tapes for universal recorders."
   components:
   - type: Sprite
     state: box
@@ -182,7 +182,7 @@
 - type: entity
   parent: RMCBoxRegulationTapesEmpty
   id: RMCBoxRegulationTapesFull
-  name: 一盒标准胶带（x7）
+  name: "box of regulation tapes (x7)"
   suffix: FullyFilled
   components:
   - type: StorageFill

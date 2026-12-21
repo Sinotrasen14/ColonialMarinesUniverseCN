@@ -1,38 +1,38 @@
 ## Supplier Negotiation terminal
 
-cmu-negotiation-title = Procurement
-cmu-negotiation-heading = Supplier Negotiation
-cmu-negotiation-instructions = Talk the supplier down from their list price. They have a price they won't go below and only so much patience. A fair offer gets a counter-offer and costs a little patience; a lowball offer insults them and costs more. Offer at or above their asking price, or accept it, to close. The closer you get to their limit, the more you earn. If they run out of patience, they walk away and you earn nothing.
-cmu-negotiation-tiers-section = Open talks
+cmu-negotiation-title = 采购
+cmu-negotiation-heading = 供应商谈判
+cmu-negotiation-instructions = 说服供应商降低他们的标价。他们有一个不会低于的价格底线，而且耐心有限。合理的报价会换来还价，并消耗一点耐心；过低的报价会冒犯他们，消耗更多耐心。报价达到或高于他们的要价，或接受他们的要价，即可成交。你越接近他们的底线，赚得越多。如果他们失去耐心，就会走人，你什么也赚不到。
+cmu-negotiation-tiers-section = 开始谈判
 cmu-negotiation-tier =
-    {$name}, up to ${$reward}
-    patience: {$patience} offers
-cmu-negotiation-tier-routine = Routine order
-cmu-negotiation-tier-bulk = Bulk contract
-cmu-negotiation-tier-strategic = Strategic supplier
-cmu-negotiation-log = Talks
-cmu-negotiation-offer = Make offer
-cmu-negotiation-accept = Accept their price
+    {$name}，最高 ${$reward}
+    耐心：{$patience} 次报价
+cmu-negotiation-tier-routine = 常规订单
+cmu-negotiation-tier-bulk = 批量合同
+cmu-negotiation-tier-strategic = 战略供应商
+cmu-negotiation-log = 谈判记录
+cmu-negotiation-offer = 出价
+cmu-negotiation-accept = 接受他们的价格
 cmu-negotiation-step = { $percent ->
     [0] 0%
    *[other] {$percent}%
 }
-cmu-negotiation-your-offer = Your offer: ${$price}
-cmu-negotiation-row-supplier = Supplier: {$supplier}
-cmu-negotiation-row-goods = Goods: {$goods}
-cmu-negotiation-row-list = List price: ${$price}
-cmu-negotiation-row-ask = Asking now: ${$price}
-cmu-negotiation-row-patience = Patience: {$patience}
-cmu-negotiation-reply-counter = You offered ${$offer}. They come down to ${$ask}.
-cmu-negotiation-reply-insulted = You offered ${$offer}. They're insulted and stay at ${$ask}.
-cmu-negotiation-reply-accepted = You offered ${$offer}. Deal.
-cmu-negotiation-reply-walkedaway = You offered ${$offer}. They've had enough and walk away.
-cmu-negotiation-status-active = {$name}. Make your offer.
-cmu-negotiation-status-closed = Closed at ${$price} against a list price of ${$list}. Paid ${$payout} to the corporate budget.
-cmu-negotiation-status-walked = The supplier walked away. No deal.
-cmu-negotiation-status-cooldown = Next supplier in {$seconds}s.
-cmu-negotiation-status-idle = Pick a supplier to start.
-cmu-negotiation-cooldown = The terminal is still filing the last deal.
+cmu-negotiation-your-offer = 你的报价：${$price}
+cmu-negotiation-row-supplier = 供应商：{$supplier}
+cmu-negotiation-row-goods = 货物：{$goods}
+cmu-negotiation-row-list = 标价：${$price}
+cmu-negotiation-row-ask = 当前要价：${$price}
+cmu-negotiation-row-patience = 耐心：{$patience}
+cmu-negotiation-reply-counter = 你报价 ${$offer}。他们降到 ${$ask}。
+cmu-negotiation-reply-insulted = 你报价 ${$offer}。他们被冒犯了，坚持 ${$ask}。
+cmu-negotiation-reply-accepted = 你报价 ${$offer}。成交。
+cmu-negotiation-reply-walkedaway = 你报价 ${$offer}。他们受够了，转身离开。
+cmu-negotiation-status-active = {$name}。请出价。
+cmu-negotiation-status-closed = 以 ${$price} 成交，标价为 ${$list}。已向公司预算支付 ${$payout}。
+cmu-negotiation-status-walked = 供应商离开了。未成交。
+cmu-negotiation-status-cooldown = 下一位供应商将在 {$seconds} 秒后出现。
+cmu-negotiation-status-idle = 选择一位供应商开始。
+cmu-negotiation-cooldown = 终端仍在归档上一笔交易。
 cmu-negotiation-supplier-1 = Kelland Mining
 cmu-negotiation-supplier-2 = Seegson Logistics
 cmu-negotiation-supplier-3 = Arcturian Shipping
@@ -41,13 +41,13 @@ cmu-negotiation-supplier-5 = Lasalle Bionational
 cmu-negotiation-supplier-6 = Hyperdyne Supply
 cmu-negotiation-supplier-7 = Gateway Freight
 cmu-negotiation-supplier-8 = Ares Industrial
-cmu-negotiation-goods-1 = water purification filters
-cmu-negotiation-goods-2 = atmospheric processor parts
-cmu-negotiation-goods-3 = medical supplies
-cmu-negotiation-goods-4 = laboratory reagents
-cmu-negotiation-goods-5 = construction steel
-cmu-negotiation-goods-6 = ration packs
-cmu-negotiation-goods-7 = power cells
-cmu-negotiation-goods-8 = specimen containment units
-cmu-negotiation-goods-9 = vehicle spares
-cmu-negotiation-goods-10 = security equipment
+cmu-negotiation-goods-1 = 水净化过滤器
+cmu-negotiation-goods-2 = 大气处理器零件
+cmu-negotiation-goods-3 = 医疗用品
+cmu-negotiation-goods-4 = 实验室试剂
+cmu-negotiation-goods-5 = 建筑钢材
+cmu-negotiation-goods-6 = 口粮包
+cmu-negotiation-goods-7 = 动力电池
+cmu-negotiation-goods-8 = 样本收容单元
+cmu-negotiation-goods-9 = 车辆备件
+cmu-negotiation-goods-10 = 安保设备

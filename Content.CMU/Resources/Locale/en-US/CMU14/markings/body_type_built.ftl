@@ -1,4 +1,4 @@
-marking-CMUHumanBuiltFemale = Built body
-marking-CMUHumanBuiltFemale-built_female = Built body
-marking-CMUHumanBuiltMale = Built body
-marking-CMUHumanBuiltMale-built_male = Built body
+marking-CMUHumanBuiltFemale = 人造身体
+marking-CMUHumanBuiltFemale-built_female = 人造身体
+marking-CMUHumanBuiltMale = 人造身体
+marking-CMUHumanBuiltMale-built_male = 人造身体

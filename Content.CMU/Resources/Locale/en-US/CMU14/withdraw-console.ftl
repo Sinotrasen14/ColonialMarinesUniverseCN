@@ -49,8 +49,8 @@ withdraw-console-round-end-stalemate = 双方阵营已同意进入僵局。此�
 
 # Colony-specific
 withdraw-console-colony-evac-enabled = 殖民地撤离已确认。救生艇燃料系统现已激活。撤离已在 10 分钟标记处获得授权。
-cmu-command-console-unlocked = Console unlocked.
-cmu-colony-stalemate-locked = Console locked. Swipe a colony administrator keycard to unlock.
-cmu-colony-stalemate-title = Colony Stalemate Console
-cmu-colony-stalemate-help = The operation ends in a draw if every participating faction agrees.
-cmu-colony-stalemate-propose = Propose Stalemate
+cmu-command-console-unlocked = 控制台已解锁。
+cmu-colony-stalemate-locked = 控制台已锁定。刷一张殖民地管理员身份卡以解锁。
+cmu-colony-stalemate-title = 殖民地僵局控制台
+cmu-colony-stalemate-help = 如果所有参与阵营都同意，行动将以平局结束。
+cmu-colony-stalemate-propose = 提出僵局

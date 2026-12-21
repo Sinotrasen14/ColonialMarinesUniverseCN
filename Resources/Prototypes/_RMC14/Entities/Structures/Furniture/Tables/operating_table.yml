@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructure
   id: CMOperatingTable
-  name: 手术台
-  description: 用于高级医疗手术。
+  name: "operating table"
+  description: "Used for advanced medical procedures."
   components:
   - type: CMUReconFurniture
     material: OperatingTable

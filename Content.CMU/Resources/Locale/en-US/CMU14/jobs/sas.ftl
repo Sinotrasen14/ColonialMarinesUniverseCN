@@ -12,7 +12,7 @@ cmu-sas-greeting = 你是特别空勤团的一名成员。
 
 cmu-sas-rules = 你向最近的最高权威报到，无论是 TWE 大使还是你的 SAS 指挥官。不惜一切代价保护大使。
 
-cmu-sas-assault-description = You are part of a Special Air Service assault squad, deployed to support the operation at the request of the forces on the ground.
-cmu-sas-assault-greeting = Your SAS assault squad has been called in to support the operation. Contact the requesting force, coordinate with its command, and follow your SAS Commander's orders.
-cmu-sas-assault-rules = You are allied to the TWE and its allies. Support the requesting force's operation under your SAS Commander's leadership.
-cmu-sas-assault-supervisors = the requesting force's Commanding Officer
+cmu-sas-assault-description = 你是特别空勤团突击小队的一员，应地面部队请求部署，以支援此次行动。
+cmu-sas-assault-greeting = 你的 SAS 突击小队已被召来支援此次行动。联系请求支援的部队，与其指挥部协调，并服从你的 SAS 指挥官的命令。
+cmu-sas-assault-rules = 你与 TWE 及其盟友结盟。在你的 SAS 指挥官领导下，支援请求支援部队的行动。
+cmu-sas-assault-supervisors = 请求支援部队的指挥官

@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCShutterBaseIndestructible
   id: RMCPodDoorIndestructible
-  name: 挂锁
-  description: 看起来不太容易打开。
+  name: "podlock"
+  description: "That looks like it doesn't open easily."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Shutters/poddoor.rsi
@@ -48,8 +48,8 @@
   parent: RMCShutterBaseIndestructible
   id: RMCPodDoorNonOccluderIndestructible
   abstract: true
-  name: 挂锁
-  description: 这看起来不容易打开。
+  name: "podlock"
+  description: "That looks like it doesn't open easily."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Shutters/poddoor.rsi
@@ -94,7 +94,7 @@
   - RMCPodDoorIndestructible
   - RMCShutterBase
   id: RMCPodDoor
-  description: 那看起来不太容易打开。也许找找按钮，或者用破门炸药？
+  description: "That looks like it doesn't open easily. Maybe look for a button or use a breaching charge?"
   components:
   - type: VehicleSmashable
     minContinueWeightClass: Heavy
@@ -163,8 +163,8 @@
 - type: entity
   parent: RMCPodDoorIndestructible
   id: RMCPodDoorAlmayerContainmentIndestructible
-  name: 舱壁
-  description: 用于分隔舱室并构成船体的金属壁。
+  name: "cell wall"
+  description: "A metal wall used to separate rooms and make up the ship."
   suffix: Indestructible
   components:
   - type: Sprite
@@ -187,7 +187,7 @@
 - type: entity
   parent: RMCPodDoorIndestructible
   id: RMCPodDoorHybrisaIndestructibleUltra
-  description: 一扇经过重度加固的金属合金门，设计得几乎坚不可摧——任何东西都无法穿透它的防御。
+  description: "A heavily reinforced metal-alloy door, designed to be virtually indestructible—nothing can penetrate its defenses."
   suffix: Indestructible
   components:
   - type: Sprite
@@ -205,7 +205,7 @@
 - type: entity
   parent: RMCPodDoorHybrisaIndestructibleUltra
   id: RMCPodDoorHybrisaIndestructibleUltraOpen
-  description: 一扇经过重度加固的金属合金门，设计得几乎坚不可摧——任何东西都无法突破它的防御。
+  description: "A heavily reinforced metal-alloy door, designed to be virtually indestructible—nothing can penetrate its defenses."
   suffix: Indestructible, Open
   components:
   - type: Door
@@ -222,7 +222,7 @@
 - type: entity
   parent: RMCPodDoorAlmayer
   id: RMCPodDoorAlmayerLocked
-  description: 那看起来不容易打开。也许找找按钮，或者使用破门炸药？
+  description: "That looks like it doesn't open easily. Maybe look for a button or use a breaching charge?"
   suffix: Locked
   components:
   - type: Door

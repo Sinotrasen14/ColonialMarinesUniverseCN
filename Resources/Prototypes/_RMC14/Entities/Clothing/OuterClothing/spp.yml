@@ -1,7 +1,7 @@
 - type: entity
   parent: CMArmorM3Medium
   id: RMCArmorSPP
-  name: UM5个人护甲
+  name: "UM5 personal armor"
   description: Standard body armor of the UPP military, the UM5 (Union Medium MK5)
     is a medium body armor, roughly on par with the M3 pattern body armor in service
     with the UNMC, specialized towards ballistics protection. Unlike the M3, however,
@@ -41,8 +41,8 @@
 - type: entity
   parent: RMCArmorSPP
   id: RMCArmorSPPSupport
-  name: UL6个人护甲
-  description: UPP军队的标准护甲，UL6（Union Light MK6）是一种轻型护甲，比UNMC现役的M3制式护甲稍弱，专门偏向弹道防护。这套个人护甲为了使用者的机动性，舍弃了标志性的颈部护件和部分护甲。
+  name: "UL6 personal armor"
+  description: "Standard body armor of the UPP military, the UL6 (Union Light MK6) is a light body armor, slightly weaker than the M3 pattern body armor in service with the UNMC, specialized towards ballistics protection. This set of personal armor lacks the iconic neck piece and some of the armor in favor of user mobility."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/support.rsi
@@ -59,8 +59,8 @@
 - type: entity
   parent: RMCArmorSPPSupport
   id: RMCArmorSPPSupportSynth
-  name: UPP UL6 合成人个人装甲
-  description: UL6 个人装甲系统的改装型号，旨在供合成人单位使用。不提供防护，但对移动的影响极小。
+  name: "UPP UL6 synthetic personal armor"
+  description: "Modified variant of the UL6 personal armor system intended to be usable by Synthetic units. Offers no protection but very little movement impairment."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/support.rsi
@@ -80,8 +80,8 @@
 - type: entity
   parent: RMCArmorSPP
   id: RMCArmorSPPCommando
-  name: UPP UM5CU 个人装甲
-  description: UM5 的改进型，专为潜行行动设计。
+  name: "UPP UM5CU personal armor"
+  description: "A modification of the UM5, designed for stealth operations."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/commando.rsi
@@ -99,7 +99,7 @@
 - type: entity
   parent: RMCArmorSPP
   id: RMCArmorSPPHeavy
-  name: UH7重型板甲
+  name: "UH7 heavy plated armor"
   description: An extremely heavy-duty set of body armor in service with the SPP military,
     the UH7 (Union Heavy MK7) is known for having powerful ballistic protection, alongside
     a noticeable neck guard, fortified in order to allow the wearer to endure the
@@ -136,8 +136,8 @@
 - type: entity
   parent: CMArmorM3Medium
   id: RMCArmorSPPArmy
-  name: 6B80单兵护甲
-  description: 一种较旧的UPP单兵护甲系统，后来已被UPP陆军标准6B90护甲取代。某些UPP陆军部队仍在使用它，UPP预计这些部队不会参与太多战斗。
+  name: "6B80 personal body armor"
+  description: "An older UPP personal armor system that's since been replaced by the UPP Army Standard 6B90 body armor. It is still used by certain UPP Army units that the UPP doesn't expect to see much combat."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/army.rsi
@@ -163,8 +163,8 @@
 - type: entity
   parent: RMCCoatBureauDeputy
   id: RMCCoatSPP
-  name: UPP UL4军官夹克
-  description: 一种轻型夹克，配发给UPP军队的军官。对来袭伤害有轻微防护作用，不过最好还是搭配适当的护甲。
+  name: "UPP UL4 officer jacket"
+  description: "A lightweight jacket, issued to officers of the UPP's military. Slightly protective from incoming damage, best off with proper armor however."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/officer.rsi
@@ -185,8 +185,8 @@
 - type: entity
   parent: RMCCoatBureauDeputy
   id: RMCCoatSPPSenior
-  name: UPP UL4 高级军官夹克
-  description: 一件轻便夹克，配发给UPP军方的高级军官。采用高品质材料制成，甚至在夹克肩部和前部绣有上尉及其连队的军衔和徽章。对来袭伤害有轻微防护作用，不过最好还是搭配正规护甲。
+  name: "UPP UL4 senior officer jacket"
+  description: "A lightweight jacket, issued to senior officers of the UPP's military. Made of high-quality materials, even going as far as having the ranks and insignia of the Kapitan and their Company emblazoned on the shoulders and front of the jacket. Slightly protective from incoming damage, best off with proper armor however."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/senior.rsi
@@ -203,8 +203,8 @@
 - type: entity
   parent: RMCCoatSPPSenior
   id: RMCCoatSPPMP
-  name: UPP UL4 迷彩夹克
-  description: 一件轻型夹克，配发给预计不会
+  name: "UPP UL4 camouflaged jacket"
+  description: "A lightweight jacket, issued to troops when they're not expected to engage in combat. Still studded to the brim with kevlar shards, though the synthread construction reduces its effectiveness."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/mp.rsi
@@ -228,7 +228,7 @@
   parent: RMCCoatBureauDeputy
   id: RMCCoatOfficerShortWhite
   name: SPP UL5-W
-  description: 一件略具装甲防护的夹克，主要由海军或海军陆战队步兵指挥官使用。
+  description: "A somewhat armored jacket that is primarily utilised by Naval or Marine Infantry COs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/kommisarwhitecoat.rsi
@@ -245,8 +245,8 @@
 - type: entity
   parent: RMCCoatOfficerShortWhite
   id: RMCCoatOfficerLongWhite
-  name: SPP UL5-W 军大衣
-  description: 海军 UL5-W 夹克的长款变体，主要见于礼仪活动和冬季。主要由指挥官使用。
+  name: "SPP UL5-W Shinel"
+  description: "A longer variant of the Naval UL5-W jacket found mainly during ceremonial functions and the winter months. Primarily used by COs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/kommisarwhiteshinel.rsi
@@ -256,7 +256,7 @@
   parent: RMCCoatOfficerShortWhite
   id: RMCCoatKommissarShortBlack
   name: SPP UL5-B
-  description: 一件略带护甲的夹克，主要供政治委员使用，会让你想起十月。
+  description: "A somewhat armored jacket that is primarily utilised by Political Kommisars, reminds you of october."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/kommisarblackcoat.rsi
@@ -265,8 +265,8 @@
 - type: entity
   parent: RMCCoatOfficerShortWhite
   id: RMCCoatKommissarLongBlack
-  name: SPP UL5-B 军大衣
-  description: 海军 UPL5-B 夹克的长款变体，主要出现在仪式活动和冬季，这款黑色变体在 SPP 成立庆典期间最为常见，让你想起十月。
+  name: "SPP UL5-B Shinel"
+  description: "A longer variant of the Naval UPL5-B jacket found mainly during ceremonial functions and the winter months, this black variant is most common during celebrations of the founding of the SPP, it reminds you of october."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/SPP/kommisarblackshinel.rsi

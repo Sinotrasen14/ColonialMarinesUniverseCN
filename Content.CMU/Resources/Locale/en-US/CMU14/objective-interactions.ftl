@@ -9,18 +9,18 @@ cmu-capture-objective-raised = 你已经为{ $faction }升起了旗帜。
 cmu-capture-objective-damage-lowered = 由于严重损坏，旗帜已被降下！
 
 # Hotspot objectives
-cmu-hotspot-objective-controller = { $faction } has taken control of the hotspot zone
-cmu-hotspot-objective-progress = { $faction } holds the hotspot at { $progress }%
-cmu-hotspot-objective-progress-trails = { $other } trails by { $gap }%
-cmu-hotspot-objective-progress-leads = { $other } leads by { $gap }%
+cmu-hotspot-objective-controller = { $faction }已控制热点区域
+cmu-hotspot-objective-progress = { $faction }以{ $progress }%控制热点
+cmu-hotspot-objective-progress-trails = { $other }落后{ $gap }%
+cmu-hotspot-objective-progress-leads = { $other }领先{ $gap }%
 
 # Force on Force time limit rule
-fof-time-limit-score-leading = Hotspot control: GOVFOR { $govfor } - OPFOR { $opfor }. { $faction } is leading!
-fof-time-limit-score-tied = Hotspot control: GOVFOR { $govfor } - OPFOR { $opfor }. The score is tied!
-fof-time-limit-sudden-death = Time limit reached. Overtime begins: the side behind on hold-ticks must take the zone and still hold it at the cap to steal the round. If they don't, the leader wins on score!
-fof-time-limit-zone-victory = { $faction } took and held the hotspot zone in sudden death!
-fof-time-limit-victory = Held the hotspot lead at round end, { $govfor } zone ticks to { $opfor }.
-fof-time-limit-draw = The round ends in a draw. GOVFOR { $govfor } - OPFOR { $opfor } in hotspot control.
+fof-time-limit-score-leading = 热点控制：GOVFOR { $govfor } - OPFOR { $opfor }。{ $faction }领先！
+fof-time-limit-score-tied = 热点控制：GOVFOR { $govfor } - OPFOR { $opfor }。比分持平！
+fof-time-limit-sudden-death = 时间已到。加时赛开始：在占领计数上落后的一方必须夺取区域，并在上限时仍保持占领，才能逆转本回合。若未能做到，领先方将凭比分获胜！
+fof-time-limit-zone-victory = { $faction }在加时赛中夺取并守住了热点区域！
+fof-time-limit-victory = 回合结束时保持热点领先，区域计数为{ $govfor }比{ $opfor }。
+fof-time-limit-draw = 本回合以平局结束。热点控制：GOVFOR { $govfor } - OPFOR { $opfor }。
 
 # Interact objectives
 cmu-interact-objective-need-tool = 此步骤需要{ $tool }。

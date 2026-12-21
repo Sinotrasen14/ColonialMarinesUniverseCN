@@ -4,8 +4,8 @@
 - type: entity
   parent: CMEncryptionKeyColony
   id: CMUEncryptionKeyLasalleCombined
-  name: "Lasalle Bionational Encryption Key"
-  description: "A Lasalle Bionational encryption key for a radio headset. Carries both the Lasalle corporate net and the colony net."
+  name: "拉萨尔生物国家公司加密密钥"
+  description: "用于无线电耳机的拉萨尔生物国家公司加密密钥。同时携带拉萨尔企业网络和殖民地网络。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Lasalle/CMUEncryptionKeyLasalle.rsi
@@ -35,8 +35,8 @@
 - type: entity
   parent: CMHeadsetColony
   id: CMUHeadsetDistressLasalle
-  name: "LB Corporate Headset"
-  description: "A headset commonly worn by Lasalle Bionational corporate personnel."
+  name: "LB企业耳机"
+  description: "拉萨尔生物国家公司企业人员常佩戴的耳机。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Lasalle/CMUHeadsetDistressLasalle.rsi
@@ -53,8 +53,8 @@
 - type: entity
   parent: CMHeadsetColony
   id: CMUHeadsetDistressLasalleHIG
-  name: "HIG Tactical Headset"
-  description: "A secure tactical headset issued to Lasalle Bionational - Hazard Intervention Group operatives."
+  name: "HIG战术耳机"
+  description: "配发给拉萨尔生物国家公司-危险干预组特工的安全战术耳机。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Lasalle/CMUHeadsetDistressLasalleHIG.rsi
@@ -71,8 +71,8 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardLasalleLiaison
-  name: "Corporate Holo-Badge"
-  description: "A corporate holo-badge. It's a unique Corporate blue and black."
+  name: "企业全息徽章"
+  description: "一枚企业全息徽章。独特的公司蓝黑配色。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Lasalle/CMUIDCardLasalleLiaison.rsi
@@ -82,8 +82,8 @@
 - type: entity
   parent: RMCSmartpackA1Black
   id: CMUSmartpackA1LasalleBlack
-  name: "LB-S-V42A1 Backpack"
-  description: "A Lasalle Bionational redesign of the S-V42 backpack, bearing a remarkable resemblance to a joint USCM and Weyland-Yutani project. Lasalle insists the similarities are purely coincidental. It features an integrated shoulder lamp."
+  name: "LB-S-V42A1背包"
+  description: "拉萨尔生物国家公司对S-V42背包的重新设计，与USCM和韦兰-汤谷公司的联合项目有着惊人的相似之处。拉萨尔坚称这些相似之处纯属巧合。它配有集成肩灯。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Lasalle/CMUSmartpackA1LasalleBlack.rsi
@@ -91,8 +91,8 @@
 - type: entity
   parent: RMCBeltHolsterPistolPMC
   id: CMUBeltHolsterPistolLasalle
-  name: "LB-TM891 Pattern General Pistol Holster Rig"
-  description: "The LB-TM891 is the standard load-bearing equipment of the L-B security forces. It consists of a modular belt with various clips. This version has a holster assembly that allows one to carry the most common pistols. It also contains side pouches that can store most pistol magazines."
+  name: "LB-TM891 制式通用手枪枪套挂具"
+  description: "LB-TM891 是 L-B 安全部队的标准承载装备。它由一条带有各种卡扣的模块化腰带组成。此版本配有枪套组件，可携带最常见的手枪。它还包含可存放大多数手枪弹匣的侧袋。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Lasalle/CMUBeltHolsterPistolLasalle.rsi
@@ -145,8 +145,8 @@
 - type: entity
   parent: RMCBeltMedicBagPMC
   id: CMUBeltMedicBagLasalle
-  name: "LB-TM624 Pattern Medical Bag"
-  description: "The LB-TM624 is the standard load-bearing equipment of the L-B security forces. This configuration mounts a duffel bag filled with a range of light medical supplies, and is common among medics."
+  name: "LB-TM624 制式医疗包"
+  description: "LB-TM624 是 L-B 安全部队的标准承载装备。此配置挂载一个装满各种轻型医疗用品的行李袋，在医护人员中很常见。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Lasalle/CMUBeltMedicBagLasalle.rsi
@@ -156,8 +156,8 @@
 - type: entity
   parent: RMCPouchSurvivalFill
   id: CMUPouchSurvivalLasalle
-  name: "Survival Pouch"
-  description: "A pouch given to colonists in the event of an emergency."
+  name: "生存袋"
+  description: "在紧急情况下发给殖民者的袋子。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Lasalle/CMUPouchSurvivalLasalle.rsi

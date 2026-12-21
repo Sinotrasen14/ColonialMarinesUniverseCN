@@ -1,6 +1,6 @@
 - type: entity
   id: CMU14TearGas
-  name: 催泪瓦斯
+  name: "Tear Gas"
   components:
   - type: Transform
     anchored: true
@@ -59,7 +59,7 @@
 - type: entity
   id: CMU14InstantTearGas
   parent: CMU14TearGas
-  name: 催泪瓦斯
+  name: "Tear Gas"
   components:
   - type: TimedDespawn
     lifetime: 6

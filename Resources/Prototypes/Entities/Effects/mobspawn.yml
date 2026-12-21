@@ -1,6 +1,6 @@
 - type: entity
   id: MobSpawnCrabQuartz
-  name: 石英蟹刷怪笼 | mobspawner quartzcrab
+  name: "mobspawner quartzcrab"
   categories: [HideSpawnMenu, Spawner]
   components:
   - type: Transform
@@ -29,7 +29,7 @@
 - type: entity
   id: MobSpawnCrabIron
   parent: MobSpawnCrabQuartz
-  name: 怪物生成器 铁蟹 | mobspawner ironcrab
+  name: "mobspawner ironcrab"
   categories: [HideSpawnMenu, Spawner]
   components:
   - type: Sprite
@@ -41,7 +41,7 @@
 - type: entity
   id: MobSpawnCrabCoal
   parent: MobSpawnCrabQuartz
-  name: 煤蟹刷怪笼 | mobspawner coalcrab
+  name: "mobspawner coalcrab"
   categories: [HideSpawnMenu, Spawner]
   components:
   - type: Sprite
@@ -53,7 +53,7 @@
 - type: entity
   id: MobSpawnCrabSilver
   parent: MobSpawnCrabQuartz
-  name: 银蟹刷怪笼 | mobspawner silvercrab
+  name: "mobspawner silvercrab"
   categories: [HideSpawnMenu, Spawner]
   components:
   - type: Sprite
@@ -65,7 +65,7 @@
 - type: entity
   id: MobSpawnCrabGold
   parent: MobSpawnCrabQuartz
-  name: 金蟹刷怪笼 | mobspawner goldcrab
+  name: "mobspawner goldcrab"
   categories: [HideSpawnMenu, Spawner]
   components:
   - type: Sprite
@@ -77,7 +77,7 @@
 - type: entity
   id: MobSpawnCrabUranium
   parent: MobSpawnCrabQuartz
-  name: 铀蟹刷怪笼 | mobspawner uraniumcrab
+  name: "mobspawner uraniumcrab"
   categories: [HideSpawnMenu, Spawner]
   components:
   - type: Sprite
@@ -89,7 +89,7 @@
 - type: entity
   id: MobSpawnCrabBananium
   parent: MobSpawnCrabQuartz
-  name: 生物生成器 蓝钡蟹 | mobspawner bananiumcrab
+  name: "mobspawner bananiumcrab"
   categories: [HideSpawnMenu, Spawner]
   components:
   - type: Sprite

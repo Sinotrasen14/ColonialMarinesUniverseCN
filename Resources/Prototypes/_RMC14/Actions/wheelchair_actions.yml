@@ -1,7 +1,7 @@
 - type: entity
   id: ActionWheelchairBell
-  name: 按铃
-  description: 按轮椅铃
+  name: "Ring Bell"
+  description: "Ring the wheelchair bell"
   components:
   - type: InstantAction
     event: !type:RingBellActionEvent

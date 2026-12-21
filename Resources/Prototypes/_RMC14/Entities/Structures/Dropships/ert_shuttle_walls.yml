@@ -2,7 +2,7 @@
   abstract: true
   parent: CMBaseWallInvincible
   id: RMCBaseERTShuttleWall
-  name: ERT 穿梭墙
+  name: "ERT Shuttle Wall"
   components:
   - type: Corrodible
     isCorrodible: false
@@ -17,7 +17,7 @@
   abstract: true
   parent: RMCBaseERTShuttleWall
   id: RMCBaseERTShuttleEngine
-  name: 穿梭引擎
+  name: "Shuttle Engine"
   components:
   - type: Occluder
     enabled: false
@@ -88,12 +88,12 @@
   abstract: true
   parent: RMCBaseERTShuttleWall
   id: RMCERTShuttleWallStandard
-  name: 标准穿梭墙
+  name: "Standard Shuttle Wall"
 
 - type: entity
   parent: RMCERTShuttleWallStandard
   id: RMCERTShuttleWallStandardEngineLeft
-  name: 标准穿梭机引擎
+  name: "Standard Shuttle Engine"
   suffix: Left
   components:
   - type: Sprite
@@ -104,7 +104,7 @@
 - type: entity
   parent: RMCERTShuttleWallStandard
   id: RMCERTShuttleWallStandardEngineRight
-  name: 标准穿梭机引擎
+  name: "Standard Shuttle Engine"
   suffix: Right
   components:
   - type: Sprite
@@ -360,12 +360,12 @@
   abstract: true
   parent: RMCBaseERTShuttleWall
   id: RMCERTShuttleWallWeYa
-  name: WeYa穿梭墙
+  name: "WeYa Shuttle Wall"
 
 - type: entity
   parent: RMCERTShuttleWallWeYa
   id: RMCERTShuttleWallWeYaEngineLeft
-  name: WeYa 穿梭引擎
+  name: "WeYa Shuttle Engine"
   suffix: Left
   components:
   - type: Sprite
@@ -376,7 +376,7 @@
 - type: entity
   parent: RMCERTShuttleWallWeYa
   id: RMCERTShuttleWallWeYaEngineRight
-  name: WeYa穿梭引擎
+  name: "WeYa Shuttle Engine"
   suffix: Right
   components:
   - type: Sprite
@@ -602,12 +602,12 @@
   abstract: true
   parent: RMCBaseERTShuttleWall
   id: RMCERTShuttleWallSPP
-  name: SPP穿梭墙
+  name: "SPP Shuttle Wall"
 
 - type: entity
   parent: RMCERTShuttleWallSPP
   id: RMCERTShuttleWallSPPEngineLeft
-  name: SPP 穿梭引擎
+  name: "SPP Shuttle Engine"
   suffix: Left
   components:
   - type: Sprite
@@ -618,7 +618,7 @@
 - type: entity
   parent: RMCERTShuttleWallSPP
   id: RMCERTShuttleWallSPPEngineRight
-  name: SPP穿梭引擎
+  name: "SPP Shuttle Engine"
   suffix: Right
   components:
   - type: Sprite
@@ -774,12 +774,12 @@
   abstract: true
   parent: RMCBaseERTShuttleWall
   id: RMCERTShuttleWallTSE
-  name: TSE 穿梭墙
+  name: "TSE Shuttle Wall"
 
 - type: entity
   parent: RMCERTShuttleWallTSE
   id: RMCERTShuttleWallTSEEngineLeft
-  name: TSE 穿梭引擎
+  name: "TSE Shuttle Engine"
   suffix: Left
   components:
   - type: Sprite
@@ -790,7 +790,7 @@
 - type: entity
   parent: RMCERTShuttleWallTSE
   id: RMCERTShuttleWallTSEEngineRight
-  name: TSE 穿梭引擎
+  name: "TSE Shuttle Engine"
   suffix: Right
   components:
   - type: Sprite
@@ -946,12 +946,12 @@
   abstract: true
   parent: RMCBaseERTShuttleWall
   id: RMCERTShuttleWallNightmareSPP
-  name: 梦魇 SPP 穿梭机墙
+  name: "Nightmare SPP Shuttle Wall"
 
 - type: entity
   parent: RMCERTShuttleWallNightmareSPP
   id: RMCERTShuttleWallNightmareSPPEngineLeft01
-  name: 梦魇SPP穿梭机引擎
+  name: "Nightmare SPP Shuttle Engine"
   suffix: Left 01
   components:
   - type: Sprite
@@ -962,7 +962,7 @@
 - type: entity
   parent: RMCERTShuttleWallNightmareSPP
   id: RMCERTShuttleWallNightmareSPPEngineLeft02
-  name: 梦魇 SPP 穿梭引擎
+  name: "Nightmare SPP Shuttle Engine"
   suffix: Left 02
   components:
   - type: Sprite
@@ -973,7 +973,7 @@
 - type: entity
   parent: RMCERTShuttleWallNightmareSPP
   id: RMCERTShuttleWallNightmareSPPEngineRight01
-  name: 梦魇SPP穿梭机引擎
+  name: "Nightmare SPP Shuttle Engine"
   suffix: Right 01
   components:
   - type: Sprite
@@ -984,7 +984,7 @@
 - type: entity
   parent: RMCERTShuttleWallNightmareSPP
   id: RMCERTShuttleWallNightmareSPPEngineRight02
-  name: 梦魇 SPP 穿梭引擎
+  name: "Nightmare SPP Shuttle Engine"
   suffix: Right 02
   components:
   - type: Sprite

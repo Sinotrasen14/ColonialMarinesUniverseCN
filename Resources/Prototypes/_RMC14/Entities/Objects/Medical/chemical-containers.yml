@@ -1,8 +1,8 @@
 - type: entity
-  name: 壶
+  name: "jug"
   parent: BaseItem
   id: RMCJug
-  description: 用于盛装极大量的化学品或溶液。极其不建议大口猛灌。
+  description: "Used to contain a very large amount of chemicals or solutions. Chugging is extremely ill-advised."
   components:
   - type: Solution
     id: beaker
@@ -91,7 +91,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: carbon
   id: RMCJugCarbon
   categories: [HideSpawnMenu]
@@ -107,7 +107,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: fluorine
   id: RMCJugFluorine
   categories: [HideSpawnMenu]
@@ -123,7 +123,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: chlorine
   id: RMCJugChlorine
   categories: [HideSpawnMenu]
@@ -139,7 +139,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: aluminium
   id: RMCJugAluminum
   categories: [HideSpawnMenu]
@@ -155,7 +155,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: phosphorus
   id: RMCJugPhosphorus
   categories: [HideSpawnMenu]
@@ -171,7 +171,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: sulfur
   id: RMCJugSulfur
   categories: [HideSpawnMenu]
@@ -187,7 +187,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: silicon
   id: RMCJugSilicon
   categories: [HideSpawnMenu]
@@ -203,7 +203,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: hydrogen
   id: RMCJugHydrogen
   categories: [HideSpawnMenu]
@@ -219,7 +219,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: lithium
   id: RMCJugLithium
   categories: [HideSpawnMenu]
@@ -235,7 +235,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: sodium
   id: RMCJugSodium
   categories: [HideSpawnMenu]
@@ -251,7 +251,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: potassium
   id: RMCJugPotassium
   categories: [HideSpawnMenu]
@@ -267,7 +267,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 罐子
+  name: "jug"
   suffix: radium
   id: RMCJugRadium
   categories: [HideSpawnMenu]
@@ -283,7 +283,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: iron
   id: RMCJugIron
   categories: [HideSpawnMenu]
@@ -299,7 +299,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 水罐
+  name: "jug"
   suffix: copper
   id: RMCJugCopper
   categories: [HideSpawnMenu]
@@ -315,7 +315,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: gold
   id: RMCJugGold
   categories: [HideSpawnMenu]
@@ -331,7 +331,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: uranium
   id: RMCJugUranium
   categories: [HideSpawnMenu]
@@ -347,7 +347,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: platinum
   id: RMCJugPlatinum
   categories: [HideSpawnMenu]
@@ -363,7 +363,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: mercury
   id: RMCJugMercury
   categories: [HideSpawnMenu]
@@ -379,7 +379,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: silver
   id: RMCJugSilver
   categories: [HideSpawnMenu]
@@ -395,7 +395,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: ethanol
   id: RMCJugEthanol
   categories: [HideSpawnMenu]
@@ -411,7 +411,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: sugar
   id: RMCJugSugar
   categories: [HideSpawnMenu]
@@ -427,7 +427,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: nitrogen
   id: RMCJugNitrogen
   categories: [HideSpawnMenu]
@@ -443,7 +443,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: oxygen
   id: RMCJugOxygen
   categories: [HideSpawnMenu]
@@ -459,7 +459,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: water
   id: RMCJugWater
   categories: [HideSpawnMenu]
@@ -475,7 +475,7 @@
 
 - type: entity
   parent: RMCJug
-  name: 壶
+  name: "jug"
   suffix: sulphuric acid
   id: RMCJugSulphuricAcid
   categories: [HideSpawnMenu]

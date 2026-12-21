@@ -1,16 +1,16 @@
 ## Live specimen capture
 
-cmu-specimen-sedation-building = {CAPITALIZE(THE($target))} staggers as the sedative takes hold.
-cmu-specimen-sedated = {CAPITALIZE(THE($target))} collapses, sedated!
-cmu-specimen-woke = {CAPITALIZE(THE($target))} shakes off the sedative!
-cmu-specimen-examine-sedated = [color=#9fd8b0]{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} sedated, for about {$seconds} more seconds.[/color]
-cmu-specimen-contained = {CAPITALIZE(THE($target))} is sealed into the specimen crate.
-cmu-specimen-crate-locked = The crate is locked. It needs Corporate Security access.
-cmu-specimen-crate-no-escape = The lid won't budge from in here.
-cmu-specimen-crate-putting-in = {CAPITALIZE(THE($user))} starts forcing {THE($target)} into the crate!
-cmu-specimen-crate-examine-full = It holds {THE($target)}.
-cmu-specimen-crate-examine-empty = It is empty.
-cmu-specimen-crate-examine-open = The lid is open. Drag a downed specimen onto it and close the lid to seal it in.
-cmu-specimen-crate-examine-closed = The lid is sealed.
+cmu-specimen-sedation-building = {CAPITALIZE(THE($target))}在镇静剂的作用下摇摇晃晃。
+cmu-specimen-sedated = {CAPITALIZE(THE($target))}倒下了，被镇静了！
+cmu-specimen-woke = {CAPITALIZE(THE($target))}摆脱了镇静剂的作用！
+cmu-specimen-examine-sedated = [color=#9fd8b0]{CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)}处于镇静状态，大约还剩{$seconds}秒。[/color]
+cmu-specimen-contained = {CAPITALIZE(THE($target))}被密封进了标本箱。
+cmu-specimen-crate-locked = 箱子已上锁。需要企业安保权限。
+cmu-specimen-crate-no-escape = 盖子从里面推不开。
+cmu-specimen-crate-putting-in = {CAPITALIZE(THE($user))}开始把{THE($target)}强行塞进箱子里！
+cmu-specimen-crate-examine-full = 里面装着{THE($target)}。
+cmu-specimen-crate-examine-empty = 里面是空的。
+cmu-specimen-crate-examine-open = 盖子开着。把倒下的标本拖到上面并盖上盖子即可将其密封。
+cmu-specimen-crate-examine-closed = 盖子已密封。
 
-cmu-specimen-actions-blocked = You're held too tightly to do that.
+cmu-specimen-actions-blocked = 你被抓得太紧，无法这样做。
