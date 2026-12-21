@@ -21,7 +21,6 @@ public sealed partial class TattooGunComponent : Component
     public List<ProtoId<DepartmentPrototype>> BlockedDepartments = new()
     {
         "AU14DepartmentColonyCommand",
-        "AU14DepartmentGovernmentForces"
     };
 
     /// <summary>

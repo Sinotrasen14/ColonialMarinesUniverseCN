@@ -247,10 +247,13 @@ public sealed partial class CLFTattooSystem : EntitySystem
 
         // Add CLF faction
         _npcFaction.AddFaction(target, comp.Faction);
-        _gunIFF.AddUserFaction(target, comp.IFF);
+        _gunIFF.SetUserFaction(target, comp.IFF);
 
         // Add CLF member component
         var memberComp = EnsureComp<CLFMemberComponent>(target);
+        memberComp.Tattooed = true;
+        memberComp.IFF = comp.IFF;
+        Dirty(target, memberComp);
         _factionLanguage.ApplyFactionLanguageToNewMember(target, "CLF"); // for the lang system
 
         // Give the recruit the active faction's membership icon (recruit-fallback, else the faction icon).
