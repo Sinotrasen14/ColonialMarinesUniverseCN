@@ -137,6 +137,16 @@ public sealed partial class XenoParasiteSystem : SharedXenoParasiteSystem
         if (!TryGetLarvaClaimUser(victim, out var userId))
             return false;
 
+        // CMU14: the existing queue has first refusal on a monkey. A full hive saves the burst.
+        if (victim.Comp.Hive is { } hive && _larvaQueue.CMUAtLimit(hive, spawned))
+            return false;
+
+        if (_larvaQueue.CMUMonkeyQueuePriority(victim.Owner, victim.Comp.Hive))
+        {
+            _larvaQueue.TryClaimQueueable(spawned);
+            return false;
+        }
+
         // CMU14: the queue got there first. without this the per-tick retry kicked the queued player back out
         // of the larva as soon as the infector ghosted
         if (TryComp(spawned, out MindContainerComponent? larvaMind) && larvaMind.HasMind)
