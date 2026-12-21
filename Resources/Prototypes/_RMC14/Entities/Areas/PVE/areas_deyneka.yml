@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaDeynekaCryo
-  name: 德内卡·克莱奥
+  name: "Deyneka Cryo"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_deyneka.rsi
@@ -28,7 +28,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaAI
-  name: Deyneka AI 核心
+  name: "Deyneka AI Core"
   components:
   - type: Sprite
     state: aicore
@@ -36,7 +36,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaArmory
-  name: 杰伊涅卡军械库
+  name: "Deyneka Armory"
   components:
   - type: Sprite
     state: armory
@@ -44,7 +44,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaBridge
-  name: 杰伊涅卡桥
+  name: "Deyneka Bridge"
   components:
   - type: Sprite
     state: bridge
@@ -52,7 +52,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaCargo
-  name: 杰伊涅卡货运
+  name: "Deyneka Cargo"
   components:
   - type: Sprite
     state: cargo
@@ -60,7 +60,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaDorm
-  name: 杰伊涅卡宿舍
+  name: "Deyneka Dorm"
   components:
   - type: Sprite
     state: dorm
@@ -68,7 +68,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaEngi
-  name: 杰伊涅卡·恩吉
+  name: "Deyneka Engi"
   components:
   - type: Sprite
     state: engi
@@ -76,7 +76,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaHanger
-  name: 杰伊涅卡机库
+  name: "Deyneka Hangar"
   components:
   - type: Sprite
     state: hanger
@@ -84,7 +84,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaKitchen
-  name: 德内卡厨房
+  name: "Deyneka Kitchen"
   components:
   - type: Sprite
     state: kitchen
@@ -92,7 +92,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaLowerHall
-  name: 杰伊涅卡下层大厅
+  name: "Deyneka Lower Hall"
   components:
   - type: Sprite
     state: lowerhall
@@ -100,7 +100,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaMed
-  name: 杰伊涅卡·梅德
+  name: "Deyneka Med"
   components:
   - type: Sprite
     state: med
@@ -108,7 +108,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaOOB
-  name: 杰伊涅卡 OOB
+  name: "Deyneka OOB"
   components:
   - type: Sprite
     state: oob
@@ -118,7 +118,7 @@
 - type: entity
   parent: RMCAreaDeynekaCryo
   id: RMCAreaDeynekaUpperHall
-  name: 杰伊涅卡上层大厅
+  name: "Deyneka Upper Hall"
   components:
   - type: Sprite
     state: upperhall

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: RMCBarricadeWood
-  name: 木制路障
-  description: 由木板钉合而成的墙。不太坚固，但能提供一些遮蔽。
+  name: "wooden barricade"
+  description: "A wall made out of wooden planks nailed together. Not very sturdy, but can provide some concealment."
   components:
   - type: VehicleSmashable
     minDestroyWeightClass: Light

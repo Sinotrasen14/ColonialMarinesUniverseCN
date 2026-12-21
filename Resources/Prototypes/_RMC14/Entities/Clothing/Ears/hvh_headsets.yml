@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCHeadsetIconsWeYa
   id: RMCHeadsetHvHWeYaPMC
-  name: WeYa 企业耳机
-  description: 企业人员使用的特殊耳机。
+  name: "WeYa corporate headset"
+  description: "A special headset used by corporate personnel."
   suffix: WeYa, PMC, HvH,
   components:
   - type: Sprite
@@ -23,7 +23,7 @@
 - type: entity
   parent: RMCHeadsetHvHWeYaPMC
   id: RMCHeadsetHvHWeYaPMCMedic
-  name: PMC-MED 耳机
+  name: "PMC-MED headset"
   components:
   - type: ContainerFill
     containers:
@@ -32,7 +32,7 @@
 - type: entity
   parent: RMCHeadsetHvHWeYaPMC
   id: RMCHeadsetHvHWeYaPMCEngineer
-  name: PMC-CCT 耳机
+  name: "PMC-CCT headset"
   components:
   - type: ContainerFill
     containers:
@@ -41,7 +41,7 @@
 - type: entity
   parent: RMCHeadsetHvHWeYaPMC
   id: RMCHeadsetHvHWeYaPMCLeader
-  name: PMC-CMD 耳机
+  name: "PMC-CMD headset"
   components:
   - type: ContainerFill
     containers:
@@ -50,9 +50,9 @@
 - type: entity
   parent: RMCHeadsetHvHWeYaPMC
   id: RMCHeadsetHvHWeYaPMCCommando
-  name: We-Ya 突击队耳机
+  name: "We-Ya Commando headset"
   suffix: WeYa, PMC Commando, HvH
-  description: 身份不明的特工使用的特殊耳机。
+  description: "A special headset used by unidentified operatives."
   components:
   - type: ContainerFill
     containers:

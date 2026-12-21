@@ -52,9 +52,9 @@
 - type: entity
   id: PlasticFlapsClear
   parent: PlasticFlapsBase
-  name: 塑料挡板 | plastic flaps
+  name: "plastic flaps"
   suffix: Clear
-  description: 重型塑料挡板。绝对过不去。不可能。 | Heavy duty, plastic flaps. Definitely can't get past those. No way.
+  description: "Heavy duty, plastic flaps. Definitely can't get past those. No way."
   components:
   - type: Construction
     graph: PlasticFlapsGraph
@@ -63,9 +63,9 @@
 - type: entity
   id: PlasticFlapsOpaque
   parent: PlasticFlapsBase
-  name: 塑料挡板 | plastic flaps
+  name: "plastic flaps"
   suffix: Opaque
-  description: 重型塑料挡板。绝对过不去。没门。 | Heavy duty, plastic flaps. Definitely can't get past those. No way.
+  description: "Heavy duty, plastic flaps. Definitely can't get past those. No way."
   components:
   - type: Fixtures
     fixtures:
@@ -86,9 +86,9 @@
 - type: entity
   id: PlasticFlapsAirtightClear
   parent: PlasticFlapsBase
-  name: 密封塑料挡板 | airtight plastic flaps
+  name: "airtight plastic flaps"
   suffix: Airtight, Clear
-  description: 重型、稍强一些的密封塑料挡板。绝对过不去。没门。 | Heavy duty, slightly stronger, airtight plastic flaps. Definitely can't get past those. No way.
+  description: "Heavy duty, slightly stronger, airtight plastic flaps. Definitely can't get past those. No way."
   components:
   - type: Airtight
   - type: StaticPrice
@@ -97,9 +97,9 @@
 - type: entity
   id: PlasticFlapsAirtightOpaque
   parent: PlasticFlapsBase
-  name: 密封塑料挡板 | airtight plastic flaps
+  name: "airtight plastic flaps"
   suffix: Airtight, Opaque
-  description: 重型、略强、密封塑料挡板。绝对过不去。不可能。 | Heavy duty, slightly stronger, airtight plastic flaps. Definitely can't get past those. No way.
+  description: "Heavy duty, slightly stronger, airtight plastic flaps. Definitely can't get past those. No way."
   components:
   - type: Airtight
   - type: StaticPrice

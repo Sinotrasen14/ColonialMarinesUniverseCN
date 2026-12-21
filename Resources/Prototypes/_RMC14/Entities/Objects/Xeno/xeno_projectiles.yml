@@ -1,7 +1,7 @@
 - type: entity
   abstract: true
   id: XenoBaseProjectile
-  name: 抛射体
+  name: "projectile"
   components:
   - type: Clickable
   - type: Sprite
@@ -41,7 +41,7 @@
 - type: entity
   parent: [XenoSpitImpactSounds, XenoBaseProjectile]
   id: XenoSpitProjectile
-  name: 吐口水
+  name: "spit"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -102,7 +102,7 @@
 - type: entity
   id: XenoSlowingSpitProjectile
   parent: XenoBaseProjectile
-  name: 缓速唾液
+  name: "slowing spit"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -122,7 +122,7 @@
 - type: entity
   id: XenoToxicSpitProjectile
   parent: [XenoSpitImpactSounds, XenoBaseProjectile]
-  name: 毒性唾液
+  name: "toxic spit"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -145,7 +145,7 @@
 - type: entity
   id: XenoQueenNeuroSpitProjectile
   parent: [XenoSpitImpactSounds, XenoBaseProjectile]
-  name: 神经毒性唾液
+  name: "neurotoxic spit"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -169,7 +169,7 @@
 - type: entity
   id: XenoScatteredSpitProjectile
   parent: XenoBaseProjectile
-  name: 散落的唾液
+  name: "scattered spit"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -193,7 +193,7 @@
 - type: entity
   id: XenoAcidShotgunProjectile
   parent: XenoBaseProjectile
-  name: 霰弹喷吐
+  name: "shotgun spit"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -216,7 +216,7 @@
 - type: entity
   id: XenoBoneChipsProjectile
   parent: XenoBaseProjectile
-  name: 骨碎片
+  name: "bone chips"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -259,7 +259,7 @@
 - type: entity
   parent: XenoHedgehogSpikeProjectile
   id: XenoHedgehogSpikeProjectileSpread
-  name: 小骨片
+  name: "small bone chips"
   components:
   - type: ProjectileMaxRange
     max: 4
@@ -267,7 +267,7 @@
 - type: entity
   parent: XenoHedgehogSpikeProjectileSpread
   id: XenoHedgehogSpikeProjectileSpreadShort
-  name: 小骨片
+  name: "small bone chips"
   components:
   - type: ProjectileMaxRange
     max: 2
@@ -275,7 +275,7 @@
 - type: entity
   parent: XenoBaseProjectile
   id: XenoBombardAcidProjectile
-  name: 酸性气体团块
+  name: "glob of acid gas"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -325,7 +325,7 @@
 
 - type: entity
   id: CMGuidebookXenoBombardAcidProjectile
-  name: 酸液球
+  name: "Acid Glob"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -337,7 +337,7 @@
 - type: entity
   parent: XenoBaseProjectile
   id: XenoBombardNeurotoxinProjectile
-  name: 一团神经毒素气体
+  name: "glob of neurotoxin gas"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -390,7 +390,7 @@
 
 - type: entity
   id: CMGuidebookXenoBombardNeurotoxinProjectile
-  name: 神经毒素球
+  name: "Neurotoxin Glob"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -461,7 +461,7 @@
 - type: entity
   parent: XenoSpitProjectile
   id: XenoVenatorCorrosiveProjectile
-  name: 腐蚀性唾液
+  name: "corrosive spit"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -494,7 +494,7 @@
 - type: entity
   parent: XenoVenatorCorrosiveProjectile
   id: XenoVenatorAcidBlobProjectile
-  name: 酸液怪
+  name: "acid blob"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -517,7 +517,7 @@
 - type: entity
   parent: XenoVenatorCorrosiveProjectile
   id: XenoVenatorBreathProjectile
-  name: 酶促呼吸
+  name: "enzymatic breath"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile
@@ -530,8 +530,8 @@
 
 - type: entity
   id: XenoAcidBallProjectile
-  name: 酸液球
-  description: 一小团脉动着的气体。
+  name: "acid ball"
+  description: "A small, pulsating ball of gas."
   categories: [HideSpawnMenu]
   components:
   - type: Clickable
@@ -583,7 +583,7 @@
 - type: entity
   parent: XenoBaseProjectile
   id: XenoOppressorTailHook
-  name: 尾钩
+  name: "tail hook"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite

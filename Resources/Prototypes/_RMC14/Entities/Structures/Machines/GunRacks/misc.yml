@@ -3,9 +3,9 @@
 - type: entity
   parent: RMCGunRackBase
   id: RMCGunRackM34IncineratorEmpty
-  name: M240焚化器枪架
+  name: "M240 Incinerator rack"
   suffix: M240 Incinerator, Empty
-  description: AEGIS 生产的长枪存放枪架。虽然初始型号原本应具备极强的可改装性，但美国海军陆战队委托制造了带固定插槽的枪架，这些插槽只能适配 M240 焚化器单元。有人说这些枪架更便宜，也有人说主要原因是海军陆战队员能轻易弄坏任何比钨球更复杂的东西。
+  description: "AEGIS-produced gun rack for storage of long guns. While initial model was supposed to be extremely modifiable, USMC commissioned racks with fixed slots which only fit M240 Incinerator Units. Some say they were cheaper, and some say the main reason was marine's ability to easily break anything more complex than a tungsten ball."
   components:
   - type: ContainerContainer
     containers:
@@ -61,9 +61,9 @@
 - type: entity
   parent: RMCGunRackBase
   id: RMCGunRackMAR50WallEmpty
-  name: MAR-50木制枪架
+  name: "MAR-50 wooden rack"
   suffix: MAR-50, Empty
-  description: 一个木制枪架，安装在墙上，带有外露的凹槽，用来放置 MAR-50。
+  description: "A wooden rack, mounted onto a wall with exposed notches to rest a MAR-50 on."
   components:
   - type: ContainerContainer
     containers:
@@ -103,9 +103,9 @@
 - type: entity
   parent: RMCGunRackBase
   id: RMCGunRackM357WallEmpty
-  name: M357 Rival 木制枪架
+  name: "M357 Rival wooden rack"
   suffix: M357 Rival, Empty
-  description: 一个安装在墙上的木制枪架，带有外露的凹槽，用于搁放 M357 Rival。
+  description: "A wooden rack, mounted onto a wall with exposed notches to rest a M357 Rival on."
   components:
   - type: ContainerContainer
     containers:

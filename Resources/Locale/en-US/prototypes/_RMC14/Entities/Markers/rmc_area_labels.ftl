@@ -1,0 +1,1 @@
+ent-RMCMarkerAreaLabel = { "area" }

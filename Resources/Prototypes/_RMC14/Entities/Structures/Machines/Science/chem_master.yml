@@ -1,8 +1,8 @@
 - type: entity
   id: CMChemMaster
   parent: [BaseMachinePowered, ConstructibleMachine]
-  name: 化学大师 3000
-  description: 工业级化学操控器，包含药丸和瓶子生产。
+  name: "ChemMaster 3000"
+  description: "An industrial grade chemical manipulator with pill and bottle production included."
   placement:
     mode: SnapgridCenter
   components:
@@ -98,8 +98,8 @@
 - type: entity
   parent: CMChemMaster
   id: RMCChemMasterIndustrial
-  name: 工业化工混合器
-  description: 工业级化学机械手。
+  name: "industrial chemical mixer"
+  description: "An industrial grade chemical manipulator."
   placement:
     mode: SnapgridCenter
   components:

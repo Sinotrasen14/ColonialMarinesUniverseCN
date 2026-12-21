@@ -2,7 +2,7 @@
   abstract: true
   parent: BaseFigurine
   id: RMCBaseFigurinePatron
-  description: 一个小巧而精细的微缩模型。
+  description: "A small, detailed miniature."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/patron_figurines.rsi
@@ -14,8 +14,8 @@
 - type: entity
   parent: MarkerBase
   id: RMCSpawnerFigurinePatron
-  name: 守护神雕像生成器
-  description: 一个守护神雕像生成器。
+  name: "patron figurine spawner"
+  description: "A patron figurine spawner."
   components:
   - type: Sprite
     layers:

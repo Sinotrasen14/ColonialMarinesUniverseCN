@@ -20,7 +20,7 @@
         acts: ["Destruction"]
 
 - type: entity
-  name: 爆炸载荷 | explosive payload
+  name: "explosive payload"
   parent: [BasePayload, BaseSecurityContraband]
   id: ExplosivePayload
   components:
@@ -36,10 +36,10 @@
   - type: ExplodeOnTrigger
 
 - type: entity
-  name: 化学有效载荷 | chemical payload
+  name: "chemical payload"
   parent: [BasePayload, BaseMedicalScienceContraband]
   id: ChemicalPayload
-  description: 化学有效载荷。有空间储存两个烧杯。与触发器和容器结合使用，可用于引发化学反应。 | A chemical payload. Has space to store two beakers. In combination with a trigger and a case, this can be used to initiate chemical reactions.
+  description: "A chemical payload. Has space to store two beakers. In combination with a trigger and a case, this can be used to initiate chemical reactions."
   components:
   - type: Sprite
     sprite: Objects/Devices/payload.rsi
@@ -76,10 +76,10 @@
     price: 60
 
 - type: entity
-  name: 一次性闪存载荷 | flash payload
+  name: "flash payload"
   parent: [BasePayload, BaseSecurityScienceCommandContraband]
   id: FlashPayload
-  description: 一次性闪存载荷。 | A single-use flash payload.
+  description: "A single-use flash payload."
   components:
   - type: Sprite
     sprite: Objects/Devices/payload.rsi

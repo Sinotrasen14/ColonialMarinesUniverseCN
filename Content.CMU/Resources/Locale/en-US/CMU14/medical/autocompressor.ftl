@@ -9,8 +9,7 @@ cmu-autocompressor-stopped = { CAPITALIZE(THE($device)) } 停止按压。
 cmu-autocompressor-battery-low = CPR 压缩机发出低电量信号，随后关闭并脱落。
 cmu-autocompressor-already-running = 已有一台 CPR 压缩机正在提供 CPR。进行手动 CPR 前请先将其取下。
 cmu-autocompressor-remove = 取下 CPR 压缩机
-ent-CMUAutocompressor = CPR 压缩机
-    .desc = 一种电池供电的胸部按压器，可对失去意识的人类维持 CPR。需要医疗训练才能安装，且外衣槽位必须空出。支持复苏；不能替代除颤器或伤势治疗。
+
 cmu-autocompressor-ribs-fractured = CPR 压缩机压断了 { $target } 的肋骨！
 cmu-autocompressor-ribs-compound = 持续按压使 { $target } 的肋骨骨折严重恶化！
 cmu-autocompressor-ribs-shattered = CPR 压缩机压碎了 { $target } 的肋骨！

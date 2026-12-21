@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaPRT
-  name: 普拉切特
+  name: "Pratchett"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_pratchett.rsi
@@ -27,7 +27,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTHypersleep
-  name: 超睡眠存储
+  name: "Hypersleep Storage"
   components:
   - type: Sprite
     state: medical
@@ -35,7 +35,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTGalley
-  name: 桨帆船
+  name: "Galley"
   components:
   - type: Sprite
     state: public
@@ -43,7 +43,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTCanteen
-  name: 食堂
+  name: "Canteen"
   components:
   - type: Sprite
     state: public1
@@ -51,7 +51,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTLounge
-  name: 公共休息室
+  name: "Common Lounge"
   components:
   - type: Sprite
     state: public
@@ -59,7 +59,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTMedbay
-  name: 医疗舱
+  name: "Medical Bay"
   components:
   - type: Sprite
     state: medical
@@ -67,7 +67,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTOffice
-  name: 部队指挥官办公室
+  name: "Troop Commander's Office"
   components:
   - type: Sprite
     state: medical
@@ -76,7 +76,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTCargoBayUpper
-  name: 上层甲板货舱
+  name: "Upper Deck Cargo Bay"
   components:
   - type: Sprite
     state: cargo
@@ -85,7 +85,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTCargoBayLower
-  name: 下层甲板辅助货物转运站
+  name: "Lower Deck Auxiliary Cargo Transfer Station"
   components:
   - type: Sprite
     state: cargo
@@ -93,7 +93,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTMaintenaceLower
-  name: 下层甲板维护
+  name: "Lower Deck Maintenance"
   components:
   - type: Sprite
     state: maints
@@ -102,7 +102,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTMaintenanceUpper
-  name: 上层甲板维护
+  name: "Upper Deck Maintenance"
   components:
   - type: Sprite
     state: maints
@@ -111,7 +111,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTEngineering
-  name: 工程站
+  name: "Engineering Bay"
   components:
   - type: Sprite
     state: engi
@@ -119,7 +119,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTHangar
-  name: 机库
+  name: "Hangar Bay"
   components:
   - type: Sprite
     state: hangar
@@ -127,7 +127,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTHangarCargo
-  name: 机库存储
+  name: "Hangar Storage"
   components:
   - type: Sprite
     state: cargo
@@ -135,7 +135,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTHallways
-  name: 上层甲板走廊
+  name: "Upper Deck Hallways"
   components:
   - type: Sprite
     state: public2
@@ -143,7 +143,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTDisposalsLower
-  name: 处理后废物主处置竖井
+  name: "Processed Waste Primary Disposal Shaft"
   components:
   - type: Sprite
     state: public1
@@ -152,7 +152,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTDisposalsUpper
-  name: 上层甲板初步废物处理
+  name: "Upper Deck Preliminary Waste Processing"
   components:
   - type: Sprite
     state: public
@@ -160,7 +160,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTSurgicalBay
-  name: 手术区
+  name: "Surgical Bay"
   components:
   - type: Sprite
     state: medical
@@ -168,7 +168,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTArmory
-  name: 军备储存
+  name: "Armaments Storage"
   components:
   - type: Sprite
     state: public2
@@ -176,7 +176,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTSynth
-  name: 合成存储
+  name: "Synthetic Storage"
   components:
   - type: Sprite
     state: public
@@ -184,7 +184,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTAICoreOuter
-  name: SHIVA核心外室
+  name: "SHIVA Core Outer Chamber"
   components:
   - type: Sprite
     state: engi
@@ -192,7 +192,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTAICoreInner
-  name: 湿婆核心内室
+  name: "SHIVA Core Inner Chamber"
   components:
   - type: Sprite
     state: hangar
@@ -200,7 +200,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTBunks
-  name: 双层床房
+  name: "Bunkroom"
   components:
   - type: Sprite
     state: medical
@@ -208,7 +208,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTBriefing
-  name: 简报室
+  name: "Briefing Room"
   components:
   - type: Sprite
     state: public2
@@ -216,7 +216,7 @@
 - type: entity
   parent: RMCAreaPRT
   id: RMCAreaPRTCraneTunnel
-  name: 货物中转竖井
+  name: "Cargo Transit Shaft"
   components:
   - type: Sprite
     state: maints

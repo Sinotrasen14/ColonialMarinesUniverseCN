@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
-  name: MAR-50轻机枪
+  name: "MAR-50 light machine gun"
   id: RMCWeaponMar50LMG
-  description: 一款廉价、可靠、使用7.62×39毫米弹药的轻机枪。通常出现在资金稍充裕的犯罪分子手中。
+  description: "A cheap, reliable LMG chambered in 7.62x39mm. Commonly found in the hands of slightly better funded criminals."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/LMGs/mar50.rsi

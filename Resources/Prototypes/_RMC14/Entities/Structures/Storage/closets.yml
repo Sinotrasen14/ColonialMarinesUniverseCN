@@ -2,8 +2,8 @@
 - type: entity
   parent: ClosetBase
   id: CMClosetBaseUnanchored
-  name: 壁橱
-  description: 这是一个基本的储物单元。
+  name: "closet"
+  description: "It's a basic storage unit."
   suffix: Unanchored
   components:
   - type: XenoCrusherChargable
@@ -76,8 +76,8 @@
 - type: entity
   parent: CMClosetBase
   id: RMCCabinetBase
-  name: 柜子
-  description: 旧，永远时尚。
+  name: "cabinet"
+  description: "Old will forever be in fashion."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Lockers/cabinet.rsi
@@ -102,8 +102,8 @@
 - type: entity
   parent: CMClosetBase
   id: RMCClosetBlack
-  name: 正装衣柜
-  description: 这是一个用于存放正装的储物单元。
+  name: "formal closet"
+  description: "It's a storage unit for formal clothing."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/black.rsi
@@ -111,8 +111,8 @@
 - type: entity
   parent: CMClosetBase
   id: RMCClosetBlue
-  name: 法律衣柜
-  description: 这是一个用于存放法庭服装和物品的储物柜。
+  name: "legal closet"
+  description: "It's a storage unit for courtroom apparel and items."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/blue.rsi
@@ -120,8 +120,8 @@
 - type: entity
   parent: CMClosetBase
   id: RMCClosetPurple
-  name: 保洁储藏室
-  description: 这是一个存放保洁衣物和装备的储物间。
+  name: "custodial closet"
+  description: "It's a storage unit for janitorial clothes and gear."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/purple.rsi
@@ -130,8 +130,8 @@
 - type: entity
   parent: CMClosetBase
   id: CMClosetEmergency
-  name: 应急储物柜
-  description: 这是一个存放应急呼吸面罩和氧气罐的储物单元。
+  name: "emergency closet"
+  description: "It's a storage unit for emergency breathmasks and o2 tanks."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/emergency.rsi
@@ -139,8 +139,8 @@
 - type: entity
   parent: CMClosetBase
   id: CMClosetFire
-  name: 消防安全柜
-  description: 它是用于存放消防用品的储物柜。
+  name: "fire-safety closet"
+  description: "It's a storage unit for fire-fighting supplies."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/firecloset.rsi
@@ -148,8 +148,8 @@
 - type: entity
   parent: CMClosetBase
   id: CMClosetTool
-  name: 工具柜
-  description: 这是一个存放工具的储物柜。
+  name: "tool closet"
+  description: "It's a storage unit for tools."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/toolcloset.rsi
@@ -157,8 +157,8 @@
 - type: entity
   parent: CMClosetBase
   id: CMClosetRadiation
-  name: 防辐射服储藏柜
-  description: 这是用于存放防辐射服的储藏柜。
+  name: "radiation suit closet"
+  description: "It's a storage unit for rad-protective suits."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/radsuit.rsi
@@ -166,8 +166,8 @@
 - type: entity
   parent: CMClosetBase
   id: CMClosetBomb
-  name: 排爆服储存柜
-  description: 这是一个用于存放排爆服的储存柜。
+  name: "EOD closet"
+  description: "It's a storage unit for explosion-protective suits."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/bombsuit.rsi
@@ -176,8 +176,8 @@
 - type: entity
   parent: CMClosetBase
   id: CMClosetBio
-  name: 三级生物危害防护服储藏柜
-  description: 这是三级生物危害防护装备的储藏柜。
+  name: "level-3 biohazard suit closet"
+  description: "It's a storage unit for level-3 biohazard gear."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/bio.rsi
@@ -226,8 +226,8 @@
 - type: entity
   parent: CMClosetBase
   id: CMClosetAlien
-  name: 奇怪的衣柜
-  description: 它看起来像是外星来的！
+  name: "strange closet"
+  description: "It looks alien!"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/acloset.rsi
@@ -236,7 +236,7 @@
 - type: entity
   parent: CMClosetBaseUnanchored
   id: RMCClosetMiner
-  name: 矿工装备
+  name: "miner's equipment"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Closets/mining.rsi
@@ -245,8 +245,8 @@
 - type: entity
   parent: CMClosetBaseUnanchored
   id: RMCClosetGoldenArrowGear
-  name: 个人储物柜
-  description: 不可移动的储物柜。
+  name: "personal locker"
+  description: "An immobile storage unit."
   suffix: PvE, Sun Riders
   components:
   - type: EntityTableContainerFill
@@ -287,7 +287,7 @@
 - type: entity
   parent: RMCClosetGoldenArrowGear
   id: RMCClosetRCMTroopSgtGear
-  name: 部队中士储物柜
+  name: "troop sergeant locker"
   suffix: PVE, RCM, Troop Sergeant
   components:
   - type: EntityTableContainerFill
@@ -298,7 +298,7 @@
 - type: entity
   parent: RMCClosetGoldenArrowGear
   id: RMCClosetRCMSectionLeaderGear
-  name: 分队长储物柜
+  name: "section leader locker"
   suffix: PVE, RCM, Section Leader
   components:
   - type: EntityTableContainerFill
@@ -309,7 +309,7 @@
 - type: entity
   parent: RMCClosetGoldenArrowGear
   id: RMCClosetRCMGPMGGear
-  name: 通用机枪手储物柜
+  name: "GPMG gunner locker"
   suffix: PVE, RCM, GPMG Gunner
   components:
   - type: EntityTableContainerFill
@@ -320,7 +320,7 @@
 - type: entity
   parent: RMCClosetGoldenArrowGear
   id: RMCClosetRCMTeamLeaderGear
-  name: 队长储物柜
+  name: "team leader locker"
   suffix: PVE, RCM, Team Leader
   components:
   - type: EntityTableContainerFill
@@ -331,7 +331,7 @@
 - type: entity
   parent: RMCClosetGoldenArrowGear
   id: RMCClosetRCMTroopCommanderGear
-  name: 部队指挥官储物柜
+  name: "troop commander locker"
   suffix: PVE, RCM, Troop Commander
   components:
   - type: EntityTableContainerFill
@@ -342,7 +342,7 @@
 - type: entity
   parent: RMCClosetGoldenArrowGear
   id: RMCClosetRCMSapperGear
-  name: 工兵储物柜
+  name: "sapper locker"
   suffix: PVE, RCM, Sapper
   components:
   - type: EntityTableContainerFill

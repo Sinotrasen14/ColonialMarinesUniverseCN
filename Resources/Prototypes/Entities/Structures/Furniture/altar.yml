@@ -2,8 +2,8 @@
   abstract: true
   parent: [BaseStructure, StructureHealthFurnitureStrong]
   id: AltarBase
-  name: 祭坛 | altar
-  description: 众神祭坛。 | Altar of the Gods.
+  name: "altar"
+  description: "Altar of the Gods."
   components:
   - type: Anchorable
   - type: Transform
@@ -87,7 +87,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarNanotrasen
-  name: 纳米特雷森祭坛 | nanotrasen altar
+  name: "nanotrasen altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/nanotrasen.rsi
@@ -101,7 +101,7 @@
 - type: entity
   parent: AltarBaseSteel
   id: AltarChaos
-  name: 混沌祭坛 | chaos altar
+  name: "chaos altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/nanotrasen.rsi
@@ -113,7 +113,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarDruid
-  name: 德鲁伊祭坛 | druid altar
+  name: "druid altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/nanotrasen.rsi
@@ -125,7 +125,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarToolbox
-  name: 工具箱祭坛 | toolbox altar
+  name: "toolbox altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/nanotrasen.rsi
@@ -137,7 +137,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarSpaceChristian
-  name: 太空基督教祭坛 | space-Christian altar
+  name: "space-Christian altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/nanotrasen.rsi
@@ -156,7 +156,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarSatana
-  name: 撒旦祭坛 | satanic altar
+  name: "satanic altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/nanotrasen.rsi
@@ -175,7 +175,7 @@
 - type: entity
   parent: AltarBaseSteel
   id: AltarTechnology
-  name: 科技祭坛 | technology altar
+  name: "technology altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/nanotrasen.rsi
@@ -194,7 +194,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvertFestival
-  name: 节日祭坛 | festival altar
+  name: "festival altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -206,7 +206,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvertMaint
-  name: 维护祭坛 | maint altar
+  name: "maint altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -225,7 +225,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvertBlue
-  name: 蓝色祭坛 | blue altar
+  name: "blue altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -244,7 +244,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvertBurden
-  name: 负担祭坛 | burden altar
+  name: "burden altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -263,7 +263,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvert
-  name: 转换祭坛 | convert altar
+  name: "convert altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -282,7 +282,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvertOrange
-  name: 橙色祭坛 | orange altar
+  name: "orange altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -301,7 +301,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvertRed
-  name: 红色祭坛 | red altar
+  name: "red altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -320,7 +320,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvertWhite
-  name: 白色祭坛 | white altar
+  name: "white altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -339,7 +339,7 @@
 - type: entity
   parent: AltarBaseWood
   id: AltarConvertYellow
-  name: 黄色祭坛 | yellow altar
+  name: "yellow altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Gods/convertaltar.rsi
@@ -358,7 +358,7 @@
 - type: entity
   parent: AltarBaseSteel
   id: AltarHeaven
-  name: 天坛 | heaven altar
+  name: "heaven altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Cults/heaven.rsi
@@ -377,7 +377,7 @@
 - type: entity
   parent: AltarBaseSteel
   id: AltarFangs
-  name: 尖牙祭坛 | fanged altar
+  name: "fanged altar"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Cults/fangs.rsi
@@ -396,8 +396,8 @@
 - type: entity
   parent: AltarBase
   id: AltarBananium
-  name: 欢笑圣母祭坛 | honkmother altar
-  description: 一座献给欢笑圣母的香蕉岩祭坛。 | A bananium altar dedicated to the honkmother.
+  name: "honkmother altar"
+  description: "A bananium altar dedicated to the honkmother."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Altars/Cults/bananium.rsi

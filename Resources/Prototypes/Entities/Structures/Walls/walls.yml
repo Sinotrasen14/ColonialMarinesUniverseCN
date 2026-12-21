@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseStructure
   id: BaseStructureWall
-  name: 基础墙 | basewall
-  description: 把空气留在里面，把灰潮挡在外面。 | Keeps the air in and the greytide out.
+  name: "basewall"
+  description: "Keeps the air in and the greytide out."
   placement:
     mode: SnapgridCenter
     snap:
@@ -101,7 +101,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallWeak]
   id: WallBrick
-  name: 砖墙 | brick wall
+  name: "brick wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/brick.rsi
@@ -134,7 +134,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallWeak]
   id: WallBrass
-  name: 黄铜墙 | brass wall
+  name: "brass wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/brass.rsi
@@ -163,8 +163,8 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallWeak]
   id: WallMeat
-  name: 肉墙 | meat wall
-  description: 黏糊糊的。 | Sticky.
+  name: "meat wall"
+  description: "Sticky."
   components:
   - type: Tag
     tags:
@@ -198,7 +198,7 @@
 - type: entity
   parent: [BaseWall, BaseStructureHealth]
   id: WallDebug
-  name: 调试墙 | debug wall
+  name: "debug wall"
   suffix: DEBUG
   components:
   - type: Sprite
@@ -218,7 +218,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallWeak]
   id: WallGold
-  name: 金墙 | gold wall
+  name: "gold wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/gold.rsi
@@ -259,7 +259,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallWeak]
   id: WallPlasma
-  name: 等离子壁 | plasma wall
+  name: "plasma wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/plasma.rsi
@@ -292,7 +292,7 @@
 - type: entity
   parent: BaseWall
   id: WallPlastitaniumIndestructible
-  name: 塑料钛墙 | plastitanium wall
+  name: "plastitanium wall"
   suffix: indestructible
   components:
   - type: Sprite
@@ -318,7 +318,7 @@
 - type: entity
   parent: [WallPlastitaniumIndestructible, StructureHealthWallStrong]
   id: WallPlastitanium
-  name: 塑钢墙 | plastitanium wall
+  name: "plastitanium wall"
   suffix: ""
   components:
   - type: Damageable
@@ -333,7 +333,7 @@
 - type: entity
   parent: WallDiagonalBase
   id: WallPlastitaniumDiagonalIndestructible
-  name: 塑钢墙 | plastitanium wall
+  name: "plastitanium wall"
   suffix: diagonal, indestructible
   components:
   - type: Sprite
@@ -349,7 +349,7 @@
 - type: entity
   parent: [WallPlastitaniumDiagonalIndestructible, StructureHealthWallStrong]
   id: WallPlastitaniumDiagonal
-  name: 塑钢墙 | plastitanium wall
+  name: "plastitanium wall"
   suffix: diagonal
   components:
   - type: Sprite
@@ -371,7 +371,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallStrong]
   id: WallReinforced
-  name: 加固墙 | reinforced wall
+  name: "reinforced wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/solid.rsi
@@ -445,7 +445,7 @@
 - type: entity
   parent: [WallDiagonalBase, StructureHealthWallStrong]
   id: WallReinforcedDiagonal
-  name: 加固墙 | reinforced wall
+  name: "reinforced wall"
   components:
   - type: Sprite
     drawdepth: Walls
@@ -469,7 +469,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallStrong]
   id: WallMarble
-  name: 大理石墙 | marble wall
+  name: "marble wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/marble.rsi
@@ -493,7 +493,7 @@
 - type: entity
   parent: BaseWall
   id: WallMarbleIndestructible
-  name: 大理石墙 | marble wall
+  name: "marble wall"
   suffix: indestructible
   components:
   - type: Sprite
@@ -519,7 +519,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallWeak]
   id: WallSilver
-  name: 银墙 | silver wall
+  name: "silver wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/silver.rsi
@@ -551,7 +551,7 @@
 - type: entity
   parent: [WallDiagonalBase, StructureHealthWallStrong]
   id: WallShuttleDiagonal
-  name: 穿梭墙 | shuttle wall
+  name: "shuttle wall"
   components:
   - type: Sprite
     drawdepth: Walls
@@ -601,7 +601,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallStrong]
   id: WallShuttle
-  name: 穿梭墙 | shuttle wall
+  name: "shuttle wall"
   components:
   - type: Damageable
     damageModifierSet: PlasteelMod
@@ -655,7 +655,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWall]
   id: WallSolid
-  name: 实心墙 | solid wall
+  name: "solid wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/solid.rsi
@@ -688,7 +688,7 @@
 - type: entity
   parent: [WallDiagonalBase, StructureHealthWall]
   id: WallSolidDiagonal
-  name: 实心墙 | solid wall
+  name: "solid wall"
   components:
   - type: Sprite
     drawdepth: Walls
@@ -726,7 +726,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWall]
   id: WallSolidChitin
-  name: 外皮层壁 | exodermis wall
+  name: "exodermis wall"
   components:
   - type: Damageable
     damageModifierSet: SteelMod
@@ -755,7 +755,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallStrong]
   id: WallReinforcedChitin
-  name: 强化外皮层 | reinforced exodermis
+  name: "reinforced exodermis"
   components:
   - type: Sprite
     sprite: Structures/Walls/exo.rsi
@@ -797,7 +797,7 @@
 - type: entity
   parent: WallPlastitanium
   id: WallXenoborg
-  name: 机械真皮墙 | mechadermis wall
+  name: "mechadermis wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/exo-borg.rsi
@@ -810,7 +810,7 @@
 - type: entity
   parent: WallPlastitaniumDiagonal
   id: WallXenoborgDiagonal
-  name: 机械真皮墙 | mechadermis wall
+  name: "mechadermis wall"
   suffix: diagonal
   components:
   - type: Sprite
@@ -824,7 +824,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallWeak]
   id: WallUranium
-  name: 铀墙 | uranium wall
+  name: "uranium wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/uranium.rsi
@@ -863,8 +863,8 @@
 - type: entity
   parent: [BaseWall, StructureHealthBarrierStrong]
   id: WallWood
-  name: 木墙 | wood wall
-  description: 传统的灰潮防御。 | The traditional greytide defense.
+  name: "wood wall"
+  description: "The traditional greytide defense."
   components:
   - type: Sprite
     sprite: Structures/Walls/wood.rsi
@@ -895,8 +895,8 @@
 - type: entity
   parent: [BaseWall, StructureHealthBarrier]
   id: WallWeb
-  name: 网墙 | web wall
-  description: 把蜘蛛关在里面，把灰潮挡在外面。 | Keeps the spiders in and the greytide out.
+  name: "web wall"
+  description: "Keeps the spiders in and the greytide out."
   components:
   - type: MeleeSound
     soundGroups:
@@ -929,7 +929,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWall]
   id: WallMining
-  name: 采矿墙 | mining wall
+  name: "mining wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/mining.rsi
@@ -951,7 +951,7 @@
 - type: entity
   parent: [WallDiagonalBase, StructureHealthWall]
   id: WallMiningDiagonal
-  name: 采矿墙 | mining wall
+  name: "mining wall"
   components:
   - type: Sprite
     drawdepth: Walls
@@ -973,7 +973,7 @@
 
 - type: entity
   id: WallInvisible
-  name: 隐形墙 | invisible wall
+  name: "invisible wall"
   components:
   - type: TimedDespawn
     lifetime: 15
@@ -993,7 +993,7 @@
 
 - type: entity
   id: WallForce
-  name: 力墙 | force wall
+  name: "force wall"
   components:
   - type: TimedDespawn
     lifetime: 10
@@ -1020,7 +1020,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthBarrierStrong]
   id: WallConcrete
-  name: 混凝土墙 | concrete wall
+  name: "concrete wall"
   components:
   - type: Sprite
     sprite: Structures/Walls/concrete.rsi
@@ -1046,8 +1046,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthBarrierWeak]
   id: Cardwall
-  name: 纸板墙 | cardboard wall
-  description: 预算削减正在造成严重冲击。 | Budget cuts are hitting hard.
+  name: "cardboard wall"
+  description: "Budget cuts are hitting hard."
   placement:
     mode: SnapgridCenter
     snap:

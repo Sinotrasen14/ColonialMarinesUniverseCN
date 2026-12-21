@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RMCLogisticsofficerGuideBook
-  name: 后勤军官标志
-  description: 后勤军官标志
+  name: "logistics Officers symbol"
+  description: "The Logistics Officers sumbol"
   suffix: (GuideBookEntity)
   categories: [HideSpawnMenu]
   components:
@@ -13,8 +13,8 @@
 - type: entity
   parent: BaseItem
   id: RMCCargotechGuideBook
-  name: 军需技术员符号
-  description: 军需技术员符号
+  name: "Requisitions Technicians symbol"
+  description: "The Cargo Technicians symbol"
   suffix: (GuideBookEntity)
   categories: [HideSpawnMenu]
   components:
@@ -60,7 +60,7 @@
   parent: BaseItem
   id: RMCPitRasedGuideBook
   name: pitrased
-  description: 全部5个掉落垫
+  description: "All 5 drop pads"
   suffix: (GuideBookEntity)
   categories: [HideSpawnMenu]
   components:
@@ -71,8 +71,8 @@
 - type: entity
   parent: BaseItem
   id: RMCPitLowerdGuideBook
-  name: 货舱地坑已降低
-  description: 货舱地坑已降低
+  name: "pitlowerd"
+  description: "cargo pit lowerd"
   suffix: (GuideBookEntity)
   categories: [HideSpawnMenu]
   components:
@@ -83,8 +83,8 @@
 - type: entity
   parent: BaseItem
   id: RMCSupplyDropPadsGuideBook
-  name: 物资投放坪
-  description: 全部5个物资投放坪
+  name: "supply drop pads"
+  description: "All 5 drop pads"
   suffix: (GuideBookEntity)
   categories: [HideSpawnMenu]
   components:
@@ -95,8 +95,8 @@
 - type: entity
   parent: BaseItem
   id: RMCTheLineGuideBook
-  name: 线
-  description: 线
+  name: "The Line"
+  description: "The Line"
   suffix: (GuideBookEntity)
   categories: [HideSpawnMenu]
   components:
@@ -107,8 +107,8 @@
 - type: entity
   parent: BaseItem
   id: RMCASRSinterfaceGuideBook
-  name: ASRS 接口
-  description: ASRS接口
+  name: "ASRS interface"
+  description: "The ASRS interface"
   suffix: (GuideBookEntity)
   categories: [HideSpawnMenu]
   components:

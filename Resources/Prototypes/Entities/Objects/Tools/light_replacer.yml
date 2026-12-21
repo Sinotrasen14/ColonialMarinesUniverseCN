@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
-  name: 灯泡替换器 | light replacer
+  name: "light replacer"
   id: LightReplacer
-  description: 一个使用磁铁轻松替换损坏灯泡的物品。通过向替换器中添加更多灯泡来补充。 | An item which uses magnets to easily replace broken lights. Refill by adding more lights into the replacer.
+  description: "An item which uses magnets to easily replace broken lights. Refill by adding more lights into the replacer."
   components:
   - type: Sprite
     sprite: Objects/Specific/Janitorial/light_replacer.rsi

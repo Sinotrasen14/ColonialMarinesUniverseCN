@@ -1,6 +1,6 @@
 - type: entity
-  name: 火柴盒
-  description: 一小盒“太空防护”高级火柴。
+  name: "match box"
+  description: "A small box of 'Space-Proof' premium matches."
   parent: [SmallboxItem, BaseBagOpenClose]
   id: RMCMatchbox
   components:
@@ -52,7 +52,7 @@
       state: helmet
 
 - type: entity
-  name: 火柴盒
+  name: "match box"
   parent: RMCMatchbox
   id: RMCMatchboxFull
   suffix: Full
@@ -63,8 +63,8 @@
       amount: 14
 
 - type: entity
-  name: 火柴
-  description: 一根简单的火柴，用于点燃优质烟草。
+  name: "match"
+  description: "A simple match stick, used for lighting fine smokables."
   parent: Matchstick
   id: RMCMatchstick
   components:
@@ -73,8 +73,8 @@
     state: match_unlit
 
 - type: entity
-  name: 纸火柴
-  description: 一根简单的火柴，用于点燃上等烟草。
+  name: "paper match"
+  description: "A simple match stick, used for lighting fine smokables."
   parent: RMCMatchstick
   id: RMCMatchstickPaper
   components:

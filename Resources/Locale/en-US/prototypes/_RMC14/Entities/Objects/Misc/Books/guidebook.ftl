@@ -1,0 +1,2 @@
+ent-AU14GuidebookLawMarineProvost = { "Marine Law: limited provost edition" }
+    .desc = { "Usually being the favorite read of any member of the Military Police of the military, it's whole meaning is to work as the scales for the sword of justice that brandishes onboard the vessels of many militaries, so peace and order can be maintained. It's nicknames may include but are not limited to: Devil's Red Book, Bible of All Sinners, THE Book, UCMJ, Red Brick, Torture Manual, Red Devil's Torture Bible of All Sinners." }

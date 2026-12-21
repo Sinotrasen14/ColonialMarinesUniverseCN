@@ -1,8 +1,8 @@
 - type: entity
   id: CloningPod
   parent: [BaseMachinePowered, BaseConstructibleMachineDestructible]
-  name: 克隆舱 | cloning pod
-  description: 一个克隆舱。50%可靠。 | A Cloning Pod. 50% reliable.
+  name: "cloning pod"
+  description: "A Cloning Pod. 50% reliable."
   components:
   - type: CloningPod
   - type: DeviceList

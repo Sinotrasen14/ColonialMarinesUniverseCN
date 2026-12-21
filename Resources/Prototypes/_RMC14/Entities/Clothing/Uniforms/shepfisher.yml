@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBootsBlack
   id: CMBootsThigh
-  name: 大腿靴
-  description: 一步一步分开河流。
+  name: "thigh boots"
+  description: "Part the river one step at a time."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Shoes/Boots/thigh.rsi
@@ -13,8 +13,8 @@
   - RMCMarineUniformBase
   - RMCFoldableUniformBase
   id: CMJumpsuitFishingColonist
-  name: 钓鱼服
-  description: 防水背带裤，覆盖在殖民者连体服外。
+  name: "fishing clothes"
+  description: "Water-resistant overalls covering a colonist jumpsuit."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/Survivor/shepfisher.rsi

@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthDoor]
   id: EnergyGate
-  name: 能量门 | energy gate
-  description: 一个高级门禁，允许单向通行并防止尾随进入。 | An advanced gate that permits one-way access and prevents tailgating.
+  name: "energy gate"
+  description: "An advanced gate that permits one-way access and prevents tailgating."
   components:
   - type: Sprite
     sprite: Structures/Doors/Misc/energy-gate.rsi
@@ -97,7 +97,7 @@
 - type: entity
   parent: EnergyGate
   id: EnergyGateAirtight
-  name: 气密能量门 | airtight energy gate
+  name: "airtight energy gate"
   suffix: Airtight
   components:
   - type: Airtight

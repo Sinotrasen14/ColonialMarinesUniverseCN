@@ -1,8 +1,8 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleViewport
-  name: 载具观察窗
-  description: 一个用于向外观察的小型观察窗。
+  name: "vehicle viewport"
+  description: "A small viewport for peering outside."
   placement:
     mode: PlaceFree
   components:
@@ -24,8 +24,8 @@
 - type: entity
   parent: VehicleViewport
   id: VehicleViewportUnanchored
-  name: 载具观察窗
-  description: 用于向外窥视的小型观察窗
+  name: "vehicle viewport (unanchored)"
+  description: "A small viewport for peering outside."
   placement:
     mode: PlaceFree
   components:
@@ -38,8 +38,8 @@
 - type: entity
   parent: VehicleViewport
   id: VehicleViewportSimple
-  name: 载具观察窗
-  description: 一个用于向外窥视的小型观察窗。
+  name: "vehicle viewport (simple)"
+  description: "A small viewport for peering outside."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Vehicles/Interiors/general.rsi

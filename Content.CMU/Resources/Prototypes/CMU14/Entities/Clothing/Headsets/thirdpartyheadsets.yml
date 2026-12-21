@@ -1,8 +1,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: AU14HeadsetUSArmy
-  name: 美国陆军耳机
-  description: 配发给美国陆军部队。
+  name: "US Army headset"
+  description: "Issued to US Army units."
   suffix: US Army
   components:
   - type: Sprite
@@ -26,8 +26,8 @@
 - type: entity
   parent: AU14HeadsetGovforCommand
   id: AU14HeadsetUSArmyERT
-  name: 美国陆军应急反应部队无线电耳机
-  description: 配发给美国陆军部队。
+  name: "US Army ERT radio headset"
+  description: "Issued to US Army units."
   components:
   - type: RMCHeadset
     channels:
@@ -36,14 +36,14 @@
 - type: entity
   parent: AU14HeadsetUSArmyERT
   id: AU14HeadsetFORECONERT
-  name: UNMC特种作战耳机
-  description: 仅配发给海军陆战队突袭兵和UNMC部队侦察部队成员。
+  name: "UNMC SOF headset"
+  description: "Issued exclusively to Marine Raiders and members of the UNMC's Force Reconnaissance."
 
 - type: entity
   parent: AU14HeadsetGovforCommand
   id: AU14HeadsetRMCRRT
-  name: RMC RRT 无线电耳机
-  description: 配发给皇家突击队部队。
+  name: "RMC RRT radio headset"
+  description: "Issued to Royal Commandos units."
   components:
   - type: RMCHeadset
     channels:
@@ -52,8 +52,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: CMU14HeadsetTWEThirdParty
-  name: TWE SOF 无线电耳机
-  description: 发放给TWE SOF单位。
+  name: "TWE SOF radio headset"
+  description: "Issued to TWE SOF units."
   components:
   - type: RMCHeadset
     channels:
@@ -62,8 +62,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: AU14HeadsetVAI
-  name: 先锋之箭耳机
-  description: 先锋“箭矢”公司雇佣兵使用的特殊耳机，配有非标准支架。
+  name: "vanguard's arrow headset"
+  description: "A special headset used by Vanguard's Arrow Incorporated mercenaries, features a non-standard brace."
   suffix: VAI, Ambassador
   components:
   - type: ContainerFill
@@ -83,9 +83,9 @@
 - type: entity
   parent: AU14HeadsetGovforCommand
   id: AU14HeadsetVAIERT
-  name: 先锋箭矢耳机
+  name: "vanguard's arrow headset"
   suffix: VAI, GOVFOR
-  description: 先锋“箭矢”公司雇佣兵使用的特殊耳机，配有非标准支架。
+  description: "A special headset used by Vanguard's Arrow Incorporated mercenaries, features a non-standard brace."
   components:
   - type: RMCHeadset
     channels:
@@ -94,8 +94,8 @@
 - type: entity
   parent: AU14ColonyAdminHeadset
   id: AU14HeadsetVAIColony
-  name: 先锋之箭耳机
-  description: 先锋“箭矢”公司雇佣兵使用的特殊耳机，配有非标准支架。
+  name: "vanguard's arrow headset"
+  description: "A special headset used by Vanguard's Arrow Incorporated mercenaries, features a non-standard brace."
   suffix: VAI, Colony
   components:
   - type: RMCHeadset
@@ -105,8 +105,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: AU14HeadsetPART
-  name: 神童武装维修队耳机
-  description: 神童武装维修队使用的特殊耳机，配有独特的支架。
+  name: "Prodigy Armed Repair Team headset"
+  description: "A special headset used by Prodigy Armed Repair Team, features a unique brace."
   suffix: PART, 3rd Party
   components:
   - type: ContainerFill

@@ -208,7 +208,7 @@
   - CMUMobCarpBase
   - StripableInventoryBase
   id: CMUMobSmallHostCarp
-  name: 鲤鱼
+  name: "carp"
   suffix: CM14, Small Host
   components:
   - type: Internals
@@ -260,7 +260,7 @@
 - type: entity
   parent: CMSpawnMobMonkey
   id: CMUSpawnMobCarp
-  name: 小型宿主生成器
+  name: "Small host spawner"
   suffix: CM14
   components:
   - type: Sprite

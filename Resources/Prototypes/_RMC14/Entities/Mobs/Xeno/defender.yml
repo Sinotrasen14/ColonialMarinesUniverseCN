@@ -8,8 +8,8 @@
   - RMCXenoCommendationReceiver
   - RMCXenoMobCollision
   id: CMXenoDefenderBase
-  name: 防御者 | Defender
-  description: 一个长有装甲头冠的外星人。 | An alien with an armored crest.
+  name: "Defender"
+  description: "An alien with an armored crest."
   components:
   - type: FiremanCarriable # CMU14: Yautja can aggressively grab, carry and throw this caste, matching
     canThrow: true           # CM-SS13's grab gate (mob_grab.dm:82-89: Yautja reach MOB_SIZE_XENO, 3).

@@ -1,8 +1,8 @@
 - type: entity
   id: KitchenMicrowave
   parent: [BaseMachinePowered, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible]
-  name: 微波炉 | microwave
-  description: 这是魔法。 | It's magic.
+  name: "microwave"
+  description: "It's magic."
   components:
   - type: Microwave
     capacity: 10
@@ -155,8 +155,8 @@
 - type: entity
   id: SyndicateMicrowave
   parent: [KitchenMicrowave, BaseSyndicateContraband]
-  name: 东克公司微波炉 | donk co. microwave
-  description: 如此先进，仅需2.5秒就能加热东克口袋饼！ | So advanced, it can cook donk-pockets in a mere 2.5 seconds!
+  name: "donk co. microwave"
+  description: "So advanced, it can cook donk-pockets in a mere 2.5 seconds!"
   components:
   - type: Microwave
     cookTimeMultiplier: 0.5

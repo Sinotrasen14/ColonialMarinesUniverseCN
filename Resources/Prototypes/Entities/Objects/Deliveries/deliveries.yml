@@ -56,7 +56,7 @@
 - type: entity
   parent: BaseDelivery
   id: PackageDelivery
-  name: 包 | package
+  name: "package"
   components:
   - type: Sprite
     sprite: Objects/Specific/Cargo/mail_large.rsi
@@ -109,7 +109,7 @@
 - type: entity
   parent: BaseDelivery
   id: LetterDelivery
-  name: 信 | letter
+  name: "letter"
   components:
   - type: Sprite
     sprite: Objects/Specific/Cargo/mail.rsi
@@ -168,14 +168,14 @@
 
 - type: entity
   id: DeliveryModifierPriority
-  description: 当配送被标记为优先时要添加的组件。 | Components to add when a delivery is rolled as priority.
+  description: "Components to add when a delivery is rolled as priority."
   categories: [HideSpawnMenu]
   components:
   - type: DeliveryPriority
 
 - type: entity
   id: DeliveryModifierFragile
-  description: 当配送被标记为易碎品时需要添加的组件。 | Components to add when a delivery is rolled as fragile.
+  description: "Components to add when a delivery is rolled as fragile."
   categories: [HideSpawnMenu]
   components:
   - type: DeliveryFragile
@@ -206,7 +206,7 @@
 
 - type: entity
   id: DeliveryModifierBomb
-  description: 当配送被当作炸弹滚动时要添加的组件。 | Components to add when a delivery is rolled as a bomb.
+  description: "Components to add when a delivery is rolled as a bomb."
   categories: [HideSpawnMenu]
   components:
   - type: DeliveryBomb

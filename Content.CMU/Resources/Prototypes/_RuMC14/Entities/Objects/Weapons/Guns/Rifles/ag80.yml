@@ -1,7 +1,7 @@
 - type: entity
   parent: AU14MagazineRifleAG80
   id: RuMCMagazineRifleAG80Tracer
-  name: "AG80弹匣（9.7x16mm曳光弹）"
+  name: "AG80 magazine (9.7x16mm Tracer)"
   components:
   - type: Tag
     tags:
@@ -31,7 +31,7 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RuMCCartridgeRifle97x16mmTracer
-  name: 9.7x16mm曳光弹
+  name: "9.7x16mm Tracer"
   components:
   - type: CartridgeAmmo
     proto: RuMCBullet97x16mmTracer
@@ -43,7 +43,7 @@
 - type: entity
   parent: BulletRifle97x16mm
   id: RuMCBullet97x16mmTracer
-  name: 子弹（9.7x16mm曳光弹）
+  name: "bullet (9.7x16mm Tracer)"
   categories: [ HideSpawnMenu ]
   components:
   - type: PointLight

@@ -2,8 +2,8 @@
 - type: entity
   parent: VendingMachine
   id: CMVendor
-  name: 自动售货机
-  description: 一台通用自动售货机。
+  name: "Vendomat"
+  description: "A generic vending machine."
   components:
   - type: Transform
     anchored: false
@@ -115,8 +115,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorCoffee
-  name: 热饮机
-  description: 一种供应热饮的自动售货机。
+  name: "Hot Drinks machine"
+  description: "A vending machine which dispenses hot drinks."
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -155,7 +155,7 @@
 - type: entity
   parent: CMVendorCoffee
   id: RMCVendorCoffeeSimple
-  name: 热咖啡机
+  name: "Hot Coffee Machine"
   suffix: Simple, Coco and Coffee only
   components:
   - type: VendingMachine
@@ -172,8 +172,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorSnack
-  name: 热食贩卖机
-  description: 一台装满即煮餐食的自动贩卖机，嗯——尝尝这营养丰富的美味吧！
+  name: "Hot Foods Machine"
+  description: "A vending machine full of ready to cook meals, mhmmmm taste the nutritional goodness!"
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -220,8 +220,8 @@
 - type: entity
   parent: CMVendorSnack
   id: RMCVendorSnackSPP
-  name: 剩余口粮售货机
-  description: 一台装满剩余口粮的自动售货机，被视为随时可取用UPP口粮的奢侈享受。
+  name: "Surplus Ration Vendor"
+  description: "A vending machine full of surplus rations, viewed as the luxury of ready-avaliable UPP rations."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/spp_snack.rsi
@@ -230,8 +230,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorCola
-  name: 索托软饮料
-  description: 由哈瓦那索托软饮料公司提供的软饮料供应商。
+  name: "Souto Softdrinks"
+  description: "A softdrink vendor provided by Souto Soda Company, Havana."
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -272,7 +272,7 @@
 - type: entity
   parent: CMVendorCola
   id: RMCVendorColaResearch
-  description: 由哈瓦那的 Bobda Soda 公司提供的一台软饮料售货机。这一台绑定到研究预算卡，无需刷卡。
+  description: "A softdrink vendor provided by Bobda Soda Company, Havana. This one is bound to the Research Budget card and doesn't require swiping"
   suffix: Research
   components:
   - type: VendingMachine
@@ -294,8 +294,8 @@
 - type: entity
   parent: CMVendorCola
   id: RMCVendorNutriCoDrink
-  name: NutriCo 自动饮料机
-  description: 一台 NutriCo 自动饮料机，能够用水、速溶调味果汁和咖啡因添加剂混合制作多种饮品供饮用。
+  name: "NutriCo AutoDrink"
+  description: "A NutriCo AutoDrink dispenser, capable of making a variety of drinks to consume from a mixture of water and instant flavoring juice and caffeine additives."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/NutriCo/drink.rsi
@@ -355,8 +355,8 @@
 - type: entity
   parent: CMVendorCola
   id: RMCVendorColaSPP
-  name: 玄石饮料
-  description: 一名来自SPP某个早已被遗忘分支的饮料商贩，出售掺有经三次稀释的5%调味剂的配给水。
+  name: "Xuanshi Drinks"
+  description: "A drinks vendors from a long forgotten branch of the SPP, selling rationed water mixed with thrice diluted 5% flavourments."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/spp_cola.rsi
@@ -364,7 +364,7 @@
 - type: entity
   parent: RMCVendorColaSPP
   id: RMCVendorNutriCoDrinkSPP
-  name: 饮料分配器
+  name: "drink dispenser"
   suffix: SPP
   components:
   - type: Sprite
@@ -375,8 +375,8 @@
 - type: entity
   parent: CMVendor
   id: RMCVendorSoda
-  name: 冷饮机
-  description: 一台装有冷饮的自动售货机。这一台似乎由 Tsumetai-Umi 生产，该公司是 Neterai Foods International 的子公司，而 Neterai Foods International 本身又是 Weyland-Yutani 的子公司。
+  name: "Cold Drinks machine"
+  description: "A vending machine that contains cold drinks. This one appears to be produced by Tsumetai-Umi, a subsidairy of Neterai Foods International, which itself is subsidiary of Weyland-Yutani."
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -407,8 +407,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorCigs
-  name: 香烟自动售货机
-  description: 如果你想得癌症，不妨也得有格调一点！
+  name: "Cigarette Machine"
+  description: "If you want to get cancer, might as well do it in style!"
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -465,8 +465,8 @@
 - type: entity
   parent: CMVendorCigs
   id: RMCVendorCigsElectro
-  name: Electro牌香烟自动售货机
-  description: 一台Electro牌香烟自动售货机。内含Lucky Sloths、Lady Fingers、当然还有Electro Golds，以及一些你几乎没听说过的小品牌。
+  name: "Electro Brand Cigarette Machine"
+  description: "An Electro brand cigarette vending machine. Comes with Lucky Sloths, Lady Fingers, Electro Golds of course, and a few smaller brands you've barely heard of."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/electro_cigs.rsi
@@ -492,8 +492,8 @@
 - type: entity
   parent: CMVendorCigs
   id: RMCVendorCigsWeYa
-  name: 韦兰德-尤塔尼牌香烟自动售货机
-  description: 一台韦兰德-尤塔尼牌香烟自动售货机，看起来像一包“韦-尤金”香烟。里面有“翡翠绿”，当然还有“韦-尤金”、“大角星王牌”，以及某种你几乎没听说过的“三阳帝国”牌。“高管精选”因运输问题仍然缺货……
+  name: "Weyland-Yutani Brand Cigarette Machine"
+  description: "A Weyland-Yutani Brand cigarette vending machine, looks like a We-Yu Gold pack. Comes with Emerald Greens, We-Yu Golds of course, Arcturian Aces, and some Three Suns Empire brand you've barely heard of. Executive Selects are still out of stock due to shipping issues..."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/weya_cigs.rsi
@@ -520,8 +520,8 @@
 - type: entity
   parent: CMVendorCigs
   id: RMCVendorCigsSPP
-  name: 指挥官香烟售卖机
-  description: 一台国营香烟售卖机。其单调的色彩是为了抑制购买欲而选择的，但它的存在本身就承认了这类机器从一开始就有存在的必要。
+  name: "Komandir Cigarettes Vendor"
+  description: "A state-owned cigarette vendor. Its drab colour was chosen to discourage purchases, but its existence is an admittance to the necessity for such machines to exist in the first place."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/spp_cigs.rsi
@@ -530,8 +530,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorSec
-  name: 安防科技
-  description: 一家安防设备供应商。
+  name: "SecTech"
+  description: "A security equipment vendor."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/sec.rsi
@@ -586,8 +586,8 @@
 - type: entity
   parent: CMVendor
   id: RMCVendorSecArmory
-  name: 防暴科技
-  description: 一家安防防暴装备供应商。
+  name: "Riot Tech"
+  description: "A security riot equipment vendor."
   suffix: Military Police
   components:
   - type: Sprite
@@ -620,8 +620,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorSEA
-  name: 海科
-  description: 一家旨在拯救生命的设备供应商
+  name: "SEATech"
+  description: "An equipment vendor designed to save lives"
   suffix: SEA
   components:
   - type: Sprite
@@ -653,8 +653,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorNutri
-  name: 纽崔麦克斯
-  description: 一家植物营养剂供应商。
+  name: "NutriMax"
+  description: "A plant nutrients vendor."
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -691,8 +691,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorSeeds
-  name: 巨型种子伺服机
-  description: 当你急需种子时！
+  name: "MegaSeed Servitor"
+  description: "When you need seeds fast!"
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -757,8 +757,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: CMVendorDinnerware
-  name: 餐具
-  description: 一家厨房和餐厅设备供应商。
+  name: "Dinnerware"
+  description: "A kitchen and restaurant equipment vendor."
   components:
   - type: VehicleSmashable
   - type: Sprite
@@ -875,8 +875,8 @@
 - type: entity
   parent: CMVendor
   id: CMVendorSodaSoviet
-  name: 博达
-  description: 一台老旧的甜水自动售货机，它怎么会出现在这里？
+  name: "BODA"
+  description: "An old sweet water vending machine, how did this end up here?"
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -898,8 +898,8 @@
 - type: entity
   parent: CMVendorDinnerware
   id: CMVendorIngredients
-  name: 厨房辅助储物申领系统
-  description: 一台供厨师使用的自动售货机。
+  name: "Galley Auxiliary Storage Requisition System"
+  description: "A vending machine meant to be use for cooks."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/snack.rsi

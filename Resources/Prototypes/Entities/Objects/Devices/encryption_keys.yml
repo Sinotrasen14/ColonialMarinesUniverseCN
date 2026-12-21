@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseItem
   id: EncryptionKey
-  name: 加密密钥 | encryption key
-  description: 用于头戴设备的小型密码芯片。 | A small cypher chip for headsets.
+  name: "encryption key"
+  description: "A small cypher chip for headsets."
   components:
   - type: EncryptionKey
   - type: Item
@@ -14,8 +14,8 @@
 - type: entity
   parent: EncryptionKey
   id: EncryptionKeyCommon
-  name: 通用加密密钥 | common encryption key
-  description: 任何人都可以使用的加密密钥。 | An encryption key used by anyone.
+  name: "common encryption key"
+  description: "An encryption key used by anyone."
   components:
   - type: EncryptionKey
     channels:
@@ -32,8 +32,8 @@
 - type: entity
   parent: [EncryptionKey, BaseCargoContraband]
   id: EncryptionKeyCargo
-  name: 货物加密密钥 | cargo encryption key
-  description: 供应链员工使用的加密密钥。 | An encryption key used by supply employees.
+  name: "cargo encryption key"
+  description: "An encryption key used by supply employees."
   components:
   - type: EncryptionKey
     channels:
@@ -50,8 +50,8 @@
 - type: entity
   parent: [EncryptionKey, BaseCentcommContraband]
   id: EncryptionKeyCentCom
-  name: 中央指挥部加密密钥 | central command encryption key
-  description: 船长上司使用的加密密钥。 | An encryption key used by captain's bosses.
+  name: "central command encryption key"
+  description: "An encryption key used by captain's bosses."
   components:
   - type: EncryptionKey
     channels:
@@ -65,8 +65,8 @@
 - type: entity
   parent: [EncryptionKey, BaseCentcommCommandContraband]
   id: EncryptionKeyStationMaster
-  name: 空间站站长加密密钥 | station master encryption key
-  description: 空间站站长使用的加密密钥。 | An encryption key used by station's bosses.
+  name: "station master encryption key"
+  description: "An encryption key used by station's bosses."
   components:
   - type: EncryptionKey
     channels:
@@ -87,8 +87,8 @@
 - type: entity
   parent: [EncryptionKey, BaseCommandContraband]
   id: EncryptionKeyCommand
-  name: 指挥加密密钥 | command encryption key
-  description: 船员上司使用的加密密钥。 | An encryption key used by crew's bosses.
+  name: "command encryption key"
+  description: "An encryption key used by crew's bosses."
   components:
   - type: EncryptionKey
     channels:
@@ -105,8 +105,8 @@
 - type: entity
   parent: [EncryptionKey, BaseEngineeringContraband]
   id: EncryptionKeyEngineering
-  name: 工程加密密钥 | engineering encryption key
-  description: 工程师使用的加密密钥。 | An encryption key used by the engineers.
+  name: "engineering encryption key"
+  description: "An encryption key used by the engineers."
   components:
   - type: EncryptionKey
     channels:
@@ -123,8 +123,8 @@
 - type: entity
   parent: [EncryptionKey, BaseMedicalContraband]
   id: EncryptionKeyMedical
-  name: 医疗加密密钥 | medical encryption key
-  description: 拯救生命之人所使用的加密密钥。 | An encryption key used by those who save lives.
+  name: "medical encryption key"
+  description: "An encryption key used by those who save lives."
   components:
   - type: EncryptionKey
     channels:
@@ -141,8 +141,8 @@
 - type: entity
   parent: [EncryptionKey, BaseMedicalScienceContraband]
   id: EncryptionKeyMedicalScience
-  name: 医学加密密钥 | med-sci encryption key
-  description: 一个尚未决定立场的人所使用的加密密钥。 | An encryption key used by someone who hasn't decided which side to take.
+  name: "med-sci encryption key"
+  description: "An encryption key used by someone who hasn't decided which side to take."
   components:
   - type: EncryptionKey
     channels:
@@ -157,8 +157,8 @@
 - type: entity
   parent: [EncryptionKey, BaseScienceContraband]
   id: EncryptionKeyScience
-  name: 科学加密密钥 | science encryption key
-  description: 科学家使用的一种加密密钥。也许它能防等离子体？ | An encryption key used by scientists. Maybe it is plasmaproof?
+  name: "science encryption key"
+  description: "An encryption key used by scientists. Maybe it is plasmaproof?"
   components:
   - type: EncryptionKey
     channels:
@@ -175,8 +175,8 @@
 - type: entity
   parent: [EncryptionKey, BaseScienceContraband]
   id: EncryptionKeyRobo
-  name: 机器人技术加密密钥 | robotech encryption key
-  description: 机器人技术工程师使用的加密密钥。上面可能有一个LAH-6000？ | An encryption key used by robototech engineers. Maybe it has a LAH-6000 on it?
+  name: "robotech encryption key"
+  description: "An encryption key used by robototech engineers. Maybe it has a LAH-6000 on it?"
   components:
   - type: EncryptionKey
     channels:
@@ -190,8 +190,8 @@
 - type: entity
   parent: [EncryptionKey, BaseSecurityLawyerContraband]
   id: EncryptionKeySecurity
-  name: 安全加密密钥 | security encryption key
-  description: 安全功能使用的加密密钥。 | An encryption key used by security.
+  name: "security encryption key"
+  description: "An encryption key used by security."
   components:
   - type: EncryptionKey
     channels:
@@ -208,8 +208,8 @@
 - type: entity
   parent: [EncryptionKey, BaseCivilianContraband]
   id: EncryptionKeyService
-  name: 服务加密密钥 | service encryption key
-  description: 服务人员使用的加密密钥，负责保持站点满员、愉快和整洁。 | An encryption key used by the service staff, tasked with keeping the station full, happy and clean.
+  name: "service encryption key"
+  description: "An encryption key used by the service staff, tasked with keeping the station full, happy and clean."
   components:
   - type: EncryptionKey
     channels:
@@ -226,8 +226,8 @@
 - type: entity
   parent: [EncryptionKey, BaseSyndicateContraband]
   id: EncryptionKeySyndie
-  name: 血红色加密密钥 | blood-red encryption key
-  description: 一个加密密钥，由……等等……这块芯片的主人是谁？ | An encryption key used by... wait... Who is the owner of this chip?
+  name: "blood-red encryption key"
+  description: "An encryption key used by... wait... Who is the owner of this chip?"
   components:
   - type: EncryptionKey
     channels:
@@ -243,8 +243,8 @@
 - type: entity
   parent: [EncryptionKey, BaseSiliconScienceContraband]
   id: EncryptionKeyBinary
-  name: 二进制翻译器密钥 | binary translator key
-  description: 二进制信号翻译密钥，用于翻译硅基生物使用的二进制信号。 | An encryption key that translates binary signals used by silicons.
+  name: "binary translator key"
+  description: "An encryption key that translates binary signals used by silicons."
   components:
   - type: EncryptionKey
     channels:
@@ -258,8 +258,8 @@
 - type: entity
   parent: [EncryptionKey, BaseSyndicateContraband]
   id: EncryptionKeyBinarySyndicate
-  name: 二进制翻译器密钥 | binary translator key
-  description: 一个辛迪加加密密钥，用于翻译硅基生物使用的二进制信号。 | A syndicate encryption key that translates binary signals used by silicons.
+  name: "binary translator key"
+  description: "A syndicate encryption key that translates binary signals used by silicons."
   components:
   - type: EncryptionKey
     channels:
@@ -275,8 +275,8 @@
 - type: entity
   parent: EncryptionKey
   id: EncryptionKeyFreelance
-  name: 自由职业者加密密钥 | freelancer encryption key
-  description: 自由职业者使用的加密密钥，他们可能有也可能没有隶属关系。它看起来已经磨损了。 | An encryption key used by freelancers, who may or may not have an affiliation. It looks like it's worn out.
+  name: "freelancer encryption key"
+  description: "An encryption key used by freelancers, who may or may not have an affiliation. It looks like it's worn out."
   components:
   - type: EncryptionKey
     channels:

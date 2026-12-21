@@ -1,0 +1,1 @@
+ent-ClothingBeltHolsterFilled = { "shoulder holster" }

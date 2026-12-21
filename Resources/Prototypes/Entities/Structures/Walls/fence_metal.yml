@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthBarrier]
   id: BaseFenceMetal
-  name: 铁丝网围栏 | chain link fence
-  description: 一块金属围栏，用来隔离很可能非常重要的东西。 | A metal piece of fencing cordoning off something likely very important.
+  name: "chain link fence"
+  description: "A metal piece of fencing cordoning off something likely very important."
   abstract: true
   components:
   - type: MeleeSound
@@ -70,8 +70,8 @@
 - type: entity
   parent: BaseFenceMetal
   id: FenceMetalBroken
-  name: 破损的链环围栏 | broken chain link fence
-  description: 有人对一个无生命的物体大发雷霆。 | Someone got real mad at an inanimate object.
+  name: "broken chain link fence"
+  description: "Someone got real mad at an inanimate object."
   components:
   - type: Sprite
     layers:
@@ -225,8 +225,8 @@
 - type: entity
   parent: BaseFenceMetal
   id: FenceMetalGate
-  name: 铁丝网门 | chain link fence gate
-  description: 你可以用门，而不是翻越过去——如果你是胆小鬼的话。 | You could use the door instead of vaulting over--if you're a COWARD, that is.
+  name: "chain link fence gate"
+  description: "You could use the door instead of vaulting over--if you're a COWARD, that is."
   components:
   - type: Sprite
     layers:

@@ -1,7 +1,7 @@
 - type: entity
   id: ActionBlackfootEngineToggle
-  name: 开关黑足引擎
-  description: 启动或停止黑足引擎。
+  name: "Toggle Blackfoot Engines"
+  description: "Start or stop the Blackfoot engines."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootEngineToggleActionEvent
@@ -15,8 +15,8 @@
 
 - type: entity
   id: ActionBlackfootTakeoff
-  name: 黑足垂直起飞
-  description: 开始垂直起降起飞序列。
+  name: "Blackfoot Takeoff"
+  description: "Begin the VTOL takeoff sequence."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootTakeoffActionEvent
@@ -30,8 +30,8 @@
 
 - type: entity
   id: ActionBlackfootLand
-  name: 黑足垂直着陆
-  description: 开始垂直起降着陆序列。
+  name: "Blackfoot Landing"
+  description: "Begin the VTOL landing sequence."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootLandActionEvent
@@ -45,8 +45,8 @@
 
 - type: entity
   id: ActionBlackfootFlightModeToggle
-  name: 切换黑足飞行模式
-  description: 在垂直起降悬停与前飞之间切换。
+  name: "Toggle Blackfoot Flight Mode"
+  description: "Switch between VTOL hover and forward flight."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootFlightModeToggleActionEvent
@@ -60,8 +60,8 @@
 
 - type: entity
   id: ActionBlackfootRearDoorToggle
-  name: 切换黑足后门
-  description: 打开或关闭黑足直升机的后门。
+  name: "Toggle Blackfoot Rear Door"
+  description: "Open or close the Blackfoot rear door."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootRearDoorToggleActionEvent
@@ -75,8 +75,8 @@
 
 - type: entity
   id: ActionBlackfootStowToggle
-  name: 收起黑足
-  description: 在地面时折叠或展开Blackfoot。
+  name: "Stow Blackfoot"
+  description: "Fold or deploy the Blackfoot while grounded."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootStowToggleActionEvent
@@ -90,8 +90,8 @@
 
 - type: entity
   id: ActionBlackfootAscendZLevel
-  name: 黑足向上爬升
-  description: 将黑足提升一个Z层级。
+  name: "Blackfoot Ascend"
+  description: "Climb the Blackfoot up one Z-level."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootAscendZLevelActionEvent
@@ -106,8 +106,8 @@
 
 - type: entity
   id: ActionBlackfootDescendZLevel
-  name: 黑足下降高度
-  description: 将黑足下降一个Z轴高度。
+  name: "Blackfoot Descend"
+  description: "Descend the Blackfoot down one Z-level."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootDescendZLevelActionEvent
@@ -122,8 +122,8 @@
 
 - type: entity
   id: ActionBlackfootDoorGunZModeToggle
-  name: 切换M866 Z-Fire
-  description: 将M866在当前的Z轴高度射击和向下一层高度射击之间切换。
+  name: "Toggle M866 Z-Fire"
+  description: "Switch the M866 between current Z-level fire and one-level-down fire."
   components:
   - type: InstantAction
     event: !type:Content.Shared.CMU14.Blackfoot.BlackfootDoorGunZModeToggleActionEvent

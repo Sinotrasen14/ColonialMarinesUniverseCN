@@ -1,8 +1,8 @@
 - type: entity
   parent: hydroponicsSoil
-  name: 水培托盘
+  name: "hydroponics tray"
   id: CMHydroponicsTray
-  description: 用于种植植物。
+  description: "Used for growing plants."
   components:
   - type: VehicleSmashable
     minDestroyWeightClass: Light

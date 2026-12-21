@@ -3,7 +3,7 @@
 - type: entity
   id: AU14CrateL165A1
   parent: RMCCrateWeapons
-  name: L165A1 手炮箱（x2）
+  name: "L165A1 Hand Cannon Crate (x2)"
   components:
   - type: StorageFill
     contents:
@@ -15,7 +15,7 @@
 - type: entity
   id: AU14CrateFlamerSpec
   parent: RMCCrateWeapons
-  name: M240-T 焚化器箱（1x M240-T 焚化器，1x Broiler-T，1x 燃料罐袋，1x 大型焚化器罐，1x 大型定制焚化器罐）
+  name: "M240-T Incinerator Crate (1x M240-T Incinerator, 1x Broiler-T, 1x Fuel Tank Pouch, 1x Large Incinerator Tank, 1x Large Custom Incinerator Tanks)"
   components:
   - type: StorageFill
     contents:
@@ -68,8 +68,8 @@
 - type: entity
   id: CMUCrateP90
   parent: RMCCrateWeapons
-  name: FN P90 步枪箱
-  description: 一个装有 FN P90 个人防卫武器和两个全金属被甲弹匣的箱子。
+  name: "FN P90 rifle crate"
+  description: "A crate containing one FN P90 personal defense weapon and two FMJ magazines."
   components:
   - type: StorageFill
     contents:
@@ -81,8 +81,8 @@
 - type: entity
   id: CMUCrateP90Mags
   parent: RMCCrateWeapons
-  name: FN P90 弹匣箱
-  description: 一个装有三个装满全金属被甲弹的 FN P90 个人防卫武器弹匣的箱子。
+  name: "FN P90 magazine crate"
+  description: "A crate containing three FN P90 personal defense weapon magazines filled with FMJ ammunition."
   components:
   - type: StorageFill
     contents:
@@ -92,8 +92,8 @@
 - type: entity
   id: CMUCrateP90APMags
   parent: RMCCrateWeapons
-  name: FN P90 穿甲弹匣箱
-  description: 一个装有三个装满穿甲弹的 FN P90 个人防卫武器弹匣的箱子。
+  name: "FN P90 AP magazine crate"
+  description: "A crate containing three FN P90 personal defense weapon magazines filled with AP ammunition."
   components:
   - type: StorageFill
     contents:
@@ -103,8 +103,8 @@
 - type: entity
   id: CMUCrateWYSentry
   parent: RMCCrateWeapons
-  name: 512-M 迷你哨戒炮箱
-  description: 一个装有 512-M 迷你哨戒炮、一个弹药鼓和一台哨戒炮笔记本电脑的箱子。
+  name: "512-M mini sentry crate"
+  description: "A crate containing a 512-M mini sentry, a single ammunition drum, and a sentry laptop."
   components:
   - type: StorageFill
     contents:
@@ -118,7 +118,7 @@
 - type: entity
   id: CMUCrateFlamerColony
   parent: RMCCrateWeapons
-  name: LC9 焚化器箱（1x LC9，2x LC9 燃料罐）
+  name: "LC9 Incinerator Crate (1x LC9, 2x LC9 Fuel Tank)"
   components:
   - type: StorageFill
     contents:
@@ -130,8 +130,8 @@
 - type: entity
   id: CMUCrateWYSentryAmmo
   parent: RMCCrateWeapons
-  name: M30 弹药鼓箱
-  description: 一个装有单个 M30 弹药鼓的箱子。
+  name: "M30 ammo drum crate"
+  description: "A crate containing a single M30 ammunition drum."
   components:
   - type: StorageFill
     contents:

@@ -6,8 +6,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CLFObjectiveWeaponsVendor
-  name: INSFOR 征用架
-  description: 仅可使用 INSFOR 行动资金获取的高价值武器储备。
+  name: "CLF Requisitions Rack"
+  description: "A high-value weapons cache accessible only with CLF operational funds."
   suffix: INSFOR, Objective Points
   components:
   - type: CMUVendGunsOnSafety
@@ -476,8 +476,8 @@
 - type: entity
   parent: RMCBaseEquipmentCase
   id: AU14CLFCellKit
-  name: 重型 INSFOR 小组套件
-  description: 用于建立 INSFOR 小组藏身点的厚重低调野战箱。
+  name: "heavy CLF cell kit"
+  description: "A heavy, low-profile field case used to establish a CLF cell hideout."
   components:
   - type: Sprite
     layers:
@@ -522,7 +522,7 @@
       offset: 1.5, -2
 
 - type: entity
-  name: 通用安全屋标记
+  name: "Generic Safhouse Marker"
   parent: MarkerBase
   id: safehousemarker
   components:
@@ -533,8 +533,8 @@
 - type: entity
   parent: RMCCrateBase
   id: AU14CrateCLFinitalTools
-  name: INSFOR 工具储藏箱
-  description: 为新建立的 INSFOR 小组准备的武器、实用工具和维修工具野战储藏箱。
+  name: "CLF tool cache"
+  description: "A field cache of weapons, utilities, and repair tools for a newly established CLF cell."
   components:
   - type: Sprite
     state: crate
@@ -570,8 +570,8 @@
 - type: entity
   parent: RMCCrateBase
   id: AU14CrateCLFRecruitmentKit
-  name: INSFOR 招募储藏箱
-  description: 用于吸纳新 INSFOR 成员并分发秘密小组通讯设备的紧凑型储藏箱。
+  name: "CLF recruitment cache"
+  description: "A compact cache for inducting new CLF members and handing out covert cell comms."
   components:
   - type: Sprite
     state: crate
@@ -591,9 +591,8 @@
 - type: entity
   parent: CMPaper
   id: AU14CLFStandingOrdersPad
-  name: 小组常备命令
-  description: >-
-    廉价的殖民地便笺纸。写下小组的宗旨，传递消息，然后把它处理掉。没人能从一具尸体上搜出人人都已知道的东西。
+  name: "cell standing orders"
+  description: "Cheap colony notepaper. Write down what the cell is for, pass the word, then get rid of it. Nobody can search a body for something everyone already knows."
   suffix: CLF
   components:
   - type: Paper
@@ -613,10 +612,10 @@
   - type: CLFFaxReceiver
 
 - type: entity
-  name: 纹身枪
+  name: "Tattoo Gun"
   parent: BaseStorageItem
   id: AU14TattooGun
-  description: 用于将人引入INSFOR。
+  description: "Used to induct people into the CLF."
   components:
   - type: TattooGun
   - type: Sprite
@@ -646,8 +645,8 @@
 - type: entity
   parent: BaseItem
   id: AU14TattooInkCartridge
-  name: 纹身墨水盒
-  description: 一小盒深色墨水，用于纹身枪。
+  name: "tattoo ink cartridge"
+  description: "A small cartridge of dark ink for use with a tattoo gun."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Misc/TattooGun/tattoogunmag.rsi
@@ -668,8 +667,8 @@
 - type: entity
   parent: CMJumpsuitColonist
   id: AU14CMJumpsuitColonistCLF
-  name: 殖民者制服
-  description: 一件时尚的灰绿色连体服——殖民者的标准配发服装。这件衣领上夹着一个小型耳机。
+  name: "colonist uniform"
+  description: "A stylish gray-green jumpsuit - standard issue for colonists. This one has a small earpiece clipped to the collar."
   suffix: CLF
   components:
   - type: UniformAccessoryHolder
@@ -690,8 +689,8 @@
 - type: entity
   parent: RMCJumpsuitCivilian
   id: AU14RMCJumpsuitCivilianCLF
-  name: 灰色工作服
-  description: 一件时尚的灰色连体服，广泛配发给边境的UN合同工。这件衣领上夹着一个小型耳机。
+  name: "gray utility uniform"
+  description: "A stylish gray jumpsuit, popularly issued to UN contract workers on the frontier. This one has a small earpiece clipped to the collar."
   suffix: CLF
   components:
   - type: UniformAccessoryHolder

@@ -1,7 +1,7 @@
 - type: entity
   parent: MaterialBase
   id: MaterialCardboard
-  name: 纸板 | cardboard
+  name: "cardboard"
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -57,7 +57,7 @@
 - type: entity
   parent: [MaterialBase, FoodBase]
   id: MaterialCloth
-  name: 布 | cloth
+  name: "cloth"
   suffix: Full
   components:
   - type: Healing
@@ -141,7 +141,7 @@
 - type: entity
   parent: [MaterialBase, FoodBase]
   id: MaterialDurathread
-  name: 耐久线 | durathread
+  name: "durathread"
   suffix: Full
   components:
   - type: Stack
@@ -196,7 +196,7 @@
 - type: entity
   parent: MaterialBase
   id: MaterialWoodPlank
-  name: 木 | wood
+  name: "wood"
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -254,7 +254,7 @@
 - type: entity
   parent: MaterialBase
   id: MaterialBiomass
-  name: 生物质 | biomass
+  name: "biomass"
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -283,7 +283,7 @@
 - type: entity
   parent: MaterialBase
   id: MaterialHideBear
-  name: 熊皮 | bear hide
+  name: "bear hide"
   components:
   - type: Sprite
     sprite: Objects/Materials/materials.rsi
@@ -310,8 +310,8 @@
 - type: entity
   parent: MaterialBase
   id: MaterialHideCorgi
-  name: 柯基皮 | corgi hide
-  description: 奢华毛皮，只用于最高端的时尚。有传言说，当柯基被送到“快乐农场”时，就能找到它。 | Luxury pelt used in only the most elite fashion. Rumors say this is found when a corgi is sent to the nice farm.
+  name: "corgi hide"
+  description: "Luxury pelt used in only the most elite fashion. Rumors say this is found when a corgi is sent to the nice farm."
   components:
   - type: Sprite
     sprite: Objects/Materials/materials.rsi
@@ -330,7 +330,7 @@
 - type: entity
   parent: MaterialBase
   id: MaterialDiamond
-  name: 精炼钻石 | refined diamond
+  name: "refined diamond"
   suffix: Full
   components:
   - type: Stack
@@ -372,7 +372,7 @@
 - type: entity
   parent: [SolutionCompositeSmallStackable, MaterialBase, FoodBase]
   id: MaterialCotton
-  name: 棉 | cotton
+  name: "cotton"
   suffix: Full
   components:
   - type: Stack
@@ -423,7 +423,7 @@
 - type: entity
   parent: [SolutionCompositeSmallStackable, MaterialBase, FoodBase]
   id: MaterialPyrotton
-  name: 皮罗顿 | pyrotton
+  name: "pyrotton"
   suffix: Full
   components:
   - type: Stack
@@ -468,7 +468,7 @@
 - type: entity
   parent: [MaterialBase, FoodBase]
   id: MaterialBananium
-  name: 香蕉素 | bananium
+  name: "bananium"
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -529,8 +529,8 @@
 - type: entity
   parent: [SolutionCompositeNormalStackable, MaterialBase, FoodBase]
   id: MaterialWebSilk
-  name: 丝绸 | silk
-  description: 一种网状材料。 | A webby material.
+  name: "silk"
+  description: "A webby material."
   suffix: Full
   components:
   - type: Material
@@ -583,8 +583,8 @@
 - type: entity
   parent: MaterialBase
   id: MaterialToothSpaceCarp
-  name: 太空鲤鱼牙 | space carp tooth
-  description: 虽然很小，但非常讨厌。你最喜欢它们的时候，就是它们没有扎进你身体的时候。 | Pretty small but plenty nasty. You like them best when they're not sinking into you.
+  name: "space carp tooth"
+  description: "Pretty small but plenty nasty. You like them best when they're not sinking into you."
   suffix: Full
   components:
   - type: Sprite
@@ -621,8 +621,8 @@
 - type: entity
   parent: [MaterialBase, BaseKnife]
   id: MaterialToothSharkminnow
-  name: 鲨鱼牙 | sharkminnow tooth
-  description: 看起来很锋利。锋利到能把别人的眼睛戳出来。我操，它真大。 | Looks sharp. Sharp enough to poke someone's eye out. Holy fuck it's big.
+  name: "sharkminnow tooth"
+  description: "Looks sharp. Sharp enough to poke someone's eye out. Holy fuck it's big."
   suffix: Full
   components:
   - type: MeleeWeapon
@@ -664,7 +664,7 @@
 - type: entity
   parent: [MaterialBase, FoodBase]
   id: MaterialBones
-  name: 骨骼 | bones
+  name: "bones"
   suffix: Full
   components:
   - type: Stack
@@ -703,8 +703,8 @@
 - type: entity
   parent: MaterialBase
   id: MaterialGunpowder
-  name: 火药 | gunpowder
-  description: 一种爆炸性化合物。 | An explosive compound.
+  name: "gunpowder"
+  description: "An explosive compound."
   components:
   - type: Stack
     stackType: Gunpowder
@@ -722,8 +722,8 @@
 - type: entity
   parent: MaterialBase
   id: MaterialGoliathHide
-  name: 歌利亚皮甲板 | goliath hide plates
-  description: 歌利亚坚硬外皮的碎片，或许能让你的防护服更耐当地动物的攻击。 | Pieces of a goliath's rocky hide, these might be able to make your suit a bit more durable to attack from the local fauna.
+  name: "goliath hide plates"
+  description: "Pieces of a goliath's rocky hide, these might be able to make your suit a bit more durable to attack from the local fauna."
   suffix: Full
   components:
   - type: Sprite

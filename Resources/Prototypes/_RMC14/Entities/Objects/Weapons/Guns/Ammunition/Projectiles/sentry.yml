@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCBaseBullet
   id: CMBulletSentry10x50mm
-  name: 子弹（10x50mm）
+  name: "bullet (10x50mm)"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -26,7 +26,7 @@
 - type: entity
   parent: RMCBaseBullet
   id: RMCBulletSentry
-  name: 子弹（10x28mm）
+  name: "bullet (10x28mm)"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -49,8 +49,8 @@
 - type: entity
   parent: RMCBaseBullet
   id: RMCBaseBulletSentryFireProjectile
-  name: 火焰球
-  description: 咦？你不应该能看到这个……
+  name: "flaming ball"
+  description: "Huh? You shouldn't be able to see this..."
   categories: [HideSpawnMenu]
   components:
   - type: IgniteOnProjectileHit
@@ -102,8 +102,8 @@
 - type: entity
   parent: RMCBaseBulletSentryFireProjectile
   id: RMCBulletSentryFireProjectileBlue
-  name: 蓝色火球
-  description: 咦？你不应该能看到这个……
+  name: "flaming ball blue"
+  description: "Huh? You shouldn't be able to see this..."
   categories: [HideSpawnMenu]
   components:
   - type: IgniteOnProjectileHit
@@ -118,8 +118,8 @@
 - type: entity
   parent: RMCBaseBulletSentryFireProjectile
   id: RMCBulletSentryFireProjectileSmoke
-  name: 火球烟雾
-  description: 咦？你不应该能看到这个……
+  name: "flaming ball smoke"
+  description: "Huh? You shouldn't be able to see this..."
   categories: [HideSpawnMenu]
   components:
   - type: Projectile

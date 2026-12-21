@@ -1,0 +1,1 @@
+ent-BoxCardboard = { "cardboard box" }

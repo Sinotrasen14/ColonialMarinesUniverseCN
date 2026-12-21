@@ -2,8 +2,8 @@
   abstract: true
   parent: StructureHealthMachineFlimsy
   id: SurveillanceCameraBase
-  name: 摄像头 | camera
-  description: 一个监控摄像头。它在看着你。算是吧。 | A surveillance camera. It's watching you. Kinda.
+  name: "camera"
+  description: "A surveillance camera. It's watching you. Kinda."
   placement:
     mode: SnapgridCenter
     snap:
@@ -95,7 +95,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraConstructed
-  name: 相机 | camera
+  name: "camera"
   suffix: Constructed
   components:
   - type: CameraNetworkMember
@@ -116,7 +116,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraEngineering
-  name: 相机 | camera
+  name: "camera"
   suffix: Engineering
   components:
   - type: CameraNetworkMember
@@ -129,7 +129,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraSecurity
-  name: 相机 | camera
+  name: "camera"
   suffix: Security
   components:
   - type: CameraNetworkMember
@@ -142,7 +142,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraScience
-  name: 相机 | camera
+  name: "camera"
   suffix: Science
   components:
   - type: CameraNetworkMember
@@ -155,7 +155,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraSupply
-  name: 相机 | camera
+  name: "camera"
   suffix: Supply
   components:
   - type: CameraNetworkMember
@@ -168,7 +168,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraCommand
-  name: 相机 | camera
+  name: "camera"
   suffix: Command
   components:
   - type: CameraNetworkMember
@@ -181,7 +181,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraService
-  name: 相机 | camera
+  name: "camera"
   suffix: Service
   components:
   - type: CameraNetworkMember
@@ -194,7 +194,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraMedical
-  name: 相机 | camera
+  name: "camera"
   suffix: Medical
   components:
   - type: CameraNetworkMember
@@ -207,7 +207,7 @@
 - type: entity
   parent: SurveillanceCameraBase
   id: SurveillanceCameraGeneral
-  name: 相机 | camera
+  name: "camera"
   suffix: General
   components:
   - type: CameraNetworkMember
@@ -220,8 +220,8 @@
 - type: entity
   parent: StructureHealthMachineFlimsy
   id: SurveillanceCameraAssembly
-  name: 摄像头 | camera
-  description: 一个监控摄像头。似乎短期内不会监视任何人。大概吧。 | A surveillance camera. Doesn't seem to be watching anybody any time soon. Probably.
+  name: "camera"
+  description: "A surveillance camera. Doesn't seem to be watching anybody any time soon. Probably."
   placement:
     mode: SnapgridCenter
     snap:

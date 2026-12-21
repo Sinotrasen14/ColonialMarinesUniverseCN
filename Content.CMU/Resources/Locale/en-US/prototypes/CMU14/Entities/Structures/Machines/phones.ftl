@@ -1,0 +1,2 @@
+ent-RMCEmergencyPhone = { "emergency phone" }
+    .desc = { "It is a wall mounted telephone. The fine text reads: To log your details with the mainframe please insert your keycard into the slot below. Unfortunately the slot is jammed. You can still use the phone, however." }

@@ -1,0 +1,1 @@
+ent-CMUCamoUSCMFatiguesEngineer = { "USCM fatigues" }

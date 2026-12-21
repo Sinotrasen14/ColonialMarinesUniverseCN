@@ -1,8 +1,8 @@
 - type: entity
   parent: [RMCBaseSlideMagazineVisuals, CMWeaponPistolBase]
   id: CMWeaponPistolM1984
-  name: M4A3制式手枪
-  description: M4A3制式手枪，曾是海军陆战队的标准配发副武器，但最近已被Mod 88战斗手枪取代。发射9毫米手枪弹。
+  name: "M4A3 service pistol"
+  description: "An M4A3 Service Pistol, once the standard issue sidearm of the Marines but has recently been replaced with the Mod 88 combat pistol. Fires 9mm pistol rounds."
   components:
   - type: Tag
     tags:
@@ -84,7 +84,7 @@
 - type: entity
   parent: CMBaseMagazinePistol
   id: CMMagazinePistolM1984
-  name: M4A3 弹匣（9毫米）
+  name: "M4A3 magazine (9mm)"
   components:
   - type: Tag
     tags:
@@ -115,7 +115,7 @@
 - type: entity
   parent: CMBulletBase
   id: CMBulletPistol9mm
-  name: 子弹（9毫米）
+  name: "bullet (9mm)"
   components:
   - type: Projectile
     damage:
@@ -126,7 +126,7 @@
 
 - type: entity
   id: CMCartridgePistol9mm
-  name: 弹药（9毫米）
+  name: "cartridge (9mm)"
   parent: CMCartridgePistolBase
   components:
   - type: Tag
@@ -140,8 +140,8 @@
 - type: entity
   parent: CMMagazinePistolM1984
   id: RMCMagazinePistolM1984AP
-  name: M4A3 穿甲弹匣（9毫米）
-  description: 一把手枪弹匣。这个弹匣装有穿甲子弹，对重装甲目标具有显著更高的停止作用，对无装甲或轻装甲目标则显著更低。
+  name: "M4A3 AP magazine (9mm)"
+  description: "A pistol magazine. This one contains armor-piercing bullets, which have noticeably higher stopping power on well-armored targets, and noticeably less on unarmored or lightly-armored targets."
   components:
   - type: Tag
     tags:
@@ -173,8 +173,8 @@
 - type: entity
   parent: CMMagazinePistolM1984
   id: RMCMagazinePistolM1984HP
-  name: M4A3空尖弹弹匣（9毫米）
-  description: M4A3用的9毫米空尖弹手枪弹匣。这些空尖弹对无护甲目标的停止作用明显更高，对有护甲目标则明显更低。
+  name: "M4A3 hollowpoint magazine (9mm)"
+  description: "A hollow-point 9mm pistol magazine for the M4A3. These hollow-point bullets have noticeably higher stopping power on unarmored targets, and noticeably less on armored targets."
   components:
   - type: BallisticAmmoProvider
     whitelist:
@@ -194,7 +194,7 @@
 - type: entity
   parent: CMCartridgePistol9mm
   id: RMCCartridgePistol9mmHP
-  name: 子弹（9毫米空尖弹）
+  name: "cartridge (9mm HP)"
   components:
   - type: Tag
     tags:
@@ -206,7 +206,7 @@
 - type: entity
   parent: CMBulletBase
   id: RMCBulletPistol9mmHP
-  name: 子弹（9毫米空尖弹）
+  name: "bullet (9mm HP)"
   components:
   - type: Projectile
     damage:

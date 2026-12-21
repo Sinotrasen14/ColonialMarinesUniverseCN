@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: VehicleAPCSupplyVendor
-  name: ColMarTech自动补给售货机
-  description: 为APC乘员提供的自动补给架。
+  name: "ColMarTech automated supply vendor"
+  description: "An automated supply rack for APC crews."
   components:
   - type: ApcPowerReceiver
     powerLoad: 0

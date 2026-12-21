@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateGearPackFlareRMC
-  name: 照明弹包箱（x20）
+  name: "flare packs crate (x20)"
   suffix: RM
   components:
   - type: StorageFill
@@ -12,8 +12,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateGasMaskFilter
-  name: 防毒面具滤毒罐箱
-  description: 一个装有7个标准防毒面具滤毒罐的箱子
+  name: "gas mask filter crate"
+  description: "A crate that contains 7 standard gas mask filters"
   components:
   - type: StorageFill
     contents:
@@ -23,8 +23,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateGasMaskFilterHAZOPS
-  name: CBRN防毒面具滤毒罐箱
-  description: 一个装有7个CBRN级防毒面具滤毒罐的箱子
+  name: "CBRN gas mask filter crate"
+  description: "A crate that contains 7 CBRN rated gas mask filters"
   components:
   - type: StorageFill
     contents:
@@ -34,8 +34,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateGasMaskFilterUPP
-  name: ShMB/4防毒面具滤毒罐箱
-  description: 一个装有7个ShMB/4防毒面具滤毒罐的箱子
+  name: "ShMB/4 gas mask filter crate"
+  description: "A crate that contains 7 ShMB/4 gas mask filters"
   components:
   - type: StorageFill
     contents:
@@ -45,8 +45,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateGasMaskFilterWY
-  name: X-16防毒面具滤毒罐箱
-  description: 一个装有7个Weyland-Yutani品牌X-16防毒面具滤毒罐的箱子
+  name: "X-16 gas mask filter crate"
+  description: "A crate that contains 7 Weyland-Yutani brand X-16 gas mask filters"
   components:
   - type: StorageFill
     contents:
@@ -56,8 +56,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitGeneral
-  name: 标准生物防护服箱
-  description: 一个装有标准生物防护服和一副乳胶手套的箱子。
+  name: "standard biosuit crate"
+  description: "A crate that contains a standard biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -71,8 +71,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitMedical
-  name: 医疗生物防护服箱
-  description: 一个装有医疗生物防护服和一副乳胶手套的箱子。
+  name: "medical biosuit crate"
+  description: "A crate that contains a medical biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -86,8 +86,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitScientist
-  name: 科研生物防护服箱
-  description: 一个装有科研生物防护服和一副乳胶手套的箱子。
+  name: "science biosuit crate"
+  description: "A crate that contains a science biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -101,8 +101,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitSecurity
-  name: 安保生物防护服箱
-  description: 一个装有安保生物防护服和一副乳胶手套的箱子。
+  name: "security biosuit crate"
+  description: "A crate that contains a security biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -118,8 +118,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitVirology
-  name: 病毒学生物防护服箱
-  description: 一个装有病毒学生物防护服和一副乳胶手套的箱子。
+  name: "virology biosuit crate"
+  description: "A crate that contains a virology biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -133,8 +133,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitWYTSS
-  name: WY-TSS MK I 生物防护服箱
-  description: 一个装有 Weyland-Yutani TSS MK I 生物防护服和一副乳胶手套的箱子。
+  name: "WY-TSS MK I biosuit crate"
+  description: "A crate that contains a Weyland-Yutani TSS MK I biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -148,8 +148,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitWYTSSArmor
-  name: 装甲版 WY-TSS MK I 生物防护服箱
-  description: 一个装有配备装甲背心的 Weyland-Yutani TSS MK I 生物防护服和一副乳胶手套的箱子。
+  name: "armored WY-TSS MK I biosuit crate"
+  description: "A crate that contains a Weyland-Yutani TSS MK I biosuit fitted with an armored vest, and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -196,8 +196,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateRadsuit
-  name: 辐射防护服箱
-  description: 一个装有“蝾螈”RS-2辐射防护服及其RH-2头罩的箱子。具备防火和防辐射等级，但仅在佩戴头罩时有效。
+  name: "radiation suit crate"
+  description: "A crate that contains a \"Salamander\" RS-2 radiation suit and its RH-2 hood. Rated for fire and radiation, though only with the hood worn."
   components:
   - type: StorageFill
     contents:
@@ -209,8 +209,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateEVA
-  name: EVA防护服箱
-  description: 一个装有两套压力服及其头盔的箱子。适用于在船体破口的另一侧或下方作业。
+  name: "EVA suit crate"
+  description: "A crate that contains two pressure suits with their helmets. For work on the wrong side of a hull breach, or under it."
   components:
   - type: StorageFill
     contents:
@@ -220,8 +220,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateTychoRadsuit
-  name: Tycho 4000辐射防护服箱
-  description: 一个装有全套Tycho 4000辐射防护服的箱子。
+  name: "Tycho 4000 radiation suit crate"
+  description: "A crate that contains a full Tycho 4000 radiation protection suit."
   components:
   - type: StorageFill
     contents:
@@ -237,8 +237,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateAtmosSupplies
-  name: 大气供应箱
-  description: 一个装有2个气体分析仪、便携式洗涤器和空间加热器，以及2个空气（氧气混合）罐和一些喷漆补充装的箱子。
+  name: "atmospherics supplies crate"
+  description: "A crate that contains 2 gas analyzers, portable scrubber & space heater and 2 air (oxygen mix) canisters with some paint spray refills."
   components:
   - type: StorageFill
     contents:
@@ -256,8 +256,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateSCBA
-  name: 呼吸装备箱
-  description: 一个装有4个带滤毒罐的防毒面具和4个充满氧气的氧气瓶的箱子。
+  name: "breathing gear crate"
+  description: "A crate that contains 4 gas masks with filters and 4 filled oxygen tanks."
   components:
   - type: StorageFill
     contents:
@@ -271,8 +271,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateHazardGear
-  name: 危险装备箱
-  description: 一个装有两条消防服、一件 UPP 消防响应外套、一套压力服以及用于燃烧或太空作业点的充气门的箱子。
+  name: "hazard gear crate"
+  description: "A crate that contains two firesuits, a UPP fire response coat, a pressure suit and inflatable doors for burning or spaced work sites."
   components:
   - type: StorageFill
     contents:
@@ -302,8 +302,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateFirefightingArmor
-  name: 消防装甲箱
-  description: 一个装有两条 PyroTex LT 消防服装甲和两顶消防头盔的箱子。头盔并非可选；装甲只有在配备防火头部时才能发挥作用。
+  name: "firefighting armor crate"
+  description: "A crate that contains two PyroTex LT firesuit armors and two fire helmets. The helmets are not optional; the armor only holds up with a fire-rated head."
   components:
   - type: StorageFill
     contents:
@@ -315,8 +315,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateAtmosFireResponse
-  name: 大气消防响应箱
-  description: 一箱十二枚“火蜥蜴”FS-4 灭火手雷和十二枚空气手雷。用于你订购的福龙决定燃烧的时候。
+  name: "atmos fire response crate"
+  description: "A crate of twelve \"Salamander\" FS-4 fire suppression grenades and twelve air grenades. For when the phoron you ordered decides to burn instead."
   components:
   - type: StorageFill
     contents:
@@ -328,8 +328,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: CMUCrateEngineeringWiring
-  name: 电力与警报布线箱
-  description: 一个装有细 HV、MV 和 APC 电缆卷、电源控制模块以及警报、防火门和大气计算机电子元件的箱子。
+  name: "power and alarm wiring crate"
+  description: "A crate that contains HV, MV and APC cable coils, two colony-spec cable coils, power control modules and alarm, firelock and atmos computer electronics."
   components:
   - type: StorageFill
     contents:
@@ -361,8 +361,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: CMUCrateAtmosPhoronKit
-  name: 福龙精炼厂入门套件
-  description: 一个包含开始精炼福龙所需一切的箱子。等离子体和氮气罐、加热器和冷冻器热力机以及一台气体结晶器。温度知识另售。
+  name: "phoron refinery starter kit"
+  description: "A crate that contains everything to start refining phoron. Plasma and nitrogen canisters, heater and freezer thermomachines and a gas crystallizer. Knowledge of temperatures sold separately."
   components:
   - type: StorageFill
     contents:
@@ -380,8 +380,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: CMUCratePowerStarterKit
-  name: 前哨站电力套件
-  description: 一个装有让小型前哨站上线所需一切物品的箱子。包含一台 DR-30 便携式发电机、一叠固体佛隆薄片、低压电缆和一个电力控制模块。
+  name: "outpost power kit"
+  description: "A crate that contains everything to bring a small outpost online. A DR-30 portable generator, a stack of solid phoron sheets, low-voltage cable and a power control module."
   components:
   - type: StorageFill
     contents:
@@ -397,8 +397,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: CMUCratePhoronSheets
-  name: 佛隆薄片箱
-  description: 一个装有 50 张固体佛隆薄片的箱子。可在 P.A.C.M.A.N. 型发电机中燃烧，其他任何东西都不应燃烧到如此高的温度。
+  name: "phoron sheets crate"
+  description: "A crate containing 50 solid phoron sheets. Burns in P.A.C.M.A.N.-type generators and nothing else should ever burn this hot."
   components:
   - type: StorageFill
     contents:
@@ -408,8 +408,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateElectronicHearingProtection
-  name: 电子听力防护箱
-  description: 一个装有 10 套电子听力防护装备的箱子。
+  name: "electronic hearing protection crate"
+  description: "A crate that contains 10 sets of electronic hearing protection."
   components:
   - type: StorageFill
     contents:

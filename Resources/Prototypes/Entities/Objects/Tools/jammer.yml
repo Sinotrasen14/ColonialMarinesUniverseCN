@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseItem
   id: BaseJammer
-  name: 无线电干扰器 | radio jammer
-  description: 该设备激活后，会干扰附近所有外发的无线电通信以及宇航服传感器。 | This device will disrupt any nearby outgoing radio communication as well as suit sensors when activated.
+  name: "radio jammer"
+  description: "This device will disrupt any nearby outgoing radio communication as well as suit sensors when activated."
   components:
   - type: Sprite
     sprite: Objects/Devices/jammer.rsi
@@ -36,10 +36,10 @@
     price: 1500
 
 - type: entity
-  name: 无线电干扰器 | radio jammer
+  name: "radio jammer"
   parent: [BaseJammer, PowerCellSlotMediumItem, BaseSyndicateContraband]
   id: RadioJammer
-  description: 该设备激活后，会干扰附近所有进出无线电通信以及宇航服传感器。 | This device will disrupt any nearby outgoing and incoming radio communication as well as suit sensors when activated.
+  description: "This device will disrupt any nearby outgoing and incoming radio communication as well as suit sensors when activated."
   components:
   - type: GenericVisualizer
     visuals:
@@ -60,7 +60,7 @@
 - type: entity
   parent: [BaseJammer, BaseXenoborgContraband]
   id: XenoborgRadioJammer
-  name: 异星机械无线电阻断器 | xenoborg radio jammer
+  name: "xenoborg radio jammer"
   components:
   - type: RadioJammer
     frequenciesExcluded:

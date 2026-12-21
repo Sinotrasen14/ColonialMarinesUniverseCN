@@ -1,13 +1,8 @@
-ent-RUMCKitAutomationItem = 自动化套件
-    .desc = 一箱传动装置、小型电路和线路，用来在工厂地面上搭出传送带、分拣机或机械臂。
-ent-RUMCConveyorBeltItem = 传送带
-    .desc = 一格传送带。点击地面放置一格；在手部使用可旋转其输送方向。
-ent-RUMCConveyorBeltFastItem = 快速传送带
-    .desc = 一格快速传送带。点击地面放置一格；在手部使用可旋转其输送方向。
-ent-RUMCConveyorBeltTile = 传送带
-    .desc = 沿其朝向输送上面的物品。右键点击可旋转或收起。
-ent-RUMCConveyorBeltTileFast = 快速传送带
-    .desc = 沿其朝向以两倍速度输送上面的物品。右键点击可旋转或收起。
+
+
+
+
+
 
 au14-craft-recipe-kitautomation = 自动化套件
 au14-craft-recipe-conveyorbelt = 传送带 x4
@@ -36,8 +31,7 @@ au14-autoports-input-off = 关闭自动输入
 au14-autoports-output-on = 开启自动输出
 au14-autoports-output-off = 关闭自动输出
 
-ent-CMUInserterArm = 机械臂
-    .desc = 将物品从后方移入前方的机器、容器或传送带。右键点击可旋转、停止或拾取。检查可查看传输方向。
+
 cmu-craft-inserter-arm = 机械臂
 cmu-inserter-disable = 停止机械臂
 cmu-inserter-enable = 启动机械臂

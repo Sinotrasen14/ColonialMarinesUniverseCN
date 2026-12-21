@@ -1,6 +1,6 @@
 - type: entity
   id: PlasmaWindow
-  name: 等离子体窗 | plasma window
+  name: "plasma window"
   parent: [BaseDeltaPressurePlasma, BaseWindowStructure, BaseRCDResistant, StructureHealthBarrier]
   components:
   - type: Sprite
@@ -43,8 +43,8 @@
 - type: entity
   id: PlasmaWindowDirectional
   parent: [BaseDeltaPressurePlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant, StructureHealthBarrierWeak]
-  name: 定向等离子体窗口 | directional plasma window
-  description: 别把下面的玻璃弄脏了。 | Don't smudge up the glass down there.
+  name: "directional plasma window"
+  description: "Don't smudge up the glass down there."
   components:
   - type: Sprite
     sprite: Structures/Windows/directional.rsi

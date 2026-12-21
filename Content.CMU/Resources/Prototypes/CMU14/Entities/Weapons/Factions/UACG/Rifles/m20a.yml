@@ -1,8 +1,8 @@
 - type: entity
   parent: [ CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals ]
-  name: M20a脉冲步枪
+  name: "M20a Pulse Rifle"
   id: AUWeaponRifleM20A
-  description: 更常见的叫法是哈林顿步枪，曾是USCMC的制式武器，也是M41A脉冲步枪淘汰的前身。更常见于领土卫队手中，或存放在殖民地军械库中以备紧急情况。
+  description: "More commonly known as the Harrington Rifle, a past designation of the USCMC and the phased out predecessor of the M41A Pulse Rifle. More commonly seen in the hands of territorial guard or in colony armories for emergencies."
   suffix: Filled
   components:
   - type: CMUAmmoCounter
@@ -94,7 +94,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: AU14MagazineRifleM20A
-  name: "M20a 弹匣（10x24mm）"
+  name: "M20a Magazine (10x24mm)"
   components:
   - type: Tag
     tags:
@@ -147,8 +147,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: AU14CartridgeRifleM20A
-  name: 弹药（10x24毫米）
-  description: 一支10x24毫米步枪弹
+  name: "Cartridge (10x24mm)"
+  description: "A 10x24mm rifle cartridge"
   components:
   - type: Tag
     tags:
@@ -196,7 +196,7 @@
 - type: entity
   parent: [ RMCUnderAttachmentBase, RMCAttachableToggleableBase ]
   id: AU14AttachmentM20AUnderbarrelShotgun
-  name: M20A下挂式霰弹枪
+  name: "M20A underbarrel shotgun"
   components:
   - type: Sprite
     state: masterkeygone

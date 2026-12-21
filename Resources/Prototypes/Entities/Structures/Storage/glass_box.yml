@@ -28,8 +28,8 @@
 - type: entity
   parent: [BaseGlassBox, BaseItemCabinetGlass, StructureHealthContainer]
   id: GlassBox
-  name: 玻璃展柜 | glass box
-  description: 一个用于昂贵展品的坚固展柜。 | A sturdy showcase for an expensive exhibit.
+  name: "glass box"
+  description: "A sturdy showcase for an expensive exhibit."
   abstract: true # TODO: Temporarily abstract. Remove it after item scaling in cabinets is implemented.
   components:
   - type: Sprite
@@ -142,8 +142,8 @@
 - type: entity
   parent: [BaseGlassBox, StructureHealthContainerWeak]
   id: GlassBoxFrame
-  name: 玻璃展示框 | glass box frame
-  description: 一个用于展示昂贵展品的无玻璃坚固展示柜。 | A glassless sturdy showcase for an expensive exhibit.
+  name: "glass box frame"
+  description: "A glassless sturdy showcase for an expensive exhibit."
   suffix: Frame
   components:
   - type: Sprite
@@ -172,8 +172,8 @@
 - type: entity
   parent: GlassBoxFrame
   id: GlassBoxBroken
-  name: 破碎的玻璃展柜 | broken glass box
-  description: 一个破碎的展柜，里面原本陈列着被盗的昂贵展品。 | A broken showcase for a stolen expensive exhibit.
+  name: "broken glass box"
+  description: "A broken showcase for a stolen expensive exhibit."
   suffix: Broken
   components:
   - type: Sprite

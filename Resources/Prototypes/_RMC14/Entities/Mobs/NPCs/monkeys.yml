@@ -2,7 +2,7 @@
 - type: entity
   parent: [RMCSmallHost]
   id: CMMobSmallHostMonkey
-  name: 猴子 | monkey
+  name: "monkey"
   suffix: RMC, Small Host
   components:
   - type: Speech
@@ -13,7 +13,7 @@
 - type: entity
   parent: [RMCSmallHost]
   id: CMMobSmallHostKobold
-  name: 狗头人 | kobold
+  name: "kobold"
   suffix: RMC, Small Host
   components:
   - type: LizardAccent
@@ -78,7 +78,7 @@
 - type: entity
   parent: [RMCSmallHost]
   id: RMCMobSmallHostFarwa
-  name: 法尔瓦 | farwa
+  name: "farwa"
   suffix: RMC, Small Host
   components:
   - type: Sprite
@@ -121,7 +121,7 @@
 - type: entity
   parent: [RMCSmallHost]
   id: RMCMobSmallHostNeaera
-  name: 涅埃拉 | neaera
+  name: "neaera"
   suffix: RMC, Small Host
   components:
   - type: Sprite
@@ -203,7 +203,7 @@
 - type: entity
   parent: [RMCSmallHost]
   id: RMCMobSmallHostYiren
-  name: 伊人 | yiren
+  name: "yiren"
   suffix: RMC, Small Host
   components:
   - type: Sprite
@@ -245,7 +245,7 @@
 - type: entity
   parent: MarkerBase
   id: CMSpawnMobMonkey
-  name: 小型宿主生成器 | Small host spawner
+  name: "Small host spawner"
   suffix: RMC
   components:
   - type: Sprite

@@ -8,7 +8,7 @@
 - type: entity
   parent: [ BoxCardboard, BaseBagOpenClose ]
   id: FoodBoxDonut
-  name: 甜甜圈盒
+  name: "donut box"
   description: Mmm, Donuts.
   components:
   - type: Sprite
@@ -76,7 +76,7 @@
 - type: entity
   parent: [ BoxCardboard, BaseBagOpenClose ]
   id: FoodContainerEgg
-  name: 鸡蛋盒
+  name: "egg carton"
   description: Don't drop 'em!
   components:
   - type: Sprite
@@ -202,7 +202,7 @@
 - type: entity
   parent: BoxCardboard
   id: FoodBoxPizza
-  name: 披萨盒
+  name: "pizza box"
   description: A box for pizza. It keeps in the heat, the smell, and the memories of the best five minutes of your life.
   components:
   - type: Sprite
@@ -285,7 +285,7 @@
 - type: entity
   parent: [ BoxCardboard, BaseBagOpenClose ]
   id: FoodBoxNugget
-  name: 鸡块
+  name: "chicken nuggets"
   description: You suddenly have an urge to trade on the intergalactic stock market.
   components:
   - type: Sprite

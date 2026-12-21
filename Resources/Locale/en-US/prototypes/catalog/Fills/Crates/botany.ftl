@@ -1,0 +1,1 @@
+ent-CrateHydroponicsSeeds = { "seeds crate" }

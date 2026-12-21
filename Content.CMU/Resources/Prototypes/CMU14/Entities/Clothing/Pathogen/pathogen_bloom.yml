@@ -1,8 +1,8 @@
 - type: entity
   id: CMU14ClothingHeadWalkerMarker
   parent: ClothingHeadBase
-  name: 病原体暴发
-  description: 从颅骨中迸发出的怪异真菌增生。
+  name: "pathogen bloom"
+  description: "A grotesque fungal growth erupting from the skull."
   components:
   - type: CMUPathogenWalkerMarker
   - type: Sprite

@@ -3,7 +3,7 @@
 - type: entity
   parent: [SolutionVeryTiny, FoodInjectableBase, ItemHeftyBase]
   id: FoodEggBase
-  description: 一个鸡蛋！ | An egg!
+  description: "An egg!"
   abstract: true
   components:
   - type: Tag
@@ -67,10 +67,10 @@
 
 # Splat
 - type: entity
-  name: 蛋壳 | eggshells
+  name: "eggshells"
   parent: BaseItem
   id: Eggshells
-  description: 你正踩在上面呢，伙计。 | You're walkin' on 'em bud.
+  description: "You're walkin' on 'em bud."
   components:
   - type: Edible
   - type: Sprite
@@ -89,7 +89,7 @@
 - type: entity
   parent: FoodEggBase
   id: FoodEgg
-  name: 蛋 | egg
+  name: "egg"
   components:
   - type: Sprite
     layers:
@@ -107,8 +107,8 @@
 - type: entity
   parent: FoodEggBase
   id: FoodEggBoiled
-  name: 水煮蛋 | boiled egg
-  description: 一颗美味的全熟水煮蛋。 | A delicious hardboiled egg.
+  name: "boiled egg"
+  description: "A delicious hardboiled egg."
   components:
   - type: Sprite
     layers:

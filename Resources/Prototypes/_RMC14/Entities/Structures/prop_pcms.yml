@@ -1,7 +1,7 @@
 - type: entity
   id: RMCPropPCMS
-  name: 便携式可变信息标志
-  description: 一种便携式可变信息标志，用于显示当地政府发布的官方指令。
+  name: "Portable Changeable Message Sign"
+  description: "A PCMS, it displays official instructions by the local authorities."
   placement:
     mode: SnapgridCenter
   components:
@@ -51,7 +51,7 @@
   parent: RMCPropPCMS
   id: RMCPropPCMS1
   suffix: Slow Down
-  description: 一台 PCMS，它显示当地政府的官方指令。这一台显示的是“减速慢行”。
+  description: "A PCMS, it displays official instructions by the local authorities. This one reads 'SLOW DOWN'."
   components:
   - type: Sprite
     state: slow_down
@@ -60,7 +60,7 @@
   parent: RMCPropPCMS
   id: RMCPropPCMS2
   suffix: Tune To
-  description: 一个PCMS，它显示当地政府发布的官方指示。这个显示的是“调到91.7 AM”。
+  description: "A PCMS, it displays official instructions by the local authorities. This one reads 'TUNE TO 91.7 AM'."
   components:
   - type: Sprite
     state: tuneto
@@ -69,7 +69,7 @@
   parent: RMCPropPCMS
   id: RMCPropPCMS3
   suffix: Follow Orders
-  description: 一个PCMS，它显示当地政府发布的官方指令。这个显示着“遵循UNMC命令”。
+  description: "A PCMS, it displays official instructions by the local authorities. This one reads 'FOLLOW UNMC ORDERS'."
   components:
   - type: Sprite
     state: follow_orders
@@ -78,7 +78,7 @@
   parent: RMCPropPCMS
   id: RMCPropPCMS4
   suffix: Checkpoint Ahead
-  description: 一种PCMS，用于显示当地政府发布的官方指示。这一台上显示的是“前方检查站”。
+  description: "A PCMS, it displays official instructions by the local authorities. This one reads 'CHECKPOINT AHEAD'."
   components:
   - type: Sprite
     state: checkpoint
@@ -87,7 +87,7 @@
   parent: RMCPropPCMS
   id: RMCPropPCMS5
   suffix: Evac Center
-  description: 一个PCMS，显示地方当局发布的官方指示。这一个显示的是‘疏散中心’。
+  description: "A PCMS, it displays official instructions by the local authorities. This one reads 'EVAC CENTER'."
   components:
   - type: Sprite
     state: evac_center

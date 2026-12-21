@@ -3,8 +3,8 @@
   abstract: true
   parent: [BaseStructure, StructureHealthFurnitureWeak]
   id: CarpetBase
-  name: 地毯 | carpet
-  description: "华丽的地面。 | Fancy walking surface."
+  name: "carpet"
+  description: "Fancy walking surface."
   components:
   - type: Sprite
     drawdepth: FloorTiles
@@ -220,7 +220,7 @@
 - type: entity
   parent: BaseStructure
   id: CarpetChapel
-  name: "教堂的地毯 | chapel's carpet"
+  name: "chapel's carpet"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Carpets/chapel_carpet.rsi
@@ -251,8 +251,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthFurnitureWeak]
   id: CarpetCard
-  name: 纸板“地毯” | cardboard "carpet"
-  description: "连漆布都更好。 | Even lino is better."
+  name: "cardboard \"carpet\""
+  description: "Even lino is better."
   components:
   - type: Sprite
     drawdepth: FloorTiles

@@ -1,9 +1,9 @@
 - type: entity
   parent: BaseItem
   id: RMCMortarKit
-  name: M402迫击炮便携套件
+  name: "M402 mortar portable kit"
   suffix: Classic
-  description: 一种手动、由班组操作的迫击炮系统，旨在向任何被瞄准的目标倾泻80毫米的“好东西”。它使用先进的瞄准计算机，可在坐标瞄准与激光瞄准之间切换。需要先架设好。
+  description: "A manual, crew-operated mortar system intended to rain down 80mm goodness on anything it's aimed at. Uses an advanced targeting computer, which can toggle between coordinate and laser targeting. Needs to be set down first."
   components:
   - type: GuideHelp
     guides:
@@ -115,8 +115,8 @@
   abstract: true
   parent: BaseItem
   id: RMCMortarShellBase
-  name: 80毫米迫击炮弹
-  description: 一枚未标记的80毫米迫击炮弹，可能是一个外壳。
+  name: "80mm mortar shell"
+  description: "An unlabeled 80mm mortar shell, probably a casing."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/mortar.rsi
@@ -128,8 +128,8 @@
 - type: entity
   parent: RMCMortarShellBase
   id: RMCMortarShellHE
-  name: M889高爆迫击炮弹
-  description: 一枚装有高爆装药的80毫米迫击炮弹。
+  name: "M889 HE mortar shell"
+  description: "An 80mm mortar shell loaded with an high explosive charge."
   components:
   - type: RMCGenericExamine
     # cmu edit start
@@ -162,8 +162,8 @@
 - type: entity
   parent: RMCMortarShellBase
   id: AU14MortarShellHEATMP
-  name: M971高爆反坦克多用途迫击炮弹
-  description: 一枚装有高爆反坦克多用途装药的80毫米迫击炮弹。它的爆炸半径比高爆弹更小，但效果极具毁灭性。
+  name: "M971 HEAT-MP mortar shell"
+  description: "An 80mm mortar shell loaded with an high explosive anti tank multi purpose charge. It has a smaller blast radius than an HE round, but a devastating effect."
   components:
   - type: RMCGenericExamine
     # cmu edit start
@@ -232,8 +232,8 @@
 - type: entity
   parent: RMCMortarShellBase
   id: RMCMortarShellIncendiary
-  name: M902高爆燃烧迫击炮弹
-  description: 一种装有高爆燃烧装药的80毫米迫击炮弹。非常适合远程区域封锁。
+  name: "M902 HE-INC mortar shell"
+  description: "An 80mm mortar shell loaded with an high explosive incendiary charge. Perfect for long-range area denial."
   components:
   - type: RMCGenericExamine
     # cmu edit start
@@ -265,8 +265,8 @@
 - type: entity
   parent: RMCMortarShellBase
   id: RMCMortarShellFlare
-  name: M853照明观测迫击炮弹
-  description: 一枚80毫米迫击炮弹，装有照明弹和观测相机，并连接有降落伞。
+  name: "M853 ILLUM-OBS mortar shell"
+  description: "An 80mm mortar shell, loaded with an illumination flare and observation camera, attached to a parachute."
   components:
   - type: RMCGenericExamine
     # cmu edit start
@@ -286,8 +286,8 @@
 
 - type: entity
   id: RMCMortarFlare
-  name: 照明弹
-  description: 它非常明亮，而且无法触及。
+  name: "illumination flare"
+  description: "It's really bright, and unreachable."
   components:
   - type: ExpendableLight
     startsActivated: true
@@ -324,8 +324,8 @@
 
 - type: entity
   id: AU14MortarFlareRed
-  name: 红色照明弹
-  description: 它非常明亮，而且无法触及。
+  name: "red illumination flare"
+  description: "It's really bright, and unreachable."
   components:
   - type: ExpendableLight
     startsActivated: true
@@ -362,8 +362,8 @@
 
 - type: entity
   id: AU14MortarFlareGreen
-  name: 绿色照明弹
-  description: 真的很亮，而且无法触及。
+  name: "green illumination flare"
+  description: "It's really bright, and unreachable."
   components:
   - type: ExpendableLight
     startsActivated: true
@@ -400,7 +400,7 @@
 
 - type: entity
   id: RMCMortarCamera
-  name: para-cam摄像头
+  name: "para-cam"
   components:
   - type: Transform
     anchored: true

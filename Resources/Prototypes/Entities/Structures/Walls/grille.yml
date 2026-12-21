@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthBarrier]
   id: Grille
-  name: 格栅 | grille
-  description: 一个由铁条构成的脆弱框架。 | A flimsy framework of iron rods.
+  name: "grille"
+  description: "A flimsy framework of iron rods."
   placement:
     mode: SnapgridCenter
     snap:
@@ -96,7 +96,7 @@
 - type: entity
   parent: Grille
   id: GrilleDiagonal
-  name: 斜向格栅 | diagonal grille
+  name: "diagonal grille"
   components:
   - type: Sprite
     sprite: Structures/Walls/grille-diagonal.rsi
@@ -135,8 +135,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthFurnitureWeak]
   id: GrilleBroken
-  name: 铁栅栏 | grille
-  description: 一个铁条构成的脆弱框架。它已经风光不再。 | A flimsy framework of iron rods. It has seen better days.
+  name: "grille"
+  description: "A flimsy framework of iron rods. It has seen better days."
   components:
   - type: Sprite
     drawdepth: Walls

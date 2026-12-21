@@ -1,7 +1,7 @@
 - type: entity
   parent: [AppearanceCMUHuman, RMCBaseMobSpeciesOrganic]
   id: CMTestDummy
-  name: 测试假人 | test dummy
+  name: "test dummy"
   suffix: RMC14
   components:
   - type: Marine
@@ -11,7 +11,7 @@
 - type: entity
   parent: MarkerBase
   id: SpawnCMTestDummy
-  name: RMC测试假人生成器 | RMC Test Dummy Spawner
+  name: "RMC Test Dummy Spawner"
   suffix: DEBUG
   components:
   - type: Sprite

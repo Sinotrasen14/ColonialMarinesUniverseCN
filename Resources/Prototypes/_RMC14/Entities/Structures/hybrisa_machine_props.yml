@@ -2,7 +2,7 @@
   parent: BaseStructure
   id: RMCMachinePropBase
   abstract: true
-  name: 机械
+  name: "machinery"
   components:
   - type: Sprite
     noRot: true
@@ -42,7 +42,7 @@
 - type: entity
   id: RMCMachinePropBaseWall
   abstract: true
-  name: 机械
+  name: "machinery"
   components:
   - type: Transform
   - type: Sprite
@@ -55,7 +55,7 @@
 - type: entity
   id: RMCMachinePropBaseOverhead
   abstract: true
-  name: 机械
+  name: "machinery"
   placement:
     mode: SnapgridCenter
     snap:
@@ -212,7 +212,7 @@
 - type: entity
   parent: RMCMachinePropBaseWall
   id: RMCMachinePropSmallVent
-  name: 墙壁通风口
+  name: "wall vent"
   components:
   - type: Sprite
     state: smallwallvent1
@@ -220,7 +220,7 @@
 - type: entity
   parent: RMCMachinePropBaseWall
   id: RMCMachinePropSmallVent2
-  name: 墙面通风口
+  name: "wall vent"
   components:
   - type: Sprite
     state: smallwallvent2
@@ -228,7 +228,7 @@
 - type: entity
   parent: RMCMachinePropBaseWall
   id: RMCMachinePropSmallVent3
-  name: 壁式通风口
+  name: "wall vent"
   components:
   - type: Sprite
     state: smallwallvent3

@@ -1,7 +1,7 @@
 - type: entity
   id: RMCBaseMapIcon
   parent: BaseItem
-  name: 图标 | Icon
+  name: "Icon"
   abstract: true
   suffix: GuideBookEntity
   components:
@@ -12,7 +12,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCLesserMapIcon
-  name: 次级工蜂
+  name: "Lesser"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -23,7 +23,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCParasiteMapIcon
-  name: 抱脸虫
+  name: "Parasite"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -34,7 +34,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCLarvaMapIcon
-  name: 幼虫|Larva
+  name: "Larva"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -46,7 +46,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCDroneMapIcon
-  name: 工蜂
+  name: "Drone"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -57,7 +57,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCHivelordMapIcon
-  name: 蜂巢领主
+  name: "Hivelord"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -68,7 +68,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCBurrowerMapIcon
-  name: 掘地者
+  name: "Burrower"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -79,7 +79,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCCarrierMapIcon
-  name: 搬运者
+  name: "Carrier"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -91,7 +91,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCDefenderMapIcon
-  name: 防御者
+  name: "Defender"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -102,7 +102,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCWarriorMapIcon
-  name: 战士
+  name: "Warrior"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -113,7 +113,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCCrusherMapIcon
-  name: 粉碎者
+  name: "Crusher"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -124,7 +124,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCSentinelMapIcon
-  name: 哨兵
+  name: "Sentinel"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -135,7 +135,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCSpitterMapIcon
-  name: 喷吐者
+  name: "Spitter"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -146,7 +146,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCBoilerMapIcon
-  name: 沸腾者|Boiler
+  name: "Boiler"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -158,7 +158,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCRunnerMapIcon
-  name: 奔跑者|Runner
+  name: "Runner"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -169,7 +169,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCLurkerMapIcon
-  name: 潜伏者|Lurker
+  name: "Lurker"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -180,7 +180,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCRavagerMapIcon
-  name: 蹂躏者|Ravager
+  name: "Ravager"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -193,7 +193,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCPraetorianMapIcon
-  name: 禁卫军
+  name: "Praetorian"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -204,7 +204,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCQueenMapIcon
-  name: 女王 | Queen
+  name: "Queen"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -229,7 +229,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCLeaderMapIcon
-  name: 领袖王冠 | Leader Crown
+  name: "Leader Crown"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -243,7 +243,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCHiveCoreMapIcon
-  name: 蜂巢核心
+  name: "Hive core"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -252,7 +252,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCMorpherMapIcon
-  name: 卵变形器
+  name: "Egg morpher"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -261,7 +261,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCClusterMapIcon
-  name: 蜂巢簇
+  name: "Hive cluster"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -270,7 +270,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCTunnelMapIcon
-  name: 隧道
+  name: "Tunnel"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -279,7 +279,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCRecovNodeMapIcon
-  name: 恢复节点
+  name: "Recovery node"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -288,7 +288,7 @@
 - type: entity
   parent: RMCBaseMapIcon
   id: RMCPylonMapIcon
-  name: 蜂巢塔
+  name: "hive pylon"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite

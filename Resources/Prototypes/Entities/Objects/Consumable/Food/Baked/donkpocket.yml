@@ -26,10 +26,10 @@
 # Warm ones contain a small amount of Omnizine.
 
 - type: entity
-  name: 叛徒口袋 | donk-pocket
+  name: "donk-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocket
-  description: 老练叛徒的首选食物。 | The food of choice for the seasoned traitor.
+  description: "The food of choice for the seasoned traitor."
   components:
   - type: FlavorProfile
     flavors:
@@ -53,10 +53,10 @@
         Quantity: 3
 
 - type: entity
-  name: 温暖的唐克口袋 | warm donk-pocket
+  name: "warm donk-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocket]
   id: FoodDonkpocketWarm
-  description: 经验丰富的叛徒首选的加热食物。 | The heated food of choice for the seasoned traitor.
+  description: "The heated food of choice for the seasoned traitor."
   components:
   - type: FlavorProfile
     flavors:
@@ -65,10 +65,10 @@
     - cheap
 
 - type: entity
-  name: 优质口袋 | dank-pocket
+  name: "dank-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketDank
-  description: 经验丰富的植物学家的首选食物。 | The food of choice for the seasoned botanist.
+  description: "The food of choice for the seasoned botanist."
   components:
   - type: FlavorProfile
     flavors:
@@ -78,10 +78,10 @@
     state: dank
 
 - type: entity
-  name: 温暖潮湿的口袋 | warm dank-pocket
+  name: "warm dank-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketDank]
   id: FoodDonkpocketDankWarm
-  description: 经验丰富的植物学家首选的热食。 | The heated food of choice for the seasoned botanist.
+  description: "The heated food of choice for the seasoned botanist."
   components:
   - type: FlavorProfile
     flavors:
@@ -89,10 +89,10 @@
     - cheap
 
 - type: entity
-  name: 辣味口袋 | spicy-pocket
+  name: "spicy-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketSpicy
-  description: 经典零食，如今带有遇热激活的辣味风味。 | The classic snack food, now with a heat-activated spicy flair.
+  description: "The classic snack food, now with a heat-activated spicy flair."
   components:
   - type: FlavorProfile
     flavors:
@@ -103,10 +103,10 @@
     state: plain
 
 - type: entity
-  name: 暖辣口袋 | warm spicy-pocket
+  name: "warm spicy-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketSpicy]
   id: FoodDonkpocketSpicyWarm
-  description: 经典零食，现在可能有点太辣了。 | The classic snack food, now maybe a bit too spicy.
+  description: "The classic snack food, now maybe a bit too spicy."
   components:
   - type: FlavorProfile
     flavors:
@@ -117,10 +117,10 @@
     state: spicy
 
 - type: entity
-  name: 照烧口袋饼 | teriyaki-pocket
+  name: "teriyaki-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketTeriyaki
-  description: 一种东亚风味的经典车站小吃。 | An East Asian take on the classic stationside snack.
+  description: "An East Asian take on the classic stationside snack."
   components:
   - type: FlavorProfile
     flavors:
@@ -131,10 +131,10 @@
     state: teriyaki
 
 - type: entity
-  name: 温暖的照烧口袋饼 | warm teriyaki-pocket
+  name: "warm teriyaki-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketTeriyaki]
   id: FoodDonkpocketTeriyakiWarm
-  description: 一种东亚风味的经典车站小吃，现在热腾腾、暖乎乎的。 | An East Asian take on the classic stationside snack, now steamy and warm.
+  description: "An East Asian take on the classic stationside snack, now steamy and warm."
   components:
   - type: FlavorProfile
     flavors:
@@ -143,10 +143,10 @@
     - cheap
 
 - type: entity
-  name: 披萨口袋 | pizza-pocket
+  name: "pizza-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketPizza
-  description: 美味、奶酪十足，而且出乎意料地管饱。 | Delicious, cheesy and surprisingly filling.
+  description: "Delicious, cheesy and surprisingly filling."
   components:
   - type: FlavorProfile
     flavors:
@@ -158,10 +158,10 @@
     state: pizza
 
 - type: entity
-  name: 热披萨口袋 | warm pizza-pocket
+  name: "warm pizza-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketPizza]
   id: FoodDonkpocketPizzaWarm
-  description: 热乎乎的芝士馅料真是让人心满意足。 | Cheese filling really hits the spot when warm.
+  description: "Cheese filling really hits the spot when warm."
   components:
   - type: FlavorProfile
     flavors:
@@ -171,10 +171,10 @@
     - cheap
 
 - type: entity
-  name: 鸣笛口袋 | honk-pocket
+  name: "honk-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketHonk
-  description: 屡获殊荣的鸣笛口袋，赢得了小丑和人类的一致喜爱。 | The award-winning donk-pocket that won the hearts of clowns and humans alike.
+  description: "The award-winning donk-pocket that won the hearts of clowns and humans alike."
   components:
   - type: FlavorProfile
     flavors:
@@ -191,10 +191,10 @@
     state: banana
 
 - type: entity
-  name: 温暖的鸣笛口袋 | warm honk-pocket
+  name: "warm honk-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketHonk]
   id: FoodDonkpocketHonkWarm
-  description: 屡获殊荣的鸣笛口袋，如今温暖又热乎。 | The award-winning donk-pocket, now warm and toasty.
+  description: "The award-winning donk-pocket, now warm and toasty."
   components:
   - type: FlavorProfile
     flavors:
@@ -211,10 +211,10 @@
         Quantity: 3
 
 - type: entity
-  name: 莓果口袋 | berry-pocket
+  name: "berry-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketBerry
-  description: 一个甜到极致的口袋甜甜圈。采用100%人工香料制成。 | A relentlessly sweet donk-pocket. Made with 100% artificial flavoring.
+  description: "A relentlessly sweet donk-pocket. Made with 100% artificial flavoring."
   components:
   - type: FlavorProfile
     flavors:
@@ -224,10 +224,10 @@
     state: berry
 
 - type: entity
-  name: 温暖的浆果口袋 | warm berry-pocket
+  name: "warm berry-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketBerry]
   id: FoodDonkpocketBerryWarm
-  description: 一个甜到极致的驴口袋，现在温暖又美味。 | A relentlessly sweet donk-pocket, now warm and delicious.
+  description: "A relentlessly sweet donk-pocket, now warm and delicious."
   components:
   - type: FlavorProfile
     flavors:
@@ -244,10 +244,10 @@
         Quantity: 2
 
 - type: entity
-  name: 股票口袋 | stonk-pocket
+  name: "stonk-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketStonk
-  description: 美味，但令人遗憾地想起24年的大崩盘。 | Tasty, but a sad reminder of the great crash of '24.
+  description: "Tasty, but a sad reminder of the great crash of '24."
   components:
   - type: FlavorProfile
     flavors:
@@ -257,7 +257,7 @@
     state: stonk
 
 - type: entity
-  name: 温暖的石头口袋 | warm stonk-pocket
+  name: "warm stonk-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketStonk]
   id: FoodDonkpocketStonkWarm
   components:
@@ -267,10 +267,10 @@
     - cheap
 
 - type: entity
-  name: 鲤鱼口袋 | carp-pocket
+  name: "carp-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketCarp
-  description: 一种失传已久的donk口袋版本，专为勤劳的拾荒者制作。 | A long-lost edition of donk pocket, made specifically for hard-working salvagers.
+  description: "A long-lost edition of donk pocket, made specifically for hard-working salvagers."
   components:
   - type: FlavorProfile
     flavors:
@@ -280,7 +280,7 @@
     state: carp
 
 - type: entity
-  name: 暖鲤袋 | warm carp-pocket
+  name: "warm carp-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketCarp]
   id: FoodDonkpocketCarpWarm
   components:
@@ -290,10 +290,10 @@
     - fishops
 
 - type: entity
-  name: 劣质口袋饼 | dink-pocket
+  name: "dink-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketDink
-  description: 一个杂牌蜥蜴口袋饼，里面塞满了腌胡萝卜，外面裹着海带。最好冷着吃，或者更妙的是，根本别吃。 | An off-brand lizard donk-pocket, filled with pickled carrot and wrapped with seaweed. Best eaten cold, or even better, not eaten at all.
+  description: "An off-brand lizard donk-pocket, filled with pickled carrot and wrapped with seaweed. Best eaten cold, or even better, not eaten at all."
   components:
   - type: FlavorProfile
     flavors:
@@ -312,10 +312,10 @@
     state: dink
 
 - type: entity
-  name: 蛾子口袋 | moth-pocket
+  name: "moth-pocket"
   parent: FoodDonkpocketBase
   id: FoodDonkpocketMoth
-  description: 蛾子口袋的嗡嗡版，是在大规模抗议期间创造的……其实谁在乎呢？就是给蛾子的口袋罢了。 | Buzzy edition of donk-pocket that was created during mass protests ab-... Actually who cares? Just donk-pockets for moths.
+  description: "Buzzy edition of donk-pocket that was created during mass protests ab-... Actually who cares? Just donk-pockets for moths."
   components:
   - type: FlavorProfile
     flavors:
@@ -338,7 +338,7 @@
     - DonkPocket
 
 - type: entity
-  name: 暖蛾口袋 | warm moth-pocket
+  name: "warm moth-pocket"
   parent: [SolutionFoodDonkpocketWarm, FoodDonkpocketMoth]
   id: FoodDonkpocketMothWarm
   components:

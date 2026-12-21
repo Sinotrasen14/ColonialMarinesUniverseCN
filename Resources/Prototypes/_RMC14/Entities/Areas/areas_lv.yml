@@ -14,7 +14,7 @@
 - type: entity
   parent: RMCAreaLv624
   id: RMCAreaLv624Ground
-  name: 地面
+  name: "Ground"
   components:
   - type: Sprite
     state: green
@@ -29,7 +29,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleSouthEastJungle
-  name: 东南丛林
+  name: "Southeast Jungle"
   components:
   - type: Sprite
     state: southeast
@@ -37,7 +37,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleSouthCentralJungle
-  name: 中南部丛林
+  name: "Southern Central Jungle"
   components:
   - type: Sprite
     state: south
@@ -45,7 +45,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleSouthWestJungle
-  name: 西南丛林
+  name: "Southwest Jungle"
   components:
   - type: Sprite
     state: southwest
@@ -69,7 +69,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleWestJungle
-  name: 西部丛林
+  name: "Western Jungle"
   components:
   - type: Sprite
     state: west
@@ -95,7 +95,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleEastJungle
-  name: 东部丛林
+  name: "Eastern Jungle"
   components:
   - type: Sprite
     state: east
@@ -103,7 +103,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleNorthWestJungle
-  name: 西北丛林
+  name: "Northwest Jungle"
   components:
   - type: Sprite
     state: northwest
@@ -111,7 +111,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleNorthJungle
-  name: 北方丛林
+  name: "Northern Jungle"
   components:
   - type: Sprite
     state: north
@@ -119,7 +119,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleNorthEastJungle
-  name: 东北丛林
+  name: "Northeast Jungle"
   components:
   - type: Sprite
     state: northeast
@@ -127,7 +127,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleCentralJungle
-  name: 中央丛林
+  name: "Central Jungle"
   components:
   - type: Sprite
     state: central
@@ -135,7 +135,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleWestCentralJungle
-  name: 中西部丛林
+  name: "West Central Jungle"
   components:
   - type: Sprite
     state: west
@@ -145,7 +145,7 @@
 - type: entity
   parent: RMCAreaLv624GroundJungle
   id: RMCAreaLv624GroundJungleEastCentralJungle
-  name: 中东部丛林
+  name: "East Central Jungle"
   components:
   - type: Sprite
     state: east
@@ -153,7 +153,7 @@
 - type: entity
   parent: RMCAreaLv624Ground
   id: RMCAreaLv624GroundBarrens
-  name: 贫瘠之地
+  name: "Barrens"
   components:
   - type: Sprite
     state: yellow
@@ -161,7 +161,7 @@
 - type: entity
   parent: RMCAreaLv624GroundBarrens
   id: RMCAreaLv624GroundBarrensWestBarrens
-  name: 西部贫瘠之地
+  name: "Western Barrens"
   components:
   - type: Sprite
     state: west
@@ -185,7 +185,7 @@
 - type: entity
   parent: RMCAreaLv624GroundBarrens
   id: RMCAreaLv624GroundBarrensEastBarrens
-  name: 东部荒地
+  name: "Eastern Barrens"
   components:
   - type: Sprite
     state: east
@@ -209,7 +209,7 @@
 - type: entity
   parent: RMCAreaLv624GroundBarrens
   id: RMCAreaLv624GroundBarrensContainers
-  name: 容器
+  name: "Containers"
   components:
   - type: Sprite
     state: blue-red
@@ -217,7 +217,7 @@
 - type: entity
   parent: RMCAreaLv624GroundBarrens
   id: RMCAreaLv624GroundBarrensNorthEastBarrens
-  name: 东北荒地
+  name: "North Eastern Barrens"
   components:
   - type: Sprite
     state: northeast
@@ -241,7 +241,7 @@
 - type: entity
   parent: RMCAreaLv624GroundBarrens
   id: RMCAreaLv624GroundBarrensSouthWestBarrens
-  name: 西南贫瘠之地
+  name: "South Western Barrens"
   components:
   - type: Sprite
     state: southwest
@@ -249,7 +249,7 @@
 - type: entity
   parent: RMCAreaLv624GroundBarrens
   id: RMCAreaLv624GroundBarrensCentralBarrens
-  name: 中央贫瘠之地
+  name: "Central Barrens"
   components:
   - type: Sprite
     state: away1
@@ -257,7 +257,7 @@
 - type: entity
   parent: RMCAreaLv624GroundBarrens
   id: RMCAreaLv624GroundBarrensSouthEasternBarrens
-  name: 东南贫瘠之地
+  name: "South Eastern Barrens"
   components:
   - type: Sprite
     state: southeast
@@ -265,7 +265,7 @@
 - type: entity
   parent: RMCAreaLv624GroundBarrens
   id: RMCAreaLv624GroundBarrensSouthEasternJungleBarrens
-  name: 东南丛林荒地
+  name: "South East Jungle Barrens"
   components:
   - type: Sprite
     state: southeast
@@ -273,7 +273,7 @@
 - type: entity
   parent: RMCAreaLv624Ground
   id: RMCAreaLv624GroundRiver
-  name: 里弗
+  name: "River"
   components:
   - type: Sprite
     state: blueold
@@ -281,7 +281,7 @@
 - type: entity
   parent: RMCAreaLv624GroundRiver
   id: RMCAreaLv624GroundRiverWestRiver
-  name: 西部河
+  name: "Western River"
   components:
   - type: Sprite
     state: blueold
@@ -289,7 +289,7 @@
 - type: entity
   parent: RMCAreaLv624GroundRiver
   id: RMCAreaLv624GroundRiverCentralRiver
-  name: 中河区
+  name: "Central River"
   components:
   - type: Sprite
     state: purple
@@ -297,7 +297,7 @@
 - type: entity
   parent: RMCAreaLv624GroundRiver
   id: RMCAreaLv624GroundRiverEastRiver
-  name: 东河
+  name: "Eastern River"
   components:
   - type: Sprite
     state: bluenew
@@ -305,7 +305,7 @@
 - type: entity
   parent: RMCAreaLv624Ground
   id: RMCAreaLv624GroundColony
-  name: 维兰德-汤谷复合体
+  name: "Weyland-Yutani Compound"
   components:
   - type: Sprite
     state: green
@@ -313,7 +313,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColony
   id: RMCAreaLv624GroundColonyNorthNexusRoad
-  name: 北奈克瑟斯路
+  name: "North Nexus Road"
   components:
   - type: Sprite
     state: north
@@ -321,7 +321,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColony
   id: RMCAreaLv624GroundColonySouthMedbayRoad
-  name: 南医疗湾路
+  name: "South Medbay Road"
   components:
   - type: Sprite
     state: south
@@ -329,7 +329,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColony
   id: RMCAreaLv624GroundColonySouthNexusRoad
-  name: 南枢纽路
+  name: "South Nexus Road"
   components:
   - type: Sprite
     state: south
@@ -337,7 +337,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColony
   id: RMCAreaLv624GroundColonyWestNexusRoad
-  name: 西枢纽路
+  name: "West Nexus Road"
   components:
   - type: Sprite
     state: west
@@ -345,7 +345,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColony
   id: RMCAreaLv624GroundColonyNorthTcommsRoad
-  name: 北T-Comms路
+  name: "North T-Comms Road"
   components:
   - type: Sprite
     state: north
@@ -355,7 +355,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColony
   id: RMCAreaLv624GroundColonyWestTcommsRoad
-  name: 西T-Comms路
+  name: "West T-Comms Road"
   components:
   - type: Sprite
     state: west
@@ -365,7 +365,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColony
   id: RMCAreaLv624GroundColonyTelecomm
-  name: LZ1通信中继
+  name: "LZ1 Communications Relay"
   components:
   - type: Sprite
     state: ass_line
@@ -384,7 +384,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColonyTelecomm
   id: RMCAreaLv624GroundColonyTelecommCargo
-  name: 极北存储穹顶通信中继
+  name: "Far North Storage Dome Communications Relay"
   components:
   - type: Area
     linkedLz: dropship_lz1
@@ -392,7 +392,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColonyTelecomm
   id: RMCAreaLv624GroundColonyTelecommSwLz1
-  name: 西南LZ1通信中继站
+  name: "South-West LZ1 Communications Relay"
   components:
   - type: Area
     CAS: true
@@ -409,12 +409,12 @@
 - type: entity
   parent: RMCAreaLv624GroundColonyTelecomm
   id: RMCAreaLv624GroundColonyTelecommTcommdome
-  name: 电信穹顶通信中继站
+  name: "Telecomms Dome Communications Relay"
 
 - type: entity
   parent: RMCAreaLv624GroundColonyTelecommTcommdome
   id: RMCAreaLv624GroundColonyTelecommTcommdomeSouth
-  name: 南部电信穹顶通信中继
+  name: "South Telecomms Dome Communications Relay"
   components:
   - type: Area
     CAS: true
@@ -430,7 +430,7 @@
 - type: entity
   parent: RMCAreaLv624GroundColonyTelecomm
   id: RMCAreaLv624GroundColonyTelecommSwLz2
-  name: 西南 LZ2 通信中继站
+  name: "South-West LZ2 Communications Relay"
   components:
   - type: Area
     CAS: true
@@ -447,7 +447,7 @@
 - type: entity
   parent: RMCAreaLv624Ground
   id: RMCAreaLv624GroundCaves
-  name: 洞穴
+  name: "Caves"
   components:
   - type: Sprite
     state: cave
@@ -467,7 +467,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesWestCaves
-  name: 西部洞穴
+  name: "Western Caves"
   components:
   - type: Sprite
     state: away1
@@ -475,7 +475,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesSouthWestCaves
-  name: 西南洞穴
+  name: "South Western Caves"
   components:
   - type: Sprite
     state: red
@@ -483,7 +483,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesEastCaves
-  name: 东部洞穴
+  name: "Eastern Caves"
   components:
   - type: Sprite
     state: away
@@ -491,7 +491,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesCentralCaves
-  name: 中央洞穴
+  name: "Central Caves"
   components:
   - type: Sprite
     state: away4
@@ -499,7 +499,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesNorthWestCaves
-  name: 西北洞穴
+  name: "North Western Caves"
   components:
   - type: Sprite
     state: cave
@@ -507,7 +507,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesNorthEastCaves
-  name: 东北洞穴
+  name: "North Eastern Caves"
   components:
   - type: Sprite
     state: cave
@@ -515,7 +515,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesNorthCentralCaves
-  name: 中北部洞穴
+  name: "North Central Caves"
   components:
   - type: Sprite
     state: away3
@@ -523,7 +523,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesNorthCentralCavesLakeHouseTower
-  name: 湖畔小屋通信中继站
+  name: "Lake House Communications Relay"
   components:
   - type: Sprite
     state: yellow
@@ -542,7 +542,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesSouthCentralCaves
-  name: 中南部洞穴
+  name: "South Central Caves"
   components:
   - type: Sprite
     state: away2
@@ -550,7 +550,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesSouthEastCaves
-  name: 东南洞穴
+  name: "South East Caves"
   components:
   - type: Sprite
     state: away2
@@ -558,7 +558,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCaves
   id: RMCAreaLv624GroundCavesSandTemple
-  name: 沙之神殿
+  name: "Sand Temple"
   components:
   - type: Sprite
     state: bluenew
@@ -566,7 +566,7 @@
 - type: entity
   parent: RMCAreaLv624GroundCavesSandTemple
   id: RMCAreaLv624GroundCavesSandTemplePowered
-  name: 沙之神殿 - 已通电
+  name: "Sand Temple - Powered"
   components:
   - type: Sprite
     state: green
@@ -576,7 +576,7 @@
 - type: entity
   parent: RMCAreaLv624
   id: RMCAreaLv624Lazarus
-  name: 拉撒路
+  name: "Lazarus"
   components:
   - type: Sprite
     state: green
@@ -612,7 +612,7 @@
 - type: entity
   parent: RMCAreaLv624LazarusLandingZones
   id: RMCAreaLv624LazarusLandingZonesLz1
-  name: 阿拉莫着陆区
+  name: "Alamo Landing Zone"
   components:
   - type: Area
     linkedLz: dropship_lz1
@@ -620,7 +620,7 @@
 - type: entity
   parent: RMCAreaLv624LazarusLandingZones
   id: RMCAreaLv624LazarusLandingZonesLz2
-  name: 诺曼底登陆区
+  name: "Normandy Landing Zone"
   components:
   - type: Area
     linkedLz: dropship_lz2
@@ -628,7 +628,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusCorporateDome
-  name: 企业穹顶
+  name: "Corporate Dome"
   components:
   - type: Sprite
     state: green
@@ -638,7 +638,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusYggdrasil
-  name: 世界树
+  name: "Yggdrasil Tree"
   components:
   - type: Sprite
     state: atmos
@@ -657,7 +657,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusMedbay
-  name: 医疗舱
+  name: "Medbay"
   components:
   - type: Sprite
     state: medbay
@@ -667,7 +667,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusArmory
-  name: 军械库
+  name: "Armory"
   components:
   - type: Sprite
     state: armory
@@ -677,7 +677,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusSecurity
-  name: 安全性
+  name: "Security"
   components:
   - type: Sprite
     state: security
@@ -687,7 +687,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusCaptain
-  name: 指挥官官邸
+  name: "Commandant's Quarters"
   components:
   - type: Sprite
     state: captain
@@ -697,7 +697,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusHop
-  name: 人事办公室主任
+  name: "Head of Personnel's Office"
   components:
   - type: Sprite
     state: head_quarters
@@ -707,7 +707,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusKitchen
-  name: 厨房
+  name: "Kitchen"
   components:
   - type: Sprite
     state: kitchen
@@ -717,7 +717,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusCanteen
-  name: 食堂
+  name: "Canteen"
   components:
   - type: Sprite
     state: cafeteria
@@ -727,7 +727,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusMainHall
-  name: 主走廊
+  name: "Main Hallway"
   components:
   - type: Sprite
     state: hallc1
@@ -737,7 +737,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusToilet
-  name: 宿舍卫生间
+  name: "Dormitory Toilet"
   components:
   - type: Sprite
     state: toilet
@@ -745,7 +745,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusChapel
-  name: 查佩尔
+  name: "Chapel"
   components:
   - type: Sprite
     state: chapel
@@ -753,7 +753,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusSleepMale
-  name: 男生宿舍
+  name: "Male Dorm"
   components:
   - type: Sprite
     state: sleep
@@ -761,7 +761,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusSleepFemale
-  name: 女生宿舍
+  name: "Female Dorm"
   components:
   - type: Sprite
     state: sleep
@@ -771,7 +771,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusQuart
-  name: 军需官
+  name: "Quartermasters"
   components:
   - type: Sprite
     state: quart
@@ -781,7 +781,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusQuartstorage
-  name: 货舱
+  name: "Cargo Bay"
   components:
   - type: Sprite
     state: quartstorage
@@ -791,7 +791,7 @@
 - type: entity
   parent: RMCAreaLv624LazarusQuartstorage
   id: RMCAreaLv624LazarusQuartstorageOutdoors
-  name: 货舱区域
+  name: "Cargo Bay Area"
   components:
   - type: Sprite
     state: purple
@@ -811,7 +811,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusEngineering
-  name: 工程
+  name: "Engineering"
   components:
   - type: Sprite
     state: engine_smes
@@ -821,7 +821,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusComms
-  name: 通信中继
+  name: "Communications Relay"
   components:
   - type: Sprite
     state: tcomsatcham
@@ -831,7 +831,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusSecureStorage
-  name: 安全存储
+  name: "Secure Storage"
   components:
   - type: Sprite
     state: storage
@@ -844,7 +844,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusRobotics
-  name: 机器人学
+  name: "Robotics"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas.rsi
@@ -855,7 +855,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusResearch
-  name: 研究实验室
+  name: "Research Lab"
   components:
   - type: Sprite
     state: toxlab
@@ -865,7 +865,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusFitness
-  name: 健身房
+  name: "Fitness Room"
   components:
   - type: Sprite
     state: fitness
@@ -873,7 +873,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusHydroponics
-  name: 水培
+  name: "Hydroponics"
   components:
   - type: Sprite
     state: hydro
@@ -896,7 +896,7 @@
 - type: entity
   parent: RMCAreaLv624Landing
   id: RMCAreaLv624LandingConsole
-  name: LZ1 ‘枢纽’
+  name: "LZ1 'Nexus'"
   components:
   - type: Sprite
     state: tcomsatcham
@@ -906,7 +906,7 @@
 - type: entity
   parent: RMCAreaLv624Landing
   id: RMCAreaLv624LandingConsole2
-  name: LZ2 ‘机器人技术’
+  name: "LZ2 'Robotics'"
   components:
   - type: Sprite
     state: tcomsatcham
@@ -916,7 +916,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusCrashedShip
-  name: 坠毁的飞船
+  name: "Crashed Ship"
   components:
   - type: Sprite
     state: syndie-ship
@@ -924,7 +924,7 @@
 - type: entity
   parent: RMCAreaLv624Lazarus
   id: RMCAreaLv624LazarusCrashedShipContainers
-  name: 坠毁飞船集装箱
+  name: "Crashed Ship Containers"
   components:
   - type: Sprite
     state: syndie-ship

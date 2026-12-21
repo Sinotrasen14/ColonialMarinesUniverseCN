@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaSpace
-  name: 空间
+  name: "Space"
   suffix: Space Area
   components:
   - type: Area
@@ -16,7 +16,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaAdmin
-  name: 管理员房间
+  name: "Admin room"
   components:
   - type: Sprite
     state: start
@@ -38,17 +38,17 @@
 - type: entity
   parent: RMCAreaAdminDroppod
   id: RMCAreaAdminDroppodHolding
-  name: 管理员补给空投舱
+  name: "Admin Supply Drops Droppod"
 
 - type: entity
   parent: RMCAreaAdminDroppod
   id: RMCAreaAdminDroppodLoading
-  name: 管理员空投补给加载中
+  name: "Admin Supply Drops Loading"
 
 - type: entity
   parent: RMCAreaSpace
   id: RMCAreaSpaceHighalt
-  name: 高海拔
+  name: "High Altitude"
   components:
   - type: Sprite
     state: blue
@@ -56,7 +56,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaStart
-  name: 起始区域
+  name: "start area"
   components:
   - type: Sprite
     state: start
@@ -74,7 +74,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaCentcom
-  name: 废弃的中央司令部
+  name: "abandoned Centcom"
   components:
   - type: Sprite
     state: centcom
@@ -92,17 +92,17 @@
 - type: entity
   parent: RMCAreaCentcom
   id: RMCAreaCentcomControl
-  name: 废弃的中央司令部控制
+  name: "abandoned Centcom Control"
 
 - type: entity
   parent: RMCAreaCentcom
   id: RMCAreaCentcomLiving
-  name: 废弃的中央司令部生活区
+  name: "abandoned Centcom Living Quarters"
 
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaTdome
-  name: 废弃的雷霆穹顶
+  name: "abandoned Thunderdome"
   components:
   - type: Sprite
     state: thunder
@@ -123,7 +123,7 @@
 - type: entity
   parent: RMCAreaTdome
   id: RMCAreaTdomeTdome1
-  name: 废弃的雷霆穹顶（第1队）
+  name: "abandoned Thunderdome (Team 1)"
   components:
   - type: Sprite
     state: green
@@ -131,7 +131,7 @@
 - type: entity
   parent: RMCAreaTdome
   id: RMCAreaTdomeTdome2
-  name: 废弃的雷霆穹顶（2队）
+  name: "abandoned Thunderdome (Team 2)"
   components:
   - type: Sprite
     state: yellow
@@ -139,7 +139,7 @@
 - type: entity
   parent: RMCAreaTdome
   id: RMCAreaTdomeTdomeadmin
-  name: 废弃的雷霆穹顶（管理员）
+  name: "abandoned Thunderdome (Admin.)"
   components:
   - type: Sprite
     state: purple
@@ -147,7 +147,7 @@
 - type: entity
   parent: RMCAreaTdome
   id: RMCAreaTdomeTdomeobserve
-  name: 废弃的雷霆穹顶（观察者。）
+  name: "abandoned Thunderdome (Observer.)"
   components:
   - type: Sprite
     state: purple

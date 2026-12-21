@@ -1,8 +1,8 @@
 - type: entity
   id: FatExtractor
   parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
-  name: 脂质提取器 | lipid extractor
-  description: 安全有效地从对象中提取多余脂肪。 | Safely and efficiently extracts excess fat from a subject.
+  name: "lipid extractor"
+  description: "Safely and efficiently extracts excess fat from a subject."
   components:
   - type: FatExtractor
     minHungerThreshold: Peckish

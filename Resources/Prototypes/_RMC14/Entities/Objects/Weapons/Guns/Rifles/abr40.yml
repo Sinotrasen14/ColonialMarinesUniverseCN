@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
-  name: ABR-40 狩猎步枪
+  name: "ABR-40 hunting rifle"
   id: RMCWeaponRifleABR40
-  description: L42A战斗步枪的民用版。几乎完全相同，甚至可与L42弹匣交叉通用，只是别把枪托拆下来。
+  description: "The civilian version of the L42A battle rifle. Almost identical and even cross-compatible with L42 magazines, just don't take the stock off."
   suffix: Filled
   components:
   # cmu edit start: built-in ammo counter
@@ -95,9 +95,9 @@
 
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
-  name: ABR-40 战术狩猎步枪
+  name: "ABR-40 Tactical hunting rifle"
   id: RMCWeaponRifleABR40Tactical
-  description: L42A 战斗步枪的民用版本，常由海军陆战队使用。它几乎与 L42 完全相同，甚至能与 L42 弹匣交叉通用，只是别把枪托拆下来。这支步枪似乎有着独特的战术风蓝黑色枪身部件，以及一些杂七杂八的售后改装。
+  description: "The civilian version of the L42A battle rifle that is often wielded by Marines. Almost identical and even cross-compatible with L42 magazines, just don't take the stock off. This rifle seems to have unique tacticool blue-black furniture alongside some miscellaneous aftermarket modding."
   suffix: Filled
   components:
   # cmu edit start: built-in ammo counter
@@ -200,8 +200,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleABR40
-  name: ABR-40 弹匣（10×24毫米）
-  description: 一个装有全金属被甲弹的 ABR-40 弹匣，可在射击场或狩猎时使用。理论上可与 L42A 战斗步枪交叉兼容。
+  name: "ABR-40 magazine (10x24mm)"
+  description: "An ABR-40 magazine loaded with full metal jacket ammunition, for use at the firing range or while hunting. Theoretically cross-compatible with an L42A battle rifle."
   components:
   - type: Tag
     tags:

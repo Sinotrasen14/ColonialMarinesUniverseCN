@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWall
   id: CMUWallMineableLV376
-  name: 脆弱的岩石
-  description: 这块岩石看起来很脆弱。一把镐就能轻易将它挖开。开挖吧！
+  name: "fragile rock"
+  description: "This section of rock seems fragile. A pickaxe could do away with it easily. Strike the earth!"
   suffix: Mining, Barren
   components:
   - type: Sprite
@@ -43,8 +43,8 @@
 - type: entity
   parent: CMUWallMineableLV376
   id: CMUWallMineableLV376Steel
-  name: 高品位磁铁矿矿床
-  description: 你的开采努力没有白费，你挖到了金子——呃，是铁！
+  name: "high grade magnetite deposit"
+  description: "Your mining efforts were not in vain, you have struck gold- er, iron!"
   suffix: Mining, Steel
   components:
   - type: Sprite

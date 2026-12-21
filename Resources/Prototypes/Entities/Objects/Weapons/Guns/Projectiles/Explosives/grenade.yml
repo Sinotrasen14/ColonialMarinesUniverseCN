@@ -2,7 +2,7 @@
   parent: BaseBullet
   id: PelletClusterRubber
   categories: [HideSpawnMenu]
-  name: 颗粒（球，橡胶） | pellet (ball, rubber)
+  name: "pellet (ball, rubber)"
   components:
   - type: Projectile
     damage:
@@ -17,7 +17,7 @@
   parent: BaseBullet
   id: PelletClusterLethal
   categories: [HideSpawnMenu]
-  name: 弹丸（球，致命） | pellet (ball, lethal)
+  name: "pellet (ball, lethal)"
   components:
   - type: Projectile
     damage:
@@ -30,7 +30,7 @@
   parent: BaseBulletIncendiary
   id: PelletClusterIncendiary
   categories: [HideSpawnMenu]
-  name: 燃烧弹丸（球，燃烧型） | pellet (ball, incendiary)
+  name: "pellet (ball, incendiary)"
   components:
   - type: Projectile
     damage:
@@ -47,7 +47,7 @@
   parent: BaseBullet
   id: PelletClusterLessLethal
   categories: [HideSpawnMenu]
-  name: 弹丸（球，低致命性） | pellet (ball, less lethal)
+  name: "pellet (ball, less lethal)"
   components:
   - type: Projectile
     damage:

@@ -1,8 +1,8 @@
 - type: entity
-  name: 无线电干扰器
+  name: "radio jammer"
   parent: BaseItem
   id: AU14RadioJammer
-  description: 该装置会干扰附近的对外无线电通信，包括友方通信。
+  description: "This device will disrupt nearby outgoing radio communication, including friendly communications."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Devices/atmos_scanner.rsi

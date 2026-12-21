@@ -1,0 +1,1 @@
+ent-CMSPPSOFCockpit = { "cockpit" }

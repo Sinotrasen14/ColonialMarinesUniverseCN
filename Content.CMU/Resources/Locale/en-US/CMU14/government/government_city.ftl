@@ -67,20 +67,13 @@ rumc-license-card-examine = 许可证：{ $type }。持有人：{ $holder }。�
 rumc-license-card-valid = 有效，还剩 { $minutes } 分钟。
 rumc-license-card-expired = 已过期。
 rumc-license-card-revoked = 已收回。
-ent-RUMCCityLicenseCard = 城市许可证卡
-    .desc = 市长发放的许可证卡片。仔细查看以读取上面的内容。
-ent-RUMCCityLicenseCardWeapon = 武器许可卡
-    .desc = 行政部门发放的许可证卡片。仔细查看以读取上面的内容。
-ent-RUMCCityLicenseCardTrade = 贸易许可证卡
-    .desc = 行政部门发放的许可证卡片。仔细查看以读取上面的内容。
-ent-RUMCCityLicenseCardMining = 采矿许可证卡
-    .desc = 行政部门发放的许可证卡片。仔细查看以读取上面的内容。
-ent-RUMCCityLicenseCardNightWork = 夜班工作许可卡
-    .desc = 行政部门发放的许可证卡片。仔细查看以读取上面的内容。
-ent-RUMCCityLicenseCardBuild = 建筑许可卡
-    .desc = 行政部门发放的许可证卡片。仔细查看以读取上面的内容。
-ent-RUMCCityDeedCard = 地块契约
-    .desc = 城市地块的契约。仔细查看以了解它属于谁以及在哪里。
+
+
+
+
+
+
+
 
 # The lenders
 rumc-lender-city-bank-name = 城市银行
@@ -184,5 +177,3 @@ rumc-zone-trade-name = 贸易
 rumc-zone-trade-desc = 广场旁的商店和商铺。租金最贵。
 rumc-zone-production-name = 生产
 rumc-zone-production-desc = 工坊、熔炉、车间。租金中等。
-ent-RUMCSurveyorTablet = 测量员平板
-    .desc = 带有城市规划图的指令平板。右键点击以标记区域；拿在手中时，已标记的区域会显示在地面上方。

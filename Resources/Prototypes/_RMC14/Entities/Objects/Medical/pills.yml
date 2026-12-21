@@ -1,8 +1,8 @@
 - type: entity
-  name: 药丸
+  name: "pill"
   parent: BaseItem
   id: CMPill
-  description: "一粒药丸。"
+  description: "A pill."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Chemistry/pills.rsi
@@ -262,7 +262,7 @@
 - type: entity
   parent: CMPill
   id: RMCPillCyanide
-  description: 一颗氰化物药丸。不要吞下这个！
+  description: "A cyanide pill. Don't swallow this!"
   components:
   - type: Solution
     id: food

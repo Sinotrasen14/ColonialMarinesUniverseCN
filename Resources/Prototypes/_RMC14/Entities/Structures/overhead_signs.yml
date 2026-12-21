@@ -1,7 +1,7 @@
 - type: entity
   id: RMCOverheadSign
   abstract: true
-  name: 标志
+  name: "sign"
   placement:
     mode: PlaceFree # CMU14: was SnapgridCenter
     snap:
@@ -46,8 +46,8 @@
 - type: entity
   parent: RMCOverheadSign
   id: RMCOverheadSignBarCrow
-  name: 溺水乌鸦酒吧
-  description: 一块“溺水乌鸦”酒吧的招牌。这块招牌老旧且破败不堪。
+  name: "The Drowning Crow Bar"
+  description: "A sign for 'The Drowning Crow' bar. The sign is old and delapitated."
   components:
   - type: Sprite
     state: crow_bar

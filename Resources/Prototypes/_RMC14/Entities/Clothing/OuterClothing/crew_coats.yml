@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCBaseJacket
   id: RMCCoatCorrespondent
-  name: 战地记者夹克
-  description: 为最时尚的战地记者准备的夹克
+  name: "combat correspondent jacket"
+  description: "A jacket for the most fashionable war correspondents."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -38,8 +38,8 @@
   - RMCAllowSuitStorageClothingHazardVest
   - RMCBaseJacket
   id: RMCHazardVest
-  name: 橙色危险警示背心
-  description: 一件在工作区域使用的橙色高能见度背心。
+  name: "orange hazard vest"
+  description: "An orange high-visibility vest used in work zones."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/orange.rsi
@@ -51,8 +51,8 @@
 - type: entity
   parent: RMCHazardVest
   id: RMCHazardVestBlue
-  name: 蓝色危险防护背心
-  description: 用于作业区的蓝色高可视性背心。
+  name: "blue hazard vest"
+  description: "A blue high-visibility vest used in work zones."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/blue.rsi
@@ -60,9 +60,9 @@
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/blue.rsi
 - type: entity
   parent: RMCHazardVest
-  name: 黄色警示背心
+  name: "yellow hazard vest"
   id: RMCHazardVestYellow
-  description: 用于工作区域的黄色高可见度背心。
+  description: "A yellow high-visibility vest used in work zones."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/yellow.rsi
@@ -71,8 +71,8 @@
 - type: entity
   parent: RMCHazardVest
   id: RMCHazardVestBlack
-  name: 黑色警示背心
-  description: 一款面向小众市场的黑色背心，据称是高可见度背心，据称用于工作区域。配有超反光条带。背心上的标签坚称，它完全符合联合国所有工作场所安全标准。
+  name: "black hazard vest"
+  description: "A niche-market, black, allegedly high-visibility vest supposedly used in work zones. Features extra-reflective tapes. The etiquette on the vest insists that it's fully compliant with all the United Nations workplace safety standards."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/black.rsi
@@ -81,8 +81,8 @@
 - type: entity
   parent: RMCHazardVest
   id: RMCHazardVestGreen
-  name: 绿色警示背心
-  description: 绿色和白色高可见度背心，用于作业区域。
+  name: "green hazard vest"
+  description: "A green and white high-visibility vest used in work zones."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/green.rsi
@@ -91,8 +91,8 @@
 - type: entity
   parent: RMCHazardVest
   id: RMCHazardVestWeyamart
-  name: WeyMart 背心
-  description: 一件蓝色的“WeyMart”员工背心，带有姓名牌等所有配件。
+  name: "weymart vest"
+  description: "A blue 'WeyMart' employee vest, with name tag and all."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/weyamart.rsi
@@ -101,8 +101,8 @@
 - type: entity
   parent: RMCHazardVest
   id: RMCHazardVestTMCC
-  name: 塔尔塔罗斯矿业危险警示背心
-  description: 用于作业区域的黑色高可视性背心。
+  name: "Tartarus-Mining hazard vest"
+  description: "A black high-visibility vest used in work zones."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/tmcc.rsi
@@ -111,8 +111,8 @@
 - type: entity
   parent: RMCHazardVest
   id: RMCHazardVestEMT
-  name: EMT - 红色警示背心
-  description: 一件红白相间的EMT高可视性危险警示背心，用于工作区域。
+  name: "EMT - red hazard vest"
+  description: "A red and white EMT high-visibility hazard vest used in work zones."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/emt.rsi
@@ -122,7 +122,7 @@
   parent: RMCHazardVest
   id: RMCHazardVestEMTGreen
   name: EMT - green hazard vest
-  description: 一件用于工作区域的绿白相间 EMT 高能见度警示背心。
+  description: "A green and white EMT high-visibility hazard vest used in work zones."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/HazardVests/emt_green.rsi
@@ -133,8 +133,8 @@
   - RMCAllowSuitStorageClothingLabcoat
   - RMCBaseJacketButtonable
   id: RMCLabcoat
-  name: 实验服
-  description: 一套可防止轻微化学品溢溅的防护服。
+  name: "labcoat"
+  description: "A suit that protects against minor chemical spills."
   components:
   - type: CMUConcealsHolsters # CMU14
   - type: Sprite
@@ -151,12 +151,12 @@
   - RMCBaseJacketButtonableOpened
   - RMCLabcoat
   id: RMCLabcoatOpened
-  name: 实验服
+  name: "labcoat"
 - type: entity
   parent: RMCLabcoat
   id: RMCLabcoatCMO
-  name: 首席医疗官的实验服
-  description: 一件绿色流线型长款实验服，旨在彰显更高级别的医疗人员。其面料对化学危害有更好的防护。
+  name: "chief medical officer's labcoat"
+  description: "A green sleek long labcoat, designed to distinguish a higher ranking medical personnel. Fabric has a better protection against chemical hazards."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Labcoats/cmolabcoat.rsi
@@ -169,7 +169,7 @@
   - RMCBaseJacketButtonableOpened
   - RMCLabcoatCMO
   id: RMCLabcoatCMOOpened
-  name: 首席医疗官的实验服
+  name: "chief medical officer's labcoat"
 - type: entity
   parent: RMCLabcoat
   id: RMCLabcoatLong
@@ -184,7 +184,7 @@
   - RMCBaseJacketButtonableOpened
   - RMCLabcoatLong
   id: RMCLabcoatLongOpened
-  name: 实验服
+  name: "labcoat"
 - type: entity
   parent: RMCLabcoat
   id: RMCLabcoatShort
@@ -199,7 +199,7 @@
   - RMCBaseJacketButtonableOpened
   - RMCLabcoatShort
   id: RMCLabcoatShortOpened
-  name: 实验服
+  name: "labcoat"
 - type: entity
   parent: RMCLabcoat
   id: RMCLabcoatBrown
@@ -214,13 +214,13 @@
   - RMCBaseJacketButtonableOpened
   - RMCLabcoatBrown
   id: RMCLabcoatBrownOpened
-  name: 实验服
+  name: "labcoat"
 - type: entity
   parent: RMCLabcoat
   id: RMCLabcoatVirology
   suffix: Virology
-  name: 病毒学家的实验服
-  description: 一件能防护轻微化学泼溅的防护服。对生物危害的防护略优于标准型号。肩部有一条绿色条纹。
+  name: "Virologist labcoat"
+  description: "A suit that protects against minor chemical spills. Offers slightly more protection against biohazards than the standard model. Has a green stripe on the shoulder."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Labcoats/virology.rsi
@@ -231,12 +231,12 @@
   - RMCBaseJacketButtonableOpened
   - RMCLabcoatVirology
   id: RMCLabcoatVirologyOpened
-  name: 实验服
+  name: "labcoat"
 - type: entity
   parent: RMCLabcoat
   id: RMCLabcoatScience
-  name: 研究员的实验服
-  description: 一件高品质的实验服，似乎学者和研究人员都会穿。它有一种独特的皮革质感，并促使你踏上冒险之旅。
+  name: "researcher's labcoat"
+  description: "A high-quality labcoat, seemingly worn by scholars and researchers alike. It has a distinct leathery feel to it, and goads you towards adventure."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Labcoats/sciencecoat.rsi
@@ -249,14 +249,14 @@
   - RMCBaseJacketButtonableOpened
   - RMCLabcoatScience
   id: RMCLabcoatScienceOpened
-  name: 研究员的实验服
+  name: "researcher's labcoat"
 - type: entity
   parent:
   - RMCAllowSuitStorageClothingChefApron
   - ClothingOuterBase
   id: RMCMedicalApron
-  name: 医用围裙
-  description: 一件基础且无菌的白色围裙，适合手术，当然也适合其他医疗操作。
+  name: "medical apron"
+  description: "A basic and sterile white apron, good for surgical and, of course, other medical practices."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Labcoats/medicalapron.rsi
@@ -268,8 +268,8 @@
 - type: entity
   parent: RMCMedicalApron
   id: RMCHydroApron
-  name: 围裙
-  description: 一件基础的蓝色围裙。
+  name: "apron"
+  description: "A basic blue apron."
   components:
   - type: Sprite
     sprite: Clothing/OuterClothing/Misc/apronbotanist.rsi
@@ -278,13 +278,13 @@
 - type: entity
   parent: RMCMedicalApron
   id: RMCChefApron
-  name: 经典厨师围裙
-  description: 一件基础、单调的白色厨师围裙。
+  name: "A classic chef's apron"
+  description: "A basic, dull, white chef's apron."
 - type: entity
   parent: RMCMedicalApron
   id: RMCDailyGrindApron
-  name: 红色围裙
-  description: 一件基础的红色围裙。
+  name: "red apron"
+  description: "A basic red apron."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Labcoats/apron_daily_grind.rsi
@@ -295,8 +295,8 @@
   - RMCAllowSuitStorageClothingChefApron
   - ClothingOuterBase
   id: RMCOuterEngineeringUtilityOversuit
-  name: 维兰德-汤谷工程师通用外罩服
-  description: 一套维兰德-汤谷工程师多用途制服。被维兰德-汤谷殖民地工程师用作通用多用途外罩服。
+  name: "Weyland-Yutani engineer utility oversuit"
+  description: "A Weyland-Yutani engineer utility uniform. Used as a general purpose utility oversuit by Weyland-Yutani colony engineers."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Misc/weya_engineer_jacket.rsi

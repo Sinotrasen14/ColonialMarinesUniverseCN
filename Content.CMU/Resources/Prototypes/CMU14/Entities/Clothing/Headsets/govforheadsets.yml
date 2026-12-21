@@ -2,14 +2,14 @@
 - type: entity
   parent: AU14EncryptionKey
   id: AU14EncryptionKeyGovfor # blank key, channel set by SquadSystem.cs
-  name: GOVFOR 加密密钥
-  description: 用于在 GOVFOR 频道上通信的加密密钥，会自动分配正确的频道。
+  name: "GOVFOR encryption key"
+  description: "An encryption key used to communicate on the GOVFOR channel, it is automatically assigned the right channel."
 
 - type: entity
   parent: AU14EncryptionKeyGovfor
   id: AU14EncryptionKeyGovforBravo
-  name: GOVFOR Bravo 加密密钥
-  description: 用于在 GOVFOR Bravo 频道上通信的加密密钥。
+  name: "GOVFOR Bravo encryption key"
+  description: "An encryption key used to communicate on the GOVFOR Bravo channel."
   components:
   - type: EncryptionKey
     channels:
@@ -19,8 +19,8 @@
 - type: entity
   parent: AU14EncryptionKeyGovfor
   id: AU14EncryptionKeyGovforCharlie
-  name: GOVFOR Charlie 加密密钥
-  description: 用于在 GOVFOR Charlie 频道上通信的加密密钥。
+  name: "GOVFOR Charlie encryption key"
+  description: "An encryption key used to communicate on the GOVFOR Charlie channel."
   components:
   - type: EncryptionKey
     channels:
@@ -30,8 +30,8 @@
 - type: entity
   parent: AU14EncryptionKeyGovfor
   id: AU14EncryptionKeyGovforCommand
-  name: GOVFOR 指挥加密密钥
-  description: 用于在所有可用 GOVFOR 频道上通信的加密密钥。
+  name: "GOVFOR Command encryption key"
+  description: "An encryption key used to communicate on all available GOVFOR channels."
   components:
   - type: EncryptionKey
     channels:
@@ -48,8 +48,8 @@
 - type: entity
   parent: AU14EncryptionKeyGovfor
   id: AU14EncryptionKeyGovforCommandOnly
-  name: GOVFOR 仅指挥加密密钥
-  description: 用于在 GOVFOR 指挥频道上通信的加密密钥。
+  name: "GOVFOR Command-only encryption key"
+  description: "An encryption key used to communicate on the GOVFOR Command channels."
   components:
   - type: EncryptionKey
     channels:
@@ -59,8 +59,8 @@
 - type: entity
   parent: AU14EncryptionKeyGovfor
   id: AU14EncryptionKeyGovforIntel
-  name: GOVFOR 情报加密密钥
-  description: 用于在 GOVFOR 情报频道上通信的加密密钥。
+  name: "GOVFOR Intel encryption key"
+  description: "An encryption key used to communicate on the GOVFOR Intel channel."
   components:
   - type: EncryptionKey
     channels:
@@ -91,8 +91,8 @@
 - type: entity
   parent: AU14EncryptionKeyGovfor
   id: AU14EncryptionKeyGovforJTAC
-  name: GOVFOR JTAC 加密密钥
-  description: 用于在 GOVFOR ATC 频道上通信的加密密钥。
+  name: "GOVFOR JTAC encryption key"
+  description: "An encryption key used to communicate on the GOVFOR ATC channel."
   components:
   - type: EncryptionKey
     channels:
@@ -101,8 +101,8 @@
 - type: entity
   parent: AU14EncryptionKeyGovfor
   id: AU14EncryptionKeyGovforMILP
-  name: GOVFOR MP 加密密钥
-  description: 用于在 GOVFOR MP 频道上通信的加密密钥。
+  name: "GOVFOR MP encryption key"
+  description: "An encryption key used to communicate on the GOVFOR MP channel."
   components:
   - type: EncryptionKey
     channels:
@@ -112,8 +112,8 @@
 - type: entity
   parent: AU14HeadsetMilitaryBase
   id: AU14HeadsetGovforMarine
-  name: GOVFOR 班组无线电耳机
-  description: 供GOVFOR人员通过无线电进行通信使用。
+  name: "GOVFOR section radio headset"
+  description: "This is used by GOVFOR personnel to communicate on the radio."
   components:
   - type: Sprite
     state: generic_headset
@@ -134,8 +134,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: AU14HeadsetGovforCommand
-  name: GOVFOR指挥无线电耳机
-  description: 供GOVFOR指挥成员通过无线电进行通信使用。
+  name: "GOVFOR Command radio headset"
+  description: "This is used by GOVFOR command members to communicate on the radio."
   components:
   - type: Sprite
     state: mco_headset
@@ -157,8 +157,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: AU14HeadsetGovforMarineSL
-  name: GOVFOR SL无线电耳机
-  description: 供GOVFOR班长通过无线电进行通信使用。
+  name: "GOVFOR SL radio headset"
+  description: "This is used by GOVFOR section leaders to communicate on the radio."
   components:
   - type: ContainerFill
     containers:
@@ -170,8 +170,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: AU14HeadsetGovforMarineFTL
-  name: GOVFOR FTL无线电耳机
-  description: 供GOVFOR火力组长通过无线电进行通信使用。
+  name: "GOVFOR FTL radio headset"
+  description: "This is used by GOVFOR fireteam leaders to communicate on the radio."
   components:
   - type: ContainerFill
     containers:
@@ -184,8 +184,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: CMU14HeadsetGovforJTAC
-  name: GOVFOR JTAC无线电耳机
-  description: 供GOVFOR人员通过无线电进行通信使用，包括JTAC频道。
+  name: "GOVFOR JTAC radio headset"
+  description: "This is used by GOVFOR personnel to communicate on the radio, including the JTAC channel."
   components:
   - type: ContainerFill
     containers:
@@ -224,8 +224,8 @@
 - type: entity
   parent: RMCHeadsetShip
   id: AU14HeadsetGovforAuxiliary
-  name: GOVFOR辅助支援耳机
-  description: 供GOVFOR辅助支援成员使用，用于无线电通信。
+  name: "GOVFOR Auxiliary support headset"
+  description: "This is used by GOVFOR auxiliary support members to communicate on the radio."
   components:
   - type: ContainerFill
     containers:
@@ -271,8 +271,8 @@
 - type: entity
   parent: AU14HeadsetGovforMarine
   id: AU14HeadsetGovforMarineMP
-  name: GOVFOR宪兵无线电耳机
-  description: 供GOVFOR宪兵使用，用于无线电通信。
+  name: "GOVFOR MP radio headset"
+  description: "This is used by GOVFOR military police to communicate on the radio."
   components:
   - type: ContainerFill
     containers:
@@ -302,8 +302,8 @@
 - type: entity
   parent: RMCBaseUniformAccessory
   id: AU14GOVFORIOHeadset
-  name: GOVFOR 情报耳机
-  description: 一款内置摄像头、可远程查看的可隐藏无线电。将其戴在耳中或夹在制服上，即可使用情报通讯。
+  name: "GOVFOR Intel earpiece"
+  description: "A small, concealable earpiece used by Intelligence operatives. Virtually invisible when worn, it clips discreetly onto a uniform, this one has a built in camera for remote viewing."
   suffix: GOVFOR, IO
   components:
   - type: Clothing

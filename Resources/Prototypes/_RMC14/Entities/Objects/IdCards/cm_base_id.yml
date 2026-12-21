@@ -2,8 +2,8 @@
 - type: entity
   parent: [Clothing, CMIDCardBase]
   id: CMIDCardStandardDogtag
-  name: 狗牌
-  description: 一枚海军陆战队狗牌。
+  name: "dog tag"
+  description: "A marine dog tag."
   categories: [HideSpawnMenu]
   components:
   - type: Item
@@ -74,8 +74,8 @@
 - type: entity
   parent: BaseItem
   id: RMCInformationDogtagProp
-  name: 褪色的信息狗牌
-  description: 一名阵亡陆战队员的信息狗牌。它看起来破旧不堪，名字也已磨损。
+  name: "faded information dog tag"
+  description: "A fallen marine's information dog tag. It looks battered and the name is worn out."
   components:
   - type: Item
     size: Tiny
@@ -89,8 +89,8 @@
 - type: entity
   parent: BaseItem
   id: RMCInformationDogtag
-  name: 信息狗牌
-  description: 一名阵亡陆战队员的信息狗牌。
+  name: "information dog tag"
+  description: "A fallen marine's information dog tag."
   components:
   - type: Item
     size: Tiny
@@ -139,13 +139,13 @@
 - type: entity
   parent: RMCInformationDogtag
   id: CMUAllergyDogtag
-  name: 医疗警示标签
-  description: 列出佩戴者需谨慎治疗的医疗状况的标签。
+  name: "medical alert tag"
+  description: "A tag listing a medical condition its wearer needs treated carefully."
 
 - type: entity
   id: RMCDogtagProp
-  name: 狗牌
-  description: 一名阵亡海军陆战队员的狗牌，不见尸体。
+  name: "dog tag"
+  description: "A fallen marine's dog tag, no body in sight."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/CMIDs/dogtags.rsi
@@ -157,8 +157,8 @@
 - type: entity
   parent: Clothing
   id: CMIDCardBase
-  name: 身份识别全息徽章
-  description: 一片经过编码的压缩玻璃纤维。用于身份识别和访问控制。
+  name: "identification holo-badge"
+  description: "A slice of encoded compressed fiber glass. Used for identification and access control."
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -186,8 +186,8 @@
 - type: entity
   parent: CMIDCardBase
   id: CMIDCardGold
-  name: 金色身份识别全息徽章
-  description: 一枚镀金全息徽章，彰显权力与威势。
+  name: "gold identification holo-badge"
+  description: "A gold plated holo-badge which shows power and might."
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -201,8 +201,8 @@
 - type: entity
   parent: CMIDCardBase
   id: CMIDCardSilver
-  name: 银色身份识别全息徽章
-  description: 一枚镀银全息徽章，彰显荣誉与奉献。
+  name: "silver identification holo-badge"
+  description: "A silver plated holo-badge which shows honour and dedication."
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -216,8 +216,8 @@
 - type: entity
   parent: CMIDCardBase
   id: CMIDCardLanyard
-  name: 身份识别全息挂绳
-  description: 粗糙的全息挂绳。要多廉价有多廉价。
+  name: "identification holo-lanyard"
+  description: "A crude holo-lanyard. As cheap as they come."
   categories: [HideSpawnMenu]
   components:
   - type: Sprite

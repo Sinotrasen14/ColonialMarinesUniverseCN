@@ -17,8 +17,8 @@
 - type: entity
   parent: SheetOtherBase
   id: CMSheetPhoron
-  name: 固态福龙Phoron
-  description: 福隆是一种极其稀有且具有奇特性质的矿物，常用于前沿研究。考虑到它可能具有相当强的毒性和易燃性，仅仅要将其制成稳定的固态形式就已经够困难了。
+  name: "solid phoron"
+  description: "Phoron is an extremely rare mineral with exotic properties, often used in cutting-edge research. Just getting it into a stable, solid form is already difficult enough, considering it can be quite toxic and flammable."
   suffix: Full
   components:
   - type: Material
@@ -104,8 +104,8 @@
 - type: entity
   parent: SheetOtherBase
   id: RMCPlankWood
-  name: 木板
-  description: 只能猜测这是一堆木头。
+  name: "wooden plank"
+  description: "One can only guess that this is a bunch of wood."
   suffix: Full
   components:
   - type: Material
@@ -232,8 +232,8 @@
 - type: entity
   parent: SheetOtherBase
   id: RMCSheetAluminum
-  name: 铝
-  description: 一种银白色软金属，属于硼族。由于其密度低，常被用作飞机结构材料。
+  name: "aluminum"
+  description: "A silvery-white soft metal of the boron group. Because of its low density it is often used as a structural material in aircraft."
   suffix: Full
   components:
   - type: Material

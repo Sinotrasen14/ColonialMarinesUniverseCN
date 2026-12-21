@@ -1,20 +1,20 @@
 - type: entity
   parent: DoorElectronics
   id: CMAirlockCircuitBoard
-  name: 气闸电路板
-  description: 用于气闸的电子电路板。
+  name: "airlock circuit board"
+  description: "An electronics board used in airlocks."
 
 - type: entity
   parent: CMMiniTank
   id: RMCES11MobileFuelCanister
-  name: ES-11 移动式燃料罐
-  description: 用于现场维修与补给的紧凑型焊接燃料罐。
+  name: "ES-11 mobile fuel canister"
+  description: "A compact welding fuel canister for field repairs and refills."
 
 - type: entity
   parent: BaseStorageItem
   id: RMCSynthRepairKit
-  name: 合成修复套件
-  description: 用于合成结构修复的紧凑型现场工具与替换线缆套件。
+  name: "synthetic repair kit"
+  description: "A compact kit of field tools and replacement cabling for synthetic structural repairs."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/engineer_kit.rsi
@@ -66,7 +66,7 @@
 - type: entity
   parent: RMCSynthRepairKit
   id: RMCSynthRepairKitEliteFilled
-  name: 精英合成维修包
+  name: "elite synthetic repair kit"
   suffix: Filled
   components:
   - type: StorageFill

@@ -1,8 +1,8 @@
 - type: entity
-  name: 干草切割机 | haycutters
+  name: "haycutters"
   parent: BaseItem
   id: Haycutters
-  description: 这会切断电线。哞！ | This kills the wire. Moo!
+  description: "This kills the wire. Moo!"
   components:
   - type: Sprite
     sprite: Objects/Tools/Cowtools/haycutters.rsi
@@ -25,10 +25,10 @@
   - type: BotanySampleTaker
 
 - type: entity
-  name: 情绪驱动 | moodriver
+  name: "moodriver"
   parent: BaseItem
   id: Moodriver
-  description: 转向使用。哞！ | Turn to use. Moo!
+  description: "Turn to use. Moo!"
   components:
   - type: Sprite
     sprite: Objects/Tools/Cowtools/moodriver.rsi
@@ -48,10 +48,10 @@
     speedModifier: 0.05
 
 - type: entity
-  name: 沃奇 | wronch
+  name: "wronch"
   parent: BaseItem
   id: Wronch
-  description: 沃奇的东西。哞！ | Wronch thing. Moo!
+  description: "Wronch thing. Moo!"
   components:
   - type: Sprite
     sprite: Objects/Tools/Cowtools/wronch.rsi
@@ -71,10 +71,10 @@
     speedModifier: 0.05
 
 - type: entity
-  name: 牛栏 | cowbar
+  name: "cowbar"
   parent: BaseItem
   id: Cowbar
-  description: 用牛栏把烦恼都赶走。哞！ | Cow your problems away. Moo!
+  description: "Cow your problems away. Moo!"
   components:
   - type: Sprite
     sprite: Objects/Tools/Cowtools/cowbar.rsi
@@ -96,10 +96,10 @@
     speedModifier: 0.05
 
 - type: entity
-  name: 多功能工具 | mooltitool
+  name: "mooltitool"
   parent: BaseItem
   id: Mooltitool
-  description: 一个粗糙的工具，用于通过电线和机器复制、存储和发送电脉冲和信号。哞！ | An crude tool to copy, store, and send electrical pulses and signals through wires and machines. Moo!
+  description: "An crude tool to copy, store, and send electrical pulses and signals through wires and machines. Moo!"
   components:
   - type: Sprite
     sprite: Objects/Tools/Cowtools/mooltitool.rsi
@@ -114,10 +114,10 @@
     - Multitool
 
 - type: entity
-  name: 牛焊接工具 | cowelding tool
+  name: "cowelding tool"
   parent: Welder
   id: Cowelder
-  description: "只要燃料充足，什么都能熔化，别忘了戴护目镜！哞！ | Melts anything as long as it's fueled, don't forget your eye protection! Moo!"
+  description: "Melts anything as long as it's fueled, don't forget your eye protection! Moo!"
   components:
   - type: Sprite
     sprite: Objects/Tools/Cowtools/cowelder.rsi
@@ -128,10 +128,10 @@
     speedModifier: 0.05
 
 - type: entity
-  name: 牛奶分析仪 | milkalyzer
+  name: "milkalyzer"
   parent: BaseItem
   id: Milkalyzer
-  description: 一台手持式环境扫描仪，可报告当前气体水平。哞！ | A hand-held environmental scanner which reports current gas levels. Moo!
+  description: "A hand-held environmental scanner which reports current gas levels. Moo!"
   components:
   - type: Sprite
     sprite: Objects/Tools/Cowtools/milkalyzer.rsi
@@ -150,10 +150,10 @@
   - type: Appearance
 
 - type: entity
-  name: 奶牛工具箱 | cow toolbox
+  name: "cow toolbox"
   parent: ToolboxBase
   id: CowToolbox
-  description: 一个形状怪异的盒子，里面装着……工具？ | A weirdly shaped box, stocked with... tools?
+  description: "A weirdly shaped box, stocked with... tools?"
   components:
   - type: Sprite
     sprite: Objects/Tools/Cowtools/cow_toolbox.rsi
@@ -167,7 +167,7 @@
 
 - type: entity
   id: CowToolboxFilled
-  name: 奶牛工具箱 | cow toolbox
+  name: "cow toolbox"
   suffix: Filled
   parent: CowToolbox
   components:

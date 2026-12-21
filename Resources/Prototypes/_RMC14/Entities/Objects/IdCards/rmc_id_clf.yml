@@ -7,13 +7,13 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFSoldier
-  name: clf士兵的身份证
+  name: "clf soldier's ID card"
 
 
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFEngineer
-  name: CLF工程师的身份证
+  name: "clf engineer's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFEngineer
@@ -21,7 +21,7 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFMedic
-  name: clf医疗兵的身份卡
+  name: "clf medic's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFMedic
@@ -29,7 +29,7 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFSpecialist
-  name: clf 专家的身份证
+  name: "clf specialists's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFSpecialist
@@ -37,7 +37,7 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFCellLeader
-  name: CLF 小组组长的身份证
+  name: "clf cell leader's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFCellLeader
@@ -45,7 +45,7 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFCellCommander
-  name: CLF小队指挥官身份卡
+  name: "clf cell commander's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFCellCommander
@@ -53,7 +53,7 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFCommanderPVE
-  name: clf指挥官身份证
+  name: "clf commander's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFCommanderPVE
@@ -61,7 +61,7 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFDoctorPVE
-  name: clf医生的身份证
+  name: "clf doctor's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFDoctorPVE
@@ -69,7 +69,7 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFHeavyGunnerPVE
-  name: clf重机枪手的身份卡
+  name: "clf heavy gunner's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFHeavyGunnerPVE
@@ -77,7 +77,7 @@
 - type: entity
   parent: RMCIDCardCLFBase
   id: RMCIDCardCLFStandardPVE
-  name: clf标准的身份证
+  name: "clf standard's ID card"
   components:
   - type: PresetIdCard
     job: RMCCLFStandardPVE

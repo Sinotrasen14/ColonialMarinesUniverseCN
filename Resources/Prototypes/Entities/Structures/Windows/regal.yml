@@ -1,7 +1,7 @@
 - type: entity
   id: RegalWindow
-  name: 华丽窗户 | regal window
-  description: 一扇装饰着镀金金银丝细工的华丽窗户。昂贵！ | An ornate window adorned with gilded filigree. Expensive!
+  name: "regal window"
+  description: "An ornate window adorned with gilded filigree. Expensive!"
   parent: [BaseDeltaPressureReinforcedGlass, Window]
   components:
   - type: Sprite

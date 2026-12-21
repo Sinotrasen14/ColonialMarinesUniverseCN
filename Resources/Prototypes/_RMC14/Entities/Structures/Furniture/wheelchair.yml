@@ -69,8 +69,8 @@
 - type: entity
   parent: RMCWheelchairBase
   id: RMCWheelchair
-  name: 轮椅
-  description: 帮助因行动不便而受伤的人自由移动
+  name: "wheelchair"
+  description: "Helps those with injuries related to immobility to move freely"
   components:
   - type: RMCAllowStrapMovement
   - type: Wheelchair
@@ -79,8 +79,8 @@
 - type: entity
   parent: RMCWheelchairBase
   id: RMCWheelchairBell
-  name: 带铃铛的轮椅
-  description: 帮助因行动不便而受伤的人自由移动。附有铃铛。
+  name: "wheelchair with bell"
+  description: "Helps those with injuries related to immobility to move freely. Has a bell attached."
   components:
   - type: RMCAllowStrapMovement
   - type: Wheelchair

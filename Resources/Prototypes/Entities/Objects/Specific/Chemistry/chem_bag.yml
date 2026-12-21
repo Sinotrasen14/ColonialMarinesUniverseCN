@@ -1,8 +1,8 @@
 - type: entity
-  name: 化学袋 | chemistry bag
+  name: "chemistry bag"
   id: ChemBag
   parent: BaseStorageItem
-  description: 用于存放化学产品的袋子，例如药丸、药丸罐、瓶子和注射器。 | A bag for storing chemistry products, such as pills, pill canisters, bottles, and syringes.
+  description: "A bag for storing chemistry products, such as pills, pill canisters, bottles, and syringes."
   components:
   - type: Sprite
     sprite: Objects/Specific/Chemistry/chem_bag.rsi

@@ -1,0 +1,1 @@
+ent-BaseMachineCircuitboard = { "machine board" }

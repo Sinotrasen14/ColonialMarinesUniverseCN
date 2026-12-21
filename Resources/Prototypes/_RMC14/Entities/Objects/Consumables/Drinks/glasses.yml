@@ -1,8 +1,8 @@
 - type: entity
   parent: DrinkBaseCup
   id: RMCPintGlass
-  name: 品脱杯
-  description: 一个纯正老炮儿的品脱杯。很少见到它不带一层啤酒泡沫。
+  name: "pint glass"
+  description: "A proper geezer's pint glass. Rarely seen without a frothy head of beer."
   components:
   - type: Solution
     solution:
@@ -46,8 +46,8 @@
 - type: entity
   parent: DrinkBaseCup
   id: RMCDrinkGlass
-  name: 玻璃杯
-  description: 你的标准玻璃杯。
+  name: "drink glass"
+  description: "Your standard drinking glass."
   components:
   - type: Solution
     id: drink

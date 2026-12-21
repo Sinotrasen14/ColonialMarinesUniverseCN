@@ -33,7 +33,7 @@
   parent: FoodInjectableBase # Not sliceable
   id: FoodPieSliceBase
   abstract: true
-  description: 一块派。美味！ | A slice of pie. Tasty!
+  description: "A slice of pie. Tasty!"
   components:
   - type: Item
     size: Tiny
@@ -59,10 +59,10 @@
 # Pie
 
 - type: entity
-  name: 苹果派 | apple pie
+  name: "apple pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieApple
-  description: 一个包含甜蜜、甜蜜的爱……或者苹果的派。 | A pie containing sweet, sweet love... or apple.
+  description: "A pie containing sweet, sweet love... or apple."
   components:
   - type: FlavorProfile
     flavors:
@@ -82,7 +82,7 @@
     - Pie
 
 - type: entity
-  name: 一块苹果派 | slice of apple pie
+  name: "slice of apple pie"
   parent: FoodPieSliceBase
   id: FoodPieAppleSlice
   components:
@@ -103,10 +103,10 @@
 # Tastes like pie, apple.
 
 - type: entity
-  name: 果仁蜜饼 | baklava
+  name: "baklava"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieBaklava
-  description: 一种由薄面皮和坚果层制成的美味健康零食。 | A delightful healthy snack made of nut layers with thin bread.
+  description: "A delightful healthy snack made of nut layers with thin bread."
   components:
   - type: FlavorProfile
     flavors:
@@ -122,10 +122,10 @@
       amount: 8
 
 - type: entity
-  name: 果仁蜜饼切片 | slice of baklava
+  name: "slice of baklava"
   parent: FoodPieSliceBase
   id: FoodPieBaklavaSlice
-  description: 一份由薄面包夹坚果层制成的美味健康零食。 | A portion of a delightful healthy snack made of nut layers with thin bread.
+  description: "A portion of a delightful healthy snack made of nut layers with thin bread."
   components:
   - type: FlavorProfile
     flavors:
@@ -136,10 +136,10 @@
 # Tastes like pie, nuts.
 
 - type: entity
-  name: 香蕉奶油派 | banana cream pie
+  name: "banana cream pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieBananaCream
-  description: 就像回到家乡，在小丑星球上一样！叭叭！ | Just like back home, on clown planet! HONK!
+  description: "Just like back home, on clown planet! HONK!"
   components:
   - type: FlavorProfile
     flavors:
@@ -179,10 +179,10 @@
       amount: 8
 
 - type: entity
-  name: 一块香蕉奶油派 | slice of banana cream pie
+  name: "slice of banana cream pie"
   parent: FoodPieSliceBase
   id: FoodPieBananaCreamSlice
-  description: 就像在家里一样，在小丑星球上！哔哔！ | Just like back home, on clown planet! HONK!
+  description: "Just like back home, on clown planet! HONK!"
   components:
   - type: FlavorProfile
     flavors:
@@ -199,10 +199,10 @@
 # Tastes like pie, cream, banana.
 
 - type: entity
-  name: 浆果克拉芙缇 | berry clafoutis
+  name: "berry clafoutis"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieClafoutis
-  description: 没有黑鸟，这是个好兆头。 | No black birds, this is a good sign.
+  description: "No black birds, this is a good sign."
   components:
   - type: FlavorProfile
     flavors:
@@ -223,7 +223,7 @@
     - Pie
 
 - type: entity
-  name: 浆果克拉芙缇切片 | slice of berry clafoutis
+  name: "slice of berry clafoutis"
   parent: FoodPieSliceBase
   id: FoodPieClafoutisSlice
   components:
@@ -244,10 +244,10 @@
 # Tastes like pie, blackberries.
 
 - type: entity
-  name: 樱桃派 | cherry pie
+  name: "cherry pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieCherry
-  description: 好吃到能让成年男人落泪。 | Tastes good enough to make a grown man cry.
+  description: "Tastes good enough to make a grown man cry."
   components:
   - type: FlavorProfile
     flavors:
@@ -266,7 +266,7 @@
     - Pie
 
 - type: entity
-  name: 一块樱桃派 | slice of cherry pie
+  name: "slice of cherry pie"
   parent: FoodPieSliceBase
   id: FoodPieCherrySlice
   components:
@@ -286,10 +286,10 @@
 # Tastes like pie, cherries.
 
 - type: entity
-  name: 肉馅饼 | meat pie
+  name: "meat pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieMeat
-  description: 一个古老的理发师食谱，非常美味！ | An old barber recipe, very delicious!
+  description: "An old barber recipe, very delicious!"
   components:
   - type: FlavorProfile
     flavors:
@@ -308,7 +308,7 @@
     - Pie
 
 - type: entity
-  name: 一块肉馅饼 | slice of meat pie
+  name: "slice of meat pie"
   parent: FoodPieSliceBase
   id: FoodPieMeatSlice
   components:
@@ -328,10 +328,10 @@
 # Tastes like pie, meat.
 
 - type: entity
-  name: 南瓜派 | pumpkin pie
+  name: "pumpkin pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPiePumpkin
-  description: 应该有人把这个做成拿铁！ | Someone should turn this into a latte!
+  description: "Someone should turn this into a latte!"
   components:
   - type: FlavorProfile
     flavors:
@@ -350,7 +350,7 @@
     - Pie
 
 - type: entity
-  name: 一块南瓜派 | slice of pumpkin pie
+  name: "slice of pumpkin pie"
   parent: FoodPieSliceBase
   id: FoodPiePumpkinSlice
   components:
@@ -367,7 +367,7 @@
     - Slice
 
 - type: entity
-  name: 异形派 | xeno pie
+  name: "xeno pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieXeno
   components:
@@ -389,7 +389,7 @@
     - Pie
 
 - type: entity
-  name: 一块异星派 | slice of xeno pie
+  name: "slice of xeno pie"
   parent: FoodPieSliceBase
   id: FoodPieXenoSlice
   components:
@@ -410,10 +410,10 @@
 # Tastes like pie, meat, acid.
 
 - type: entity
-  name: 冰霜派 | frosty pie
+  name: "frosty pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieFrosty
-  description: 尝起来像蓝色和寒冷。 | Tastes like blue and cold.
+  description: "Tastes like blue and cold."
   components:
   - type: FlavorProfile
     flavors:
@@ -428,7 +428,7 @@
       amount: 8
 
 - type: entity
-  name: 一片冰霜派 | slice of frosty pie
+  name: "slice of frosty pie"
   parent: FoodPieSliceBase
   id: FoodPieFrostySlice
   components:
@@ -461,7 +461,7 @@
       amount: 8
 
 - type: entity
-  name: 模拟馅饼切片 | slice of mime tart
+  name: "slice of mime tart"
   parent: FoodPieSliceBase
   id: FoodTartMimeSlice
   components:
@@ -476,10 +476,10 @@
 # Tastes like nothing.
 
 - type: entity
-  name: 毒伞派 | amanita pie
+  name: "amanita pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieAmanita
-  description: 甜美可口的毒馅饼。 | Sweet and tasty poison pie.
+  description: "Sweet and tasty poison pie."
   components:
   - type: FlavorProfile
     flavors:
@@ -505,7 +505,7 @@
       amount: 8
 
 - type: entity
-  name: 毒伞派的一块 | slice of amanita pie
+  name: "slice of amanita pie"
   parent: FoodPieSliceBase
   id: FoodPieAmanitaSlice
   components:
@@ -531,10 +531,10 @@
 # Tastes like pie, mushrooms.
 
 - type: entity
-  name: 丰腴派 | plump pie
+  name: "plump pie"
   parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPiePlump
-  description: 我打赌你一定喜欢用肥硕头盔做的东西！ | I bet you love stuff made out of plump helmets!
+  description: "I bet you love stuff made out of plump helmets!"
   components:
   - type: FlavorProfile
     flavors:
@@ -549,7 +549,7 @@
       amount: 8
 
 - type: entity
-  name: 一块饱满馅饼 | slice of plump pie
+  name: "slice of plump pie"
   parent: FoodPieSliceBase
   id: FoodPiePlumpSlice
   components:
@@ -566,10 +566,10 @@
 # Tart
 
 - type: entity
-  name: 葡萄挞 | grape tart
+  name: "grape tart"
   parent: FoodPieBase
   id: FoodTartGrape
-  description: 一种美味的甜点，让你想起自己没酿成的葡萄酒。 | A tasty dessert that reminds you of the wine you didn't make.
+  description: "A tasty dessert that reminds you of the wine you didn't make."
   components:
   - type: FlavorProfile
     flavors:
@@ -583,10 +583,10 @@
 # Tastes like tart, grape.
 
 - type: entity
-  name: 金苹果酥粒挞 | golden apple streusel tart
+  name: "golden apple streusel tart"
   parent: FoodPieBase
   id: FoodTartGapple
-  description: 一道美味的甜点，金属探测器也测不出它。 | A tasty dessert that won't make it through a metal detector.
+  description: "A tasty dessert that won't make it through a metal detector."
   components:
   - type: FlavorProfile
     flavors:
@@ -600,10 +600,10 @@
 # Tastes like tart, apple, expensive metal.
 
 - type: entity
-  name: 巧克力熔岩挞 | chocolate lava tart
+  name: "chocolate lava tart"
   parent: FoodPieBase
   id: FoodTartCoco
-  description: 一种由巧克力制成的美味甜点，内有液态流心。 | A tasty dessert made of chocolate, with a liquid core.
+  description: "A tasty dessert made of chocolate, with a liquid core."
   components:
   - type: FlavorProfile
     flavors:

@@ -1,7 +1,7 @@
 - type: entity
   id: PresentBase
-  name: 礼物 | present
-  description: 一个装着不可思议惊喜的小盒子。 | A little box with incredible surprises inside.
+  name: "present"
+  description: "A little box with incredible surprises inside."
   abstract: true
   components:
   - type: Sprite
@@ -448,8 +448,8 @@
   id: PresentTrash
   categories: [HideSpawnMenu]
   parent: BaseItem
-  name: 包装纸 | wrapping paper
-  description: 精心折叠、用胶带封好，再系上蝴蝶结。然后被郑重其事地撕开，扔在地上。 | Carefully folded, taped, and tied with a bow. Then ceremoniously ripped apart and tossed on the floor.
+  name: "wrapping paper"
+  description: "Carefully folded, taped, and tied with a bow. Then ceremoniously ripped apart and tossed on the floor."
   components:
   - type: Sprite
     sprite: Objects/Decoration/present.rsi

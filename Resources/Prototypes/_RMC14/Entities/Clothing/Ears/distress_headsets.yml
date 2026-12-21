@@ -1,8 +1,8 @@
 - type: entity
   parent: CMHeadset
   id: CMHeadsetColony
-  name: 殖民地耳机
-  description: 殖民地居民使用的标准耳机。
+  name: "colony headset"
+  description: "A standard headset used by colonists."
   components:
   - type: ContainerFill
     containers:
@@ -11,8 +11,8 @@
 - type: entity
   parent: RMCHeadsetIcons
   id: RMCHeadsetColonyIcons
-  name: 殖民地耳机
-  description: 殖民地居民使用的标准耳机。
+  name: "colony headset"
+  description: "A standard headset used by colonists."
   suffix: With HUD Icons
   components:
   - type: ContainerFill
@@ -24,15 +24,15 @@
   - RMCHeadsetIconsCLF
   - CMHeadsetColony
   id: RMCHeadsetDistressCLF
-  name: INSFOR耳机
-  description: 一种供一小群训练有素的特工使用的特殊耳机。也可能是恐怖分子。
+  name: "CLF headset"
+  description: "A special headset used by small groups of trained operatives. Or terrorists."
 
 # For Bureau Marshals
 - type: entity
   parent: RMCHeadsetIconsCMB
   id: RMCHeadsetDistressBureau
-  name: 局用耳机
-  description: 一款殖民地法警局使用的流线型耳机。低调舒适。无人能凌驾于法律之上。
+  name: "bureau earpiece"
+  description: "A sleek headset used by The Colony Marshal Bureau. Low profile and comfortable. No one is above the law."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/headsets.rsi
@@ -44,8 +44,8 @@
 - type: entity
   parent: RMCHeadsetDistressBureau
   id: RMCHeadsetDistressBureauDamaged
-  name: 损坏的局用耳机
-  description: 一副由殖民地法警局使用的流线型耳机。低调而舒适。无人能凌驾于法律之上。这一副已经相当破旧，而且似乎缺少了几个频率。
+  name: "damaged bureau earpiece"
+  description: "A sleek headset used by The Colony Marshal Bureau. Low profile and comfortable. No one is above the law. This one is pretty beat up, and seems to be missing a few frequencies."
   components:
   - type: ContainerFill
     containers:
@@ -54,8 +54,8 @@
 - type: entity
   parent: RMCHeadsetIconsWeYa
   id: RMCHeadsetDistressWeYa
-  name: WeYa企业耳机
-  description: WeYa企业人员常佩戴的一款耳机。
+  name: "WeYa corporate headset"
+  description: "A headset commonly worn by WeYa corporate personnel."
   suffix: WeYa, Colony
   components:
   - type: Sprite
@@ -68,8 +68,8 @@
 - type: entity
   parent: RMCHeadsetDistressWeYa
   id: RMCHeadsetDistressPMC
-  name: PMC耳机
-  description: 一种供企业人员使用的特殊耳机。
+  name: "PMC headset"
+  description: "A special headset used by corporate personnel."
   components:
   - type: ContainerFill
     containers:
@@ -87,8 +87,8 @@
 - type: entity
   parent: RMCHeadsetDistressWeYa
   id: RMCHeadsetDistressPMCPVE
-  name: 企业耳机
-  description: 企业人员使用的一种特殊耳机。
+  name: "corporate headset"
+  description: "A special headset used by corporate personnel."
   suffix: PVE
   components:
   - type: ContainerFill
@@ -111,8 +111,8 @@
 - type: entity
   parent: RMCHeadsetDistressWeYa
   id: RMCHeadsetDistressPMCDirector
-  name: PMC耳机
-  description: 企业人员使用的专用耳机。
+  name: "PMC headset"
+  description: "A special headset used by corporate personnel."
   suffix: Director
   components:
   - type: ContainerFill
@@ -131,8 +131,8 @@
 - type: entity
   parent: RMCHeadsetDistressWeYa
   id: RMCHeadsetDistressGoon
-  name: We-Ya耳机
-  description: 企业人员使用的特殊耳机。
+  name: "We-Ya headset"
+  description: "A special headset used by corporate personnel."
   components:
   - type: ContainerFill
     containers:
@@ -160,8 +160,8 @@
 - type: entity
   parent: RMCHeadsetDistressWeYa
   id: RMCHeadsetDistressLawyerWeYa
-  name: We-Ya耳机
-  description: 企业人员使用的专用耳机。
+  name: "We-Ya headset"
+  description: "A special headset used by corporate personnel."
   suffix: Director
   components:
   - type: ContainerFill
@@ -182,7 +182,7 @@
   parent: RMCHeadsetIcons
   id: RMCHeadsetDistressDukes
   name: Duke's Dozen headset
-  description: 一种特殊耳机，供训练有素的特工小队使用。或者恐怖分子。
+  description: "A special headset used by small groups of trained operatives. Or terrorists."
   components:
   - type: ContainerFill
     containers:
@@ -202,8 +202,8 @@
 - type: entity
   parent: RMCHeadsetMarine
   id: RMCHeadsetForecon
-  name: UNMC特战部队耳机
-  description: 仅配发给海军陆战队突袭者以及UNMC部队侦察队成员。
+  name: "UNMC SOF headset"
+  description: "Issued exclusively to Marine Raiders and members of the UNMC's Force Reconnaissance."
   suffix: Survivor
   components:
   - type: Sprite
@@ -227,8 +227,8 @@
 - type: entity
   parent: RMCHeadsetIconsPara
   id: RMCHeadsetPara
-  name: 伞降陆战队耳机
-  description: 一款造型流畅的耳机，供RCM的伞降陆战队使用。外形足够低调，可戴在任何头饰之下。
+  name: "paramarine headset"
+  description: "A sleek headset used by the RCM's Paramarines. Low profile enough to fit under any headgear."
   suffix: Survivor, Paramarine
   components:
   - type: Sprite
@@ -249,8 +249,8 @@
 - type: entity
   parent: RMCHeadsetPara
   id: RMCHeadsetParaTeamLead
-  name: 伞兵小队队长的耳机
-  description: RCM伞兵小队使用的流线型耳机。外形足够低矮，可戴在任何头饰之下。
+  name: "paramarine team leader's headset"
+  description: "A sleek headset used by the RCM's Paramarines. Low profile enough to fit under any headgear."
   suffix: Survivor, Paramarine
   components:
   - type: RMCHeadset
@@ -262,8 +262,8 @@
 - type: entity
   parent: RMCHeadsetPara
   id: RMCHeadsetParaOfficer
-  name: 伞兵军官耳机
-  description: 一款供RCM伞兵部队使用的流线型耳机。低轮廓设计，足以佩戴在任何头部装备之下。这一副更为沉重，承载着责任的重量。
+  name: "paramarine officer's headset"
+  description: "A sleek headset used by the RCM's Paramarines. Low profile enough to fit under any headgear. This one is heavier with the weight of responsibility."
   suffix: Survivor, Paramarine
   components:
   - type: RMCHeadset
@@ -275,8 +275,8 @@
 - type: entity
   parent: RMCHeadsetMarine
   id: RMCHeadsetMarineDistress
-  name: UNMC耳机
-  description: 标准配发的UNMC耳机。这款由执行殖民地保护任务的陆战队员使用，仅配备民用频道。
+  name: "UNMC headset"
+  description: "A standard issue UNMC headset. This one is used by marines on colonial protection duties, and only comes equipped with civilian channels."
   components:
   - type: ContainerFill
     containers:
@@ -286,8 +286,8 @@
 - type: entity
   parent: RMCHeadsetForecon
   id: RMCHeadsetMARSOC
-  name: UNMC特种作战部队耳机
-  description: 仅配发给海军陆战队突击队员和UNMC部队侦察队成员。
+  name: "UNMC SOF headset"
+  description: "Issued exclusively to Marine Raiders and members of the UNMC's Force Reconnaissance."
   suffix: ERT
   components:
   - type: ContainerFill

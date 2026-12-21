@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseStatue
   id: BaseShowcaseRobot
-  name: 安保机器人展示 | security robot showcase
-  description: 一个旧式安保机器人的非功能性复制品。 | A non-functional replica of an old security robot.
+  name: "security robot showcase"
+  description: "A non-functional replica of an old security robot."
   components:
   - type: Sprite
     noRot: true
@@ -25,8 +25,8 @@
 - type: entity
   id: ShowcaseRobot
   parent: BaseShowcaseRobot
-  name: 安保机器人展示 | security robot showcase
-  description: 一个旧式安保机器人的非功能性复制品。 | A non-functional replica of an old security robot.
+  name: "security robot showcase"
+  description: "A non-functional replica of an old security robot."
   components:
   - type: Sprite
     sprite: Structures/Decoration/showcase.rsi
@@ -35,8 +35,8 @@
 - type: entity
   id: ShowcaseRobotWhite
   parent: BaseShowcaseRobot
-  name: 白色机器人展示 | white robot showcase
-  description: 一个旧机器人的非功能性复制品。 | A non-functional replica of an old robot.
+  name: "white robot showcase"
+  description: "A non-functional replica of an old robot."
   components:
   - type: Sprite
     sprite: Structures/Decoration/showcase.rsi
@@ -45,8 +45,8 @@
 - type: entity
   id: ShowcaseRobotAntique
   parent: BaseShowcaseRobot
-  name: 货运机器人展示 | cargo robot showcase
-  description: 一个旧货运机器人的非功能性复制品。 | A non-functional replica of an old cargo robot.
+  name: "cargo robot showcase"
+  description: "A non-functional replica of an old cargo robot."
   components:
   - type: Sprite
     sprite: Structures/Decoration/showcase.rsi
@@ -55,8 +55,8 @@
 - type: entity
   id: ShowcaseRobotMarauder
   parent: BaseShowcaseRobot
-  name: 掠夺者展示 | marauder showcase
-  description: 一个绿色的掠夺者非功能性复制品。 | A non-functional replica of a marauder, painted green.
+  name: "marauder showcase"
+  description: "A non-functional replica of a marauder, painted green."
   components:
   - type: Sprite
     sprite: Structures/Decoration/showcase.rsi

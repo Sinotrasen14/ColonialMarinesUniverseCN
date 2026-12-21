@@ -1,8 +1,8 @@
 - type: entity
-  name: 迷你锄头 | mini hoe
+  name: "mini hoe"
   parent: BaseItem
   id: HydroponicsToolMiniHoe
-  description: 它可用于除草或挠背。 | It's used for removing weeds or scratching your back.
+  description: "It's used for removing weeds or scratching your back."
   components:
   - type: Tag
     tags:
@@ -31,10 +31,10 @@
   - type: BotanyHoe
 
 - type: entity
-  name: 植物剪枝剪 | plant clippers
+  name: "plant clippers"
   parent: BaseItem
   id: HydroponicsToolClippers
-  description: 用于从植物上取样的工具。 | A tool used to take samples from plants.
+  description: "A tool used to take samples from plants."
   components:
   - type: Sprite
     sprite: Objects/Tools/Hydroponics/clippers.rsi
@@ -60,10 +60,10 @@
     - Shearing
 
 - type: entity
-  name: 镰刀 | scythe
+  name: "scythe"
   parent: BaseItem
   id: HydroponicsToolScythe
-  description: 长柄纤维金属杆上装着锋利弯曲的刀刃，这把工具让你轻松收割你所播种的作物。 | A sharp and curved blade on a long fibremetal handle, this tool makes it easy to reap what you sow.
+  description: "A sharp and curved blade on a long fibremetal handle, this tool makes it easy to reap what you sow."
   components:
   - type: Tool
     qualities:
@@ -94,10 +94,10 @@
       Plastic: 100
 
 - type: entity
-  name: 短柄斧 | hatchet
+  name: "hatchet"
   parent: BaseItem
   id: HydroponicsToolHatchet
-  description: 一把非常锋利的斧刃装在短纤维金属手柄上。它有着悠久的砍东西历史，但现在被用来劈柴。 | A very sharp axe blade upon a short fibremetal handle. It has a long history of chopping things, but now it is used for chopping wood.
+  description: "A very sharp axe blade upon a short fibremetal handle. It has a long history of chopping things, but now it is used for chopping wood."
   components:
   - type: Tool
     qualities:
@@ -138,10 +138,10 @@
     failurePenalty: 1
 
 - type: entity
-  name: 铁锹 | spade
+  name: "spade"
   parent: BaseItem
   id: HydroponicsToolSpade
-  description: 一把用于挖掘和移动泥土的小工具。 | A small tool for digging and moving dirt.
+  description: "A small tool for digging and moving dirt."
   components:
   - type: Tag
     tags:
@@ -173,10 +173,10 @@
       Steel: 100
 
 - type: entity
-  name: 植物袋 | plant bag
+  name: "plant bag"
   id: PlantBag
   parent: BaseStorageItem
-  description: 植物学家用来轻松搬运大量收获物的袋子。 | A bag for botanists to easily move their huge harvests.
+  description: "A bag for botanists to easily move their huge harvests."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/Equipment/plant_bag.rsi

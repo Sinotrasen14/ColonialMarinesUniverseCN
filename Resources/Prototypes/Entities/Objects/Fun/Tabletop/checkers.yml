@@ -2,8 +2,8 @@
 - type: entity
   parent: BaseBoardEntity
   id: CheckerBoard
-  name: 棋盘 | checkerboard
-  description: 一个棋盘。附带棋子！ | A checkerboard. Pieces included!
+  name: "checkerboard"
+  description: "A checkerboard. Pieces included!"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chessboard.rsi
@@ -21,7 +21,7 @@
 # Checkerboard tabletop item (item only visible in tabletop game)
 - type: entity
   id: *checkerboard
-  name: 棋盘格 | checkerboard
+  name: "checkerboard"
   parent: BaseBoardTabletop
   categories: [HideSpawnMenu]
   components:
@@ -32,7 +32,7 @@
 # The pieces
 - type: entity
   id: *pieceWhite
-  name: 白色棋子 | white checker piece
+  name: "white checker piece"
   parent: BaseTabletopPiece
   components:
   - type: Sprite
@@ -41,7 +41,7 @@
 
 - type: entity
   id: *crownWhite
-  name: 白色棋盘格皇冠 | white checker crown
+  name: "white checker crown"
   parent: BaseTabletopPiece
   components:
   - type: Sprite
@@ -50,7 +50,7 @@
 
 - type: entity
   id: *pieceBlack
-  name: 黑色棋子 | black checker piece
+  name: "black checker piece"
   parent: BaseTabletopPiece
   components:
   - type: Sprite
@@ -59,7 +59,7 @@
 
 - type: entity
   id: *crownBlack
-  name: 黑色棋盘王冠 | black checker crown
+  name: "black checker crown"
   parent: BaseTabletopPiece
   components:
   - type: Sprite

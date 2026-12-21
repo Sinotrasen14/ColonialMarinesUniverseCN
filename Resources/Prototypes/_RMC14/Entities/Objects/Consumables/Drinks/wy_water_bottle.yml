@@ -1,8 +1,8 @@
 - type: entity
   parent: DrinkBottlePlasticBaseFull
   id: CMDrinkWEYAWaterBottle30
-  name: 维-汤 瓶装泉水
-  description: 定价过高的“泉水”。由维-汤公司装瓶。
+  name: "We-Yu bottled spring water"
+  description: "Overpriced 'Spring' water. Bottled by the We-Yu Corporation."
   components:
   - type: Solution
     solution:
@@ -43,8 +43,8 @@
 - type: entity
   parent: CMDrinkWEYAWaterBottle30
   id: RMCDrinkWEYABugJuice
-  name: 维兰德-汤谷 虫汁蛋白饮料
-  description: 维-汤牌塑料瓶，装满看起来有毒的绿色黏液，尝起来像猕猴桃，但你非常确定这里面根本没有猕猴桃。
+  name: "Weyland-Yutani Bug Juice Protein Drink"
+  description: "We-Yu brand plastic bottle full of toxic looking green goo, tastes like kiwi, but you are more than sure that there is none of it here."
   components:
   - type: Solution
     solution:
@@ -63,8 +63,8 @@
 - type: entity
   parent: CMDrinkWEYAWaterBottle30
   id: RMCDrinkWEYACocoMilk
-  name: 维兰德-汤谷瓶装椰奶
-  description: 富含维生素和（人工）风味，几口即可解渴。由维兰德-汤谷公司装瓶。
+  name: "Weyland-Yutani Bottled Coconut Milk"
+  description: "Rich in vitamins and (artificial) flavor, quenches thirst in a few sips. Bottled by the Weyland-Yutani Corporation."
   components:
   - type: Solution
     solution:
@@ -81,8 +81,8 @@
 - type: entity
   parent: CMDrinkWEYAWaterBottle30
   id: RMCDrinkWEYASoylent
-  name: 维兰德-汤谷高级巧克力索伦特
-  description: 一个装满黏稠美味、巧克力风味的塑料瓶。一瓶就含有足够一顿午餐的热量——别一口气全喝完，最好别冒肚子疼的风险。
+  name: "Weyland-Yutani Premium Choco Soylent"
+  description: "A plastic bottle full of gooey goodness, choco flavor. One bottle has enough calories for a lunch - don't drink it all in one sitting, better not risk getting a stomachache."
   components:
   - type: Solution
     solution:

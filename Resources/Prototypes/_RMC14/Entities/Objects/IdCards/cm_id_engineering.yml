@@ -1,7 +1,7 @@
 - type: entity
   parent: CMIDCardSilver
   id: CMIDCardChiefEngineer
-  name: 总工程师身份证
+  name: "chief engineer ID card"
   components:
   - type: PresetIdCard
     job: CMChiefEngineer
@@ -9,7 +9,7 @@
 - type: entity
   parent: CMIDCardBase
   id: CMIDCardOrdnanceTech
-  name: 军械技师的身份卡
+  name: "ordnance tech's ID card"
   components:
   - type: PresetIdCard
     job: CMOrdnanceTech
@@ -17,7 +17,7 @@
 - type: entity
   parent: CMIDCardBase
   id: CMIDCardMaintTech
-  name: 维修技师的身份证
+  name: "maintenance tech's ID card"
   components:
   - type: PresetIdCard
     job: CMMaintTech

@@ -41,8 +41,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowKutjevo
-  name: 窗户
-  description: 墙框内的一扇玻璃窗。
+  name: "window"
+  description: "A glass window inside a wall frame."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/kutjevo_window.rsi
@@ -93,8 +93,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowKutjevoReinforced
-  name: 加固窗户
-  description: 一扇玻璃窗。可见交叉的横条。可能需要用力击打几下才能将其打碎。
+  name: "reinforced window"
+  description: "A glass window. Cross bars are visible. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -149,8 +149,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: RMCWindowKutjevoHull
-  name: 船体窗
-  description: 一扇玻璃窗。你隐约觉得这一扇不知为何坚不可摧。
+  name: "hull window"
+  description: "A glass window. Something tells you this one is somehow indestructible."
   components:
   - type: Corrodible
     isCorrodible: false

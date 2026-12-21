@@ -2,8 +2,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechFOBSupplies
-  name: ColMarTech 自动前沿作战基地补给供应商
-  description: 一种用于整理前沿作战基地补给的自动化可补货存储供应商。
+  name: "ColMarTech Automated FOB Supplies Vendor"
+  description: "An automated restockable storage vendor for use in organizing FOB supplies."
   components:
   - type: ApcPowerReceiver
     powerLoad: 0

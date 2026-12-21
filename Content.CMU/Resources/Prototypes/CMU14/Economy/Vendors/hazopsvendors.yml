@@ -2,11 +2,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSclothingequipmentvendor
-  name: HAZOPS 服装供应商
-  description: >-
-    一个自动发放架，连接着一个小型存储装置，存放着海军特种作战司令部的危险作业服装。这是海军舰艇、军事前哨、企业科研设施以及边境各地民用殖民地的标准配发装备。其制造目的是在人员经历低温休眠或紧急动员后迅速为其配备装备。
-
-    为确保完整的作战准备状态，请从每个部分中各选择一件物品：带织带的作训服、鞋类、手套、头具、护甲、背包、腰带和一个收纳袋。
+  name: "HAZOPS apparel vendor"
+  description: "An automated dispenser rack, hooked up to a small storage of Hazardous Operations apparel of the Marine Special Operations Command. Standard issue aboard naval vessels, military outposts, corporate-science installations and civilian colonies across the frontier. Manufactured to outfit personnel rapidly following cryogenic hypersleep or emergency mobilization.\nFor full operational readiness, select one item from each section: fatigues with a webbing, footwear, gloves, headgear, armor, backpack, belt and a pouch."
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/uscmgearrack.rsi
@@ -377,9 +374,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSMGequipmentvendor
-  name: HAZOPS 智能枪手装备供应商
-  description: >-
-    一台自动化智能枪手装备架，连接着海军特种作战司令部危险行动重型武器操作员系统的小型军械库。为海军舰艇和高威胁前哨指定智能枪手班组的标准配发装备。旨在低温休眠或紧急动员后快速启用重型火力支援。
+  name: "HAZOPS smartgunner equipment vendor"
+  description: "An automated smartgunner rack, hooked up to a small armory of Hazardous Operations heavy-weapon operator systems of the Marine Special Operations Command. Standard issue for designated smart-gun crews on naval vessels and high-threat outposts. Built to bring heavy fire support online rapidly after cryogenic hypersleep or emergency mobilization."
   components:
   - type: AccessReader
     access: [["AU14AccessGovforGunner"], ["AU14AccessOpforGunner"]]
@@ -417,11 +413,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSWeaponsVendor
-  name: HAZOPS 武器架
-  description: >-
-    一个自动化武器架，连接到海军特种作战司令部危险行动武器的小型军械库。在威胁可能毫无预警出现的边境地区，这是标准配发装备。专为在低温休眠或紧急动员后数秒内武装人员而设计。
-
-    为立即进入战斗准备状态：选择一把主武器和一把副武器。
+  name: "HAZOPS weapons rack"
+  description: "An automated weapons rack, hooked up to a small armory of Hazardous Operations weaponry of the Marine Special Operations Command. Standard issue across the frontier where threats can appear without warning. Engineered to arm personnel in seconds following cryogenic hypersleep or emergency mobilization.\nFor immediate combat readiness: select a primary weapon kit and a sidearm."
   components:
   - type: CMUVendGunsOnSafety
   - type: Sprite
@@ -465,11 +458,8 @@
 - type: entity
   parent: AU14SpecVend
   id: AU14HAZOPSSpecialWeaponsVendor
-  name: HAZOPS 武器专家架
-  description: >-
-    一个自动化特种武器架，连接至海军特种作战司令部危险行动重型及破障弹药的受限军械库。仅限合格操作员标准配发。专为在低温休眠结束或紧急动员令下达的瞬间提供压倒性火力而设计。
-
-    特种武器协议：自选一种武器系统，配满弹药及爆炸物。
+  name: "HAZOPS weapons specialist rack"
+  description: "An automated special weapons rack, hooked up to a restricted armory of Hazardous Operations heavy and breaching ordnance of the Marine Special Operations Command. Standard issue only for qualified operators. Engineered to deliver overwhelming firepower the instant cryogenic hypersleep ends or an emergency mobilization is called.\nSpecial weapons protocol: one weapon system of choice with a full ammunition loadout and explosives."
   components:
   - type: CMUVendGunsOnSafety
   - type: CMAutomatedVendor
@@ -522,9 +512,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPScommandequipmentvendor
-  name: HAZOPS 指挥供应商
-  description: >-
-    一个自动化指挥架，连接到一个受限存储库，存放着海军特种作战司令部的危险行动指挥领导装备。其制造目的是在低温休眠后或发布紧急指令后为指挥人员配备装备。
+  name: "HAZOPS command vendor"
+  description: "An automated command rack, hooked up to a restricted storage of Hazardous Operations command-leadership equipment of the Marine Special Operations Command. Manufactured to equip commanding personnel following cryogenic hypersleep or an emergency directive is issued."
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/uscmcommandclothes.rsi
@@ -600,9 +589,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSsectionleaderequipmentvendor
-  name: HAZOPS 部门领导装备供应商
-  description: >-
-    一个自动化装备架，连接着一个紧凑的存储装置，存放着海军特种作战司令部危险行动部门领导层的装备。专为在低温休眠后或快速动员令下达后立即进入战备状态而设计。
+  name: "HAZOPS section leader vendor"
+  description: "An automated equipment rack, hooked up to a compact storage of Hazardous Operations section-leadership equipment of the Marine Special Operations Command. Designed for immediate readiness following cryogenic hypersleep or rapid mobilization orders."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
@@ -636,9 +624,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSsquadleaderequipmentvendor
-  name: HAZOPS 小队队长装备供应商
-  description: >-
-    一个自动化设备架，连接着海军特种作战司令部危险行动小队队长装备的紧凑型储存装置。专为在低温休眠或快速动员令下达后立即进入战备状态而设计。
+  name: "HAZOPS squad leader vendor"
+  description: "An automated equipment rack, hooked up to a compact storage of Hazardous Operations squad-leadership equipment of the Marine Special Operations Command. Designed for immediate readiness following cryogenic hypersleep or rapid mobilization orders."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
@@ -744,8 +731,8 @@
 - type: entity
   parent: ColMarTechCargo
   id: AU14HAZOPSRequisitionVendor
-  name: HAZOPS 自动征用售货机
-  description: 一个自动补给架，连接着一个大型储存库，内含各类枪械、弹药、爆炸物、携行装备及其他杂项物品。
+  name: "HAZOPS automated requisitions vendor"
+  description: "An automated supply rack hooked up to a big storage of various firearms, ammunitions, explosives, load carrying equipment and other miscellaneous items."
   components:
   - type: CMUVendGunsOnSafety
   - type: CMURequisitionsVendor
@@ -1087,8 +1074,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14HAZOPSShipsideUniformVendor
-  name: HAZOPS 舰上制服供应商
-  description: 一个精简的配发架，备有供舰上穿着的非执勤制服、鞋类和轻便个人装备。
+  name: "HAZOPS shipside uniform vendor"
+  description: "A stripped-down dispenser rack stocked with off-duty uniforms, footwear, and light personal gear for wear aboard ship."
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/uscmgearrack.rsi

@@ -2,8 +2,8 @@
   abstract: true
   parent: CMBaseStructure
   id: RMCPropComputerBase
-  name: 终端
-  description: 这可用于多种功能。
+  name: "terminal"
+  description: "This can be used for various functions."
   suffix: Prop
   components:
   - type: Transform
@@ -44,7 +44,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPropCommunicationsConsole
-  name: 通信控制台
+  name: "communications console"
   components:
   - type: Sprite
     state: comm
@@ -60,7 +60,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCPersonalDesktop
-  name: 个人桌面
+  name: "personal desktop"
   components:
   - type: Sprite
     state: terminal1
@@ -78,7 +78,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCSecurityCameraConsole
-  name: 安防摄像头控制台
+  name: "security cameras console"
   components:
   - type: Sprite
     state: security_cam
@@ -86,7 +86,7 @@
 - type: entity
   parent: RMCSecurityCameraConsole
   id: RMCDropshipWeaponsConsoleProp
-  name: 运输机武器控制
+  name: "dropship weapons controls"
   components:
   - type: Sprite
     drawdepth: Objects
@@ -102,7 +102,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCSecurityRecordsConsole
-  name: 安全记录
+  name: "security records"
   components:
   - type: Sprite
     state: jas
@@ -110,7 +110,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCSecurityRecordsConsoleAlt
-  name: 安全记录
+  name: "security records"
   components:
   - type: Sprite
     state: security
@@ -118,7 +118,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCIdentificationComputer
-  name: 识别计算机
+  name: "identification computer"
   components:
   - type: Sprite
     state: engineering_terminal
@@ -126,7 +126,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCStationAlertComputer
-  name: 车站警报计算机
+  name: "station alert computer"
   components:
   - type: Sprite
     state: atmos
@@ -134,7 +134,7 @@
 - type: entity
   parent: RMCPropComputerBase
   id: RMCSystemsComputer
-  name: 系统计算机
+  name: "systems computer"
   components:
   - type: Sprite
     state: terminal

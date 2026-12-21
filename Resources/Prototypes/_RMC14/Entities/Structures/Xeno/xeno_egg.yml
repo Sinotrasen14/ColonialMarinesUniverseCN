@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: XenoEgg
-  name: 蛋
-  description: 它看起来像一颗奇怪的蛋。
+  name: "egg"
+  description: "It looks like a weird egg."
   placement:
     mode: SnapgridCenter
     snap:
@@ -102,8 +102,8 @@
   parent: BaseItem
   categories: [HideSpawnMenu]
   id: XenoEggDestroyed
-  name: 被毁坏的蛋
-  description: 一团……什么东西的残骸。
+  name: "destroyed egg"
+  description: "A mess of... something."
   placement:
     mode: SnapgridCenter
     snap:
@@ -171,7 +171,7 @@
   parent: XenoEggDestroyed
   categories: [HideSpawnMenu]
   id: XenoEggDestroyedFragile
-  name: 易碎的蛋
+  name: "fragile egg"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/xeno_egg_fragile.rsi
@@ -180,7 +180,7 @@
   parent: XenoEggDestroyed
   categories: [HideSpawnMenu]
   id: XenoEggDestroyedFragileSustained
-  name: 易碎的蛋
+  name: "fragile egg"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/xeno_egg_fragile_eggsac.rsi

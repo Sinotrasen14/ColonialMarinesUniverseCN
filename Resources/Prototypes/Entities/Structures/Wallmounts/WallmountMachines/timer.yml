@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseWallmountMachine, StructureHealthMachineFlimsy]
   id: SignalTimer
-  name: 信号定时器 | signal timer
-  description: 这是一个用于向物体发送定时信号的定时器。 | It's a timer for sending timed signals to things.
+  name: "signal timer"
+  description: "It's a timer for sending timed signals to things."
   components:
   - type: StationAiWhitelist
   - type: WallMount
@@ -55,8 +55,8 @@
 - type: entity
   id: ScreenTimer
   parent: SignalTimer
-  name: 屏幕定时器 | screen timer
-  description: 这是一个用于向物体发送定时信号的定时器，内置屏幕。 | It's a timer for sending timed signals to things, with a built-in screen.
+  name: "screen timer"
+  description: "It's a timer for sending timed signals to things, with a built-in screen."
   components:
   - type: SignalTimer
     canEditLabel: true
@@ -83,8 +83,8 @@
 - type: entity
   id: BrigTimer
   parent: ScreenTimer
-  name: 禁闭室计时器 | brig timer
-  description: 这是一个用于禁闭室的计时器。 | It's a timer for brig cells.
+  name: "brig timer"
+  description: "It's a timer for brig cells."
   components:
   - type: AccessReader
     access: [["CMAccessBrig"], ["CMAccessColonyBrig"], ["AU14AccessGovforSecurity"], ["AU14AccessOpforSecurity"]]
@@ -103,8 +103,8 @@
 
 - type: entity
   id: TimerFrame
-  name: 定时器框架 | timer frame
-  description: 一个定时器的构造框架。 | A construction frame for a timer.
+  name: "timer frame"
+  description: "A construction frame for a timer."
   components:
   - type: Sprite
     drawdepth: WallMountedItems

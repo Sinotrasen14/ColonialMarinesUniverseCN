@@ -11,8 +11,8 @@
 - type: entity
   parent: BaseStructure
   id: AU14CustomConstructionFrame
-  name: 建造框架
-  description: 一项未完成的建造。完成剩余步骤以建成它，或将其撬开以取消。
+  name: "construction frame"
+  description: "An unfinished construction. Complete the remaining steps to build it, or pry it apart to cancel."
   suffix: AU14 Custom Construction
   components:
   - type: Transform

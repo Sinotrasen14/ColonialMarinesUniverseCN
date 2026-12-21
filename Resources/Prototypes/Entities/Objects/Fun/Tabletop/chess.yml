@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseBoardEntity
   id: ChessBoard
-  name: 棋盘 | chessboard
-  description: 一个棋盘。包含棋子！ | A chessboard. Pieces included!
+  name: "chessboard"
+  description: "A chessboard. Pieces included!"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chessboard.rsi
@@ -16,7 +16,7 @@
 - type: entity
   parent: BaseBoardTabletop
   id: *ChessBoard
-  name: 棋盘 | chessboard
+  name: "chessboard"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -27,7 +27,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: WhiteKing
-  name: 白王 | white king
+  name: "white king"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -36,7 +36,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: WhiteQueen
-  name: 白皇后 | white queen
+  name: "white queen"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -45,7 +45,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: WhiteRook
-  name: 白车 | white rook
+  name: "white rook"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -54,7 +54,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: WhiteBishop
-  name: 白象 | white bishop
+  name: "white bishop"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -63,7 +63,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: WhiteKnight
-  name: 白马骑士 | white knight
+  name: "white knight"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -72,7 +72,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: WhitePawn
-  name: 白兵 | white pawn
+  name: "white pawn"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -82,7 +82,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: BlackKing
-  name: 黑王 | black king
+  name: "black king"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -91,7 +91,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: BlackQueen
-  name: 黑皇后 | black queen
+  name: "black queen"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -100,7 +100,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: BlackRook
-  name: 黑车 | black rook
+  name: "black rook"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -109,7 +109,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: BlackBishop
-  name: 黑象 | black bishop
+  name: "black bishop"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -118,7 +118,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: BlackKnight
-  name: 黑骑士 | black knight
+  name: "black knight"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi
@@ -127,7 +127,7 @@
 - type: entity
   parent: BaseTabletopPiece
   id: BlackPawn
-  name: 黑兵 | black pawn
+  name: "black pawn"
   components:
   - type: Sprite
     sprite: Objects/Fun/Tabletop/chess_pieces.rsi

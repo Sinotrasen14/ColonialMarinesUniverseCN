@@ -1,7 +1,7 @@
 - type: entity
   parent: CMIDCardSilver
   id: CMIDCardQuartermaster
-  name: 后勤官身份证
+  name: "Logistics Officer ID card"
   components:
   - type: PresetIdCard
     job: CMQuartermaster
@@ -9,7 +9,7 @@
 - type: entity
   parent: CMIDCardBase
   id: CMIDCardCargoTech
-  name: 请求技术人员的身份证
+  name: "req tech's ID card"
   components:
   - type: PresetIdCard
     job: CMCargoTech

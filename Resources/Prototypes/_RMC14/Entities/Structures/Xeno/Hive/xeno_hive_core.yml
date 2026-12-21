@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseHiveStructure
   id: HiveCoreXeno
-  name: 蜂巢核心
-  description: 一团巨大、不断搏动的物质堆。它看起来充满了生机。
+  name: "hive core"
+  description: "A giant pulsating mound of mass. It looks very much alive."
   components:
   - type: CMUThreatStructure # CMU14: a core is worth more to the Early Warning Joe's Purge the Nest
     weight: 3 # CMU14
@@ -89,8 +89,8 @@
 - type: entity
   id: HiveCoreXenoConstructionNode
   parent: BaseHiveStructureNode
-  name: 蜂巢核心
-  description: 一个奇怪且蠕动的团块。看起来像是某样东西的标记。
+  name: "hive core"
+  description: "A strange wriggling lump. Looks like a marker for something."
   suffix: Construction
   components:
   - type: Sprite
@@ -125,8 +125,8 @@
 - type: entity
   parent: BaseHiveStructure
   id: HivePylonXeno
-  name: 蜂巢塔
-  description: 高耸的树脂尖刺。其底部随巨大的触须搏动。
+  name: "hive pylon"
+  description: "A towering spike of resin. Its base pulsates with large tendrils."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/hive_structures.rsi

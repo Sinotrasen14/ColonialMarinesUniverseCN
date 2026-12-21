@@ -3,8 +3,8 @@
   abstract: true
   parent: CMU14XenoPathogenBase
   id: CMU14XenoBloodbursterAberrationBase
-  name: 畸变爆血者
-  description: 这是我们所有人荣誉上的耻辱！
+  name: "Bloodburster"
+  description: "An aberration upon the honor of us all!"
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-aberration-bloodburster
@@ -147,7 +147,7 @@
 - type: entity
   parent: CMU14XenoBloodbursterAberrationBase
   id: CMU14XenoAberrationBloodburster
-  name: 畸变爆血者
+  name: "Bloodburster"
   components:
   - type: RMCGibOnDeath
     gibChance: 0.1

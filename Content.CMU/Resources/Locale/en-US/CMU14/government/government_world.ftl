@@ -1,7 +1,6 @@
 # The tab and the console
 rumc-citizen-tab-world = 世界订单
-ent-RUMCLogisticsConsole = 物流控制台
-    .desc = 物流控制台。负责人在这里选择世界地图上的着陆区和城市，呼叫贸易穿梭机，订购城市的货物，并让穿梭机带着殖民者放上去的东西离开。
+
 
 # The logistics console
 rumc-foreman-title = 物流控制台：贸易穿梭机

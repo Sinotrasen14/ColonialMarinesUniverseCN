@@ -1,9 +1,9 @@
 - type: entity
   parent: [BaseStructure, BaseLightHousingDestructible]
   id: LightPostSmall
-  name: 柱灯 | post light
+  name: "post light"
   suffix: Always Powered
-  description: "一个常亮的灯。 | An always powered light."
+  description: "An always powered light."
   components:
   - type: XenoCrusherChargable
     instantDestroy: true
@@ -56,9 +56,9 @@
 - type: entity
   parent: LightPostSmall
   id: PoweredLightPostSmallEmpty
-  name: 灯柱 | post light
+  name: "post light"
   suffix: Empty
-  description: "一个小灯柱。安装灯管后即可通电并发光。 | A small light post. Draws power and produces light when equipped with a light tube."
+  description: "A small light post. Draws power and produces light when equipped with a light tube."
   components:
   - type: Sprite
     sprite: Structures/Lighting/LightPosts/small_light_post.rsi
@@ -105,7 +105,7 @@
 - type: entity
   parent: PoweredLightPostSmallEmpty
   id: PoweredLightPostSmall
-  name: 后灯 | post light
+  name: "post light"
   suffix: ""
   components:
   - type: Sprite
@@ -124,7 +124,7 @@
 - type: entity
   parent: PoweredLightPostSmallEmpty
   id: PoweredLEDLightPostSmall
-  name: 后灯 | post light
+  name: "post light"
   suffix: LED
   components:
   - type: Sprite

@@ -3,8 +3,8 @@
   parent: BaseItem
   id: RMCPlayingCardBase
   categories: [HideSpawnMenu]
-  name: 扑克牌
-  description: 一张标准扑克牌。
+  name: "Playing card"
+  description: "A standard playing card."
   components:
   - type: PlayingCard
   - type: Sprite
@@ -23,8 +23,8 @@
 - type: entity
   parent: BaseItem
   id: RMCPlayingCardHand
-  name: 一手牌
-  description: 一手扑克牌。
+  name: "Hand of cards"
+  description: "A hand of playing cards."
   categories: [HideSpawnMenu]
   components:
   - type: PlayingCardHand
@@ -44,9 +44,9 @@
 - type: entity
   parent: BaseItem
   id: RMCPlayingCardDeck
-  name: 一副牌
+  name: "Deck of cards"
   suffix: RMC
-  description: 我发誓那个游戏叫金鱼！
+  description: "I swear the game was called Goldfish!"
   components:
   - type: PlayingCardDeck
     cardPrototype: RMCPlayingCard

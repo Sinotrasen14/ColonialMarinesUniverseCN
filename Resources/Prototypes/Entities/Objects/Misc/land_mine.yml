@@ -59,7 +59,7 @@
 
 - type: entity
   id: LandMineKickUnarmed
-  name: 踢我的世界 | kick mine
+  name: "kick mine"
   parent: BaseLandMine
   components:
   - type: GhostKickOnTrigger
@@ -77,8 +77,8 @@
   - type: Armable
 
 - type: entity
-  name: 模块化地雷 | modular mine
-  description: 这个坏小子可能藏着无数危险。也可能只是个自行车喇叭。 | This bad boy could be packing any number of dangers. Or a bike horn.
+  name: "modular mine"
+  description: "This bad boy could be packing any number of dangers. Or a bike horn."
   parent: BaseLandMine
   id: LandMineModularUnarmed
   components:
@@ -98,7 +98,7 @@
   - type: Armable
 
 - type: entity
-  name: 爆炸地雷 | explosive mine
+  name: "explosive mine"
   parent: BaseLandMine
   id: LandMineExplosiveUnarmed
   components:

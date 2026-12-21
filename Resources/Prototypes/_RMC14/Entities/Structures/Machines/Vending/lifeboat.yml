@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCNanoMed
   id: RMCVendorLifeboatMedical
-  name: 救生艇医疗柜
-  description: 一个壁挂式柜子，内含生存所必需的医疗用品。它虽然装备更齐全，却只能补充基本物资。
+  name: "lifeboat medical cabinet"
+  description: "A wall-mounted cabinet containing medical supplies vital to survival. While better equipped, it can only refill basic supplies."
   components:
   - type: Transform
     anchored: false
@@ -42,8 +42,8 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCVendorLifeboatWall
-  name: 救生艇壁柜
-  description: 壁挂式应急柜，内装救生用品。
+  name: "lifeboat wall cabinet"
+  description: "A wall-mounted emergency cabinet containing survival supplies."
   components:
   - type: Sprite
     drawdepth: WallMountedItems

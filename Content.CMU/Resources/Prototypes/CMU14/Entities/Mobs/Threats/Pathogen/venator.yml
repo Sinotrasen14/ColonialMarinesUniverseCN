@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoVenatorBase
-  name: 猎兵级
-  description: 一个游荡的死亡之球。
+  name: "Venator"
+  description: "A wandering ball of death."
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-venator
@@ -161,7 +161,7 @@
 - type: entity
   parent: CMU14XenoVenatorBase
   id: CMU14XenoVenator
-  name: 猎兵
+  name: "Venator"
   components:
   - type: XenoEvolution  
     strains:  

@@ -1,9 +1,9 @@
 - type: entity
   parent: CMBaseWeaponSMG
-  name: "L7A3冲锋枪"               #CM name is L6A2
+  name: "L7A3 Submachine Gun"               #CM name is L6A2
   suffix: PVE, Filled
   id: RMCWeaponSMGL7A3
-  description: RCM采用了M63冲锋枪的改型，为改善重量、操控性和精度而重新设计。通常用于室内近战交火，例如建筑清剿，而L24A1在此类场景中显得有点过于笨重。皇家海军陆战队有时称其为“小阿玛特”。
+  description: "RCM adopted variant of the M63 SMG, re-engineered for better weight, handling and accuracy. Typically used in CQB engagements such as building-clearance, where the L24A1 proved a tad too unwieldy. Sometimes referred to as the \"Little Armat\" by Royal Marines."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/SMGs/L7A3.rsi
@@ -107,7 +107,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSMGL7A3SquashHead
-  name: "L7A3弹匣弹头型（9毫米）"
+  name: "L7A3 Magazine Squash-Head (9mm)"
   components:
   - type: Tag
     tags:
@@ -139,7 +139,7 @@
 - type: entity
   parent: CMCartridgeSMGBase
   id: RMCCartridgeSMG9mmSquashHead
-  name: 9毫米平头弹
+  name: "9mm Squash-Head Cartridge"
   components:
   - type: Tag
     tags:
@@ -151,7 +151,7 @@
 - type: entity # todo rmc14 this is missing a lot of effects, shrapnel, debilitate etc
   parent: CMBulletBase
   id: RMCBulletSMG9mmSquashHead
-  name: 9毫米扁头子弹
+  name: "9mmSquash-HeadBullet"
   categories: [HideSpawnMenu]
   components:
   - type: Projectile

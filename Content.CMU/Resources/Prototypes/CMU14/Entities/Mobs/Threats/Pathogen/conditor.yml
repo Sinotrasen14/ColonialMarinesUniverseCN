@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoConditorBase
-  name: 缔造者
-  description: 一位精通菌丝与死亡的大师。
+  name: "Conditor"
+  description: "A masterful cultivator of mycelium and death."
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-conditor
@@ -180,7 +180,7 @@
 - type: entity
   parent: CMU14XenoConditorBase
   id: CMU14XenoConditor
-  name: 缔造者
+  name: "Conditor"
   components:
   - type: RMCGibOnDeath
     gibChance: 0.1

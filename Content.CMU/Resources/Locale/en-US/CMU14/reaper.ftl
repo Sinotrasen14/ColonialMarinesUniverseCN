@@ -1,5 +1,4 @@
-ent-CMUActionReaperRevive = 复活异形
-    .desc = 消耗 500 血肉复活一名蜂巢姐妹，女王除外。须在死亡后三分钟内开始，随后引导两分钟。已接受的复活可在新鲜度窗口过期后完成。引导开始时即消耗血肉并进入所有收割者共享的十分钟冷却，即使引导被打断。
+
 cmu-reaper-revive-too-old = 这名姐妹死亡时间过长。须在死亡后三分钟内开始复活。
 cmu-reaper-revive-queen = 倒下的女王无法复活。
 cmu-reaper-revive-invalid = 你需要一名来自你所在蜂巢的、未被认领的死亡异形。

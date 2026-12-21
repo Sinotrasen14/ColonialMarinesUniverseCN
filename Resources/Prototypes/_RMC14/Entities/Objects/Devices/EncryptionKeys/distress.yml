@@ -2,7 +2,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: RMCEncryptionKeyBureau
-  name: 局加密密钥
+  name: "bureau encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -19,7 +19,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: RMCEncryptionKeyBureauDamaged
-  name: 损坏的局加密密钥
+  name: "damaged bureau encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -32,7 +32,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: RMCEncryptionKeyDukes
-  name: 杜克加密密钥
+  name: "duke encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -47,7 +47,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeyUNISC
-  name: unisc 加密密钥
+  name: "unisc encryption key"
   components:
   - type: EncryptionKey
     channels:

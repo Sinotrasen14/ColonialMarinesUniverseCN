@@ -55,12 +55,9 @@ cmu-drone-control-operator-disabled = 你已丧失行动能力，无法控制无
 cmu-drone-control-out-of-range = 该无人机超出了平板的控制牵引范围。
 cmu-drone-control-start = 你将控制权转移到{$drone}。
 cmu-drone-control-leash-warning = 警告：你距离失去无人机控制范围还有{$remaining}米。
-ent-CMUActionDroneEndControl = 归还控制权
-    .desc = 结束无人机控制会话并返回你的原始身体。
-ent-CMUActionDroneFollow = 无人机跟随
-    .desc = 命令你连接的无人机跟随你。
-ent-CMUActionDroneStopFollow = 无人机待命
-    .desc = 命令你连接的无人机停止跟随你。
+
+
+
 cmu-drone-follow-no-link = 你没有已连接的无人机。
 cmu-drone-follow-drone-dead = 已连接的无人机损坏严重，无法执行跟随命令。
 cmu-drone-follow-out-of-range = 该无人机超出了平板的命令范围。

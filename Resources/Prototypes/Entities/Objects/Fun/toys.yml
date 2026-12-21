@@ -4,8 +4,8 @@
 - type: entity
   parent: BaseItem
   id: SnapPop
-  name: 噼啪爆响 | snap pop
-  description: 把它扔到地板上，听它噼啪爆响！ | Throw it at the floor and listen to it POP!
+  name: "snap pop"
+  description: "Throw it at the floor and listen to it POP!"
   components:
   - type: Sprite
     sprite: Objects/Fun/snap_pops.rsi
@@ -43,8 +43,8 @@
 - type: entity
   parent: BaseStorageItem
   id: SnapPopBox
-  name: 啪响盒 | snap pop box
-  description: 包含啪响盒，可享受几分钟的啪啪乐趣！ | Contains snap pops for a few minutes of popping fun!
+  name: "snap pop box"
+  description: "Contains snap pops for a few minutes of popping fun!"
   components:
   - type: Item
     size: Normal
@@ -70,9 +70,9 @@
 - type: entity
   parent: [SolutionSmall, FoodProduceBase]
   id: PlasticBanana
-  name: 香蕉 | banana
+  name: "banana"
   suffix: Plastic
-  description: 一个塑料香蕉。 | A plastic banana.
+  description: "A plastic banana."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/banana.rsi
@@ -92,8 +92,8 @@
 - type: entity
   parent: [SolutionSmall, DrinkBase]
   id: CrazyGlue
-  name: 疯狂胶水 | crazy glue
-  description: 一瓶由Honk！公司生产的疯狂胶水。 | A bottle of crazy glue manufactured by Honk! Co.
+  name: "crazy glue"
+  description: "A bottle of crazy glue manufactured by Honk! Co."
   components:
   - type: Sprite
     sprite: Objects/Fun/glue.rsi
@@ -126,8 +126,8 @@
 - type: entity
   parent: [SolutionSmall, DrinkBase]
   id: CrazyLube
-  name: 疯狂润滑液 | crazy lube
-  description: 一瓶由Honk！公司生产的超级润滑疯狂润滑液。 | A bottle of super slipery crazy lube manufactured by Honk! Co.
+  name: "crazy lube"
+  description: "A bottle of super slipery crazy lube manufactured by Honk! Co."
   components:
   - type: Openable
     sound:
@@ -156,9 +156,9 @@
 - type: entity
   parent: [BaseItem, MobCombat]
   id: MrChips
-  name: 薯片先生 | mr chips
+  name: "mr chips"
   suffix: Dummy
-  description: 这是个假人，假人！ | It's a dummy, dummy!
+  description: "It's a dummy, dummy!"
   components:
   - type: Sprite
     sprite: Objects/Fun/mrchips.rsi
@@ -191,7 +191,7 @@
 - type: entity
   parent: MrChips
   id: MrDips
-  name: 迪普斯先生 | mr dips
+  name: "mr dips"
   components:
   - type: Sprite
     sprite: Objects/Fun/mrdips.rsi
@@ -199,8 +199,8 @@
 - type: entity
   parent: [SolutionFood, SolutionSmall, BaseItem]
   id: Error
-  name: 错误 | error
-  description: 嗯……出问题了。 | Hmmmm. Something went wrong.
+  name: "error"
+  description: "Hmmmm. Something went wrong."
   components:
   - type: Sprite
     sprite: error.rsi
@@ -241,9 +241,9 @@
 - type: entity
   parent: BaseItem
   id: SpectralLocatorUnpowered
-  name: 光谱定位器 | spectral locator
+  name: "spectral locator"
   suffix: Always Powered
-  description: 似乎是一个经过改装的光谱定位器。看起来很旧。 | Appears to be a modified anomaly locator. Seems very old.
+  description: "Appears to be a modified anomaly locator. Seems very old."
   components:
   - type: Sprite
     sprite: Objects/Fun/spectrallocator.rsi

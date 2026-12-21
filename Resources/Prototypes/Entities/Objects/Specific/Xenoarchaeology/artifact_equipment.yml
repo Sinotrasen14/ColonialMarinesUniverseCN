@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructureDynamic, BasePaperLabelableVisualized, StructureHealthContainer]
   id: CrateArtifactContainer
-  name: 工件容器 | artifact container
-  description: 用于安全地容纳和移动工件。 | Used to safely contain and move artifacts.
+  name: "artifact container"
+  description: "Used to safely contain and move artifacts."
   components:
   - type: Transform
     noRot: true
@@ -93,8 +93,8 @@
 - type: entity
   parent: [BaseStorageItem, StructureHealthContainerWeak]
   id: HandheldArtifactContainer
-  name: 手持文物容器 | handheld artifact container
-  description: 用于安全存放和移动小型文物的手持箱。 | A handheld case used to safely contain and move small artifacts.
+  name: "handheld artifact container"
+  description: "A handheld case used to safely contain and move small artifacts."
   components:
   - type: Sprite
     sprite: Objects/Storage/artifact_container.rsi

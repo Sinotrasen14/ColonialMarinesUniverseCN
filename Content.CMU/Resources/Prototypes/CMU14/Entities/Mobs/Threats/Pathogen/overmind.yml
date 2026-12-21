@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoOvermindBase
-  name: 主宰
-  description: 连接汇流的意识。你无处不在，又无处可寻。
+  name: "Overmind"
+  description: "The mind that connects the Confluence. You are everywhere and nowhere."
   components:
   - type: RMCActionOrder
     id: CMU14XenoOvermindEyeOrder
@@ -239,24 +239,24 @@
 - type: entity
   parent: CMU14XenoOvermindBase
   id: CMU14XenoOvermind
-  name: 主宰
+  name: "Overmind"
 
 - type: entity
   id: CMU14XenoOvermindEyeOrder
   parent: CMU14XenoOvermindBase
-  name: 主宰
+  name: "Overmind"
   categories: [ HideSpawnMenu, DoNotMap ]
 
 - type: entity
   id: CMU14XenoOvermindPhysicalOrder
   parent: CMU14XenoOvermindBase
-  name: 主宰
+  name: "Overmind"
   categories: [ HideSpawnMenu, DoNotMap ]
 
 - type: entity
   parent: StationAiHolo
   id: CMU14XenoOvermindEye
-  name: 主脑之眼
+  name: "overmind eye"
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
   - type: Sprite

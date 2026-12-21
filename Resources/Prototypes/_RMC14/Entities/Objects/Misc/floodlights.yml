@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructureDynamic
   id: RMCSmallFloodlight
-  name: 小型泛光灯
-  description: 黑暗中的一点微光。
+  name: "small floodlight"
+  description: "A small bit of light in the darkness."
   components:
   - type: XenoCrusherChargable
     instantDestroy: true
@@ -68,8 +68,8 @@
 - type: entity
   parent: RMCSmallFloodlight
   id: RMCSmallFloodlightUnanchored
-  name: 小型泛光灯
-  description: 黑暗中的一点微光。
+  name: "small floodlight"
+  description: "A small bit of light in the darkness."
   categories: [HideSpawnMenu]
   components:
   - type: Transform
@@ -80,8 +80,8 @@
 - type: entity
   parent: BaseStructure
   id: RMCTallFloodlight # CMU14
-  name: 高杆泛光灯
-  description: 黑暗中的一束光柱。
+  name: "tall floodlight"
+  description: "A pillar of light in the darkness."
   placement:
     mode: SnapgridCenter
   components:
@@ -151,8 +151,8 @@
 - type: entity
   parent: BaseStructure
   id: RMCFloodlightBroken # CMU14
-  name: 高大的损坏泛光灯
-  description: 一张粘贴的便条上写着“要修理，拧下面板，用撬棍撬出损坏的组件，把它焊好，添加2根电缆，然后合上面板。”
+  name: "tall broken floodlight"
+  description: "A pasted on note says 'To fix, unscrew the panel, crowbar out the damaged assembly, weld it fixed, add 2 cable, then close the panel.'"
   components:
   - type: Transform
     anchored: true
@@ -190,8 +190,8 @@
 - type: entity
   parent: BaseStructure
   id: RMCLZFloodlight
-  name: 着陆灯
-  description: 一种强光灯，通常安置在着陆区附近，以提供更好的能见度。这个似乎已被螺栓固定，无法移动。
+  name: "landing light"
+  description: "A powerful light usually stationed near landing zones to provide better visibility. This one seems to have been bolted down and is unable to be moved."
   placement:
     mode: SnapgridCenter
   components:
@@ -223,8 +223,8 @@
 - type: entity
   abstract: true
   id: LandingZoneLightBase
-  name: 着陆灯
-  description: 着陆灯，如果正在闪烁，请保持距离！
+  name: "landing light"
+  description: "A landing light, if it's flashing stay clear!"
   placement:
     mode: SnapgridCenter
   components:
@@ -328,8 +328,8 @@
 - type: entity
   parent: RMCLZFloodlight
   id: RMCEngineerShipLight
-  name: 圆形光
-  description: 巨大的圆形光
+  name: "circular light"
+  description: "A huge circular light"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/Lights/engineer_ship.rsi
@@ -345,7 +345,7 @@
 - type: entity
   parent: RMCTallFloodlight
   id: RMCStreetlight
-  name: 殖民地路灯
+  name: "colony streetlight"
   components:
   - type: Fixtures
     fixtures:
@@ -374,8 +374,8 @@
 - type: entity
   parent: RMCFloodlightBroken
   id: RMCStreetlightBroken
-  name: 损坏的殖民地路灯
-  description: 一张贴着的便条上写着“要修理，拧下面板，用撬棍撬出损坏的组件，把它焊好，添加2根电缆，然后合上面板。”
+  name: "broken colony streetlight"
+  description: "A pasted on note says 'To fix, unscrew the panel, crowbar out the damaged assembly, weld it fixed, add 2 cable, then close the panel.'"
   components:
   - type: Sprite
     noRot: true
@@ -402,8 +402,8 @@
 - type: entity
   parent: BaseStructure
   id: RMCTrafficLightBase # CMU14
-  name: 交通信号灯
-  description: 一个交通信号灯。
+  name: "traffic light"
+  description: "A traffic light."
   abstract: true
   placement:
     mode: SnapgridCenter
@@ -475,8 +475,8 @@
 - type: entity
   parent: RMCStreetlightBroken
   id: RMCTrafficLightBroken
-  name: 损坏的交通信号灯
-  description: 一张粘贴的便条上写着“要修理，拧下面板，用撬棍撬出损坏的组件，把它焊好，加上2根电缆，然后合上面板。”
+  name: "broken traffic light"
+  description: "A pasted on note says 'To fix, unscrew the panel, crowbar out the damaged assembly, weld it fixed, add 2 cable, then close the panel.'"
   components:
   - type: Sprite
     noRot: true

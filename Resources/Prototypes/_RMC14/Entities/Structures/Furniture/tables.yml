@@ -2,8 +2,8 @@
 - type: entity
   parent: TableBase
   id: CMTable
-  name: 桌子
-  description: 一个由四条腿支撑的方形金属表面。可用来放置物品。
+  name: "table"
+  description: "A square metal surface resting on four legs. Useful to put stuff on."
   components:
   - type: ResinClearable # CMU14
   - type: CMUReconFurniture
@@ -63,8 +63,8 @@
 - type: entity
   parent: BaseStructure
   id: RMCLargeTable
-  name: 桌子
-  description: 一个由四条腿支撑的方形金属台面。可以用来放置物品。
+  name: "table"
+  description: "A square metal surface resting on four legs. Useful to put stuff on."
   abstract: true
   components:
   - type: Corrodible
@@ -128,8 +128,8 @@
 - type: entity
   parent: CMTable
   id: CMTableReinforced
-  name: 加固桌
-  description: 一个由四条腿支撑的方形金属台面。它带有侧板，因此可用作书桌。
+  name: "reinforced table"
+  description: "A square metal surface resting on four legs. This one has side panels, making it useful as a desk."
   components:
   - type: CMUReconFurniture
     material: Desk
@@ -155,7 +155,7 @@
 - type: entity
   parent: CMTableReinforced
   id: CMTableReinforcedRequisition
-  description: 一个方形金属表面，置于其厚实的金属底部之上。
+  description: "A square metal surface resting on its fat metal bottom."
   components:
   - type: CMUReconFurniture
     material: Counter
@@ -183,8 +183,8 @@
 - type: entity
   parent: CMTableReinforced
   id: CMTableReinforcedBlack
-  name: 黑色桌子
-  description: 一张光滑的黑色金属桌子。它的桌腿用螺栓牢牢固定在地板上。
+  name: "black table"
+  description: "A sleek black metal table. Its legs are securely bolted to the floor."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/black.rsi
@@ -195,8 +195,8 @@
 - type: entity
   parent: CMTable
   id: CMTableWooden
-  name: 木桌
-  description: 一个由四条腿支撑的方形木质台面。可以用来放东西。
+  name: "wooden table"
+  description: "A square wood surface resting on four legs. Useful to put stuff on."
   components:
   - type: CMUReconFurniture
     material: WoodTable
@@ -218,8 +218,8 @@
 - type: entity
   parent: CMTableWooden
   id: CMTableWoodenPoor
-  name: 简陋的木桌
-  description: 一张做工较为粗糙的木质台面，由四条腿支撑。可以用来放东西。
+  name: "poor wooden table"
+  description: "A semi-poorly constructed wood surface resting on four legs. Useful to put stuff on."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/poor_wood.rsi
@@ -233,8 +233,8 @@
 - type: entity
   parent: CMTableWooden
   id: CMTableWoodenFancy
-  name: 精致的木桌
-  description: 做工精美的红木桌面，由四条腿支撑。很适合用来放东西。
+  name: "fancy wooden table"
+  description: "A nicely crafted mahogany wood surface resting on four legs. Useful to put stuff on."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/fancy_wood.rsi
@@ -248,8 +248,8 @@
 - type: entity
   parent: CMTableWooden
   id: CMTableWoodenGambling
-  name: 赌桌
-  description: 一个由四条腿支撑的弧形木质和地毯台面，用于赌博游戏。
+  name: "gambling table"
+  description: "A curved wood and carpet surface resting on four legs. Used for gambling games."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/gambling.rsi
@@ -263,8 +263,8 @@
 - type: entity
   parent: CMTable
   id: CMTableAlmayer
-  name: 桌子
-  description: 一个架在四条腿上的方形金属面。适合放东西。紧急情况下可以翻过来充当掩体。
+  name: "table"
+  description: "A square metal surface resting on four legs. Useful to put stuff on. Can be flipped in emergencies to act as cover."
   suffix: Almayer
   components:
   - type: Sprite
@@ -279,8 +279,8 @@
 - type: entity
   parent: CMTableReinforced
   id: RMCTablePrison
-  name: 桌子
-  description: 一个架在四条腿上的方形金属台面。这个带有侧板，因此可用作书桌，但无法翻转。
+  name: "table"
+  description: "A square metal surface resting on four legs. This one has side panels, making it useful as a desk, but impossible to flip."
   suffix: Prison
   components:
   - type: Sprite
@@ -316,8 +316,8 @@
 - type: entity
   parent: CMTable
   id: RMCTableHunter
-  name: 桌子
-  description: 一个由四条腿支撑的方形金属台面。这张桌子带有侧板，因此可用作书桌，但无法翻转。
+  name: "table"
+  description: "A square metal surface resting on four legs. This one has side panels, making it useful as a desk, but impossible to flip."
   suffix: Hunter
   components:
   - type: CMUReconFurniture
@@ -331,8 +331,8 @@
 - type: entity
   parent: RMCLargeTable
   id: RMCLargeTableBar
-  name: 酒吧桌
-  description: 一张已不复往日光景的木桌。木缝里残留着洒出的饮料，带来黏腻的触感。
+  name: "bar table"
+  description: "A wooden table that has seen better days. There's the stickly sensation of spilled drinks within the cracks of the wood."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/bar.rsi
@@ -343,8 +343,8 @@
   abstract: true
   parent: BaseStructure
   id: RMCTableVariantBase
-  name: 表格
-  description: 手动放置的表格变体。
+  name: "table"
+  description: "A manually placed table variant."
   components:
   - type: CMUReconFurniture
     material: Table
@@ -389,7 +389,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableCloth
-  name: 铺着桌布的桌子
+  name: "cloth-covered table"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/cloth.rsi
@@ -401,7 +401,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableClothMiddle
-  name: 铺着布的桌子中间
+  name: "cloth-covered table middle"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/cloth.rsi
@@ -413,7 +413,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableClothEnd
-  name: 覆有布料的桌子末端
+  name: "cloth-covered table end"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/cloth.rsi
@@ -425,7 +425,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableClothThick
-  name: 铺布厚桌
+  name: "cloth-covered thick table"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/cloth.rsi
@@ -437,7 +437,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableClothDir
-  name: 覆盖布料的桌角
+  name: "cloth-covered table corner"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/cloth.rsi
@@ -449,7 +449,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableClothDir2
-  name: 铺布桌段
+  name: "cloth-covered table segment"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/cloth.rsi
@@ -461,7 +461,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableClothDir3
-  name: 铺着布的桌子交汇处
+  name: "cloth-covered table junction"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/cloth.rsi
@@ -473,7 +473,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableTOCEast
-  name: 东部战术行动表
+  name: "tactical operations table east"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/toc.rsi
@@ -485,7 +485,7 @@
 - type: entity
   parent: RMCTableVariantBase
   id: RMCTableTOCWest
-  name: 西部战术行动表
+  name: "tactical operations table west"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/Tables/toc.rsi

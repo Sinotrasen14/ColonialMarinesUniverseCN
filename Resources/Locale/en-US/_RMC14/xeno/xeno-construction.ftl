@@ -1,6 +1,5 @@
 cm-xeno-construction-failed-weeds = 这里不适合建园子！
-ent-XenoResinSpikes = 树脂尖刺
-    .desc = 一小簇骨质尖刺。好疼。
+
 cm-xeno-construction-failed-need-weeds = 我们只能在菌毯上塑形。开始建造前先找些树脂！
 rmc-xeno-construction-failed-needs-hole = 我们只能让这个横跨地面上的一个洞。
 cm-xeno-construction-failed-cant-build = 我们不能在那里建造！

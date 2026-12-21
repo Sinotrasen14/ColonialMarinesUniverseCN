@@ -116,8 +116,7 @@ cmu-vehicle-drop-flare-covered = 信号弹的信标在这里无法从空中看�
 cmu-vehicle-drop-flare-called = 信号弹的信标发出鸣响：一个箱子正在空投下来。
 cmu-vehicle-drop-flare-cooldown = 信标正在等待吉普车支援。另一次投送将在 {$minutes} 分钟后可用；请让信号弹在开阔地上继续燃烧。
 cmu-vehicle-drop-flare-limit = 本回合不再有吉普车支援了。空投信号弹和情报呼叫共享同一上限。
-ent-CMUFlareJeepDropCLF = 吉普车空投信号弹
-    .desc = 一枚连接到走私者信标的信号弹。点燃它并留在开阔地上，即可呼叫一个武装吉普车箱。CLF 每回合可呼叫两辆吉普车，间隔三十分钟，与情报吉普车组共享次数。过早发出信号会等待支援。
+
 
 cmu-vehicle-tyre-offroad = [color=yellow]越野轮胎[/color]：在任何地面上表现相同。
 cmu-vehicle-tyre-road = [color=yellow]公路轮胎[/color]：在铺装路面上更快，在泥土和沙地上更慢，而且会在水中陷住。

@@ -1,8 +1,8 @@
 - type: entity
   parent: [SolutionMopLarge, BaseItem]
-  name: 拖把 | mop
+  name: "mop"
   id: MopItem
-  description: 一把停不下来的拖把，内脏清理细节在等着。 | A mop that can't be stopped, viscera cleanup detail awaits.
+  description: "A mop that can't be stopped, viscera cleanup detail awaits."
   components:
   - type: Sprite
     sprite: Objects/Specific/Janitorial/mop.rsi
@@ -71,9 +71,9 @@
 
 - type: entity
   parent: MopItem
-  name: 高级拖把 | advanced mop
+  name: "advanced mop"
   id: AdvMopItem
-  description: 电动拖把，配有更大的水箱，可快速将内部试剂替换为水。不包含自动小丑应对装置。 | Motorized mop that has a bigger reservoir and quickly replaces reagents inside with water. Automatic Clown Countermeasure not included.
+  description: "Motorized mop that has a bigger reservoir and quickly replaces reagents inside with water. Automatic Clown Countermeasure not included."
   components:
   - type: Sprite
     sprite: Objects/Specific/Janitorial/advmop.rsi
@@ -103,10 +103,10 @@
     - MopAdv
 
 - type: entity
-  name: 小心地滑标志 | wet floor sign
+  name: "wet floor sign"
   id: WetFloorSign
   parent: ClothingOuterBase
-  description: 小心地滑！ | Caution! Wet Floor!
+  description: "Caution! Wet Floor!"
   components:
   - type: Sprite
     sprite: Objects/Specific/Janitorial/wet_floor_sign.rsi
@@ -186,10 +186,10 @@
     - WetFloorSign
 
 - type: entity
-  name: 皮搋子 | plunger
+  name: "plunger"
   id: Plunger
   parent: BaseItem
-  description: 一个带有红色塑料吸盘和木制手柄的皮搋子。用于疏通排水管。 | A plunger with a red plastic suction-cup and a wooden handle. Used to unclog drains.
+  description: "A plunger with a red plastic suction-cup and a wooden handle. Used to unclog drains."
   components:
   - type: Tag
     tags:
@@ -250,10 +250,10 @@
       Wood: 100
 
 - type: entity
-  name: 金色马桶搋子 | golden plunger
+  name: "golden plunger"
   id: GoldenPlunger
   parent: Plunger
-  description: 一个带有塑料吸盘、表面覆有一层薄金的马桶搋子，作为对多年服务的感谢赠礼。仍然用来疏通下水道。 | A plunger with a plastic suction cup coated in a thin layer of gold given as a token of appreciation for years of service. Still used to unclog drains.
+  description: "A plunger with a plastic suction cup coated in a thin layer of gold given as a token of appreciation for years of service. Still used to unclog drains."
   components:
   - type: Tag # TODO change Plunger into a tool so we dont got to layer Tags like below.
     tags:
@@ -296,8 +296,8 @@
 - type: entity
   parent: [SolutionMopSmall, BaseItem]
   id: RagItem
-  name: 湿抹布 | damp rag
-  description: 用来清理脏乱的，你想。 | For cleaning up messes, you suppose.
+  name: "damp rag"
+  description: "For cleaning up messes, you suppose."
   components:
   - type: Sprite
     sprite: Objects/Specific/Janitorial/rag.rsi
@@ -342,8 +342,8 @@
 - type: entity
   parent: BaseItem
   id: WireBrush
-  name: 钢丝刷 | wire brush
-  description: 一把硬毛钢丝刷，非常适合刮除哪怕是最顽固的锈斑。 | A bristly steel wire brush, perfect for scraping away even the toughest patches of rust.
+  name: "wire brush"
+  description: "A bristly steel wire brush, perfect for scraping away even the toughest patches of rust."
   components:
   - type: Sprite
     sprite: Objects/Specific/Janitorial/wirebrush.rsi
@@ -378,8 +378,8 @@
 - type: entity
   parent: WireBrush
   id: WireBrushElectrical
-  name: 电线刷 | electrical wire brush
-  description: 一种刷毛为钢丝的电线刷，带有可移动刷头，让清洁工作轻松许多。 | A bristly steel wire brush with a moving head, allowing for a way easier time cleaning.
+  name: "electrical wire brush"
+  description: "A bristly steel wire brush with a moving head, allowing for a way easier time cleaning."
   components:
   - type: Tool
     speedModifier: 1.5

@@ -2,8 +2,8 @@
   abstract: true
   parent: [BaseStructure, StructureHealthBarrierWeak]
   id: BaseRailing
-  name: 栏杆 | railing
-  description: 用来保护像你这样的傻瓜不掉下去的基本栏杆。 | Basic railing meant to protect idiots like you from falling.
+  name: "railing"
+  description: "Basic railing meant to protect idiots like you from falling."
   components:
   - type: Sprite
     drawdepth: SmallObjects

@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoHazeBase
-  name: 雾霭
-  description: 汇流的一个辅助种姓。
+  name: "Haze"
+  description: "A supportive strain of the Confluence, tending wounds and spreading spores in equal measure."
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-haze
@@ -206,7 +206,7 @@
 - type: entity
   parent: CMU14XenoHazeBase
   id: CMU14XenoHaze
-  name: 雾霭
+  name: "Haze"
   components:
   - type: RMCGibOnDeath
     gibChance: 0.1

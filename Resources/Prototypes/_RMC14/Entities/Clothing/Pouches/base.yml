@@ -1,8 +1,8 @@
 - type: entity
   parent: Clothing
   id: RMCPouch
-  name: 抽象袋
-  description: 袋子这一概念的物理具象化。哇。
+  name: "abstract pouch"
+  description: "The physical manifestation of the concept of a pouch. Woah."
   abstract: true
   components:
   - type: Sprite
@@ -32,7 +32,7 @@
   - RMCPouch
   - BaseStorageItem
   id: RMCPouchStorage
-  name: 收纳袋
+  name: "storage pouch"
   abstract: true
   components:
   - type: Storage

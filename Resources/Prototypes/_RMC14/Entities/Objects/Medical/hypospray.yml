@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: CMHypospray
-  name: 无针注射器
-  description: 德福雷斯特医疗公司的无针注射器是一种无菌的空气针自动注射器，用于向患者快速给药。
+  name: "hypospray"
+  description: "The DeForest Medical Corporation hypospray is a sterile, air-needle auto-injector for rapid administration of drugs to patients."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Medical/hypospray.rsi

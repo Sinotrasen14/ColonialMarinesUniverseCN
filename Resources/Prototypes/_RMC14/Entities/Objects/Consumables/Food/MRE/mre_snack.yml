@@ -3,7 +3,7 @@
   abstract: true
   parent: CMMREComponentBase
   id: CMMRESnackComponentBase
-  description: MRE 零食组件。内含一份轻食，以备你不太饿时食用。
+  description: "An MRE snack component. Contains a light snack in case you weren't feeling terribly hungry."
   components:
   - type: Sprite
     state: snack
@@ -11,8 +11,8 @@
 - type: entity
   parent: CMMRESnackComponentBase
   id: CMMREComponentBiscuit
-  name: MRE 组件（饼干）
-  description: 一个 MRE 零食组件。内含一份清淡零食，以防你不太饿。这个是饼干。
+  name: "MRE component (biscuit)"
+  description: "An MRE snack component. Contains a light snack in case you weren't feeling terribly hungry. This one is biscuit."
   components:
   - type: SpawnItemsOnUse
     items:
@@ -21,8 +21,8 @@
 - type: entity
   parent: CMMRESnackComponentBase
   id: CMMREComponentMeatballs
-  name: MRE 组件（肉丸）
-  description: MRE 零食组件。内含一份清淡零食，供你不太饿时食用。这一份是肉丸。
+  name: "MRE component (meatballs)"
+  description: "An MRE snack component. Contains a light snack in case you weren't feeling terribly hungry. This one is meatballs."
   components:
   - type: SpawnItemsOnUse
     items:
@@ -31,8 +31,8 @@
 - type: entity
   parent: CMMRESnackComponentBase
   id: RMCMREComponentMeatzels
-  name: MRE组件（肉味椒盐卷饼）
-  description: MRE零食组件。内含一份清淡零食，以防你当时并不太饿。这个是……肉味椒盐卷饼？
+  name: "MRE component (meatzels)"
+  description: "An MRE snack component. Contains a light snack in case you weren't feeling terribly hungry. This one is.. meatzels ?"
   components:
   - type: SpawnItemsOnUse
     items:
@@ -41,8 +41,8 @@
 - type: entity
   parent: CMMRESnackComponentBase
   id: CMMREComponentPretzels
-  name: MRE组件（椒盐卷饼）
-  description: 一种MRE零食组件。内含一份小零食，供你不太饿时食用。这一份是椒盐卷饼。
+  name: "MRE component (pretzels)"
+  description: "An MRE snack component. Contains a light snack in case you weren't feeling terribly hungry. This one is pretzels."
   components:
   - type: SpawnItemsOnUse
     items:
@@ -51,8 +51,8 @@
 - type: entity
   parent: CMMRESnackComponentBase
   id: CMMREComponentPeanuts
-  name: MRE 组件（花生）
-  description: MRE 零食组件。内含一份小零食，以防你不太饿。这份是花生。
+  name: "MRE component (peanuts)"
+  description: "An MRE snack component. Contains a light snack in case you weren't feeling terribly hungry. This one is peanuts."
   components:
   - type: SpawnItemsOnUse
     items:
@@ -61,8 +61,8 @@
 - type: entity
   parent: CMMRESnackComponentBase
   id: CMMREComponentSushi
-  name: MRE 组件（寿司）
-  description: 一个MRE零食组件。内含一份小零食，以防你不太饿。这一份是寿司。
+  name: "MRE component (sushi)"
+  description: "An MRE snack component. Contains a light snack in case you weren't feeling terribly hungry. This one is sushi."
   components:
   - type: SpawnItemsOnUse
     items:
@@ -89,8 +89,8 @@
 - type: entity
   parent: CMMREFoodSnack
   id: CMMREFoodBiscuit
-  name: 饼干
-  description: 海军陆战队标准配发单兵口粮的内容物。这个是饼干。
+  name: "biscuit"
+  description: "The contents of a Marine Standard issue MRE. This one is a biscuit."
   components:
   - type: Sprite
     state: biscuit
@@ -101,8 +101,8 @@
 - type: entity
   parent: CMMREFoodSnack
   id: CMMREFoodMeatballs
-  name: 肉丸
-  description: 海军陆战队标准配发的即食口粮内含物。这一份是肉丸。
+  name: "meatballs"
+  description: "The contents of a Marine Standard issue MRE. This one is meatballs."
   components:
   - type: Sprite
     state: meatballs
@@ -113,8 +113,8 @@
 - type: entity
   parent: CMMREFoodSnack
   id: RMCMREFoodMeatzels
-  name: 肉味脆饼
-  description: 海军陆战队标准配发的即食口粮的内容物。这一份是……肉味脆饼？
+  name: "meatzels"
+  description: "The contents of a Marine Standard issue MRE. This one is.. meatzels ?"
   components:
   - type: Sprite
     state: meatzels
@@ -125,8 +125,8 @@
 - type: entity
   parent: CMMREFoodSnack
   id: CMMREFoodPretzels
-  name: 椒盐脆饼
-  description: 海军陆战队标准配发即食口粮的内容物。这一份是椒盐脆饼。
+  name: "pretzels"
+  description: "The contents of a Marine Standard issue MRE. This one is pretzels."
   components:
   - type: Sprite
     state: pretzels
@@ -137,8 +137,8 @@
 - type: entity
   parent: CMMREFoodSnack
   id: CMMREFoodPeanuts
-  name: 花生
-  description: 海军陆战队标准配发即食口粮的内容。这一份是花生。
+  name: "peanuts"
+  description: "The contents of a Marine Standard issue MRE. This one is peanuts."
   components:
   - type: Sprite
     state: peanuts
@@ -149,8 +149,8 @@
 - type: entity
   parent: CMMREFoodSnack
   id: CMMREFoodSushi
-  name: 寿司
-  description: 海军陆战队标准配发即食口粮的内容。这一份是寿司。
+  name: "sushi"
+  description: "The contents of a Marine Standard issue MRE. This one is sushi."
   components:
   - type: Sprite
     state: sushi

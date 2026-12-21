@@ -26,7 +26,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包小麦种子 | packet of wheat seeds
+  name: "packet of wheat seeds"
   id: WheatSeeds
   components:
   - type: Seed
@@ -36,8 +36,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包肉麦种子 | packet of meatwheat seeds
-  description: "如果你曾想让一个素食主义者发疯，这就是方法。 | If you ever wanted to drive a vegetarian to insanity, here's how."
+  name: "packet of meatwheat seeds"
+  description: "If you ever wanted to drive a vegetarian to insanity, here's how."
   id: MeatwheatSeeds
   components:
   - type: Seed
@@ -47,7 +47,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包燕麦种子 | packet of oat seeds
+  name: "packet of oat seeds"
   id: OatSeeds
   components:
   - type: Seed
@@ -57,7 +57,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包香蕉种子 | packet of banana seeds
+  name: "packet of banana seeds"
   id: BananaSeeds
   components:
   - type: Seed
@@ -67,7 +67,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包米玛纳种子 | packet of mimana seeds
+  name: "packet of mimana seeds"
   id: MimanaSeeds
   components:
   - type: Seed
@@ -77,7 +77,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包胡萝卜种子 | packet of carrot seeds
+  name: "packet of carrot seeds"
   id: CarrotSeeds
   components:
   - type: Seed
@@ -98,7 +98,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包卷心菜种子 | packet of cabbage seeds
+  name: "packet of cabbage seeds"
   id: CabbageSeeds
   components:
   - type: Seed
@@ -117,7 +117,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包蒜种 | packet of garlic seeds
+  name: "packet of garlic seeds"
   id: GarlicSeeds
   components:
   - type: Seed
@@ -128,8 +128,8 @@
 - type: entity
   parent: SeedBase
   id: LaughinPeaSeeds
-  name: 一包笑豆荚 | packet of laughin' pea pods
-  description: "这些种子散发着柔和的紫色光芒……它们应该会长成笑豆。 | These seeds give off a very soft purple glow.. they should grow into Laughin' Peas."
+  name: "packet of laughin' pea pods"
+  description: "These seeds give off a very soft purple glow.. they should grow into Laughin' Peas."
   components:
   - type: Seed
     plantId: LaughinPeaPlants
@@ -138,7 +138,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包柠檬种子 | packet of lemon seeds
+  name: "packet of lemon seeds"
   id: LemonSeeds
   components:
   - type: Seed
@@ -157,7 +157,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包柠檬种子 | packet of lemoon seeds
+  name: "packet of lemoon seeds"
   id: LemoonSeeds
   components:
   - type: Seed
@@ -176,7 +176,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包酸橙种子 | packet of lime seeds
+  name: "packet of lime seeds"
   id: LimeSeeds
   components:
   - type: Seed
@@ -195,7 +195,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包橙子种子 | packet of orange seeds
+  name: "packet of orange seeds"
   id: OrangeSeeds
   components:
   - type: Seed
@@ -214,8 +214,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包异次元橙种子 | packet of extradimensional orange seeds
-  description: "多边形的种子。 | Polygonal seeds."
+  name: "packet of extradimensional orange seeds"
+  description: "Polygonal seeds."
   id: ExtradimensionalOrangeSeeds
   components:
   - type: Seed
@@ -225,7 +225,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包菠萝种子 | packet of pineapple seeds
+  name: "packet of pineapple seeds"
   id: PineappleSeeds
   components:
   - type: Seed
@@ -235,7 +235,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包土豆种子 | packet of potato seeds
+  name: "packet of potato seeds"
   id: PotatoSeeds
   components:
   - type: Seed
@@ -254,7 +254,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包甘蔗种子 | packet of sugarcane seeds
+  name: "packet of sugarcane seeds"
   id: SugarcaneSeeds
   components:
   - type: Seed
@@ -264,7 +264,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包茶树种子 | packet of tea plant seeds
+  name: "packet of tea plant seeds"
   id: TeaPlantSeeds
   components:
   - type: Seed
@@ -274,7 +274,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包纸藤种子 | packet of papercane seeds
+  name: "packet of papercane seeds"
   id: PapercaneSeeds
   components:
   - type: Seed
@@ -284,7 +284,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 塔冠菌孢子包 | packet of tower cap spores
+  name: "packet of tower cap spores"
   id: TowercapSeeds
   components:
   - type: Seed
@@ -294,7 +294,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包钢帽孢子 | packet of steel cap spores
+  name: "packet of steel cap spores"
   id: SteelcapSeeds
   components:
   - type: Seed
@@ -304,7 +304,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包番茄种子 | packet of tomato seeds
+  name: "packet of tomato seeds"
   id: TomatoSeeds
   components:
   - type: Seed
@@ -314,7 +314,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包蓝色番茄种子 | packet of blue tomato seeds
+  name: "packet of blue tomato seeds"
   id: BlueTomatoSeeds
   components:
   - type: Seed
@@ -324,7 +324,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包血番茄种子 | packet of blood tomato seeds
+  name: "packet of blood tomato seeds"
   id: BloodTomatoSeeds
   components:
   - type: Seed
@@ -334,7 +334,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包杀手番茄种子 | packet of killer tomato seeds
+  name: "packet of killer tomato seeds"
   id: KillerTomatoSeeds
   components:
   - type: Seed
@@ -344,7 +344,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包茄子种子 | packet of eggplant seeds
+  name: "packet of eggplant seeds"
   id: EggplantSeeds
   components:
   - type: Seed
@@ -354,7 +354,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包苹果种子 | packet of apple seeds
+  name: "packet of apple seeds"
   id: AppleSeeds
   components:
   - type: Seed
@@ -373,7 +373,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包金苹果种子 | packet of golden apple seeds
+  name: "packet of golden apple seeds"
   id: GoldenAppleSeeds
   components:
   - type: Seed
@@ -383,7 +383,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包玉米种子 | packet of corn seeds
+  name: "packet of corn seeds"
   id: CornSeeds
   components:
   - type: Seed
@@ -393,7 +393,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 鸡油菌孢子包 | packet of chanterelle spores
+  name: "packet of chanterelle spores"
   id: ChanterelleSeeds
   components:
   - type: Seed
@@ -403,7 +403,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包茄子种子 | packet of egg-plant seeds
+  name: "packet of egg-plant seeds"
   id: EggySeeds
   components:
   - type: Seed
@@ -413,8 +413,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包烟草种子 | packet of tobacco seeds
-  description: "这些种子会长成烟草植株。 | These seeds grow into tobacco plants."
+  name: "packet of tobacco seeds"
+  description: "These seeds grow into tobacco plants."
   id: TobaccoSeeds
   components:
   - type: Seed
@@ -424,8 +424,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包大麻种子 | packet of cannabis seeds
-  description: "应税。 | Taxable."
+  name: "packet of cannabis seeds"
+  description: "Taxable."
   id: CannabisSeeds
   components:
   - type: Seed
@@ -435,8 +435,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包彩虹大麻种子 | packet of rainbow cannabis seeds
-  description: "这些种子会长成彩虹大麻。太酷了……而且极易上瘾。 | These seeds grow into rainbow weed. Groovy... and also highly addictive."
+  name: "packet of rainbow cannabis seeds"
+  description: "These seeds grow into rainbow weed. Groovy... and also highly addictive."
   id: RainbowCannabisSeeds
   components:
   - type: Seed
@@ -446,8 +446,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包荨麻种子 | packet of nettle seeds
-  description: "戴手套处理。 | Handle with gloves."
+  name: "packet of nettle seeds"
+  description: "Handle with gloves."
   id: NettleSeeds
   components:
   - type: Seed
@@ -457,8 +457,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包死亡荨麻种子 | packet of death nettle seeds
-  description: "请戴上非常厚的手套处理。 | Handle with very thick gloves."
+  name: "packet of death nettle seeds"
+  description: "Handle with very thick gloves."
   id: DeathNettleSeeds
   components:
   - type: Seed
@@ -468,8 +468,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包辣椒种子 | packet of chili seeds
-  description: "辣。 | Spicy."
+  name: "packet of chili seeds"
+  description: "Spicy."
   id: ChiliSeeds
   components:
   - type: Seed
@@ -479,8 +479,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包冰冷种子 | packet of chilly seeds
-  description: "霜灼。 | Frostburn."
+  name: "packet of chilly seeds"
+  description: "Frostburn."
   id: ChillySeeds
   components:
   - type: Seed
@@ -490,8 +490,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包芦荟种子 | packet of aloe seeds
-  description: "舒缓。 | Soothing."
+  name: "packet of aloe seeds"
+  description: "Soothing."
   id: AloeSeeds
   components:
   - type: Seed
@@ -501,8 +501,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包罂粟籽 | packet of poppy seeds
-  description: "药物检测前72小时内请勿食用。 | Do not eat within 72 hours of a drug test."
+  name: "packet of poppy seeds"
+  description: "Do not eat within 72 hours of a drug test."
   id: PoppySeeds
   components:
   - type: Seed
@@ -522,8 +522,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包百合种子 | packet of lily seeds
-  description: "这些种子会长成百合。 | These seeds grow into lilies."
+  name: "packet of lily seeds"
+  description: "These seeds grow into lilies."
   id: LilySeeds
   components:
   - type: Seed
@@ -533,8 +533,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 灵芝孢子粉包 | packet of lingzhi spores
-  description: "又称灵芝。 | Also known as reishi."
+  name: "packet of lingzhi spores"
+  description: "Also known as reishi."
   id: LingzhiSeeds
   components:
   - type: Seed
@@ -553,8 +553,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包普通仙草种子 | packet of ambrosia vulgaris seeds
-  description: "一种平民百姓用的药用植物。 | A medicinal plant for the common folk."
+  name: "packet of ambrosia vulgaris seeds"
+  description: "A medicinal plant for the common folk."
   id: AmbrosiaVulgarisSeeds
   components:
   - type: Seed
@@ -564,8 +564,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包仙馔神种 | packet of ambrosia deus seeds
-  description: "一种供神明自己使用的药用植物。 | A medicinal plant for the gods themselves."
+  name: "packet of ambrosia deus seeds"
+  description: "A medicinal plant for the gods themselves."
   id: AmbrosiaDeusSeeds
   components:
   - type: Seed
@@ -575,8 +575,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包银河蓟种子 | packet of galaxythistle seeds
-  description: "繁星之夜的画笔。 | Brushes of starry nights."
+  name: "packet of galaxythistle seeds"
+  description: "Brushes of starry nights."
   id: GalaxythistleSeeds
   components:
   - type: Seed
@@ -586,8 +586,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包玻璃荨麻种子 | packet of glasstle seeds
-  description: "阴郁之夜的伤痕。 | Scars of gloomy nights."
+  name: "packet of glasstle seeds"
+  description: "Scars of gloomy nights."
   id: GlasstleSeeds
   components:
   - type: Seed
@@ -597,8 +597,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包毒蝇伞孢子 | packet of fly amanita spores
-  description: "标志性的、极其致命的蘑菇，仅用于纯装饰目的。 | The iconic, extremely deadly mushroom to be used for purely ornamental purposes."
+  name: "packet of fly amanita spores"
+  description: "The iconic, extremely deadly mushroom to be used for purely ornamental purposes."
   id: FlyAmanitaSeeds
   components:
   - type: Seed
@@ -608,8 +608,8 @@
 
 - type: entity
   parent: [SeedBase, BaseSyndicateContraband]
-  name: 一包加特林豌豆种子 | packet of gatfruit seeds
-  description: "这些可不是豌豆射手。 | These are no peashooters."
+  name: "packet of gatfruit seeds"
+  description: "These are no peashooters."
   id: GatfruitSeeds
   components:
   - type: Seed
@@ -619,8 +619,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包洋葱种子 | packet of onion seeds
-  description: "不是红葱头。 | Not a shallot."
+  name: "packet of onion seeds"
+  description: "Not a shallot."
   id: OnionSeeds
   components:
   - type: Seed
@@ -630,7 +630,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包水稻种子 | packet of rice seeds
+  name: "packet of rice seeds"
   id: RiceSeeds
   components:
   - type: Seed
@@ -640,7 +640,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包大豆种子 | packet of soybean seeds
+  name: "packet of soybean seeds"
   id: SoybeanSeeds
   components:
   - type: Seed
@@ -650,7 +650,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包曼陀罗种子 | packet of spaceman's trumpet seeds
+  name: "packet of spaceman's trumpet seeds"
   id: SpacemansTrumpetSeeds
   components:
   - type: Seed
@@ -660,7 +660,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包科伊豆种子 | packet of koibean seeds
+  name: "packet of koibean seeds"
   id: KoibeanSeeds
   components:
   - type: Seed
@@ -670,8 +670,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包红洋葱种子 | packet of red onion seeds
-  description: "紫色，尽管名字如此。 | Purple despite the name."
+  name: "packet of red onion seeds"
+  description: "Purple despite the name."
   id: OnionRedSeeds
   components:
   - type: Seed
@@ -681,7 +681,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包西瓜种子 | packet of watermelon seeds
+  name: "packet of watermelon seeds"
   id: WatermelonSeeds
   components:
   - type: Seed
@@ -691,7 +691,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包神圣瓜种子 | packet of holymelon seeds
+  name: "packet of holymelon seeds"
   id: HolymelonSeeds
   components:
   - type: Seed
@@ -701,7 +701,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包葡萄籽 | packet of grape seeds
+  name: "packet of grape seeds"
   id: GrapeSeeds
   components:
   - type: Seed
@@ -711,7 +711,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包可可种子 | packet of cocoa seeds
+  name: "packet of cocoa seeds"
   id: CocoaSeeds
   components:
   - type: Seed
@@ -721,7 +721,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包浆果种子 | packet of berry seeds
+  name: "packet of berry seeds"
   id: BerrySeeds
   components:
   - type: Seed
@@ -740,8 +740,8 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包丰后种子 | packet of bungo seeds
-  description: "不要吃果核。 | Don't eat the pits."
+  name: "packet of bungo seeds"
+  description: "Don't eat the pits."
   id: BungoSeeds
   components:
   - type: Seed
@@ -752,8 +752,8 @@
 - type: entity
   parent: SeedBase
   id: PeaSeeds
-  name: 一包豌豆荚 | packet of pea pods
-  description: "这些不起眼的植物曾是遗传学研究中的重要部分。 | These humble plants were once a vital part in the study of genetics."
+  name: "packet of pea pods"
+  description: "These humble plants were once a vital part in the study of genetics."
   components:
   - type: Seed
     plantId: PeaPlants
@@ -763,8 +763,8 @@
 - type: entity
   parent: SeedBase
   id: WorldPeaSeeds
-  name: 一包世界豌豆种子 | packet of world pea seeds
-  description: "这些相当大的种子散发出柔和的蓝色光芒。 | These rather large seeds give off a soothing blue glow."
+  name: "packet of world pea seeds"
+  description: "These rather large seeds give off a soothing blue glow."
   components:
   - type: Seed
     plantId: WorldPeaPlants
@@ -773,7 +773,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包南瓜籽 | packet of pumpkin seeds
+  name: "packet of pumpkin seeds"
   id: PumpkinSeeds
   components:
   - type: Seed
@@ -783,7 +783,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包蓝色南瓜种子 | packet of blue pumpkin seeds
+  name: "packet of blue pumpkin seeds"
   id: BluePumpkinSeeds
   components:
   - type: Seed
@@ -793,7 +793,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包棉籽 | packet of cotton seeds
+  name: "packet of cotton seeds"
   id: CottonSeeds
   components:
   - type: Seed
@@ -803,7 +803,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包派罗顿种子 | packet of pyrotton seeds
+  name: "packet of pyrotton seeds"
   id: PyrottonSeeds
   components:
   - type: Seed
@@ -814,8 +814,8 @@
 - type: entity
   parent: SeedBase
   id: RealCapfruitSeeds
-  name: 一包帽果种子 | packet of capfruit seeds
-  description: "是真的，还是假的？ | Is it real, or is it fake?"
+  name: "packet of capfruit seeds"
+  description: "Is it real, or is it fake?"
   components:
   - type: Seed
     plantId: RealCapfruitPlants
@@ -832,7 +832,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包樱桃种子 | packet of cherry seeds
+  name: "packet of cherry seeds"
   id: CherrySeeds
   components:
   - type: Seed
@@ -851,7 +851,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包异常浆果种子 | packet of anomaly berry seeds
+  name: "packet of anomaly berry seeds"
   id: AnomalyBerrySeeds
   components:
   - type: Seed
@@ -861,7 +861,7 @@
 
 - type: entity
   parent: SeedBase
-  name: 一包气球洋葱种子 | packet of bloonion seeds
+  name: "packet of bloonion seeds"
   id: BloonionSeeds
   components:
   - type: Seed

@@ -117,7 +117,7 @@
   abstract: true
   id: BaseVeinCoal
   suffix: Coal
-  description: 一处富含煤炭的矿脉。 | An ore vein rich with coal.
+  description: "An ore vein rich with coal."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -132,7 +132,7 @@
   abstract: true
   id: BaseVeinGold
   suffix: Gold
-  description: 一个富含黄金的矿脉。 | An ore vein rich with gold.
+  description: "An ore vein rich with gold."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -147,7 +147,7 @@
   abstract: true
   id: BaseVeinDiamond
   suffix: Diamond
-  description: 一个富含钻石的矿脉。 | An ore vein rich with diamonds.
+  description: "An ore vein rich with diamonds."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -162,7 +162,7 @@
   abstract: true
   id: BaseVeinPlasma
   suffix: Plasma
-  description: 一处富含等离子体的矿脉。 | An ore vein rich with plasma.
+  description: "An ore vein rich with plasma."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -177,7 +177,7 @@
   abstract: true
   id: BaseVeinQuartz
   suffix: Quartz
-  description: 一条富含石英的矿脉。 | An ore vein rich with quartz.
+  description: "An ore vein rich with quartz."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -192,7 +192,7 @@
   abstract: true
   id: BaseVeinSilver
   suffix: Silver
-  description: 一处富含银的矿脉。 | An ore vein rich with silver.
+  description: "An ore vein rich with silver."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -207,7 +207,7 @@
   abstract: true
   id: BaseVeinSteel
   suffix: Steel
-  description: 一处富含铁的矿脉。 | An ore vein rich with iron.
+  description: "An ore vein rich with iron."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -222,7 +222,7 @@
   abstract: true
   id: BaseVeinUranium
   suffix: Uranium
-  description: 一处富含铀的矿脉。 | An ore vein rich with uranium.
+  description: "An ore vein rich with uranium."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -237,7 +237,7 @@
   abstract: true
   id: BaseVeinSalt
   suffix: Salt
-  description: 富含盐的矿脉。 | An ore vein rich with salt.
+  description: "An ore vein rich with salt."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -252,7 +252,7 @@
   abstract: true
   id: BaseVeinArtifactFragment
   suffix: Artifact Fragment
-  description: 一条蕴藏奇异神器的矿脉。 | A vein rich with strange artifacts.
+  description: "A vein rich with strange artifacts."
   components:
   - type: OreVein
     oreChance: 1.0
@@ -267,7 +267,7 @@
   abstract: true
   id: BaseVeinRandom
   suffix: 33% Random Ores
-  description: 一条蕴藏奇异神器的矿脉。 | A vein rich with strange artifacts.
+  description: "A vein rich with strange artifacts."
   components:
   - type: OreVein
     oreChance: 0.33
@@ -280,8 +280,8 @@
 - type: entity
   abstract: true
   id: BaseAsteroidRockVisuals
-  name: 小行星岩石 | asteroid rock
-  description: 一颗岩石小行星。 | A rocky asteroid.
+  name: "asteroid rock"
+  description: "A rocky asteroid."
   components:
   - type: Icon
     sprite: Structures/Walls/stone.rsi
@@ -396,8 +396,8 @@
 - type: entity
   abstract: true
   id: BaseIronRockVisuals
-  name: 铁岩 | ironrock
-  description: 一块岩石小行星。 | A rocky asteroid.
+  name: "ironrock"
+  description: "A rocky asteroid."
   components:
   - type: Icon
     sprite: Structures/Walls/stone-ironrock.rsi
@@ -464,7 +464,7 @@
 - type: entity
   parent: [BaseWall, StructureHealthWallWeak]
   id: WallRock
-  name: 岩石 | rock
+  name: "rock"
   suffix: planetmap
   components:
   - type: Transform
@@ -610,7 +610,7 @@
 - type: entity
   parent: WallRock
   id: WallRockSnow
-  name: 雪堆 | snowdrift
+  name: "snowdrift"
   components:
   - type: Icon
     sprite: Structures/Walls/stone-snow.rsi
@@ -664,7 +664,7 @@
 - type: entity
   parent: WallRock
   id: WallRockSand
-  name: 砂岩 | sandstone
+  name: "sandstone"
   components:
   - type: Icon
     sprite: Structures/Walls/stone-sand.rsi
@@ -717,7 +717,7 @@
 
 - type: entity
   id: WallRockChromite
-  name: 铬铁矿 | chromite
+  name: "chromite"
   parent: WallRock
   components:
   - type: Icon

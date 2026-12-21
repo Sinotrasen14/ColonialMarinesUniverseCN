@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseItem
   id: GlowstickBase
-  name: 荧光棒 | glowstick
-  description: 对狂欢派对和紧急情况很有用。 | Useful for raves and emergencies.
+  name: "glowstick"
+  description: "Useful for raves and emergencies."
   components:
   - type: SpaceGarbage
   - type: ExpendableLight
@@ -69,7 +69,7 @@
 - type: entity
   parent: GlowstickBase
   id: GlowstickRed
-  name: 红色荧光棒 | red glowstick
+  name: "red glowstick"
   components:
   - type: ExpendableLight
     spentName: expendable-light-spent-red-glowstick-name
@@ -80,7 +80,7 @@
 - type: entity
   parent: GlowstickBase
   id: GlowstickPurple
-  name: 紫色荧光棒 | purple glowstick
+  name: "purple glowstick"
   components:
   - type: ExpendableLight
     spentName: expendable-light-spent-purple-glowstick-name
@@ -91,7 +91,7 @@
 - type: entity
   parent: GlowstickBase
   id: GlowstickYellow
-  name: 黄色荧光棒 | yellow glowstick
+  name: "yellow glowstick"
   components:
   - type: ExpendableLight
     spentName: expendable-light-spent-yellow-glowstick-name
@@ -102,7 +102,7 @@
 - type: entity
   parent: GlowstickBase
   id: GlowstickBlue
-  name: 蓝色荧光棒 | blue glowstick
+  name: "blue glowstick"
   components:
   - type: ExpendableLight
     spentName: expendable-light-spent-blue-glowstick-name
@@ -113,7 +113,7 @@
 - type: entity
   parent: GlowstickBase
   id: GlowstickGreen
-  name: 绿色荧光棒 | green glowstick
+  name: "green glowstick"
   components:
   - type: ExpendableLight
     spentName: expendable-light-spent-green-glowstick-name
@@ -125,7 +125,7 @@
 # THE FOLLOWING ARE ALL DUMMY ENTITIES USED TO TEST THE LIGHT BEHAVIOUR SYSTEM
 # ----------------------------------------------------------------------------
 - type: entity
-  name: 光脉冲测试 | light pulse test
+  name: "light pulse test"
   parent: BaseItem
   id: LightBehaviourTest1
   categories: [HideSpawnMenu]
@@ -156,7 +156,7 @@
       enabled: true
 
 - type: entity
-  name: 颜色循环测试 | color cycle test
+  name: "color cycle test"
   parent: BaseItem
   id: LightBehaviourTest2
   categories: [HideSpawnMenu]
@@ -188,7 +188,7 @@
       - green
 
 - type: entity
-  name: 多行为光测试 | multi-behaviour light test
+  name: "multi-behaviour light test"
   parent: BaseItem
   id: LightBehaviourTest3
   categories: [HideSpawnMenu]
@@ -228,7 +228,7 @@
       - green
 
 - type: entity
-  name: 光衰减测试 | light fade in test
+  name: "light fade in test"
   parent: BaseItem
   id: LightBehaviourTest4
   categories: [HideSpawnMenu]
@@ -259,7 +259,7 @@
       enabled: true
 
 - type: entity
-  name: 光脉冲半径测试 | light pulse radius test
+  name: "light pulse radius test"
   parent: BaseItem
   id: LightBehaviourTest5
   categories: [HideSpawnMenu]
@@ -290,7 +290,7 @@
       enabled: true
 
 - type: entity
-  name: 光照随机化半径测试 | light randomize radius test
+  name: "light randomize radius test"
   parent: BaseItem
   id: LightBehaviourTest6
   categories: [HideSpawnMenu]

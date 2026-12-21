@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCCommunicationsConsoleBase
   id: AUbudgetConsole
-  name: 预算控制台
-  description: 一个预算控制台
+  name: "budget console"
+  description: "A budget console"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -35,8 +35,8 @@
 - type: entity
   parent: BaseStructure
   id: AUSubmissionPointBase
-  name: 提交点
-  description: 一个用于提交资源以供运输的地点。
+  name: "submission point"
+  description: "A place to submit  resources for shipping."
   suffix: Any
   components:
   - type: Sprite
@@ -99,9 +99,9 @@
 - type: entity
   parent: AUSubmissionPointBase
   id: AUSubmissionPointSteel
-  name: 提交点（钢铁）
+  name: "submission point (steel)"
   suffix: Steel
-  description: 一个用于提交资源以供运输的地点。
+  description: "A place to submit  resources for shipping."
   components:
   - type: SubmissionStorage
     categories: []
@@ -113,9 +113,9 @@
 - type: entity
   parent: AUSubmissionPointBase
   id: AUSubmissionPointWood
-  name: 提交点（木材）
+  name: "submission point (wood)"
   suffix: Wood
-  description: 一个用于提交资源以供运输的地点。
+  description: "A place to submit  resources for shipping."
   components:
   - type: SubmissionStorage
     categories: []
@@ -127,8 +127,8 @@
 - type: entity
   parent: AUSubmissionPointBase
   id: AUSubmissionPointVegetables
-  name: 提交点（蔬菜）
-  description: 一个用于提交资源以供运输的地点。
+  name: "submission Point (vegetables)"
+  description: "A place to submit  resources for shipping."
   suffix: Vegetables
   components:
   - type: SubmissionStorage
@@ -137,8 +137,8 @@
 - type: entity
   parent: AUSubmissionPointBase
   id: AUSubmissionPointFruit
-  name: 提交点（水果）
-  description: 用于提交资源以供运输的地点。
+  name: "submission point (fruit)"
+  description: "A place to submit  resources for shipping."
   components:
   - type: SubmissionStorage
     categories:
@@ -146,7 +146,7 @@
 - type: entity
   parent: AUSubmissionPointBase
   id: AUSubmissionPointCrop
-  name: 提交点（作物）
+  name: "submission point (crop)"
   components:
   - type: SubmissionStorage
     categories:
@@ -158,8 +158,8 @@
 - type: entity
   parent: RMCCommunicationsConsoleBase
   id: AUColonyCommsConsole
-  name: 殖民地通信控制台
-  description: 用于向范围内所有殖民地对讲机发送公告。
+  name: "Colony Communications Console"
+  description: "Used to send announcements to all colony intercoms in range."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -181,8 +181,8 @@
 
 - type: entity
   id: AUColonyIntercom
-  name: 殖民地对讲机
-  description: 用于全殖民地公告的公共对讲机。
+  name: "Colony Intercom"
+  description: "A public intercom for colony-wide announcements."
   components:
   - type: IntrinsicRadioReceiver
   - type: Speech
@@ -217,9 +217,9 @@
 
 - type: entity
   id: colonysiren
-  name: 殖民地警报器
+  name: "Colony Siren"
   parent: BaseStructure
-  description: 激活时发出响亮的警报声。
+  description: "Emits a loud siren when activated."
   components:
   - type: Transform
     anchored: true
@@ -254,8 +254,8 @@
 - type: entity
   parent: RMCCommunicationsConsoleBase
   id: AUColonyATM
-  name: 殖民地自动取款机
-  description: 插入您的身份证并输入密码以取款、存款或转账，以及查询您的账户历史记录。
+  name: "Colony ATM"
+  description: "Insert your ID card and enter your PIN to withdraw, deposit or transfer money, and check your account history."
   components:
   - type: Sprite
     sprite: CMU14/Structures/Machines/atm.rsi
@@ -272,8 +272,8 @@
   parent: RMCCommunicationsConsoleBase
   id: AUDepartmentConsoleBase
   abstract: true
-  name: 部门控制台
-  description: 用于管理部门员工、薪资和通信的控制台。插入现金为部门提供资金。
+  name: "Department Console"
+  description: "A console for managing department employees, salaries, and communications. Insert cash to fund the department."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/computer.rsi
@@ -306,8 +306,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleMedical
-  name: 医疗部门控制台
-  description: 管理医疗部门的员工、薪资和公告。
+  name: "Medical Department Console"
+  description: "Manages employees, salaries, and announcements for the Medical department."
   components:
   - type: DepartmentConsole
     departmentName: Medical
@@ -323,8 +323,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleEngineering
-  name: 工程部门控制台
-  description: 管理工程部门的员工、薪资和公告。
+  name: "Engineering Department Console"
+  description: "Manages employees, salaries, and announcements for the Engineering department."
   components:
   - type: DepartmentConsole
     departmentName: Engineering
@@ -337,8 +337,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleSecurity
-  name: 安保部门控制台
-  description: 管理安保部门的员工、薪资和公告。
+  name: "Security Department Console"
+  description: "Manages employees, salaries, and announcements for the Security department."
   components:
   - type: DepartmentConsole
     departmentName: Security
@@ -351,8 +351,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleLabor
-  name: 劳工部门控制台
-  description: 管理劳工部的员工、薪资和公告。
+  name: "Labor Department Console"
+  description: "Manages employees, salaries, and announcements for the Labor department."
   components:
   - type: DepartmentConsole
     departmentName: Cargo
@@ -365,8 +365,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleCommand
-  name: 指挥部控制台
-  description: 管理指挥部的员工、薪资和公告。
+  name: "Command Department Console"
+  description: "Manages employees, salaries, and announcements for the Command department."
   components:
   - type: DepartmentConsole
     departmentName: Command
@@ -379,8 +379,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleCivilian
-  name: 民事部控制台
-  description: 管理民事部的员工、薪资和公告。
+  name: "Civilian Department Console"
+  description: "Manages employees, salaries, and announcements for the Civilian department."
   components:
   - type: DepartmentConsole
     departmentName: Civilian
@@ -393,8 +393,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleServices
-  name: 服务部控制台
-  description: 管理服务部的员工、薪资和公告。
+  name: "Services Department Console"
+  description: "Manages employees, salaries, and announcements for the Services department."
   components:
   - type: DepartmentConsole
     departmentName: Services
@@ -407,8 +407,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleCorporate
-  name: 企业部控制台
-  description: 管理企业部的员工、薪资和公告。
+  name: "Corporate Department Console"
+  description: "Manages employees, salaries, and announcements for the Corporate department."
   components:
   - type: DepartmentConsole
     departmentName: Corporate
@@ -423,8 +423,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleHydroponics
-  name: 水培部控制台
-  description: 管理水培部门的员工、薪资和公告。
+  name: "Hydroponics Department Console"
+  description: "Manages employees, salaries, and announcements for the Hydroponics department."
   components:
   - type: DepartmentConsole
     departmentName: Hydroponics
@@ -437,8 +437,8 @@
 - type: entity
   parent: AUDepartmentConsoleBase
   id: AUDepartmentConsoleLumbermill
-  name: 伐木场部门控制台
-  description: 管理伐木场部门的员工、薪资和公告。
+  name: "Lumbermill Department Console"
+  description: "Manages employees, salaries, and announcements for the Lumbermill department."
   components:
   - type: DepartmentConsole
     departmentName: Lumbermill

@@ -1,8 +1,8 @@
 - type: entity
-  name: 信号弹
+  name: "flare"
   parent: BaseItem
   id: CMFlare
-  description: 一枚红色的海军陆战队配发信号弹。侧面有使用说明，上面写着“拉绳，发光”。
+  description: "A red Marine issued flare. There are instructions on the side, it reads 'pull cord, make light'."
   components:
   - type: Fixtures
     fixtures:
@@ -124,8 +124,8 @@
 - type: entity
   parent: CMFlare
   id: RMCFlareCAS
-  name: 信号弹
-  description: 一枚由UNMC配发的绿色信号弹。遥测计算机依靠释放烟雾和光的化学反应运行，因此仅在信号弹燃烧时工作。
+  name: "signal flare"
+  description: "A green UNMC issued signal flare. The telemetry computer works on chemical reaction that releases smoke and light and thus works only while the flare is burning."
   components:
   - type: Tag
     tags:
@@ -220,8 +220,8 @@
 - type: entity
   parent: CMFlare
   id: RMCStarShellAsh
-  name: 燃烧的照明弹灰烬
-  description: 来自40毫米照明弹的明亮燃烧灰烬。别碰，不然会烧伤你。
+  name: "burning star shell ash"
+  description: "Bright burning ash from a Star Shell 40mm. Don't touch, or it'll burn ya'."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/flares.rsi
@@ -294,8 +294,8 @@
 - type: entity
   parent: RMCBoxMagazineSupplySmallBase
   id: RMCBoxPackFlareEmpty
-  name: 一盒M94标记信号弹包（10个）
-  description: 一盒M94标记信号弹包，点亮你的一天。
+  name: "box of M94 flare packs (x10)"
+  description: "A box of M94 marking flare packs, to brighten up your day."
   components:
   - type: Construction
     graph: RMCBoxMagazine
@@ -338,8 +338,8 @@
 - type: entity
   parent: RMCBoxMagazineSupplySmallBase
   id: RMCBoxPackFlareCASEmpty
-  name: 一盒M89-S信号弹包（10个）
-  description: 一盒M89信号弹包，用于标记路线。
+  name: "box of M89-S flare packs (x10)"
+  description: "A box of M89 signal flare packs, to mark up the way."
   components:
   - type: Construction
     graph: RMCBoxMagazine
@@ -383,8 +383,8 @@
   abstract: true
   parent: BaseItem
   id: CMPackFlareBase
-  name: M94标记照明弹包
-  description: 一包八枚M94标记照明弹。由海军陆战队士兵携带，用于照亮普通TNR肩灯无法照到的黑暗区域。
+  name: "M94 marking flare pack"
+  description: "A packet of eight M94 Marking Flares. Carried by Marine soldiers to light dark areas that cannot be reached with the usual TNR Shoulder Lamp."
   components:
   - type: Item
     size: Normal
@@ -433,8 +433,8 @@
 - type: entity
   parent: CMPackFlareBase
   id: RMCPackFlareCAS
-  name: M89-S信号弹包
-  description: 一包八枚M89-S信号标记弹。
+  name: "M89-S signal flare pack"
+  description: "A packet of eight M89-S Signal Marking Flares."
   suffix: Filled
   components:
   - type: Tag
@@ -457,7 +457,7 @@
 - type: entity
   parent: RMCBaseBullet
   id: RMCFlareBullet
-  name: 照明弹
+  name: "flare projectile"
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -508,7 +508,7 @@
 - type: entity
   parent: RMCFlareBullet
   id: RMCFlareCASBullet
-  name: 信号弹
+  name: "signal flare projectile"
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -525,7 +525,7 @@
 
 - type: entity
   id: RMCAirFlare
-  name: 大回环
+  name: "air flare"
   categories: [ HideSpawnMenu ]
   components:
   - type: ExpendableLight
@@ -569,7 +569,7 @@
 - type: entity
   parent: RMCAirFlare
   id: RMCAirFlareCAS
-  name: 空中信号弹
+  name: "air signal flare"
   categories: [ HideSpawnMenu ]
   components:
   - type: Tag
@@ -622,8 +622,8 @@
 - type: entity
   parent: CMFlare
   id: RMCFlareL96
-  name: 信号弹
-  description: 一枚鲜艳的紫色、由皇家皇冠海军陆战队配发的信号弹。侧面有说明，写着“点燃时，拉动拉绳”。
+  name: "flare"
+  description: "A vibrant purple Royal Crown Marines issued flare. There are instructions on the side, it reads 'To light, pull cord'."
   components:
   - type: Tag
     tags:
@@ -666,8 +666,8 @@
 - type: entity
   parent: CMPackFlareBase
   id: RMCPackFlareL96
-  name: L96 标记信号弹包
-  description: 一包八发L96标记信号弹。
+  name: "L96 marking flare pack"
+  description: "A packet of eight L96 Signal Marking Flares."
   suffix: Filled
   components:
   - type: Tag
@@ -690,7 +690,7 @@
 - type: entity
   parent: RMCFlareBullet
   id: RMCFlareL96Bullet
-  name: L96照明弹
+  name: "L96 flare projectile"
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -709,7 +709,7 @@
 - type: entity
   parent: RMCAirFlare
   id: RMCAirFlareL96
-  name: 空中托马斯
+  name: "air flare"
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite

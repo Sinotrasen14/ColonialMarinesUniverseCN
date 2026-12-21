@@ -1,0 +1,2 @@
+ent-AU14BriefcaseLawBundle = { "counselor's law bundle" }
+    .desc = { "A sturdy brown briefcase containing the complete legal library of the colony: the Colonial Civil Code (the Blue Book), the UCMJ (the Devil's Red Book), the SOP, and bureaucratic legal weaponry. Lawyers call it the 'Counselor's Burden', everybody else just calls it the briefcase full of trouble. Everything a budding legal mind needs to ruin someone's day with a technicality." }

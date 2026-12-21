@@ -12,7 +12,7 @@
 - type: entity
   parent: RMCAreaLv522
   id: RMCAreaLv522Indoors
-  name: 钱斯的领地——室内
+  name: "Chance's Claim - Indoors"
   components:
   - type: Sprite
     state: cliff_blocked
@@ -31,7 +31,7 @@
 - type: entity
   parent: RMCAreaLv522
   id: RMCAreaLv522Outdoors
-  name: 钱斯的领地——户外
+  name: "Chance's Claim - Outdoors"
   components:
   - type: Sprite
     state: cliff_blocked
@@ -49,7 +49,7 @@
 - type: entity
   parent: RMCAreaLv522
   id: RMCAreaLv522Oob
-  name: LV522 - 界外
+  name: "LV522 - Out Of Bounds"
   components:
   - type: Sprite
     state: unknown
@@ -73,7 +73,7 @@
 - type: entity
   parent: RMCAreaLv522Oob
   id: RMCAreaLv522OobWYVault
-  name: LV522 - WEYA 安全保险库
+  name: "LV522 - WEYA Secure Vault"
   components:
   - type: Sprite
     state: blue
@@ -81,7 +81,7 @@
 - type: entity
   parent: RMCAreaLv522
   id: RMCAreaLv522LandingZone1
-  name: 钱斯的领地——一号着陆区
+  name: "Chance's Claim - Landing Zone One"
   components:
   - type: Sprite
     state: explored
@@ -109,7 +109,7 @@
 - type: entity
   parent: RMCAreaLv522LandingZone1
   id: RMCAreaLv522LandingZone1Tunnel
-  name: 钱斯的领地 - 一号着陆区隧道
+  name: "Chance's Claim - Landing Zone One Tunnels"
   components:
   - type: Area
     CAS: true
@@ -126,7 +126,7 @@
 - type: entity
   parent: RMCAreaLv522LandingZone1Tunnel
   id: RMCAreaLv522LandingZone1TunnelFar
-  name: 钱斯的领地——一号着陆区隧道
+  name: "Chance's Claim - Landing Zone One Tunnels"
   components:
   - type: Area
     CAS: true
@@ -144,7 +144,7 @@
 - type: entity
   parent: RMCAreaShuttleDrop1
   id: RMCAreaShuttleDrop1Lv522
-  name: 钱斯的领地——阿拉莫运输机着陆区
+  name: "Chance's Claim - Dropship Alamo Landing Zone"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_shiva.rsi
@@ -156,7 +156,7 @@
 - type: entity
   parent: RMCAreaLv522LandingZone1
   id: RMCAreaLv522LandingZone1Lz1Console
-  name: 钱斯的领地——阿拉莫运输舰控制台
+  name: "Chance's Claim - Dropship Alamo Console"
   components:
   - type: Sprite
     state: tcomsatcham
@@ -166,7 +166,7 @@
 - type: entity
   parent: RMCAreaLv522
   id: RMCAreaLv522LandingZone2
-  name: 钱斯的领地——着陆区二号
+  name: "Chance's Claim - Landing Zone Two"
   components:
   - type: Sprite
     state: explored
@@ -194,7 +194,7 @@
 - type: entity
   parent: RMCAreaShuttleDrop2
   id: RMCAreaShuttleDrop2Lv522
-  name: 钱斯的领地 - 运输舰诺曼底登陆区
+  name: "Chance's Claim - Dropship Normandy Landing Zone"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_shiva.rsi
@@ -207,7 +207,7 @@
 - type: entity
   parent: RMCAreaLv522LandingZone2
   id: RMCAreaLv522LandingZone2Lz2Console
-  name: 钱斯的领地 - 诺曼底号运输船控制台
+  name: "Chance's Claim - Dropship Normandy Console"
   components:
   - type: Sprite
     state: tcomsatcham
@@ -215,7 +215,7 @@
 - type: entity
   parent: RMCAreaLv522
   id: RMCAreaLv522LandingZoneForecon
-  name: 钱斯的矿权地 - FORECON 穿梭机
+  name: "Chance's Claim - FORECON Shuttle"
   components:
   - type: Sprite
     state: shuttle
@@ -235,7 +235,7 @@
 - type: entity
   parent: RMCAreaLv522LandingZoneForecon
   id: RMCAreaLv522LandingZoneForeconLandingZone3
-  name: 钱斯的领地 - 3号着陆区
+  name: "Chance's claim - Landing Zone 3"
   components:
   - type: Sprite
     state: blue
@@ -254,7 +254,7 @@
 - type: entity
   parent: RMCAreaLv522LandingZoneForecon
   id: RMCAreaLv522LandingZoneForeconLandingZone4
-  name: 钱斯的领地——着陆区4号
+  name: "Chance's claim - Landing Zone 4"
   components:
   - type: Sprite
     state: blue
@@ -273,17 +273,17 @@
 - type: entity
   parent: RMCAreaLv522LandingZoneForecon
   id: RMCAreaLv522LandingZoneForeconUD6Typhoon
-  name: 钱斯的领地 - UD6台风
+  name: "Chance's Claim - UD6 Typhoon"
 
 - type: entity
   parent: RMCAreaLv522LandingZoneForecon
   id: RMCAreaLv522LandingZoneForeconUD6Tornado
-  name: 钱斯的领地 - UD6 龙卷风
+  name: "Chance's Claim - UD6 Tornado"
 
 - type: entity
   parent: RMCAreaLv522Outdoors
   id: RMCAreaLv522OutdoorsColonyStreets
-  name: 殖民地街道
+  name: "Colony Streets"
   components:
   - type: Sprite
     state: green
@@ -301,7 +301,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsContainers
-  name: 殖民地街道 - 集装箱堆场
+  name: "Colony Streets - Container Yard"
   components:
   - type: Sprite
     state: yellow
@@ -309,7 +309,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsWindbreaker
-  name: Colony 防风夹克
+  name: "Colony Windbreakers"
   components:
   - type: Sprite
     state: tcomsatcham
@@ -328,7 +328,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreetsWindbreaker
   id: RMCAreaLv522OutdoorsColonyStreetsWindbreakerObservation
-  name: 殖民地防风夹克——观察
+  name: "Colony Windbreakers - Observation"
   components:
   - type: Sprite
     state: purple
@@ -347,7 +347,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsCentralStreets
-  name: 中央街道 - 西区
+  name: "Central Streets - West"
   components:
   - type: Sprite
     state: west
@@ -357,7 +357,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsEastCentralStreet
-  name: 中央街道东区
+  name: "Central Streets - East"
   components:
   - type: Sprite
     state: east
@@ -367,7 +367,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsSouthStreet
-  name: 殖民地街道 - 南部
+  name: "Colony Streets - South"
   components:
   - type: Sprite
     state: south
@@ -377,7 +377,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsSouthEastStreet
-  name: 殖民地街道 - 东南
+  name: "Colony Streets - Southeast"
   components:
   - type: Sprite
     state: southeast
@@ -387,7 +387,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsSouthWestStreet
-  name: 殖民地街道－西南
+  name: "Colony Streets - Southwest"
   components:
   - type: Sprite
     state: southwest
@@ -397,7 +397,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsNorthWestStreet
-  name: 殖民地街道 - 西北
+  name: "Colony Streets - Northwest"
   components:
   - type: Sprite
     state: northwest
@@ -405,7 +405,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsNorthEastStreet
-  name: 聚居区街道 - 东北
+  name: "Colony Streets - Northeast"
   components:
   - type: Sprite
     state: northeast
@@ -413,7 +413,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsNorthStreet
-  name: 殖民地街道 - 北区
+  name: "Colony Streets - North"
   components:
   - type: Sprite
     state: north
@@ -421,7 +421,7 @@
 - type: entity
   parent: RMCAreaLv522OutdoorsColonyStreets
   id: RMCAreaLv522OutdoorsColonyStreetsWinde
-  name: 殖民地街道——西北
+  name: "Colony Streets - Northwest"
   components:
   - type: Sprite
     state: northwest
@@ -429,7 +429,7 @@
 - type: entity
   parent: RMCAreaLv522Indoors
   id: RMCAreaLv522IndoorsLoneBuildings
-  name: LV522 - 孤立建筑
+  name: "LV522 - Lone buildings"
   components:
   - type: Sprite
     state: green
@@ -437,7 +437,7 @@
 - type: entity
   parent: RMCAreaLv522Indoors
   id: RMCAreaLv522IndoorsToilet
-  name: LV522 - 户外厕所
+  name: "LV522 - Outdoor Toilets"
   components:
   - type: Sprite
     state: green
@@ -448,7 +448,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsLoneBuildings
   id: RMCAreaLv522IndoorsLoneBuildingsEngineering
-  name: 应急工程
+  name: "Emergency Engineering"
   components:
   - type: Sprite
     state: engine_smes
@@ -459,7 +459,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsLoneBuildings
   id: RMCAreaLv522IndoorsLoneBuildingsSpaceport
-  name: 北部 LZ1 - 太空港
+  name: "North LZ1 - Spaceport"
   components:
   - type: Sprite
     state: red
@@ -469,7 +469,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsLoneBuildings
   id: RMCAreaLv522IndoorsLoneBuildingsOutdoorBot
-  name: 东LZ1 - 室外通信
+  name: "East LZ1 - Outdoor T-Comms"
   components:
   - type: Sprite
     state: yellow
@@ -488,7 +488,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsLoneBuildings
   id: RMCAreaLv522IndoorsLoneBuildingsStorageBlocks
-  name: 户外储物
+  name: "Outdoor Storage"
   components:
   - type: Sprite
     state: blue
@@ -498,7 +498,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsLoneBuildings
   id: RMCAreaLv522IndoorsLoneBuildingsChunk
-  name: 大块垃圾场
+  name: "Chunk 'N Dump"
   components:
   - type: Sprite
     state: blue
@@ -508,7 +508,7 @@
 - type: entity
   parent: RMCAreaLv522Indoors
   id: RMCAreaLv522IndoorsABlock
-  name: A座
+  name: "A-Block"
   components:
   - type: Sprite
     state: blue
@@ -526,7 +526,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockAdmin
-  name: A区－殖民地运营中心
+  name: "A-Block - Colony Operations Centre"
   components:
   - type: Sprite
     state: mechbay
@@ -536,7 +536,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockDorms
-  name: A座 - 西区宿舍和办公室
+  name: "A-Block - Western Dorms And Offices"
   components:
   - type: Sprite
     state: fitness
@@ -559,7 +559,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockFitness
-  name: A座 - 健身中心
+  name: "A-Block - Fitness Centre"
   components:
   - type: Sprite
     state: fitness
@@ -582,7 +582,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockHallway
-  name: A区 - 南部运营走廊
+  name: "A-Block - South Operations Hallway"
   components:
   - type: Sprite
     state: green
@@ -605,7 +605,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockMedical
-  name: A座 - 医疗
+  name: "A-Block - Medical"
   components:
   - type: Sprite
     state: medbay
@@ -630,7 +630,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockSecurity
-  name: A区 - 安保
+  name: "A-Block - Security"
   components:
   - type: Sprite
     state: head_quarters
@@ -655,7 +655,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockKitchen
-  name: A区 - 厨房和餐厅
+  name: "A-Block - Kitchen And Dining"
   components:
   - type: Sprite
     state: kitchen
@@ -693,7 +693,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockExecutive
-  name: A座－行政套房
+  name: "A-Block - Executive Suite"
   components:
   - type: Sprite
     state: captain
@@ -716,7 +716,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockDormNorth
-  name: A栋 - 北侧共享宿舍
+  name: "A-Block - Northern Shared Dorms"
   components:
   - type: Sprite
     state: fitness
@@ -724,7 +724,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockBridges
-  name: A区－西区宿舍至安全桥
+  name: "A-Block - Western Dorms To Security Bridge"
   components:
   - type: Sprite
     state: hallc1
@@ -742,7 +742,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlockBridges
   id: RMCAreaLv522IndoorsABlockBridgesDormsFitness
-  name: A座 - 企业至健身桥
+  name: "A-Block - Corporate To Fitness Bridge"
   components:
   - type: Sprite
     state: hallc1
@@ -760,7 +760,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlockBridges
   id: RMCAreaLv522IndoorsABlockBridgesCorpoFitness
-  name: A区 - 西区宿舍至健身中心
+  name: "A-Block - Western Dorms To Fitness"
   components:
   - type: Sprite
     state: hallc1
@@ -778,7 +778,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlockBridges
   id: RMCAreaLv522IndoorsABlockBridgesCorpo
-  name: A区 - 安保区至公司桥
+  name: "A-Block - Security To Corporate Bridge"
   components:
   - type: Sprite
     state: hallc1
@@ -786,7 +786,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlockBridges
   id: RMCAreaLv522IndoorsABlockBridgesOpCentre
-  name: A座 - 保安至运营中心天桥
+  name: "A-Block - Security To Operations Centre Bridge"
   components:
   - type: Sprite
     state: hallc1
@@ -794,7 +794,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlockBridges
   id: RMCAreaLv522IndoorsABlockBridgesGardenBridge
-  name: A区 - 花园桥
+  name: "A-Block - Garden Bridge"
   components:
   - type: Sprite
     state: hallc2
@@ -802,7 +802,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockCorpo
-  name: A座 - 公司办公室
+  name: "A-Block - Corporate Office"
   components:
   - type: Sprite
     state: toxlab
@@ -825,7 +825,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsABlock
   id: RMCAreaLv522IndoorsABlockGarden
-  name: A区——西运营花园
+  name: "A-Block - West Operations Garden"
   components:
   - type: Sprite
     state: green
@@ -843,7 +843,7 @@
 - type: entity
   parent: RMCAreaLv522Indoors
   id: RMCAreaLv522IndoorsBBlock
-  name: B区
+  name: "B-Block"
   components:
   - type: Sprite
     state: red
@@ -862,7 +862,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsBBlock
   id: RMCAreaLv522IndoorsBBlockHydro
-  name: B区 - 水培
+  name: "B-Block - Hydroponics"
   components:
   - type: Sprite
     state: hydro
@@ -888,7 +888,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsBBlock
   id: RMCAreaLv522IndoorsBBlockBar
-  name: B区 - 酒吧
+  name: "B-Block - Bar"
   components:
   - type: Sprite
     state: cafeteria
@@ -896,7 +896,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsBBlock
   id: RMCAreaLv522IndoorsBBlockBridge
-  name: B区 - 水培桥接网络
+  name: "B-Block - Hydroponics Bridge Network"
   components:
   - type: Sprite
     state: hallc1
@@ -915,7 +915,7 @@
 - type: entity
   parent: RMCAreaLv522Indoors
   id: RMCAreaLv522IndoorsCBlock
-  name: C 区
+  name: "C-Block"
   components:
   - type: Sprite
     state: green
@@ -925,7 +925,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsCBlock
   id: RMCAreaLv522IndoorsCBlockCargo
-  name: C区 - 货物
+  name: "C-Block - Cargo"
   components:
   - type: Sprite
     state: primarystorage
@@ -933,7 +933,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsCBlock
   id: RMCAreaLv522IndoorsCBlockMining
-  name: C-Block - 挖矿
+  name: "C-Block - Mining"
   components:
   - type: Sprite
     state: yellow
@@ -943,7 +943,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsCBlock
   id: RMCAreaLv522IndoorsCBlockGarage
-  name: C-Block - 车库
+  name: "C-Block - Garage"
   components:
   - type: Sprite
     state: storage
@@ -951,7 +951,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsCBlock
   id: RMCAreaLv522IndoorsCBlockCasino
-  name: C-Block - 赌场
+  name: "C-Block - Casino"
   components:
   - type: Sprite
     state: purple
@@ -959,7 +959,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsCBlock
   id: RMCAreaLv522IndoorsCBlockBridge
-  name: C区——货物到车库桥
+  name: "C-Block - Cargo To Garage Bridge"
   components:
   - type: Sprite
     state: hallc1
@@ -977,7 +977,7 @@
 - type: entity
   parent: RMCAreaLv522IndoorsCBlock
   id: RMCAreaLv522IndoorsCBlockTComm
-  name: C区——西车库通信
+  name: "C-Block - West Garage T-comms"
   components:
   - type: Sprite
     state: hallc1
@@ -985,7 +985,7 @@
 - type: entity
   parent: RMCAreaLv522Outdoors
   id: RMCAreaLv522OutdoorsNRockies
-  name: 北殖民地 - 落基山脉
+  name: "North Colony - Rockies"
   components:
   - type: Sprite
     state: away
@@ -993,7 +993,7 @@
 - type: entity
   parent: RMCAreaLv522Outdoors
   id: RMCAreaLv522OutdoorsNwRockies
-  name: 西北殖民地 - 落基山脉
+  name: "Northwest Colony - Rockies"
   components:
   - type: Sprite
     state: away1
@@ -1001,7 +1001,7 @@
 - type: entity
   parent: RMCAreaLv522Outdoors
   id: RMCAreaLv522OutdoorsWRockies
-  name: 西殖民地 - 落基山脉
+  name: "West Colony - Rockies"
   components:
   - type: Sprite
     state: away2
@@ -1009,7 +1009,7 @@
 - type: entity
   parent: RMCAreaLv522Outdoors
   id: RMCAreaLv522OutdoorsPNRockies
-  name: 北部处理器 - 落基山脉
+  name: "North Processor - Rockies"
   components:
   - type: Sprite
     state: away
@@ -1017,7 +1017,7 @@
 - type: entity
   parent: RMCAreaLv522Outdoors
   id: RMCAreaLv522OutdoorsPNwRockies
-  name: 西北处理厂 - 落基山脉
+  name: "Northwest Processor - Rockies"
   components:
   - type: Sprite
     state: away1
@@ -1025,7 +1025,7 @@
 - type: entity
   parent: RMCAreaLv522Outdoors
   id: RMCAreaLv522OutdoorsPWRockies
-  name: 西部处理器 - 落基山脉
+  name: "West Processor - Rockies"
   components:
   - type: Sprite
     state: away2
@@ -1033,7 +1033,7 @@
 - type: entity
   parent: RMCAreaLv522Outdoors
   id: RMCAreaLv522OutdoorsPERockies
-  name: 东部处理器 - 落基山脉
+  name: "East Processor - Rockies"
   components:
   - type: Sprite
     state: away3
@@ -1041,7 +1041,7 @@
 - type: entity
   parent: RMCAreaLv522
   id: RMCAreaLv522Atmos
-  name: 大气处理器
+  name: "Atmospheric Processor"
   components:
   - type: Sprite
     state: unknown
@@ -1061,7 +1061,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosOutdoor
-  name: 大气处理器 - 户外
+  name: "Atmospheric Processor - Outdoors"
   components:
   - type: Sprite
     state: quart
@@ -1079,7 +1079,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosEastReactor
-  name: 大气处理器 - 东部反应堆
+  name: "Atmospheric Processor - Eastern Reactor"
   components:
   - type: Sprite
     state: blue
@@ -1087,7 +1087,7 @@
 - type: entity
   parent: RMCAreaLv522AtmosEastReactor
   id: RMCAreaLv522AtmosEastReactorNorth
-  name: 大气处理器 - 外东反应堆 - 北
+  name: "Atmospheric Processor - Outer East Reactor - North"
   components:
   - type: Sprite
     state: yellow
@@ -1105,7 +1105,7 @@
 - type: entity
   parent: RMCAreaLv522AtmosEastReactor
   id: RMCAreaLv522AtmosEastReactorSouth
-  name: 大气处理器 - 外东反应堆 - 南部
+  name: "Atmospheric Processor - Outer East Reactor - south"
   components:
   - type: Sprite
     state: red
@@ -1138,7 +1138,7 @@
 - type: entity
   parent: RMCAreaLv522AtmosEastReactor
   id: RMCAreaLv522AtmosEastReactorEast
-  name: 大气处理器 - 外部东部反应堆 - 东
+  name: "Atmospheric Processor - Outer East Reactor - east"
   components:
   - type: Sprite
     state: green
@@ -1156,7 +1156,7 @@
 - type: entity
   parent: RMCAreaLv522AtmosEastReactor
   id: RMCAreaLv522AtmosEastReactorWest
-  name: 大气处理器 - 外东反应堆 - 西
+  name: "Atmospheric Processor - Outer East Reactor - west"
   components:
   - type: Sprite
     state: purple
@@ -1174,7 +1174,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosWestReactor
-  name: 大气处理器－西部反应堆
+  name: "Atmospheric Processor - Western Reactor"
   components:
   - type: Sprite
     state: blue
@@ -1182,7 +1182,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosCargoIntake
-  name: 大气处理器 - 货物入口
+  name: "Atmospheric Processor - Cargo Intake"
   components:
   - type: Sprite
     state: yellow
@@ -1200,7 +1200,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosCommandCentre
-  name: 大气处理器－中央指挥部
+  name: "Atmospheric Processor - Central Command"
   components:
   - type: Sprite
     state: red
@@ -1218,7 +1218,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosNorthCommandCentre
-  name: 大气处理器－北方指挥中心检查点
+  name: "Atmospheric Processor - North Command Centre Checkpoint"
   components:
   - type: Sprite
     state: green
@@ -1236,7 +1236,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosFilt
-  name: 大气处理器 - 过滤系统
+  name: "Atmospheric Processor - Filtration System"
   components:
   - type: Sprite
     state: mechbay
@@ -1254,7 +1254,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosWayInCommandCentre
-  name: 大气处理器 - 北部公司反应堆入口
+  name: "Atmospheric Processor - North Corpo Reactor Entrance"
   components:
   - type: Sprite
     state: blue
@@ -1272,7 +1272,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosSewer
-  name: 大气处理器 - 下水道
+  name: "Atmospheric Processor - Sewer"
   components:
   - type: Sprite
     state: red
@@ -1290,7 +1290,7 @@
 - type: entity
   parent: RMCAreaLv522Atmos
   id: RMCAreaLv522AtmosReactorGarage
-  name: 大气处理器 - 车库
+  name: "Atmospheric Processor - Garage"
   components:
   - type: Sprite
     state: green

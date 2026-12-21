@@ -2,8 +2,8 @@
   parent: [BaseWallmountMachine, StructureHealthMachineWeak]
   id: WallmountTelevision
   suffix: entertainment
-  name: 电视 | television
-  description: 终于，这附近能收到点像样的信号了…… | Finally, some decent reception around here...
+  name: "television"
+  description: "Finally, some decent reception around here..."
   components:
   - type: Construction
     graph: WallmountTelevision
@@ -62,8 +62,8 @@
 - type: entity
   parent: [BaseWallmountMetallic, StructureHealthMachineFlimsy]
   id: WallmountTelevisionFrame
-  name: 电视框架 | television frame
-  description: 终于，这附近能收到像样的信号了…… | Finally, some decent reception around here...
+  name: "television frame"
+  description: "Finally, some decent reception around here..."
   components:
   - type: Construction
     graph: WallmountTelevision

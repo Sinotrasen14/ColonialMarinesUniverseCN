@@ -1,7 +1,7 @@
 - type: entity
   parent: BoxFolderClipboard
   id: CMClipboard
-  name: 剪贴板
+  name: "clipboard"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/clipboard.rsi
@@ -61,8 +61,8 @@
 - type: entity
   parent: CMClipboard
   id: RMCWeYaClipboard
-  name: 维兰德-汤谷写字板
-  description: 一块品牌写字板，非常适合让您的表格井井有条。
+  name: "Weyland-Yutani clipboard"
+  description: "A branded clipboard, perfect for keeping your forms in order."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/weya_clipboard.rsi

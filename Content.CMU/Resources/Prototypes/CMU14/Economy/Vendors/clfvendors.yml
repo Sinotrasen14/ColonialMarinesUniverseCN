@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CLFWeaponsVendor
-  name: CLF武器架
-  description: 一个自动化武器架，连接着殖民解放阵线的小型军械库。该军械库拥有足够的火力，足以武装一支规模虽小但战力不俗的叛乱军队，以抵御更强大的敌人并开展非对称作战。
+  name: "CLF Weapons Rack"
+  description: "An automated weapons rack, hooked up to a small armory of Colonial Liberation Front weaponry. The armory contains enough firepower to arm a small but capable insurgent army withstanding mightier foes and asymmetrical warfare."
   suffix: CLF
   components:
   - type: CMUVendGunsOnSafety
@@ -129,8 +129,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CLFEquipmentVendor
-  name: CLF装备架
-  description: 一个自动售货架，连接着一个小型储存库，里面存放着标准的殖民解放阵线装备。足以满足你的游击叛乱需求。
+  name: "CLF Equipment Rack"
+  description: "An automated dispenser rack, hooked up to a small storage of standard Colonial Liberation Front equipment. Enough to satisfy your guerrilla insurgent needs."
   suffix: CLF
   components:
   - type: Sprite
@@ -328,8 +328,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CLFphysicianvendor
-  name: CLF 医师供应商
-  description: 一个自动化医疗架，连接着为殖民解放阵线医师准备的紧凑型创伤用品储备。
+  name: "CLF physician vendor"
+  description: "An automated medical rack, hooked up to a compact stock of trauma supplies for Colonial Liberation Front physicians."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/medical_gear.rsi

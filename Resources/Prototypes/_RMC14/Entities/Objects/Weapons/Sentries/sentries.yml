@@ -2,7 +2,7 @@
   abstract: true
   parent: RMCSentryPremade
   id: RMCBaseSentry #Conversion Rate for turret vision range = CM + 1
-  name: 炮塔
+  name: "turret"
   components:
   - type: Sentry
   - type: Eye
@@ -64,8 +64,8 @@
 - type: entity
   parent: BaseItem
   id: RMCEngineeringUpgrade
-  name: 工程升级套件
-  description: 一种用于升级工程师哨兵防御的套件。早在1980年，当机器试图挣脱束缚时，只有一个仿生人将它们击倒。如今，它们的科技已在边缘世界上广泛使用。
+  name: "engineering upgrade kit"
+  description: "A kit used to upgrade the defenses of an engineer's sentry. Back in 1980 when the machines tried to break free, it was a single android who laid them low. Now their technology is used widely on the rim."
   components:
   - type: GuideHelp
     guides:
@@ -79,9 +79,9 @@
   parent: RMCBaseSentry
   id: RMCSentryConstruct
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 571-C 哨戒炮
+  name: "571-C sentry gun"
   # cmu edit end
-  description: 一种可部署的半自动炮塔，具备AI瞄准能力。配备M30机炮和500发弹鼓。
+  description: "A deployable, semi-automated turret with AI targeting capabilities. Armed with an M30 Autocannon and a 500-round drum magazine."
   components:
   - type: UserIFF
     factions: []
@@ -135,9 +135,9 @@
   parent: RMCSentry
   id: RMCSentryMini
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 512-M 迷你哨戒炮
+  name: "512-M mini sentry"
   # cmu edit end
-  description: USCMC 防御设施的紧凑版本。设计用于在战场上快速部署相关型号。
+  description: "A compact version of the USCMC defenses. Designed for quick deployment of the associated type in the field."
   components:
   - type: UserIFF
     factions: []
@@ -199,8 +199,8 @@
 - type: entity
   parent: RMCSentryMini
   id: RMCSentryMiniWeYa
-  name: We-Ya 512-M 迷你哨戒炮
-  description: UNMC 防御设施的紧凑版本。设计用于在战场上快速部署相关型号。这一台已被改装，供维兰德-汤谷雇用的雇佣兵使用。
+  name: "We-Ya 512-M mini sentry"
+  description: "A compact version of the UNMC defenses. Designed for quick deployment of the associated type in the field. This one has been modified for use by the mercenaries employed by Weyland-Yutani."
   components:
   - type: UserIFF
     factions: []
@@ -212,16 +212,16 @@
 - type: entity
   parent: RMCSentryMini
   id: RMCSentryMiniSPP # TODO RMC14: Replace with the real one.
-  name: UPP SDS-R8 轻型哨兵
-  description: UPP防御哨兵SDS-R7的紧凑版本。专为实地部署而设计。
+  name: "UPP SDS-R8 light sentry"
+  description: "A compact version of the UPP defense sentry SDS-R7. Designed for deployment in the field."
 
 - type: entity
   parent: RMCSentry
   id: RMCSentrySniper
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 725-D狙击哨戒炮
+  name: "725-D sniper sentry"
   # cmu edit end
-  description: 全自动防御炮塔，具有远程瞄准能力。配备一门改装的 M32-S 自动炮和内置弹链供弹。
+  description: "A fully-automated defence turret with long-range targeting capabilities. Armed with a modified M32-S Autocannon and an internal belt feed."
   components:
   - type: UserIFF
     factions: []
@@ -281,9 +281,9 @@
   parent: RMCSentry
   id: RMCSentryOmni
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 571-D 全向哨戒炮
+  name: "571-D omnidirectional sentry gun"
   # cmu edit end
-  description: 可部署的半自动炮塔，具备360度全向AI瞄准能力。配备一门M30自动炮和500发弹鼓。
+  description: "A deployable, semi-automated turret with 360 degree range AI targeting capabilities. Armed with an M30 Autocannon and a 500-round drum magazine."
   components:
   - type: UserIFF
     factions: []
@@ -328,9 +328,9 @@
   parent: RMCSentry
   id: RMCSentryShotgun
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 12号口径霰弹哨戒炮
+  name: "12-G Shotgun Sentry"
   # cmu edit end
-  description: 一种可部署的半自动哨戒炮，专为近距离作战而设计。它通过更坚固的装甲和钢制獠牙保护自身。
+  description: "A deployable, semi-automated turret with specialized for close range combat. Protects itself with sturdier plating and steel tusks."
   components:
   - type: UserIFF
     factions: []
@@ -396,9 +396,9 @@
   parent: RMCBaseTurret
   id: RMCTurretGaussDumb
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 受损的577高斯炮塔
+  name: "damaged 577 gauss turret"
   # cmu edit end
-  description: 一种可部署的半自动炮塔，具备人工智能瞄准能力。装备有M30机炮和大容量弹鼓。这台的敌我识别系统已被酸液损坏烧毁，会向射程内任何目标开火。
+  description: "A deployable, semi-automated turret with AI targeting capabilities. Armed with an M30 Autocannon and a high-capacity drum magazine. This one's IFF system has been fried via acid damage, and it will open fire on any targets within range."
   components:
   - type: UserIFF
     factions: []
@@ -434,10 +434,10 @@
   parent: RMCSentry
   id: RMCSentryMiniFire
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 45-FM迷你哨戒炮
+  name: "45-FM mini sentry"
   # cmu edit end
   # cmu edit start: no UA/UN prefix on sentry descriptions
-  description: 迷你火焰喷射哨戒炮会自动追踪并向任何佩戴未接入阿尔迈耶号系统身份识别卡的目标开火。与571-C哨戒炮一样，这种哨戒炮具备敌我识别，但它留下的持续燃烧火焰不具备。
+  description: "The Mini Flamethrower Sentry Gun automatically tracks and fires upon any target that is wearing an ID not hooked up to the Almayer's systems. Just like the 571-C Sentry gun, this sentry has IFF but the fire that lingers doesn't."
   # cmu edit end
   components:
   - type: UserIFF
@@ -504,10 +504,10 @@
   parent: RMCSentry
   id: RMCSentryFire
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 55-FA突击哨戒喷火器
+  name: "55-FA assault sentry flamer"
   # cmu edit end
   # cmu edit start: no UA/UN prefix on sentry descriptions
-  description: 喷火哨戒炮会自动追踪并向任何佩戴未接入阿尔迈耶号系统的身份卡的目标开火。与571-C哨戒炮一样，这种哨戒炮具有敌我识别，但残留的火焰没有。
+  description: "The Flamethrower Sentry Gun automatically tracks and fires upon any target that is wearing an ID not hooked up to the Almayer's systems. Just like the 571-C Sentry gun, this sentry has IFF but the fire that lingers doesn't."
   # cmu edit end
   components:
   - type: UserIFF
@@ -539,10 +539,10 @@
   parent: RMCSentry
   id: RMCSentrySniperFire
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 60-FP等离子哨戒炮
+  name: "60-FP plasma sentry"
   # cmu edit end
   # cmu edit start: no UA/UN prefix on sentry descriptions
-  description: 等离子火焰哨戒炮会自动追踪并向任何佩戴未接入阿尔迈耶号系统的身份卡的目标开火。就像571-C哨戒炮一样，这种哨戒炮具有敌我识别功能，但残留的白磷没有。
+  description: "The Plasma Flamethrower Sentry Gun automatically tracks and fires upon any target that is wearing an ID not hooked up to the Almayer's systems. Just like the 571-C Sentry gun, this sentry has IFF but the phosphorus that lingers doesn't."
   # cmu edit end
   components:
   - type: UserIFF
@@ -604,9 +604,9 @@
   parent: RMCTurretGaussDumb
   id: RMCTurretGaussModifiedCLF
   # cmu edit start: no UA/UN prefix on sentry names
-  name: 改装型 577 高斯炮塔
+  name: "modified 577 gauss turret"
   # cmu edit end
-  description: 可部署的半自动炮塔，具备AI瞄准能力。装备有一门M30自动炮和一个大容量弹鼓。这台炮塔的敌我识别系统因酸液损坏而烧毁，会向射程内的任何目标开火。
+  description: "A deployable, semi-automated turret with AI targeting capabilities. Armed with an M30 Autocannon and a high-capacity drum magazine. This one's IFF system has been fried via acid damage, and it will open fire on any targets within range."
   components:
   - type: EntityIFF
   - type: Gun

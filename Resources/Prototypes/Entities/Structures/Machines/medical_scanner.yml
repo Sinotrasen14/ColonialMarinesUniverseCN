@@ -1,8 +1,8 @@
 - type: entity
   id: MedicalScanner
   parent: [BaseMachinePowered, BaseConstructibleMachineDestructible]
-  name: 医疗扫描仪 | medical scanner
-  description: 一台笨重的医疗扫描仪。 | A bulky medical scanner.
+  name: "medical scanner"
+  description: "A bulky medical scanner."
   components:
   - type: MedicalScanner
   - type: DeviceNetwork

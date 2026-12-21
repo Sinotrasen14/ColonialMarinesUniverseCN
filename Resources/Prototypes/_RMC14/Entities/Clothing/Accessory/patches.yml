@@ -2,8 +2,8 @@
   abstract: true
   parent: RMCBaseUniformAccessory
   id: RMCPatchBase
-  name: 补丁
-  description: 一个抽象补丁。
+  name: "patch"
+  description: "An abstract patch."
   components:
   - type: UniformAccessory
     category: Patch
@@ -12,8 +12,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchUnitedNations
-  name: 联合国臂章
-  description: 一块防火肩章，由联合国的男女成员佩戴。联合国是所有殖民地中的经济和政治巨人，其军事力量无与伦比。
+  name: "United Nations patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women of the United Nations, an economic and political giant throughout the colonies, the military might of the UN is unparalleled.."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/UN/un_patch.rsi
@@ -45,8 +45,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchUNMC
-  name: 联合国海军陆战队肩章
-  description: 联合国海军陆战队男女官兵佩戴的阻燃肩章。
+  name: "UNMC patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women of the United Nations Marine Corps."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/UN/unmc_patch.rsi
@@ -62,8 +62,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchFallingFalcons
-  name: UNMC 坠落猎鹰臂章
-  description: 一款防火臂章，由UNMC第4旅第2营“坠落猎鹰”的男女官兵佩戴。
+  name: "UNMC Falling Falcons patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women of the Falling Falcons, the 2nd battalion of the 4th brigade of the UNMC."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/UN/FallingFalcons/falcons_patch.rsi
@@ -231,7 +231,7 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchSEA
-  name: UNMC 高级士兵顾问臂章
+  name: "UNMC Senior Enlisted Advisor patch"
   description: A fire-resistant shoulder patch, worn by the men and women of the Falling
     Falcons, the 2nd battalion of the 4th brigade of the UNMC. The bottom reads "THIS
     WE'LL DEFEND" in silver embroidery.
@@ -251,7 +251,7 @@
   parent: RMCPatchBase
   id: RMCPatchFORECON
   name: USCM Force Reconnaissance patch
-  description: 一种防火肩章，由UNS Hanyut号上USCMC FORECON的男女官兵佩戴。
+  description: "A fire-resistant shoulder patch, worn by the men and women of the UNS Hanyut, USCMC FORECON."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/UN/forecon_patch.rsi
@@ -267,8 +267,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchSolarDevils
-  name: UNMC太阳恶魔臂章
-  description: 一种防火臂章，由UNMC第2师第1团第3营“太阳恶魔”的男女成员佩戴。
+  name: "UNMC Solar Devils patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women of the 3rd Battalion 'Solar Devils', part of the UNMC 2nd Division, 1st Regiment."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/UN/solar_devil_patch.rsi
@@ -284,8 +284,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchWeYa
-  name: 维兰德-汤谷徽章
-  description: 一种耐火白色肩章，带有维兰德-汤谷标志。它象征着对公司的忠诚，或者也许是带有讽刺意味的嘲弄，取决于你的观点。
+  name: "Weyland-Yutani patch"
+  description: "A fire-resistant white shoulder patch featuring the Weyland-Yutani logo. A symbol of loyalty to the corporation, or perhaps ironic mockery, depending on your viewpoint."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/WeYa/weya_patch.rsi
@@ -297,7 +297,7 @@
 - type: entity
   parent: RMCPatchWeYa
   id: RMCPatchWeYaBlack
-  description: 一块阻燃的黑色肩章，上面带有维兰德-尤塔尼标志。它象征着对公司的忠诚，或者，取决于你的观点，也可能是一种讽刺性的嘲弄。
+  description: "A fire-resistant black shoulder patch featuring the Weyland-Yutani logo. A symbol of loyalty to the corporation, or perhaps ironic mockery, depending on your viewpoint."
   suffix: Black
   components:
   - type: Sprite
@@ -341,8 +341,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchSPP
-  name: UPP臂章
-  description: 一枚陈旧的阻燃臂章，曾由进步人民联盟武装先锋队的男男女女佩戴。
+  name: "UPP patch"
+  description: "An old fire-resistant shoulder patch, worn by the men and women of the Union of Progressive Peoples Armed Vanguard."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/SPP/spp_patch.rsi
@@ -358,8 +358,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchSPPVDV
-  name: UPP空降侦察臂章
-  description: 一种由第173空降侦察排男女官兵佩戴的防火臂章。
+  name: "UPP Airborne Reconnaissance patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women of the 173rd Airborne Reconnaissance Platoon."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/SPP/spp_vdv_patch.rsi
@@ -375,8 +375,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchSPPNaval
-  name: UPP海军陆战队臂章
-  description: 一种阻燃臂章，由UPP海军陆战队的男女成员佩戴。
+  name: "UPP Naval Infantry patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women of the UPP Naval Infantry."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/SPP/spp_naval_patch.rsi
@@ -440,8 +440,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchSPPCEC
-  name: 探索军团臂章
-  description: 一枚古老、磨损且褪色的防火圆形臂章，在橙红分割的背景上有一颗金星。曾由探索军团成员佩戴，探索军团是UPP下属的一个分支，致力于探索、资源评估以及在新世界建立殖民地。这枚臂章提醒着人们探索军团乘坐老旧星舰执行的大胆任务，是逆境中坚持不懈的象征。
+  name: "Exploration Corps patch"
+  description: "An old, worn and faded fire-resistant circular patch with a gold star on a split orange and red background. Once worn by members of the Exploration Corps, a division of the UPP dedicated to exploration, resource assessment, and establishing colonies on new worlds. The patch serves as a reminder of the EC's daring missions aboard aging starships, a symbol of perseverance in the face of adversity."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/SPP/cec_patch.rsi
@@ -457,8 +457,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchTSEMarines
-  name: TSE皇家王冠海军陆战队臂章
-  description: 一种防火肩章，由皇家王冠海军陆战队的男女队员佩戴。
+  name: "TSE Royal Crown Marines patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women of the royal crown marines."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/TSE/crown_patch.rsi
@@ -474,8 +474,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchTSE
-  name: 三阳帝国臂章
-  description: 一种防火肩章，由忠诚于三阳帝国的男女佩戴，是三阳帝国较旧样式的标志。
+  name: "Three Suns Empire patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women loyal to the Three Suns Empire, An older style symbol of the TSE."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/TSE/tse_patch.rsi
@@ -491,8 +491,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchTSEPara
-  name: TSE RCM 伞兵臂章
-  description: 一种防火臂章，由RCM伞兵团的男女成员佩戴。臂章以红色为底，自豪地饰有一把带有森林绿翅膀的银色小刀。
+  name: "TSE RCM Paramarines patch"
+  description: "A fire-resistant shoulder patch, worn by the men and women of the RCM's Paramarine regiments. The patch proudly boasts a silver knife with forest green wings, overlaid on a red background."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/TSE/para_patch.rsi
@@ -508,8 +508,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchCLF
-  name: INSFOR臂章
-  description: 一枚圆形、防火的臂章，带有白色边框。图案由三颗白星与绿、黑、红三色背景组成，象征INSFOR为独立与团结而战。这枚臂章由INSFOR战士佩戴，作为反抗企业与政府压迫的标志，代表他们为自由且自决的殖民地未来而奋斗。尽管被一些人畏惧和憎恶，它仍然是抵抗与革命的强大象征。
+  name: "CLF patch"
+  description: "A circular, fire-resistant patch with a white border. The design features three white stars and a tricolor background: green, black, and red, symbolizing the Colonial Liberation Front's fight for independence and unity. This patch is worn by CLF fighters as a badge of defiance against corporate and governmental oppression, representing their struggle for a free and self-determined colonial future. Though feared and reviled by some, it remains a powerful symbol of resistance and revolution."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/CLF/clf_patch.rsi
@@ -525,8 +525,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchFreelancer
-  name: 自由佣兵公会徽章
-  description: 一块耐火的圆形徽章，黑色与蓝色垂直分割的背景上印有白色骷髅。由自由佣兵公会的一名熟练佣兵佩戴，这是一个装备精良、受雇于外殖民地的组织，以专业和中立著称。这枚徽章是佩戴者在该组织时期留下的个人纪念品，代表着在危险的佣兵合同世界中度过的一段人生。
+  name: "Freelancer's Guild patch"
+  description: "A fire-resistant circular patch featuring a white skull on a vertically split black and blue background. Worn by a skilled mercenary of the Freelancers, a well-equipped group for hire across the outer colonies, known for their professionalism and neutrality. This patch is a personal memento from the wearer’s time with the group, representing a life spent navigating the dangerous world of mercenary contracts."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/Misc/merc_patch.rsi
@@ -557,8 +557,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchMedic
-  name: 战地医疗兵徽章
-  description: 一枚圆形徽章，白色背景上带有蓝色十字，并配有醒目的蓝色外框。它被普遍视为援助与中立的象征，各殖民地的医护人员都会佩戴。无论是真正医疗专长的标志、纪念品，还是单纯的装饰，它的存在都在绝境中带来一丝希望。
+  name: "Field Medic patch"
+  description: "A circular patch featuring a blue cross on a white background with a bold blue outline. Universally recognized as a symbol of aid and neutrality, it is worn by medics across the colonies. Whether a sign of true medical expertise, a keepsake, or merely a decoration, its presence offers a glimmer of hope in dire times."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/Misc/medic_patch.rsi
@@ -574,8 +574,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchOliveBranch
-  name: 星际和平徽章
-  description: 一枚饰有橄榄枝的徽章，由那些相信存在更好前行道路的人佩戴。它代表银河和平与普世共情。
+  name: "Interstellar Peace patch"
+  description: "A patch adorned with an olive branch, worn by those who believe in a better way forward. It stands for galactic peace, and universal empathy."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/Misc/olive_branch_patch.rsi
@@ -587,8 +587,8 @@
 - type: entity
   parent: RMCPatchBase
   id: RMCPatchPeace
-  name: 和平标志贴纸
-  description: 这颗星球由爱与和平构成！
+  name: "peace symbol sticker"
+  description: "This planet is made of LOVE AND PEACE!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/Patches/Misc/peace_patch.rsi

@@ -10,7 +10,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepSL
-  name: 班长准备工作
+  name: "squad leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -19,7 +19,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepSpec
-  name: 小队专家准备
+  name: "squad specialist preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -28,7 +28,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepEngineer
-  name: 小队通信技术准备
+  name: "squad comtech preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -37,7 +37,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepMedical
-  name: 小队医疗制剂
+  name: "squad medical preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -46,7 +46,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepSmart
-  name: 小队智能枪操作员准备
+  name: "squad smart gun operator preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -55,7 +55,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepFTL
-  name: 小队火力小组组长准备工作
+  name: "squad fireteam leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -81,7 +81,7 @@
 - type: entity
   parent: CMAirlockPrepAlpha
   id: CMAirlockPrepAlphaSL
-  name: 阿尔法小队队长的准备工作
+  name: "alpha squad leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -90,7 +90,7 @@
 - type: entity
   parent: CMAirlockPrepAlpha
   id: CMAirlockPrepAlphaSpec
-  name: 阿尔法小队专家准备工作
+  name: "alpha squad specialist preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -99,7 +99,7 @@
 - type: entity
   parent: CMAirlockPrepAlpha
   id: CMAirlockPrepAlphaEngineer
-  name: 阿尔法小队通信技术准备
+  name: "alpha squad comtech preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -108,7 +108,7 @@
 - type: entity
   parent: CMAirlockPrepAlpha
   id: CMAirlockPrepAlphaMedical
-  name: 阿尔法小队医疗准备
+  name: "alpha squad medical preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -117,7 +117,7 @@
 - type: entity
   parent: CMAirlockPrepAlpha
   id: CMAirlockPrepAlphaSmart
-  name: 阿尔法小队智能枪操作员准备工作
+  name: "alpha squad smart gun operator preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -126,7 +126,7 @@
 - type: entity
   parent: CMAirlockPrepAlpha
   id: CMAirlockPrepAlphaFTL
-  name: 阿尔法小队火力组组长准备工作
+  name: "alpha squad fireteam leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -152,7 +152,7 @@
 - type: entity
   parent: CMAirlockPrepBravo
   id: CMAirlockPrepBravoSL
-  name: 布拉沃小队队长准备工作
+  name: "bravo squad leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -161,7 +161,7 @@
 - type: entity
   parent: CMAirlockPrepBravo
   id: CMAirlockPrepBravoSpec
-  name: 布拉沃小队专家准备工作
+  name: "bravo squad specialist preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -170,7 +170,7 @@
 - type: entity
   parent: CMAirlockPrepBravo
   id: CMAirlockPrepBravoEngineer
-  name: 布拉沃小队通信技师准备
+  name: "bravo squad comtech preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -179,7 +179,7 @@
 - type: entity
   parent: CMAirlockPrepBravo
   id: CMAirlockPrepBravoMedical
-  name: 布拉沃小队医疗准备
+  name: "bravo squad medical preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -188,7 +188,7 @@
 - type: entity
   parent: CMAirlockPrepBravo
   id: CMAirlockPrepBravoSmart
-  name: 布拉沃小队智能枪操作员准备
+  name: "bravo squad smart gun operator preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -197,7 +197,7 @@
 - type: entity
   parent: CMAirlockPrepBravo
   id: CMAirlockPrepBravoFTL
-  name: 布拉沃小队火力组组长的准备工作
+  name: "bravo squad fireteam leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -223,7 +223,7 @@
 - type: entity
   parent: CMAirlockPrepCharlie
   id: CMAirlockPrepCharlieSL
-  name: 查理小队队长准备工作
+  name: "charlie squad leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -232,7 +232,7 @@
 - type: entity
   parent: CMAirlockPrepCharlie
   id: CMAirlockPrepCharlieSpec
-  name: 查理小队专家准备工作
+  name: "charlie squad specialist preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -241,7 +241,7 @@
 - type: entity
   parent: CMAirlockPrepCharlie
   id: CMAirlockPrepCharlieEngineer
-  name: 查理小队通信技术准备
+  name: "charlie squad comtech preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -250,7 +250,7 @@
 - type: entity
   parent: CMAirlockPrepCharlie
   id: CMAirlockPrepCharlieMedical
-  name: 查理小队医疗准备
+  name: "charlie squad medical preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -259,7 +259,7 @@
 - type: entity
   parent: CMAirlockPrepCharlie
   id: CMAirlockPrepCharlieSmart
-  name: 查理小队智能枪操作员准备
+  name: "charlie squad smart gun operator preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -268,7 +268,7 @@
 - type: entity
   parent: CMAirlockPrepCharlie
   id: CMAirlockPrepCharlieFTL
-  name: 查理小队火力组组长准备工作
+  name: "charlie squad fireteam leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -294,7 +294,7 @@
 - type: entity
   parent: CMAirlockPrepDelta
   id: CMAirlockPrepDeltaSL
-  name: 三角洲小队队长准备工作
+  name: "delta squad leader preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -303,7 +303,7 @@
 - type: entity
   parent: CMAirlockPrepDelta
   id: CMAirlockPrepDeltaSpec
-  name: 三角洲小队专家准备工作
+  name: "delta squad specialist preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -312,7 +312,7 @@
 - type: entity
   parent: CMAirlockPrepDelta
   id: CMAirlockPrepDeltaEngineer
-  name: 德尔塔小队通信技师准备工作
+  name: "delta squad comtech preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -321,7 +321,7 @@
 - type: entity
   parent: CMAirlockPrepDelta
   id: CMAirlockPrepDeltaMedical
-  name: 德尔塔小队医疗准备
+  name: "delta squad medical preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -330,7 +330,7 @@
 - type: entity
   parent: CMAirlockPrepDelta
   id: CMAirlockPrepDeltaSmart
-  name: 德尔塔小队智能枪操作员准备工作
+  name: "delta squad smart gun operator preparations"
   suffix: Locked
   components:
   - type: AccessReader
@@ -339,7 +339,7 @@
 - type: entity
   parent: CMAirlockPrepDelta
   id: CMAirlockPrepDeltaFTL
-  name: 三角洲小队火力小组组长准备工作
+  name: "delta squad fireteam leader preparations"
   suffix: Locked
   components:
   - type: AccessReader

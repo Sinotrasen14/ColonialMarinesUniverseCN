@@ -1,8 +1,8 @@
 - type: entity
   parent: StorageTank
   id: RMCWaterCooler
-  name: 饮水机
-  description: 一种用于分配饮用水的机器。它设有冷热两个拨杆，但只会放出常温水。
+  name: "water cooler"
+  description: "A machine that dispenses water to drink. It has levers for hot and cold, but it only dispenses room-temperature water."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/water_cooler.rsi

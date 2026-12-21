@@ -1,0 +1,2 @@
+ent-NukeOpsDeclarationOfWar = { "宣战器 | war declarator" }
+    .desc = { "用于向目标发送敌对声明，在他们准备应对你的攻击时延迟你的穿梭机出发。如此明目张胆的举动会吸引辛迪加内部强大赞助者的注意，他们会为你的团队提供大量额外传送晶体。必须在任务开始时使用，否则你的赞助者将失去兴趣。 | Use to send a declaration of hostilities to the target, delaying your shuttle departure while they prepare for your assault. Such a brazen move will attract the attention of powerful benefactors within the Syndicate, who will supply your team with a massive amount of bonus telecrystals. Must be used at start of mission, or your benefactors will lose interest." }

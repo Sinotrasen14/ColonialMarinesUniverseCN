@@ -1,8 +1,8 @@
 - type: entity
   parent: AUSubmissionPointBase
   id: AUSalvageSubmissionPoint
-  name: 回收物提交点
-  description: 回收物品的收集单元。放入物品即可根据其等级获得报酬。
+  name: "salvage submission point"
+  description: "A collection unit for salvaged goods. Insert items to receive payment based on their grade."
   suffix: Salvage
   components:
   - type: SubmissionStorage

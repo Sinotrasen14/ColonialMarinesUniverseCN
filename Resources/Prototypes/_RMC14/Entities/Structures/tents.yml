@@ -1,7 +1,7 @@
 - type: entity
   abstract: true
   id: RMCPropTentBase
-  name: 帐篷
+  name: "tent"
   placement:
     mode: SnapgridCenter
   components:
@@ -46,7 +46,7 @@
 - type: entity
   parent: RMCPropTentBase
   id: RMCPropTentSmall
-  name: 小帐篷
+  name: "small tent"
   components:
   - type: Sprite
     state: small_tent
@@ -54,7 +54,7 @@
 - type: entity
   parent: RMCPropTentBase
   id: RMCPropTentMedical
-  name: 医疗帐篷
+  name: "medical tent"
   components:
   - type: Sprite
     state: medical_tent
@@ -62,7 +62,7 @@
 - type: entity
   parent: RMCPropTentBase
   id: RMCPropTentCommand
-  name: 指挥帐篷
+  name: "command tent"
   components:
   - type: Sprite
     state: command_tent
@@ -70,7 +70,7 @@
 - type: entity
   parent: RMCPropTentBase
   id: RMCPropTentSupply
-  name: 补给帐篷
+  name: "supply tent"
   components:
   - type: Sprite
     state: supply_tent
@@ -79,7 +79,7 @@
   parent: RMCPropTentBase
   id: RMCPropTentSmallBack
   suffix: Back
-  name: 小帐篷
+  name: "small tent"
   components:
   - type: Sprite
     state: small_tent_back

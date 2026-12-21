@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
   id: Holopad
-  name: 全息投影仪 | holopad
-  description: "一种用于投射全息图像的地面安装设备。 | A floor-mounted device for projecting holographic images."
+  name: "holopad"
+  description: "A floor-mounted device for projecting holographic images."
   components:
   - type: Transform
     anchored: true
@@ -101,8 +101,8 @@
           collection: MetalGlassBreak
 
 - type: entity
-  name: 远程全息投影仪 | long-range holopad
-  description: "一种安装在地板上的设备，用于将全息图像投射到远处的类似设备上。 | A floor-mounted device for projecting holographic images to similar devices that are far away."
+  name: "long-range holopad"
+  description: "A floor-mounted device for projecting holographic images to similar devices that are far away."
   parent: Holopad
   id: HolopadLongRange
   components:
@@ -114,8 +114,8 @@
     ignoreTelephonesOnSameGrid: true
 
 - type: entity
-  name: 量子纠缠全息投影仪 | quantum entangling holopad
-  description: "一种落地式设备，用于将全息图像投射到极远距离外的同类设备。 | An floor-mounted device for projecting holographic images to similar devices at extreme distances."
+  name: "quantum entangling holopad"
+  description: "An floor-mounted device for projecting holographic images to similar devices at extreme distances."
   parent: Holopad
   id: HolopadUnlimitedRange
   components:
@@ -127,8 +127,8 @@
     ignoreTelephonesOnSameGrid: true
 
 - type: entity
-  name: 蓝空间全息投影仪 | bluespace holopad
-  description: "一种实验性的地面安装设备，用于通过蓝空间投射全息影像。 | An experimental floor-mounted device for projecting holographic images via bluespace."
+  name: "bluespace holopad"
+  description: "An experimental floor-mounted device for projecting holographic images via bluespace."
   parent: Holopad
   id: HolopadBluespace
   suffix: Unrestricted range
@@ -144,7 +144,7 @@
 # These are spawned by holopads
 - type: entity
   id: HolopadHologram
-  name: 全息图 | hologram
+  name: "hologram"
   categories: [HideSpawnMenu, DoNotMap]
   components:
   - type: Transform

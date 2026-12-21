@@ -1,7 +1,7 @@
 - type: entity
   parent: CMGrenadeFragOld
   id: AU14GrenadeHighExplosiveUPP
-  name: 6式破片手榴弹
+  name: "Type 6 fragmentation grenade"
   suffix: UPP
   components:
   - type: CMUSmartGrenade
@@ -18,7 +18,7 @@
 - type: entity
   parent: CMGrenadeSmoke
   id: AU14GrenadeSmokeUPP
-  name: RDG-17烟雾弹
+  name: "RDG-17 smoke grenade"
   suffix: UPP
   components:
   - type: CMUSmartGrenade
@@ -45,7 +45,7 @@
 - type: entity
   parent: RMCGrenadeIncendiary
   id: AU14GrenadeIncendiaryUPP
-  name: 8式燃烧手榴弹
+  name: "Type 8 incendiary grenade"
   suffix: UPP
   components:
   - type: CMUSmartGrenade

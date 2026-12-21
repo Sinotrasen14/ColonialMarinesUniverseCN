@@ -47,8 +47,8 @@
 - type: entity
   parent: [SolutionTiny, BaseChemistryVial]
   id: ChemistryEmptyVial
-  name: 小瓶 | vial
-  description: 一个小瓶。 | A small vial.
+  name: "vial"
+  description: "A small vial."
   components:
   - type: Item
     sprite: Objects/Specific/Chemistry/vial.rsi
@@ -76,8 +76,8 @@
 - type: entity
   parent: [SolutionVeryTiny, BaseChemistryVial]
   id: ChemistryEmptyVialSmall
-  name: 迷你瓶 | mini vial
-  description: 一个更小的瓶子。 | A smaller vial.
+  name: "mini vial"
+  description: "A smaller vial."
   components:
   - type: Item
     sprite: Objects/Specific/Chemistry/vial_mini.rsi
@@ -97,8 +97,8 @@
 - type: entity
   parent: [SolutionTiny, BaseChemistryAmpoule]
   id: ChemistryEmptyAmpoule
-  name: 安瓿 | ampoule
-  description: 折断开启。 | Break to open.
+  name: "ampoule"
+  description: "Break to open."
   components:
   - type: Item
     sprite: Objects/Specific/Chemistry/ampoule.rsi

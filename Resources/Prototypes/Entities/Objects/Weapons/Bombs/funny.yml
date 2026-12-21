@@ -1,6 +1,6 @@
 - type: entity
-  name: 烫手山芋 | hot potato
-  description: 一旦激活，你就无法丢掉这个定时炸弹——用它击中别人来拯救自己！别烫到手！ | Once activated, you can't drop this time bomb - hit someone else with it to save yourself! Don't burn your hands!
+  name: "hot potato"
+  description: "Once activated, you can't drop this time bomb - hit someone else with it to save yourself! Don't burn your hands!"
   parent: [BaseItem, BaseSyndicateContraband]
   id: HotPotato
   components:
@@ -117,9 +117,9 @@
 - type: entity
   parent: BaseItem
   id: TrashBananaPeelExplosiveUnarmed
-  name: 香蕉 | banana
+  name: "banana"
   suffix: Unarmed
-  description: 这根香蕉有点不寻常。 | There's something unusual about this banana.
+  description: "There's something unusual about this banana."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/banana.rsi

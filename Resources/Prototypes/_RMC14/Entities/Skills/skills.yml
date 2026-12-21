@@ -7,13 +7,13 @@
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillAntagonist
-  name: 反派技能
+  name: "Antagonist"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillConstruction
-  name: 建造
+  name: "Construction"
   categories: [HideSpawnMenu]
   components:
   - type: SkillDefinition
@@ -23,7 +23,7 @@
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillCqc
-  name: 近身格斗
+  name: "Cqc"
   categories: [HideSpawnMenu]
   components:
   - type: SkillDefinition
@@ -32,7 +32,7 @@
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillDomestics
-  name: 内务杂务
+  name: "Domestics"
   categories: [HideSpawnMenu]
   components:
   - type: SkillDefinition
@@ -41,13 +41,13 @@
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillEndurance
-  name: 耐力
+  name: "Endurance"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillEngineer
-  name: 工程
+  name: "Engineer"
   categories: [HideSpawnMenu]
   components:
   - type: SkillDefinition
@@ -56,19 +56,19 @@
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillExecution
-  name: 战地处决 | Execution
+  name: "Execution"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillFirearms
-  name: 枪械射击
+  name: "Firearms"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillFireman
-  name: 伤员搬运
+  name: "Fireman"
   categories: [HideSpawnMenu]
   components:
   - type: SkillDefinition
@@ -77,7 +77,7 @@
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillIntel
-  name: 情报
+  name: "Intel"
   categories: [HideSpawnMenu]
   components:
   - type: SkillDefinition
@@ -86,19 +86,19 @@
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillJtac
-  name: 战术引导
+  name: "Jtac"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillLeadership
-  name: 战地指挥
+  name: "Leadership"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillMedical
-  name: 医疗
+  name: "Medical"
   categories: [HideSpawnMenu]
   components:
   - type: SkillDefinition
@@ -107,67 +107,67 @@
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillMeleeWeapons
-  name: 近战武器
+  name: "Melee Weapons"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillNavigations
-  name: 舰船导航
+  name: "Navigations"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillOverwatch
-  name: 监视调度
+  name: "Overwatch"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillPilot
-  name: 航空驾驶
+  name: "Pilot"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillPolice
-  name: 宪兵执法
+  name: "Police"
   categories: [HideSpawnMenu]
 
 # 动力叉车/装卸机驾驶资格
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillPowerLoader
-  name: 动力装卸机
+  name: "Power Loader"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillResearch
-  name: 研究
+  name: "Research"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillSmartGun
-  name: 智能武器
+  name: "Smart Gun"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillSpecialistWeapons
-  name: 特种武器
+  name: "Specialist Weapons"
   categories: [HideSpawnMenu]
 
 # No longer a week away
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillSurgery
-  name: 外科
+  name: "Surgery"
   categories: [HideSpawnMenu]
 
 - type: entity
   parent: RMCSkillBase
   id: RMCSkillVehicles
-  name: 车辆驾驶
+  name: "Vehicles"
   categories: [HideSpawnMenu]

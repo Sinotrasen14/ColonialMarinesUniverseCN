@@ -1,9 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CMBequipmentvendor
-  name: CMB 装备供应商
-  description: >-
-    一个自动售货架，连接到殖民元帅局装备的小型仓库。备有服装和执法野战装备，可供快速部署。
+  name: "CMB equipment vendor"
+  description: "An automated dispenser rack, hooked up to a small storage of Colonial Marshall Bureau equipment. Stocked with apparel and law enforcement field gear for rapid deployment."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi
@@ -141,9 +140,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CWPSequipmentvendor
-  name: CWPS 装备供应商
-  description: >-
-    一台自动售货架，连接着殖民地荒野保护局设备的小型储藏库。备有服装和执法现场装备，可供快速部署。
+  name: "CWPS equipment vendor"
+  description: "An automated dispenser rack, hooked up to a small storage of Colonial Wilderness Preservation Service equipment. Stocked with apparel and law enforcement field gear for rapid deployment."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi
@@ -249,9 +247,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14NSPAequipmentvendor
-  name: NSPA 装备供应商
-  description: >-
-    一个自动售货架，连接着少量 Neroid 星区警务局装备储备。备有服装和执法野战装备，可供快速部署。
+  name: "NSPA equipment vendor"
+  description: "An automated dispenser rack, hooked up to a small storage of Neroid Sector Police Authority equipment. Stocked with apparel and law enforcement field gear for rapid deployment."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi
@@ -377,9 +374,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14PaPequipmentvendor
-  name: 武警装备供应商
-  description: >-
-    一个自动售货架，连接到一个小型武警装备储存库。备有服装和执法野战装备，可供快速部署。
+  name: "PaP equipment vendor"
+  description: "An automated dispenser rack, hooked up to a small storage of Peoples Armed Police equipment. Stocked with apparel and law enforcement field gear for rapid deployment."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/requisitions_ammo.rsi

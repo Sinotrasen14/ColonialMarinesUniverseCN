@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWeaponSMG
-  name: 钉枪
+  name: "nailgun"
   id: WeaponNailgun
-  description: 一种木工工具，用于将钉子钉入坚硬的表面。当然，如果那里什么都没有，那就只是一枚非常锋利的钉子以高速发射出去……
+  description: "A carpentry tool, used to drive nails into tough surfaces. Of course, if there isn't anything there, that's just a very sharp nail launching at high velocity..."
   suffix: Filled
   components:
 #cmu edit start: pre-resprite sprites (reverts RMC-14#5979)
@@ -77,8 +77,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineSMGNailgun
-  name: "钉枪弹匣（7×45毫米）"
-  description: "一个装有超大号塑钢钉的大型弹匣。遗憾的是，这些钉子的生产成本让大多数军事项目难以承受，只有某些特定的建筑项目才会用到它们。"
+  name: "nailgun magazine (7x45mm)"
+  description: "A large magazine of oversized plasteel nails. Unfortunately, the production cost of those nail makes them ill-affordable for most military projects, and only some specific construction projects requires them."
   components:
   - type: Tag
     tags:
@@ -112,7 +112,7 @@
 - type: entity
   parent: CMCartridgeSMGBase
   id: RMCCartridge7x45mm
-  name: 钉子（7×45毫米）
+  name: "nail (7x45mm)"
   components:
   - type: Tag
     tags:

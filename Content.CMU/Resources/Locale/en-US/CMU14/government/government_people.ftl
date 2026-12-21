@@ -4,9 +4,7 @@ rumc-government-tab-orders = 订单
 rumc-government-tab-appeals = 申诉
 rumc-government-tab-notary = 公证
 
-# The console of the people
-ent-RUMCCitizenConsole = 人民终端
-    .desc = 市政厅为市民设置的终端：给市长写信、投票、接取城市订单，并让公证人盖章确认交易。
+
 rumc-citizen-title = 人民终端
 rumc-citizen-subtitle = 申诉会送到市长那里。城市订单的款项会支付到你的银行账户。
 rumc-citizen-tab-appeals = 申诉

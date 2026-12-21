@@ -2,8 +2,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CMBDeputyWindbreaker
-  name: CMB副警长风衣
-  description: 为CMB副警长制作的风衣。内衬中缝有凯夫拉衬垫，有助于挡开刀具攻击。
+  name: "CMB Deputy Windbreaker"
+  description: "A windbreaker made for CMB deputies."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -49,8 +49,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CMBMarshalWindbreaker
-  name: CMB警长风衣
-  description: 为CMB警长制作的风衣。
+  name: "CMB Marshal Windbreaker"
+  description: "A windbreaker made for CMB marshals."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite

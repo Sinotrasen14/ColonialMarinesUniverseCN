@@ -1,8 +1,8 @@
 - type: entity
   parent: StructureHealthMachineWeak
   id: UnfinishedMachineFrame
-  name: 机器框架 | machine frame
-  description: 正在建造中的机器。需要更多零件。 | A machine under construction. Needs more parts.
+  name: "machine frame"
+  description: "A machine under construction. Needs more parts."
   suffix: Unfinished
   placement:
     mode: SnapgridCenter
@@ -56,7 +56,7 @@
 - type: entity
   parent: StructureHealthMachineWeak
   id: MachineFrame
-  name: 机器框架 | machine frame
+  name: "machine frame"
   suffix: Ready
   placement:
     mode: SnapgridCenter
@@ -125,7 +125,7 @@
 - type: entity
   parent: [BaseStructureDynamic, StructureHealthMachineFlimsy]
   id: MachineFrameDestroyed
-  name: 被摧毁的机器框架 | destroyed machine frame
+  name: "destroyed machine frame"
   placement:
     mode: SnapgridCenter
   components:

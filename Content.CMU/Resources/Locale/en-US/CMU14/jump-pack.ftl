@@ -1,17 +1,10 @@
-ent-CMUJumpPack = 跳跃背包
-    .desc = 一款背负式推进背包。可以让佩戴者沿设定朝向推进冲刺、跃升至上层区域，或在空中短时间悬停。佩戴时会自动喷气以减缓坠落速度。可以像普通气瓶一样使用储气罐为其充气。最大容量为 5 升气体。
-ent-CMUJumpPackFilled = { ent-CMUJumpPack }
-    .desc = { ent-CMUJumpPack.desc }
-    .suffix = 已充气
 
-ent-CMUActionJumpPackBoost = 推进冲刺
-    .desc = 点燃推进器，沿设定朝向向前冲刺六格距离。
-ent-CMUActionJumpPackDirection = 调整推进朝向
-    .desc = 顺时针旋转推进朝向。Alt+点击背包可旋转朝向，也可通过右键菜单在四向与八向模式之间切换。
-ent-CMUActionJumpPackJump = 跳跃升空
-    .desc = 向上喷射跃升至上层区域。与推进冲刺共享冷却时间。
-ent-CMUActionJumpPackHover = 背包悬停
-    .desc = 上升一层高度并最多悬停二十秒。再次使用可提前降落。
+
+
+
+
+
+
 
 cmu-jump-pack-direction-north = 北
 cmu-jump-pack-direction-northeast = 东北

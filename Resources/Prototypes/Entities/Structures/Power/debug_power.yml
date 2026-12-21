@@ -10,7 +10,7 @@
 
 - type: entity
   id: DebugConsumer
-  name: 消费者 | consumer
+  name: "consumer"
   suffix: DEBUG
   placement:
     mode: SnapgridCenter
@@ -50,7 +50,7 @@
 
 - type: entity
   id: DebugBatteryStorage
-  name: 电池储能 | battery storage
+  name: "battery storage"
   suffix: DEBUG
   placement:
     mode: SnapgridCenter
@@ -83,7 +83,7 @@
 
 - type: entity
   id: DebugBatteryDischarger
-  name: 电池放电器 | battery discharger
+  name: "battery discharger"
   suffix: DEBUG
   placement:
     mode: SnapgridCenter
@@ -150,7 +150,7 @@
 
 - type: entity
   id: DebugPowerReceiver
-  name: 功率接收器 | power receiver
+  name: "power receiver"
   suffix: DEBUG
   placement:
     mode: SnapgridCenter

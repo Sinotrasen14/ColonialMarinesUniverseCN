@@ -2,8 +2,8 @@
   abstract: true
   parent: [SolutionTank, SolutionGinormous, BaseStructureDynamic]
   id: StorageTankIndestructible
-  name: 储罐 | storage tank
-  description: 一个液体储罐。 | A liquids storage tank.
+  name: "storage tank"
+  description: "A liquids storage tank."
   components:
   - type: Animateable
   - type: Sprite
@@ -31,8 +31,8 @@
   abstract: true
   parent: [StorageTankIndestructible, StructureHealthContainerFlimsy]
   id: StorageTank
-  name: 储罐 | storage tank
-  description: 一个液体储罐。 | A liquids storage tank.
+  name: "storage tank"
+  description: "A liquids storage tank."
   components:
   - type: Damageable
     damageModifierSet: PlasticMod

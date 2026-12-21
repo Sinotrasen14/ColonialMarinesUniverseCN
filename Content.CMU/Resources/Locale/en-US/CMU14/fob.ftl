@@ -178,7 +178,7 @@ ent-CMUFob30mmMagazine = UH-46 30mm ammunition drum
 ent-CMUFobRocketMagazine = UH-99 72mm rocket cassette
     .desc = A sealed cassette holding twelve AMLE rockets. Reload only when the launcher is empty.
 ent-CMUFob30mmCartridge = 30mm sentry shell
-ent-CMUFob30mmProjectile = 30mm sentry projectile
+
 ent-CMUFob72mmCartridge = 72mm AMLE rocket
 ent-CMUFob72mmProjectile = 72mm AMLE rocket
 ent-CMUFobTargetWarning = rocket lock warning

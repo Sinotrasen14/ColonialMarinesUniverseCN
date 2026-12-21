@@ -1,5 +1,4 @@
-ent-CMURiderHatchling = 蠕动的寄生虫
-    .desc = 一个微小、蠕动的东西，其动作的刻意程度远超任何动物。
+
 
 ghost-role-information-rider-name = 蠕动的寄生虫
 ghost-role-information-rider-description = 一个被编录为不可能的韦兰德-尤坦尼幼体。潜入一个沉睡、自愿或已死去的宿主体内，从黑暗中低语，永远不被发现。子弹会从它的皮上弹开；火焰是唯一能迅速杀死它的东西。
@@ -106,16 +105,13 @@ rider-surge-refused = 只有自愿的宿主才能获得奖赏。
 rider-surge-host = 一阵冰冷的潮涌灌满你的胸腔——疼痛消失，心跳巨大，双手稳定。那个东西做了这一切。
 rider-coax-host = 你的疼痛安静下来，伤口在愈合时发痒。你体内的某个东西做了这一切。
 rider-sustain-host = 温暖从你的脊柱蔓延到每一处伤痛。你从未见过的创伤消退了，而你体内的牵引更深了，将你维系在一起。
-ent-ActionRiderSustain = 维持
-    .desc = 治愈你自己的伤势。寄宿时，消耗40握力来同时治愈你自己和你的宿主。
+
 cmu-rider-sustain-host-with-bleeding-stopped =
     { rider-sustain-host }
     你感到伤口正在闭合……
 
-ent-CMUActionRiderSedateTarget = 镇静
-    .desc = 刺击附近的人类。保持不动一秒，穿透护甲则需两秒。十秒后他们会睡着，持续至多六秒。
-ent-CMUActionRiderSedateHost = 镇静
-    .desc = 消耗40握力刺击你的宿主。十秒后他们会睡着，持续至多六秒。
+
+
 cmu-rider-sedate-failed = 你无法注入剂量。
 cmu-rider-sedate-human-only = 你的毒刺无法穿透他们。你只能注射人类。
 cmu-rider-sedate-target-armor = 一根毒刺正在穿透你的护甲！快挣脱！
@@ -144,8 +140,8 @@ cmu-summary-detail-rider-leapfrog-win = 在{$minutes}分钟内跳跃于{$credite
 cmu-summary-detail-rider-leapfrog-fail = 寄宿了{$hosts}个宿主共{$minutes}分钟，但只有{$credited}个算数——计数从未达成。
 cmu-summary-detail-rider-puppeteer-win = 在{$minutes}分钟内操控一个宿主穿越{$hosts}个宿主——傀儡师的目标在最后时刻已在手中。
 cmu-summary-detail-rider-puppeteer-fail = 寄宿了{$hosts}个宿主共{$minutes}分钟，但从未将正确的手操控到目标。
-ent-CMURiderLatchedMarker = 蠕动的身影
-ent-CMURiderManifest = 闪烁的寄生虫
+
+
 
 rider-locator-title = 骑手定位器
 rider-locator-follow = 跳转到骑手

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBootsBlack
   id: AU14LACNBoots
-  name: LACN 靴子
-  description: 标准配发LACN靴。
+  name: "LACN Boots"
+  description: "Standard issue LACN boots."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Infantry/NonCamo/LACNbootsbrown.rsi
@@ -27,8 +27,8 @@
 - type: entity
   parent: CMBootsBlack
   id: CMULACNBootsWhite
-  name: LACN 白色靴子
-  description: LACN船员在船上穿着的白色靴子。
+  name: "LACN white boots"
+  description: "White boots worn by LACN crew aboard ship."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Shared/LACNbootswhite.rsi

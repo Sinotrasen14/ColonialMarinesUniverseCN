@@ -1,7 +1,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: CMDogtagRifleman
-  name: 步枪兵的身份牌
+  name: "Rifleman's dogtags"
   components:
   - type: PresetIdCard
     job: CMRifleman
@@ -14,7 +14,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: CMDogtagCombatTech
-  name: 战斗技师的狗牌
+  name: "Combat Tech's dogtags"
   components:
   - type: PresetIdCard
     job: CMCombatTech
@@ -27,7 +27,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: CMDogtagFireteamLeader
-  name: 火力小组组长的狗牌
+  name: "Fireteam Leader's dogtags"
   components:
   - type: PresetIdCard
     job: CMFireteamLeader
@@ -40,7 +40,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: CMDogtagHospitalCorpsman
-  name: 海军医务兵的身份牌
+  name: "Hospital Corpsman's dogtags"
   components:
   - type: PresetIdCard
     job: CMHospitalCorpsman
@@ -53,7 +53,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: CMDogtagSmartGunOperator
-  name: 智能枪操作员的狗牌
+  name: "Smart Gun Operator's dogtags"
   components:
   - type: PresetIdCard
     job: CMSmartGunOperator
@@ -66,7 +66,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: CMDogtagSquadLeader
-  name: 小队长的狗牌
+  name: "Squad Leader's dogtags"
   components:
   - type: PresetIdCard
     job: CMSquadLeader
@@ -79,7 +79,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: CMDogtagWeaponsSpecialist
-  name: 武器专家的狗牌
+  name: "Weapons Specialist's dogtags"
   components:
   - type: PresetIdCard
     job: CMWeaponsSpecialist
@@ -94,7 +94,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: RMCDogtagPVEHospitalCorpsman
-  name: 海军医务兵的身份牌
+  name: "Hospital Corpsman's dogtags"
   components:
   - type: PresetIdCard
     job: CMPVEHospitalCorpsman
@@ -107,7 +107,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: RMCDogtagPVERifleman
-  name: 步枪手的身份牌
+  name: "Rifleman's dogtags"
   components:
   - type: PresetIdCard
     job: CMPVERifleman
@@ -120,7 +120,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: RMCDogtagPVESmartGunOperator
-  name: 智能枪操作员的狗牌
+  name: "Smart Gun Operator's dogtags"
   components:
   - type: PresetIdCard
     job: CMPVESmartGunOperator
@@ -133,7 +133,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: RMCDogtagPVESquadLeader
-  name: 班长的狗牌
+  name: "Squad Leader's dogtags"
   components:
   - type: PresetIdCard
     job: CMPVESquadLeader
@@ -146,7 +146,7 @@
 - type: entity
   parent: CMIDCardStandardDogtag
   id: RMCDogtagPVESectionSergeant
-  name: 分队长身份牌
+  name: "Section Sergeant's dogtags"
   components:
   - type: PresetIdCard
     job: CMPVESectionSergeant

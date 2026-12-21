@@ -1,8 +1,8 @@
 - type: entity
-  name: 信号枪 | flare gun
+  name: "flare gun"
   parent: BaseItem
   id: WeaponFlareGun
-  description: 一把紧凑型单发手枪，可发射霰弹。配有安全装置，防止使用者装入致命弹药。 | A compact, single-shot pistol that fires shotgun shells. Comes with a safety feature that prevents the user from fitting lethal shells inside.
+  description: "A compact, single-shot pistol that fires shotgun shells. Comes with a safety feature that prevents the user from fitting lethal shells inside."
   components:
   - type: Tag # CMU14: the compact flare pistol is a sidearm.
     tags:
@@ -55,10 +55,10 @@
 
 
 - type: entity
-  name: 安保霰弹枪 | security shell gun
+  name: "security shell gun"
   parent: [WeaponFlareGun, BaseSecurityContraband]
   id: WeaponFlareGunSecurity
-  description: 一把经过改装的信号枪，最初设计用于安保人员发射非致命霰弹，但它也能无风险地发射致命弹药。 | A modified flare gun originally designed to be used by security to launch non-lethal shotgun shells, however it can also fire lethal shells without risk.
+  description: "A modified flare gun originally designed to be used by security to launch non-lethal shotgun shells, however it can also fire lethal shells without risk."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shotguns/flaregun_security.rsi

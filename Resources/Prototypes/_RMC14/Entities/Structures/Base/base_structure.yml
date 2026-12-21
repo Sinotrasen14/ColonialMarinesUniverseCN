@@ -88,7 +88,7 @@
 - type: entity
   abstract: true
   id: RMCBaseWallInvincibleNoIcon
-  description: 一大块用于分隔房间的金属。
+  description: "A huge chunk of metal used to separate rooms."
   placement:
     mode: SnapgridCenter
     snap:
@@ -137,7 +137,7 @@
   abstract: true
   parent: RMCBaseWallInvincibleNoIcon
   id: CMBaseWallInvincible
-  description: 一大块用于分隔房间的金属。
+  description: "A huge chunk of metal used to separate rooms."
   placement:
     mode: SnapgridCenter
     snap:
@@ -150,7 +150,7 @@
   abstract: true
   parent: CMBaseWallInvincible
   id: CMBaseWall
-  description: 用来分隔房间的一大块金属。
+  description: "A huge chunk of metal used to separate rooms."
   components:
   - type: Damageable
     damageModifierSet: CMU14StructuralMarine
@@ -201,7 +201,7 @@
   - BaseWall
   - CMBaseXenoStructure
   id: CMBaseWallXeno
-  name: 树脂墙
+  name: "resin wall"
   abstract: true
   placement:
     mode: SnapgridCenter
@@ -239,7 +239,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCWallInvisibleBulletPassible
-  name: 墙壁阻挡器
+  name: "wall blocker"
   suffix: Projectile Passible
   placement:
     mode: SnapgridCenter
@@ -275,7 +275,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCWallInvisibleBulletBlocker
-  name: 墙壁阻挡器
+  name: "wall blocker"
   suffix: Projectile Blocker
   placement:
     mode: SnapgridCenter
@@ -313,7 +313,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCWallInvisibleBulletLightBlocker
-  name: 墙壁阻挡器
+  name: "wall blocker"
   suffix: Projectile + Light Blocker
   placement:
     mode: SnapgridCenter
@@ -351,7 +351,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCBlockerAirtight
-  name: 气密封堵器
+  name: "airtight blocker"
   placement:
     mode: SnapgridCenter
   components:

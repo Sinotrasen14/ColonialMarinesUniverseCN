@@ -2,7 +2,7 @@
   id: AU14CrateFoodMRERMC
   parent: RMCCratePlastic
   suffix: RM
-  name: RMC 口粮包箱
+  name: "RMC ration pack crate"
   components:
   - type: StorageFill
     contents:
@@ -13,7 +13,7 @@
   id: AU14CrateFoodMREUPP
   parent: RMCCratePlastic
   suffix: UPP
-  name: UPP口粮包箱
+  name: "UPP ration pack crate"
   components:
   - type: StorageFill
     contents:
@@ -54,7 +54,7 @@
 - type: entity
   parent: RMCCrateHydro
   id: AU14CrateHydroponics
-  name: 水培箱
+  name: "hydroponics crate"
   suffix: Filled
   components:
   - type: EntityStorage
@@ -101,7 +101,7 @@
 - type: entity
   parent: RMCCrateHydro
   id: AU14CrateHydroSeeds
-  name: 种子箱
+  name: "seeds crate"
   suffix: Filled
   components:
   - type: EntityStorage

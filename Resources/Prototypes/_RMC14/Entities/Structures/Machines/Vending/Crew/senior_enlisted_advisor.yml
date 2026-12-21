@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechEquipmentSEA
-  name: ColMarTech高级士兵顾问装备架
-  description: 一个自动化装备架，连接着一座存储高级士兵顾问标准配发装备的巨型仓库。
+  name: "ColMarTech SEA equipment rack"
+  description: "An automated rack hooked up to a colossal storage of Senior Enlisted Advisor standard-issue equipment."
   suffix: SEA
   components:
   - type: AccessReader
@@ -114,8 +114,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechGunsSEA
-  name: ColMarTech 高级士官顾问武器架
-  description: 一个自动化武器架，连接到庞大的高级士官顾问标准配发装备储备。
+  name: "ColMarTech SEA weapon rack"
+  description: "An automated rack hooked up to a colossal storage of Senior Enlisted Advisor standard-issue equipment."
   suffix: SEA
   components:
   - type: AccessReader

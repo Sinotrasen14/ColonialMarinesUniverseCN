@@ -41,8 +41,8 @@
 - type: entity
   parent: RMCStreamerBase
   id: RMCStreamerPole
-  name: 杆
-  description: 它连接杆与杆。
+  name: "pole"
+  description: "It connects streamer to streamer."
 
 - type: entity
   parent: RMCStreamerPole
@@ -79,8 +79,8 @@
 - type: entity
   parent: RMCStreamerBase
   id: RMCStreamerOrange
-  name: 橙色飘带
-  description: 它们轻柔地飘动。凄美。
+  name: "orange streamer"
+  description: "They flutter softly. Poignant."
   components:
   - type: Sprite
     state: streamer
@@ -136,7 +136,7 @@
 - type: entity
   parent: RMCStreamerOrange
   id: RMCStreamerHorizon
-  name: 地平线飘带
+  name: "horizon streamer"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/horizon_streamers.rsi
@@ -144,7 +144,7 @@
 - type: entity
   parent: RMCStreamerOrangeOffset
   id: RMCStreamerHorizonOffset
-  name: 地平线主播
+  name: "horizon streamer"
   suffix: Offset
   components:
   - type: Sprite

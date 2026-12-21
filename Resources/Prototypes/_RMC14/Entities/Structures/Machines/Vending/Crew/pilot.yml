@@ -4,8 +4,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechDropshipCrewEquipment
-  name: ColMarTech 运输机乘员装备架
-  description: 运输机乘员用的自动装备售卖机
+  name: "ColMarTech Dropship Crew Equipment Rack"
+  description: "An automated equipment vendor for Dropship Crew"
   components:
   - type: AccessReader
     access:
@@ -202,8 +202,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechDropshipCrewWeapon
-  name: ColMarTech 运输机机组武器架
-  description: 运输机机组专用的自动战斗装备售货机
+  name: "ColMarTech Dropship Crew Weapon Rack"
+  description: "An automated combat equipment vendor for Dropship Crew"
   components:
   - type: AccessReader
     access:

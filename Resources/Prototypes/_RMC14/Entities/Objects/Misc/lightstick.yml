@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructure
   id: RMCLightStick
-  name: 红色荧光棒
-  description: 你可以把它们插在地上。
+  name: "red lightstick"
+  description: "You can stick them in the ground."
   placement:
     mode: SnapgridCenter
   components:
@@ -34,7 +34,7 @@
 - type: entity
   parent: RMCLightStick
   id: RMCLightStickBlueSmall
-  name: 蓝色荧光棒
+  name: "blue lightstick"
   components:
   - type: Sprite
     state: lightstick_blue_variant1

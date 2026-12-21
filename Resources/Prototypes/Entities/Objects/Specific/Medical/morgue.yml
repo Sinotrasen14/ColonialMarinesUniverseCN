@@ -1,8 +1,8 @@
 - type: entity
   id: BodyBag
   parent: [BaseDeployFoldable, BasePaperLabelableVisualized]
-  name: 尸袋 | body bag
-  description: 一种用于存放和运输尸体以阻止尸体腐烂的塑料袋。 | A plastic bag designed for the storage and transportation of cadavers to stop body decomposition.
+  name: "body bag"
+  description: "A plastic bag designed for the storage and transportation of cadavers to stop body decomposition."
   components:
   - type: Item
     size: Small
@@ -86,8 +86,8 @@
 
 - type: entity
   id: BodyBagFolded
-  name: 尸袋 | body bag
-  description: 一种用于存放和运输尸体以阻止尸体腐烂的塑料袋。 | A plastic bag designed for the storage and transportation of cadavers to stop body decomposition.
+  name: "body bag"
+  description: "A plastic bag designed for the storage and transportation of cadavers to stop body decomposition."
   parent: BodyBag
   suffix: folded
   components:
@@ -101,8 +101,8 @@
 - type: entity
   parent: [SolutionFood, SolutionTiny, BaseItem]
   id: Ash
-  name: 灰 | ash
-  description: 这曾经是某种东西，但现在不是了。 | This used to be something, but now it's not.
+  name: "ash"
+  description: "This used to be something, but now it's not."
   components:
   - type: Item
     size: Tiny
@@ -129,8 +129,8 @@
 - type: entity
   parent: Ash
   id: Ectoplasm
-  name: 灵质 | ectoplasm
-  description: 在这种形态下致命性大大降低。 | Much less deadly in this form.
+  name: "ectoplasm"
+  description: "Much less deadly in this form."
   components:
   - type: Sprite
     sprite: Mobs/Ghosts/revenant.rsi

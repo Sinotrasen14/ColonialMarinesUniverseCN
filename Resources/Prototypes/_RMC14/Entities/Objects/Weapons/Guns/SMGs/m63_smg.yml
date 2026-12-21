@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWeaponSMG
-  name: M39冲锋枪
+  name: "M39 submachine gun"
   id: WeaponSMGM63
-  description: ARMAT战场军械公司的M39冲锋枪。有时由轻步兵、侦察兵、工程师和医疗兵携带。
+  description: "The ARMAT Battlefield Armaments M39 submachinegun. Occasionally carried by light-infantry, scouts, engineers and medics."
   components:
   # cmu edit start: built-in ammo counter
   - type: CMUAmmoCounter
@@ -146,7 +146,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: CMMagazineSMGM63
-  name: "M39 HV 弹匣（10×20毫米）"
+  name: "M39 HV magazine (10x20mm)"
   components:
   - type: Tag
     tags:
@@ -178,7 +178,7 @@
 - type: entity
   parent: CMMagazineSMGM63
   id: CMMagazineSMGM63AP
-  name: "M39 AP弹匣（10×20毫米）"
+  name: "M39 AP magazine (10x20mm)"
   components:
   - type: BallisticAmmoProvider
     whitelist:
@@ -204,7 +204,7 @@
 - type: entity
   parent: CMMagazineSMGM63
   id: RMCMagazineSMGM63HEAP
-  name: "M39高爆穿甲弹匣（10x20mm）"
+  name: "M39 HEAP magazine (10x20mm)"
   suffix: HEAP
   components:
   - type: BallisticAmmoProvider
@@ -239,7 +239,7 @@
 - type: entity
   parent: CMMagazineSMGM63
   id: RMCMagazineSMGM63WP
-  name: "M63 WP 弹匣（10x20mm）"
+  name: "M63 WP magazine (10x20mm)"
   suffix: WP
   components:
   - type: BallisticAmmoProvider
@@ -266,7 +266,7 @@
 - type: entity
   parent: CMMagazineSMGM63
   id: RMCMagazineSMGM63Incendiary
-  name: "M63燃烧弹弹匣（10×20毫米）"
+  name: "M63 incendiary magazine (10x20mm)"
   suffix: Incendiary
   components:
   - type: BallisticAmmoProvider
@@ -293,7 +293,7 @@
 - type: entity
   parent: CMMagazineSMGM63
   id: CMMagazineSMGM63Ext
-  name: "M39加长弹匣（10x20mm）"
+  name: "M39 extended magazine (10x20mm)"
   components:
   - type: BallisticAmmoProvider
     capacity: 72
@@ -312,7 +312,7 @@
 - type: entity
   parent: CMCartridgeSMGBase
   id: CMCartridge10x20mm
-  name: 弹药筒（10x20mm）
+  name: "cartridge (10x20mm)"
   components:
   - type: Tag
     tags:
@@ -324,7 +324,7 @@
 - type: entity
   parent: CMCartridge10x20mm
   id: CMCartridge10x20mmAP
-  name: 穿甲弹（10×20毫米）
+  name: "AP cartridge (10x20mm)"
   components:
   - type: Tag
     tags:
@@ -336,7 +336,7 @@
 - type: entity
   parent: CMCartridge10x20mm
   id: RMCCartridge10x20mmHEAP
-  name: 高爆穿甲弹（10×20毫米）
+  name: "HEAP cartridge (10x20mm)"
   components:
   - type: Tag
     tags:
@@ -348,7 +348,7 @@
 - type: entity
   parent: CMCartridge10x20mm
   id: RMCCartridge10x20mmWP
-  name: WP滤芯（10×20毫米）
+  name: "WP cartridge (10x20mm)"
   components:
   - type: Tag
     tags:
@@ -360,7 +360,7 @@
 - type: entity
   parent: CMCartridge10x20mm
   id: RMCCartridge10x20mmIncendiary
-  name: 燃烧弹（10×20毫米）
+  name: "incendiary cartridge (10x20mm)"
   components:
   - type: Tag
     tags:

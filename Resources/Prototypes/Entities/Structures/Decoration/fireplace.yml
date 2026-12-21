@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthFurnitureStrong]
   id: Fireplace
-  name: 壁炉 | fireplace
-  description: 一个有火的地方。温馨！ | A place that has fire. Cozy!
+  name: "fireplace"
+  description: "A place that has fire. Cozy!"
   components:
   - type: Sprite
     noRot: true

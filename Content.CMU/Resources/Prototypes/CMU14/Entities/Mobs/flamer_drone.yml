@@ -1,8 +1,8 @@
 - type: entity
   parent: CMUBaseCombatDrone
   id: CMUFlamerDrone
-  name: 火焰喷射无人地面载具
-  description: 一种遥控履带式无人地面载具，配备双爪式火焰喷嘴。其焚烧器可向前半车身范围喷射火焰。焊接其框架，并用线缆更换受损线路。
+  name: "flamer UGV"
+  description: "A remotely operated tracked UGV with twin claw-mounted flame nozzles. Its incinerator fires across the forward half of the chassis. Weld its frame and replace damaged wiring with cable."
   suffix: CM14, Unloaded
   components:
   - type: Sprite

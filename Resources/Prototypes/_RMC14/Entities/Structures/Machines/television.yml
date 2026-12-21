@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachinePowered, RMCConstructibleMachine]
   id: RMCTelevision
-  name: 电视机
-  description: 一台连接着录像机的旧电视机，你甚至可以用它来时光平移《魔兽世界》。
+  name: "television set"
+  description: "An old TV hooked up to a video cassette recorder, you can even use it to time shift WOW."
   components:
   - type: Transform
     anchored: true
@@ -53,8 +53,8 @@
 - type: entity
   parent: CMBaseMachineCircuitboard
   id: RMCCircuitboardTelevision
-  name: 电视机电路板
-  description: 用于电视机的机器印刷电路板。
+  name: "circuit board (television set)"
+  description: "A machine printed circuit board for a television set."
   components:
   - type: MachineBoard
     prototype: RMCTelevision

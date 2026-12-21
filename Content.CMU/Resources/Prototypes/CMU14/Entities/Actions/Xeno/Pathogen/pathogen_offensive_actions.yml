@@ -1,8 +1,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenAcidNormal
-  name: 腐蚀酸（100）
-  description: 随时间熔化建筑或物品。
+  name: "Corrosive Acid (100)"
+  description: "Melts down a structure or item over time."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -27,8 +27,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenAcidNormal
   id: CMU14ActionXenoPathogenAcidWeak
-  name: 弱腐蚀酸（75）
-  description: 随时间熔化建筑或物品。
+  name: "Weak Corrosive Acid (75)"
+  description: "Melts down a structure or item over time."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -52,8 +52,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenAcidNormal
   id: CMU14ActionXenoPathogenAcidStrong
-  name: 强腐蚀酸（125）
-  description: 随时间熔化建筑或物品。
+  name: "Strong Corrosive Acid (125)"
+  description: "Melts down a structure or item over time."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -77,8 +77,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenAcidNormal
   id: CMU14ActionXenoPathogenAcidAcider
-  name: 强腐蚀酸（100酸）
-  description: 随时间熔化路障或物品。你无法熔化建筑。
+  name: "Strong Corrosive Acid (100 acid)"
+  description: "Melts down barricades or items over time. You cannot melt structures."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -104,8 +104,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenRegurgitate
   parent: ActionXenoBase
-  name: 反刍
-  description: 吐出任何被吞下的陆战队员。
+  name: "Regurgitate"
+  description: "Eject any devoured marines."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -121,8 +121,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailStab
   parent: ActionXenoBase
-  name: 尾刺
-  description: 朝指定方向发动攻击。未命中时冷却更快。
+  name: "Tail Stab"
+  description: "Launches an attack towards a given direction. The cooldown is faster if you miss."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -147,13 +147,13 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailSlam
   parent: CMU14ActionXenoPathogenTailStab
-  name: 尾击
+  name: "Tail Slam"
  
 - type: entity
   parent: CMU14ActionXenoPathogenTailStab
   id: CMU14ActionXenoPathogenTailStabCorrosive
-  name: 腐蚀尾刺
-  description: 朝指定方向发动攻击。未命中时冷却更快。[color=red]它还会向目标注入稀释的分子酸，造成持续伤害。[/color]
+  name: "Corrosive Tail Stab"
+  description: "Launches an attack towards a given direction. The cooldown is faster if you miss. [color=red]It also injects diluted molecular acid into the target, dealing damage over time.[/color]"
   components:
   - type: Action
   - type: Sprite
@@ -165,14 +165,14 @@
 - type: entity
   parent: CMU14ActionXenoPathogenTailStabCorrosive
   id: CMU14ActionXenoPathogenTailStabBoiler
-  name: 腐蚀尾刺
-  description: 朝指定方向发动攻击。未命中时冷却更快。[color=red]它还会向目标注入稀释的分子酸或神经毒素，造成持续伤害或持续眩晕。具体类型取决于当前气体类型。[/color]
+  name: "Corrosive Tail Stab"
+  description: "Launches an attack towards a given direction. The cooldown is faster if you miss. [color=red]It also injects diluted molecular acid or neurotoxin into the target, dealing damage or stunning over time. Which type depends on current gas type.[/color]"
  
 - type: entity
   id: CMU14ActionXenoPathogenLeap
   parent: ActionXenoBase
-  name: 跳跃
-  description: 朝指定位置跳跃并击倒命中的第一个敌人。
+  name: "Leap"
+  description: "Jump towards a given location and knock down the first enemy hit."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -192,8 +192,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenRush
   parent: CMU14ActionXenoPathogenLeap
-  name: 冲刺
-  description: 朝指定位置跳跃并斩击命中的敌人，震动其屏幕。
+  name: "Rush"
+  description: "Jump towards a given location and slash the enemy you hit, shaking their screen."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -206,8 +206,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenLeap
   id: CMU14ActionXenoPathogenPounce
-  name: 猛扑（20）
-  description: 朝指定位置跳跃，[color=red]如果你处于隐形状态，[/color]击倒第一个命中的敌人。
+  name: "Pounce (20)"
+  description: "Jump towards a given location and knock down the first enemy hit [color=red]if you are invisible.[/color]"
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -226,8 +226,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenLeap
   id: CMU14ActionXenoPathogenAssault
-  name: 突袭（25）
-  description: 朝指定位置冲锋。摧毁路径上的部分物体。近战斩击会减少突袭的冷却时间。如果处于超级强化状态，会眩晕并击退第一个命中的敌人。
+  name: "Assault (25)"
+  description: "Charge towards a location. Destroys some objects in your path. Melee slashes reduce assault's cooldown. If Super-Empowered, stuns and flings back the first enemy hit."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -245,8 +245,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenLeap
   id: CMU14ActionXenoPathogenDash
-  name: 冲刺（40）
-  description: 朝指定位置冲刺一小段距离。
+  name: "Dash (40)"
+  description: "Dash a short distance towards a given location."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -285,8 +285,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenHeadbutt
   parent: ActionXenoBase
-  name: 头槌（10）
-  description: 向目标敌人冲锋并击退第一个命中的敌人，略微穿透护甲。当冠饰降低时，伤害降低但击退效果更强。
+  name: "Headbutt (10)"
+  description: "Charge towards the targeted enemy and push back the first enemy hit, piercing armor slightly. Does less damage but has more knockback when crest is lowered."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -308,8 +308,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailSweep
   parent: ActionXenoBase
-  name: 尾扫（10）
-  description: 击倒附近的所有敌人。
+  name: "Tail Sweep (10)"
+  description: "Knock down any enemies close to you."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -326,8 +326,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenSlowingSpit
   parent: ActionXenoBase
-  name: 减速唾液（20）
-  description: 发射一枚无伤害弹射物，使第一个命中的敌人减速；若其没有护甲，则使其麻痹。它还会吸取其体内的有益物质。
+  name: "Slowing Spit (20)"
+  description: "Launches a damageless projectile that will slow the first enemy that it hits, and paralyze them if they have no armor. It'll also drain helpful substances from their body."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -349,8 +349,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenScatteredSpit
   parent: ActionXenoBase
-  name: 散射唾液（20）
-  description: 发射多枚无伤害弹射物，使命中的敌人短暂麻痹。
+  name: "Scattered Spit (20)"
+  description: "Launches multiple damageless projectiles that will briefly paralyze any enemies they hit."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -372,8 +372,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenSpit
   parent: ActionXenoBase
-  name: 异种唾液（25）
-  description: 发射一枚弹射物，对第一个命中的敌人造成伤害。
+  name: "Xeno Spit (25)"
+  description: "Launches a projectile that will deal damage to the first enemy that it hits."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -403,8 +403,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenChargeSpit
   parent: ActionXenoBase
-  name: 蓄力唾液（50）
-  description: 为下一次喷吐蓄力，使其造成更高伤害并在敌人身上覆盖酸液，但射程缩短。在技能失效前提高你的移动速度。
+  name: "Charge Spit (50)"
+  description: "Charges up your next spit, making it deal more damage and coat the enemy in acid, but have less range. Increases your movement speed until the ability expires."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -422,8 +422,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenSprayAcid
-  name: 酸液喷射（40）
-  description: 沿地面呈直线喷射酸液，覆盖经过的地砖。[color=red]会使路障覆盖酸液！[/color]
+  name: "Spray Acid (40)"
+  description: "Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid and significantly strengthen acid inflicted from Charge Spit![/color]"
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -442,7 +442,7 @@
 - type: entity
   parent: CMU14ActionXenoPathogenSprayAcid
   id: CMU14ActionXenoPathogenSprayAcidBoiler
-  description: 沿地面呈直线喷射酸液，覆盖经过的地砖。[color=red]会使路障覆盖酸液！[/color]
+  description: "Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]"
   components:
   - type: Action
     useDelay: 10
@@ -456,8 +456,8 @@
 - type: entity
   parent: CMU14ActionXenoPathogenSprayAcid
   id: CMU14ActionXenoPathogenSprayAcidPraetorian
-  name: 酸液喷射（80）
-  description: 沿地面呈直线喷射酸液，覆盖经过的地砖。[color=red]会使路障覆盖酸液！[/color]
+  name: "Spray Acid (80)"
+  description: "Sprays acid along the ground in a line, covering tiles with it. [color=red]Will coat barricades in acid![/color]"
   components:
   - type: Action
     useDelay: 10
@@ -465,7 +465,7 @@
 - type: entity
   parent: CMU14ActionXenoPathogenSprayAcidPraetorian
   id: CMU14ActionXenoPathogenSprayAcidWarden
-  name: 酸液喷射（130）
+  name: "Spray Acid (130)"
   components:
   - type: Action
     useDelay: 13
@@ -473,8 +473,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenAcidMine
   parent: ActionXenoBase
-  name: 酸液地雷（40）
-  description: 在目标位置引发酸液爆炸。
+  name: "Acid Mine (40)"
+  description: "Cause an acid explosion at the targeted location."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -499,8 +499,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenAcidShotgun
   parent: ActionXenoBase
-  name: 酸液霰弹（40）
-  description: 发射多枚酸液弹，对被困目标造成更高伤害。
+  name: "Acid Shotgun (40)"
+  description: "Launches multiple acid projectiles that deal increased damage to trapped targets."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -522,8 +522,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenDeployTraps
   parent: ActionXenoBase
-  name: 部署陷阱（60）
-  description: 部署一排诱捕陷阱。
+  name: "Deploy Traps (60)"
+  description: "Deploys a line of snaring traps."
   components:
   - type: Action
     useDelay: 20.5
@@ -549,8 +549,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailLance
   parent: CMU14ActionXenoPathogenTailStab
-  name: 尾刺突袭
-  description: 发动快速的尾部突刺。未命中时冷却时间更短。
+  name: "Tail Lance"
+  description: "Launches a fast tail thrust. The cooldown is shorter if you miss."
   components:
   - type: Action
   - type: Sprite
@@ -564,8 +564,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenVenatorCorrosiveSpit
   parent: ActionXenoBase
-  name: 腐蚀唾液（45）
-  description: 吐出浓缩酸液，留下一小片腐蚀池。
+  name: "Corrosive Spit (45)"
+  description: "Spit concentrated acid that leaves a small corrosive pool."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -596,8 +596,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenVenatorAcidBlob
   parent: CMU14ActionXenoPathogenVenatorCorrosiveSpit
-  name: 酸液团（65）
-  description: 投掷一团更重的酸液，直接命中可击倒目标，并在落点周围扩散酸池。
+  name: "Acid Blob (65)"
+  description: "Lob a heavier glob of acid that knocks down a direct hit and spreads pools around impact."
   components:
   - type: Action
   - type: Sprite
@@ -624,8 +624,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenVenatorEnzymaticBreath
   parent: CMU14ActionXenoPathogenVenatorCorrosiveSpit
-  name: 酶化吐息（55）
-  description: 喷出一小片酸液，用腐蚀性酸池标记一片区域。
+  name: "Enzymatic Breath (55)"
+  description: "Spit a short spread of acid that marks an area with corrosive pools."
   components:
   - type: Action
   - type: Sprite
@@ -651,8 +651,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenPlateBash
   parent: ActionXenoBase
-  name: 甲板猛击
-  description: 用你的冠甲猛击附近的敌人。
+  name: "Plate Bash"
+  description: "Bash a nearby enemy with your crest plates."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -674,8 +674,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenBulwarkTailSwing
   parent: ActionXenoBase
-  name: 甩尾
-  description: 用尾巴横扫附近的敌人。
+  name: "Tail Swing"
+  description: "Sweep nearby enemies with your tail."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -693,8 +693,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenTailInjection
   parent: ActionXenoBase
-  name: 尾部注射
-  description: 将你储存的化学混合物注入附近的目标。
+  name: "Tail Injection"
+  description: "Inject your stored chemical mixture into a nearby target."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -716,8 +716,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenRapture
   parent: ActionXenoBase
-  name: 狂喜
-  description: 从附近的敌人身上撕下血肉树脂。
+  name: "Rapture"
+  description: "Rip flesh resin from a nearby enemy."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -739,8 +739,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenReaperRedGas
   parent: ActionXenoBase
-  name: 红色气体
-  description: 消耗血肉树脂，向目标释放一团不断扩散的有毒气体。
+  name: "Red Gas"
+  description: "Spend flesh resin to send a widening cloud of toxic gas marching toward a target."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -763,8 +763,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenParalyzingSlash
   parent: ActionXenoBase
-  name: 枯萎斩击
-  description: 为你的下一次攻击蓄力，使目标减速 3 秒。命中后，等待 6 秒再次蓄力。
+  name: "Blight Slash"
+  description: "Prime your next strike to slow the target on hit."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -783,8 +783,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenPlaceSporeSac
   parent: ActionXenoBase
-  name: 放置孢子囊
-  description: 种下一个孢子囊，它会爆裂成一团有毒孢子。
+  name: "Place Spore Sac"
+  description: "Plant a sac that will burst into a cloud of toxic spores."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -804,8 +804,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenDirectSporeInfect
   parent: ActionXenoBase
-  name: 直接感染
-  description: 将一把孢子按在相邻目标身上，直接感染他们。
+  name: "Direct Infect"
+  description: "Press a handful of spores against an adjacent target, directly infecting them."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -826,8 +826,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenBlightWave
   parent: ActionXenoBase
-  name: 枯萎波
-  description: 发出一声沙哑低沉的咆哮，熄灭灯光并压制附近的敌人。
+  name: "Blight Wave"
+  description: "Emit a raspy guttural roar that extinguishes lights and overwhelms nearby enemies."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -843,8 +843,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenCyclone
   parent: ActionXenoBase
-  name: 旋风
-  description: 短暂引导后旋转，形成毁灭性的圆形攻击。在最初的三次脉冲中命中两个不同的目标，以触发额外三轮循环。
+  name: "Cyclone"
+  description: "Channel briefly then spin in a devastating circle. Hit enough targets to trigger additional expanding spin cycles."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -860,8 +860,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenMycotoxinInject
   parent: ActionXenoBase
-  name: 霉菌毒素注射
-  description: 用尾巴刺穿一个死亡目标，注入霉菌毒素。它们将再次起身，为汇流效力。
+  name: "Mycotoxin Injection"
+  description: "Skewer a dead target with your tail, injecting mycotoxin. They will rise again to serve the Confluence."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -881,8 +881,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenMycotoxinInjectMatriarch
   parent: CMU14ActionXenoPathogenMycotoxinInject
-  name: 霉菌毒素注射
-  description: 用尾巴刺穿一个重伤或死亡的目标，注入霉菌毒素。它们将再次起身，为汇流效力。
+  name: "Mycotoxin Injection"
+  description: "Skewer a critically wounded or dead target with your tail, injecting mycotoxin. They will rise again to serve the Confluence."
   components:
   - type: Action
     useDelay: 180
@@ -893,8 +893,8 @@
 - type: entity
   parent: ActionXenoStomp
   id: CMU14ActionXenoPathogenCrush
-  name: 碾压（25）
-  description: 猛击周围地面，使敌人减速并缴械。对脚下的目标造成大量伤害。与践踏共享15秒冷却时间。
+  name: "Crush (25)"
+  description: "Slam the ground with a 7x7 AOE, slowing down and disarming all enemies in range. Deals heavy damage to targets you are on top of."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -913,8 +913,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenDirectionalStomp
   parent: ActionXenoBase
-  name: 践踏（30）
-  description: 猛击前方锥形区域的地面，造成大量伤害并将敌人击退。与碾压共享15秒冷却时间。
+  name: "Stomp (30)"
+  description: "Slam the ground in a cone in front of you, dealing heavy damage and knocking back all enemies caught in the blast."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -937,8 +937,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenStomp
   parent: ActionXenoBase
-  name: 践踏（30）
-  description: 以5x5范围砸击地面，减速并缴械范围内的所有敌人。对位于你正下方的目标造成大量伤害。
+  name: "Stomp (30)"
+  description: "Slam the ground with a 5x5 AOE, slowing down and disarming all enemies in range. Deals heavy damage to targets you are on top of."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -954,8 +954,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenImpale
-  name: 穿刺（80）
-  description: 用尾巴刺穿相邻的敌人。穿透护甲。
+  name: "Impale (80)"
+  description: "Impales an adjacent enemy with your tail. Hits twice on a marked target and removes the mark. Pierces armor."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -987,8 +987,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenSpikeShed
-  name: 尖刺释放（全部碎片）
-  description: 粉碎你所有的碎片，向自身四周所有方向发射。在此过程中失去额外护甲，同时获得速度提升。这将使你在30秒内无法获得任何碎片。至少需要50个碎片
+  name: "Spike Shed (all shards)"
+  description: "Shred all of your shards to launch them all in all directions around yourself. Lose the bonus armor in the process while also gaining a speed boost. This will disable you from gaining any shards for 30 seconds. Requires 50 shards minimum"
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1006,8 +1006,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenBoneChips
   parent: ActionXenoBase
-  name: 骨片
-  description: 发射一枚投射物，对命中的第一个敌人造成伤害并减速。
+  name: "Bone Chips"
+  description: "Launch a projectile that will damage and slow down the first enemy it hits."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1026,8 +1026,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenHeadbite
-  name: 头咬
-  description: 立即击杀昏迷目标并为你恢复 150 点生命值。
+  name: "Headbite"
+  description: "Instantly kills unconscious targets and heals you for 150 HP."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1055,8 +1055,8 @@
 - type: entity
   id: CMU14ActionXenoPathogenDislocate
   parent: ActionXenoBase
-  name: 脱臼（55）
-  description: 击打目标敌人，造成一定伤害并将其击退。若目标处于减速、眩晕、倒地或定身状态，则改为定身并完全穿透护甲。减少“绑架”和“尾鞭”的冷却时间。
+  name: "Dislocate (55)"
+  description: "Punch a targeted enemy, doing some damage and pushing them back. If the target is slowed, stunned, downed, or rooted, instead roots and completely pierces armor. Reduces the cooldown of Abduct and Tail Lash."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1079,8 +1079,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenAbduct
-  name: 触手抓取
-  description: 射出一条线，短暂蓄力后将敌人拉向你并缴械他们。捕获 1 个目标使其减速，2 个目标使其定身，3 个或更多目标使其眩晕。
+  name: "Tentacle Grab"
+  description: "Cast out a line that after a small doafter pulls in enemies towards you, disarming them. Catching 1 target slows them, 2 roots them, and 3 or more stuns them."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -1102,8 +1102,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMU14ActionXenoPathogenScissorCut
-  name: 撕裂（25）
-  description: 切割你前方区域内的敌人。
+  name: "Savage (25)"
+  description: "Cuts enemies and fences in a straight line. If Super-Empowered, slows enemies hit too."
   components:
   - type: Action
     itemIconStyle: NoItem

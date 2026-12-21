@@ -1,9 +1,9 @@
 - type: entity
   parent: BaseStructure
   id: DecorSignMinesProp
-  name: 地雷
+  name: "mines"
   suffix: Prop
-  description: 地雷与死亡的危险……
+  description: "danger of mines and death..."
   components:
   - type: Sprite
     sprite: CMU14/N14content/world.rsi

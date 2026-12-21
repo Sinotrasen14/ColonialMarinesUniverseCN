@@ -1,8 +1,8 @@
 - type: entity
-  name: 人类目标
+  name: "human target"
   id: RMCTargetHuman
   parent: BaseStructureDynamic
-  description: 一个射击目标。这个目标是人类。
+  description: "A shooting target. This one is a Human."
   suffix: RMC
   components:
   - type: Sprite
@@ -78,10 +78,10 @@
   - type: CanBeFirePatted
 
 - type: entity
-  name: 异形靶
+  name: "xenonid target"
   id: RMCTargetXeno
   parent: RMCTargetHuman
-  description: 一个射击靶。这个是异形。
+  description: "A shooting target. This one is a xenonid."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/target.rsi
@@ -90,38 +90,38 @@
 - type: entity
   id: RMCTargetArmored
   parent: RMCTargetHuman
-  name: 射击靶
-  description: 一个射击靶。这个靶子是一个装甲人。
+  name: "shooting target"
+  description: "A shooting target. This one is an armored human."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/target.rsi
     state: target_a
 
 - type: entity
-  name: 辛迪加标靶
+  name: "syndicate target"
   id: RMCTargetSyndicate
   parent: RMCTargetHuman
-  description: 一个射击标靶。这个是辛迪加特工。
+  description: "A shooting target. This one is a syndicate agent."
   components:
   - type: Sprite
     sprite: Objects/Specific/Security/target.rsi
     state: target_s
 
 - type: entity
-  name: 小丑靶
+  name: "clown target"
   id: RMCTargetClown
   parent: RMCTargetHuman
-  description: 一个射击靶。这个小丑造型的靶子。
+  description: "A shooting target. This one is a clown."
   components:
   - type: Sprite
     sprite: Objects/Specific/Security/target.rsi
     state: target_c
 
 - type: entity
-  name: 猫人靶子
+  name: "felinid target"
   id: RMCTargetStrange
   parent: RMCTargetHuman
-  description: 一个射击靶。你不太确定这是什么，但它似乎格外结实。
+  description: "A shooting target. You aren't quite sure what this one is, but it seems to be extra robust."
   components:
   - type: Sprite
     sprite: Objects/Specific/Security/target.rsi

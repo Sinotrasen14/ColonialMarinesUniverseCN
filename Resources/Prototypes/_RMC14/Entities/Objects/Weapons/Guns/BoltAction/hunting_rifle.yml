@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseAttachableHolder, RMCBaseWeaponMagazineVisuals]
-  name: 巴西拉-阿姆斯特朗栓动狩猎步枪
+  name: "Basira-Armstrong bolt-action hunting rifle"
   id: RMCWeaponBoltActionRifle
-  description: 以其古怪的设计师命名，巴西拉-阿姆斯特朗是一支廉价但可靠的民用栓动步枪，常见于外层殖民地。尽管法律强制限制其弹匣容量，但其重量轻、精度传奇，因而深受猎人和竞技射手的欢迎。
+  description: "Named after its eccentric designers, the Basira-Armstrong is a cheap but reliable civilian bolt-action rifle frequently found in the outer colonies. Despite its legally-mandated limited magazine capacity, its light weight and legendary accuracy makes it popular among hunters and competitive shooters."
   suffix: Filled
   components:
   - type: Sprite
@@ -94,7 +94,7 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleHunting
-  name: "巴西拉-阿姆斯特朗弹匣（6.5毫米）"
+  name: "Basira-Armstrong magazine (6.5mm)"
   components:
   - type: Item
     size: Small
@@ -121,8 +121,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeBoltActionRifle
-  name: 弹药（6.5毫米）
-  description: "用于Basira-Armstrong猎枪的6.5毫米弹药。符合民用猎枪15发弹药限制。"
+  name: "cartridge (6.5mm)"
+  description: "A 6.5mm cartridge for the Basira-Armstrong hunting rifle. Compliant with the 15-cartridge limit on civilian hunting rifles."
   components:
   - type: Tag
     tags:

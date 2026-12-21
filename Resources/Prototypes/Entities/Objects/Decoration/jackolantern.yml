@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: CarvedPumpkin
-  name: 雕刻南瓜 | carved pumpkin
-  description: 一个传统的恐怖装饰。 | A traditional spooky decoration.
+  name: "carved pumpkin"
+  description: "A traditional spooky decoration."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/pumpkin.rsi
@@ -16,8 +16,8 @@
 - type: entity
   parent: CarvedPumpkin
   id: PumpkinLantern
-  name: 南瓜灯 | jack o' lantern
-  description: 一个雕刻过的南瓜，散发着诡异的光芒。 | A carved pumpkin, emitting an eerie glow.
+  name: "jack o' lantern"
+  description: "A carved pumpkin, emitting an eerie glow."
   components:
   - type: Sprite
     state: lantern

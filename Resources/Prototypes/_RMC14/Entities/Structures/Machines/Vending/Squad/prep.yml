@@ -2,8 +2,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechGuns
-  name: ColMarTech 自动化武器架
-  description: 一个连接着大型制式武器储备库的自动化武器架。
+  name: "ColMarTech automated weapons rack"
+  description: "An automated weapon rack hooked up to a big storage of standard-issue weapons."
   components:
   - type: AccessReader
     access:
@@ -142,8 +142,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechSurplus
-  name: ColMarTech 剩余军服自动售货机
-  description: 一个自动货架，连接着一个小型标准海军陆战队制服储存库。
+  name: "ColMarTech surplus uniform vendor"
+  description: "An automated rack hooked up to a small storage of standard marine uniforms."
   components:
   - type: AccessReader
     access:
@@ -382,8 +382,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechMunitions
-  name: ColMarTech自动弹药班售货机
-  description: 一个自动补给架，连接着一个存放多种弹药的小型储备库。任何海军陆战队步枪兵均可取用。
+  name: "ColMarTech automated munition squad vendor"
+  description: "An automated supply rack hooked up to a small storage of various ammunition types. Can be accessed by any Marine Rifleman."
   components:
   - type: AccessReader
     access:
@@ -453,8 +453,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechUtilities
-  name: ColMarTech 自动工具与用品小队售货机
-  description: 一个自动补给架，连接着一个存放各类用品和工具的小型仓库。任何陆战队步枪兵都可以使用。
+  name: "ColMarTech automated utilities squad vendor"
+  description: "An automated supply rack hooked up to a small storage of various utilities and tools. Can be accessed by any Marine Rifleman."
   components:
   - type: AccessReader
     access:
@@ -531,8 +531,8 @@
 - type: entity
   parent: ColMarTechBase
   id: CMVendorAttachments
-  name: ARMAT 战场系统小队配件供应商
-  description: 一个连接到小型武器配件储存处的自动补给架。任何海军陆战队步枪兵均可使用。
+  name: "ARMAT Battlefield Systems squad attachments vendor"
+  description: "An automated supply rack hooked up to a small storage of weapons attachments. Can be accessed by any Marine Rifleman."
   components:
   - type: AccessReader
     access:

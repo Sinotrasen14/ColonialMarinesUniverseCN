@@ -2,8 +2,8 @@
   abstract: true
   parent: [BaseStructureDynamic, BasePaperLabelableVisualized]
   id: BaseCrate
-  name: 板条箱 | crate
-  description: 一个用于装物品的大容器。 | A large container for items.
+  name: "crate"
+  description: "A large container for items."
   components:
   - type: Animateable
   - type: Transform

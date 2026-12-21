@@ -1,7 +1,7 @@
 - type: entity
   id: XenoTrapperTrap
-  name: 异形陷阱
-  description: 捕猎者布置的树脂陷阱。
+  name: "xeno trap"
+  description: "A resin trap laid by a Trapper."
   components:
   - type: FixedIdentity
     name: cmu-job-name-xeno-unknown
@@ -76,8 +76,8 @@
 - type: entity
   id: XenoTrapperEmpoweredTrap
   parent: XenoTrapperTrap
-  name: 异形强化陷阱
-  description: 由捕猎者布设的强化树脂陷阱。
+  name: "xeno empowered trap"
+  description: "A strengthened resin trap laid by a Trapper."
   components:
   - type: XenoDeployedTraps
     stunDuration: 3

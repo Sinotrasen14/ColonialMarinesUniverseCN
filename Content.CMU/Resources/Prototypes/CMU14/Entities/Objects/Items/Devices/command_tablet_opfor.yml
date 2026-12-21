@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCTabletCO
   id: AU14TabletOpfor
-  name: 假想敌指挥平板
-  description: 假想敌指挥的便携式指挥界面，与其阵营系统相连。
+  name: "opfor command tablet"
+  description: "A portable command interface for Opfor command, linked to their faction's systems."
   components:
   - type: AccessReader
     access: [[ "AU14AccessOpforCommand" ]]

@@ -19,8 +19,8 @@
 - type: entity
   parent: ActionMarineBase
   id: RMCActionToggleAmmo
-  name: 切换弹药类型
-  description: 切换这把枪发射的弹药类型。[color=red]你可以按下枪械专属动作键位来激活，默认是空格键！[/color]
+  name: "Toggle Ammo Type"
+  description: "Switch the ammo type fired by this gun. [color=red]You can activate this by pressing the unique gun action keybind, Spacebar by default![/color]"
   components:
   - type: Action
     useDelay: 0.25
@@ -59,8 +59,8 @@
 - type: entity
   parent: ActionMarineToggleable
   id: RMCActionToggleRecoil
-  name: 切换后坐力补偿
-  description: 使用此枪射击时消除所有后坐力。
+  name: "Toggle Recoil Compensation"
+  description: "Removes all recoil when firing this gun."
   components:
   - type: Action
     useDelay: 0.25
@@ -76,8 +76,8 @@
 - type: entity
   parent: ActionMarineToggleable
   id: RMCActionToggleAutoFire
-  name: 切换自动射击
-  description: 每隔几秒自动朝目标射击一次。
+  name: "Toggle Auto Fire"
+  description: "Makes the gun automatically shoot a single shot towards a target every couple seconds."
   components:
   - type: Action
     useDelay: 0.25
@@ -93,8 +93,8 @@
 - type: entity
   parent: ActionMarineToggleable
   id: RMCActionToggleFarSight
-  name: 切换远视
-  description: 让你能看得稍微远一些。
+  name: "Toggle Far Sight"
+  description: "Lets you see slightly farther away."
   components:
   - type: Action
     useDelay: 0.25
@@ -110,8 +110,8 @@
 - type: entity
   parent: ActionMarineToggleable
   id: RMCActionToggleMotionDetector
-  name: 切换运动探测器
-  description: 定期探测你附近的任何未知移动。
+  name: "Toggle Motion Detector"
+  description: "Periodically pings any unknown movement near you."
   components:
   - type: Action
     useDelay: 0.25

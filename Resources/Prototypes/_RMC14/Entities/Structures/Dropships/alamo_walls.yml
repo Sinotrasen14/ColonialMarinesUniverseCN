@@ -2,7 +2,7 @@
   abstract: true
   parent: CMBaseWallInvincible
   id: CMBaseAlamoWall
-  name: 费卢杰墙
+  name: "fallujah wall"
   components:
   - type: Corrodible
     isCorrodible: false
@@ -674,8 +674,8 @@
 - type: entity
   parent: CMBaseAlamoWall
   id: CMAlamoWall61
-  name: 左翼武器挂载点
-  description: 可使用动力装载机安装重型装备的位置。
+  name: "port wing weapon attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   suffix: 61
   components:
   - type: Sprite
@@ -737,8 +737,8 @@
 - type: entity
   parent: CMBaseAlamoWall
   id: CMAlamoWall65
-  name: 右翼武器挂载点
-  description: 可使用动力装载机安装重型装备的位置。
+  name: "starboard wing weapon attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   suffix: 65
   components:
   - type: Sprite
@@ -962,8 +962,8 @@
 - type: entity
   parent: CMBaseAlamoWall
   id: CMAlamoWall84
-  name: 左舷前部武器挂载点
-  description: 一个可使用动力装载机安装重型设备的位置。
+  name: "port fore weapon attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   suffix: 84
   components:
   - type: Sprite
@@ -993,8 +993,8 @@
 - type: entity
   parent: CMAlamoWall84
   id: CMAlamoWall84Flipped
-  name: 右舷前部武器挂载点
-  description: 可使用动力装载机安装重型设备的场所。
+  name: "starboard fore weapon attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   suffix: 84, Flipped
   components:
   - type: Sprite

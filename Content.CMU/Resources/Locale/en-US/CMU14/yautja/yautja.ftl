@@ -442,8 +442,7 @@ ent-CMUActionYautjaToggleVisor = Toggle Thermal Vision
     .desc = Toggle the bio-mask's thermal overlay, HUD, and hunting mark display.
 ent-CMUActionYautjaToggleMaskZoom = Toggle Mask Zoom
     .desc = Toggle your bio-mask's long-range zoom optics.
-ent-CMUActionYautjaToggleCloak = Toggle Cloak
-    .desc = Bend light around yourself with your hunting bracer.
+
 cmu-yautja-cloak-blocked-acid = You are covered in acid. The cloak cannot stabilize.
 cmu-yautja-cloak-blocked-fire = You are on fire. The cloak cannot stabilize.
 cmu-yautja-cloak-blocked-dot = Ongoing injuries prevent the cloak from stabilizing.

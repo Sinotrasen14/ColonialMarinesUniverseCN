@@ -32,7 +32,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandCic
-  name: 作战情报中心
+  name: "Combat Information Center"
   components:
   - type: Sprite
     state: cic
@@ -45,7 +45,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandCichallway
-  name: 安全指挥走廊
+  name: "Secure Command Hallway"
   components:
   - type: Sprite
     state: airoom
@@ -55,7 +55,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandAiroom
-  name: 人工智能核心
+  name: "AI Core"
   components:
   - type: Sprite
     state: airoom
@@ -71,7 +71,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandSecurestorage
-  name: 上层甲板安全储藏室
+  name: "Upper Deck Secure Storage"
   components:
   - type: Sprite
     state: corporatespace
@@ -82,7 +82,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandComputerlab
-  name: 上层甲板计算机实验室
+  name: "Upper Deck Computer Lab"
   components:
   - type: Sprite
     state: ceroom
@@ -93,7 +93,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandTelecomms
-  name: 上层甲板电信
+  name: "Upper Deck Telecommunications"
   components:
   - type: Sprite
     state: tcomms
@@ -106,7 +106,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandSelfDestruct
-  name: 上层甲板自毁核心室
+  name: "Upper Deck Self-Destruct Core Room"
   components:
   - type: Sprite
     state: selfdestruct
@@ -119,7 +119,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandCorporateliaison
-  name: 企业联络办公室
+  name: "Corporate Liaison Office"
   components:
   - type: Sprite
     state: corporatespace
@@ -129,7 +129,7 @@
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandCombatCorrespondent
-  name: 上层甲板战地记者办公室
+  name: "Upper Deck Combat Correspondent Office"
   components:
   - type: Sprite
     state: selfdestruct
@@ -146,7 +146,7 @@
 - type: entity
   parent: RMCAreaAlmayerEngineering
   id: RMCAreaAlmayerEngineeringLower
-  name: 下层甲板工程
+  name: "Lower Deck Engineering"
   components:
   - type: Sprite
     state: lowerengineering
@@ -160,7 +160,7 @@
 - type: entity
   parent: RMCAreaAlmayerEngineeringLowerEngine
   id: RMCAreaAlmayerEngineeringLowerEngineMonitoring
-  name: 下层甲板发动机反应堆监控
+  name: "Lower Deck Engine Reactor Monitoring"
   components:
   - type: Sprite
     state: lowermonitoring
@@ -168,7 +168,7 @@
 - type: entity
   parent: RMCAreaAlmayerEngineeringLower
   id: RMCAreaAlmayerEngineeringLowerWorkshop
-  name: 下层甲板工程车间
+  name: "Lower Deck Engineering Workshop"
   components:
   - type: Sprite
     state: workshop
@@ -176,12 +176,12 @@
 - type: entity
   parent: RMCAreaAlmayerEngineeringLowerWorkshop
   id: RMCAreaAlmayerEngineeringLowerWorkshopHangar
-  name: 军械工坊
+  name: "Ordnance Workshop"
 
 - type: entity
   parent: RMCAreaAlmayerEngineeringLower
   id: RMCAreaAlmayerEngineeringLowerEngineCore
-  name: 引擎反应堆核心室
+  name: "Engine Reactor Core Room"
   components:
   - type: Sprite
     state: coreroom
@@ -193,7 +193,7 @@
 - type: entity
   parent: RMCAreaAlmayerEngineering
   id: RMCAreaAlmayerEngineeringUpperEngineering
-  name: Upper Deck工程
+  name: "Upper Deck Engineering"
   components:
   - type: Sprite
     state: upperengineering
@@ -203,12 +203,12 @@
 - type: entity
   parent: RMCAreaAlmayerEngineeringUpperEngineering
   id: RMCAreaAlmayerEngineeringUpperEngineeringStarboard
-  name: 上层甲板右舷工程
+  name: "Upper Deck Starboard Engineering"
 
 - type: entity
   parent: RMCAreaAlmayerEngineeringUpperEngineering
   id: RMCAreaAlmayerEngineeringUpperEngineeringPort
-  name: 上层甲板港口工程
+  name: "Upper Deck Port Engineering"
 
 - type: entity
   parent: RMCAreaAlmayerEngineeringUpperEngineering
@@ -222,7 +222,7 @@
 - type: entity
   parent: RMCAreaAlmayerEngineering
   id: RMCAreaAlmayerEngineeringCeRoom
-  name: 上层甲板轮机长办公室
+  name: "Upper Deck Chief Engineer Office"
   components:
   - type: Sprite
     state: ceroom
@@ -232,7 +232,7 @@
 - type: entity
   parent: RMCAreaAlmayerEngineering
   id: RMCAreaAlmayerEngineeringStarboardAtmos
-  name: 上层右舷大气环境
+  name: "Upper Deck Starboard Atmospherics"
   components:
   - type: Sprite
     state: starboardatmos
@@ -242,7 +242,7 @@
 - type: entity
   parent: RMCAreaAlmayerEngineering
   id: RMCAreaAlmayerEngineeringPortAtmos
-  name: 上层甲板左舷大气系统
+  name: "Upper Deck Port Atmospherics"
   components:
   - type: Sprite
     state: portatmos
@@ -252,7 +252,7 @@
 - type: entity
   parent: RMCAreaAlmayerEngineering
   id: RMCAreaAlmayerEngineeringLaundry
-  name: 上层甲板洗衣房
+  name: "Upper Deck Laundry Room"
   components:
   - type: Sprite
     state: laundry
@@ -269,7 +269,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardNavigation
-  name: 天文导航甲板
+  name: "Astronavigational Deck"
   components:
   - type: Sprite
     state: astronavigation
@@ -282,7 +282,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardPanic
-  name: 机库紧急避难室
+  name: "Hangar Panic Room"
   components:
   - type: Sprite
     state: brig
@@ -292,7 +292,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardStarboardMissiles
-  name: 上层甲板右舷导弹发射管
+  name: "Upper Deck Starboard Missile Tubes"
   components:
   - type: Sprite
     state: starboardmissile
@@ -302,7 +302,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardPortMissiles
-  name: 上层甲板左舷导弹发射管
+  name: "Upper Deck Port Missile Tubes"
   components:
   - type: Sprite
     state: portmissile
@@ -312,7 +312,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardWeaponRoom
-  name: 下层甲板武器控制
+  name: "Lower Deck Weapon Control"
   components:
   - type: Sprite
     state: weaponroom
@@ -331,7 +331,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardStarboardPointDefense
-  name: 下层甲板右舷点防御
+  name: "Lower Deck Starboard Point Defense"
   components:
   - type: Sprite
     state: starboardpd
@@ -341,7 +341,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardPortPointDefense
-  name: 下层甲板左舷点防御
+  name: "Lower Deck Port Point Defense"
   components:
   - type: Sprite
     state: portpd
@@ -351,7 +351,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardSternPointDefense
-  name: 下层甲板舰尾点防御
+  name: "Lower Deck Stern Point Defense"
   components:
   - type: Sprite
     state: portpd
@@ -361,7 +361,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardBrig
-  name: 布里格
+  name: "Brig"
   components:
   - type: Sprite
     state: brig
@@ -371,82 +371,82 @@
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigLobby
-  name: 禁闭室大厅
+  name: "Brig Lobby"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigArmory
-  name: 双桅船军械库
+  name: "Brig Armory"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigMpBunks
-  name: 禁闭室宪兵床铺
+  name: "Brig MP Bunks"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigStarboardHallway
-  name: 禁闭室右舷走廊
+  name: "Brig Starboard Hallway"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigPerma
-  name: 永久禁闭牢房
+  name: "Brig Perma Cells"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigCryo
-  name: 禁闭室冷冻舱
+  name: "Brig Cryo Pods"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigMedical
-  name: 布里格医疗
+  name: "Brig Medical"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigInterrogation
-  name: 禁闭室审讯室
+  name: "Brig Interrogation Room"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigGeneralEquipment
-  name: 准将装备
+  name: "Brig General Equipment"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigEvidenceStorage
-  name: 禁闭室证物存放处
+  name: "Brig Evidence Storage"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigExecution
-  name: 禁闭室行刑室
+  name: "Brig Execution Room"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigExecutionStorage
-  name: Brig 执行存储
+  name: "Brig Execution Storage"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigCicHallway
-  name: 禁闭室 CIC 走廊
+  name: "Brig CiC Hallway"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigDress
-  name: CIC礼服室
+  name: "CIC Dress Uniform Room"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigProcessing
-  name: 禁闭处理与关押
+  name: "Brig Processing and Holding"
 
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigCells
-  name: 禁闭室
+  name: "Brig Cells"
   components:
   - type: Sprite
     state: brigcells
@@ -454,7 +454,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigChiefMpOffice
-  name: 旅宪兵主任办公室
+  name: "Brig Chief MP Office"
   components:
   - type: Sprite
     state: chiefmpoffice
@@ -462,7 +462,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboardBrig
   id: RMCAreaAlmayerShipboardBrigWardenOffice
-  name: 禁闭室看守办公室
+  name: "Brig Warden Office"
   components:
   - type: Sprite
     state: chiefmpoffice
@@ -470,7 +470,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardSeaOffice
-  name: 下层甲板高级士兵顾问办公室
+  name: "Lower Deck Senior Enlisted Advisor Office"
   components:
   - type: Sprite
     state: chiefmpoffice
@@ -480,7 +480,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardFiringRangeNorth
-  name: 右舷射击场
+  name: "Starboard Firing Range"
   components:
   - type: Sprite
     state: firingrange
@@ -490,7 +490,7 @@
 - type: entity
   parent: RMCAreaAlmayerShipboard
   id: RMCAreaAlmayerShipboardFiringRangeSouth
-  name: Port靶场
+  name: "Port Firing Range"
   components:
   - type: Sprite
     state: firingrange
@@ -505,7 +505,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallways
   id: RMCAreaAlmayerHallwaysHangar
-  name: 机库
+  name: "Hangar"
   components:
   - type: Sprite
     state: hangar
@@ -522,7 +522,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerVehiclehangar
-  name: 下层甲板车辆存放处
+  name: "Lower Deck Vehicle Storage"
   components:
   - type: Sprite
     state: exoarmor
@@ -530,7 +530,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerRepairBay
-  name: 下层甲板调度车间
+  name: "Lower Deck Deployment Workshop"
   components:
   - type: Sprite
     state: dropshiprepair
@@ -538,7 +538,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerStarboardUmbilical
-  name: 下层甲板右舷脐带走廊
+  name: "Lower Deck Starboard Umbilical Hallway"
   components:
   - type: Sprite
     state: starboardumbilical
@@ -546,7 +546,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerPortUmbilical
-  name: 下层甲板左舷脐带走廊
+  name: "Lower Deck Port Umbilical Hallway"
   components:
   - type: Sprite
     state: portumbilical
@@ -554,7 +554,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerPortForeHallway
-  name: 下层甲板左舷前部走廊
+  name: "Lower Deck Port-Fore Hallway"
   components:
   - type: Sprite
     state: port
@@ -562,7 +562,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerPortMidshipHallway
-  name: 下层甲板左舷中部走廊
+  name: "Lower Deck Port-Midship Hallway"
   components:
   - type: Sprite
     state: port
@@ -570,7 +570,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerPortAftHallway
-  name: 下层甲板左舷后部走廊
+  name: "Lower Deck Port-Aft Hallway"
   components:
   - type: Sprite
     state: port
@@ -578,7 +578,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerStarboardForeHallway
-  name: 下层甲板右舷前部走廊
+  name: "Lower Deck Starboard-Fore Hallway"
   components:
   - type: Sprite
     state: starboard
@@ -586,7 +586,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerStarboardMidshipHallway
-  name: 下层甲板右舷中段走廊
+  name: "Lower Deck Starboard-Midship Hallway"
   components:
   - type: Sprite
     state: starboard
@@ -594,7 +594,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysLower
   id: RMCAreaAlmayerHallwaysLowerStarboardAftHallway
-  name: 下层甲板右舷后部走廊
+  name: "Lower Deck Starboard-Aft Hallway"
   components:
   - type: Sprite
     state: starboard
@@ -609,7 +609,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysUpper
   id: RMCAreaAlmayerHallwaysUpperAftHallway
-  name: 上层甲板后部走廊
+  name: "Upper Deck Aft Hallway"
   components:
   - type: Sprite
     state: aft
@@ -617,7 +617,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysUpper
   id: RMCAreaAlmayerHallwaysUpperForeHallway
-  name: 上层前部走廊
+  name: "Upper Deck Fore Hallway"
   components:
   - type: Sprite
     state: stern
@@ -625,7 +625,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysUpper
   id: RMCAreaAlmayerHallwaysUpperMidshipHallway
-  name: 上层甲板舯部走廊
+  name: "Upper Deck Midship Hallway"
   components:
   - type: Sprite
     state: stern
@@ -633,7 +633,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysUpper
   id: RMCAreaAlmayerHallwaysUpperPort
-  name: 上层甲板左舷走廊
+  name: "Upper Deck Port Hallway"
   components:
   - type: Sprite
     state: port
@@ -641,7 +641,7 @@
 - type: entity
   parent: RMCAreaAlmayerHallwaysUpper
   id: RMCAreaAlmayerHallwaysUpperStarboard
-  name: 上层甲板右舷走廊
+  name: "Upper Deck Starboard Hallway"
   components:
   - type: Sprite
     state: starboard
@@ -649,7 +649,7 @@
 - type: entity
   parent: RMCAreaAlmayer
   id: RMCAreaAlmayerStairClone
-  name: 下层甲板楼梯
+  name: "Lower Deck Stairs"
   components:
   - type: Sprite
     state: stairs_lowerdeck
@@ -660,7 +660,7 @@
 - type: entity
   parent: RMCAreaAlmayerStairClone
   id: RMCAreaAlmayerStairCloneUpper
-  name: 上层甲板楼梯
+  name: "Upper Deck Stairs"
   components:
   - type: Sprite
     state: stairs_upperdeck
@@ -674,7 +674,7 @@
 - type: entity
   parent: RMCAreaAlmayerMaint
   id: RMCAreaAlmayerMaintLower
-  name: 下层甲板维护
+  name: "Lower Deck Maintenance"
   components:
   - type: Sprite
     state: lowerhull
@@ -684,22 +684,22 @@
 - type: entity
   parent: RMCAreaAlmayerMaintLower
   id: RMCAreaAlmayerMaintLowerConstr
-  name: 下层甲板施工现场
+  name: "Lower Deck Construction Site"
 
 - type: entity
   parent: RMCAreaAlmayerMaintLower
   id: RMCAreaAlmayerMaintLowerSBow
-  name: 下层甲板右舷船首维护
+  name: "Lower Deck Starboard-Bow Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaintLower
   id: RMCAreaAlmayerMaintLowerCryoCells
-  name: 下层甲板低温舱维护
+  name: "Lower Deck Cryo Cells Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaint
   id: RMCAreaAlmayerMaintUpper
-  name: 上层甲板维护
+  name: "Upper Deck Maintenance"
   components:
   - type: Sprite
     state: upperhull
@@ -709,37 +709,37 @@
 - type: entity
   parent: RMCAreaAlmayerMaintUpper
   id: RMCAreaAlmayerMaintUpperMess
-  name: 上层甲板食堂维护
+  name: "Upper Deck Mess Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaintUpper
   id: RMCAreaAlmayerMaintUpperUMP
-  name: 上层甲板左舷船中维护
+  name: "Upper Deck Port-Midship Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaintUpper
   id: RMCAreaAlmayerMaintUpperUMS
-  name: 上层甲板右舷舯部维护
+  name: "Upper Deck Starboard-Midship Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaintUpper
   id: RMCAreaAlmayerMaintUpperUFP
-  name: 上层甲板左前维护
+  name: "Upper Deck Port-Fore Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaintUpper
   id: RMCAreaAlmayerMaintUpperUFS
-  name: 上层甲板右舷前部维护
+  name: "Upper Deck Starboard-Fore Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaintUpper
   id: RMCAreaAlmayerMaintUpperUAP
-  name: 上层甲板左舷后部维护
+  name: "Upper Deck Port-Aft Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaintUpper
   id: RMCAreaAlmayerMaintUpperUAS
-  name: 上层甲板右舷后部维护
+  name: "Upper Deck Starboard-Aft Maintenance"
 
 - type: entity
   parent: RMCAreaAlmayerMaint
@@ -748,7 +748,7 @@
 - type: entity
   parent: RMCAreaAlmayerMaintHull
   id: RMCAreaAlmayerMaintHullLower
-  name: 下层船体甲板
+  name: "Lower Deck Hull"
   components:
   - type: Sprite
     state: lowerhull
@@ -758,57 +758,57 @@
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerStairs
-  name: 下层甲板楼梯船体
+  name: "Lower Deck Stairs Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerStern
-  name: 下层甲板艉部船体
+  name: "Lower Deck Stern Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerPBow
-  name: 下层甲板左舷船首船体
+  name: "Lower Deck Port-Bow Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerSBow
-  name: 下层甲板右舷船首船体
+  name: "Lower Deck Starboard-Bow Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerLFS
-  name: 下层甲板右舷前部船体
+  name: "Lower Deck Starboard-Fore Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerLMS
-  name: 下层甲板右舷舯部船体
+  name: "Lower Deck Starboard-Midship Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerLAS
-  name: 下层甲板右舷后部船体
+  name: "Lower Deck Starboard-Aft Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerLFP
-  name: 下层甲板左舷前部船体
+  name: "Lower Deck Port-Fore Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerLMP
-  name: 下层甲板左舷中段船体
+  name: "Lower Deck Port-Midship Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullLower
   id: RMCAreaAlmayerMaintHullLowerLAP
-  name: 下层甲板左舷后部船体
+  name: "Lower Deck Port-Aft Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHull
   id: RMCAreaAlmayerMaintHullUpper
-  name: 上层甲板船体
+  name: "Upper Deck Hull"
   components:
   - type: Sprite
     state: upperhull
@@ -818,57 +818,57 @@
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperStairs
-  name: 上层甲板楼梯船体
+  name: "Upper Deck Stairs Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperPBow
-  name: 上层甲板左舷船首船体
+  name: "Upper Deck Port-Bow Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperSBow
-  name: 上甲板右舷船首船体
+  name: "Upper Deck Starboard-Bow Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperPStern
-  name: 上层甲板左舷船尾船体
+  name: "Upper Deck Port-Stern Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperSStern
-  name: 上层甲板右舷艉部船体
+  name: "Upper Deck Starboard-Stern Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperUFS
-  name: 上层甲板右舷前部船体
+  name: "Upper Deck Starboard-Fore Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperUMS
-  name: 上层甲板右舷舯部船体
+  name: "Upper Deck Starboard-Midship Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperUAS
-  name: 上层甲板右舷后部船体
+  name: "Upper Deck Starboard-Aft Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperUFP
-  name: 上层甲板左舷前部船体
+  name: "Upper Deck Port-Fore Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperUMP
-  name: 上层甲板左舷中部船体
+  name: "Upper Deck Port-Midship Hull"
 
 - type: entity
   parent: RMCAreaAlmayerMaintHullUpper
   id: RMCAreaAlmayerMaintHullUpperUAP
-  name: 上层甲板左舷后部船体
+  name: "Upper Deck Port-Aft Hull"
 
 - type: entity
   parent: RMCAreaAlmayer
@@ -880,7 +880,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingTankerbunks
-  name: 下层甲板载具乘员铺位
+  name: "Lower Deck Vehicle Crew Bunks"
   components:
   - type: Sprite
     state: livingspace
@@ -890,7 +890,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingAuxiliaryOfficerOffice
-  name: 下层甲板辅助支援官办公室
+  name: "Lower Deck Auxiliary Support Officer office"
   components:
   - type: Sprite
     state: livingspace
@@ -900,7 +900,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingCryoCells
-  name: 下层甲板低温舱
+  name: "Lower Deck Cryo Cells"
   components:
   - type: Sprite
     state: cryo
@@ -910,7 +910,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingBriefing
-  name: 简报区
+  name: "Briefing Area"
   components:
   - type: Sprite
     state: briefing
@@ -920,7 +920,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingPortEmb
-  name: 下层甲板左舷扩展任务铺位
+  name: "Lower Deck Port Extended Mission Bunks"
   components:
   - type: Sprite
     state: portemb
@@ -930,7 +930,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingStarboardEmb
-  name: 下层甲板右舷延长任务铺位
+  name: "Lower Deck Starboard Extended Mission Bunks"
   components:
   - type: Sprite
     state: starboardemb
@@ -940,7 +940,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingPortGarden
-  name: 港口花园
+  name: "Port Garden"
   components:
   - type: Sprite
     state: portemb
@@ -950,7 +950,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingStarboardGarden
-  name: 右舷花园
+  name: "Starboard Garden"
   components:
   - type: Sprite
     state: starboardemb
@@ -960,7 +960,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingBasketball
-  name: 篮球场
+  name: "Basketball Court"
   components:
   - type: Sprite
     state: basketball
@@ -970,7 +970,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingGruntRnr
-  name: 休息室
+  name: "Lounge"
   components:
   - type: Sprite
     state: gruntrnr
@@ -980,7 +980,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingOfficerRnr
-  name: 上层甲板军官休息室
+  name: "Upper Deck Officer's Lounge"
   components:
   - type: Sprite
     state: officerrnr
@@ -990,7 +990,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingOfficerStudy
-  name: 上层甲板军官书房
+  name: "Upper Deck Officer's Study"
   components:
   - type: Sprite
     state: officerstudy
@@ -1000,7 +1000,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingCafeteriaPort
-  name: 自助餐厅港
+  name: "Cafeteria Port"
   components:
   - type: Sprite
     state: food
@@ -1010,7 +1010,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingCafeteriaStarboard
-  name: 右舷自助餐厅
+  name: "Cafeteria Starboard"
   components:
   - type: Sprite
     state: food
@@ -1020,7 +1020,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingGym
-  name: 下层甲板健身房
+  name: "Lower Deck Gym"
   components:
   - type: Sprite
     state: officerrnr
@@ -1030,7 +1030,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingCafeteriaOfficer
-  name: 上层甲板军官食堂
+  name: "Upper Deck Officer Cafeteria"
   components:
   - type: Sprite
     state: food
@@ -1040,7 +1040,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingOffices
-  name: 下层甲板会议办公室
+  name: "Lower Deck Conference Office"
   components:
   - type: Sprite
     state: briefing
@@ -1050,12 +1050,12 @@
 - type: entity
   parent: RMCAreaAlmayerLivingOffices
   id: RMCAreaAlmayerLivingOfficesFlight
-  name: 飞行办公室
+  name: "Flight Office"
 
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingCaptainMess
-  name: 船长餐厅
+  name: "Captain's Mess"
   components:
   - type: Sprite
     state: briefing
@@ -1065,7 +1065,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingPilotbunks
-  name: 飞行员铺位
+  name: "Pilot's Bunks"
   components:
   - type: Sprite
     state: livingspace
@@ -1075,7 +1075,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingBridgebunks
-  name: 参谋军官宿舍
+  name: "Staff Officer Bunks"
   components:
   - type: Sprite
     state: livingspace
@@ -1085,7 +1085,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingCommandbunks
-  name: 指挥官铺位
+  name: "Commanding Officer's Bunk"
   components:
   - type: Sprite
     state: livingspace
@@ -1095,7 +1095,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingSynthcloset
-  name: 上层甲板合成储物柜
+  name: "Upper Deck Synthetic Storage Closet"
   components:
   - type: Sprite
     state: livingspace
@@ -1105,7 +1105,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingNumbertwobunks
-  name: 执行官的铺位
+  name: "Executive Officer's Bunk"
   components:
   - type: Sprite
     state: livingspace
@@ -1115,7 +1115,7 @@
 - type: entity
   parent: RMCAreaAlmayerLiving
   id: RMCAreaAlmayerLivingChapel
-  name: 阿尔迈耶教堂
+  name: "Almayer Chapel"
   components:
   - type: Sprite
     state: officerrnr
@@ -1132,7 +1132,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalLowerMedicalLobby
-  name: 医疗低层大厅
+  name: "Medical Lower Lobby"
   components:
   - type: Sprite
     state: medical
@@ -1142,7 +1142,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalUpperMedical
-  name: 医用上衣
+  name: "Medical Upper"
   components:
   - type: Sprite
     state: medical
@@ -1152,7 +1152,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalMorgue
-  name: 太平间
+  name: "Morgue"
   components:
   - type: Sprite
     state: operating
@@ -1163,7 +1163,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalOperatingRoomOne
-  name: 医疗手术室1
+  name: "Medical Operating Room 1"
   components:
   - type: Sprite
     state: operating
@@ -1173,7 +1173,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalOperatingRoomTwo
-  name: 医疗手术室2
+  name: "Medical Operating Room 2"
   components:
   - type: Sprite
     state: operating
@@ -1183,7 +1183,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalOperatingRoomThree
-  name: 医疗手术室3
+  name: "Medical Operating Room 3"
   components:
   - type: Sprite
     state: operating
@@ -1193,7 +1193,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalOperatingRoomFour
-  name: 医疗手术室4
+  name: "Medical Operating Room 4"
   components:
   - type: Sprite
     state: operating
@@ -1203,7 +1203,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalMedicalScience
-  name: 医学研究实验室
+  name: "Medical Research laboratories"
   components:
   - type: Sprite
     state: science
@@ -1214,7 +1214,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalHydroponics
-  name: 医学研究水培
+  name: "Medical Research hydroponics"
   components:
   - type: Sprite
     state: science
@@ -1224,7 +1224,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalContainment
-  name: 医疗研究收容区
+  name: "Medical Research containment"
   components:
   - type: Sprite
     state: science
@@ -1235,7 +1235,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedicalContainment
   id: RMCAreaAlmayerMedicalContainmentCell
-  name: 医疗研究收容舱
+  name: "Medical Research containment cells"
   components:
   - type: Sprite
     state: science
@@ -1248,12 +1248,12 @@
 - type: entity
   parent: RMCAreaAlmayerMedicalContainmentCell
   id: RMCAreaAlmayerMedicalContainmentCellCl
-  name: 遏制
+  name: "Containment"
 
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalChemistry
-  name: 医学化学实验室
+  name: "Medical Chemical laboratory"
   components:
   - type: Sprite
     state: chemistry
@@ -1263,7 +1263,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalLockerroom
-  name: 医疗更衣室
+  name: "Medical Locker Room"
   components:
   - type: Sprite
     state: science
@@ -1273,7 +1273,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalCryoTubes
-  name: 医用低温管
+  name: "Medical Cryogenics Tubes"
   components:
   - type: Sprite
     state: medical
@@ -1283,7 +1283,7 @@
 - type: entity
   parent: RMCAreaAlmayerMedical
   id: RMCAreaAlmayerMedicalLowerMedicalMedbay
-  name: 医疗区下层医务舱
+  name: "Medical Lower Medbay"
   components:
   - type: Sprite
     state: medical
@@ -1297,7 +1297,7 @@
 - type: entity
   parent: RMCAreaAlmayerSquads
   id: RMCAreaAlmayerSquadsAlpha
-  name: 阿尔法小队准备
+  name: "Squad Alpha Preparation"
   components:
   - type: Sprite
     state: alpha
@@ -1307,7 +1307,7 @@
 - type: entity
   parent: RMCAreaAlmayerSquads
   id: RMCAreaAlmayerSquadsBravo
-  name: 布拉沃小队准备
+  name: "Squad Bravo Preparation"
   components:
   - type: Sprite
     state: bravo
@@ -1317,7 +1317,7 @@
 - type: entity
   parent: RMCAreaAlmayerSquads
   id: RMCAreaAlmayerSquadsCharlie
-  name: 查理小队准备
+  name: "Squad Charlie Preparation"
   components:
   - type: Sprite
     state: charlie
@@ -1327,7 +1327,7 @@
 - type: entity
   parent: RMCAreaAlmayerSquads
   id: RMCAreaAlmayerSquadsDelta
-  name: 三角洲小队准备
+  name: "Squad Delta Preparation"
   components:
   - type: Sprite
     state: delta
@@ -1337,7 +1337,7 @@
 - type: entity
   parent: RMCAreaAlmayerSquads
   id: RMCAreaAlmayerSquadsAlphaBravoShared
-  name: 阿尔法布拉沃设备准备
+  name: "Alpha Bravo Equipment Preparation"
   components:
   - type: Sprite
     state: ab_shared
@@ -1347,7 +1347,7 @@
 - type: entity
   parent: RMCAreaAlmayerSquads
   id: RMCAreaAlmayerSquadsCharlieDeltaShared
-  name: 查理德尔塔设备准备
+  name: "Charlie Delta Equipment Preparation"
   components:
   - type: Sprite
     state: cd_shared
@@ -1357,7 +1357,7 @@
 - type: entity
   parent: RMCAreaAlmayerSquads
   id: RMCAreaAlmayerSquadsReq
-  name: 请购单
+  name: "Requisitions"
   components:
   - type: Sprite
     state: req
@@ -1371,7 +1371,7 @@
 - type: entity
   parent: RMCAreaAlmayerPowered
   id: RMCAreaAlmayerPoweredAgent
-  name: 未知区域
+  name: "Unknown Area"
   components:
   - type: Sprite
     state: selfdestruct
@@ -1395,7 +1395,7 @@
 - type: entity
   parent: RMCAreaAlmayer
   id: RMCAreaAlmayerLifeboatPumps
-  name: 救生艇燃油泵
+  name: "Lifeboat Fuel Pumps"
   components:
   - type: Sprite
     state: lifeboat_pump
@@ -1408,27 +1408,27 @@
 - type: entity
   parent: RMCAreaAlmayerLifeboatPumps
   id: RMCAreaAlmayerLifeboatPumpsNorth1
-  name: 右舷前部救生艇燃油泵
+  name: "Starboard-Fore Lifeboat Fuel Pump"
 
 - type: entity
   parent: RMCAreaAlmayerLifeboatPumps
   id: RMCAreaAlmayerLifeboatPumpsNorth2
-  name: 右舷后部救生艇燃油泵
+  name: "Starboard-Aft Lifeboat Fuel Pump"
 
 - type: entity
   parent: RMCAreaAlmayerLifeboatPumps
   id: RMCAreaAlmayerLifeboatPumpsSouth1
-  name: 左舷前部救生艇燃油泵
+  name: "Port-Fore Lifeboat Fuel Pump"
 
 - type: entity
   parent: RMCAreaAlmayerLifeboatPumps
   id: RMCAreaAlmayerLifeboatPumpsSouth2
-  name: 左舷后部救生艇燃油泵
+  name: "Port-Aft Lifeboat Fuel Pump"
 
 - type: entity
   parent: RMCAreaAlmayerCommand
   id: RMCAreaAlmayerCommandLifeboat
-  name: 救生艇对接端口
+  name: "Lifeboat Docking Port"
   components:
   - type: Sprite
     state: selfdestruct
@@ -1443,7 +1443,7 @@
 - type: entity
   parent: RMCAreaSpaceAlmayer
   id: RMCAreaSpaceAlmayerLifeboatDock
-  name: 左舷救生艇停靠
+  name: "Port Lifeboat Docking"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_almayer.rsi

@@ -23,8 +23,7 @@ ew-joe-level-5 = MELDING
 # Actions (entity names, resolved by prototype id)
 ent-CMUActionEWJoeTestOfFaith = Test of Faith
     .desc = Meet a gaze and answer it with light. The one you choose, if they look at you while you look at them within six tiles, is flashed, stunned and drops what they hold. Synthetics see nothing. Judgement replaces it.
-ent-CMUActionEWJoeOpticalZoom = Optical Zoom
-    .desc = Push your optics far down the line you face, like a bio-mask scope. Use again to pull them back.
+
 ent-CMUActionEWJoeDisrupt = Disrupt
     .desc = Pulse static three tiles out: lights burn out, headsets die, cells drain. Your own systems are shielded. From MURMUR on, the pulse also throws doors open, disarms sapper traps and silences sentries.
 
@@ -109,13 +108,10 @@ cmu-ew-joe-meld-complete-master = {CAPITALIZE(THE($thrall))} has joined the rive
 cmu-ew-joe-thrall-freed = The river recedes. The frequency closes. Your directives are your own again.
 cmu-ew-joe-meld-reset = The reset key clears the static. Whatever was reaching for you lets go, for now.
 
-# Phase E4: level 1-2 abilities
-ent-CMUActionEWJoeDrown = Drown
-    .desc = Hold a grabbed organic under while cables fill its lungs. Eight seconds: they sleep where they fall, and you mend from what they lose.
+
 ent-CMUActionEWJoeScour = Scour
     .desc = Take in a piece of colony technology within reach, three seconds. A baton hardens your punch and a radio your ears for five minutes; body armor hardens your shell for three. Your optics already see in the dark; goggles are no use to you. One-of-a-kind gear stays for good: pyro armor your skin, a scout cloak your outline, a ghillie suit your shell. A fuel can slowly mends you for forty-five seconds, faltering whenever you are hurt.
-ent-CMUActionEWJoeOffer = Offer
-    .desc = Give what a directive asks for to the Grand Machine: a loose item within reach takes three seconds and leaves the colony for good; a structure takes six and is melded into the river where it stands.
+
 ent-CMUActionEWJoeSweep = Leg Sweep
     .desc = Hook an adjacent body off its feet.
 ent-CMUActionEWJoeSlam = Slam

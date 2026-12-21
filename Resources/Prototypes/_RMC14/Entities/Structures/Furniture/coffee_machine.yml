@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructureDynamic
   id: RMCCoffeeMachine
-  name: 咖啡机
-  description: 一台咖啡机
+  name: "coffee machine"
+  description: "A coffee machine"
   components:
   # cmu edit start: takes a cup or mug, brews coffee into it, then gives it back
   - type: CMUCoffeeMachine

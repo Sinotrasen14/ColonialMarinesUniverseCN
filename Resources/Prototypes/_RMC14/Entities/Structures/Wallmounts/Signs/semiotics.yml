@@ -14,8 +14,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticAirlock
-  name: 气闸符号
-  description: "表示附近存在气闸的符号标准。"
+  name: "airlock semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an airlock."
   components:
   - type: Sprite
     state: airlock
@@ -23,8 +23,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticAmmunition
-  name: 弹药储存标识
-  description: "表示附近存在弹药储存的符号标准。"
+  name: "ammunition storage semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an ammunition storage."
   components:
   - type: Sprite
     state: ammo
@@ -32,8 +32,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticAnalysis_lab
-  name: 分析实验室符号
-  description: "表示附近存在分析实验室的符号标准。"
+  name: "analysis laboratory semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an analysis laboratory."
   components:
   - type: Sprite
     state: analysislab
@@ -41,8 +41,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticAutodoc
-  name: 自动医疗标志
-  description: "表示附近存在自动医疗器的符号标准。"
+  name: "autodoc semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an autodoc."
   components:
   - type: Sprite
     state: autodoc
@@ -50,8 +50,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticAutoopenclose
-  name: 自动开闭器符号标识
-  description: "用于表示附近存在自动关闭阀的符号标准。"
+  name: "automatic opener/closer semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an automatic shutoff valve."
   components:
   - type: Sprite
     state: autoopenclose
@@ -59,8 +59,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticBathmens
-  name: 男卫生间标志
-  description: "表示附近有男卫生间的符号标志。"
+  name: "men's bathroom semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a men's bathroom."
   components:
   - type: Sprite
     state: bathmens
@@ -68,8 +68,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticBathunisex
-  name: 无性别卫生间标志
-  description: "表示附近设有无性别卫生间的符号学标准。"
+  name: "unisex bathroom semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a unisex bathroom."
   components:
   - type: Sprite
     state: bathunisex
@@ -77,8 +77,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticBathwomens
-  name: 女卫生间标志
-  description: "表示附近有女卫生间的符号标准。"
+  name: "women's bathroom semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a women's bathroom."
   components:
   - type: Sprite
     state: bathwomens
@@ -86,8 +86,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticBiohazard
-  name: 生物危害标志
-  description: "表示附近存在生物危害的符号标准。"
+  name: "biohazard semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a biohazard."
   components:
   - type: Sprite
     state: biohazard
@@ -95,8 +95,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticBiolab
-  name: 生物实验室标识
-  description: "表示附近存在生物实验室的符号标准。"
+  name: "biological laboratory semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a biological laboratory."
   components:
   - type: Sprite
     state: biolab
@@ -104,8 +104,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticBridge
-  name: 舰桥标识
-  description: "表示附近存在星舰舰桥的符号标准。"
+  name: "bridge semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a starship's bridge."
   components:
   - type: Sprite
     state: bridge
@@ -113,8 +113,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticBulkhead_door
-  name: 舱壁门符号
-  description: "表示附近存在舱壁门的符号标准。"
+  name: "bulkhead door semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a bulkhead door."
   components:
   - type: Sprite
     state: bulkheaddoor
@@ -122,8 +122,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticChem_lab
-  name: 化学实验室标志
-  description: "表示附近有化学实验室的符号标准。"
+  name: "chemical laboratory semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a chemical laboratory."
   components:
   - type: Sprite
     state: chemlab
@@ -131,8 +131,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticCoffee
-  name: 咖啡符号
-  description: "表示附近有咖啡的符号学标准：任何星舰船员的命脉。"
+  name: "coffee semiotic"
+  description: "Semiotic Standard denoting the nearby presence of coffee: the lifeblood of any starship crew."
   components:
   - type: Sprite
     state: coffee
@@ -140,8 +140,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticCommline_connection
-  name: 通信线路连接点符号
-  description: "表示附近存在通信线路连接点的符号标准。"
+  name: "point of connection for a communication line semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a comm line connection."
   components:
   - type: Sprite
     state: commlineconnection
@@ -149,8 +149,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticConference_room
-  name: 会议室符号
-  description: "表示附近存在会议室的符号标准。"
+  name: "conference room semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a conference room."
   components:
   - type: Sprite
     state: confroom
@@ -158,8 +158,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticCryo
-  name: 低温库符号标志
-  description: "表示附近存在低温库的符号标准。"
+  name: "cryogenic vault semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a cryogenics vault."
   components:
   - type: Sprite
     state: cryo
@@ -167,8 +167,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticDebark_lounge
-  name: 下船休息室符号
-  description: "表示附近有下船休息室的符号标准。"
+  name: "debarkation lounge semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a debarkation lounge."
   components:
   - type: Sprite
     state: debarkationlounge
@@ -176,8 +176,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticDistribution_pipes
-  name: 分配管道符号
-  description: "表示附近存在分配管道的符号标准。"
+  name: "distribution pipes semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a distribution pipeline."
   components:
   - type: Sprite
     state: distpipe
@@ -185,8 +185,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticEast
-  name: 东方符号标志
-  description: "表示东侧附近有某物存在的符号标准。"
+  name: "East semiotic"
+  description: "Semiotic Standard denoting the nearby presence of something to the East."
   components:
   - type: Sprite
     state: east
@@ -194,8 +194,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticElectronics
-  name: 电气系统符号
-  description: "表示附近存在星电系统的符号标准。这是对电气系统的一种花哨说法。"
+  name: "astronic systems semiotic"
+  description: "Semiotic Standard denoting the nearby presence of astronic systems. That's a fancy way of saying electrical systems."
   components:
   - type: Sprite
     state: astronics
@@ -203,8 +203,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticElevator
-  name: 电梯符号
-  description: "表示附近存在电梯的符号标准。"
+  name: "elevator semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an elevator."
   components:
   - type: Sprite
     state: elevator
@@ -212,8 +212,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticEscapepod
-  name: 逃生舱符号
-  description: "表示逃生舱的符号学标准。"
+  name: "escape pod semiotic"
+  description: "Semiotic Standard denoting an escape pod."
   components:
   - type: Sprite
     state: escapepod
@@ -221,8 +221,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticExhaust
-  name: 排气符号
-  description: "表示附近存在发动机或发电机排气的符号标准。"
+  name: "exhaust semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an engine or generator exhaust."
   components:
   - type: Sprite
     state: exhaust
@@ -230,8 +230,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticFire_haz
-  name: 火灾危险符号标识
-  description: "表示附近存在火灾危险的符号标准。"
+  name: "fire hazard semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a fire hazard."
   components:
   - type: Sprite
     state: firehaz
@@ -239,8 +239,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticFiringrange
-  name: 射击场符号
-  description: "表示附近存在实弹射击场的符号标准。"
+  name: "firing range semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a live ammunition firing range."
   components:
   - type: Sprite
     state: firingrange
@@ -248,8 +248,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticFood_storage
-  name: 有机储存（食品）符号
-  description: "表示附近存在未冷藏食品储存的符号标准。"
+  name: "organic storage (foodstuffs) semiotic"
+  description: "Semiotic Standard denoting the nearby presence of unrefrigerated food storage."
   components:
   - type: Sprite
     state: foodstorage
@@ -257,8 +257,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticGalley
-  name: 厨房符号
-  description: "表示附近有厨房的符号学标准。"
+  name: "galley semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a galley."
   components:
   - type: Sprite
     state: galley
@@ -266,8 +266,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticHazard
-  name: 危险标志
-  description: "表示附近存在危险的符号标准。小心！"
+  name: "hazard semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a hazard. Watch out!"
   components:
   - type: Sprite
     state: hazard
@@ -275,8 +275,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticHigh_rad
-  name: 高放射性符号
-  description: "表示附近存在高放射性区域的符号标准。"
+  name: "high radioactivity semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a highly radioactive area."
   components:
   - type: Sprite
     state: highrad
@@ -284,8 +284,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticHigh_voltage
-  name: 高压符号
-  description: "表示附近存在高压电流的符号标准。"
+  name: "high voltage semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a high voltage electrical current."
   components:
   - type: Sprite
     state: highvoltage
@@ -293,8 +293,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticHvac
-  name: 暖通空调标志
-  description: "表示附近存在……暖通空调系统的符号标准。这个标志一定已经更新为新标准。"
+  name: "HVAC semiotic"
+  description: "Semiotic Standard denoting the nearby presence of...an HVAC system. This sign must have been updated to the new standard."
   components:
   - type: Sprite
     state: hvac
@@ -302,8 +302,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticHvac_old
-  name: 暖通空调符号
-  description: "表示附近存在暖通空调系统的符号标准。此标志仍在使用旧标准。"
+  name: "HVAC semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an HVAC system. This sign is still using the old standard."
   components:
   - type: Sprite
     state: hvacold
@@ -311,8 +311,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticIntercom
-  name: 对讲机符号
-  description: "表示附近有对讲机的符号标准。"
+  name: "intercom semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an intercom."
   components:
   - type: Sprite
     state: comm
@@ -320,8 +320,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticLadder
-  name: 梯子符号
-  description: "表示附近存在梯子的符号标准。"
+  name: "ladder semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a ladder."
   components:
   - type: Sprite
     state: ladder
@@ -329,8 +329,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticLaser
-  name: 激光符号
-  description: "表示附近存在激光的符号学标准。它通常没有听起来那么酷。"
+  name: "laser semiotic"
+  description: "Semiotic Standard denoting the nearby presence of lasers. It's usually not as cool as it sounds."
   components:
   - type: Sprite
     state: laser
@@ -338,8 +338,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticLife_support
-  name: 生命支持系统符号
-  description: "表示附近存在生命支持系统的符号标准。"
+  name: "life support system semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a life support system."
   components:
   - type: Sprite
     state: lifesupport
@@ -347,8 +347,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticMaint
-  name: 维护符号
-  description: "表示附近存在维护通道的符号标准。"
+  name: "maintenance semiotic"
+  description: "Semiotic Standard denoting the nearby presence of maintenance access."
   components:
   - type: Sprite
     state: maint
@@ -356,8 +356,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticManualopenclose
-  name: 手动开启/关闭符号
-  description: "表示附近存在手动截止阀的符号标准。"
+  name: "manual opener/closer semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a manual shutoff valve."
   components:
   - type: Sprite
     state: manualopenclose
@@ -365,8 +365,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticMed_cryo
-  name: 医疗冷冻休眠舱符号
-  description: "表示附近存在医疗冷冻休眠舱的符号标准。"
+  name: "medical cryostasis vault semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a medical cryostasis vault."
   components:
   - type: Sprite
     state: medcryo
@@ -374,8 +374,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticMed_life_support
-  name: 医疗生命维持符号
-  description: "表示附近存在医疗舱生命维持系统的符号标准。"
+  name: "medical life support semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a life support system for a medbay."
   components:
   - type: Sprite
     state: medlifesupport
@@ -383,8 +383,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticMedical
-  name: 医疗符号
-  description: "表示附近存在医疗舱的符号标准。"
+  name: "medical semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a medbay."
   components:
   - type: Sprite
     state: medical
@@ -392,8 +392,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticNonpress
-  name: 符号标示之外为非增压区域
-  description: "符号标示标准，表示标示之外的区域未增压。"
+  name: "non-pressurized area beyond semiotic"
+  description: "Semiotic Standard denoting that the area beyond isn't pressurized."
   components:
   - type: Sprite
     state: nonpressarea
@@ -401,8 +401,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticNonpress_ag
-  name: 人工重力区域，未加压，需穿宇航服标识
-  description: "表示附近存在未加压的人工重力区域的符号标准。"
+  name: "artificial gravity area, non-pressurized, suit required semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an area with artificial gravity lacking in pressurization."
   components:
   - type: Sprite
     state: nonpressag
@@ -410,8 +410,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticNonpress_0g
-  name: 非加压区域，无重力，需穿宇航服符号
-  description: "符号标准表示前方区域未加压且无人工重力。"
+  name: "non-pressurized area, no gravity, suit required semiotic"
+  description: "Semiotic Standard denoting that the area beyond isn't pressurized and has no artificial gravity."
   components:
   - type: Sprite
     state: nonpresszerog
@@ -419,8 +419,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticNorth
-  name: 北向符号
-  description: "表示北方附近存在某物的符号标准。"
+  name: "North semiotic"
+  description: "Semiotic Standard denoting the nearby presence of something to the North."
   components:
   - type: Sprite
     state: north
@@ -428,8 +428,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticOpens_up
-  name: 向上开启标识
-  description: "表示附近门向上开启的符号标准。"
+  name: "opens upwards semiotic"
+  description: "Semiotic Standard denoting the nearby door opens upwards."
   components:
   - type: Sprite
     state: opensup
@@ -437,8 +437,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticOutpatient
-  name: 门诊诊所标识
-  description: "表示附近有门诊诊所的符号标准。"
+  name: "outpatient clinic semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an outpatient clinic."
   components:
   - type: Sprite
     state: outpatient
@@ -446,8 +446,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticFibre_optics
-  name: 光子学系统（光纤）符号标志
-  description: "表示附近存在光纤线路的符号标志。"
+  name: "photonics systems (fibre optics) semiotic"
+  description: "Semiotic Standard denoting the nearby presence of fibre optics lines."
   components:
   - type: Sprite
     state: fibreoptic
@@ -455,8 +455,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticPress_area_ag
-  name: 带人工重力的增压区符号标准
-  description: "表示附近存在无人工重力的增压区的符号标准。"
+  name: "pressurized with artificial gravity semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a pressurized area without artificial gravity."
   components:
   - type: Sprite
     state: pressareaag
@@ -464,8 +464,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticPress_area
-  name: 增压区域符号
-  description: "表示附近存在增压区域的符号标准。"
+  name: "pressurized area semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a pressurized area."
   components:
   - type: Sprite
     state: pressarea
@@ -473,8 +473,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticRad_haz
-  name: 辐射危险符号
-  description: "表示附近存在辐射危险的符号标准。"
+  name: "radiation hazard semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a radiation hazard."
   components:
   - type: Sprite
     state: radhaz
@@ -482,8 +482,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticRad_shield
-  name: 辐射屏蔽区域标识
-  description: "表示附近存在辐射屏蔽区域的符号标准。"
+  name: "area shielded from radiation semiotic"
+  description: "Semiotic Standard denoting the nearby presence of an area shielded from radiation."
   components:
   - type: Sprite
     state: radshield
@@ -491,8 +491,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticRadio_rad
-  name: 无线电波辐射符号
-  description: "指示附近存在无线电塔辐射的符号标准。"
+  name: "radiation of radio waves semiotic"
+  description: "Semiotic Standard denoting the nearby presence of radiation from a radio tower."
   components:
   - type: Sprite
     state: radiorad
@@ -500,8 +500,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticReception
-  name: 接待处标识
-  description: "表示附近有接待处的符号标准。"
+  name: "reception semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a reception area."
   components:
   - type: Sprite
     state: reception
@@ -509,8 +509,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticReduction
-  name: 区域缩小扩张符号
-  description: "表示前方区域变小的符号标准。"
+  name: "reduction dilation of area semiotic"
+  description: "Semiotic Standard denoting that the area gets smaller ahead."
   components:
   - type: Sprite
     state: reduction
@@ -518,8 +518,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticRef_bio_storage
-  name: 冷藏生物储存符号
-  description: "表示附近存在冷藏生物储存的符号标准。"
+  name: "refrigerated biological storage semiotic"
+  description: "Semiotic Standard denoting the nearby presence of refrigerated biological storage."
   components:
   - type: Sprite
     state: refbiostorage
@@ -527,8 +527,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticRef_chem_storage
-  name: 冷藏化学品储存标志
-  description: "表示附近存在冷藏化学品储存的符号标准。"
+  name: "refrigerated chemical storage semiotic"
+  description: "Semiotic Standard denoting the nearby presence of refrigerated chemical storage."
   components:
   - type: Sprite
     state: refchemstorage
@@ -536,8 +536,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticRestrictedarea
-  name: 限制区域符号
-  description: "表示附近存在限制区域的符号标准。"
+  name: "restricted area semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a restricted area."
   components:
   - type: Sprite
     state: restrictedarea
@@ -545,8 +545,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticFridge
-  name: 冷藏储存（有机食品）符号
-  description: "表示附近有冰箱的符号标准。"
+  name: "refrigerated storage (organic foodstuffs) semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a fridge."
   components:
   - type: Sprite
     state: fridge
@@ -554,8 +554,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticRefridgeration
-  name: 冷藏标识
-  description: "表示附近存在非食品冷藏的符号标准。"
+  name: "refrigeration semiotic"
+  description: "Semiotic Standard denoting the nearby presence of non-food refrigeration."
   components:
   - type: Sprite
     state: refridgeration
@@ -563,8 +563,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticRewire
-  name: 重接线系统符号
-  description: "符号标准，表示附近存在重接线系统。"
+  name: "rewire system semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a rewire system."
   components:
   - type: Sprite
     state: rewire
@@ -572,8 +572,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticSecurity
-  name: 安保符号
-  description: "表示附近存在执法部门或安保力量的符号标准。"
+  name: "security semiotic"
+  description: "Semiotic Standard denoting the nearby presence of law enforcement or a security force."
   components:
   - type: Sprite
     state: security
@@ -581,8 +581,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticSouth
-  name: 南方符号标准
-  description: "表示南方附近存在某物的符号标准。"
+  name: "South semiotic"
+  description: "Semiotic Standard denoting the nearby presence of something to the South."
   components:
   - type: Sprite
     state: south
@@ -590,8 +590,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticStairs
-  name: 楼梯符号
-  description: "表示附近存在楼梯的符号标准。"
+  name: "stairs semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a staircase."
   components:
   - type: Sprite
     state: stairs
@@ -599,8 +599,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticStorage
-  name: 储藏符号
-  description: "指示附近存在通用干燥储藏室的符号学标准标识。"
+  name: "storage semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a general dry storage room."
   components:
   - type: Sprite
     state: storage
@@ -608,8 +608,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticSuit_storage
-  name: 压力服储物柜符号标识
-  description: "符号标识标准，表示附近有压力服储物柜。"
+  name: "pressure suit locker semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a pressure suit storage locker."
   components:
   - type: Sprite
     state: suitstorage
@@ -617,8 +617,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticSilicon_storage
-  name: 硅存储标识
-  description: "表示附近存在硅单元存储室的符号标准。"
+  name: "silicon storage semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a silicon unit storage room."
   components:
   - type: Sprite
     state: siliconstorage
@@ -626,8 +626,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticTerminal
-  name: 计算机终端符号
-  description: "表示附近存在计算机终端的符号标准。"
+  name: "computer terminal semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a computer terminal."
   components:
   - type: Sprite
     state: terminal
@@ -635,8 +635,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticTram
-  name: 有轨电车线路标志
-  description: "表示附近存在有轨电车线路的符号标准。"
+  name: "tram line semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a tram line."
   components:
   - type: Sprite
     state: tramline
@@ -644,8 +644,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticTwilight_zone_terminator
-  name: 暮光区晨昏线符号
-  description: "表示附近存在暮光区晨昏线的符号学标准。它远没有听起来那么酷。"
+  name: "twilight zone terminator semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a twilight zone terminator. It's way less cool than it sounds."
   components:
   - type: Sprite
     state: twilightzoneterminator
@@ -653,8 +653,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticWater
-  name: 水符号
-  description: "表示附近存在水的符号标准。"
+  name: "water semiotic"
+  description: "Semiotic Standard denoting the nearby presence of water."
   components:
   - type: Sprite
     state: water
@@ -662,8 +662,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticWaterhazard
-  name: 水危险符号
-  description: "表示水危险的标准符号。请让电子设备远离。"
+  name: "water hazard semiotic"
+  description: "Semiotic Standard denoting a water hazard. Keep electronics away."
   components:
   - type: Sprite
     state: waterhaz
@@ -671,8 +671,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticWest
-  name: 西向符号
-  description: "表示西侧附近存在某物的符号标准。"
+  name: "West semiotic"
+  description: "Semiotic Standard denoting the nearby presence of something to the West."
   components:
   - type: Sprite
     state: west
@@ -680,8 +680,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticZero_g
-  name: 人工重力缺失符号
-  description: "表示附近缺乏人工重力的符号标准。"
+  name: "artificial gravity absent semiotic"
+  description: "Semiotic Standard denoting the nearby lack of artificial gravity."
   components:
   - type: Sprite
     state: zerog
@@ -689,8 +689,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticFlightcontrol
-  name: 飞行控制符号
-  description: "表示由飞行控制系统使用或供飞行控制系统使用的区域的符号标准。"
+  name: "flight control semiotic"
+  description: "Semiotic Standard denoting an area used by or for flight control systems."
   components:
   - type: Sprite
     state: flightcontrol
@@ -698,8 +698,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticAirtraffictower
-  name: 空中交通塔符号
-  description: "表示附近有空中交通塔的符号标准。"
+  name: "air traffic tower semiotic"
+  description: "Semiotic Standard denoting an air traffic tower nearby."
   components:
   - type: Sprite
     state: airtraffictower
@@ -707,8 +707,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticLuggageclaim
-  name: 行李提取符号
-  description: "表示附近有行李提取区的符号标准。"
+  name: "luggage claim semiotic"
+  description: "Semiotic Standard denoting the presecense of a luggage claim area nearby."
   components:
   - type: Sprite
     state: luggageclaim
@@ -716,8 +716,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticLandingzone
-  name: 着陆区符号标识
-  description: "表示附近存在着陆区的符号标识。"
+  name: "landing zone semiotic"
+  description: "Semiotic Standard denoting the presecense of a landing zone nearby."
   components:
   - type: Sprite
     state: landingzone
@@ -725,8 +725,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticZero
-  name: 零符号
-  description: "表示数字零的符号标准。"
+  name: "zero semiotic"
+  description: "Semiotic Standard denoting the number zero."
   components:
   - type: Sprite
     state: 0
@@ -734,8 +734,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticOne
-  name: 一号符号
-  description: "表示数字一的符号标准。"
+  name: "one semiotic"
+  description: "Semiotic Standard denoting the number one."
   components:
   - type: Sprite
     state: 1
@@ -743,8 +743,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticTwo
-  name: 符号学标准：二
-  description: "表示数字二的符号学标准。"
+  name: "two semiotic"
+  description: "Semiotic Standard denoting the number two."
   components:
   - type: Sprite
     state: 2
@@ -752,8 +752,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticThree
-  name: 三号符号标准
-  description: "表示数字三的符号标准。"
+  name: "three semiotic"
+  description: "Semiotic Standard denoting the number three."
   components:
   - type: Sprite
     state: 3
@@ -761,8 +761,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticFour
-  name: 四号符号标准
-  description: "表示数字四的符号标准。"
+  name: "four semiotic"
+  description: "Semiotic Standard denoting the number four."
   components:
   - type: Sprite
     state: 4
@@ -770,8 +770,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticFive
-  name: 符号学五
-  description: "表示数字五的符号学标准。"
+  name: "five semiotic"
+  description: "Semiotic Standard denoting the number five."
   components:
   - type: Sprite
     state: 5
@@ -779,8 +779,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticSix
-  name: 六号符号标准
-  description: "表示数字六的符号标准。"
+  name: "six semiotic"
+  description: "Semiotic Standard denoting the number six."
   components:
   - type: Sprite
     state: 6
@@ -788,8 +788,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticSeven
-  name: 七号符号标准
-  description: "表示数字七的符号标准。"
+  name: "seven semiotic"
+  description: "Semiotic Standard denoting the number seven."
   components:
   - type: Sprite
     state: 7
@@ -797,8 +797,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticEight
-  name: 八号符号标准
-  description: "表示数字八的符号标准。"
+  name: "eight semiotic"
+  description: "Semiotic Standard denoting the number eight."
   components:
   - type: Sprite
     state: 8
@@ -806,8 +806,8 @@
 - type: entity
   parent: CMSemioticBase
   id: CMSemioticNine
-  name: 数字九符号标准
-  description: "表示数字九的符号标准。"
+  name: "nine semiotic"
+  description: "Semiotic Standard denoting the number nine."
   components:
   - type: Sprite
     state: 9

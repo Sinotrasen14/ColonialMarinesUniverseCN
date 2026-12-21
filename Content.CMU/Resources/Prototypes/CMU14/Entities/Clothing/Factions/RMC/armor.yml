@@ -1,9 +1,9 @@
 - type: entity
   parent: AU14BaseArmor
   id: AU14ArmorRMC
-  name: 红隼装甲背心
+  name: "kestrel armoured vest"
   suffix: AU14
-  description: 皇家皇冠海军陆战队使用的可定制个人装甲系统。
+  description: "A customizable personal armor system used by the Royal Crown Marines."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/RMC/armor/armor.rsi
@@ -11,9 +11,9 @@
 - type: entity
   parent: AU14BaseArmorLight
   id: AU14ArmorLightRMC
-  name: 红隼轻型装甲背心
+  name: "kestrel light armoured vest"
   suffix: AU14
-  description: 皇家海军陆战队使用的可定制个人装甲系统。
+  description: "A customizable personal armor system used by the Royal Crown Marines."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/RMC/armor/armor.rsi
@@ -21,9 +21,9 @@
 - type: entity
   parent: AU14BaseArmor
   id: AU14ArmorPaddedRMC
-  name: 茶隼装甲携行背心
+  name: "kestrel armoured carry vest"
   suffix: AU14
-  description: 皇家皇冠海军陆战队使用的可定制个人装甲系统。
+  description: "A customizable personal armor system used by the Royal Crown Marines."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/RMC/armor/padded.rsi
@@ -31,9 +31,9 @@
 - type: entity
   parent: [ RMCAllowSuitStorageClothingSmartgunner, AU14BaseArmor ]
   id: AU14ArmorSmartGunDesertCombatHarnessRMC
-  name: 红隼装甲智能枪背带
+  name: "kestrel armoured smart gun harness"
   suffix: AU14
-  description: 凯斯特尔智能枪背带，专为智能枪手打造。
+  description: "Kestel smart gun harness specially made for Smartgunners."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/RMC/armor/padded.rsi
@@ -52,7 +52,7 @@
 - type: entity
   parent: AU14BaseArmor
   id: AU14ArmorPointmanRMC
-  name: 红隼尖兵护甲
+  name: "kestrel pointman armour"
   suffix: AU14
   components:
   - type: Sprite
@@ -99,9 +99,9 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingArmorVest, RMCBaseArmor]
   id: AU14ICPS2RMC
-  name: 皇家海军陆战队 ICPS-2 空勤装甲
+  name: "royal marine ICPS-2 Aircrew Armor"
   suffix: RM
-  description: 一套供RMC机组人员使用的防弹装甲。
+  description: "A set of ballistic armor used by RMC aircrew."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/USASFSecurityForces/USASFPilot/armor.rsi

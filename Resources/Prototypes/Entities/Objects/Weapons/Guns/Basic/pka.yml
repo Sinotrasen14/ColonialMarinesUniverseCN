@@ -1,8 +1,8 @@
 - type: entity
-  name: 原型动能加速器 | proto-kinetic accelerator
+  name: "proto-kinetic accelerator"
   id: WeaponProtoKineticAccelerator
   parent: [WeaponProtoKineticAcceleratorBase, BaseCargoContraband]
-  description: 在短距离内发射低伤害的动能弹。 | Fires low-damage kinetic bolts at a short range.
+  description: "Fires low-damage kinetic bolts at a short range."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Basic/kinetic_accelerator.rsi

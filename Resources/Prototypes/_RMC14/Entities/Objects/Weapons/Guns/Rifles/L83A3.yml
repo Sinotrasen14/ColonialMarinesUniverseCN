@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
   id: RMCWeaponRifleL83A3   #In cm13 the L42
-  name: L83A3 步枪
-  description: L83A3战斗步枪，常见于三阳帝国的军械库中。
+  name: "L83A3 rifle"
+  description: "The L83A3 Battle Rifle, found commonly in Three Suns Empires armories."
   suffix: Filled
   components:
   - type: Sprite
@@ -190,8 +190,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleL83A3
-  name: L83A3 弹匣（5.56×45毫米）
-  description: "L83A3步枪的5.56×45毫米弹药弹匣。"
+  name: "L83A3 Magazine (5.56x45mm)"
+  description: "A magazine of 5.56x45mm rounds for the L83A3 rifle."
   components:
   - type: Tag
     tags:
@@ -216,8 +216,8 @@
 - type: entity
   parent: RMCMagazineRifleL83A3
   id: RMCMagazineRifleL83A3AP
-  description: "L83A3步枪使用的5.56×45毫米穿甲弹弹匣。"
-  name: L83A3 穿甲弹匣（5.56×45毫米）
+  description: "A magazine of armor-piercing 5.56x45mm rounds for the L83A3 rifle."
+  name: "L83A3 AP Magazine (5.56x45mm)"
   suffix: AP
   components:
   - type: Tag
@@ -244,8 +244,8 @@
 - type: entity
   parent: RMCMagazineRifleL83A3
   id: RMCMagazineRifleL83A3Extended
-  description: "L83A3步枪使用的5.56×45毫米加长弹匣。"
-  name: L83A3加长弹匣（5.56×45毫米）
+  description: "An extended magazine of 5.56x45mm rounds for the L83A3 rifle."
+  name: "L83A3 Extended Magazine (5.56x45mm)"
   suffix: Extended
   components:
   - type: Tag
@@ -271,8 +271,8 @@
 - type: entity
   parent: RMCMagazineRifleL83A3
   id: RMCMagazineRifleL83A3HEAP
-  description: "用于L83A3步枪的5.56×45毫米高爆穿甲弹弹匣。"
-  name: L83A3高爆穿甲弹匣（5.56×45毫米）
+  description: "A magazine of HEAP 5.56x45mm rounds for the L83A3 rifle."
+  name: "L83A3 HEAP Magazine (5.56x45mm)"
   suffix: HEAP
   components:
   - type: Tag
@@ -299,8 +299,8 @@
 - type: entity
   parent: RMCMagazineRifleL83A3
   id: RMCMagazineRifleL83A3Incendiary
-  description: "用于L83A3步枪的5.56×45毫米燃烧弹弹匣。"
-  name: L83A3燃烧弹弹匣（5.56×45毫米）
+  description: "A magazine of incendiary 5.56x45mm rounds for the L83A3 rifle."
+  name: "L83A3 Incendiary Magazine (5.56x45mm)"
   suffix: Incendiary
   components:
   - type: Tag
@@ -327,8 +327,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL83AHEAP
-  name: 高爆穿甲枪弹（5.56×45毫米）
-  description: "用于L83A2/L83A3步枪的5.56×45毫米高爆穿甲步枪弹。"
+  name: "HEAP cartridge (5.56x45mm)"
+  description: "A 5.56x45mm HEAP rifle cartridge for the L83A2/L83A3 rifles."
   components:
   - type: Tag
     tags:
@@ -341,8 +341,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL83AIncendiary
-  name: 燃烧弹（5.56×45毫米）
-  description: "用于L83A2/L83A3步枪的5.56×45毫米燃烧弹。"
+  name: "Incendiary cartridge (5.56x45mm)"
+  description: "A 5.56x45mm incendiary rifle cartridge for the L83A2/L83A3 rifles."
   components:
   - type: Tag
     tags:
@@ -399,8 +399,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
   id: WeaponRifleL83A3F
-  name: L83A3F步枪
-  description: L83A3的一种变体，其发射机构经过大幅改装，从而具备了点射模式。
+  name: "L83A3F rifle"
+  description: "A variant of the L83A3 with a heavily modified firing mechanism, which grants it a burst-fire option."
   suffix: Filled
   components:
   - type: Sprite
@@ -600,8 +600,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
   id: WeaponRifleL83A3M
-  name: L83A3M步枪
-  description: L83A3M战斗步枪是出售给三阳帝国的改装版。这一特定版本的武器配备了定制枪托和可变倍率瞄准镜。可靠且致命。
+  name: "L83A3M rifle"
+  description: "The L83A3M Battle Rifle is a modification sold to the Three Suns Empire. This particular version of the weapon has been given a custom stock and variable zoom scope. Reliable and deadly."
   suffix: Filled
   components:
   - type: Sprite

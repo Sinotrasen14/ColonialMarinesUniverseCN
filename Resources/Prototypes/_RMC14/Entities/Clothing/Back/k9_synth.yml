@@ -2,8 +2,8 @@
   parent: CMPersonalStorageBase
   id: RMCK9SynthHarnessBase
   abstract: true
-  name: K9携行背带
-  description: 一款为合成K9单位设计的贴身携行背带。
+  name: "K9 carry harness"
+  description: "A form-fitted carry harness for synthetic K9 units."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Back/K9Synth/harnesses.rsi
@@ -26,13 +26,13 @@
 - type: entity
   parent: RMCK9SynthHarnessBase
   id: RMCK9SynthCargoHarness
-  name: M209便携式K9背包
-  description: 为K9救援队合成材质系列贴身定制。专为将装备搬运至战场而设计。
+  name: "M209 portable K9 backpack"
+  description: "Form fitted for the K9 Rescue Unit line of synthetics. Designed to lug gear into the battlefield."
 - type: entity
   parent: RMCK9SynthHarnessBase
   id: RMCK9SynthMedicalHarness
-  name: M210便携式K9医疗背包
-  description: 为K9救援单位合成材料系列贴身设计。用于携带医疗用品。
+  name: "M210 portable K9 medical backpack"
+  description: "Form fitted for the K9 Rescue Unit line of synthetics. For carrying medical supplies."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Back/K9Synth/harnesses.rsi
@@ -49,8 +49,8 @@
 - type: entity
   parent: RMCK9SynthHarnessBase
   id: RMCK9SynthMPHarness
-  name: M553便携式K9警用背包
-  description: 为K9救援队合成材料系列贴身定制。用于携带MP装备。
+  name: "M553 portable K9 police backpack"
+  description: "Form fitted for the K9 Rescue Unit line of synthetics. For carrying MP Equipment."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Back/K9Synth/harnesses.rsi

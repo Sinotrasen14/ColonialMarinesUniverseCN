@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: CMUMobilePhone
-  name: 手机
-  description: 一部 ProtonCall XL 便携式电话。一款 Weyland-Yutani 砖头式手机，用于呼叫殖民地周围的其他电话。拿在手中可拨打、接听或挂断电话。右键点击可更改来电者名称。
+  name: "mobile phone"
+  description: "A ProtonCall XL portable telephone. A Weyland-Yutani brickphone for calling other phones around the colony. Use it in hand to call, answer or hang up. The caller name can be changed with a screwdriver."
   components:
   - type: Sprite
     sprite: CMU14/Items/IEDs/signaller.rsi

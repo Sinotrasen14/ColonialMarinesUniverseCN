@@ -30,12 +30,9 @@ cmu-expedition-blackwater-recording =
 cmu-expedition-blackwater-target =
     SUNDIAL / 运输检查
     底盘上有一道新鲜的河泥线。几个固定门栓因撞击而弯曲，但前部锁扣完全缩回，其油漆完好无损。本地释放盖仍然密封。成对控制器仍锁在框架内。
-ent-CMUBlackwaterReachOrders = 回收命令：黑水河段
-    .desc = 回收任务及区域勘测历史的现场副本。
-ent-CMUBlackwaterReachNote = 风化的现场记录：黑水河段
-    .desc = 某个经过该区域的人留下的一份折皱记录。
-ent-CMUBlackwaterReachRecorder = 回收的记录器：黑水河段
-    .desc = 一台受损的记录器，保留缓冲很短。仔细检查以读取幸存的记录。
+
+
+
 
 cmu-expedition-reedwake-name = 芦醒盆地
 cmu-expedition-reedwake-history =
@@ -65,12 +62,9 @@ cmu-expedition-reedwake-recording =
 cmu-expedition-reedwake-target =
     SUNDIAL / 实地检查
     缠绕的芦苇纤维从进水口伸出。紧急停止按钮被一条布带压住；泥浆已经干在操作员的油脂铅笔警告上。切割器旁边有一道划痕计数，列出六次尝试运行，没有一次被接受的样本。
-ent-CMUReedwakeBasinOrders = 回收命令：芦醒盆地
-    .desc = 回收任务及区域勘测历史的现场副本。
-ent-CMUReedwakeBasinNote = 风化的现场记录：芦醒盆地
-    .desc = 某个经过该区域的人留下的一份折皱记录。
-ent-CMUReedwakeBasinRecorder = 回收的记录器：芦醒盆地
-    .desc = 一台受损的记录器，保留缓冲很短。仔细检查以读取幸存的记录。
+
+
+
 
 cmu-expedition-ashfall-name = 灰落焦痕
 cmu-expedition-ashfall-history =
@@ -101,12 +95,9 @@ cmu-expedition-ashfall-recording =
 cmu-expedition-ashfall-target =
     SUNDIAL / 火灾损坏勘测
     烟灰使外壳外部变黑。在其下方，采矿机的电池隔离密封仍然完好。一侧被严重烧焦；受保护的一侧仍带着运输标签。热量似乎是从外部到达框架的。
-ent-CMUAshfallScarOrders = 回收命令：灰落焦痕
-    .desc = 回收任务及区域勘测历史的现场副本。
-ent-CMUAshfallScarNote = 风化的现场记录：灰落焦痕
-    .desc = 某个经过该区域的人留下的一份折皱记录。
-ent-CMUAshfallScarRecorder = 回收的记录器：灰落焦痕
-    .desc = 一台受损的记录器，保留缓冲很短。仔细检查以读取幸存的记录。
+
+
+
 
 cmu-expedition-whiteout-name = 白障陆架
 cmu-expedition-whiteout-history =
@@ -135,12 +126,9 @@ cmu-expedition-whiteout-recording =
 cmu-expedition-whiteout-target =
     SUNDIAL / 寒冷天气遗弃
     停机检查清单塞在控制器盖后面。每个框都已签上首字母。拖曳配件因反复尝试移动负载而被磨得发亮；一个断裂的联接器仍卡在一个支架下面。船员是有意且正确地留下这台机器的。
-ent-CMUWhiteoutShelfOrders = 回收命令：白障陆架
-    .desc = 回收任务及区域勘测历史的现场副本。
-ent-CMUWhiteoutShelfNote = 风化的现场记录：白障陆架
-    .desc = 某个经过该区域的人留下的一份折皱记录。
-ent-CMUWhiteoutShelfRecorder = 回收的记录器：白障陆架
-    .desc = 一台受损的记录器，保留缓冲很短。仔细检查以读取幸存的记录。
+
+
+
 
 cmu-expedition-glasswater-name = 玻璃水岸
 cmu-expedition-glasswater-history =
@@ -172,12 +160,9 @@ cmu-expedition-glasswater-recording =
 cmu-expedition-glasswater-target =
     SUNDIAL / 打捞检查
     盐分已在框架接缝中干结。控制器还在，但有人从它的盖子上刮掉了所有权钢印。这活是最近干的，而且没干完：原始序列号仍能在一个螺栓头下读到。
-ent-CMUGlasswaterStrandOrders = 回收命令：玻璃水岸
-    .desc = 回收任务及区域勘测历史的现场副本。
-ent-CMUGlasswaterStrandNote = 风化的现场记录：玻璃水岸
-    .desc = 某个经过该区域的人留下的一份折皱记录。
-ent-CMUGlasswaterStrandRecorder = 回收的记录器：玻璃水岸
-    .desc = 一台受损的记录器，保留缓冲很短。仔细检查以读取幸存的记录。
+
+
+
 
 cmu-expedition-cairn-name = 石堆山口
 cmu-expedition-cairn-history =
@@ -209,12 +194,9 @@ cmu-expedition-cairn-recording =
 cmu-expedition-cairn-target =
     SUNDIAL / 负载检查
     它的运输板被拆掉以减轻运输载具重量，露出框架上的新刮痕。控制器密封完好。一份折叠的路线评估卡在绑带后面：已申请、已盖时间戳、从未批准。
-ent-CMUCairnPassOrders = 回收命令：石堆山口
-    .desc = 回收任务及区域勘测历史的现场副本。
-ent-CMUCairnPassNote = 风化的现场记录：石堆山口
-    .desc = 某个经过该区域的人留下的一份折皱记录。
-ent-CMUCairnPassRecorder = 回收的记录器：石堆山口
-    .desc = 一台受损的记录器，保留缓冲很短。仔细检查以读取幸存的记录。
+
+
+
 
 cmu-expedition-hollow-name = 空谷信号
 cmu-expedition-hollow-history =
@@ -244,9 +226,3 @@ cmu-expedition-hollow-recording =
 cmu-expedition-hollow-target =
     SUNDIAL / 转道货物
     采矿机直立，其运输框架没有变形。灰尘下方没有撞击痕迹。交付单被覆写成了中继站过时的站点代码。无论飞行途中发生了什么，这台机器是在这里受控卸下的。
-ent-CMUHollowSignalOrders = 回收命令：空谷信号
-    .desc = 回收任务及区域勘测历史的现场副本。
-ent-CMUHollowSignalNote = 风化的现场记录：空谷信号
-    .desc = 某个经过该区域的人留下的一份折皱记录。
-ent-CMUHollowSignalRecorder = 回收的记录器：空谷信号
-    .desc = 一台受损的记录器，保留缓冲很短。仔细检查以读取幸存的记录。

@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseDeltaPressureGlass, StructureHealthBarrierWeak]
   id: InflatableWall
-  name: 充气路障 | inflatable barricade
-  description: 一个充气膜。激活以放气。请勿刺破。 | An inflated membrane. Activate to deflate. Do not puncture.
+  name: "inflatable barricade"
+  description: "An inflated membrane. Activate to deflate. Do not puncture."
   components:
   - type: Clickable
   - type: InteractionOutline
@@ -46,8 +46,8 @@
 - type: entity
   parent: [BaseStructure, BaseDeltaPressureGlass, StructureHealthBarrierWeak]
   id: InflatableDoor
-  name: 充气门 | inflatable door
-  description: 充气膜。激活以放气。现在带门。请勿刺破。 | An inflated membrane. Activate to deflate. Now with a door. Do not puncture.
+  name: "inflatable door"
+  description: "An inflated membrane. Activate to deflate. Now with a door. Do not puncture."
   components:
   - type: Clickable
   - type: InteractionOutline

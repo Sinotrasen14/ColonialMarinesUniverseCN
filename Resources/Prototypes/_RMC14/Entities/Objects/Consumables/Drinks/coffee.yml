@@ -1,8 +1,8 @@
 - type: entity
   parent: DrinkBottlePlasticBaseFull
   id: RMCDrinkCoffee
-  name: 咖啡
-  description: 小心，您即将享用的饮料非常烫。
+  name: "coffee"
+  description: "Careful, the beverage you're about to enjoy is extremely hot."
   components:
   - type: Solution
     id: drink
@@ -38,8 +38,8 @@
 - type: entity
   parent: RMCDrinkCoffee
   id: RMCDrinkCoffeeGrind
-  name: "Cuppa Joe's 深度烘焙咖啡"
-  description: "起床啦，精神焕发！该喝你的 Cuppa Joe's 了！"
+  name: "Cuppa Joe's Dark Roast Coffee"
+  description: "Rise and Shine! Time to drink your Cuppa Joe's!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/coffee_joe.rsi
@@ -49,8 +49,8 @@
 - type: entity
   parent: RMCDrinkCoffee
   id: RMCDrinkTea
-  name: 紫公爵茶
-  description: 侮辱紫公爵，就是侮辱太空女王！任何体面的绅士，只要你玷污这茶，都会与你决斗。
+  name: "Duke Purple tea"
+  description: "An insult to Duke Purple is an insult to the Space Queen! Any proper gentleman will fight you, if you sully this tea."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/tea.rsi
@@ -66,9 +66,9 @@
 - type: entity
   parent: RMCDrinkTea
   id: RMCDrinkTeaSPP
-  name: 保温容器
+  name: "insulated container"
   suffix: Tea
-  description: 一个小型、可重复使用的保温容器，用于盛放液体，带有吸嘴盖。
+  description: "A small, reusable, insulated container for holding liquids with a sip lid."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/tea.rsi
@@ -84,7 +84,7 @@
 - type: entity
   parent: RMCDrinkTeaSPP
   id: RMCDrinkWaterSPP
-  name: 保温容器
+  name: "insulated container"
   suffix: Water
   components:
   - type: Solution
@@ -97,8 +97,8 @@
 - type: entity
   parent: RMCDrinkCoffee
   id: RMCDrinkHotCocoa
-  name: 荷兰热可可
-  description: 南美洲太空制造。
+  name: "dutch hot cocoa"
+  description: "Made in Space South America."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/hot_cocoa.rsi

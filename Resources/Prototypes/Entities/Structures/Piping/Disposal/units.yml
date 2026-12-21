@@ -2,7 +2,7 @@
   abstract: true
   parent: [BaseMachinePowered, StructureHealthMachineWeak]
   id: DisposalUnitBase
-  description: 气动垃圾处理装置。 | A pneumatic waste disposal unit.
+  description: "A pneumatic waste disposal unit."
   placement:
     mode: SnapgridCenter
     snap:
@@ -130,7 +130,7 @@
 - type: entity
   id: DisposalUnit
   parent: DisposalUnitBase
-  name: 处置单元 | disposal unit
+  name: "disposal unit"
   components:
   - type: Sprite
     sprite: Structures/Piping/disposal.rsi
@@ -153,8 +153,8 @@
 - type: entity
   id: MailingUnit
   parent: DisposalUnitBase
-  name: 邮件发送单元 | mailing unit
-  description: 气动邮件发送单元。 | A pneumatic mail delivery unit.
+  name: "mailing unit"
+  description: "A pneumatic mail delivery unit."
   components:
   - type: Sprite
     sprite: Structures/Piping/disposal.rsi

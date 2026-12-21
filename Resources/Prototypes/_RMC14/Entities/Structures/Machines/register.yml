@@ -2,8 +2,8 @@
   abstract: true
   parent: [CMBaseStructure, BaseBagOpenClose]
   id: RMCCashRegisterBase
-  name: 收银机
-  description: 一套西格森品牌的销售点系统，可接受信用卡……也接受现金，前提是有人操作它。有传言说，这些机器使用与普通乔伊相同的逻辑板。你的财务状况正变得不稳定。
+  name: "cash register"
+  description: "A Novaris brand point of sales system that accepts credit chits... and cash assuming it is operated. Rumor has it these use the same logic board as Novaris Average Joes. You are becoming financially unstable."
   components:
   - type: Storage
     grid:

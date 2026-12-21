@@ -2,7 +2,7 @@
   abstract: true
   parent: BaseMaterialDoor
   id: RMCBaseMaterialDoor
-  name: 门
+  name: "door"
   placement:
     mode: SnapgridCenter
   components:
@@ -41,9 +41,9 @@
 
 - type: entity
   id: RMCSandstoneDoor
-  name: 砂岩门
+  name: "sandstone door"
   parent: RMCBaseMaterialDoor
-  description: 它可以打开和关闭。
+  description: "It opens and closes."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/doorrunedsand.rsi

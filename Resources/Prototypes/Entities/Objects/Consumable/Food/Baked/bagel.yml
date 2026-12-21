@@ -5,7 +5,7 @@
   abstract: true
   parent: [SolutionVeryTiny, FoodInjectableBase]
   id: FoodBagelBase
-  description: 一个美味的百吉饼。 | A delicious bagel.
+  description: "A delicious bagel."
   components:
   - type: Item
     size: Tiny
@@ -24,13 +24,13 @@
 - type: entity
   parent: FoodBagelBase
   id: FoodBagel
-  name: 百吉饼 | bagel
+  name: "bagel"
 
 - type: entity
   parent: FoodBagelBase
   id: FoodBagelPoppy
-  name: 罂粟籽百吉饼 | poppy seed bagel
-  description: 一个美味的百吉饼，上面撒有注入比卡利啶的罂粟籽。
+  name: "poppy seed bagel"
+  description: "A delicious bagel topped with bicaridine-infused poppy seeds."
   components:
   - type: FlavorProfile
     flavors:
@@ -49,8 +49,8 @@
 - type: entity
   parent: FoodBagelBase
   id: FoodBagelCotton
-  name: 棉花贝果 | cotton bagel
-  description: 一种用棉花面团制成的美味贝果。 | A delicious bagel made with cotton dough.
+  name: "cotton bagel"
+  description: "A delicious bagel made with cotton dough."
   components:
   - type: FlavorProfile
     flavors:

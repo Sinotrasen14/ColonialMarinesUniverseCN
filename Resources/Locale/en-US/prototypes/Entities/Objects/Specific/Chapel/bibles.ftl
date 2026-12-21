@@ -1,0 +1,26 @@
+ent-BibleHonk = { "mirth of the honkmother" }
+    .desc = { "Oh great and glorious Mother, Mistress of Mirth, Matron of Mask and Merriments, Blessed is she amongst us jesters." }
+
+ent-BibleCommunistManifesto = { "communist manifesto" }
+    .desc = { "Remove the mask of humanity from Capital." }
+
+ent-BibleNecronomicon = { "necronomicon" }
+    .desc = { "There's a note: Klatuu, Verata, Nikto -- Don't forget it again!" }
+
+ent-BibleNanoTrasen = { "codex nanotrasimus" }
+    .desc = { "A familiar book containing the Sacred Operating Procedures." }
+
+ent-Bible = { "space bible" }
+    .desc = { "New Interstellar Version 2340." }
+
+ent-BibleDruid = { "druidic tablet" }
+    .desc = { "It's the mystery of the druids!" }
+
+ent-BibleNarsie = { "tome of nar'sie" }
+    .desc = { "What could possibly go wrong with a book covered in blood?" }
+
+ent-ActionBibleSummon = { "Summon familiar" }
+    .desc = { "Summon a familiar that will aid you and gain humanlike intelligence once inhabited by a soul." }
+
+ent-BibleRatvar = { "tablet of ratvar" }
+    .desc = { "A holy relic of the Clockwork Cult, blessed by the Clockwork Justice, Ratvar." }

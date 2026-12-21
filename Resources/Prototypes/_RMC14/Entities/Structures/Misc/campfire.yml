@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseStructure
   id: RMCBrazier
-  name: 火盆
-  description: 金属盘里燃烧着一堆木柴。
+  name: "brazier"
+  description: "A burning pile of wood in a metal plate."
   components:
   - type: Sprite
     noRot: true
@@ -42,8 +42,8 @@
 - type: entity
   parent: CMBaseStructure
   id: RMCCampfire
-  name: 篝火
-  description: 一件能让战友们变成终身好友的实用工具。拉把椅子过来吧！
+  name: "campfire"
+  description: "A useful tool to turn fellow marines into lifelong friends. Pull up a chair!"
   components:
   - type: Sprite
     noRot: true

@@ -78,8 +78,8 @@
 - type: entity
   parent: XenoBaseFloorResin
   id: XenoStickyResin
-  name: 黏性树脂
-  description: 一层令人恶心的黏滑黏液。
+  name: "sticky resin"
+  description: "A layer of disgusting sticky slime."
   components:
   - type: XenoConstructionPlasmaCost
     plasma: 55
@@ -91,8 +91,8 @@
 - type: entity
   parent: XenoStickyResin
   id: XenoStickyResinWeak
-  name: 微弱的黏性树脂
-  description: 一层又薄又弱的恶心黏稠黏液。看起来它已经在融化了……
+  name: "weak sticky resin"
+  description: "A thin and weak layer of disgusting sticky slime. It looks like it's already melting..."
   components:
   - type: Sprite
     state: sticky_weak
@@ -105,8 +105,8 @@
 - type: entity
   parent: XenoBaseFloorResin
   id: XenoFastResin
-  name: 速滑树脂
-  description: 一层令人恶心的光滑黏液。
+  name: "fast resin"
+  description: "A layer of disgusting sleek slime."
   components:
   - type: Sprite
     state: fast
@@ -118,8 +118,8 @@
 - type: entity
   parent: XenoStickyResin
   id: XenoStickyResinWeakWeedbound
-  name: 弱效黏性树脂
-  description: 一层薄而微弱的恶心黏滑黏液。
+  name: "weak sticky resin"
+  description: "A thin and weak layer of disgusting sticky slime."
   components:
   - type: Sprite
     state: sticky_weak

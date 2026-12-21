@@ -612,8 +612,8 @@
 - type: entity
   parent: GasBinaryBase
   id: HeatExchanger
-  name: 散热器 | radiator
-  description: 在管道与其周围环境之间传递热量。 | Transfers heat between the pipe and its surroundings.
+  name: "radiator"
+  description: "Transfers heat between the pipe and its surroundings."
   placement:
     mode: SnapgridCenter
   components:

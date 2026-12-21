@@ -1,7 +1,7 @@
 - type: entity
   parent: [BaseDeltaPressureReinforcedPlasma, BaseWindowStructure, BaseRCDResistant, StructureHealthBarrierStrong]
   id: ReinforcedPlasmaWindow
-  name: 强化等离子体窗口 | reinforced plasma window
+  name: "reinforced plasma window"
   components:
   - type: Sprite
     sprite: Structures/Windows/window-plasma-reinf.rsi
@@ -46,7 +46,7 @@
 - type: entity
   parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant, StructureHealthBarrier]
   id: PlasmaReinforcedWindowDirectional
-  name: 定向增强等离子窗 | directional reinforced plasma window
+  name: "directional reinforced plasma window"
   components:
   - type: Sprite
     sprite: Structures/Windows/directional.rsi

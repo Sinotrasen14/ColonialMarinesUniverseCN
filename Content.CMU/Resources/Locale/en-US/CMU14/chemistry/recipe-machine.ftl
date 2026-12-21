@@ -42,6 +42,3 @@ cmu-chem-recipe-machine-output-not-empty = 输出烧杯必须为空。
 cmu-chem-recipe-machine-output-too-small = 输出烧杯容量不足。
 cmu-chem-recipe-machine-ingredients-missing = 内部储存中未包含所有所需化学品。
 cmu-chem-recipe-machine-output-failed = 无法将最终配方加入烧杯。
-
-ent-CMUCrateChemicalRecipeMachine = 化学合成装置箱
-    .desc = 一个装有化学合成装置的箱子。用撬棍打开。

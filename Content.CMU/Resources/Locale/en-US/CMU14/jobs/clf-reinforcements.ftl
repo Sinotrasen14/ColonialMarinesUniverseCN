@@ -1,6 +1,5 @@
 cmu-clf-name-engineer = CLF 工程师
-ent-CMUCLFJeepCrew = CLF 吉普车组员
-    .desc = 一名被派去操作重机枪吉普车的平民 CLF 战士。
+
 cmu-clf-jeep-crew-name = CLF 吉普车组员
 cmu-clf-jeep-party-name = CLF 重机枪吉普车组
 cmu-clf-jeep-crew-description = 你和另一名平民 CLF 战士被派去携带一辆重机枪吉普车支援当地小组。驾驶空投机前往殖民地，卸下吉普车，并向小组长报到以获取命令。

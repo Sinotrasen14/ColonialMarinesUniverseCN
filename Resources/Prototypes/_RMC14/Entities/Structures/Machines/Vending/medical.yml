@@ -2,8 +2,8 @@
 
 - type: entity
   id: CMMedilinkSupplyPort
-  name: 医疗链接补给端口
-  description: 由管道和机械构成的复杂网络，连接着甲板下方的大型储存系统。与该端口相连的医疗供应商将能够无限补充物资。
+  name: "medilink supply port"
+  description: "A complex network of pipes and machinery, linking to large storage systems below the deck. Medical vendors linked to this port will be able to infinitely restock supplies."
   placement:
     mode: SnapgridCenter
   components:
@@ -19,8 +19,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: CMVendorMedicalAllAccess
-  name: 维-汤医药加强版
-  description: 医用药品分配器。由维-汤医药事业部（TM）提供。
+  name: "We-Yu-Med Plus"
+  description: "Medical pharmaceutical dispenser. Provided by We-Yu Pharmaceuticals Division(TM)."
   suffix: All Access
   components:
   - type: Sprite
@@ -261,8 +261,8 @@
 - type: entity
   parent: CMVendorMedical
   id: CMVendorChemistry
-  name: 维-汤化学增强版
-  description: 医用化学药剂分配器。由维-汤制药部门（TM）提供。
+  name: "We-Yu-Chem Plus"
+  description: "Medical chemistry dispenser. Provided by We-Yu Pharmaceuticals Division(TM)."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/chem.rsi
@@ -321,8 +321,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: ColMarTechMarineMedical
-  name: ColMarTech 海军陆战队医疗包
-  description: 附带海军陆战队基础医疗用品的医疗药品分配器。
+  name: "ColMarTech MarineMed"
+  description: "Medical Pharmaceutical dispenser with basic medical supplies for marines."
   components:
   - type: Fixtures
     fixtures:
@@ -389,8 +389,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: RMCNanoMed
-  name: 纳米医疗
-  description: 壁挂式医疗设备分配器。
+  name: "NanoMed"
+  description: "A wall-mounted medical equipment dispenser."
   components:
   - type: Fixtures
     fixtures:
@@ -443,7 +443,7 @@
 - type: entity
   parent: RMCNanoMed
   id: RMCNanoMedLimited
-  description: 壁挂式医疗设备分配器。此版本比标准UNMC纳米药物更有限。
+  description: "A wall-mounted medical equipment dispenser. This version is more limited than standard UNMC NanoMeds."
   suffix: Limited
   components:
   - type: CMSolutionRefiller
@@ -461,8 +461,8 @@
 - type: entity
   parent: RMCNanoMed
   id: RMCBobdaMed
-  name: 波达医疗
-  description: 在波达乐园（商标申请中），人与罐装哈瓦那美味之间的距离从不超过6英尺。今天就来一罐波达！如需选购波达全系列产品，请前往持证零售商或自动售货机。还可兼作基础急救站。
+  name: "BobdaMed"
+  description: "In Bobdaland (Trademark pending), one is never more than 6ft away from canned Havana goodness. Drink a Bobda today! For a full selection of Bobda products please visit a licensed retailer or vending machine. Also doubles as basic first aid station."
   components:
   - type: Sprite
     drawdepth: WallMountedItems
@@ -516,8 +516,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: CMVendorBlood
-  name: MM血液分配器
-  description: 海洋医疗品牌血包分配器是2105年首屈一指的顶级血液分配器！立即购买吧！                                                                                 #dont update year, that`s a joke from cm13
+  name: "MM Blood Dispenser"
+  description: "The Marine Med Brand Blood Pack Dispensary is the premier, top-of-the-line blood dispenser of 2105! Get yours today!"                                                                                 #dont update year, that`s a joke from cm13
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/blood.rsi

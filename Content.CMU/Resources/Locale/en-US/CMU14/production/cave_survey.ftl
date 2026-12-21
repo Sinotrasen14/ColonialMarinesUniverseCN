@@ -1,5 +1,4 @@
-ent-CMUCaveSurveyMap = 洞穴勘测图
-    .desc = 已探索地下地形的记录。用它读取并合并勘测结果，或使用“转录勘测”添加你自己的观察记录。仅在本轮有效。
+
 cmu-survey-visit-underground = 前往地下层开始绘制你的采矿地图，然后再次打开它。
 cmu-survey-map-name = 洞穴勘测图
 cmu-survey-map-desc = 将一张纸变成用于转录和分享地下勘测结果的地图。

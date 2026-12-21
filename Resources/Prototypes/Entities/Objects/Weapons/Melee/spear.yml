@@ -1,8 +1,8 @@
 - type: entity
-  name: 矛 | spear
+  name: "spear"
   parent: [BaseItem, SolutionDart, BaseMinorContraband]
   id: Spear
-  description: 经典的代名词。自公元前20万年起，就让谋杀变得经济实惠。 | Definition of a Classic. Keeping murder affordable since 200,000 BCE.
+  description: "Definition of a Classic. Keeping murder affordable since 200,000 BCE."
   components:
   - type: Tool
     qualities:
@@ -125,10 +125,10 @@
     equippedMaxFillLevels: 1
 
 - type: entity
-  name: 强化长矛 | reinforced spear
+  name: "reinforced spear"
   parent: Spear
   id: SpearReinforced
-  description: 一根以强化玻璃碎片为尖端的矛。 | A spear with a reinforced glass shard as a tip.
+  description: "A spear with a reinforced glass shard as a tip."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/reinforced_spear.rsi
@@ -145,10 +145,10 @@
     graph: SpearReinforced
 
 - type: entity
-  name: 等离子长矛 | plasma spear
+  name: "plasma spear"
   parent: Spear
   id: SpearPlasma
-  description: 等離子碎片為尖的長矛。 | A spear with a plasma shard as a tip.
+  description: "A spear with a plasma shard as a tip."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/plasma_spear.rsi
@@ -165,10 +165,10 @@
     graph: SpearPlasma
 
 - type: entity
-  name: 铀矛 | uranium spear
+  name: "uranium spear"
   parent: Spear
   id: SpearUranium
-  description: 以铀碎片为矛尖的长矛。 | A spear with a uranium shard as a tip.
+  description: "A spear with a uranium shard as a tip."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/uranium_spear.rsi
@@ -187,10 +187,10 @@
     graph: SpearUranium
 
 - type: entity
-  name: 骨矛 | bone spear
+  name: "bone spear"
   parent: Spear
   id: SpearBone
-  description: 一根由骨头制成的矛。 | A spear made of bones.
+  description: "A spear made of bones."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/bone_spear.rsi
@@ -208,10 +208,10 @@
             max: 2
 
 - type: entity
-  name: 鲨鱼齿矛 | sharkminnow tooth spear
+  name: "sharkminnow tooth spear"
   parent: Spear
   id: SpearSharkMinnow
-  description: 一根以鲨鱼齿矛鱼牙齿为尖端的矛。 | A spear with a sharkminnow tooth as a tip.
+  description: "A spear with a sharkminnow tooth as a tip."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/sharkminnow_spear.rsi

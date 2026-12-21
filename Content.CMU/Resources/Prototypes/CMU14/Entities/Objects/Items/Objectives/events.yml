@@ -2,8 +2,8 @@
 - type: entity
   parent: RMCCrateSupply
   id: CMUCrateAegisLobby
-  name: AEGIS 追踪设备箱（x3 定位器，x1 手册）
-  description: 一个装有 AEGIS ID 追踪设备和文档的补给箱。
+  name: "AEGIS tracking equipment crate (x3 pinpointers, x1 pamphlet)"
+  description: "A supply crate containing AEGIS ID tracking equipment and documentation."
   components:
   - type: StorageFill
     contents:
@@ -25,20 +25,20 @@
 - type: entity
   parent: RMCAegisSpawner
   id: CMUAegisSpawner
-  name: AEGIS abomb 生成点
+  name: "AEGIS abomb spawn"
   suffix: CM14, Add to Warship/Planet
 
 - type: entity
   parent: RMCAegisCorpseSpawner
   id: CMUAegisCorpseSpawner
-  name: AEGIS 尸体生成点 - 科学家
+  name: "AEGIS corpse spawn - Scientist"
   suffix: CM14, Id Unlocks AEGIS
 
 # Warhead
 - type: entity
   parent: RMCOrbitalCannonWarheadAegis
   id: CMUOrbitalCannonWarheadAegis
-  description: "AEG-538-KRA，又称 KRAKEN，一种实验性基于 phoron 的轨道弹头，直接来自 AEGIS 研发部门。设计用于对付单枚轨道弹头根本不够的目标。"
+  description: "AEG-538-KRA, or KRAKEN, an experimental phoron-based orbital warhead, straight from the R&D Division of AEGIS. Designed to be used against targets where a single orbital warhead is simply not enough."
   name:  AEG-538-KRA
   suffix: CM14
   components:
@@ -54,7 +54,7 @@
 - type: entity
   parent: MarkerBase
   id: CMUOrbitalCannonExplosionAegis
-  name: 疯狂的爆炸性 Aegis OB 爆炸
+  name: "insane explosive Aegis OB explosion"
   suffix: CM14, FIRES AN OB!!!
   components:
   - type: OrbitalCannonExplosion

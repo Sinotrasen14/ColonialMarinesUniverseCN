@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: ProximitySensor
-  name: 接近传感器 | proximity sensor
-  description: 感应近距离内的物体。 | Senses things in close proximity.
+  name: "proximity sensor"
+  description: "Senses things in close proximity."
   components:
   - type: Sprite
     sprite: Objects/Misc/proximity_sensor.rsi
@@ -37,7 +37,7 @@
 - type: entity
   id: LeftArmBorg
   parent: PartSilicon
-  name: 赛博格左臂 | cyborg left arm
+  name: "cyborg left arm"
   components:
   - type: Sprite
     state: borg_l_arm
@@ -52,7 +52,7 @@
 - type: entity
   id: RightArmBorg
   parent: PartSilicon
-  name: 赛博格右臂 | cyborg right arm
+  name: "cyborg right arm"
   components:
   - type: Sprite
     state: borg_r_arm
@@ -67,7 +67,7 @@
 - type: entity
   id: LeftLegBorg
   parent: PartSilicon
-  name: 赛博格左腿 | cyborg left leg
+  name: "cyborg left leg"
   components:
   - type: Sprite
     state: borg_l_leg
@@ -82,7 +82,7 @@
 - type: entity
   id: RightLegBorg
   parent: PartSilicon
-  name: 赛博格右腿 | cyborg right leg
+  name: "cyborg right leg"
   components:
   - type: Sprite
     state: borg_r_leg
@@ -97,7 +97,7 @@
 - type: entity
   id: LightHeadBorg
   parent: PartSilicon
-  name: 赛博格头部 | cyborg head
+  name: "cyborg head"
   components:
   - type: Sprite
     state: borg_head
@@ -111,7 +111,7 @@
 - type: entity
   id: TorsoBorg
   parent: PartSilicon
-  name: 赛博格躯干 | cyborg torso
+  name: "cyborg torso"
   components:
   - type: Sprite
     state: borg_chest

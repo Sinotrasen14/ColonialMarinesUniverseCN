@@ -1,7 +1,7 @@
 # Special entity used to keep track of beams from the BeamComponent and what targets they collided with
 - type: entity
   id: VirtualBeamEntityController
-  name: 光束实体 你不应该看到这个 | BEAM ENTITY YOU SHOULD NOT SEE THIS
+  name: "BEAM ENTITY YOU SHOULD NOT SEE THIS"
   categories: [HideSpawnMenu]
   components:
   - type: Beam

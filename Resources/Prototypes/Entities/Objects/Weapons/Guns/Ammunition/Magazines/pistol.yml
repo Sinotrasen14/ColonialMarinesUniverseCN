@@ -2,7 +2,7 @@
   abstract: true
   parent: [BaseItem, BaseSecurityContraband]
   id: BaseMagazinePistol
-  name: 手枪弹匣（.35自动） | pistol magazine (.35 auto)
+  name: "pistol magazine (.35 auto)"
   components:
   - type: Tag
     tags:
@@ -35,7 +35,7 @@
   abstract: true
   parent: [BaseItem, BaseSecurityContraband]
   id: BaseMagazinePistolHighCapacity
-  name: 机关手枪弹匣（.35自动） | machine pistol magazine (.35 auto)
+  name: "machine pistol magazine (.35 auto)"
   components:
   - type: Tag
     tags:
@@ -68,7 +68,7 @@
   abstract: true
   parent: [BaseItem, BaseSecurityContraband]
   id: BaseMagazinePistolSubMachineGun  # Yeah it's weird but it's pistol caliber
-  name: SMG弹匣（.35自动） | SMG magazine (.35 auto)
+  name: "SMG magazine (.35 auto)"
   components:
   - type: Tag
     tags:
@@ -100,8 +100,8 @@
 - type: entity
   parent: [BaseItem, BaseSecurityContraband]
   id: MagazinePistolSubMachineGunTopMounted
-  name: WT550弹匣（.35自动上置式） | WT550 magazine (.35 auto top-mounted)
-  description: WT550冲锋枪的非传统30发上置式弹匣。用于容纳通用动能弹药。 | Unconventional 30-round top feeding magazine for the WT550 SMG. Intended to hold general-purpose kinetic ammunition.
+  name: "WT550 magazine (.35 auto top-mounted)"
+  description: "Unconventional 30-round top feeding magazine for the WT550 SMG. Intended to hold general-purpose kinetic ammunition."
   components:
   - type: Item
     storedRotation: 90
@@ -134,9 +134,9 @@
 - type: entity
   parent: MagazinePistolSubMachineGunTopMounted
   id: MagazinePistolSubMachineGunTopMountedEmpty
-  name: WT550弹匣（.35自动上置任意） | WT550 magazine (.35 auto top-mounted any)
+  name: "WT550 magazine (.35 auto top-mounted any)"
   suffix: empty
-  description: 非传统30发上置供弹弹匣，适用于WT550冲锋枪。 | Unconventional 30-round top feeding magazine for the WT550 SMG.
+  description: "Unconventional 30-round top feeding magazine for the WT550 SMG."
   components:
   - type: BallisticAmmoProvider
     proto:
@@ -144,8 +144,8 @@
 - type: entity
   parent: BaseMagazinePistol
   id: MagazinePistol
-  name: 手枪弹匣（.35自动） | pistol magazine (.35 auto)
-  description: 10发单排手枪弹匣。用于容纳通用动能弹药。 | 10-round single-stack magazine for pistols. Intended to hold general-purpose kinetic ammunition.
+  name: "pistol magazine (.35 auto)"
+  description: "10-round single-stack magazine for pistols. Intended to hold general-purpose kinetic ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistol
@@ -165,9 +165,9 @@
 - type: entity
   parent: MagazinePistol
   id: MagazinePistolEmpty
-  name: 手枪弹匣（.35自动任意） | pistol magazine (.35 auto any)
+  name: "pistol magazine (.35 auto any)"
   suffix: empty
-  description: 10发单排手枪弹匣。 | 10-round single-stack magazine for pistols.
+  description: "10-round single-stack magazine for pistols."
   components:
   - type: BallisticAmmoProvider
     proto:
@@ -187,8 +187,8 @@
 - type: entity
   parent: MagazinePistol
   id: MagazinePistolIncendiary
-  name: 手枪弹匣（.35自动燃烧弹） | pistol magazine (.35 auto incendiary)
-  description: 10发单排手枪弹匣。用于装填自燃燃烧弹。 | 10-round single-stack magazine for pistols. Intended to hold self-igniting incendiary ammunition.
+  name: "pistol magazine (.35 auto incendiary)"
+  description: "10-round single-stack magazine for pistols. Intended to hold self-igniting incendiary ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistolIncendiary
@@ -214,8 +214,8 @@
 - type: entity
   parent: BaseMagazinePistol
   id: MagazinePistolPractice
-  name: 手枪弹匣（.35自动手枪练习弹） | pistol magazine (.35 auto practice)
-  description: 10发单排手枪弹匣。用于装填无害练习弹。 | 10-round single-stack magazine for pistols. Intended to hold harmless practice ammunition.
+  name: "pistol magazine (.35 auto practice)"
+  description: "10-round single-stack magazine for pistols. Intended to hold harmless practice ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistolPractice
@@ -241,8 +241,8 @@
 - type: entity
   parent: BaseMagazinePistol
   id: MagazinePistolUranium
-  name: 手枪弹匣（.35自动铀弹） | pistol magazine (.35 auto uranium)
-  description: 10发单排手枪弹匣。用于装填异种铀芯弹药。 | 10-round single-stack magazine for pistols. Intended to hold exotic uranium-core ammunition.
+  name: "pistol magazine (.35 auto uranium)"
+  description: "10-round single-stack magazine for pistols. Intended to hold exotic uranium-core ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistolUranium
@@ -268,8 +268,8 @@
 - type: entity
   parent: BaseMagazinePistolSubMachineGun
   id: MagazinePistolSubMachineGun
-  name: 冲锋枪弹匣（.35自动） | SMG magazine (.35 auto)
-  description: 30发双排冲锋枪弹匣。用于装填通用动能弹药。 | 30-round double-stack magazine for submachine guns. Intended to hold general-purpose kinetic ammunition.
+  name: "SMG magazine (.35 auto)"
+  description: "30-round double-stack magazine for submachine guns. Intended to hold general-purpose kinetic ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistol
@@ -291,9 +291,9 @@
 - type: entity
   parent: BaseMagazinePistolSubMachineGun
   id: MagazinePistolSubMachineGunEmpty
-  name: 冲锋枪弹匣（.35自动任意） | SMG magazine (.35 auto any)
+  name: "SMG magazine (.35 auto any)"
   suffix: empty
-  description: 30发双排冲锋枪弹匣。 | 30-round double-stack magazine for submachine guns.
+  description: "30-round double-stack magazine for submachine guns."
   components:
   - type: BallisticAmmoProvider
     proto:
@@ -313,8 +313,8 @@
 - type: entity
   parent: BaseMagazinePistolSubMachineGun
   id: MagazinePistolSubMachineGunPractice
-  name: 冲锋枪弹匣（.35自动手枪训练弹） | SMG magazine (.35 auto practice)
-  description: 30发双排冲锋枪弹匣。用于装填无害训练弹。 | 30-round double-stack magazine for submachine guns. Intended to hold harmless practice ammunition.
+  name: "SMG magazine (.35 auto practice)"
+  description: "30-round double-stack magazine for submachine guns. Intended to hold harmless practice ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistolPractice
@@ -340,8 +340,8 @@
 - type: entity
   parent: BaseMagazinePistolSubMachineGun
   id: MagazinePistolSubMachineGunUranium
-  name: 冲锋枪弹匣（.35自动铀弹） | SMG magazine (.35 auto uranium)
-  description: 30发双排冲锋枪弹匣。用于装填异种铀芯弹药。 | 30-round double-stack magazine for submachine guns. Intended to hold exotic uranium-core ammunition.
+  name: "SMG magazine (.35 auto uranium)"
+  description: "30-round double-stack magazine for submachine guns. Intended to hold exotic uranium-core ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistolUranium
@@ -367,8 +367,8 @@
 - type: entity
   parent: BaseMagazinePistolSubMachineGun
   id: MagazinePistolSubMachineGunIncendiary
-  name: 冲锋枪弹匣（.35自动燃烧弹） | SMG magazine (.35 auto incendiary)
-  description: 30发双排冲锋枪弹匣。用于装填自燃燃烧弹。 | 30-round double-stack magazine for submachine guns. Intended to hold self-igniting incendiary ammunition.
+  name: "SMG magazine (.35 auto incendiary)"
+  description: "30-round double-stack magazine for submachine guns. Intended to hold self-igniting incendiary ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistolIncendiary
@@ -394,9 +394,9 @@
 - type: entity
   parent: BaseMagazinePistolHighCapacity
   id: MagazinePistolHighCapacityEmpty
-  name: 机枪手枪弹匣（.35自动任意） | machine pistol magazine (.35 auto any)
+  name: "machine pistol magazine (.35 auto any)"
   suffix: empty
-  description: 定制15发双排弹匣，适用于蝰蛇手枪。 | Custom 15-round double-stack magazine for the Viper pistol.
+  description: "Custom 15-round double-stack magazine for the Viper pistol."
   components:
   - type: BallisticAmmoProvider
     proto:
@@ -416,8 +416,8 @@
 - type: entity
   parent: BaseMagazinePistolHighCapacity
   id: MagazinePistolHighCapacity
-  name: 冲锋手枪弹匣（.35自动） | machine pistol magazine (.35 auto)
-  description: 定制15发双排弹匣，适用于蝰蛇手枪。用于装填通用动能弹药。 | Custom 15-round double-stack magazine for the Viper pistol. Intended to hold general-purpose kinetic ammunition.
+  name: "machine pistol magazine (.35 auto)"
+  description: "Custom 15-round double-stack magazine for the Viper pistol. Intended to hold general-purpose kinetic ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistol
@@ -437,8 +437,8 @@
 - type: entity
   parent: BaseMagazinePistolHighCapacity
   id: MagazinePistolHighCapacityPractice
-  name: 冲锋手枪弹匣（.35自动手枪练习弹） | machine pistol magazine (.35 auto practice)
-  description: 定制15发双排弹匣，适用于Viper手枪。用于装填无害练习弹药。 | Custom 15-round double-stack magazine for the Viper pistol. Intended to hold harmless practice ammunition.
+  name: "machine pistol magazine (.35 auto practice)"
+  description: "Custom 15-round double-stack magazine for the Viper pistol. Intended to hold harmless practice ammunition."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePistolPractice

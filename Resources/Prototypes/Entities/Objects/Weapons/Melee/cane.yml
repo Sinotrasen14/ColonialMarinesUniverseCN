@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: Cane
-  name: 手杖 | cane
-  description: 一根木制手杖。 | A wooden cane.
+  name: "cane"
+  description: "A wooden cane."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/cane.rsi
@@ -28,10 +28,10 @@
     delay: 1
 
 - type: entity
-  name: 手杖刀 | cane blade
+  name: "cane blade"
   parent: [BaseSword, BaseSyndicateContraband]
   id: CaneBlade
-  description: 带有手杖形刀柄的锋利刀刃。 | A sharp blade with a cane shaped hilt.
+  description: "A sharp blade with a cane shaped hilt."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/cane_blade.rsi

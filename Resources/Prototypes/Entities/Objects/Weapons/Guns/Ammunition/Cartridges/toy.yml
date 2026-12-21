@@ -2,7 +2,7 @@
   abstract: true
   parent: BaseCartridge
   id: BaseCartridgeCap
-  name: 墨盒（盖） | cartridge (cap)
+  name: "cartridge (cap)"
   components:
   - type: Tag
     tags:
@@ -21,8 +21,8 @@
 - type: entity
   parent: BaseCartridgeCap
   id: CartridgeCap
-  name: 帽枪弹药 | cap gun cartridge
-  description: 一种模拟手枪弹药，会发出声响和烟雾，但没有实际弹头。 | A mock pistol cartridge that makes noise and smoke, but has no actual projectile.
+  name: "cap gun cartridge"
+  description: "A mock pistol cartridge that makes noise and smoke, but has no actual projectile."
   components:
   - type: CartridgeAmmo
     proto: BulletCap

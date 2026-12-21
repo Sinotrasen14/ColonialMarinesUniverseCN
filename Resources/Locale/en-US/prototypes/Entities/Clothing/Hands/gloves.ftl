@@ -1,0 +1,1 @@
+ent-ClothingHandsGlovesLatex = { "latex gloves" }

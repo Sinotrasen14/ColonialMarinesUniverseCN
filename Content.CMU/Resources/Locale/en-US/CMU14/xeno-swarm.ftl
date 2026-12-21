@@ -15,22 +15,15 @@ cmu-swarm-rules-automatic = 自动：小型虫会攻击附近的敌人并保护�
 cmu-swarm-add-ally = 与 {$faction} 结盟
 cmu-swarm-remove-ally = 与 {$faction} 解除联盟
 
-ent-CMUActionSwarmRules = 虫群行为与盟友
-    .desc = 设置被动移动或自动攻击，并管理你蜂巢的盟友。
 
-ent-CMUActionSwarmMenu = 小型虫群
-    .desc = 打开命令，用你的小型虫群进行召唤、守卫位置或护送异形。
 
-ent-CMUActionSummonSwarm = 召唤小型虫群
-    .desc = 在蜂巢核心处生成最多十五只 AI 小型虫，每个蜂巢最多二十只存活的小型虫。每十五分钟可使用一次。
-ent-CMUActionGuardSwarm = 虫群守卫标记
-    .desc = 命令你的小型虫移动到一个标记处，分散开来并守卫它。它们在击退附近敌人后会返回。
-ent-CMUActionFollowSwarm = 虫群护送
-    .desc = 命令你的小型虫护送你蜂巢中一只由玩家控制的存活异形，包括你自己，并攻击附近的敌人。
-ent-CMUSwarmLesser = 小型虫群雄蜂
-    .desc = 一只由蜂后指挥的小型、可消耗的雄蜂。
-ent-CMUSwarmGuardMarker = 虫群守卫标记
-    .desc = 蜂后已命令她的小型虫群守卫此位置。
+
+
+
+
+
+
+
 cmu-swarm-disabled = 在此游戏模式中，该蜂后的虫群命令已被禁用。
 
 cmu-swarm-ovi-note = 蜂后命令链接。下达的命令在脱离后仍会继续执行。
@@ -75,6 +68,5 @@ cmu-swarm-aggression-short-aggressive = 激进
 cmu-swarm-structure-wall = 树脂墙
 cmu-swarm-structure-membrane = 树脂膜
 cmu-swarm-structure-door = 树脂门
-ent-CMUActionPlaceSwarmOrder = 放置虫群命令标记
-    .desc = 放置蜂后虫群面板中准备好的命令或战术标记。
+
 cmu-swarm-patrol-limit = 此路线已有八个点。取消勾选“添加巡逻点”以开始新路线。

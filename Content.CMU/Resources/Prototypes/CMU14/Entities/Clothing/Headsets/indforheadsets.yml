@@ -9,7 +9,7 @@
 - type: entity
   parent: AU14EncryptionKey
   id: AU14EncryptionKeyIndforProvost
-  name: 教务长加密密钥
+  name: "Provost encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -20,7 +20,7 @@
 - type: entity
   parent: AU14HeadsetMilitaryBase
   id: AU14HeadsetProvostAllCommand
-  name: 教务长耳机
+  name: "provost headset"
   suffix: Gov/Opfor CMD
   components:
   - type: Sprite

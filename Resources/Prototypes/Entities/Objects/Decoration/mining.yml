@@ -1,8 +1,8 @@
 - type: entity
   parent: StructureHealthFurnitureWeak
   id: WoodenSign
-  name: 木制标牌 | wooden sign
-  description: 他正指向某个地方。 | He's pointing somewhere.
+  name: "wooden sign"
+  description: "He's pointing somewhere."
   components:
   - type: Clickable
   - type: InteractionOutline
@@ -89,8 +89,8 @@
 - type: entity
   parent: BaseWoodenSupport
   id: WoodenSupport
-  name: 木质支架 | wooden support
-  description: 增加你对石头不会砸到头的信心。 | Increases your confidence that a rock won't fall on your head.
+  name: "wooden support"
+  description: "Increases your confidence that a rock won't fall on your head."
   components:
   - type: StructuralSupport
     isVerticalSupport: true
@@ -109,7 +109,7 @@
 - type: entity
   parent: BaseWoodenSupport
   id: WoodenSupportBeam
-  name: 木质支撑梁 | wooden support beam
+  name: "wooden support beam"
   components:
   - type: StructuralSupport
     isVerticalSupport: true
@@ -131,8 +131,8 @@
 - type: entity
   parent: BaseWoodenSupport
   id: WoodenSupportWall
-  name: 木质支撑墙 | wooden support wall
-  description: 一堵老旧、腐烂的墙。 | An old, rotten wall.
+  name: "wooden support wall"
+  description: "An old, rotten wall."
   components:
   - type: Tag
     tags:

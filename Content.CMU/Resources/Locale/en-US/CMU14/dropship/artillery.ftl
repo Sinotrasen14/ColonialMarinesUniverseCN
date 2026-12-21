@@ -1,57 +1,56 @@
-ent-CMUDropshipAmmoHowitzerRackHEFrag = M137 105mm 高爆破片弹架
-ent-CMUDropshipAmmoHowitzerRackHEFrag-desc = 一个重型弹架，可容纳四枚用于 M137 105mm 榴弹炮的 PGU-45/B 105mm 高爆破片弹。太重而无法携带——请拖拽它，或使用动力装载机移动它。
-ent-CMUDropshipAmmoHowitzerRackHEAT = M137 105mm 破甲弹架
-ent-CMUDropshipAmmoHowitzerRackHEAT-desc = 一个重型弹架，可容纳四枚用于 M137 105mm 榴弹炮的 PGU-46/B 105mm 高爆反坦克弹。太重而无法携带——请拖拽它，或使用动力装载机移动它。
-ent-CMUDropshipAmmoHowitzerRackAirburst = M137 105mm 空爆弹架
-ent-CMUDropshipAmmoHowitzerRackAirburst-desc = 一个重型弹架，可容纳四枚用于 M137 105mm 榴弹炮的 PGU-47/B 105mm 高爆空爆弹。太重而无法携带——请拖拽它，或使用动力装载机移动它。
 
-ent-CMUDropshipAttachmentBOFORS = L/60 40mm BOFORS 机炮
-ent-CMUDropshipAttachmentBOFORS-desc = 一门可在阵地上持续射击的 40mm BOFORS 机炮。它由手动装填的 20 发弹盘供弹。可安装在运输机的外部武器挂点和乘员舱挂点上。
-ent-CMUDropshipAttachmentHowitzer = M137 105mm 榴弹炮
-ent-CMUDropshipAttachmentHowitzer-desc = 一门能够摧毁加固阵地的 105mm 榴弹炮。该型号只能容纳一发炮弹，但若安装在内部，可在飞行中重新装填。可安装在运输机的外部武器挂点和乘员舱挂点上。
 
-ent-CMUDropshipAmmoBOFORSMagHE = 40mm BOFORS 高爆弹匣
-ent-CMUDropshipAmmoBOFORSMagHE-desc = 一个装有 20 发 40mm 高爆 BOFORS 炮弹的弹匣。手动装入 L/60 40mm BOFORS 机炮。
-ent-CMUDropshipAmmoBOFORSMagAP = 40mm BOFORS 穿甲弹匣
-ent-CMUDropshipAmmoBOFORSMagAP-desc = 一个装有 20 发 40mm 穿甲 BOFORS 炮弹的弹匣。手动装入 L/60 40mm BOFORS 机炮。
-ent-CMUDropshipAmmoBOFORSMagAirburst = 40mm BOFORS 空爆弹匣
-ent-CMUDropshipAmmoBOFORSMagAirburst-desc = 一个装有 20 发 40mm 空爆 BOFORS 炮弹的弹匣，可在广阔区域内散布破片。手动装入 L/60 40mm BOFORS 机炮。
-ent-CMUDropshipAmmoBOFORSMagHEAT = 40mm BOFORS 破甲弹匣
-ent-CMUDropshipAmmoBOFORSMagHEAT-desc = 一个装有 20 发 40mm 高爆反坦克 BOFORS 炮弹的弹匣。手动装入 L/60 40mm BOFORS 机炮。
-ent-CMUDropshipAmmoBOFORSMagIncendiary = 40mm BOFORS 燃烧弹匣
-ent-CMUDropshipAmmoBOFORSMagIncendiary-desc = 一个装有 20 发 40mm 燃烧 BOFORS 炮弹的弹匣，可点燃目标区域。手动装入 L/60 40mm BOFORS 机炮。
-ent-CMUDropshipAmmoBOFORSTray = 40mm BOFORS 弹药托盘
-ent-CMUDropshipAmmoBOFORSTrayHE = 40mm BOFORS 高爆弹药托盘
-ent-CMUDropshipAmmoBOFORSTrayHE-desc = 一个重型托盘，可容纳三个用于 L/60 BOFORS 机炮的 20 发 40mm 高爆弹匣。太重而无法携带——请拖拽它，或使用动力装载机移动它。
-ent-CMUDropshipAmmoBOFORSTrayAP = 40mm BOFORS 穿甲弹药托盘
-ent-CMUDropshipAmmoBOFORSTrayAP-desc = 一个重型托盘，可容纳三个用于 L/60 BOFORS 机炮的 20 发 40mm 穿甲弹匣。太重而无法携带——请拖拽它，或使用动力装载机移动它。
-ent-CMUDropshipAmmoBOFORSTrayAirburst = 40mm BOFORS 空爆弹药托盘
-ent-CMUDropshipAmmoBOFORSTrayAirburst-desc = 一个重型托盘，可容纳三个用于 L/60 BOFORS 机炮的 20 发 40mm 空爆弹匣。太重而无法携带——请拖拽它，或使用动力装载机移动它。
-ent-CMUDropshipAmmoBOFORSTrayHEAT = 40mm BOFORS 破甲弹药托盘
-ent-CMUDropshipAmmoBOFORSTrayHEAT-desc = 一个重型托盘，可容纳三个用于 L/60 BOFORS 机炮的 20 发 40mm 破甲弹匣。太重而无法携带——请拖拽它，或使用动力装载机移动它。
-ent-CMUDropshipAmmoBOFORSTrayIncendiary = 40mm BOFORS 燃烧弹药托盘
-ent-CMUDropshipAmmoBOFORSTrayIncendiary-desc = 一个重型托盘，可容纳三个用于 L/60 BOFORS 机炮的 20 发 40mm 燃烧弹匣。太重而无法携带——请拖拽它，或使用动力装载机移动它。
 
-ent-CMUDropshipAmmoHowitzerHE = PGU-44/B 105mm 高爆弹
-ent-CMUDropshipAmmoHowitzerHE-desc = PGU-44/B 是一种威力强大的 105mm 高爆弹，专为摧毁加固阵地而设计。必须手动装入 M137 105mm 榴弹炮。
-ent-CMUDropshipAmmoHowitzerHEFrag = PGU-45/B 105mm 高爆破片弹
-ent-CMUDropshipAmmoHowitzerHEFrag-desc = PGU-45/B 是一种 105mm 高爆破片弹，可在广阔区域内散布致命破片。必须手动装入 M137 105mm 榴弹炮。
-ent-CMUDropshipAmmoHowitzerHEAT = PGU-46/B 105mm 高爆反坦克弹
-ent-CMUDropshipAmmoHowitzerHEAT-desc = PGU-46/B 是一种 105mm 高爆反坦克弹，专为击穿坚固和装甲目标而制造。必须手动装入 M137 105mm 榴弹炮。
-ent-CMUDropshipAmmoHowitzerAirburst = PGU-47/B 105mm 高爆空爆弹
-ent-CMUDropshipAmmoHowitzerAirburst-desc = PGU-47/B 是一种 105mm 高爆空爆弹，可在目标上方引爆，将子弹药散布到广阔区域。必须手动装入 M137 105mm 榴弹炮。
-ent-CMUDropshipAmmoHowitzerRackHE = M137 105mm 高爆弹架
-ent-CMUDropshipAmmoHowitzerRackHE-desc = 一个重型弹架，可容纳四枚用于 M137 105mm 榴弹炮的 PGU-44/B 105mm 高爆弹。太重而无法携带——请拖拽它，或使用动力装载机移动它。
 
-ent-CMUDropshipAttachmentJDAMBombClamp = JDAM 炸弹挂架
-ent-CMUDropshipAttachmentJDAMBombClamp-desc = 一个 JDAM 炸弹挂架，可容纳一枚 JDAM 系列炸弹。可安装在运输机的乘员舱挂点上。
-ent-CMUDropshipAmmoJDAMHE = GBU-89B JDAM（高爆）
-ent-CMUDropshipAmmoJDAMHE-desc = GBU-89B 联合直接攻击弹药是一种老旧但可靠的大型制导弹药。它的飞行时间过长，但能夷平整栋建筑。装入 JDAM 炸弹挂架。
-ent-CMUDropshipAmmoJDAMIncendiary = GBU-89C/N JDAM-I（燃烧）
-ent-CMUDropshipAmmoJDAMIncendiary-desc = GBU-89C/N 联合直接攻击弹药是一种老旧但可靠的大型制导弹药，装有凝固汽油弹头。它能夷平并点燃整栋建筑。装入 JDAM 炸弹挂架。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ent-CMUDropshipAmmoJDAMAP = GBU-89D/AP JDAM-AP
-ent-CMUDropshipAmmoJDAMAP-desc = GBU-89D/AP 联合直接攻击弹药牺牲爆炸半径，换装硬化侵彻弹头，能够击穿加固结构和装甲。装入 JDAM 炸弹挂架。
+
 ent-CMUDropshipAmmoJDAMCluster = GBU-89E/CL JDAM-CLUSTER
-ent-CMUDropshipAmmoJDAMCluster-desc = GBU-89E/CL 联合直接攻击弹药会在广阔区域内散开成一片低当量子弹药。装入 JDAM 炸弹挂架。
+
 ent-CMUDropshipAmmoJDAMNapalm = GBU-89F/N JDAM-NAPALM
-ent-CMUDropshipAmmoJDAMNapalm-desc = GBU-89F/N 联合直接攻击弹药会让目标区域笼罩在持续燃烧的凝固汽油火暴中。装入 JDAM 炸弹挂架。

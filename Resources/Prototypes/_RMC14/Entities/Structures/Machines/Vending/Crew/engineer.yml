@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechCrewMaintTech
-  name: ColMarTech维修技师设备架
-  description: 一个连接到庞大维修技师标准装备储存库的自动化设备架。
+  name: "ColMarTech Maintenance Technician Equipment Rack"
+  description: "An automated rack hooked up to a colossal storage of Maintenance Technician standard-issue equipment."
   components:
   - type: AccessReader
     access:
@@ -111,8 +111,8 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: CMVendorBundleCrewMaintenanceEssentials
-  name: 必备维护套装
-  description: 包含一个手电筒和一个灯具更换器。
+  name: "essential maintenance set"
+  description: "Contains a flashlight and a light replacer."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/Janitorial/light_replacer.rsi

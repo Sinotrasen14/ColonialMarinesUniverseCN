@@ -5,15 +5,15 @@
   - RMCBaseMarineArmorLight
   - RMCAllowSuitStorageClothingArmorRoyal
   id: RMCArmorRoyal
-  name: 红隼装甲背心
-  description: 由皇家皇冠海军陆战队设计的一套装甲，具备模块化、灵活和轻便的特点。
+  name: "kestrel armoured vest"
+  description: "A suit of armor designed by the Royal Crown Marines to be modular, flexible, and lightweight."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Royal/light.rsi
 - type: entity
   parent: RMCArmorRoyal
   id: RMCArmorRoyalLight
-  name: 红隼轻型装甲背心
+  name: "kestrel light armoured vest"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Royal/light.rsi
@@ -29,7 +29,7 @@
 - type: entity
   parent: RMCArmorRoyal
   id: RMCArmorRoyalPadded
-  name: 红隼装甲携行背心
+  name: "kestrel armoured carry vest"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Royal/padded.rsi
@@ -39,7 +39,7 @@
 - type: entity
   parent: RMCArmorRoyal
   id: RMCArmorRoyalHarness
-  name: 红隼装甲智能枪挂具
+  name: "kestrel armoured smart gun harness"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Royal/padded.rsi
@@ -57,7 +57,7 @@
 - type: entity
   parent: RMCArmorRoyalPadded
   id: RMCArmorRoyalPointman
-  name: 红隼尖兵护甲
+  name: "kestrel pointman armour"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Royal/pointman.rsi
@@ -134,8 +134,8 @@
 - type: entity
   parent: RMCArmorRoyal
   id: RMCArmorParaVest
-  name: 苍鹰空降背心
-  description: 一种专为 IASF 空降兵设计的轻量、高机动性防弹背心。由维兰德-尤坦尼开发，苍鹰在提供关键防护的同时，确保空降兵在高风险突入行动中保持完全的行动自由。先进复合装甲板和加固织带使其能有效抵御弹片和轻武器火力，为那些快速出击、猛烈打击的人员在防御与敏捷之间实现完美平衡。
+  name: "goshawk airborne vest"
+  description: "A lightweight, high-mobility flak vest designed for the IASF Paratroopers. Developed by Weyland-Yutani, the Goshawk offers crucial protection while ensuring paratroopers retain full freedom of movement during high-risk insertions. Advanced composite plating and reinforced webbing make it effective against shrapnel and small-arms fire, striking the perfect balance between defense and agility for those who strike fast and strike hard."
   suffix: Survivor, Paratrooper
   components:
   - type: Sprite
@@ -155,7 +155,7 @@
 - type: entity
   parent: RMCArmorParaVest
   id: RMCArmorParaSynthVest
-  name: 苍鹰空降合成背心
+  name: "goshawk airborne synthetic vest"
   description: A lightweight, high-mobility flak vest designed for synthetic units
     attached to the IASF Paratrooper regiments. Developed by Weyland-Yutani, the Goshawk
     offers crucial protection while ensuring paratroopers retain full freedom of movement

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallKutjevoRock
-  name: 岩壁
-  description: 高耸的沙岩。雄伟。令人惊叹。引人注目。
+  name: "rock wall"
+  description: "Tall sandy rocks. Imposing. Impressive. Attention grabbing."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/kutjevo_rock.rsi
@@ -38,8 +38,8 @@
 - type: entity
   parent: CMWallMetal
   id: RMCWallKutjevo
-  name: 殖民地墙
-  description: 布满灰尘、磨损严重的墙壁，曾经建造得坚固耐久。
+  name: "colony wall"
+  description: "Dusty worn down walls that were once built to last."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/kutjevo_wall.rsi
@@ -57,8 +57,8 @@
 - type: entity
   parent: RMCBaseWallReinforced
   id: RMCWallKutjevoReinforced
-  name: 加固的殖民地墙
-  description: 布满灰尘、磨损破旧的墙壁，曾经建造得经久耐用。这一面经过了加固。
+  name: "reinforced colony wall"
+  description: "Dusty worn down walls that were once built to last. This one is reinforced"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/kutjevo_rwall.rsi
@@ -76,8 +76,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallKutjevoHull
-  name: 重型加固殖民地墙
-  description: 布满灰尘、磨损破旧的墙壁，曾经建造得经久耐用。而这一堵坚不可摧。
+  name: "heavy reinforced colony wall"
+  description: "Dusty worn down walls that were once built to last. This one is indestructible."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/kutjevo_rwall.rsi

@@ -11,7 +11,7 @@
 - type: entity
   abstract: true
   id: RMCAreaBase
-  name: 区域
+  name: "area"
   suffix: Area
   placement:
     mode: SnapgridCenter
@@ -44,7 +44,7 @@
   parent: RMCAreaBase
   abstract: true
   id: RMCAreaProtectionZero
-  name: 保护 0
+  name: "protection 0"
   components:
   - type: Area
     CAS: true
@@ -62,20 +62,20 @@
   parent: RMCAreaProtectionZero
   abstract: true
   id: RMCAreaNone
-  name: 无
+  name: "none"
 
 - type: entity
   parent: RMCAreaProtectionZero
   abstract: true
   id: RMCAreaGlass
-  name: 玻璃
+  name: "glass"
 
 - type: entity
   # CMU14: parent: RMCAreaBase
   parent: RMCAreaProtectionZero
   abstract: true
   id: RMCAreaProtectionOne
-  name: 保护 1
+  name: "protection 1"
   components:
   - type: Area
     lasing: false
@@ -88,14 +88,14 @@
   parent: RMCAreaProtectionOne
   abstract: true
   id: RMCAreaProtectionMetal
-  name: 金属
+  name: "metal"
 
 - type: entity
   # CMU14: parent: RMCAreaBase
   parent: RMCAreaProtectionOne
   abstract: true
   id: RMCAreaProtectionTwo
-  name: 保护 2
+  name: "protection 2"
   components:
   - type: Area
     fulton: false
@@ -106,20 +106,20 @@
   parent: RMCAreaProtectionTwo
   abstract: true
   id: RMCAreaUndergroundAllowCAS
-  name: 地下允许cas
+  name: "underground allow cas"
 
 - type: entity
   parent: RMCAreaProtectionTwo
   abstract: true
   id: RMCAreaUndergroundMetalAllowCAS
-  name: 地下金属合金外壳
+  name: "underground metal allow cas"
 
 - type: entity
   # CMU14: parent: RMCAreaBase
   parent: RMCAreaProtectionTwo
   abstract: true
   id: RMCAreaProtectionThree
-  name: 防护3
+  name: "protection 3"
   components:
   - type: Area
     CAS: false
@@ -128,20 +128,20 @@
   parent: RMCAreaProtectionThree
   abstract: true
   id: RMCAreaUndergroundBlockCAS
-  name: 地下区块CAS
+  name: "underground block cas"
 
 - type: entity
   parent: RMCAreaProtectionThree
   abstract: true
   id: RMCAreaUndergroundMetalBlockCAS
-  name: 地下金属块 cas
+  name: "underground metal block cas"
 
 - type: entity
   # CMU14: parent: RMCAreaBase
   parent: RMCAreaProtectionThree
   abstract: true
   id: RMCAreaProtectionFour
-  name: 保护4
+  name: "protection 4"
   components:
   - type: Area
     OB: false
@@ -150,28 +150,28 @@
   parent: RMCAreaProtectionFour
   abstract: true
   id: RMCAreaDeepUnderground
-  name: 地下深处
+  name: "deep underground"
 
 - type: entity
   parent: RMCAreaProtectionFour
   abstract: true
   id: RMCAreaDeepUndergroundMetal
-  name: 深层地下金属
+  name: "deep underground metal"
 
 - type: entity
   parent: RMCAreaProtectionFour
   abstract: true
   id: RMCAreaReinforcedMetal
-  name: 强化金属
+  name: "reinforced metal"
 
 - type: entity
   parent: RMCAreaProtectionFour
   abstract: true
   id: RMCAreaResin
-  name: 树脂
+  name: "resin"
 
 - type: entity
   parent: RMCAreaProtectionFour
   abstract: true
   id: RMCAreaMax
-  name: 马克斯
+  name: "max"

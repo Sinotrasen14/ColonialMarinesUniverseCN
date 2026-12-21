@@ -1,21 +1,12 @@
-# K9 entities
-ent-AU14MobK9 = 合成K9
-  .desc = 由互洛因生产的合成狗。无特殊挽具装备的标准型号。
 
-ent-AU14MobK9GhostRole = 合成K9
-  .suffix = 幽灵角色
-ent-AU14MobK9GhostRoleGOVFOR = 合成K9
-  .suffix = GOVFOR，幽灵角色
-ent-AU14MobK9MP = 宪兵K9
-  .desc = 由互洛因生产的合成狗，配备宪兵挽具。
-ent-AU14MobK9MPGhostRole = 宪兵K9
-  .suffix = 宪兵，幽灵角色
-ent-AU14MobK9MPGhostRoleGOVFOR = 宪兵K9
-  .suffix = 宪兵，GOVFOR
-ent-AU14MobK9BagMedic = 搜救K9
-  .desc = 由互洛因生产的合成狗，配备用于携带医疗物资的挽具。
-ent-AU14MobK9BagMedicGhostRole = 搜救K9
-  .suffix = 搜救，幽灵角色
+
+
+
+
+
+
+
+
 ent-AU14MobK9BagMedicGhostRoleGOVFOR = 搜救K9
   .suffix = 搜救，GOVFOR
   .desc = A Hyperdyne-produced synthetic dog. Standard model without special harness gear.
@@ -28,28 +19,19 @@ ent-AU14MobK9BagMedicGhostRoleGOVFOR = 搜救K9
   .suffix = S&R, Ghost Role
   .suffix = S&R, GOVFOR
 
-# K9 Dog Actions
-ent-RMCActionK9ArmGrab = 咬住手臂
-  .desc = 咬住目标的手臂，将其束缚并拖拽。再次使用会将其绊倒在地。
 
-ent-RMCActionK9TrackMaster = 追踪主人
-  .desc = 使用声学和生物识别传感器计算与绑定主人的距离和方向。
 
-ent-RMCActionK9RequestMaster = 请求绑定
-  .desc = 请求附近的陆战队员进行绑定。仅授予访问权限和追踪功能——无训导员指令。
 
-# Handler Actions
-ent-RMCActionK9Tame = 授权（驯服）
-  .desc = 向合成K9单位发送授权请求，成为其训导员。
 
-ent-RMCActionK9SicEm = 咬他！
-  .desc = 标记一个敌方目标。你所有已绑定的K9对该目标的近战伤害提高。
 
-ent-RMCActionK9Evacuate = 撤离！
-  .desc = 命令你的狗撤离一名友军。K9将拖拽他们且无速度惩罚，同时移动速度提高。
 
-ent-RMCActionK9GoodBoy = 好孩子
-  .desc = 抚摸并称赞你忠诚的合成伙伴。
+
+
+
+
+
+
+
 
 rmc-action-k9-arm-grab = 咬住手臂
 rmc-action-k9-arm-grab-desc = 咬住目标的手臂，将其束缚并拖拽。再次使用会将其绊倒在地。

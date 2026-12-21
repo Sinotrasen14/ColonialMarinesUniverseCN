@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseWallmountMetallic, StructureHealthMachineFlimsy]
   id: StationMapBroken
-  name: 车站地图 | station map
-  description: 周围车站的虚拟地图。 | A virtual map of the surrounding station.
+  name: "station map"
+  description: "A virtual map of the surrounding station."
   suffix: Wall broken
   components:
   - type: Sprite
@@ -31,8 +31,8 @@
 - type: entity
   parent: [BaseWallmountMachine, StructureHealthMachineWeak]
   id: StationMap
-  name: 空间站地图 | station map
-  description: 周围空间站的虚拟地图。 | A virtual map of the surrounding station.
+  name: "station map"
+  description: "A virtual map of the surrounding station."
   suffix: Wall
   components:
   - type: WallMount
@@ -106,8 +106,8 @@
 - type: entity
   parent: [BaseWallmountMetallic, StructureHealthMachineFlimsy]
   id: StationMapAssembly
-  name: 车站地图组件 | station map assembly
-  description: 车站地图组件。 | A station map assembly.
+  name: "station map assembly"
+  description: "A station map assembly."
   components:
   - type: WallMount
     arc: 360

@@ -1,9 +1,9 @@
 - type: entity
   parent: AccessConfiguratorUniversal
   id: RMCAdminAccessConfigurator
-  name: 管理员访问配置器
+  name: "admin access configurator"
   suffix: RMC, Admin
-  description: 如拾获，请交至最近的最高指挥部官员。
+  description: "If found, please return to your nearest High Command official."
   components:
   - type: AccessOverrider
     accessLevels:

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMVendor
   id: AU14VendorKoorCigs
-  name: 库兰德香烟机
-  description: 这些自动售货机由库兰德公司制造，属于其“工人士气套装”的一部分，曾是深孔矿工、轨道钻井队和契约劳工殖民地的标准配给。当库兰德意识到卖香烟比钻石油或搬石头更赚钱时，他们一夜之间裁掉了32000名工人，全面转向烟草生产。机器留了下来，如今装满了他们唯一还在生产的东西。
+  name: "Koorlander Cigarette Machine"
+  description: "Manufactured by the Koorlander Corporation as part of their \"Worker Morale Suite,\" these vending units were once standard issue for deep-bore miners, orbital rig crews and indentured work colonies. When Koorlander realized it was more profitable to sell cigarettes than drill oil or move rock, they laid off 32000 workers overnight and pivoted entirely to tobacco production. The machines stayed behind, now full of the only thing they still make."
   components:
   - type: XenoCrusherChargable
     setDamage:
@@ -26,8 +26,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14CivilianSnowflakeVendor
-  name: 雪花服装售货机
-  description: "一台装着你所需全部衣物的售货机。你可真是个他妈的小雪花呢……真特别。"
+  name: "Snowflake Clothing Vendor"
+  description: "A vendor containing all the clothes you would ever need. You're such a fuckin' snowflake huh... so special."
   suffix: Civ
   components:
   - type: Sprite
@@ -243,8 +243,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14JOGenericVendor
-  name: 参谋军官装备架
-  description: 一个连接到初级军官装备小型储藏库的自动化货架。上面挂着一块木牌，用红色记号笔写着“已移走”。后面的界面显示它几乎没有通常的库存。
+  name: "staff officer equipment rack"
+  description: "An automated rack hooked up to a small storage of junior officer equipment. There's a wooden sign hanging, with a red marker written on it that reads \"moved\". Behind it the interface shows its barely holding any of the usual stock."
   components:
   - type: AU14VendorJO
   - type: Sprite
@@ -306,8 +306,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14MilitaryPolicemanGenericVendor
-  name: 宪兵装备架
-  description: 一个连接到宪兵装备小型储藏库的自动化货架。
+  name: "military policeman equipment rack"
+  description: "An automated rack hooked up to a small storage of military police equipment."
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/assortedequipment.rsi
@@ -366,8 +366,8 @@
 - type: entity
   parent: ColMarTechBase
   id: AU14MilitaryDoctorGenericVendor
-  name: 军医装备架
-  description: 一个与小型军医装备储存装置相连的自动装备架。
+  name: "military doctor equipment rack"
+  description: "An automated rack hooked up to a small storage of military doctor equipment."
   components:
   - type: Sprite
     sprite: CMU14/Structures/Vendors/assortedequipment.rsi
@@ -448,8 +448,8 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: AU14VendorBundleMilitaryDoctorEssentials
-  name: 必备医生套装
-  description: 必备医生装备。
+  name: "essential doctor set"
+  description: "Essential doctor equipment."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Medical/first_aid_kits.rsi
@@ -525,8 +525,8 @@
 - type: entity
   parent: [ColMarTechBase, AU14VendorWeaponsSpecialistGearBase]
   id: AU14SpecVend
-  name: 武器专家装备架
-  description: 武器专家的自动装备架。
+  name: "weapons specialist gear rack"
+  description: "An automated gear rack for Weapons Specialists."
   components:
   - type: RMCVendorSpecialist
   - type: AccessReader

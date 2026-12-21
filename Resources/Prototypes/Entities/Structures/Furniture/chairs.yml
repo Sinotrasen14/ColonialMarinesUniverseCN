@@ -3,8 +3,8 @@
 - type: entity
   abstract: true
   id: SeatBase
-  name: 椅子 | chair
-  description: 你坐在这上面。要么自愿，要么被迫。 | You sit in this. Either by will or force.
+  name: "chair"
+  description: "You sit in this. Either by will or force."
   placement:
     mode: PlaceFree
   components:
@@ -45,7 +45,7 @@
   abstract: true
   parent: SeatBase
   id: UnanchoredChairBase
-  name: 椅子 | chair
+  name: "chair"
   components:
   - type: Anchorable
   - type: Rotatable
@@ -55,7 +55,7 @@
   abstract: true
   parent: UnanchoredChairBase
   id: ChairBase
-  name: 椅子 | chair
+  name: "chair"
   placement:
     mode: SnapgridCenter
   components:
@@ -69,7 +69,7 @@
   abstract: true
   parent: UnanchoredChairBase
   id: OfficeChairBase
-  name: 椅子 | chair
+  name: "chair"
   components:
   - type: Rotatable
     rotateWhileAnchored: true
@@ -95,7 +95,7 @@
   abstract: true
   parent: OfficeChairBase
   id: StoolBase
-  name: 凳子 | stool
+  name: "stool"
   components:
   - type: Physics
     bodyType: Static
@@ -107,7 +107,7 @@
 - type: entity
   parent: [ChairBase, StructureHealthFurniture]
   id: Chair
-  name: 椅子 | chair
+  name: "chair"
   components:
   - type: Sprite
     state: chair
@@ -131,7 +131,7 @@
             max: 1
 
 - type: entity
-  name: 椅子 | chair
+  name: "chair"
   id: ChairGreyscale
   parent: Chair
   suffix: White
@@ -142,8 +142,8 @@
 - type: entity
   parent: [ChairBase, StructureHealthFurniture]
   id: Stool
-  name: 粪便 | stool
-  description: 涂抹臀部。 | Apply butt.
+  name: "stool"
+  description: "Apply butt."
   components:
   - type: Sprite
     state: stool
@@ -158,7 +158,7 @@
 - type: entity
   parent: [StoolBase, StructureHealthFurniture]
   id: StoolBar
-  name: 吧台凳 | bar stool
+  name: "bar stool"
   components:
   - type: Sprite
     state: bar
@@ -173,7 +173,7 @@
 - type: entity
   parent: [StoolBase, StructureHealthFurniture]
   id: ChairBrass
-  name: 黄铜椅子 | brass chair
+  name: "brass chair"
   components:
   - type: Sprite
     state: brass_chair
@@ -194,7 +194,7 @@
 - type: entity
   parent: [OfficeChairVehicleBase, StructureHealthFurniture]
   id: ChairOfficeLight
-  name: 白色办公椅 | white office chair
+  name: "white office chair"
   components:
   - type: Sprite
     state: office-white
@@ -209,7 +209,7 @@
 - type: entity
   parent: OfficeChairVehicleBase
   id: ChairOfficeDark
-  name: 深色办公椅 | dark office chair
+  name: "dark office chair"
   components:
   - type: Sprite
     state: office-dark
@@ -220,8 +220,8 @@
 - type: entity
   parent: [ChairBase, StructureHealthFurniture]
   id: ComfyChair
-  name: 舒适椅子 | comfy chair
-  description: 它看起来很舒服。 | It looks comfy.
+  name: "comfy chair"
+  description: "It looks comfy."
   components:
   - type: Sprite
     state: comfy
@@ -236,8 +236,8 @@
 - type: entity
   parent: [ChairBase, StructureHealthFurniture]
   id: ChairPilotSeat
-  name: 驾驶员座椅 | pilot seat
-  description: 一艘著名飞船的驾驶员座椅。 | The pilot seat of a prestigious ship.
+  name: "pilot seat"
+  description: "The pilot seat of a prestigious ship."
   components:
   - type: Sprite
     state: shuttle
@@ -252,7 +252,7 @@
 - type: entity
   parent: [UnanchoredChairBase, StructureHealthFurniture]
   id: ChairWood
-  name: 木椅 | wooden chair
+  name: "wooden chair"
   components:
   - type: Sprite
     state: wooden
@@ -285,8 +285,8 @@
 - type: entity
   parent: ChairWood
   id: ChairRitual
-  name: 仪式椅 | ritual chair
-  description: 看起来不舒服。 | Looks uncomfortable.
+  name: "ritual chair"
+  description: "Looks uncomfortable."
   components:
   - type: Sprite
     state: ritual
@@ -296,9 +296,9 @@
 
 - type: entity
   parent: [UnanchoredChairBase, StructureHealthFurniture]
-  name: 肉椅 | meat chair
+  name: "meat chair"
   id: ChairMeat
-  description: 不舒服地出汗。 | Uncomfortably sweaty.
+  description: "Uncomfortably sweaty."
   components:
   - type: Sprite
     state: meat
@@ -319,10 +319,10 @@
           MaterialSheetMeat1: *Min0Max1
 
 - type: entity
-  name: 被诅咒的椅子 | cursed chair
+  name: "cursed chair"
   id: ChairCursed
   parent: ChairWood
-  description: 它正回望着你。 | It's staring back.
+  description: "It's staring back."
   components:
   - type: Sprite
     state: cursed
@@ -343,8 +343,8 @@
 - type: entity
   parent: [UnanchoredChairBase, StructureHealthFurniture]
   id: ChairWeb
-  name: 网络椅子 | web chair
-  description: 给真正的网络开发者。 | For true web developers.
+  name: "web chair"
+  description: "For true web developers."
   components:
   - type: Sprite
     sprite: Structures/Web/chair.rsi
@@ -370,8 +370,8 @@
 - type: entity
   parent: [SeatBase, BaseDeployFoldable, StructureHealthFurniture]
   id: ChairFolding
-  name: 折叠椅 | folding chair
-  description: 如果你带上六把这样的椅子，你就会成为教堂里最酷的孩子。 | If you carry six of these you become the coolest kid at church.
+  name: "folding chair"
+  description: "If you carry six of these you become the coolest kid at church."
   components:
   - type: Rotatable
   - type: Sprite
@@ -419,8 +419,8 @@
 - type: entity
   parent: [ChairBase, StructureHealthFurniture]
   id: SteelBench
-  name: 钢制长椅 | steel bench
-  description: 为地铁设计的长椅。非常标准的设计。 | A long chair made for a metro. Really standard design.
+  name: "steel bench"
+  description: "A long chair made for a metro. Really standard design."
   components:
   - type: Sprite
     state: steel-bench
@@ -435,8 +435,8 @@
 - type: entity
   parent: [UnanchoredChairBase, StructureHealthFurnitureWeak]
   id: CardStool
-  name: 纸板凳 | cardboard stool
-  description: 一定要*非常*轻柔地坐上去。 | Make sure you sit *really* gently.
+  name: "cardboard stool"
+  description: "Make sure you sit *really* gently."
   components:
   - type: Sprite
     state: card-stool
@@ -460,8 +460,8 @@
 - type: entity
   parent: [ChairBase, StructureHealthFurniture]
   id: WoodenBench
-  name: 木制长椅 | wooden bench
-  description: 你被木刺扎到了吗？好吧，至少它是环保的。 | Did you get a splinter? Well, at least it’s eco friendly.
+  name: "wooden bench"
+  description: "Did you get a splinter? Well, at least it’s eco friendly."
   components:
   - type: Sprite
     state: wooden-bench
@@ -492,7 +492,7 @@
 - type: entity
   parent: [StoolBase, StructureHealthFurniture]
   id: ChairXeno
-  name: 异形椅 | xeno chair
+  name: "xeno chair"
   components:
   - type: Sprite
     state: xeno-chair

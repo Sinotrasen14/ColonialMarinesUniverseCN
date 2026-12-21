@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCHeadsetIconsTSE
   id: RMCHeadsetRoyalMarine
-  name: 皇家海军陆战队耳机
-  description: 一款皇家海军陆战队使用的流线型耳机。外形足够轻薄，可佩戴在他们独特的头盔下。
+  name: "royal marine headset"
+  description: "A sleek headset used by the Royal Crown Marines. Low profile enough to fit under their unique helmets."
   components:
   - type: GrantSquadLeaderTracker
     defaultMode: RCMTeamLead
@@ -21,8 +21,8 @@
 - type: entity
   parent: RMCHeadsetRoyalMarine
   id: RMCHeadsetRoyalMarineLeader
-  name: 皇家海军陆战队领袖的耳机
-  description: 一款皇家海军陆战队使用的时尚耳机。外形足够低矮，可佩戴在他们独特的头盔下。
+  name: "royal marine leader's headset"
+  description: "A sleek headset used by the Royal Crown Marines. Low profile enough to fit under their unique helmets."
   components:
   - type: ContainerFill
     containers:
@@ -33,8 +33,8 @@
 - type: entity
   parent: RMCHeadsetRoyalMarine
   id: RMCHeadsetRoyalMarineOfficer
-  name: 皇家海军陆战队军官耳机
-  description: 一款皇家海军陆战队使用的流线型耳机。外形足够低矮，可佩戴在他们独特的头盔下。这一款更重，承载着责任的重量。
+  name: "royal marine officer's headset"
+  description: "A sleek headset used by the Royal Crown Marines. Low profile enough to fit under their unique helmets. This one is heavier with the weight of responsibility."
   components:
   - type: ContainerFill
     containers:
@@ -45,9 +45,9 @@
 - type: entity
   parent: RMCHeadsetRoyalMarine
   id: RMCHeadsetRoyalMarinePVE
-  name: 皇家海军陆战队耳机
+  name: "royal marine's headset"
   suffix: PVE
-  description: 皇家王冠海军陆战队使用的一款流线型耳麦。其轮廓足够低，能戴在他们独特的头盔下。
+  description: "A sleek headset used by the Royal Crown Marines. Low profile enough to fit under their unique helmets."
   components:
   - type: GrantSquadLeaderTracker
     defaultMode: RCMPVETroopCommander
@@ -62,9 +62,9 @@
 - type: entity
   parent: RMCHeadsetRoyalMarinePVE
   id: RMCHeadsetRoyalMarineLeaderPVE
-  name: 皇家海军陆战队领袖的耳机
+  name: "royal marine leader's headset"
   suffix: PVE
-  description: 皇家王冠海军陆战队使用的一款流线型耳麦。其轮廓足够低，能戴在他们独特的头盔下。这一款则更重，承载着责任的重量。
+  description: "A sleek headset used by the Royal Crown Marines. Low profile enough to fit under their unique helmets. This one is heavier with the weight of responsibility."
   components:
   - type: ContainerFill
     containers:
@@ -75,7 +75,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: RMCEncryptionKeyRoyalMarine
-  name: 皇家海军陆战队无线电加密密钥
+  name: "royal marine radio encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -87,7 +87,7 @@
 - type: entity
   parent: RMCEncryptionKeyRoyalMarine
   id: RMCEncryptionKeyRoyalMarineCommand
-  name: 皇家海军陆战队司令部无线电加密密钥
+  name: "royal marine command radio encryption key"
   components:
   - type: EncryptionKey
     channels:

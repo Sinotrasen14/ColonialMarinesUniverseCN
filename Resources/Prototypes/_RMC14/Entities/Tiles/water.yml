@@ -1,6 +1,6 @@
 - type: entity
   id: CMFloorShallowWaterEntity
-  name: 浅水 | shallow water
+  name: "shallow water"
   description: ""
   placement:
     mode: SnapgridCenter
@@ -76,7 +76,7 @@
 - type: entity
   parent: CMFloorShallowWaterEntity
   id: CMFloorDeepWaterEntity
-  name: 深水 | deep water
+  name: "deep water"
   description: ""
   components:
   - type: Sprite
@@ -98,7 +98,7 @@
 - type: entity
   parent: CMFloorShallowWaterEntity
   id: RMCRiverSorokyne
-  name: 河流 | river
+  name: "river"
   components:
   - type: Sprite
     sprite: _RMC14/Tiles/planet/sorokyne/sorokyne_water.rsi

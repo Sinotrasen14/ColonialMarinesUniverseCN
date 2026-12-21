@@ -19,8 +19,8 @@
   abstract: true
   parent: [DrinkBaseMaterialPorcelain, DrinkBaseCup, DrinkVisualsFill]
   id: DrinkBaseMug
-  name: 杯子 | mug
-  description: 一个杯子。 | A mug.
+  name: "mug"
+  description: "A mug."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug.rsi
@@ -33,8 +33,8 @@
 - type: entity
   parent: [DrinkBaseMaterialGold, DrinkBaseCup]
   id: DrinkGoldenCup
-  name: 金杯 | golden cup
-  description: 一个金杯。 | A golden cup.
+  name: "golden cup"
+  description: "A golden cup."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/golden_cup.rsi
@@ -44,8 +44,8 @@
 - type: entity
   parent: DrinkBaseMug # a teacup is basically a mug
   id: DrinkTeacupEmpty
-  name: 茶杯 | teacup
-  description: 一个素白瓷茶杯。 | A plain white porcelain teacup.
+  name: "teacup"
+  description: "A plain white porcelain teacup."
   components:
   - type: Solution
     solution:
@@ -58,8 +58,8 @@
 - type: entity
   parent: [DrinkBaseMaterialGlass, DrinkBaseCup, DrinkVisualsFillOverlay]
   id: DrinkGlassCoupeShaped
-  name: 浅口香槟杯 | coupe glass
-  description: 经典的细颈浅口香槟杯，银河系各处板条箱上易碎标签的标志性图案。 | A classic thin neck coupe glass, the icon of fragile labels on crates around the galaxy.
+  name: "coupe glass"
+  description: "A classic thin neck coupe glass, the icon of fragile labels on crates around the galaxy."
   components:
   - type: Item
     size: Small
@@ -82,8 +82,8 @@
 - type: entity
   parent: [DrinkBaseMaterialCardboard, DrinkBaseCup, DrinkBaseEmptyTrash, DrinkVisualsFill]
   id: DrinkWaterCup
-  name: 水杯 | water cup
-  description: 一个纸水杯。 | A paper water cup.
+  name: "water cup"
+  description: "A paper water cup."
   components:
   - type: Solution
     solution:
@@ -109,8 +109,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMug
-  name: 马克杯 | mug
-  description: 一个纯白色的马克杯。 | A plain white mug.
+  name: "mug"
+  description: "A plain white mug."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug.rsi
@@ -118,8 +118,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugBlack
-  name: 黑色马克杯 | black mug
-  description: 一个光滑的黑色马克杯。 | A sleek black mug.
+  name: "black mug"
+  description: "A sleek black mug."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_black.rsi
@@ -127,8 +127,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugBlue
-  name: 蓝色马克杯 | blue mug
-  description: 一个蓝色和黑色的马克杯。 | A blue and black mug.
+  name: "blue mug"
+  description: "A blue and black mug."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_blue.rsi
@@ -136,8 +136,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugGreen
-  name: 绿色马克杯 | green mug
-  description: 一个淡绿色和粉色的马克杯。 | A pale green and pink mug.
+  name: "green mug"
+  description: "A pale green and pink mug."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_green.rsi
@@ -145,8 +145,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugDog
-  name: 搞笑狗马克杯 | funny dog mug
-  description: 它看起来像一只卡通比格犬。 | It looks like a cartoon beagle.
+  name: "funny dog mug"
+  description: "It looks like a cartoon beagle."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_dog.rsi
@@ -154,8 +154,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugHeart
-  name: 爱心马克杯 | heart mug
-  description: 一个白色马克杯，上面醒目地印着一颗红心。 | A white mug, it prominently features a red heart.
+  name: "heart mug"
+  description: "A white mug, it prominently features a red heart."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_heart.rsi
@@ -163,8 +163,8 @@
 - type: entity
   parent: [DrinkBaseMaterialMetal, DrinkBaseMug]
   id: DrinkMugMetal
-  name: 金属马克杯 | metal mug
-  description: 一个金属马克杯。你不确定是哪种金属。 | A metal mug. You're not sure which metal.
+  name: "metal mug"
+  description: "A metal mug. You're not sure which metal."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_metal.rsi
@@ -172,8 +172,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugMoebius
-  name: 莫比乌斯马克杯 | moebius mug
-  description: 一个印有莫比乌斯实验室标志的马克杯。连你早晨的咖啡都逃不过企业广告的侵袭。 | A mug with a Moebius Laboratories logo on it. Not even your morning coffee is safe from corporate advertising.
+  name: "moebius mug"
+  description: "A mug with a Moebius Laboratories logo on it. Not even your morning coffee is safe from corporate advertising."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_moebius.rsi
@@ -181,8 +181,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugOne
-  name: "#1马克杯 | #1 mug"
-  description: "一个白色马克杯，上面醒目地印着#1。 | A white mug, it prominently features a #1."
+  name: "#1 mug"
+  description: "A white mug, it prominently features a #1."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_one.rsi
@@ -190,8 +190,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugRainbow
-  name: 彩虹马克杯 | rainbow mug
-  description: 一个彩虹马克杯。它的色彩几乎像焊工一样刺眼。 | A rainbow mug. The colors are almost as blinding as a welder.
+  name: "rainbow mug"
+  description: "A rainbow mug. The colors are almost as blinding as a welder."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_rainbow.rsi
@@ -199,8 +199,8 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkMugRed
-  name: 红色马克杯 | red mug
-  description: 一个红黑相间的马克杯。 | A red and black mug.
+  name: "red mug"
+  description: "A red and black mug."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Drinks/mug_red.rsi
@@ -210,9 +210,9 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkHotCoco
-  name: 热巧克力 | hot chocolate
+  name: "hot chocolate"
   suffix: Full
-  description: 一种由融化的巧克力和加热的牛奶组成的热饮。 | A heated drink consisting melted chocolate and heated milk.
+  description: "A heated drink consisting melted chocolate and heated milk."
   components:
   - type: Solution
     solution:
@@ -233,9 +233,9 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkHotCoffee
-  name: 咖啡 | coffee
+  name: "coffee"
   suffix: Full
-  description: 咖啡是一种由咖啡树烘焙种子（通常称为咖啡豆）制成的冲泡饮品。 | Coffee is a brewed drink prepared from roasted seeds, commonly called coffee beans, of the coffee plant.
+  description: "Coffee is a brewed drink prepared from roasted seeds, commonly called coffee beans, of the coffee plant."
   components:
   - type: Solution
     solution:
@@ -256,9 +256,9 @@
 - type: entity
   parent: DrinkBaseMug
   id: DrinkCafeLatte
-  name: 咖啡拿铁 | cafe latte
+  name: "cafe latte"
   suffix: Full
-  description: 一杯香浓可口的饮品，适合阅读时享用。 | A nice, strong and tasty beverage while you are reading.
+  description: "A nice, strong and tasty beverage while you are reading."
   components:
   - type: Solution
     solution:
@@ -283,7 +283,7 @@
 - type: entity
   parent: DrinkTeacupEmpty
   id: DrinkTeacup
-  name: 茶 | tea
+  name: "tea"
   components:
   - type: Solution
     solution:
@@ -299,7 +299,7 @@
 - type: entity
   parent: DrinkTeacupEmpty
   id: DrinkGreenTea
-  name: 绿茶 | green tea
+  name: "green tea"
   components:
   - type: Solution
     solution:
@@ -316,8 +316,8 @@
 - type: entity
   parent: [DrinkBaseMaterialPlastic, SolutionSmall, DrinkBaseCup]
   id: DrinkLean
-  name: 葡萄汁 | grape juice
-  description: 该死，不许寻开心。 | Damn, no fun allowed.
+  name: "grape juice"
+  description: "Damn, no fun allowed."
   components:
   - type: Solution
     solution:

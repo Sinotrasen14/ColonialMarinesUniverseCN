@@ -3,8 +3,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechCrewMedicalEquipment
-  name: ColMarTech 医疗设备架
-  description: 医疗部的自动设备售货机。
+  name: "ColMarTech medical equipment rack"
+  description: "An automated equipment vendor for the Medical Department."
   components:
   - type: AccessReader
     access:

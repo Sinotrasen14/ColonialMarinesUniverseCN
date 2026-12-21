@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: CMVendorTool
-  name: 工具存储机
-  description: 一台大型存储机，内含用于一般维修的各种工具和设备。
+  name: "Tool Storage Machine"
+  description: "A large storage machine containing various tools and devices for general repair."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/tool.rsi
@@ -99,8 +99,8 @@
 - type: entity
   parent: CMVendorTool
   id: CMVendorCircuits
-  name: 电路板售货机
-  description: 一个用于安全存放预编程电路板的存储装置，配有内部陀螺仪以防止外力移动电路板，具有厚绝缘层以及一个定制的 2.1mm UPS 端口，用于为各种 We-Yu 专属设备充电（需单独购买）。
+  name: "Circuitboard Vendor"
+  description: "A safe storage for pre-programmed circuit boards, it has an internal gyroscope to keep any external force from moving the boards, thick insulation and a custom 2.1mm UPS port for charging various We-Yu exclusive devices (sold separately)."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/robotics.rsi
@@ -171,8 +171,8 @@
 - type: entity
   parent: CMVendorTool
   id: CMVendorElectronics
-  name: 电子供应商
-  description: 备用工具供应商。怎么？你还指望有什么风趣的描述吗？
+  name: "Electronics Vendor"
+  description: "Spare tool vendor. What? Did you expect some witty description?"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/engivend.rsi
@@ -235,8 +235,8 @@
 - type: entity
   parent: CMVendorTool
   id: CMVendorComponent
-  name: 组件存储机
-  description: 一台装有多种组件的大型存储机。
+  name: "Component Storage Machine"
+  description: "A large storage machine containing various components."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/engi.rsi
@@ -276,8 +276,8 @@
 - type: entity
   parent: ColMarTechBaseAnchorable
   id: CMVendorScience
-  name: We-Yu 科学售货机
-  description: 包含实验所需基础设备的售货机。
+  name: "We-Yu SciVend"
+  description: "Vendor containing basic equipment for your experiments."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/robotics.rsi
@@ -321,8 +321,8 @@
 - type: entity
   parent: CMVendorScience
   id: CMVendorRobotics
-  name: 机器人技术豪华版
-  description: 创建你自己的机器人军队所需的所有工具。
+  name: "Robotech Deluxe"
+  description: "All the tools you need to create your own robot army."
   components:
   - type: CMAutomatedVendor
     hackable: true

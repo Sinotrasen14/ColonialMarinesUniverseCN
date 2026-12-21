@@ -1,7 +1,7 @@
 - type: entity
   parent: CMPelletShotgunBase
   id: RMCPelletHeavyShotgunBuckshot
-  name: 重型鹿弹
+  name: "heavy buckshot"
   components:
   - type: CMUProjectileSeverance # CMU14
     multiplier: 0.15
@@ -45,7 +45,7 @@
 - type: entity
   parent: CMPelletShotgunBase
   id: RMCPelletHeavyShotgunSlug
-  name: 重型蛞蝓
+  name: "heavy slug"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Projectiles/shotgun_projectiles.rsi
@@ -89,7 +89,7 @@
 - type: entity
   parent: CMPelletShotgunBase
   id: RMCPelletHeavyShotgunBeanbag
-  name: 重型豆袋弹
+  name: "heavy beanbag slug"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Projectiles/shotgun_projectiles.rsi
@@ -113,7 +113,7 @@
 - type: entity
   parent: CMPelletShotgunBase
   id: RMCPelletHeavyShotgunFlechette
-  name: 重型箭形弹
+  name: "heavy flechette shell"
   components:
   - type: CMArmorPiercing
     amount: 50
@@ -141,7 +141,7 @@
 - type: entity
   parent: RMCPelletHeavyShotgunBuckshot
   id: RMCPelletHeavyShotgunIncendiaryBuckshot
-  name: 龙息鹿弹
+  name: "dragon's breath buckshot shell"
   components:
   - type: Projectile
     damage:

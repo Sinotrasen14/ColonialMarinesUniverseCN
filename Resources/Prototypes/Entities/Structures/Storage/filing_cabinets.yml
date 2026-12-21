@@ -41,7 +41,7 @@
 - type: entity
   parent: [BaseStructureDynamic, BaseBagOpenClose, StructureHealthContainerWeak]
   id: BaseFilingCabinet
-  description: 满足您所有文件归档需求的柜子。 | A cabinet for all your filing needs.
+  description: "A cabinet for all your filing needs."
   suffix: Empty
   abstract: true
   components:
@@ -101,7 +101,7 @@
     burnDurationMax: 620
 
 - type: entity
-  name: 文件柜 | filing cabinet
+  name: "filing cabinet"
   parent: BaseFilingCabinet
   id: filingCabinet
   components:
@@ -115,7 +115,7 @@
     node: filingCabinet
 
 - type: entity
-  name: 高柜 | tall cabinet
+  name: "tall cabinet"
   parent: BaseFilingCabinet
   id: filingCabinetTall
   components:
@@ -129,10 +129,10 @@
     node: tallCabinet
 
 - type: entity
-  name: 带轮抽屉柜 | chest drawer
+  name: "chest drawer"
   parent: BaseFilingCabinet
   id: filingCabinetDrawer
-  description: 带轮小抽屉，满足你所有文件收纳需求，现在还有轮子啦！ | A small drawer for all your filing needs, Now with wheels!
+  description: "A small drawer for all your filing needs, Now with wheels!"
   components:
   - type: Sprite
     state: chestdrawer

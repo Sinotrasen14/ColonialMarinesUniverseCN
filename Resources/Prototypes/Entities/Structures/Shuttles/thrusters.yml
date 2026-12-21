@@ -1,8 +1,8 @@
 - type: entity
   id: BaseThruster
   parent: BaseStructureDynamic
-  name: 推进器 | thruster
-  description: 一种允许穿梭机移动的推进器。 | A thruster that allows a shuttle to move.
+  name: "thruster"
+  description: "A thruster that allows a shuttle to move."
   abstract: true
   placement:
     mode: SnapgridCenter
@@ -47,7 +47,7 @@
 
 - type: entity
   id: Thruster
-  name: 推进器 | thruster
+  name: "thruster"
   parent: [BaseThruster, ConstructibleMachine, BaseConstructibleMachineDestructible]
   components:
   - type: Machine
@@ -95,7 +95,7 @@
 - type: entity
   parent: [BaseThruster, StructureHealthMachineMassive]
   id: ThrusterLarge
-  name: 大型推进器 | large thruster
+  name: "large thruster"
   placement:
     mode: AlignTileAny
   components:
@@ -186,8 +186,8 @@
 - type: entity
   id: Gyroscope
   parent: [BaseThruster, ConstructibleMachine, BaseConstructibleMachineDestructible]
-  name: 陀螺仪 | gyroscope
-  description: 增加航天飞机的潜在角旋转。 | Increases the shuttle's potential angular rotation.
+  name: "gyroscope"
+  description: "Increases the shuttle's potential angular rotation."
   components:
   - type: Thruster
     thrusterType: Angular
@@ -248,7 +248,7 @@
 - type: entity
   id: DebugGyroscope
   parent: BaseThruster
-  name: 陀螺仪 | gyroscope
+  name: "gyroscope"
   suffix: DEBUG
   components:
   - type: Thruster
@@ -276,8 +276,8 @@
 - type: entity
   parent: [BaseStructureDynamic, StructureHealthMachineWeak]
   id: RustedThruster
-  name: 生锈的推进器 | rusted thruster
-  description: 一个无法修复的推进器，因磨损而损坏。只适合拆解。 | An unrepairable thruster, broken down from wear and tear. Only useful for scrapping.
+  name: "rusted thruster"
+  description: "An unrepairable thruster, broken down from wear and tear. Only useful for scrapping."
   components:
   - type: Fixtures
     fixtures:
