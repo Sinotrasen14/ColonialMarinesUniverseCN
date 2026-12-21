@@ -6,6 +6,9 @@ namespace Content.Shared.CCVar;
 
 public sealed partial class CCVars
 {
+    public static readonly CVarDef<string> CMURadioShortcuts =
+        CVarDef.Create("cmu.radio_shortcuts", "", CVar.CLIENTONLY | CVar.ARCHIVE);
+
     /// <summary>
     /// How loud jukeboxes play for this client, as a gain multiplier.
     /// </summary>

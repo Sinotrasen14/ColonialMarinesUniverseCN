@@ -8,6 +8,9 @@ namespace Content.Shared.CMU14.Threats;
 public sealed partial class ThreatPrototype : IPrototype
 {
     [DataField]
+    public bool ManualOnly;
+
+    [DataField]
     public LocId? Name { get; private set; }
 
     /// <summary>

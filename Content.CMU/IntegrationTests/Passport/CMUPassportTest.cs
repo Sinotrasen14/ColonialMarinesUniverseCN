@@ -1,3 +1,5 @@
+using System.Globalization;
+using Robust.Shared.Prototypes;
 using Content.IntegrationTests.Pair;
 using Content.Server.CMU14.Passport;
 using Content.Shared.CMU14.Passport;
@@ -52,7 +54,8 @@ public sealed class CMUPassportTest
                 .WithSex(Sex.Female)
                 .WithWeight(130)
                 .WithAllegiance("UA")
-                .WithOrigin("UAAmerica");
+                .WithOrigin("TWEJapan")
+                .WithTraitPreference("CMUCitizenshipUANorthAmerica", server.ResolveDependency<IPrototypeManager>());
 
             var passport = entities.System<CMUPassportSystem>().GivePassport(mob, profile);
             Assert.That(passport, Is.Not.Null);
@@ -60,6 +63,9 @@ public sealed class CMUPassportTest
             var comp = entities.GetComponent<CMUPassportComponent>(passport!.Value);
             Assert.That(comp.Holder, Is.EqualTo("Ellen Louise Ripley"));
             Assert.That(comp.Number, Does.Match("^U[0-9]{8}$"));
+            Assert.That(comp.PlaceOfBirth, Does.Contain("JAPAN"));
+            var issued = DateTime.ParseExact(comp.IssueDate, "dd MMM yyyy", CultureInfo.InvariantCulture);
+            Assert.That(issued.Year, Is.InRange(2172, 2182));
 
             Assert.That(comp.Surname, Is.EqualTo("RIPLEY"));
             Assert.That(comp.GivenNames, Is.EqualTo("ELLEN LOUISE"));

@@ -1130,6 +1130,12 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
             var larvae = container.ContainedEntities.ToArray();
             foreach (var larva in larvae)
             {
+                // CMU14: the host still bursts normally if its larva is banked.
+                var bank = new CMULarvaBurstEvent();
+                RaiseLocalEvent(larva, ref bank);
+                if (bank.Burrowed)
+                    continue;
+
                 RemCompDeferred<BursterComponent>(larva);
 
                 if (!HasComp<BloodyLarvaComponent>(larva))
@@ -1159,7 +1165,9 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
 
             foreach (var larva in larvae)
             {
-                if (!IsIntersectingWall(larva))
+                // CMU14: banked larvae are being removed.
+                // if (!IsIntersectingWall(larva))
+                if (EntityManager.IsQueuedForDeletion(larva) || !IsIntersectingWall(larva))
                     continue;
 
                 var larvaCoords = _transform.GetMoverCoordinates(larva);

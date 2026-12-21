@@ -38,10 +38,11 @@ public sealed partial class CMUIncidentSceneSystem
 
     // Only the current page stays uncompressed. Closed pages are written away from the game thread.
     private readonly List<MotionFrame> _history = new();
-    private readonly List<MotionPage> _pages = new();
-    private MotionArchive? _archive;
+    private ReplayWorld _world = new();
     private int _historyRound;
     private DateTime _nextFrame;
+    private DateTime _lastFlushed;
+    private DateTime _nextCleanup;
     private DateTime _nextPose;
     private readonly HashSet<EntityUid> _trackedActors = new();
     private readonly HashSet<EntityUid> _movedActors = new();
@@ -59,12 +60,12 @@ public sealed partial class CMUIncidentSceneSystem
     // immutable snapshot by index, including while the wearer is far from any log.
     private readonly List<CMUSceneGear> _wornScratch = new();
     private readonly Dictionary<EntityUid, int> _lastOutfit = new();
-    internal readonly List<CMUSceneGear[]> Outfits = new();
+    internal List<CMUSceneGear[]> Outfits => _world.Outfits;
 
     // Profiles change much less often than movement. Keep old versions for rewinding,
     // even after the character despawns. Inventory and injuries have separate timelines.
     private readonly Dictionary<EntityUid, int> _lastPortrait = new();
-    internal readonly List<CMUSceneActor> Portraits = new();
+    internal List<CMUSceneActor> Portraits => _world.Portraits;
 
     private void InitializePortraits()
     {
@@ -109,6 +110,11 @@ public sealed partial class CMUIncidentSceneSystem
     {
         base.Update(frameTime);
         var now = DateTime.UtcNow;
+        if (now >= _nextCleanup)
+        {
+            _nextCleanup = now.AddHours(1);
+            _storage.Cleanup(_historyRound);
+        }
         if (!_config.GetCVar(CCVars.AdminLogsEnabled) || _ticker.RoundId == 0)
         {
             ResetHistory();
@@ -277,27 +283,30 @@ public sealed partial class CMUIncidentSceneSystem
     {
         ShutdownTerrain();
         ResetHistory();
+        _storage.Dispose();
         base.Shutdown();
     }
 
     private void ResetHistory()
     {
-        _history.Clear();
+        if (_historyRound == 0)
+            return;
+
+        // Events can arrive between the last full sample and the round boundary.
+        if (_heard.Count > 0 || _flashes.Count > 0 || _projectiles.Count > 0)
+            _history.Add(new(DateTime.UtcNow, [], _projectiles.ToArray(), _heard.ToArray(), Flashes: _flashes.ToArray()));
+        FlushPage(final: true);
+        _world = new ReplayWorld();
         _flashes.Clear();
         _trackedActors.Clear();
         _movedActors.Clear();
         _nextFrame = default;
         _projectiles.Clear();
-        _pages.Clear();
         ClearTerrain();
         ClearGround();
         _lastOutfit.Clear();
-        Outfits.Clear();
         _lastPortrait.Clear();
-        Portraits.Clear();
         _heard.Clear();
-        _archive?.Dispose();
-        _archive = null;
         _historyRound = 0;
     }
 
@@ -310,11 +319,7 @@ public sealed partial class CMUIncidentSceneSystem
         }
 
         if (_history.Count != 0 && (frame.At - _history[0].At).TotalMilliseconds >= RadiusMs * 2)
-        {
-            _archive ??= new MotionArchive();
-            _pages.Add(_archive.Store(_history.ToArray()));
-            _history.Clear();
-        }
+            FlushPage(final: false);
         if (frame.People.Length > 0 || frame.Projectiles is { Length: > 0 } || frame.Heard is { Length: > 0 } ||
             frame.Poses is { Length: > 0 } || frame.Hand != null || frame.Flashes is { Length: > 0 })
             _history.Add(frame);
@@ -322,28 +327,21 @@ public sealed partial class CMUIncidentSceneSystem
 
     internal async Task<MotionFrame[]> ReplayFrames(int round, DateTime center, CancellationToken token)
     {
-        if (round != _historyRound)
-            return [];
-        // Include samples on both sides of each boundary. Otherwise opening the next
-        // section can briefly hide everyone whose first sample arrives after the cursor.
+        // Include samples on both sides so adjacent windows interpolate the same way.
         var start = center.AddMilliseconds(-RadiusMs - SampleMs * 2);
         var end = center.AddMilliseconds(RadiusMs + SampleMs * 2);
-        var tail = _history.Where(f => f.At >= start && f.At <= end).ToArray();
-        var pages = _pages.Where(p => p.Last >= start && p.First <= end).ToArray();
-        if (pages.Length == 0 || _archive is not { } archive)
-            return tail;
-
-        var frames = new List<MotionFrame>();
-        foreach (var page in pages)
+        var tail = round == _historyRound ? _history.Where(f => f.At >= start && f.At <= end).ToArray() : [];
+        if (round == _historyRound)
         {
-            token.ThrowIfCancellationRequested();
-            // Everything below uses only these snapshots. Keep decompression and filtering
-            // off the game thread, even when a test server is between simulation ticks.
-            var saved = await archive.Load(page, token).ConfigureAwait(false);
-            frames.AddRange(saved.Where(f => f.At >= start && f.At <= end));
+            // A page can close while this asynchronous read is in flight. Never read the
+            // already-copied tail a second time from the newly committed page.
+            if (_lastFlushed < start)
+                return tail;
+            if (_lastFlushed < end)
+                end = _lastFlushed;
         }
-        frames.AddRange(tail);
-        return frames.ToArray();
+        var saved = await _storage.Frames(round, start, end, token).ConfigureAwait(false);
+        return saved.Length == 0 ? tail : [.. saved, .. tail];
     }
 
     internal static CMUReplayTrack[] BuildTracks(IEnumerable<MotionFrame> frames, SharedAdminLog log,
