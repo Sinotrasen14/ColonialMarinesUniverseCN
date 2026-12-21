@@ -21689,5 +21689,208 @@
   id: 1227
   time: '2026-12-18T21:32:22.0000000+00:00'
   url: https://github.com/cmss13-devs/ColonialMarines14/pull/2806
+- author: TheHellFireo
+  changes:
+  - message: Rushing MOU53 and Olympiets reloads risks dropping the gun and spilling
+      its shells. At 1.7 seconds or faster the odds climb from 20% to 80% in steps
+      of 20%. Waiting two seconds clears the risk.
+    type: Tweak
+  - message: M19 mines now trigger on vehicles and tier 2+ xenos. Infantry can cross
+      them but still take blast damage. INSFOR can requisition them.
+    type: Tweak
+  - message: Right-click a living target within ten tiles with a gun in hand to Aim
+      at them. A crosshair warns them. Lower weapon, switch guns or break sight to
+      clear it. Aiming never fires automatically.
+    type: Add
+  - message: With an aggressive grab and a gun, choose Hold hostage. Move slowly and
+      keep the captive between you and incoming fire. They can struggle free, and
+      shots from the sides or rear can still hit you.
+    type: Add
+  - message: Tank and APC occupants can right-click themselves or their seat to Pop
+      out of hatch. Exposed riders can be shot. Duck back inside to take cover. Humvees
+      have no hatch action.
+    type: Add
+  - message: Humans have about one second to act after entering critical condition.
+      Severe blood loss still forces unconsciousness and lethal damage still kills
+      immediately.
+    type: Tweak
+  - message: Stable Garrison has one CMB Warden for booking and sentences and one
+      Prison Guard for custody and escorts. Both stay at the precinct except in dire
+      emergencies.
+    type: Add
+  - message: CMB and NSPA vendors offer an optional Glock 75 case with two standard
+      and two rubber magazines, plus spare rubber magazines for purchase.
+    type: Add
+  - message: Bounty hunters get pepper spray and Medical 1. CMB receives a licensing
+      fax. Booking an eligible live bounty as Detained pays twice the base amount
+      to the colony budget. Death payouts stay the same.
+    type: Tweak
+  - message: The ICC Commissioner, Arbiter, Consultor and Security replace the Orbital
+      Station job titles. Court papers, records, credentials and stamps now use ICC
+      titles.
+    type: Tweak
+  - message: Choose a Citizenship trait to set your passport issuer separately from
+      your birthplace. Leave it blank to keep your origin's default.
+    type: Add
+  - message: Passport issue dates use 2182 and respect your age and the document's
+      validity period.
+    type: Fix
+  - message: The colony announcement console checks Colony Command ID access when
+      opening it, broadcasting and switching the siren.
+    type: Fix
+  - message: Intelligence officers can right-click a nearby corpse to Check for CLF
+      markings. The private result includes the member's role when known.
+    type: Add
+  - message: Use a modified CLF key to subvert a living synth or a standard key to
+      restore it. The usual skill, charge and timed interaction checks still apply.
+    type: Add
+  - message: Colony operations synths no longer receive police equipment options such
+      as batons, cuffs, flashes and forensic scanners.
+    type: Remove
+  - message: Characters who are already synthetic can no longer roll Runaway Synth.
+    type: Fix
+  - message: Nearsighted characters start with prescription glasses. Existing eyewear
+      stays on and the spare glasses go into available storage or hands.
+    type: Fix
+  - message: Split one cotton boll and stitch its two cotton into one cloth in four
+      seconds.
+    type: Tweak
+  - message: Craft red, yellow, green, purple, blue or orange armbands from one cloth
+      each.
+    type: Add
+  - message: Assign any single printable key under Chat settings > Radio keys. Personal
+      bindings take priority even over :h. Use original key clears an override. You
+      still need access to the channel.
+    type: Add
+  - message: GOVFOR and OPFOR platoon corpsmen can reach their pilots on JTAC to coordinate
+      medevacs.
+    type: Add
+  - message: Audio traps remember the planter's radio-capable language instead of
+      defaulting every trap to English.
+    type: Fix
+  - message: In character speech, the word GOVFOR becomes the active platoon's name,
+      falling back to government.
+    type: Tweak
+  - message: Most xeno vocabulary replacements are gone. You can say BRO, LZ and landing
+      zone. Shared chat rules and the EORG filter still apply.
+    type: Remove
+  - message: Choose Pop out in the guidebook to keep a second entry open while you
+      browse. The copy starts at your current scroll position.
+    type: Add
+  - message: Search door electronics by access name, access ID, job title or job ID.
+      Job matches include group permissions and filtering preserves your selections.
+    type: Add
+  - message: Cell Leaders can open reinforcement calls to all CLF members at a console
+      and restrict them again. The toggle applies across the cell.
+    type: Add
+  - message: GOVFOR personnel can accept CLF tattoos. Completing the ten-second interaction
+      replaces prior IFF with CLF-only protection, even with the original ID equipped.
+      Colony Command remains excluded.
+    type: Tweak
+  - message: CLF can wear brown, gray and tan clip-on trench coats over equipment,
+      including IED vests. The coats are available from racks and for purchase.
+    type: Add
+  - message: The True CLF vendor stocks 15 MAR-40 magazines, up from five, at four
+      points each.
+    type: Tweak
+  - message: CIU gets standard PDW90 ammunition in place of AP. The ammo rack holds
+      245 standard magazines. Other factions keep their ammunition choices.
+    type: Tweak
+  - message: Ready hive queues get priority over the infecting player for small monkey
+      hosts. Normal priority applies if nobody is ready.
+    type: Tweak
+  - message: Insurgency defaults to seven active xenos per hive. Excess larvae burrow
+      until a slot opens. Lesser drones and facehuggers do not count toward the limit.
+    type: Add
+  - message: Expand Weeds stays selected after use for regular and pathogen xenos.
+      Keep clicking valid tiles to expand.
+    type: Tweak
+  - message: Yautja can fabricate hanging rope from a worn hunting bracer for 200
+      energy. It shares the trap cooldown and works on flayed bodies.
+    type: Add
+  - message: Working Joes leave the random Colony Fall threat pool and ordinary vote
+      choices. Staff can still select them.
+    type: Remove
+  - message: Manually selected Working Joe rounds block reinforcement and VIP recovery
+      requests for 15 minutes after deployment. Blocked requests do not spend a call.
+    type: Tweak
+  - message: Colony Fall UNISC calls now bring one squad leader, two riflemen and
+      one corpsman, down from 12 total.
+    type: Tweak
+  - message: Chloral hydrate and somnazine no longer put apes to sleep through food
+      or darts. Injuries and physical knockouts still work.
+    type: Tweak
+  - message: W-Y executives and ambassadors can call a recovery ship outdoors. The
+      caller privately receives the landing zone and has seven minutes from touchdown
+      to board alone. No escort spawns.
+    type: Add
+  - message: Confirm and lock in commits you to one deployment. Pick a role within
+      a minute of eligible bodies appearing or enter one random eligible raffle. Assignment,
+      cancellation or losing the draw releases you.
+    type: Tweak
+  - message: Hijacks roll four equally likely outcomes. Standard keeps the usual crash,
+      sealed keeps gravity and pressure, catastrophic tears open the decks, and silent
+      gives one warning two minutes before impact.
+    type: Add
+  id: 1228
+  time: '2026-12-21T20:23:37.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2870
+- author: sunsetxyz
+  changes:
+  - message: Force on Force game mode has been lowered from a 165-player requirement
+      to 100.
+    type: Tweak
+  id: 1229
+  time: '2026-12-21T20:42:16.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2869
+- author: HotdogMan52
+  changes:
+  - message: Fixed Type-08 Fatigues, UL-4M body armor, Type 79 Steel Helmet, and 6B79-D
+      body armor sprite loading issues
+    type: Fix
+  id: 1230
+  time: '2026-12-21T20:43:44.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2866
+- author: byondsucks
+  changes:
+  - message: You can now play as your own character as most third parties and survivors.
+    type: Add
+  id: 1231
+  time: '2026-12-21T20:44:03.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2863
+- author: HolySSSS
+  changes:
+  - message: Firearms handling was reworded properly to make it clear that not deployed
+      personnel are not meant to carry anything other sidearms and there are no exemptions
+      to this.
+    type: Fix
+  id: 1232
+  time: '2026-12-21T20:44:22.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2856
+- author: TheHellFireo
+  changes:
+  - message: Mini replays now retain movement, gear, gunfire, terrain, floor items
+      and listener-specific speech across round changes and server restarts.
+    type: Admin
+  - message: Pan through recorded areas and follow people in prior rounds. The server
+      keeps up to 30 days or 30 GB of mini replays by default. Older logs keep their
+      events and snapshots.
+    type: Admin
+  id: 1233
+  time: '2026-12-21T21:33:02.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2871
+- author: TheHellFireo
+  changes:
+  - message: CLF tattoos no longer recruit Commanding Officers, Executive Officers,
+      Platoon Operators, Advisors, Intelligence Officers, Logistics Officers, Medical
+      Officers, MP Officers, Engineering Officers, Auxiliary Support Synths or Colony
+      Synthetics.
+    type: Tweak
+  - message: A reassignment to a protected job during tattooing now cancels recruitment
+      without spending ink or changing IFF.
+    type: Fix
+  id: 1234
+  time: '2026-12-21T21:33:12.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2872
 Name: CMU
 Order: -1
