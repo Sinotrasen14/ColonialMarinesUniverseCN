@@ -27,6 +27,7 @@ cmu-nw-collapse-win = 蜂巢崩溃，人类胜利！
 cmu-nw-wipe = 异形全灭，人类胜利！
 cmu-nw-timer = 核弹倒计时  { $time }
 cmu-nw-victory = 核弹已引爆，人类胜利！
+cmu-nw-detonated-continue = 核弹已引爆，政府军完成核爆任务。回合继续！
 cmu-nw-defeat = 政府部队全灭，异形胜利！
 cmu-nw-draw = 双方全灭，平局。
 cmu-nw-map-error = 无法加载核战地图的地表或点位，核战回合中止。

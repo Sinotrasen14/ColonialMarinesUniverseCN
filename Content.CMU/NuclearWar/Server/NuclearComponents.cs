@@ -16,6 +16,7 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     public readonly List<EntityUid> Printers = new();
     public EntityUid? Target;
     public TimeSpan? Deadline;
+    public bool BombDetonated;
     /// <summary>The detonation sound is playing; the deadline has moved to where it ends.</summary>
     public bool DetonationStarted;
     public EntityUid? DetonationAudio;
@@ -43,6 +44,9 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     {
         HadMarines |= marines;
         HadXenos |= xenos;
+        if (BombDetonated)
+            return null;
+
         if (HadXenos && !xenos)
             return HadMarines && !marines ? CMURoundStatisticsWinner.Draw : CMURoundStatisticsWinner.Govfor;
 

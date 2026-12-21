@@ -17,8 +17,8 @@ public sealed partial class NuclearWarSystem
         SubscribeLocalEvent<DropshipHijackStartEvent>(OnHijackStart);
     }
 
-    /// <summary>The rule while its objectives are still in play. A hijack ends them, as in TGMC.</summary>
-    private CMUNuclearWarRuleComponent? Objective() => Active() is { Hijacked: false } rule ? rule : null;
+    /// <summary>The rule while its nuclear objectives are still in play.</summary>
+    private CMUNuclearWarRuleComponent? Objective() => Active() is { Hijacked: false, BombDetonated: false } rule ? rule : null;
 
     private void OnHijackAttempt(ref CMUDropshipHijackAttemptEvent ev)
     {

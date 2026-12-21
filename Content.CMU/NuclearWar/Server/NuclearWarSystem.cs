@@ -46,7 +46,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
     [Dependency] private RMCPlanetSystem _planet = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     /// <summary>Game maps whose surface grid hosts the war; markers on it pick the sites.</summary>
-    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "ChancesClaimNuclear", "FortMcNeilNuclear"];
+    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "ChancesClaimNuclear", "FortMcNeilNuclear", "PortNereidNuclear"];
     private EntityUid? _surface;
     private string? _surfaceMap;
 
@@ -355,7 +355,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             RemComp<BioscanComponent>(id);
         }
 
-        if (rule.Hijacked)
+        if (rule.Hijacked || rule.BombDetonated)
             return;
 
         var collapse = rule.Cycle.SecondsLeft(Timing.CurTime);
@@ -367,10 +367,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
                 if (rule.Crash)
                     FinishCrashDetonation(rule);
                 else
-                {
-                    Detonate(rule);
-                    Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
-                }
+                    DetonateAndContinue(rule);
                 return;
             }
 
@@ -483,6 +480,10 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         if (gained > 0)
             _hive.ChangeBurrowedLarva(main, gained);
 
+        // The nuclear objective has already been won; the blast must not end the continuing round through collapse.
+        if (rule.BombDetonated)
+            return;
+
         if (!collapsing && rule.Cycle.CollapseAt != null)
         {
             _hive.ResetHiveCoreCooldown(main);
@@ -504,6 +505,29 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
         _explosion.QueueExplosion(_xforms.GetMapCoordinates(bomb), ExplosionSystem.DefaultExplosionPrototypeId,
             NuclearRules.BlastIntensity, NuclearRules.BlastSlope, NuclearRules.BlastMaxTileIntensity, bomb);
+    }
+
+    private void DetonateAndContinue(CMUNuclearWarRuleComponent rule)
+    {
+        Detonate(rule);
+        rule.BombDetonated = true;
+        rule.Deadline = null;
+        rule.FinalRevision++;
+        ResetCountdownEffects(rule);
+
+        if (rule.Target is { } bomb && Exists(bomb))
+        {
+            _ui.CloseUis(bomb);
+            QueueDel(bomb);
+        }
+        foreach (var printer in rule.Printers)
+        {
+            if (Exists(printer))
+                _ui.CloseUis(printer);
+        }
+
+        _stats.RecordNuclearWar(CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
+        ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-detonated-continue"));
     }
 
     private void Finish(CMUNuclearWarRuleComponent rule, CMURoundStatisticsWinner winner, string message)
