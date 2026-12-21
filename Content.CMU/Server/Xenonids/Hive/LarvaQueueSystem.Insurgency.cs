@@ -15,12 +15,6 @@ public sealed partial class LarvaQueueSystem
         SubscribeLocalEvent<HiveMemberComponent, MobStateChangedEvent>(OnCMUXenoStateChanged);
     }
 
-    public bool CMUMonkeyQueuePriority(EntityUid victim, EntityUid? hive)
-    {
-        return hive is { } id && MetaData(victim).EntityPrototype?.ID == "CMMobSmallHostMonkey" &&
-               TryGetQueue(id, out var queue) && queue.ReadyCount > 0;
-    }
-
     public bool CMUAtLimit(EntityUid hive, EntityUid? exclude = null)
     {
         if ((_gameTicker.CurrentPreset ?? _gameTicker.Preset)?.ID != "Insurgency")
