@@ -1,9 +1,12 @@
+using Content.Client.Administration.Managers;
 using Content.Client.Message;
 using Content.Shared.CMU14.Dropship.DirectFire; // CMU14
 using Content.Shared.CMU14.Dropship.Exchange; // CMU14
 using Content.Shared.CMU14.Dropship; // cmu edit
 using Content.Shared.CMU14.Dropship.TacticalLand;
 using Content.Shared._RMC14.Dropship;
+using Content.Shared.Administration;
+using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Doors.Components;
 using Content.Shared.Shuttles.Systems;
 using JetBrains.Annotations;
@@ -18,6 +21,7 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
 {
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IClientAdminManager _crashAdmins = default!;
 
     [ViewVariables]
     private DropshipNavigationWindow? _window;
@@ -28,6 +32,7 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
     private bool _tacticalHoverActive;
     private OmahaAutoShuttleUiState? _omahaAutoShuttle;
     private string? _omahaCountdownText;
+    private CrashNavigationBuiState? _crashState;
 
     public DropshipNavigationBui(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -43,6 +48,17 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         OpenWindow();
+        if (_window != null)
+        {
+            _crashState = state as CrashNavigationBuiState;
+            _window.CrashControls.Visible = _crashState != null;
+            _window.StandardControls.Visible = _crashState == null;
+            if (_crashState != null)
+            {
+                UpdateCrashControls();
+                return;
+            }
+        }
         SetOmahaAutoShuttle(state switch
         {
             DropshipNavigationDestinationsBuiState destinations => destinations.OmahaAutoShuttle,
@@ -127,6 +143,10 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
         _window.LaunchAlarmButton.Button.OnPressed += _ => SendPredictedMessage(new DropshipLaunchAlarmToggleMsg());
         _window.FirearmButton.Button.OnPressed += _ => SendPredictedMessage(new GunshipFirearmToggleMsg()); // CMU14
         _window.MasterAlarmButton.Button.OnPressed += _ => SendPredictedMessage(new DropshipMasterAlarmToggleMsg()); // CMU14
+        _window.CrashEvacuateButton.Text = Loc.GetString("cmu-crash-evacuate");
+        _window.CrashEvacuateButton.OnPressed += _ => SendPredictedMessage(new CrashEvacuateMsg());
+        _window.CrashArrivalReduceButton.Text = Loc.GetString("cmu-crash-admin-reduce-arrival");
+        _window.CrashArrivalReduceButton.OnPressed += _ => SendPredictedMessage(new CrashReduceArrivalMsg());
         _window.OmahaAutoShuttleToggle.Button.OnPressed += _ =>
         {
             if (_omahaAutoShuttle is { } state)
@@ -630,11 +650,32 @@ public sealed partial class DropshipNavigationBui : BoundUserInterface
         _window.OmahaAutoShuttleProgress.SetAsRatio(ratio);
     }
 
+    private void UpdateCrashControls()
+    {
+        if (_window == null || _crashState is not { } state)
+            return;
+        var remaining = state.Landed ? TimeSpan.Zero : state.ArrivalAt - _timing.CurTime;
+        var seconds = Math.Max(0, (int) Math.Ceiling(remaining.TotalSeconds));
+        var total = (double) NuclearRules.CrashArrivalSeconds;
+        _window.CrashArrivalProgress.SetAsRatio((float) Math.Clamp(1 - seconds / total, 0, 1));
+        _window.CrashArrivalLabel.Text = state.Landed
+            ? Loc.GetString(state.Evacuating ? "cmu-crash-evacuating" : "cmu-crash-landed")
+            : Loc.GetString("cmu-crash-arrival", ("time", TimeSpan.FromSeconds(seconds).ToString(@"mm\:ss")));
+        _window.CrashEvacuateButton.Disabled = !state.CanEvacuate;
+        _window.CrashArrivalReduceButton.Visible = _crashAdmins.HasFlag(AdminFlags.Admin);
+        _window.CrashArrivalReduceButton.Disabled = !state.CanShortenArrival || remaining <= TimeSpan.Zero;
+    }
+
     public override void Update()
     {
         if (_window == null || _window.Disposed)
             return;
 
+        if (_crashState != null)
+        {
+            UpdateCrashControls();
+            return;
+        }
         UpdateOpeningDeparture(); // CMU14
         UpdateOmahaCountdown();
         if (State is DropshipNavigationTravellingBuiState s)

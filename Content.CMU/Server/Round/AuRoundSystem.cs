@@ -38,6 +38,7 @@ namespace Content.Server.CMU14.Round
     {
         internal const string DistressSignalPresetId = "DistressSignal";
         internal const string NuclearPreset = Content.Shared.CMU14.NuclearWar.NuclearRules.Preset;
+        internal const string CrashPreset = Content.Shared.CMU14.NuclearWar.NuclearRules.CrashPreset;
         private bool UsesDistressRoster => _selectedPreset?.ID is DistressSignalPresetId or NuclearPreset;
 
         /// <summary>Distress Signal only schedules more than one survivor group above this many players.</summary>
@@ -59,6 +60,7 @@ namespace Content.Server.CMU14.Round
         {
             "DistressSignal",
             NuclearPreset,
+            CrashPreset,
             "ColonyFall",
         };
 
@@ -481,6 +483,8 @@ namespace Content.Server.CMU14.Round
             }
 
             _selectedThirdParties.Clear();
+            if (_selectedPreset?.ID == CrashPreset)
+                return;
             Logger.GetSawmill("content").Debug(
                 $"[AuRoundSystem] PreselectThirdParties start: preset={_selectedPreset?.ID ?? "null"}, planet={_selectedPlanet?.MapId ?? "null"}, threat={SelectedThreat?.ID ?? "null"}.");
             if (_selectedPreset == null || _selectedPlanet == null)
@@ -1179,7 +1183,9 @@ namespace Content.Server.CMU14.Round
                         }
 
                         // Only start ship vote if planet allows govfor in ship
-                        if (planetProto.GovforInShip)
+                        if (presetProto.ID == CrashPreset)
+                            SetGovforShip(Content.Shared.CMU14.NuclearWar.NuclearRules.CrashShipMap);
+                        else if (planetProto.GovforInShip)
                         {
                             Timer.Spawn(TimeSpan.FromMilliseconds(100),
                                 () =>
@@ -1271,6 +1277,8 @@ namespace Content.Server.CMU14.Round
         /// </summary>
         public string? ResolveGovforShip(GamePresetPrototype? preset)
         {
+            if ((preset ?? _selectedPreset)?.ID == CrashPreset)
+                return Content.Shared.CMU14.NuclearWar.NuclearRules.CrashShipMap;
             if (!string.IsNullOrEmpty(_selectedGovforShip))
                 return _selectedGovforShip;
 
@@ -1288,6 +1296,8 @@ namespace Content.Server.CMU14.Round
         /// <summary>The ship OPFOR spawns on this round, falling back the same way as <see cref="ResolveGovforShip"/>.</summary>
         public string? ResolveOpforShip(GamePresetPrototype? preset)
         {
+            if ((preset ?? _selectedPreset)?.ID == CrashPreset)
+                return null;
             if (!string.IsNullOrEmpty(_selectedOpforShip))
                 return _selectedOpforShip;
 
@@ -1575,7 +1585,7 @@ namespace Content.Server.CMU14.Round
 
         public void StartThreatWinConditions(ThreatPrototype threat)
         {
-            if (_selectedPreset?.ID != NuclearPreset)
+            if (_selectedPreset?.ID is not (NuclearPreset or CrashPreset))
                 StartThreatWinConditions(threat.WinConditions, $"threat '{threat.ID}'");
         }
 

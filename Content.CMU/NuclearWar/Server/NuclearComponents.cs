@@ -8,6 +8,11 @@ namespace Content.Server.CMU14.NuclearWar;
 [RegisterComponent]
 public sealed partial class CMUNuclearWarRuleComponent : Component
 {
+    [DataField] public bool Crash;
+    public EntityUid? CrashShip;
+    public TimeSpan CrashNextLarvaCheck;
+    public bool CrashHivePrepared;
+    public readonly HashSet<EntityUid> CrashInitialLarvae = new();
     public readonly List<EntityUid> Printers = new();
     public EntityUid? Target;
     public TimeSpan? Deadline;

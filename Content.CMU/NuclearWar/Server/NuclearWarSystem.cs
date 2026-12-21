@@ -58,6 +58,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         {
             _surface = null;
             _surfaceMap = null;
+            _crashOmaha = null;
             RestoreTowerTakeover();
         });
         SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractHandEvent>(OnPrinter);
@@ -75,6 +76,11 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
     private void OnMap(PostGameMapLoad ev)
     {
+        if (ev.GameMap.ID == NuclearRules.CrashShipMap)
+        {
+            _crashOmaha = ev.Grids.FirstOrDefault(grid => HasComp<Content.Shared._RMC14.Dropship.DropshipComponent>(grid));
+            return;
+        }
         if (!SurfaceMaps.Contains(ev.GameMap.ID))
             return;
 
@@ -107,8 +113,16 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         var channels = NuclearRules.Channels;
         for (var i = 0; i < channels.Length; i++)
         {
-            rule.Printers.Add(Spawn("CMUNuclearPrinter" + channels[i], sites[i]));
+            var printer = Spawn("CMUNuclearPrinter" + channels[i], sites[i]);
+            rule.Printers.Add(printer);
+            if (rule.Crash && TryComp<CMUNuclearPrinterComponent>(printer, out var component))
+            {
+                while (component.Broken)
+                    component.CompleteRepairStep(component.Revision);
+            }
         }
+        if (rule.Crash)
+            return true;
         SetupEconomy(rule, grid);
         // Govfor starts lean and earns its requisitions from the printers.
         _requisitions.ChangeBudget(NuclearRules.StartingFunds - _requisitions.GetFunds("govfor"), "govfor");
@@ -308,6 +322,8 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             return;
 
         rule.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds(1);
+        if (rule.Crash && !UpdateCrashRoute(rule))
+            return;
         if (rule.Target == null)
         {
             if (_surface is not { } grid || !Exists(grid) || !Setup(rule, grid))
@@ -319,14 +335,18 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         }
 
         var duration = GameTicker.RoundDuration();
-        CheckPopulation(rule);
+        if (rule.Crash)
+            CheckCrashPopulation(rule);
+        else
+            CheckPopulation(rule);
         if (rule.Finished)
             return;
 
-        UpdateEconomy(rule);
+        if (!rule.Crash)
+            UpdateEconomy(rule);
         UpdateBuildings();
 
-        if (rule.Cycle.ScanDue(duration))
+        if (!rule.Crash && rule.Cycle.ScanDue(duration))
         {
             // Attach only for this scan so the stock adaptive scheduler cannot run between scans.
             var scan = EnsureComp<BioscanComponent>(id);
@@ -344,8 +364,13 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             if (TickCountdown(rule))
             {
                 RaiseNetworkEvent(new NuclearStatusEvent([], 0, true));
-                Detonate(rule);
-                Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
+                if (rule.Crash)
+                    FinishCrashDetonation(rule);
+                else
+                {
+                    Detonate(rule);
+                    Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
+                }
                 return;
             }
 
@@ -362,7 +387,9 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         {
             var uid = rule.Printers[i];
             var printer = Comp<CMUNuclearPrinterComponent>(uid);
-            GrantStageReward(uid, printer, printer.CompleteStageAndGetReward(Timing.CurTime));
+            var reward = printer.CompleteStageAndGetReward(Timing.CurTime);
+            if (!rule.Crash)
+                GrantStageReward(uid, printer, reward);
             printer.Disks.RemoveAll(disk =>
             {
                 if (!Exists(disk))

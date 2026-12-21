@@ -136,7 +136,7 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         _planetMapId = mapId;
         EnsureComp<RMCPlanetComponent>(_mapSystem.GetMap(mapId));
 
-        if (presetId == AuRoundSystem.NuclearPreset)
+        if (presetId is AuRoundSystem.NuclearPreset or AuRoundSystem.CrashPreset)
             return;
 
         SpawnMissingCatalogObjectives(bestPlanetGrid.Value, mapId, presetId);

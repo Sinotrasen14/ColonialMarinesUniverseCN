@@ -13,6 +13,7 @@ public enum CMURoundStatisticsPreset : byte
     ColonyFall,
     ForceOnForce,
     NuclearWar,
+    Crash,
 }
 
 [Serializable, NetSerializable]

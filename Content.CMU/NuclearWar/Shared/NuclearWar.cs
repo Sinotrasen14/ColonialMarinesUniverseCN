@@ -6,6 +6,11 @@ namespace Content.Shared.CMU14.NuclearWar;
 public static class NuclearRules
 {
     public const string Preset = "NuclearWar";
+    public const string CrashPreset = "Crash";
+    public const string CrashShipMap = "CMUOmahaCrash";
+    public const int CrashArrivalSeconds = 420;
+    public const int CrashEvacUnlockSeconds = 900;
+    public const int CrashEvacSeconds = 120;
     public const int Stages = 5;
     /// <summary>The most stages an admin can give one printer, which the tactical map can still draw.</summary>
     public const int MaxStages = 10;
@@ -35,13 +40,14 @@ public enum CMUNuclearUi : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class CMUNuclearBombBuiState(bool[] disks, bool anchored, bool safety, TimeSpan? deadline)
+public sealed class CMUNuclearBombBuiState(bool[] disks, bool anchored, bool safety, TimeSpan? deadline, int finalSeconds = NuclearRules.FinalSeconds)
     : BoundUserInterfaceState
 {
     public readonly bool[] Disks = disks;
     public readonly bool Anchored = anchored;
     public readonly bool Safety = safety;
     public readonly TimeSpan? Deadline = deadline;
+    public readonly int FinalSeconds = finalSeconds;
 }
 
 [Serializable, NetSerializable]

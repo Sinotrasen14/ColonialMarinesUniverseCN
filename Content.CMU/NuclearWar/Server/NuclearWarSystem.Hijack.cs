@@ -25,6 +25,12 @@ public sealed partial class NuclearWarSystem
         if (ev.Reason != null || Active() == null)
             return;
 
+        if (Active() is { Crash: true })
+        {
+            ev.Reason = Loc.GetString("cmu-crash-hijack-blocked");
+            return;
+        }
+
         var (ground, total) = CountGovfor();
         if (ground * 100 < total * HijackGroundPercent)
             return;

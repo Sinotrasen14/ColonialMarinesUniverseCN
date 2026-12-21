@@ -151,7 +151,7 @@ public sealed partial class ThreatVoteSystem : EntitySystem
             candidateIds,
             heldBodyCount,
             presetId);
-        if (heldPlayers.Count == 0)
+        if (heldPlayers.Count == 0 && presetId != AuRoundSystem.CrashPreset)
         {
             _jobSelection.ForcedJobAssignments.Clear();
             ClearRoundJoinBlocks();
@@ -273,7 +273,7 @@ public sealed partial class ThreatVoteSystem : EntitySystem
 
         foreach (ProtoId<ThreatPrototype> threatId in planet.AllowedThreats)
         {
-            if (presetId == AuRoundSystem.NuclearPreset && threatId.Id != "XenoThreat")
+            if ((presetId is AuRoundSystem.NuclearPreset or AuRoundSystem.CrashPreset) && threatId.Id != "XenoThreat")
                 continue;
             if (!_prototype.TryIndex(threatId, out ThreatPrototype? threatProto)
                 || !CanVoteForThreat(threatProto)

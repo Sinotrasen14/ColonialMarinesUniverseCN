@@ -88,7 +88,7 @@ public sealed partial class CMURoundStatisticsWindow
             var button = DeskButton(PresetName(preset), () =>
             {
                 ClearDetail();
-                _againstThreat = preset is CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.ColonyFall or CMURoundStatisticsPreset.NuclearWar;
+                _againstThreat = preset is CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.ColonyFall or CMURoundStatisticsPreset.NuclearWar or CMURoundStatisticsPreset.Crash;
                 Query(new CMURoundStatisticsQuery(preset, period: _query.Period));
             });
             button.ToggleMode = true;

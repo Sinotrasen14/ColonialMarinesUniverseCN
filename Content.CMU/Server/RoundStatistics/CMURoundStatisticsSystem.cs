@@ -583,6 +583,7 @@ public sealed partial class CMURoundStatisticsSystem : EntitySystem
         return presetId switch
         {
             AuRoundSystem.NuclearPreset => CMURoundStatisticsPreset.NuclearWar,
+            AuRoundSystem.CrashPreset => CMURoundStatisticsPreset.Crash,
             DistressSignalPreset => CMURoundStatisticsPreset.DistressSignal,
             InsurgencyPreset => CMURoundStatisticsPreset.Insurgency,
             ColonyFallPreset => CMURoundStatisticsPreset.ColonyFall,

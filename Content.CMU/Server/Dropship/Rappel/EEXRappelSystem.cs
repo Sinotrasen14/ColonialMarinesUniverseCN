@@ -15,6 +15,12 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.CMU14.Dropship.Rappel;
 
+[RegisterComponent]
+public sealed partial class EEXRappelGroundEndpointComponent : Component
+{
+    public EntityUid? Deployer;
+}
+
 public sealed partial class EEXRappelSystem : SharedEEXRappelSystem
 {
     [Dependency] private SharedMapSystem _map = default!;
@@ -80,10 +86,42 @@ public sealed partial class EEXRappelSystem : SharedEEXRappelSystem
         }
 
         DeleteGroundEndpoint(ent);
-        ent.Comp.GroundEndpoint = Spawn(ent.Comp.GroundEndpointPrototype, groundCoordinates);
+        var ground = Spawn(ent.Comp.GroundEndpointPrototype, groundCoordinates);
+        ent.Comp.GroundEndpoint = ground;
+        EnsureComp<EEXRappelGroundEndpointComponent>(ground).Deployer = ent.Owner;
 
         if (Dropship.TryGetGridDropship(ent, out var dropship))
             ent.Comp.Dropship = dropship;
+    }
+
+    /// <summary>Resolves a deployed ground rope to its own upper endpoint on a hovering dropship.</summary>
+    public bool TryGetUpperLanding(EntityUid ground, EntityUid destinationMap, out Vector2 position)
+    {
+        position = default;
+        if (!TryComp<EEXRappelGroundEndpointComponent>(ground, out var link) ||
+            !TryComp<EEXRappelSystemComponent>(link.Deployer, out var rappel) ||
+            rappel.GroundEndpoint != ground || rappel.Dropship is not { } ship ||
+            !HasComp<DropshipTacticalHoverComponent>(ship) ||
+            !TryComp<RMCEquipmentDeployerComponent>(link.Deployer, out var deployer) || !deployer.IsDeployed ||
+            GetEntity(deployer.DeployEntity) is not { } upper || TerminatingOrDeleted(upper))
+            return false;
+
+        var upperTransform = Transform(upper);
+        if (upperTransform.GridUid != ship || upperTransform.MapUid != destinationMap ||
+            Transform(ground).GridUid is not { } groundGrid ||
+            !TryComp<MapGridComponent>(groundGrid, out var grid))
+            return false;
+
+        var upperPosition = _transform.GetWorldPosition(upper);
+        if (!_map.TryFindGridAt(destinationMap, upperPosition, out var landingGrid, out _) || landingGrid != ship ||
+            !_zLevels.TryProjectToZMap((destinationMap, null), -1, upperPosition, out var projected, out _) ||
+            projected.MapId != Transform(ground).MapID ||
+            _map.WorldToTile(groundGrid, grid, projected.Position) !=
+            _map.WorldToTile(groundGrid, grid, _transform.GetWorldPosition(ground)))
+            return false;
+
+        position = upperPosition;
+        return true;
     }
 
     private void OnTacticalHoverEnded(ref DropshipTacticalHoverEndedEvent args)

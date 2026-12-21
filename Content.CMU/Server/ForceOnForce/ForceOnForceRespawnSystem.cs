@@ -25,6 +25,7 @@ public sealed partial class ForceOnForceRespawnSystem : EntitySystem
     private readonly HashSet<NetUserId> _spawned = new();
     private readonly Dictionary<NetUserId, RoundJobSide> _sides = new();
     public static readonly TimeSpan RespawnDelay = TimeSpan.FromMinutes(5);
+    public static readonly TimeSpan CrashRespawnDelay = TimeSpan.FromMinutes(15);
 
     public override void Initialize()
     {
@@ -103,8 +104,10 @@ public sealed partial class ForceOnForceRespawnSystem : EntitySystem
 
     public TimeSpan Remaining(NetUserId player)
     {
+        var delay = (_ticker.CurrentPreset?.ID ?? _ticker.Preset?.ID) == Content.Shared.CMU14.NuclearWar.NuclearRules.CrashPreset
+            ? CrashRespawnDelay : RespawnDelay;
         return _deaths.TryGetValue(player, out var death)
-            ? TimeSpan.FromSeconds(Math.Max(0, (death + RespawnDelay - _timing.CurTime).TotalSeconds))
+            ? TimeSpan.FromSeconds(Math.Max(0, (death + delay - _timing.CurTime).TotalSeconds))
             : TimeSpan.Zero;
     }
 
