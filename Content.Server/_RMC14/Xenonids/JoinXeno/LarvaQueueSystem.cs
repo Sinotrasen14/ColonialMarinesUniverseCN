@@ -392,12 +392,10 @@ public sealed partial class LarvaQueueSystem : EntitySystem
 
         // CMU14: an unanswered prompt only holds the larva while the infector can still answer it. closing it
         // (or another dialog replacing it) left the larva reserved for nobody
-        if (CMUMonkeyQueuePriority(burster.BurstFrom, infected.Hive))
-            return false;
-
         return _player.TryGetSessionById(userId, out var session) &&
                session.AttachedEntity is { } attached &&
-               _ghostQuery.HasComp(attached) &&
+               // CMU14: _ghostQuery.HasComp(attached) &&
+               CMUCanClaimInfection(attached, infected) &&
                _mind.TryGetMind(session, out _, out _) &&
                (infected.InfectorWantsLarva || HasLarvaClaimPrompt(attached, burster.BurstFrom));
     }
