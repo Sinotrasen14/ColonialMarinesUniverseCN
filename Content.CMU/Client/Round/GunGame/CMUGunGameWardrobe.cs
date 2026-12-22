@@ -19,6 +19,7 @@ internal sealed class CMUGunGameWardrobe(IWritableDirProvider data)
     [
         CMUGunGameStyles.Uniform, CMUGunGameStyles.Jacket, CMUGunGameStyles.Head,
         CMUGunGameStyles.Mask, CMUGunGameStyles.Eyes, CMUGunGameStyles.Shoes, CMUGunGameStyles.Gloves,
+        CMUGunGameStyles.Hair,
     ];
 
     public static bool ValidName(string name) =>
@@ -43,11 +44,12 @@ internal sealed class CMUGunGameWardrobe(IWritableDirProvider data)
         }
 
         var lines = text.Replace("\r\n", "\n").Split('\n');
-        if (lines.Length != 9 || !ValidName(lines[0]) || !ParseTint(lines[8], out var xeno))
+        // Older outfits have seven items and no hair entry before the final xeno tint.
+        if (lines.Length is not (9 or 10) || !ValidName(lines[0]) || !ParseTint(lines[^1], out var xeno))
             return null;
 
         var items = new CMUGunGameGarment[Catalogs.Length];
-        for (var i = 0; i < items.Length; i++)
+        for (var i = 0; i < lines.Length - 2; i++)
         {
             var fields = lines[i + 1].Split(' ');
             if (fields.Length != 2 || !ParseTint(fields[1], out var tint))
@@ -60,7 +62,7 @@ internal sealed class CMUGunGameWardrobe(IWritableDirProvider data)
         }
 
         return new Outfit(lines[0], new CMUGunGameLook(items[0], items[1], items[2], items[3],
-            items[4], items[5], items[6], xeno));
+            items[4], items[5], items[6], xeno, items[7]));
     }
 
     private static bool ParseTint(string text, out CMUGunGameTint? tint)
@@ -87,7 +89,7 @@ internal sealed class CMUGunGameWardrobe(IWritableDirProvider data)
                 return false;
 
             static string Hex(CMUGunGameTint? tint) => tint?.Color.ToHexNoAlpha() ?? "-";
-            var items = new[] { look.Uniform, look.Jacket, look.Head, look.Mask, look.Eyes, look.Shoes, look.Gloves };
+            var items = new[] { look.Uniform, look.Jacket, look.Head, look.Mask, look.Eyes, look.Shoes, look.Gloves, look.Hair };
             var lines = new List<string> { name };
             for (var i = 0; i < items.Length; i++)
                 lines.Add($"{Catalogs[i][items[i].Style].Name} {Hex(items[i].Tint)}");

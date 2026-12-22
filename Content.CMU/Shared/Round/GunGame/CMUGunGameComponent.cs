@@ -24,6 +24,15 @@ public sealed partial class CMUGunGameComponent : Component
     [AutoNetworkedField] public int LeaderLevel;
 }
 
+// Keep frequent radar updates separate from the stage and arena state.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class CMUGunGameRadarComponent : Component
+{
+    public override bool SendOnlyToOwner => true;
+    public const float Range = 20;
+    [AutoNetworkedField] public Vector2[] Contacts = [];
+}
+
 [Serializable, NetSerializable]
 public sealed class CMUGunGameAdvanceEvent(string player, int level, string stage) : EntityEventArgs
 {

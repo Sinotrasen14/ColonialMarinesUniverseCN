@@ -86,6 +86,30 @@ public sealed class CMUGunGameOverlay(IEntityManager entities, IPlayerManager pl
         var bounds = args.ViewportBounds;
         var top = new Vector2(bounds.Left + bounds.Width / 2f, bounds.Top + 28);
         var position = entities.System<SharedTransformSystem>().GetMapCoordinates(uid);
+        if (entities.TryGetComponent(uid, out CMUGunGameRadarComponent? radar))
+        {
+            var radius = Math.Clamp(bounds.Width * 0.058f, 46f, 76f);
+            var origin = new Vector2(bounds.Right - radius - 16, bounds.Top + radius + 16);
+            var grid = Safe.WithAlpha(0.35f);
+            handle.DrawCircle(origin, radius, Color.FromHex("#04191ED4"));
+            handle.DrawCircle(origin, radius, Safe.WithAlpha(0.8f), false);
+            handle.DrawCircle(origin, radius / 2, grid, false);
+            handle.DrawLine(origin - Vector2.UnitX * radius, origin + Vector2.UnitX * radius, grid);
+            handle.DrawLine(origin - Vector2.UnitY * radius, origin + Vector2.UnitY * radius, grid);
+            var player = view.WorldToScreen(position.Position);
+            var scale = (radius - 5) / CMUGunGameRadarComponent.Range;
+            foreach (var contact in radar.Contacts)
+            {
+                var distance = Vector2.Distance(position.Position, contact);
+                var offset = view.WorldToScreen(contact) - player;
+                if (distance > CMUGunGameRadarComponent.Range + 0.75f || offset.LengthSquared() < 0.01f)
+                    continue;
+                var dot = origin + Vector2.Normalize(offset) * distance * scale;
+                handle.DrawCircle(dot, 5, Color.Black);
+                handle.DrawCircle(dot, 3.5f, Warning);
+            }
+            handle.DrawCircle(origin, 4, Safe);
+        }
         var sameMap = position.MapId == game.Center.MapId;
         var delta = game.Center.Position - position.Position;
         var outside = !sameMap || delta.LengthSquared() > game.Radius * game.Radius;

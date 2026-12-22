@@ -1,4 +1,7 @@
 cmu-gun-game-name = Gun Game
+cmu-gun-game-join = Join Gun Game
+cmu-gun-game-tab-hair = Hair
+cmu-gun-game-look-hair = Hairstyle
 cmu-gun-game-description = Free-for-all. Crit another player to advance and heal. Respawn at your current stage. The first crit on the final stage wins.
 cmu-gun-game-start = Gun Game! Everyone plays the same shuffled ladder. Crit another player to advance and heal. You keep your stage when you go down. Get a crit on the final stage to win.
 cmu-gun-game-move = The fight is moving to { $area }. Get inside the new circle in { $seconds } seconds or you'll be moved to the rim.
@@ -12,6 +15,14 @@ cmu-gun-game-advance = ↑ { $level } · { $name } · { $stage }
 cmu-gun-game-leader = Leader { $level }/{ $total } · { $name }
 
 cmu-gun-game-style-title = Armory
+cmu-gun-game-music = Soundtrack
+cmu-gun-game-music-enable = Play in match
+cmu-gun-game-music-shuffle = Shuffle
+cmu-gun-game-music-next = Skip
+cmu-gun-game-music-volume = Volume
+cmu-gun-game-music-search = Find a song
+cmu-gun-game-music-all = All
+cmu-gun-game-music-clear = Clear
 cmu-gun-game-style-shuffle = Shuffle
 cmu-gun-game-style-left = Turn left
 cmu-gun-game-style-right = Turn right

@@ -1,5 +1,7 @@
 using Content.Shared.CMU14.Round.GunGame;
+using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Client.CMU14.Round.GunGame;
@@ -7,6 +9,7 @@ namespace Content.Client.CMU14.Round.GunGame;
 public sealed partial class CMUGunGameLookSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprites = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public override void Initialize()
     {
@@ -16,6 +19,10 @@ public sealed partial class CMUGunGameLookSystem : EntitySystem
 
     public void SelectLook(CMUGunGameLook look) => RaiseNetworkEvent(new CMUGunGameLookRequest(look));
 
+    public void Join(CMUGunGameLook look) => RaiseNetworkEvent(new CMUGunGameJoinRequest(look));
+
+    public SpriteSpecifier HairSprite(string marking) => _prototypes.Index<MarkingPrototype>(marking).Sprites[0];
+
     public void ApplyTints(EntityUid uid, CMUGunGameLook look)
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite))
@@ -24,6 +31,7 @@ public sealed partial class CMUGunGameLookSystem : EntitySystem
         Tint("CMUGunGame-jumpsuit", look.Uniform);
         Tint("CMUGunGame-outerClothing", look.Jacket);
         Tint("CMUGunGame-head", look.Head);
+        Tint("CMUGunGame-hair", look.Hair);
         Tint("CMUGunGame-mask", look.Mask);
         Tint("CMUGunGame-eyes", look.Eyes);
         Tint("CMUGunGame-shoes", look.Shoes);
@@ -54,6 +62,14 @@ public sealed partial class CMUGunGameLookSystem : EntitySystem
         Draw("eyes", "equipped-EYES", look.Eyes, CMUGunGameStyles.Eyes);
         Draw("shoes", "equipped-FEET", look.Shoes, CMUGunGameStyles.Shoes);
         Draw("gloves", "equipped-HAND", look.Gloves, CMUGunGameStyles.Gloves);
+        _sprites.RemoveLayer((uid, sprite), "CMUGunGame-hair", false);
+        if (CMUGunGameStyles.Hair[look.Hair.Style].Sprite is { } marking)
+        {
+            int? index = _sprites.LayerMapTryGet((uid, sprite), "head", out var head, false) ? head : null;
+            var layer = _sprites.AddLayer((uid, sprite), HairSprite(marking), index);
+            _sprites.LayerMapSet((uid, sprite), "CMUGunGame-hair", layer);
+            _sprites.LayerSetColor((uid, sprite), layer, look.Hair.Color);
+        }
 
         void Draw(string slot, string state, CMUGunGameGarment garment, (string Name, string? Sprite)[] choices)
         {

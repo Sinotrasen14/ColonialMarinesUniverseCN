@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Client.Chat.Managers;
+using Content.Client.CMU14.Round.GunGame;
 using Content.Client.GameTicking.Managers;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.Shared.Chat;
@@ -148,11 +149,15 @@ public sealed partial class LobbyLineupPanel : Control
         base.ExitedTree();
     }
 
+    internal bool IsGunGame => _ticker?.CurrentGamemodeTitle == Loc.GetString("cmu-gun-game-name");
+
+    internal void JoinGunGame() => _entities.System<CMUGunGameLookSystem>().Join(GunGame.Look);
+
     private void Refresh()
     {
         if (_ticker == null)
             return;
-        var customize = !_ticker.IsGameStarted && _ticker.CurrentGamemodeTitle == Loc.GetString("cmu-gun-game-name");
+        var customize = IsGunGame;
         if (customize != GunGame.Visible)
         {
             Clear();

@@ -1,6 +1,8 @@
 using System.Linq;
+using System.Numerics;
 using Content.Server._RMC14.TacticalMap;
 using Content.Server.CMU14.Cmtv;
+using Content.Server.Administration.Managers;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Ghost.Roles.Components;
@@ -11,6 +13,7 @@ using Content.Shared._RMC14.Xenonids.CriticalGrace;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.Actions;
+using Content.Shared.CCVar;
 using Content.Shared.CMU14.Round.GunGame;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
@@ -25,6 +28,7 @@ using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Containers;
+using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -36,6 +40,8 @@ namespace Content.Server.CMU14.Round.GunGame;
 public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRuleComponent>
 {
     [Dependency] private AuRoundSystem _round = default!;
+    [Dependency] private IAdminManager _admins = default!;
+    [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private CmtvSystem _broadcast = default!;
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
@@ -51,11 +57,13 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
     [Dependency] private TacticalMapSystem _tacticalMap = default!;
 
     private readonly Dictionary<NetUserId, CMUGunGameLook> _looks = new();
+    private static readonly TimeSpan RadarGrace = TimeSpan.FromSeconds(4);
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeNetworkEvent<CMUGunGameLookRequest>(OnLook);
+        SubscribeNetworkEvent<CMUGunGameJoinRequest>(OnJoinRequest);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _looks.Clear());
         SubscribeLocalEvent<RulePlayerSpawningEvent>(OnRoundStart);
         SubscribeLocalEvent<PlayerBeforeSpawnEvent>(OnLateJoin);
@@ -115,17 +123,40 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
         ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-gun-game-start"));
     }
 
-    private void OnLateJoin(PlayerBeforeSpawnEvent ev)
+    private void OnJoinRequest(CMUGunGameJoinRequest ev, EntitySessionEventArgs args)
     {
-        if (!ev.LateJoin || ev.Handled || GameTicker.RunLevel == GameRunLevel.PostRound)
+        var session = args.SenderSession;
+        if (GameTicker.RunLevel != GameRunLevel.InRound || GameTicker.DisallowLateJoin ||
+            (GameTicker.CurrentPreset ?? GameTicker.Preset)?.ID != "CMUGunGame" ||
+            !GameTicker.PlayerGameStatuses.TryGetValue(session.UserId, out var status) ||
+            status == PlayerGameStatus.JoinedGame || !ev.Look.IsValid || !TryGetArena(out _))
             return;
 
+        // Use the normal late-join checks, but Gun Game has no station job to select.
+        if (_admins.IsAdmin(session) && _config.GetCVar(CCVars.AdminDeadminOnJoin))
+            _admins.DeAdmin(session);
+        _looks[session.UserId] = ev.Look;
+        GameTicker.MakeJoinGame(session, EntityUid.Invalid);
+    }
+
+    private bool TryGetArena(out Entity<CMUGunGameRuleComponent> arena)
+    {
+        arena = default;
         var rules = QueryActiveRules();
         if (!rules.MoveNext(out var uid, out _, out var rule, out _) || rule.Spawns.Length == 0 ||
             rule.Winner != null || !rule.Center.IsValid(EntityManager))
+            return false;
+
+        arena = (uid, rule);
+        return true;
+    }
+
+    private void OnLateJoin(PlayerBeforeSpawnEvent ev)
+    {
+        if (!ev.LateJoin || ev.Handled || GameTicker.RunLevel == GameRunLevel.PostRound || !TryGetArena(out var arena))
             return;
 
-        Join((uid, rule), ev.Player, ev.Profile.Name);
+        Join(arena, ev.Player, ev.Profile.Name);
         ev.Handled = true;
     }
 
@@ -188,7 +219,10 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
         player.Body = body;
         player.Weapon = null;
         if (player.Respawning || TerminatingOrDeleted(old))
+        {
             player.Relocating = false;
+            player.RadarVisibleAt = Timing.CurTime + RadarGrace;
+        }
         player.Respawning = false;
         var advanced = player.Advancing;
         player.Advancing = false;
@@ -207,6 +241,7 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
         if (!HasComp<TacticalMapUserComponent>(body))
             _tacticalMap.GrantColonyMap(body);
 
+        AddComp<CMUGunGameRadarComponent>(body);
         var hud = AddComp<CMUGunGameComponent>(body);
         hud.Level = player.Stage + 1;
         hud.Total = rule.Comp.Stages.Count;
@@ -331,6 +366,49 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
             var at = player.Respawning || missing ? PickSpawn(rule, player) : _transform.GetMoverCoordinates(player.Body);
             if (at is { } position)
                 SpawnStage((uid, rule), player, position);
+        }
+
+        if (Timing.CurTime >= rule.NextRadarScan)
+        {
+            rule.NextRadarScan = Timing.CurTime + TimeSpan.FromMilliseconds(400);
+            ScanRadar(rule);
+        }
+    }
+
+    // Opponents can be outside the client's visibility set. Send only nearby, anonymous positions.
+    internal void ScanRadar(CMUGunGameRuleComponent rule)
+    {
+        const float range = CMUGunGameRadarComponent.Range;
+        var targets = new List<(EntityUid Body, MapCoordinates At)>(rule.Players.Count);
+        foreach (var player in rule.Players.Values)
+        {
+            if (!player.Respawning && !TerminatingOrDeleted(player.Body) && Timing.CurTime >= player.RadarVisibleAt)
+                targets.Add((player.Body, _transform.GetMapCoordinates(player.Body)));
+        }
+
+        var contacts = new List<Vector2>();
+        foreach (var player in rule.Players.Values)
+        {
+            if (!TryComp(player.Body, out CMUGunGameRadarComponent? radar))
+                continue;
+
+            contacts.Clear();
+            if (!player.Respawning)
+            {
+                var at = _transform.GetMapCoordinates(player.Body);
+                foreach (var (body, other) in targets)
+                {
+                    if (body == player.Body || at.MapId != other.MapId ||
+                        Vector2.DistanceSquared(at.Position, other.Position) > range * range)
+                        continue;
+                    contacts.Add(new Vector2(MathF.Round(other.X), MathF.Round(other.Y)));
+                }
+            }
+
+            if (radar.Contacts.SequenceEqual(contacts))
+                continue;
+            radar.Contacts = contacts.ToArray();
+            Dirty(player.Body, radar);
         }
     }
 }

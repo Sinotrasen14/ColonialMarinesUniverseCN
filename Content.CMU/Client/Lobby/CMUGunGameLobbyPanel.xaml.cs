@@ -68,6 +68,7 @@ public sealed partial class CMUGunGameLobbyPanel : PanelContainer
             RefreshColor();
         };
         PreviousPage.OnPressed += _ => ShowPage(_page - 1);
+        Music.OnPressed += _ => _entities.System<CMUGunGameMusicSystem>().Open();
         NextPage.OnPressed += _ => ShowPage(_page + 1);
         Reset.OnPressed += _ => UpdateLook(default);
         Shuffle.OnPressed += _ =>
@@ -77,7 +78,7 @@ public sealed partial class CMUGunGameLobbyPanel : PanelContainer
             UpdateLook(new CMUGunGameLook(
                 Pick(CMUGunGameStyles.Uniform), Pick(CMUGunGameStyles.Jacket),
                 Pick(CMUGunGameStyles.Head), Pick(CMUGunGameStyles.Mask), Pick(CMUGunGameStyles.Eyes),
-                Pick(CMUGunGameStyles.Shoes), Pick(CMUGunGameStyles.Gloves), RandomTint()));
+                Pick(CMUGunGameStyles.Shoes), Pick(CMUGunGameStyles.Gloves), RandomTint(), Pick(CMUGunGameStyles.Hair)));
         };
         TurnLeft.OnPressed += _ => Turn(-1);
         TurnRight.OnPressed += _ => Turn(1);
@@ -94,6 +95,7 @@ public sealed partial class CMUGunGameLobbyPanel : PanelContainer
         AddSlot("eyes", CMUGunGameStyles.Eyes, () => _look.Eyes, g => _look with { Eyes = g });
         AddSlot("gloves", CMUGunGameStyles.Gloves, () => _look.Gloves, g => _look with { Gloves = g });
         AddSlot("shoes", CMUGunGameStyles.Shoes, () => _look.Shoes, g => _look with { Shoes = g });
+        AddSlot("hair", CMUGunGameStyles.Hair, () => _look.Hair, g => _look with { Hair = g });
 
         for (var i = 0; i < PageSize; i++)
         {
@@ -203,7 +205,9 @@ public sealed partial class CMUGunGameLobbyPanel : PanelContainer
         tile.IconColor = tint;
         var state = path == "_RMC14/Objects/Clothing/Mask/gas" ? "base" : "icon";
         tile.Icon = path == null ? null : _entities.System<SpriteSystem>().Frame0(
-            new SpriteSpecifier.Rsi(new ResPath($"{path}.rsi"), state));
+            slot.Options == CMUGunGameStyles.Hair
+                ? _entities.System<CMUGunGameLookSystem>().HairSprite(path)
+                : new SpriteSpecifier.Rsi(new ResPath($"{path}.rsi"), state));
     }
 
     internal void ShowPage(int page)
@@ -252,7 +256,7 @@ public sealed partial class CMUGunGameLobbyPanel : PanelContainer
         Wheel.SetHeight = compact ? 180 : 232;
         var size = new Vector2(compact ? 44 : 64);
         foreach (var slot in _slots)
-            slot.Tab.SetSize = size;
+            slot.Tab.SetSize = new Vector2(compact ? 38 : 55);
         foreach (var tile in Catalog.Children)
             tile.SetSize = size;
         foreach (var tile in Dyes.Children)

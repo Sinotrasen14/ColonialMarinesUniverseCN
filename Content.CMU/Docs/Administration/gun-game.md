@@ -4,7 +4,9 @@ Run `setgamepreset CMUGunGame` with round admin permissions in the lobby before 
 
 ## Lobby customization
 
-The Gun Game armory replaces the lobby lineup while this preset is selected. Choose a slot along the top, then pick a thumbnail. The slashed circle clears optional gear. Uniforms, jackets, headwear, masks and eyewear each have 63 choices. Gloves have 42 and footwear has 56. Those counts include the five empty options.
+The Gun Game armory replaces the lobby lineup while this preset is selected. If the match has already started, choose your look and press **Join Gun Game** to enter at stage one. The server still enforces the round's late-join setting.
+
+Choose a slot along the top, then pick a thumbnail. The slashed circle clears optional gear. Uniforms, jackets, headwear, masks and eyewear each have 63 choices. Gloves have 42 and footwear has 56. The Hair tab offers 62 hairstyles and a bald option. Older saved outfits open with no hair selected.
 
 Each slot remembers its own tint. Drag on the wheel and use the brightness strip, enter a hex color and press Enter, or choose one of 28 swatches. Switch to Xeno to tint the xeno independently. Xeno brightness stays at or above 70% and saturation at or below 75% for visibility. Shuffle rolls a complete look and Reset restores the defaults.
 
@@ -14,6 +16,12 @@ Use the arrows beside the rotation button to turn the marine, or pause automatic
 
 The server remembers each player's choices for the round. Human stages draw clothing directly on the character sprite. These visuals grant no armor, inventory space or item effects. All gun stages get the same functional ammo pouch. Xeno stages keep their caste and strain sprites with the selected color tint. The ape keeps its usual appearance. Choices survive respawns and stage changes without changing saved characters.
 
+## Soundtrack
+
+Open **Soundtrack** from the armory or the upper left of the match HUD. Enable **Play in match** to hear music during Gun Game. Search the jukebox catalog and check the tracks you want. **Clear** empties the playlist and **All** restores the whole catalog. **Shuffle** plays the selection in random order. During play, press **Skip** to advance to the next song.
+
+Music starts off. Your playlist, volume, shuffle and playback preferences are saved locally. Only you hear your music.
+
 ## Playing
 
 Everyone starts with the M4A3 service pistol and finishes as a Ravager. The server draws 30 different middle stages from a pool of 60 once per round. Everyone follows that same 32-stage ladder, including late joiners.
@@ -21,6 +29,8 @@ Everyone starts with the M4A3 service pistol and finishes as a Ravager. The serv
 Bringing another contestant from alive to critical or directly to dead advances you one stage and restores full health at your current position. A death following a crit gives no extra credit. The downed player respawns outside the border at their current stage. Self-inflicted and environmental downs give no credit. A down on the last stage wins the round.
 
 The HUD shows your stage at the top. A translucent feed on the left shows up to three recent advances for six seconds each. The leader stays above the feed from the first advance onward. A tie goes to whoever reached that stage first.
+
+The upper-right radar shows you in mint and nearby opponents in amber, including through walls. The inner ring marks 10 tiles and the outer ring marks 20. It updates every 0.4 seconds. Spawning, respawning or being relocated hides you from other players' radar for four seconds. You can still take damage. Advancing in place does not reset that timer.
 
 The mint border marks the safe area in the world and on the tactical map. During a move, the old border turns dashed coral and a yellow ring travels to the mint border. An arrow points toward the destination when you're outside it. New spawns use the new area immediately. Get inside before the countdown ends to keep your position. Anyone still outside teleports to a spawn point beyond the new border with their current body, damage and equipment.
 

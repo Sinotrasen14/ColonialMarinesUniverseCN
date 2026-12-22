@@ -25,6 +25,7 @@ public sealed partial class CMUGunGameRuleComponent : Component
     public string Leader = string.Empty;
     public int LeaderLevel = 1;
     public TimeSpan NextMove;
+    public TimeSpan NextRadarScan;
     public TimeSpan? RelocateAt;
     public string? Winner;
 }
@@ -49,6 +50,7 @@ public sealed class CMUGunGamePlayer(EntityUid mind, string name, CMUGunGameLook
     public bool Respawning;
     public bool Advancing;
     public bool Relocating;
+    public TimeSpan RadarVisibleAt;
 }
 
 [RegisterComponent]

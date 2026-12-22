@@ -26,7 +26,8 @@ public readonly record struct CMUGunGameLook(
     CMUGunGameGarment Eyes,
     CMUGunGameGarment Shoes,
     CMUGunGameGarment Gloves,
-    CMUGunGameTint? Xeno)
+    CMUGunGameTint? Xeno,
+    CMUGunGameGarment Hair = default)
 {
     // Keep dark caste sprites visible even when a player picks black.
     public Color XenoColor
@@ -47,7 +48,14 @@ public readonly record struct CMUGunGameLook(
         Mask.Style < CMUGunGameStyles.Mask.Length &&
         Eyes.Style < CMUGunGameStyles.Eyes.Length &&
         Shoes.Style < CMUGunGameStyles.Shoes.Length &&
-        Gloves.Style < CMUGunGameStyles.Gloves.Length;
+        Gloves.Style < CMUGunGameStyles.Gloves.Length &&
+        Hair.Style < CMUGunGameStyles.Hair.Length;
+}
+
+[Serializable, NetSerializable]
+public sealed class CMUGunGameJoinRequest(CMUGunGameLook look) : EntityEventArgs
+{
+    public readonly CMUGunGameLook Look = look;
 }
 
 [Serializable, NetSerializable]

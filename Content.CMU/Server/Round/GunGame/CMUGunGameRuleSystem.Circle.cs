@@ -258,6 +258,7 @@ public sealed partial class CMUGunGameRuleSystem
             if (PickSpawn(rule, player) is not { } destination)
                 return;
             Relocate(player.Body, destination);
+            player.RadarVisibleAt = Timing.CurTime + RadarGrace;
         }
         player.Relocating = false;
     }

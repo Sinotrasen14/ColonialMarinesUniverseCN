@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.CMU14.Lobby;
 using Content.Client.CMU14.Round.GunGame;
+using Content.Client.Lobby.UI;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.Round;
 using Content.Server.CMU14.Round.GunGame;
@@ -29,8 +30,59 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.CMU14.Round;
+
+public sealed class CMUGunGameTestLateJoin : GameTest
+{
+    public override PoolSettings PoolSettings => new() { Dirty = true, InLobby = true };
+
+    [Test, CancelAfter(300000)]
+    public async Task JoinFromArmory()
+    {
+        var ticker = Server.System<GameTicker>();
+        var look = new CMUGunGameLook { Hair = new(5, new CMUGunGameTint(80, 125, 200)) };
+        await Server.WaitAssertion(() =>
+        {
+            ticker.SetGamePreset("CMUGunGame");
+            ticker.StartRound(true);
+            Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
+            Assert.That(ticker.PlayerGameStatuses[ServerSession!.UserId], Is.EqualTo(PlayerGameStatus.NotReadyToPlay));
+        });
+        await Pair.RunSeconds(1);
+        await Client.WaitAssertion(() =>
+        {
+            var system = Client.System<CMUGunGameLookSystem>();
+            system.Join(look with { Hair = new(255) });
+        });
+        await Pair.RunSeconds(0.5f);
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.EntityQuery<CMUGunGameRuleComponent>().Single().Players, Is.Empty));
+        await Client.WaitAssertion(() =>
+        {
+            var lobby = (LobbyGui) Client.ResolveDependency<IUserInterfaceManager>().ActiveScreen!;
+            Assert.That(lobby.JoinRoundButton.Visible, Is.True);
+            Assert.That(lobby.JoinRoundButton.Disabled, Is.False);
+            Assert.That(lobby.JoinRoundButton.Text, Is.EqualTo(Loc.GetString("cmu-gun-game-join")));
+            var panel = lobby.Lineup.FindControl<CMUGunGameLobbyPanel>("GunGame");
+            Assert.That(panel.VisibleInTree, Is.True);
+            panel.SelectSlot(7);
+            panel.ChooseStyle(5);
+            panel.Paint(look.Hair.Color, true);
+            lobby.Lineup.JoinGunGame();
+        });
+        await Pair.RunSeconds(1);
+        await Server.WaitAssertion(() =>
+        {
+            var player = SEntMan.EntityQuery<CMUGunGameRuleComponent>().Single().Players.Values.Single();
+            Assert.That(ServerSession!.AttachedEntity, Is.EqualTo(player.Body));
+            Assert.That(ticker.PlayerGameStatuses[ServerSession.UserId], Is.EqualTo(PlayerGameStatus.JoinedGame));
+            Assert.That(SComp<CMUGunGameComponent>(player.Body).Level, Is.EqualTo(1));
+            Assert.That(SComp<CMUGunGameOutfitComponent>(player.Body).Look, Is.EqualTo(look));
+        });
+    }
+}
 
 public sealed class CMUGunGameTest : GameTest
 {
@@ -42,7 +94,8 @@ public sealed class CMUGunGameTest : GameTest
     {
         static CMUGunGameTint Tint(int index) => CMUGunGameTint.From(CMUGunGameStyles.Palette[index].Tint);
         var look = new CMUGunGameLook(new(62, new CMUGunGameTint(23, 88, 212)), new(60, Tint(23)),
-            new(58, Tint(11)), new(54, Tint(17)), new(52, Tint(22)), new(53, Tint(18)), new(41, Tint(12)), Tint(25));
+            new(58, Tint(11)), new(54, Tint(17)), new(52, Tint(22)), new(53, Tint(18)), new(41, Tint(12)), Tint(25),
+            new(62, Tint(21)));
         Assert.That(look.IsValid);
         Assert.That((look with { Head = new(255) }).IsValid, Is.False);
         Assert.That((look with { Gloves = new(42) }).IsValid, Is.False);
@@ -58,8 +111,19 @@ public sealed class CMUGunGameTest : GameTest
         }
         Assert.That(storage.Write(2, null));
         Assert.That(storage.Read(2), Is.Null);
+        var legacyFile = new ResPath("/cmu-gun-game-outfit-0.txt");
+        Assert.That(data.TryReadAllText(legacyFile, out var contents));
+        var legacy = contents!.Split('\n').ToList();
+        legacy.RemoveAt(8);
+        data.WriteAllText(legacyFile, string.Join("\n", legacy));
+        Assert.That(storage.Read(0)!.Look, Is.EqualTo(look with { Hair = default }));
         await Client.WaitAssertion(() =>
         {
+            var music = Client.System<CMUGunGameMusicSystem>();
+            var playlist = music.BuildQueue();
+            Assert.That(playlist.Count, Is.GreaterThan(1));
+            Assert.That(playlist.Select(song => song.ID), Is.Unique);
+            music.Open();
             using var panel = new CMUGunGameLobbyPanel();
             panel.SetActive(true);
             var gear = panel.FindControl<BoxContainer>("Gear");
@@ -67,7 +131,7 @@ public sealed class CMUGunGameTest : GameTest
             var wheel = panel.FindControl<CMUGunGameColorWheel>("Wheel");
             var dyes = panel.FindControl<GridContainer>("Dyes");
             var catalog = panel.FindControl<GridContainer>("Catalog");
-            Assert.That(gear.ChildCount, Is.EqualTo(7));
+            Assert.That(gear.ChildCount, Is.EqualTo(8));
             Assert.That(saved.ChildCount, Is.EqualTo(6));
             Assert.That(dyes.ChildCount, Is.EqualTo(28));
             var count = 0;
@@ -87,7 +151,8 @@ public sealed class CMUGunGameTest : GameTest
                 panel.ChooseStyle(1);
                 panel.Paint(CMUGunGameStyles.Palette[slot + 14].Tint, true);
             }
-            Assert.That(count, Is.EqualTo(413));
+            Assert.That(count, Is.EqualTo(476));
+            Assert.That(panel.Look.Hair.Tint, Is.EqualTo(Tint(21)));
             panel.SetTarget(true);
             panel.Paint(new Color(23, 88, 212), true);
             Assert.That(panel.Look.Xeno, Is.EqualTo(look.Uniform.Tint));
@@ -117,12 +182,16 @@ public sealed class CMUGunGameTest : GameTest
             var visuals = Client.System<CMUGunGameLookSystem>();
             var sprites = Client.System<SpriteSystem>();
             visuals.Apply(preview, look);
-            foreach (var slot in new[] { "jumpsuit", "head", "outerClothing", "mask", "eyes", "shoes", "gloves" })
+            foreach (var slot in new[] { "jumpsuit", "head", "outerClothing", "mask", "eyes", "shoes", "gloves", "hair" })
                 Assert.That(sprites.LayerMapTryGet(preview, $"CMUGunGame-{slot}", out _, false), Is.True, slot);
             Assert.That(sprites.LayerMapTryGet(preview, "CMUGunGame-jumpsuit", out var layer, false));
+            Assert.That(sprites.LayerMapTryGet(preview, "CMUGunGame-hair", out var hair, false));
+            Assert.That(sprites.TryGetLayer(preview, hair, out var hairLayer, false));
+            Assert.That(hairLayer!.Color, Is.EqualTo(look.Hair.Color));
             Assert.That(sprites.TryGetLayer(preview, layer, out var uniform, false));
             Assert.That(uniform!.Color, Is.EqualTo(look.Uniform.Color));
             visuals.Apply(preview, default);
+            Assert.That(sprites.LayerMapTryGet(preview, "CMUGunGame-hair", out _, false), Is.False);
             Assert.That(sprites.LayerMapTryGet(preview, "CMUGunGame-head", out _, false), Is.False);
         });
 
@@ -186,6 +255,7 @@ public sealed class CMUGunGameTest : GameTest
             var first = minds.GetMind(ServerSession!.UserId)!.Value;
             attacker = rule.Players[first];
             victim = rule.Players[second];
+            CheckRadar();
             Assert.That(SComp<CMUGunGameOutfitComponent>(victim.Body).Look, Is.EqualTo(look));
 
             // Exercise the unselected half too, so a broken stage cannot hide behind the random draw.
@@ -318,6 +388,28 @@ public sealed class CMUGunGameTest : GameTest
         });
 
         EntityCoordinates TileAt(int x, int y) => new(map.Grid, x + 0.5f, y + 0.5f);
+
+        void CheckRadar()
+        {
+            var radar = SComp<CMUGunGameRadarComponent>(attacker.Body);
+            var from = transform.GetMoverCoordinates(attacker.Body);
+            var to = transform.GetMoverCoordinates(victim.Body);
+            var grace = victim.RadarVisibleAt;
+            Assert.That(grace, Is.EqualTo(SGameTiming.CurTime + TimeSpan.FromSeconds(4)));
+            transform.SetCoordinates(attacker.Body, TileAt(10, 5));
+            transform.SetCoordinates(victim.Body, TileAt(10, 14));
+            system.ScanRadar(rule);
+            Assert.That(radar.Contacts, Is.Empty, "A new spawn should be hidden.");
+            victim.RadarVisibleAt = SGameTiming.CurTime;
+            system.ScanRadar(rule);
+            Assert.That(radar.Contacts, Has.Length.EqualTo(1), "A wall should not block radar.");
+            transform.SetCoordinates(victim.Body, TileAt(10, 26));
+            system.ScanRadar(rule);
+            Assert.That(radar.Contacts, Is.Empty, "Outside radar range.");
+            transform.SetCoordinates(victim.Body, to);
+            transform.SetCoordinates(attacker.Body, from);
+            victim.RadarVisibleAt = grace;
+        }
 
         void CheckChangedGround()
         {
