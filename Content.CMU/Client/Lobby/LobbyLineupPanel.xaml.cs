@@ -106,6 +106,7 @@ public sealed partial class LobbyLineupPanel : Control
         _social = _entities.System<LobbyLineupSystem>();
         _chatUi = UserInterfaceManager.GetUIController<ChatUIController>();
         _ticker.InfoBlobUpdated += Refresh;
+        _ticker.RoundStatusUpdated += Refresh;
         _ticker.LobbyStatusUpdated += Refresh;
         _social.EmoteReceived += OnEmote;
         _social.ShowReceived += OnShow;
@@ -120,11 +121,14 @@ public sealed partial class LobbyLineupPanel : Control
     protected override void ExitedTree()
     {
         _configuration.UnsubValueChanged(CCVars.LobbyPartyTime, OnPartyTimeChanged);
+        GunGame.SetActive(false);
+        Backing.Visible = true;
         _configuration.UnsubValueChanged(CCVars.LobbyPartyTimeFlyby, OnShowSettingsChanged);
         _configuration.UnsubValueChanged(CCVars.LobbyPartyTimeParade, OnShowSettingsChanged);
         if (_ticker != null)
         {
             _ticker.InfoBlobUpdated -= Refresh;
+            _ticker.RoundStatusUpdated -= Refresh;
             _ticker.LobbyStatusUpdated -= Refresh;
             _ticker = null;
         }
@@ -148,6 +152,18 @@ public sealed partial class LobbyLineupPanel : Control
     {
         if (_ticker == null)
             return;
+        var customize = !_ticker.IsGameStarted && _ticker.CurrentGamemodeTitle == Loc.GetString("cmu-gun-game-name");
+        if (customize != GunGame.Visible)
+        {
+            Clear();
+            Backing.Visible = !customize;
+            GunGame.SetActive(customize);
+        }
+        if (customize)
+        {
+            Visible = true;
+            return;
+        }
         if (_ticker.IsGameStarted)
         {
             Visible = false;
@@ -471,7 +487,7 @@ public sealed partial class LobbyLineupPanel : Control
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
-        if (!VisibleInTree)
+        if (!VisibleInTree || GunGame.Visible)
             return;
         AdvanceShowCooldown(args.DeltaSeconds);
         if (_arrivalPending && _cards.Count > 0 && _cards.Values.All(card => card.StageBounds.Height > 0))

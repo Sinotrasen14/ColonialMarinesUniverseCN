@@ -1,0 +1,412 @@
+using System.Linq;
+using System.Numerics;
+using Content.Client.CMU14.Lobby;
+using Content.Client.CMU14.Round.GunGame;
+using Content.IntegrationTests.Fixtures;
+using Content.Server.CMU14.Round;
+using Content.Server.CMU14.Round.GunGame;
+using Content.Server.GameTicking;
+using Content.Shared._RMC14.TacticalMap;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Evolution;
+using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.CMU14.Round.GunGame;
+using Content.Shared.CMU14.util;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
+using Content.Shared.GameTicking;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory;
+using Content.Shared.Mind;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Preferences;
+using Content.Shared.Storage;
+using Content.Shared.Weapons.Ranged.Systems;
+using Robust.Client.GameObjects;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using Robust.Shared.ContentPack;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
+
+namespace Content.IntegrationTests.CMU14.Round;
+
+public sealed class CMUGunGameTest : GameTest
+{
+    private static readonly EntProtoId Rule = "CMUGunGameRule";
+    public override PoolSettings PoolSettings => new() { Dirty = true, Connected = true, DummyTicker = false };
+
+    [Test, CancelAfter(240000)]
+    public async Task CritAdvancesInPlaceAndCircleOnlyMovesOutsiders()
+    {
+        static CMUGunGameTint Tint(int index) => CMUGunGameTint.From(CMUGunGameStyles.Palette[index].Tint);
+        var look = new CMUGunGameLook(new(62, new CMUGunGameTint(23, 88, 212)), new(60, Tint(23)),
+            new(58, Tint(11)), new(54, Tint(17)), new(52, Tint(22)), new(53, Tint(18)), new(41, Tint(12)), Tint(25));
+        Assert.That(look.IsValid);
+        Assert.That((look with { Head = new(255) }).IsValid, Is.False);
+        Assert.That((look with { Gloves = new(42) }).IsValid, Is.False);
+        Assert.That(Color.ToHsv((look with { Xeno = new CMUGunGameTint(0, 0, 0) }).XenoColor).Z,
+            Is.GreaterThanOrEqualTo(0.69f));
+        var data = new VirtualWritableDirProvider();
+        var storage = new CMUGunGameWardrobe(data);
+        for (var i = 0; i < 6; i++)
+        {
+            var outfit = new CMUGunGameWardrobe.Outfit($"Kit {i}", look);
+            Assert.That(storage.Write(i, outfit));
+            Assert.That(new CMUGunGameWardrobe(data).Read(i), Is.EqualTo(outfit));
+        }
+        Assert.That(storage.Write(2, null));
+        Assert.That(storage.Read(2), Is.Null);
+        await Client.WaitAssertion(() =>
+        {
+            using var panel = new CMUGunGameLobbyPanel();
+            panel.SetActive(true);
+            var gear = panel.FindControl<BoxContainer>("Gear");
+            var saved = panel.FindControl<GridContainer>("Saved");
+            var wheel = panel.FindControl<CMUGunGameColorWheel>("Wheel");
+            var dyes = panel.FindControl<GridContainer>("Dyes");
+            var catalog = panel.FindControl<GridContainer>("Catalog");
+            Assert.That(gear.ChildCount, Is.EqualTo(7));
+            Assert.That(saved.ChildCount, Is.EqualTo(6));
+            Assert.That(dyes.ChildCount, Is.EqualTo(28));
+            var count = 0;
+            for (var slot = 0; slot < gear.ChildCount; slot++)
+            {
+                panel.SelectSlot(slot);
+                for (var page = 0; page < (slot == 5 ? 2 : 3); page++)
+                {
+                    panel.ShowPage(page);
+                    var visible = catalog.Children.Cast<CMUGunGameArmoryTile>().Where(t => t.Visible).ToArray();
+                    Assert.That(visible, Is.Not.Empty);
+                    foreach (var item in visible)
+                        Assert.That(item.Icon == null, Is.EqualTo(item.ToolTip == Loc.GetString("cmu-gun-game-look-none")),
+                            $"Unexpected thumbnail for {item.ToolTip} in slot {slot} on page {page}.");
+                    count += visible.Length;
+                }
+                panel.ChooseStyle(1);
+                panel.Paint(CMUGunGameStyles.Palette[slot + 14].Tint, true);
+            }
+            Assert.That(count, Is.EqualTo(413));
+            panel.SetTarget(true);
+            panel.Paint(new Color(23, 88, 212), true);
+            Assert.That(panel.Look.Xeno, Is.EqualTo(look.Uniform.Tint));
+            Assert.That(panel.Look.Uniform.Tint, Is.EqualTo(Tint(14)));
+            panel.SelectSlot(0);
+            Assert.That(((CMUGunGameArmoryTile) catalog.GetChild(1)).Selected, Is.True);
+            Assert.That(((CMUGunGameArmoryTile) dyes.GetChild(14)).Selected, Is.True);
+            Assert.That(((CMUGunGameArmoryTile) dyes.GetChild(20)).Selected, Is.False);
+            foreach (var size in new[] { new Vector2(1360, 770), new Vector2(800, 500), new Vector2(480, 400) })
+            {
+                panel.Measure(size);
+                panel.Arrange(new UIBox2(Vector2.Zero, size));
+                Assert.That(panel.Size.X, Is.LessThanOrEqualTo(Math.Min(size.X, 1050)));
+                Assert.That(panel.FindControl<SpriteView>("Marine").Size.Y, Is.GreaterThanOrEqualTo(168));
+                Assert.That(wheel.Size.Y, Is.GreaterThanOrEqualTo(180));
+                foreach (var options in new[] { catalog, dyes })
+                {
+                    foreach (var tile in options.Children)
+                    {
+                        Assert.That(tile.Size.X, Is.GreaterThanOrEqualTo(options == catalog ? 40 : 20));
+                        Assert.That(tile.Position.X + tile.Size.X, Is.LessThanOrEqualTo(options.Size.X + 1));
+                    }
+                }
+            }
+            panel.SetActive(false);
+            var preview = CSpawn("CMMobHuman");
+            var visuals = Client.System<CMUGunGameLookSystem>();
+            var sprites = Client.System<SpriteSystem>();
+            visuals.Apply(preview, look);
+            foreach (var slot in new[] { "jumpsuit", "head", "outerClothing", "mask", "eyes", "shoes", "gloves" })
+                Assert.That(sprites.LayerMapTryGet(preview, $"CMUGunGame-{slot}", out _, false), Is.True, slot);
+            Assert.That(sprites.LayerMapTryGet(preview, "CMUGunGame-jumpsuit", out var layer, false));
+            Assert.That(sprites.TryGetLayer(preview, layer, out var uniform, false));
+            Assert.That(uniform!.Color, Is.EqualTo(look.Uniform.Color));
+            visuals.Apply(preview, default);
+            Assert.That(sprites.LayerMapTryGet(preview, "CMUGunGame-head", out _, false), Is.False);
+        });
+
+        var map = await Pair.CreateTestMap();
+        var ticker = Server.System<GameTicker>();
+        var system = Server.System<CMUGunGameRuleSystem>();
+        var state = Server.System<MobStateSystem>();
+        var transform = Server.System<SharedTransformSystem>();
+        var minds = Server.System<SharedMindSystem>();
+        CMUGunGameRuleComponent rule = default!;
+        CMUGunGameStage[] order = [];
+        CMUGunGamePlayer attacker = default!, victim = default!;
+        CMUGunGameRuleComponent remainder = default!;
+        EntityUid extra = default;
+        CMUGunGamePlayer tester = default!;
+        var crowd = new List<CMUGunGamePlayer>();
+        EntityCoordinates original = default;
+        await Server.WaitAssertion(() =>
+        {
+            var preset = ticker.FindGamePreset("gungame")!;
+            Assert.That(preset.ShowInVote, Is.False);
+            var round = Server.System<AuRoundSystem>();
+            round.SelectGunGamePlanet(preset);
+            var maps = GamePlanetPoolPrototype.ExpandPlanetIds(SProtoMan, preset.PlanetPool, preset.SupportedPlanets);
+            Assert.That(maps, Does.Contain(round.GetSelectedPlanetId()));
+
+            var tiles = new List<(Vector2i, Tile)>();
+            // Keep both circles and their surrounding spawn areas on solid ground, with no overlap.
+            const int extent = 56;
+            const int separation = 2 * extent + 1;
+            for (var x = -extent; x <= separation + extent; x++)
+            for (var y = -extent; y <= extent; y++)
+                tiles.Add((new Vector2i(x, y), map.Tile.Tile));
+            Server.System<SharedMapSystem>().SetTiles(map.Grid, tiles);
+            SSpawnAtPosition("WallSolid", TileAt(10, 9));
+            SSpawnAtPosition("CMSpawnPointSurvivor", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            SSpawnAtPosition("CMSpawnPointSurvivor", new EntityCoordinates(map.Grid, separation + 0.5f, 0.5f));
+            var uid = ticker.AddGameRule(Rule);
+            rule = SComp<CMUGunGameRuleComponent>(uid);
+            var configured = rule.Stages.ToArray();
+            Assert.That(ticker.StartGameRule(uid), Is.True);
+            order = rule.Stages.ToArray();
+            Assert.That(order, Has.Length.EqualTo(32));
+            Assert.That(order[0].Weapon?.Id, Is.EqualTo("CMWeaponPistolM1984"));
+            Assert.That(order[^1].Body.Id, Is.EqualTo("CMXenoRavager"));
+            Assert.That(configured.Length, Is.EqualTo(62));
+            Assert.That(configured.Select(s => (s.Weapon ?? s.Body).Id), Is.Unique);
+            Assert.That(order, Is.SubsetOf(configured));
+            Assert.That(order.Select(s => (s.Weapon ?? s.Body).Id), Is.Unique);
+
+            system.PrepareArena(rule, map.MapId);
+            Assert.That(rule.Radius, Is.EqualTo(32));
+            Assert.That(rule.SpawnOffset, Is.EqualTo(6));
+            Assert.That(rule.SpawnSpacing, Is.EqualTo(6));
+            var second = minds.CreateMind(null).Owner;
+            system.JoinMind((uid, rule), second, "Second", look);
+            var join = new PlayerBeforeSpawnEvent(ServerSession!, HumanoidCharacterProfile.DefaultWithSpecies().WithName("First"),
+                null, true, EntityUid.Invalid);
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, join);
+            Assert.That(join.Handled, Is.True);
+            var first = minds.GetMind(ServerSession!.UserId)!.Value;
+            attacker = rule.Players[first];
+            victim = rule.Players[second];
+            Assert.That(SComp<CMUGunGameOutfitComponent>(victim.Body).Look, Is.EqualTo(look));
+
+            // Exercise the unselected half too, so a broken stage cannot hide behind the random draw.
+            extra = ticker.AddGameRule(Rule);
+            remainder = SComp<CMUGunGameRuleComponent>(extra);
+            remainder.Stages = [configured[0], .. configured.Except(order), configured[^1]];
+            Assert.That(ticker.StartGameRule(extra), Is.True);
+            system.PrepareArena(remainder, map.MapId);
+            var third = minds.CreateMind(null).Owner;
+            system.JoinMind((extra, remainder), third, "Tester", look);
+            tester = remainder.Players[third];
+            original = transform.GetMoverCoordinates(attacker.Body);
+            Assert.That(Vector2.Distance(original.Position, rule.Center.Position), Is.InRange(38f, 39f));
+            CheckStage(0);
+            Server.System<DamageableSystem>().TryChangeDamage(attacker.Body,
+                new DamageSpecifier { DamageDict = { ["Blunt"] = 10 } }, ignoreResistances: true);
+            Assert.That(Server.System<MobThresholdSystem>().TryGetThresholdForState(victim.Body,
+                MobState.Critical, out var crit), Is.True);
+            Server.System<DamageableSystem>().TryChangeDamage(victim.Body,
+                new DamageSpecifier { DamageDict = { ["Blunt"] = crit!.Value + 5 } },
+                ignoreResistances: true, origin: attacker.Weapon);
+            Assert.That(attacker.Stage, Is.Zero, "Wait until critical grace expires.");
+        });
+
+        await Pair.RunSeconds(1.2f);
+        await Client.WaitAssertion(() =>
+        {
+            var uid = Client.ResolveDependency<Robust.Client.Player.IPlayerManager>().LocalEntity;
+            Assert.That(uid, Is.Not.Null);
+            var hud = CEntMan.GetComponent<CMUGunGameComponent>(uid!.Value);
+            Assert.That(hud.Radius, Is.EqualTo(32));
+            Assert.That(hud.Leader, Is.EqualTo("First"));
+            Assert.That(hud.LeaderLevel, Is.EqualTo(2));
+            var advance = Client.System<CMUGunGameHudSystem>().Recent.Single();
+            Assert.That(advance.Text, Does.Contain("First").And.Contain(hud.Stage));
+            Assert.That(advance.Until - CGameTiming.CurTime, Is.InRange(TimeSpan.FromSeconds(4), TimeSpan.FromSeconds(6)));
+        });
+        await Server.WaitAssertion(() =>
+        {
+            CheckStage(1);
+            Assert.That(transform.GetMoverCoordinates(attacker.Body), Is.EqualTo(original));
+            Assert.That(Server.System<DamageableSystem>().GetTotalDamage(attacker.Body).Int(), Is.Zero);
+            Assert.That(victim.Stage, Is.Zero);
+            Assert.That(SComp<CMUGunGameOutfitComponent>(victim.Body).Look, Is.EqualTo(look));
+            Assert.That(state.IsAlive(victim.Body), Is.True);
+            CheckSightlines();
+            // Populate a single tick without constructing 48 additional full inventories.
+            for (var i = 0; i < 48; i++)
+            {
+                var entrant = new CMUGunGamePlayer(EntityUid.Invalid, "Incoming", default);
+                var at = system.PickSpawn(rule, entrant);
+                Assert.That(at, Is.Not.Null);
+                var body = SSpawnAtPosition(null, at!.Value);
+                var player = new CMUGunGamePlayer(body, $"Crowd {i}", default) { Body = body };
+                rule.Players.Add(body, player);
+                crowd.Add(player);
+            }
+            CheckSpacing();
+            state.ChangeMobState(attacker.Body, MobState.Critical, origin: attacker.Body);
+            rule.NextMove = SGameTiming.CurTime;
+        });
+
+        await Pair.RunTicksSync(2);
+        EntityCoordinates inside = default;
+        await Server.WaitAssertion(() =>
+        {
+            CheckStage(1);
+            Assert.That(rule.RelocateAt, Is.Not.Null);
+            var hud = SComp<CMUGunGameComponent>(attacker.Body);
+            Assert.That(hud.RelocateAt, Is.EqualTo(rule.RelocateAt));
+            Assert.That(hud.PreviousGridCenter, Is.Not.EqualTo(hud.GridCenter));
+            Assert.That(CMUGunGameRings.Progress(hud, rule.RelocateAt!.Value - hud.MoveDuration / 2), Is.EqualTo(0.5f));
+            Assert.That(hud.Leader, Is.EqualTo("First"));
+            Assert.That(hud.LeaderLevel, Is.EqualTo(2));
+            Assert.That(Vector2.Distance(transform.GetMoverCoordinates(victim.Body).Position, rule.Center.Position),
+                Is.GreaterThan(rule.Radius), "Survivors have until the countdown expires.");
+            inside = rule.Center;
+            transform.SetCoordinates(attacker.Body, inside);
+            CheckChangedGround();
+            rule.RelocateAt = SGameTiming.CurTime;
+        });
+
+        await Pair.RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(transform.GetMoverCoordinates(attacker.Body), Is.EqualTo(inside));
+            CheckSpacing();
+            foreach (var player in crowd)
+                rule.Players.Remove(player.Mind);
+            Assert.That(rule.RelocateAt, Is.Null);
+            state.ChangeMobState(attacker.Body, MobState.Critical, origin: victim.Body);
+        });
+        await Pair.RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            CheckStage(1);
+            Assert.That(victim.Stage, Is.EqualTo(attacker.Stage));
+            Assert.That(SComp<CMUGunGameComponent>(victim.Body).Leader, Is.EqualTo("First"));
+            Assert.That(SComp<CMUGunGameComponent>(victim.Body).Stage,
+                Is.EqualTo(SComp<CMUGunGameComponent>(attacker.Body).Stage));
+            tester.Stage = 1;
+            tester.Advancing = true;
+        });
+        await Pair.RunTicksSync(2);
+
+        for (var level = 1; level < rule.Stages.Count; level++)
+        {
+            await Server.WaitAssertion(() =>
+            {
+                CheckStage(level);
+                CheckBody(tester, remainder.Stages[level]);
+                if (level + 1 < remainder.Stages.Count)
+                {
+                    tester.Stage++;
+                    tester.Advancing = true;
+                }
+                else
+                    ticker.EndGameRule(extra);
+                Assert.That(rule.Winner, Is.Null);
+                state.ChangeMobState(victim.Body, MobState.Critical, origin: attacker.Body);
+                state.ChangeMobState(victim.Body, MobState.Dead, origin: attacker.Body);
+            });
+            await Pair.RunTicksSync(2);
+        }
+        await Client.WaitAssertion(() => Assert.That(Client.System<CMUGunGameHudSystem>().Recent, Has.Count.EqualTo(3)));
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(rule.Winner, Is.EqualTo("First"));
+            Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PostRound));
+        });
+
+        EntityCoordinates TileAt(int x, int y) => new(map.Grid, x + 0.5f, y + 0.5f);
+
+        void CheckChangedGround()
+        {
+            // Change known spawn tiles after the arena has been selected, just before teleportation.
+            var maps = Server.System<SharedMapSystem>();
+            var definitions = Server.ResolveDependency<ITileDefinitionManager>();
+            var checks = new CMUGunGameRuleComponent { Center = inside };
+            var x = (int) MathF.Floor(inside.Position.X) + 38;
+            var safe = TileAt(x, 6);
+            var hazards = new List<EntityCoordinates>();
+            foreach (var id in new[] { "CMUFloorCharonsCrucibleHotLava", "RMCVoid", "RMCFloorEmpty", null })
+            {
+                var at = new Vector2i(x, hazards.Count);
+                Assert.That(rule.Spawns[0], Does.Contain(TileAt(at.X, at.Y)));
+                maps.SetTile(map.Grid, at, id == null ? Tile.Empty : new Tile(definitions[id].TileId));
+                hazards.Add(TileAt(at.X, at.Y));
+            }
+            var fire = TileAt(x, 4);
+            SSpawnAtPosition("RMCTileFire", fire);
+            hazards.Add(fire);
+            checks.Spawns = [hazards, [safe]];
+            Assert.That(system.PickSpawn(checks, victim), Is.EqualTo(safe));
+        }
+
+        void CheckSightlines()
+        {
+            var sample = new CMUGunGameRuleComponent { Center = TileAt(0, 0) };
+            foreach (var at in new[] { TileAt(10, 5), TileAt(25, 5) })
+            {
+                var body = SSpawnAtPosition(null, at);
+                sample.Players.Add(body, new CMUGunGamePlayer(body, "Observer", default) { Body = body });
+            }
+            var tooClose = TileAt(15, 5);
+            var exposed = TileAt(18, 5);
+            var oneObserver = TileAt(10, -1);
+            var hidden = TileAt(10, 14);
+            sample.Spawns = [[tooClose], [exposed], [oneObserver], [hidden]];
+            Assert.That(system.PickSpawn(sample, attacker), Is.EqualTo(hidden), "A wall blocks sight.");
+            sample.Spawns = [[tooClose], [exposed], [oneObserver]];
+            Assert.That(system.PickSpawn(sample, attacker), Is.EqualTo(oneObserver), "Prefer one observer to two.");
+            sample.Spawns = [[tooClose]];
+            Assert.That(system.PickSpawn(sample, attacker), Is.Null, "Never stack players on a full rim.");
+        }
+
+        void CheckSpacing()
+        {
+            var positions = new List<Vector2> { transform.GetMoverCoordinates(attacker.Body).Position };
+            foreach (var player in crowd.Append(victim))
+            {
+                var position = transform.GetMoverCoordinates(player.Body).Position;
+                Assert.That(Vector2.Distance(position, rule.Center.Position), Is.InRange(38f, 56f));
+                Assert.That(positions.Min(other => Vector2.Distance(other, position)), Is.GreaterThanOrEqualTo(6f));
+                positions.Add(position);
+            }
+        }
+
+        void CheckStage(int index)
+        {
+            Assert.That(rule.Stages, Is.EqualTo(order), "Joining, respawning and moving the circle must preserve the roll.");
+            Assert.That(attacker.Stage, Is.EqualTo(index));
+            Assert.That(ServerSession!.AttachedEntity, Is.EqualTo(attacker.Body));
+            Assert.That(SComp<CMUGunGameComponent>(attacker.Body).Level, Is.EqualTo(index + 1));
+            CheckBody(attacker, order[index]);
+        }
+
+        void CheckBody(CMUGunGamePlayer player, CMUGunGameStage stage)
+        {
+            var body = player.Body;
+            Assert.That(SEntMan.HasComponent<TacticalMapUserComponent>(body));
+            Assert.That(Server.System<SharedXenoHiveSystem>().HasHive(body), Is.False);
+            Assert.That(SEntMan.HasComponent<XenoEvolutionComponent>(body), Is.False);
+            Assert.That(SComp<MetaDataComponent>(body).EntityPrototype!.ID, Is.EqualTo(stage.Body.Id));
+            if (SEntMan.HasComponent<XenoComponent>(body))
+            {
+                Assert.That(Server.System<SharedAppearanceSystem>().TryGetData(body, XenoHiveVisuals.Color, out Color tint));
+                Assert.That(tint, Is.EqualTo(player.Look.XenoColor));
+            }
+            if (stage.Weapon == null)
+                return;
+            Assert.That(SComp<CMUGunGameOutfitComponent>(body).Look, Is.EqualTo(player.Look));
+            var inventory = Server.System<InventorySystem>();
+            foreach (var slot in new[] { "jumpsuit", "head", "outerClothing", "mask", "eyes", "shoes", "gloves" })
+                Assert.That(inventory.TryGetSlotEntity(body, slot, out _), Is.False, slot);
+            Assert.That(Server.System<SharedHandsSystem>().TryGetActiveItem(body, out var gun), Is.True);
+            Assert.That(gun, Is.EqualTo(player.Weapon));
+            Assert.That(SComp<MetaDataComponent>(gun!.Value).EntityPrototype!.ID, Is.EqualTo(stage.Weapon?.Id));
+            Assert.That(Server.System<SharedGunSystem>().GetAmmoCount(gun!.Value), Is.Positive, stage.Weapon?.Id);
+            Assert.That(inventory.TryGetSlotEntity(body, "pocket1", out var pouch), Is.True);
+            Assert.That(SComp<StorageComponent>(pouch!.Value).Container.ContainedEntities, Has.Count.EqualTo(2), stage.Weapon?.Id);
+        }
+    }
+}

@@ -1,0 +1,41 @@
+# Gun Game
+
+Run `setgamepreset CMUGunGame` with round admin permissions in the lobby before the normal map preloads. This selects Gun Game for one round and leaves time for players to customize their look and ready up. Have at least two players ready. The server rolls a planet from the Colony Fall and Distress Signal pools. Gun Game is hidden from regular votes. Use `forcepreset CMUGunGame` only to start immediately.
+
+## Lobby customization
+
+The Gun Game armory replaces the lobby lineup while this preset is selected. Choose a slot along the top, then pick a thumbnail. The slashed circle clears optional gear. Uniforms, jackets, headwear, masks and eyewear each have 63 choices. Gloves have 42 and footwear has 56. Those counts include the five empty options.
+
+Each slot remembers its own tint. Drag on the wheel and use the brightness strip, enter a hex color and press Enter, or choose one of 28 swatches. Switch to Xeno to tint the xeno independently. Xeno brightness stays at or above 70% and saturation at or below 75% for visibility. Shuffle rolls a complete look and Reset restores the defaults.
+
+Click an empty `+` slot, name the current outfit and save. Click a saved name to wear it. Use `...` to replace the slot with your current look or delete it. The six slots live on this computer. Only the equipped appearance goes to the server.
+
+Use the arrows beside the rotation button to turn the marine, or pause automatic rotation to inspect a side. Automatic rotation starts paused when reduced motion is enabled.
+
+The server remembers each player's choices for the round. Human stages draw clothing directly on the character sprite. These visuals grant no armor, inventory space or item effects. All gun stages get the same functional ammo pouch. Xeno stages keep their caste and strain sprites with the selected color tint. The ape keeps its usual appearance. Choices survive respawns and stage changes without changing saved characters.
+
+## Playing
+
+Everyone starts with the M4A3 service pistol and finishes as a Ravager. The server draws 30 different middle stages from a pool of 60 once per round. Everyone follows that same 32-stage ladder, including late joiners.
+
+Bringing another contestant from alive to critical or directly to dead advances you one stage and restores full health at your current position. A death following a crit gives no extra credit. The downed player respawns outside the border at their current stage. Self-inflicted and environmental downs give no credit. A down on the last stage wins the round.
+
+The HUD shows your stage at the top. A translucent feed on the left shows up to three recent advances for six seconds each. The leader stays above the feed from the first advance onward. A tie goes to whoever reached that stage first.
+
+The mint border marks the safe area in the world and on the tactical map. During a move, the old border turns dashed coral and a yellow ring travels to the mint border. An arrow points toward the destination when you're outside it. New spawns use the new area immediately. Get inside before the countdown ends to keep your position. Anyone still outside teleports to a spawn point beyond the new border with their current body, damage and equipment.
+
+Gun Game players see warm daylight outdoors, indoors and in caves. Walls still block sight.
+
+## Tuning the round
+
+Edit [gun_game.yml](../../Resources/Prototypes/CMU14/RoundSetup/GameModes/gun_game.yml). The first and last entries in `stages` stay fixed. Keep at least 30 unique entries between them. Each middle entry has the same chance of selection regardless of how the list is grouped. Use a playable entity prototype for `body`, including a direct strain prototype for a specialized xeno. The optional `label` is a Fluent key for the stage name. Gun stages use a loaded `weapon` prototype and a matching `magazine`. The marine's pouch holds two spares.
+
+The default `radius` is 32 tiles. Each `moveInterval` of 90 seconds starts a new rotation with a `moveWarning` of 30 seconds. Keep the warning shorter than the interval. The centers come from area labels and spawn markers on the primary map level.
+
+Joins, respawns and forced teleports use the same connected, walkable ground. The search starts `spawnOffset` tiles beyond the border and spans three times `spawnSpacing`. Both settings default to 6, so players land at least 38 and less than 56 tiles from the center.
+
+The server searches outward for a spot at least six tiles from other fighters and out of sight within the game's 16-tile examine range. If all available spots are exposed, it picks the one visible to the fewest opponents. It rechecks the floor before placing each player, excluding blocked tiles, space, empty or void floors, lava, chasms and tile fires. If no safe spot meets the spacing requirement, it retries after half a second.
+
+## Playtest
+
+Compare stage two for a round-start player and a late joiner. Check that another player sees the chosen outfit and tint after each body change and the old weapon disappears. Test a delayed crit, a direct kill, and xeno against xeno. During a move, keep one player inside and another outside. Check their positions, health and stage after the countdown. Verify the final crit announces the correct winner and ends the round. Start a second round to check that the middle stages shuffle again.

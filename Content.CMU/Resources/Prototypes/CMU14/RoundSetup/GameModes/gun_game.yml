@@ -1,0 +1,201 @@
+- type: gamePreset
+  id: CMUGunGame
+  alias: [gungame]
+  name: cmu-gun-game-name
+  description: cmu-gun-game-description
+  showInVote: false
+  allowDiggingDown: false
+  burrowedLarvaEnabled: false
+  supportedPlanets:
+  - SharedPlanetPool
+  - CMUDistressPlanetPool
+  rules:
+  - CMUGunGameRule
+
+- type: entity
+  parent: BaseGameRule
+  id: CMUGunGameRule
+  name: Gun Game
+  components:
+  - type: CMUGunGameRule
+    radius: 32
+    spawnOffset: 6
+    spawnSpacing: 6
+    moveInterval: 90
+    moveWarning: 30
+    # Fixed opener and finale. Draw 30 distinct entries from the middle each round.
+    stages:
+    - body: CMUGunGameMarine
+      weapon: CMWeaponPistolM1984
+      magazine: CMMagazinePistolM1984
+
+    # Sidearms
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolB92FS
+      magazine: RMCMagazinePistolB92FS
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolD18
+      magazine: RMCMagazinePistolD18
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolL14
+      magazine: RMCMagazinePistolL14
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolMK45
+      magazine: RMCMagazinePistolMK45
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolNP92
+      magazine: RMCMagazinePistolNP92
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolT73
+      magazine: RMCMagazinePistolT73
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolT74
+      magazine: RMCMagazinePistolT73
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolM77
+      magazine: CMMagazinePistolM77AP
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolM13
+      magazine: RMCMagazinePistolM13
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolKT42
+      magazine: RMCMagazinePistolKT42
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponPistolHandcannon
+      magazine: RMCMagazinePistolHandcannon
+
+    # Submachine guns
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponSMGFP9000
+      magazine: RMCMagazineSMGFP9000
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponSMGL7A3
+      magazine: RMCMagazineSMGL7A3SquashHead
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponSMGM63ExtendedFilled
+      magazine: CMMagazineSMGM63
+    - body: CMUGunGameMarine
+      weapon: WeaponSMGMAC15
+      magazine: RMCMagazineSMGMAC15
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponSMGPDW90
+      magazine: RMCMagazineSMGPDW90
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponSMGType64
+      magazine: RMCMagazineSMGType64
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponSMGUZI
+      magazine: RMCMagazineSMGUZI
+
+    # Rifles
+    - body: CMUGunGameMarine
+      weapon: WeaponRifleAR10
+      magazine: RMCMagazineRifleAR10
+    - body: CMUGunGameMarine
+      weapon: WeaponRifleM16
+      magazine: RMCMagazineRifleM16
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleL42A
+      magazine: RMCMagazineRifleL42A
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleL83A2
+      magazine: RMCMagazineRifleL83A2
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleL88A1Filled
+      magazine: RMCMagazineRifleL88
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleL90A1Filled
+      magazine: RMCMagazineRifleL90
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleM54CMK1AP
+      magazine: CMMagazineRifleM54CMK1AP
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleType73Filled
+      magazine: RMCMagazineRifleType71AP
+    - body: CMUGunGameMarine
+      weapon: WeaponRifleM5SPR
+      magazine: RMCMagazineRifleM5SPRHVP
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleM54CFilled
+      magazine: CMMagazineRifleM54C
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleAK4047
+      magazine: RMCMagazineRifleAK4047
+    - body: CMUGunGameMarine
+      weapon: WeaponRifleMAR40
+      magazine: RMCMagazineRifleMAR40
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleL24B
+      magazine: RMCMagazineRifleL24
+    - body: CMUGunGameMarine
+      weapon: RMCWeaponRifleABR40
+      magazine: RMCMagazineRifleABR40
+    - body: CMUGunGameMarine
+      weapon: WeaponRifleM4SPRFilled
+      magazine: CMMagazineRifleM4SPR
+
+    # Threats and castes
+    - body: CMUMobApe
+    - body: CMXenoDrone
+    - body: CMXenoSentinel
+    - body: CMXenoBurrower
+    - body: CMXenoReaper
+    - body: CMXenoRunner
+    - body: CMXenoDefender
+    - body: CMXenoLurker
+    - body: CMXenoSpitter
+    - body: CMXenoWarrior
+    - body: CMXenoPraetorian
+    - body: RMCXenoCrusher
+
+    # Strains
+    - body: RMCXenoRunnerAcider
+      label: rmc-xeno-acider-name
+    - body: RMCXenoSentinelToxic
+      label: rmc-xeno-toxic-name
+    - body: CMXenoSpitterVenator
+      label: rmc-xeno-venator-name
+    - body: CMXenoSpitterAlchemist
+      label: rmc-xeno-alchemist-name
+    - body: CMXenoDefenderHeatshield
+      label: rmc-xeno-heatshield-name
+    - body: RMCXenoPraetorianValkyrie
+      label: rmc-xeno-valkyrie-name
+    - body: RMCXenoPraetorianVanguard
+      label: rmc-xeno-vanguard-name
+    - body: RMCXenoPraetorianOppressor
+      label: rmc-xeno-oppressor-name
+    - body: CMXenoDefenderSteelcrest
+      label: rmc-xeno-steelcrest-name
+    - body: RMCXenoLurkerVampire
+      label: rmc-xeno-vampire-name
+    - body: CMXenoWarriorBulwark
+      label: rmc-xeno-bulwark-name
+    - body: RMCXenoPraetorianDancer
+      label: rmc-xeno-dancer-name
+    - body: RMCXenoCrusherCharger
+      label: rmc-xeno-charger-name
+    - body: RMCXenoRavagerBerserker
+      label: rmc-xeno-berserker-name
+    - body: RMCXenoRavagerHedgehog
+      label: rmc-xeno-hedgehog-name
+
+    # Finale
+    - body: CMXenoRavager
+
+- type: entity
+  parent: CMMobHuman
+  id: CMUGunGameMarine
+  name: arena marine
+  suffix: Gun Game
+  components:
+  - type: Skills
+    skills:
+      RMCSkillFirearms: 2
+  - type: Loadout
+    prototypes: [ CMUGunGameGear ]
+
+- type: startingGear
+  id: CMUGunGameGear
+  equipment:
+    pocket1: RMCPouchGeneralLarge
