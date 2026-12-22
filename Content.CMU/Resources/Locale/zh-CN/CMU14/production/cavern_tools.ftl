@@ -1,0 +1,32 @@
+cmu-cavern-stair-up = Z 层楼梯（向上）
+cmu-cavern-stair-up-desc = 在上方一层建造一段有支撑的楼梯和一个平台。会在生成的岩石中开凿出一个凹室。
+cmu-cavern-stair-down = Z 层楼梯（向下）
+cmu-cavern-stair-down-desc = 在下方一层开辟一个带支撑平台和返回楼梯的楼梯井。
+cmu-cavern-ladder = 可部署的 Z 层梯子
+cmu-cavern-ladder-desc = 用于开放竖井的便携式梯子。部署在支撑墙或梁旁的坚固地面上。
+cmu-caverns-description = 在回合开始前配置下一场叛乱模式的洞穴。
+cmu-caverns-help = cmu_caverns [status | reset | seed <positive integer|random> | preset <name> | biome <name> <weight 0-1000> | preview [depth] | size <48-160> | height <4-9> | variant <name|mixed> | layout <name|mixed>]。将种子与生物群系预设或自定义权重搭配使用。零会禁用某个生物群系。variant 会强制使用单一生物群系以便调试。洞穴从 Z-3 开始。覆盖设置适用于叛乱模式，并随回合重置。
+cmu-caverns-status = 叛乱模式洞穴：seed={$seed}，区域大小={$size}，带高度={$height}，地质={$variant}，布局={$layout}。起点：Z-3。
+cmu-caverns-invalid = 无效的洞穴选项或值。
+cmu-caverns-locked = 洞穴设置只能在回合开始前的大厅中更改。
+cmu-caverns-generated = 此大厅中的洞穴已经生成。更改其配方前请重新开始回合。
+cmu-caverns-world-seed = 已生成世界 {$world}：seed {$seed}。
+cmu-caverns-choices = 生物群系预设：{$presets}。生物群系：{$variants}。布局：{$layouts}。保持布局为 mixed 可获得多样的洞室形状。
+cmu-caverns-biome-weights = 相对生物群系权重：{$weights}。preset/biome 命令会清除强制变体。
+cmu-caverns-empty-palette = 至少一个生物群系必须具有正权重。已保留之前的调色板。
+cmu-caverns-preview-seed = 预览前请设置数字种子，例如：cmu_caverns seed 12345。
+cmu-caverns-preview-depth = 预览深度必须从 Z-3 到 Z-4096。
+cmu-caverns-preview = 待定种子 {$seed}，包含 Z{$depth} 的带的地址计划。原点周围 5x5 区域窗口中的主要生物群系；每个区域宽 {$size} 格。列 X=-2 到 2；行 Y=2 到 -2。这不会生成地形，也不会显示固体分隔层。
+cmu-caverns-preview-legend = {$legend}。计数包括卫星洞室，它们可能具有不同的生物群系。重复相同的种子和生成设置以重现此世界。
+cmu-caverns-complete-setting = 选择一个设置。更改会在回合开始前且地形生成前应用于叛乱模式。
+cmu-caverns-complete-status = 显示种子、设置和生物群系权重。
+cmu-caverns-complete-seed = 用于可重复世界的正整数，或 random。
+cmu-caverns-complete-preset = 选择生物群系组合：Balanced、Dry、Flooded、Volcanic 或 Biological。
+cmu-caverns-complete-biome = 选择一个生物群系，然后输入其相对权重。
+cmu-caverns-complete-weight = 相对权重 0–1000：0 禁用此生物群系；数值越高越常见。不是百分比。
+cmu-caverns-complete-variant = 强制使用单一生物群系，或使用 mixed 以采用生物群系权重。
+cmu-caverns-complete-layout = 强制使用单一洞室形状，或使用 mixed 以获得多样形状。
+cmu-caverns-complete-size = 区域间距（格）：48–160。此范围内的任意整数均可。
+cmu-caverns-complete-height = 洞穴带高度：4–9 个 Z 层。
+cmu-caverns-complete-preview = 预览 -3 到 -4096 的深度而不生成地形。请先设置数字种子。
+cmu-caverns-complete-reset = 恢复默认设置和随机种子。

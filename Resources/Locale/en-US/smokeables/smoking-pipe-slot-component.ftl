@@ -1,1 +1,1 @@
-smoking-pipe-slot-component-slot-name-bowl = 烟锅
+smoking-pipe-slot-component-slot-name-bowl = Bowl

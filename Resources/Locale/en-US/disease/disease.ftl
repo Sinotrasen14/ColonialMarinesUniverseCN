@@ -1,1 +1,1 @@
-disease-vomit = {CAPITALIZE(THE($person))}呕吐起来。
+disease-vomit = {CAPITALIZE(THE($person))} vomits.

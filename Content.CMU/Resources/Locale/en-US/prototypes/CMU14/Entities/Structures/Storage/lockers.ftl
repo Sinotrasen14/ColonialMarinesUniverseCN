@@ -1,1 +1,0 @@
-ent-CMULockerGunStorageMP = { "Storage Cabinet" }

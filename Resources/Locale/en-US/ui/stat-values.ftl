@@ -1,1 +1,1 @@
-stat-values-ui-title = 近战属性
+stat-values-ui-title = Melee stats

@@ -1,0 +1,11 @@
+cmu-yautja-admin-editor-open = Yautja 编辑器
+cmu-yautja-admin-editor-round-only = 狩猎只能在活动回合期间初始化。
+cmu-yautja-admin-editor-hunt-already-initialized = Yautja 狩猎已经初始化；设置已刷新。
+cmu-yautja-admin-editor-hunt-initialize-failed = 初始化 Yautja 狩猎失败。
+cmu-yautja-admin-editor-hunt-initialized = Yautja 狩猎已初始化。
+cmu-yautja-admin-editor-slots-invalid = Yautja 数量必须在 1 到 50 之间。
+cmu-yautja-admin-editor-slots-applied = 活动 Yautja 数量已设为 {$slots}。
+cmu-yautja-admin-editor-slots-saved = Yautja 数量 {$slots} 已保存，用于下一次狩猎。
+cmu-yautja-admin-editor-random-invalid = 狩猎概率必须在 0% 到 100% 之间。
+cmu-yautja-admin-editor-random-enabled-message = 已启用随机 Yautja 狩猎：叛乱模式 {$insurgency}%，求救信号模式 {$distress}%，以及武力对抗模式。
+cmu-yautja-admin-editor-random-disabled = 已禁用随机 Yautja 初始化。

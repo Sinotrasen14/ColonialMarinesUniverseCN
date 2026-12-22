@@ -1,0 +1,12 @@
+au14-window-materials = 材料
+au14-window-output = 输出
+au14-window-temperature = 温度
+au14-window-blueprint = 蓝图
+au14-window-upgrades = 升级
+au14-window-steam = 蒸汽
+au14-window-water = 水
+au14-window-slag = 矿渣
+au14-window-storage = 液体储存
+au14-window-fuel = 燃料
+au14-window-regulators = 调节器
+au14-grinder-status-no-steam = 无蒸汽

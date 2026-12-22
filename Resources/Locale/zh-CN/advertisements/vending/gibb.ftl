@@ -1,0 +1,12 @@
+advertisement-gibb-1 = 美味！
+advertisement-gibb-2 = 至少有一位医生推荐！
+advertisement-gibb-3 = 已售出超过100万瓶饮品！
+advertisement-gibb-4 = 吉布博士，还能出什么更糟的事呢？
+advertisement-gibb-5 = 吉布博士，风味的爆发！
+advertisement-gibb-6 = 相信我，我是医生！
+advertisement-gibb-7 = 银河系最好的糖分注入！
+advertisement-gibb-8 = 太空可乐会被吉布掉！
+thankyou-gibb-1 = 医生来了……在你的肚子里！
+thankyou-gibb-2 = 预后：风味！
+thankyou-gibb-3 = 请享用42种风味！
+thankyou-gibb-4 = 请享用这份糖浆般的美味！

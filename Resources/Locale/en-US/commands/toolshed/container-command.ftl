@@ -1,14 +1,14 @@
 command-description-container-contents =
-    通过容器ID获取实体上某个容器内的所有实体。
+    Gets all entities inside a container on an entity via the container's ID.
 command-description-container-get =
-    通过容器ID获取实体上的某个容器。
+    Gets a container on an entity via the container's ID.
 command-description-container-insert =
-    将一个实体放入管道容器中。
+    Puts an entity inside the piped container.
 command-description-container-insertmultiple =
-    将多个实体放入管道容器中。
+    Put multiple entities inside the piped container.
 command-description-container-list =
-    获取实体中所有容器的ID。
+    Gets the IDs of all containers in an entity.
 command-description-container-getall =
-    获取实体中的所有容器。
+    Gets all containers in an entity.
 command-description-container-id =
-    获取管道中容器的字符串ID。
+    Gets the string id of the piped in containers.

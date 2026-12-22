@@ -1,0 +1,14 @@
+advertisement-lawdrobe-1 = 异议！为自己获取法治！
+advertisement-lawdrobe-2 = 去缠着安保，直到他们遵守你自己的规则！
+advertisement-lawdrobe-3 = 刚来了新案子？去把他们从监狱里弄出来！
+advertisement-lawdrobe-4 = 一天一个甜甜圈，安保远离你！
+advertisement-lawdrobe-5 = 没有人能凌驾于法律之上！
+advertisement-lawdrobe-6 = 不，警官，我不同意搜查！
+advertisement-lawdrobe-7 = 注射太空毒品不留证据！
+advertisement-lawdrobe-8 = 你或你的亲人被纳米特森伤害了？真可惜！
+advertisement-lawdrobe-9 = 结案！被告太有型了！
+thankyou-lawdrobe-1 = 穿那身行头你能赢任何官司！
+thankyou-lawdrobe-2 = 也给你的委托人买一套！
+thankyou-lawdrobe-3 = 无论输赢，你都能拿到钱！
+thankyou-lawdrobe-4 = 记住：只有被抓到才算违法！
+thankyou-lawdrobe-5 = 异议！那身行头在法庭上太酷了！

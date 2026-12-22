@@ -1,15 +1,15 @@
 # Mentor help window: the "before you send this" intro shown when the window opens.
 
-cmu-mentor-help-intro-header = 发送前请先看：
+cmu-mentor-help-intro-header = Before you send this:
 
 cmu-mentor-help-intro-message =
-    • 导师帮助很忙——有些问题可能得不到回答。Discord 上的 #gameplay-help 频道让任何人都能参与，不只是导师，只要内容与帮助相关，在那里讨论当前回合也没问题。
-    • 想回答而不是提问？报名成为导师——这会附带 Senior Enlisted Advisor 角色以及 imaginary friend 和 mghost 等特殊权限。
-    • 在第一条消息里就把问题完整问出来——‘有导师在线吗？’只会多绕一步。
+    • Mentor help is busy - some questions may go unanswered. The #gameplay-help channel on Discord lets anyone chip in, not just mentors, and discussing the current round there is fine as long as it stays help-related.
+    • Want to answer instead of ask? Sign up to become a mentor - that comes with the Senior Enlisted Advisor role and special permissions like imaginary friend and mghost.
+    • Ask the whole question in your first message - 'any mentors online?' just adds a step.
 
 # Live count line at the bottom of the window, filled from the server's reply on open.
 cmu-mentor-help-online-mentors = { $count ->
-    [0] 目前没有导师在线。
-    [one] 目前有 { $count } 位导师在线。
-   *[other] 目前有 { $count } 位导师在线。
+    [0] No mentors are online right now.
+    [one] { $count } mentor is online right now.
+   *[other] { $count } mentors are online right now.
 }

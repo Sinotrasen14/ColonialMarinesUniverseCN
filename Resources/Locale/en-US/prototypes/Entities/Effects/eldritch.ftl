@@ -1,1 +1,0 @@
-ent-EffectVoidBlink = { "void blink" }

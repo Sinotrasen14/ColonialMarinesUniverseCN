@@ -1,0 +1,12 @@
+advertisement-smite-1 = 惩击！驱逐你的口渴！
+advertisement-smite-2 = 一道柠檬青柠的诡异冲击！
+advertisement-smite-3 = 已售出超过100万瓶饮品！
+advertisement-smite-4 = 惩击！投2d8决定风味。
+advertisement-smite-5 = 惩击！把那些文书工作做完吧！
+advertisement-smite-6 = 清洁工盯上你了！
+advertisement-smite-7 = 惩击！它不会让你喝醉。
+advertisement-smite-8 = 柠檬青柠时间到！
+thankyou-smite-1 = 惩击即正义！
+thankyou-smite-2 = 你*绝对*想要柠檬青柠！
+thankyou-smite-3 = 办公室里的人会措手不及。
+thankyou-smite-4 = 驱逐你的口渴。

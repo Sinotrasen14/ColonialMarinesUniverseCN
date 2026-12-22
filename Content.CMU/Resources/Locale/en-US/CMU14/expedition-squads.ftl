@@ -1,181 +1,181 @@
-cmd-cmu-squads-desc = 打开远征小队管理和战术诊断。
+cmd-cmu-squads-desc = Open expedition squad management and tactical diagnostics.
 cmd-cmu-squads-help = cmu-squads
-cmu-squads-title = 远征小队管理
-cmu-squads-refresh = 刷新
-cmu-squads-copy = 复制诊断信息
-cmu-squads-copy-tip = 复制所选小队每名成员最新显示的诊断信息。
-cmu-squads-copied = 小队诊断信息已复制到剪贴板。
-cmu-squads-live = 实时更新
-cmu-squads-spawn = 生成小队
-cmu-squads-doctrine = 应用条令
-cmu-squads-clothing-note = 阵营套装在生成时设定服装、主武器和弹药。
-    套装和条令不会改变团队或敌我识别。
-    在关系中设置友方和敌对阵营。
-cmu-squads-here = 在我身体处 / 幽灵
-cmu-squads-map = 地图
-cmu-squads-move = 移动
-cmu-squads-move-tip = 前往目的地的同时应对沿途威胁。
-cmu-squads-assault = 突击
-cmu-squads-assault-tip = 以短跃进方式向此目标推进。与接触目标交战，保持安全射界，并在可行时继续推进。紧急威胁、治疗和弹药仍优先处理。
-cmu-squads-guard = 守卫 / 筑防
-cmu-squads-hold = 坚守阵地
-cmu-squads-patrol-add = 添加巡逻点
-cmu-squads-patrol-start = 开始巡逻
-cmu-squads-patrol-stop = 停止巡逻
-cmu-squads-regroup = 重新集结
-cmu-squads-resupply = 休整 / 补给
-cmu-squads-add-friendly = 添加友方
-cmu-squads-add-target = 添加目标
-cmu-squads-set-friendly = 应用友方
-cmu-squads-set-target = 应用目标
-cmu-squads-factions = 以逗号分隔的阵营；默认值会重置覆盖
-cmu-squads-diagram = 战术图：48 米，以所选成员为中心
-cmu-squads-legend = 白色：就绪 | 橙色：受伤 | 灰色：未激活
-    青色：选择 / 路线 | 红色：接触 | 黄色：目的地
-    绿色：掩体 | 橙色圆环：被拒绝的掩体
-cmu-squads-select = 选择一个小队和成员以检查决策。
-cmu-squads-summary = 小队 {$squad}：{$count} 名成员 | 地图 {$map} | {$phase}
-cmu-squads-applied = 已应用于 {$count} 名成员。
-cmu-squads-invalid = 选择、位置、阵营或参数无效。
-cmu-squads-orders-tab = 命令
-cmu-squads-deploy-tab = 部署
-cmu-squads-relations-tab = 关系
-cmu-squads-map-tab = 战术视图
-cmu-squads-diagnostics-tab = 诊断
-cmu-squads-destination = 命令目的地
-cmu-squads-facing = 防御朝向
-cmu-squads-count = 小队规模（1–12）
-cmu-squads-composition = 小队编成 / 角色
-cmu-squads-outfit = 阵营装备套装
-cmu-squads-doctrine-label = 初始条令
-cmu-squads-deploy-note = 在命令中设定的目的地部署。
-    “在我身体处 / 幽灵”使用你的当前位置。
-cmu-squads-patrol-heading = 巡逻路线
-cmu-squads-auto-patrol = 自动本地巡逻
-cmu-squads-auto-patrol-tip = 围绕此小队创建可步行的本地路线。战斗会暂停巡逻；明确的移动或坚守命令会替换它。
-cmu-squads-patrol-clear = 清除巡逻点
-cmu-squads-patrol-no-space = 未找到安全的巡逻环路。启用自动巡逻时小队将重试。
-cmu-squads-coordination-heading = 小队行为
-cmu-squads-aim-skill = 瞄准技能：{$percent}%
-cmu-squads-aim-skill-tip = 释放时应用于此小队。控制目标提前量和瞄准精度。较低技能会增加稳定的瞄准误差；100% 使用完整追踪。原生武器散布仍然生效。
-cmu-squads-cooperate = 协助附近的友方小队
-cmu-squads-cooperate-tip = 通过兼容的无线电共享接触信息，并让一支空闲小队从不同方向协助。坚守、守卫和明确的移动命令优先。
-cmu-squads-relations-note = 应用于所选小队。
-    使用“default”恢复阵营默认值。
-    在目标中，AllHostile 会与已知敌人、明显武装的非友方和已识别的武装载具交战。
-    未武装的中立人员和动物会被忽略，除非他们攻击或其阵营被明确设为目标。
-    队友、友方阵营和被忽略的实体会受到保护。
-cmu-squads-all-hostile-option = AllHostile — 敌人和武装非友方
-cmu-squads-friendly-heading = 友方阵营
-cmu-squads-target-heading = 敌对阵营
-cmu-squads-overview = {$active}/{$total} 活跃 · {$phase} · {$points} 个巡逻点 · {$operation}
+cmu-squads-title = Expedition squad management
+cmu-squads-refresh = Refresh
+cmu-squads-copy = Copy diagnostics
+cmu-squads-copy-tip = Copy the latest displayed diagnostics for every member of the selected squad.
+cmu-squads-copied = Squad diagnostics copied to clipboard.
+cmu-squads-live = Live updates
+cmu-squads-spawn = Spawn squad
+cmu-squads-doctrine = Apply doctrine
+cmu-squads-clothing-note = Faction kits set clothing, primary weapons and ammunition at spawn.
+    Kits and doctrine do not change team or IFF.
+    Set friendly and hostile factions in Relations.
+cmu-squads-here = At my body / ghost
+cmu-squads-map = Map
+cmu-squads-move = Move
+cmu-squads-move-tip = Travel to the destination while responding to threats along the route.
+cmu-squads-assault = Assault
+cmu-squads-assault-tip = Fight toward this objective in short bounds. Engage contacts, keep safe firing lanes, and resume the advance when able. Immediate threats, treatment and ammunition still take priority.
+cmu-squads-guard = Guard / fortify
+cmu-squads-hold = Hold position
+cmu-squads-patrol-add = Add patrol point
+cmu-squads-patrol-start = Start patrol
+cmu-squads-patrol-stop = Stop patrol
+cmu-squads-regroup = Regroup
+cmu-squads-resupply = Stand down / resupply
+cmu-squads-add-friendly = Add friendly
+cmu-squads-add-target = Add target
+cmu-squads-set-friendly = Apply friendlies
+cmu-squads-set-target = Apply targets
+cmu-squads-factions = Comma-separated factions; default resets overrides
+cmu-squads-diagram = Tactical diagram: 48 m, centered on selected member
+cmu-squads-legend = White: ready | Orange: injured | Gray: inactive
+    Cyan: selection / route | Red: contact | Yellow: destination
+    Green: cover | Orange rings: rejected cover
+cmu-squads-select = Select a squad and member to inspect decisions.
+cmu-squads-summary = Squad {$squad}: {$count} members | Map {$map} | {$phase}
+cmu-squads-applied = Applied to {$count} members.
+cmu-squads-invalid = Invalid selection, position, faction or parameters.
+cmu-squads-orders-tab = Orders
+cmu-squads-deploy-tab = Deploy
+cmu-squads-relations-tab = Relations
+cmu-squads-map-tab = Tactical view
+cmu-squads-diagnostics-tab = Diagnostics
+cmu-squads-destination = Order destination
+cmu-squads-facing = Defense facing
+cmu-squads-count = Squad size (1–12)
+cmu-squads-composition = Squad composition / role
+cmu-squads-outfit = Faction equipment kit
+cmu-squads-doctrine-label = Starting doctrine
+cmu-squads-deploy-note = Deploys at the destination set in Orders.
+    “At my body / ghost” uses your current position.
+cmu-squads-patrol-heading = Patrol route
+cmu-squads-auto-patrol = Automatic local patrol
+cmu-squads-auto-patrol-tip = Creates a walkable local route around this squad. Combat pauses patrol; explicit movement or hold orders replace it.
+cmu-squads-patrol-clear = Clear patrol points
+cmu-squads-patrol-no-space = No safe patrol loop found. The squad will retry while automatic patrol is enabled.
+cmu-squads-coordination-heading = Squad behavior
+cmu-squads-aim-skill = Aim skill: {$percent}%
+cmu-squads-aim-skill-tip = Applies to this squad when released. Controls target leading and aiming precision. Lower skill adds a stable aiming error; 100% uses full tracking. Native weapon spread still applies.
+cmu-squads-cooperate = Assist nearby friendly squads
+cmu-squads-cooperate-tip = Share contacts by compatible radio and let one free squad assist from a different approach. Hold, guard and explicit travel orders take priority.
+cmu-squads-relations-note = Applies to the selected squad.
+    Use “default” to restore faction defaults.
+    In Targets, AllHostile engages known enemies, visibly armed non-friendlies and identified armed vehicles.
+    Unarmed neutral people and animals are ignored unless they attack or their faction is explicitly targeted.
+    Squadmates, friendly factions and ignored entities remain protected.
+cmu-squads-all-hostile-option = AllHostile — enemies and armed non-friendlies
+cmu-squads-friendly-heading = Friendly factions
+cmu-squads-target-heading = Hostile factions
+cmu-squads-overview = {$active}/{$total} active · {$phase} · {$points} patrol points · {$operation}
 cmu-squads-member-summary = {$role} · {$duty} · {$condition}
-    {$weapon} — {$ammo} 发 · 伤害 {$damage} · {$state}
-cmu-squads-unarmed = 无可用武器
-cmu-squads-diagnostic-controller = 控制器：{$owner} — {$reason} | 状态变化：{$changes}
-cmu-squads-diagnostic-timing = 决策时间：{$last} 毫秒 | 移动平均：{$average} 毫秒 | 峰值：{$peak} 毫秒 | 样本：{$samples}
-cmu-squads-diagnostic-learning = 经验：{$group} | 结果：{$samples} | 侧翼代价：{$flank} | 危险代价：{$danger}
-cmu-squads-diagnostic-corner = 拐角：{$decision} | 记忆射界：{$lanes} | 替代路径：{$flanks} | 集结移动：{$staging}
-cmu-squads-diagnostic-patrol = 巡逻：{$decision} | 访问：{$visits} | 搜索：{$searches} | 失败路线：{$failures}
-cmu-squads-diagnostic-assistance = 协助：{$decision} | 已接受：{$accepted} | 已拒绝：{$declined}
-cmu-squads-diagnostic-grenade = 弹药：{$decision}
-cmu-squads-diagnostic-fire-response = 火力响应：{$decision} | 拍打队友：{$pats} | 自身翻滚：{$rolls} | 地面火力脱险：{$escapes}
-cmu-squads-diagnostic-close-quarters = 队友清障步骤：{$nudges} | 最后手段近战打击：{$strikes}
-cmu-squads-condition-player = 玩家控制
-cmu-squads-condition-dead = 死亡
-cmu-squads-condition-critical = 危急
-cmu-squads-condition-disabled = AI 已禁用
-cmu-squads-condition-active = 活跃
+    {$weapon} — {$ammo} rounds · Damage {$damage} · {$state}
+cmu-squads-unarmed = No active weapon
+cmu-squads-diagnostic-controller = Controller: {$owner} — {$reason} | State changes: {$changes}
+cmu-squads-diagnostic-timing = Decision time: {$last} ms | Moving average: {$average} ms | Peak: {$peak} ms | Samples: {$samples}
+cmu-squads-diagnostic-learning = Experience: {$group} | Outcomes: {$samples} | Flank cost: {$flank} | Danger cost: {$danger}
+cmu-squads-diagnostic-corner = Corner: {$decision} | Remembered lanes: {$lanes} | Alternate approaches: {$flanks} | Staging moves: {$staging}
+cmu-squads-diagnostic-patrol = Patrol: {$decision} | Visits: {$visits} | Searches: {$searches} | Failed routes: {$failures}
+cmu-squads-diagnostic-assistance = Assistance: {$decision} | Accepted: {$accepted} | Declined: {$declined}
+cmu-squads-diagnostic-grenade = Ordnance: {$decision}
+cmu-squads-diagnostic-fire-response = Fire response: {$decision} | Ally pats: {$pats} | Self rolls: {$rolls} | Ground-fire escapes: {$escapes}
+cmu-squads-diagnostic-close-quarters = Teammate clearance steps: {$nudges} | Last-resort melee strikes: {$strikes}
+cmu-squads-condition-player = player-controlled
+cmu-squads-condition-dead = dead
+cmu-squads-condition-critical = critical
+cmu-squads-condition-disabled = AI disabled
+cmu-squads-condition-active = active
 cmu-squads-member-recorded = {$role} · {$duty} · {$condition}
-    最后 AI 记录：{$weapon} — {$ammo} 发 · 伤害 {$damage} · {$state}
-cmu-squads-diagnostic-recorded = 当前状态：{$condition}
-    最后存活 AI 记录于 {$at} 秒，在控制结束前 {$age} 秒采样。
-    下方装备和记忆射界描述该样本，在停止清理之前。
+    Last AI record: {$weapon} — {$ammo} rounds · Damage {$damage} · {$state}
+cmu-squads-diagnostic-recorded = Current condition: {$condition}
+    Last living AI record at {$at}s, sampled {$age}s before control ended.
+    Equipment and remembered lanes below describe that sample, before stop cleanup.
 cmu-squads-diagnostic-recorded-activity = {$state} | {$duty} / {$doctrine} / {$phase}
-    控制器：{$owner} — {$reason}
-    射击：{$fire} | 武器决策：{$weaponDecision}
-    当前武器：{$weapon} | 弹药：{$ammo} | 伤害：{$damage} | 压力：{$stress}
-    原生射击等待：{$nativeWait} 秒 | AI 瞄准等待：{$aimWait} 秒
-    拐角：{$corner} | 记忆射界：{$lanes}
-cmu-squads-diagnostic-recorded-history = AI 控制结束前的决策：
-cmu-squads-diagnostic-recorded-movement = 小队：{$squad} | 通行：{$traffic} | 门：{$door} | 翻越：{$vault}
-    射击移动：{$movement} | 持续射击：{$sustained} | 齐射：{$volley}
-cmu-squads-diagnostic-lifetime = 生命周期计数器和决策时间：
-cmu-squads-diagnostic-lifetime-movement = 状态变化：{$changes} | 路线搜索：{$searches} / {$milliseconds} 毫秒
-    绕行：{$detours} | 清障步骤：{$nudges} | 已开门：{$doors} | 开门失败：{$doorFailures}
-    掩体移动：{$covered} | 中断移动：{$interrupted}
-cmu-squads-diagnostic-lifetime-combat = 移动射击：{$movingShots} | 装填：{$reloads} | 手雷：{$grenades}
-    失败计划：{$failedPlans} | 拐角侧翼：{$flanks} | 拐角集结移动：{$staging}
-cmu-squads-diagnostic-no-record = 当前状态：{$condition}。控制结束前未采样到存活 AI 活动。
-cmu-squads-diagnostic-hearing = 最后听到：{$kind} | 时间：{$age} 秒（仅凭声音不会授权射击）
-cmu-squads-diagnostic-hearing-none = 最后听到：未记录到声音
-cmu-squads-noise-gunfire = 枪声
-cmu-squads-noise-door = 开门声
-cmu-squads-treatment-native = 自我治疗：原生剂量（{$status}）
-cmu-squads-treatment-preparing = 自我治疗：腾出一只手 | 剩余准备时间：{$remaining} 秒
-cmu-squads-treatment-idle = 自我治疗：无活跃剂量 | 下次尝试允许于 {$retry} 秒后
-cmu-squads-medic-task = 医疗任务：{$phase} — {$decision} | 剂量：{$doses} | 电击：{$shocks}
-cmu-squads-medic-none = 医疗任务：无
-cmu-squads-activity-heading = 当前活动
-cmu-squads-activity-recorded = 最后存活活动
-cmu-squads-order-label = 命令
-cmu-squads-tactic-label = 小队战术
-cmu-squads-action-label = 正在执行
-cmu-squads-status-label = 状态 / 等待
+    Controller: {$owner} — {$reason}
+    Fire: {$fire} | Weapon decision: {$weaponDecision}
+    Active weapon: {$weapon} | Rounds: {$ammo} | Damage: {$damage} | Stress: {$stress}
+    Native fire wait: {$nativeWait}s | AI aim wait: {$aimWait}s
+    Corner: {$corner} | Remembered lanes: {$lanes}
+cmu-squads-diagnostic-recorded-history = Decisions before AI control ended:
+cmu-squads-diagnostic-recorded-movement = Squad: {$squad} | Traffic: {$traffic} | Door: {$door} | Vault: {$vault}
+    Firing movement: {$movement} | Sustained fire: {$sustained} | Volley: {$volley}
+cmu-squads-diagnostic-lifetime = Lifetime counters and decision timing:
+cmu-squads-diagnostic-lifetime-movement = State changes: {$changes} | Route searches: {$searches} / {$milliseconds} ms
+    Detours: {$detours} | Clearance steps: {$nudges} | Doors opened: {$doors} | Door failures: {$doorFailures}
+    Covered moves: {$covered} | Interrupted moves: {$interrupted}
+cmu-squads-diagnostic-lifetime-combat = Moving shots: {$movingShots} | Reloads: {$reloads} | Grenades: {$grenades}
+    Failed plans: {$failedPlans} | Corner flanks: {$flanks} | Corner staging moves: {$staging}
+cmu-squads-diagnostic-no-record = Current condition: {$condition}. No living AI activity was sampled before control ended.
+cmu-squads-diagnostic-hearing = Last heard: {$kind} | Age: {$age}s (sound alone does not authorize a shot)
+cmu-squads-diagnostic-hearing-none = Last heard: no sound recorded
+cmu-squads-noise-gunfire = gunfire
+cmu-squads-noise-door = door opening
+cmu-squads-treatment-native = Self-treatment: native dose ({$status})
+cmu-squads-treatment-preparing = Self-treatment: freeing a hand | Preparation time remaining: {$remaining}s
+cmu-squads-treatment-idle = Self-treatment: no active dose | Next attempt allowed in {$retry}s
+cmu-squads-medic-task = Medic task: {$phase} — {$decision} | Doses: {$doses} | Shocks: {$shocks}
+cmu-squads-medic-none = Medic task: none
+cmu-squads-activity-heading = Current activity
+cmu-squads-activity-recorded = Last living activity
+cmu-squads-order-label = Order
+cmu-squads-tactic-label = Squad tactic
+cmu-squads-action-label = Executing
+cmu-squads-status-label = Status / wait
 cmu-squads-current-action = {$state} · {$owner} — {$reason}
-cmu-squads-order-point = {$order} · 地图 {$map}，{$x}，{$y}
-cmu-squads-order-assault = 突击目标
-cmu-squads-order-guard = 守卫 / 筑防目的地
-cmu-squads-order-auto-patrol = 自动本地巡逻
-cmu-squads-order-patrol = 沿巡逻路线行进
-cmu-squads-order-move = 移动到目的地
-cmu-squads-order-hold = 坚守当前位置
-cmu-squads-order-support = 支援友方小队
-cmu-squads-order-local = 本地小队行为
-cmu-squads-order-ended = AI 控制已结束；先前活动显示如下
-cmu-squads-phase-holding = 坚守中
-cmu-squads-phase-travelling = 行进中
-cmu-squads-phase-anti-rush = 防御逼近的攻击者
-cmu-squads-phase-withdraw = 撤退中
-cmu-squads-phase-anti-armor = 与装甲交战
-cmu-squads-phase-fire-and-move = 火力与机动
-cmu-squads-phase-assault = 突击目标
-cmu-squads-phase-assault-advance = 向突击目标推进
-cmu-squads-phase-no-active-members = 无活跃成员
-cmu-squad-phase-reason-no-active-members = 附近没有可用于小队命令的成员。
-cmu-squad-phase-reason-closing-melee-threat = 当前或最近观察到的近战攻击者正在逼近。
-cmu-squad-phase-reason-casualties-or-empty-weapons = 伤亡或弹药短缺需要恢复。
-cmu-squad-phase-reason-vehicle-contact = 一名反装甲成员正在与武装载具交战。
-cmu-squad-phase-reason-assault-contact = 在向突击目标推进时与接触目标交战。
-cmu-squad-phase-reason-assault-objective = 向命令指定的突击目标推进。
-cmu-squad-phase-reason-moving-to-order = 遵循明确的移动命令。
-cmu-squad-phase-reason-no-contact = 当前没有需要战斗机动的接触目标。
-cmu-squad-phase-reason-engaging-contact = 正以掩护火力和机动与接触目标交战。
-cmu-squads-recorded-status = 现在 {$condition} · 记录于 {$at} 秒 · 最后射击检查：{$fire}
-cmu-squads-status-utility-cleanup = 等待存放或释放持有的道具物品。
-cmu-squads-status-weapon = 准备武器：{$reason}
-cmu-squads-status-door = 门处理：{$reason}
-cmu-squads-status-traffic = 队友清障：{$reason}
-cmu-squads-status-route = 当前命令路线被阻挡。
-cmu-squads-status-cover = 机动协调：{$reason}
-cmu-squads-status-corner = 守住危险拐角：{$reason}
-cmu-squads-status-shot = 射界暂停：{$reason}
-cmu-squads-status-sight = 等待可见瞄准点。
-cmu-squads-status-cadence = 正常武器射击间隔：剩余 {$remaining} 秒。
-cmu-squads-status-aim = 瞄准 / 计划射击暂停：剩余 {$remaining} 秒。
-cmu-squads-status-none = 未报告活跃等待。详细射击检查在诊断中。
-cmu-squads-diagnostic-assault = 突击：{$decision} | 已完成跃进：{$bounds}
-cmu-squads-diagnostic-recorded-assault = 突击：{$decision}
-cmu-squads-diagnostic-rocket = 发射器选择 / 安全：{$decision}
-cmu-squads-variant-mixed = 小队 · 均衡合成兵种
-cmu-squads-variant-fireteam = 小队 · 步枪火力组
-cmu-squads-variant-patrol = 小队 · 机动巡逻
-cmu-squads-variant-defense = 小队 · 防御支援
-cmu-squads-variant-raiders = 小队 · 近距突击
-cmu-squads-variant-medical = 小队 · 医疗护送
-cmu-squads-variant-rifleman = 角色 · 步枪手（混合步枪）
-cmu-squads-variant-assault = 角色 · 突击手（冲锋枪 / 破门手）
-cmu-squads-variant-support = 角色 · 支援手（自动武器）
-cmu-squads-variant-marksman = 角色 · 精确射手（DMR / 狙击枪）
-cmu-squads-variant-rocketeer = 角色 · 火箭手（发射器 + 主武器）
-cmu-squads-variant-medic = 角色 · 医疗兵（医疗工具 + 主武器）
+cmu-squads-order-point = {$order} · Map {$map}, {$x}, {$y}
+cmu-squads-order-assault = Assault objective
+cmu-squads-order-guard = Guard / fortify destination
+cmu-squads-order-auto-patrol = Automatic local patrol
+cmu-squads-order-patrol = Follow patrol route
+cmu-squads-order-move = Move to destination
+cmu-squads-order-hold = Hold current position
+cmu-squads-order-support = Support a friendly squad
+cmu-squads-order-local = Local squad behavior
+cmu-squads-order-ended = AI control ended; earlier activity is shown below
+cmu-squads-phase-holding = Holding
+cmu-squads-phase-travelling = Travelling
+cmu-squads-phase-anti-rush = Defending against a closing attacker
+cmu-squads-phase-withdraw = Withdrawing
+cmu-squads-phase-anti-armor = Engaging armor
+cmu-squads-phase-fire-and-move = Fire and maneuver
+cmu-squads-phase-assault = Assaulting the objective
+cmu-squads-phase-assault-advance = Advancing to the assault objective
+cmu-squads-phase-no-active-members = No active members
+cmu-squad-phase-reason-no-active-members = No nearby member is available for squad orders.
+cmu-squad-phase-reason-closing-melee-threat = A current or recently observed melee attacker is closing in.
+cmu-squad-phase-reason-casualties-or-empty-weapons = Casualties or ammunition shortages require recovery.
+cmu-squad-phase-reason-vehicle-contact = An armed vehicle is engaged by an anti-armor member.
+cmu-squad-phase-reason-assault-contact = Engaging a contact while advancing toward the assault objective.
+cmu-squad-phase-reason-assault-objective = Advancing toward the ordered assault objective.
+cmu-squad-phase-reason-moving-to-order = Following an explicit movement order.
+cmu-squad-phase-reason-no-contact = No current contact requires a combat maneuver.
+cmu-squad-phase-reason-engaging-contact = A contact is being engaged with covering fire and movement.
+cmu-squads-recorded-status = Now {$condition} · Record at {$at}s · Last fire check: {$fire}
+cmu-squads-status-utility-cleanup = Waiting to store or release a held utility item.
+cmu-squads-status-weapon = Preparing a weapon: {$reason}
+cmu-squads-status-door = Door handling: {$reason}
+cmu-squads-status-traffic = Teammate clearance: {$reason}
+cmu-squads-status-route = The current order route is blocked.
+cmu-squads-status-cover = Maneuver coordination: {$reason}
+cmu-squads-status-corner = Holding a dangerous corner: {$reason}
+cmu-squads-status-shot = Firing lane paused: {$reason}
+cmu-squads-status-sight = Waiting for a visible aim point.
+cmu-squads-status-cadence = Normal weapon fire interval: {$remaining}s remaining.
+cmu-squads-status-aim = Aiming / planned firing pause: {$remaining}s remaining.
+cmu-squads-status-none = No active wait reported. Detailed fire checks are in Diagnostics.
+cmu-squads-diagnostic-assault = Assault: {$decision} | Completed bounds: {$bounds}
+cmu-squads-diagnostic-recorded-assault = Assault: {$decision}
+cmu-squads-diagnostic-rocket = Launcher selection / safety: {$decision}
+cmu-squads-variant-mixed = Squad · balanced combined arms
+cmu-squads-variant-fireteam = Squad · rifle fireteam
+cmu-squads-variant-patrol = Squad · mobile patrol
+cmu-squads-variant-defense = Squad · defensive support
+cmu-squads-variant-raiders = Squad · close assault
+cmu-squads-variant-medical = Squad · medical escort
+cmu-squads-variant-rifleman = Role · rifleman (mixed rifles)
+cmu-squads-variant-assault = Role · assault (SMGs / breachers)
+cmu-squads-variant-support = Role · support (automatic weapons)
+cmu-squads-variant-marksman = Role · marksman (DMRs / snipers)
+cmu-squads-variant-rocketeer = Role · rocketeer (launcher + primary)
+cmu-squads-variant-medic = Role · medic (medical tools + primary)

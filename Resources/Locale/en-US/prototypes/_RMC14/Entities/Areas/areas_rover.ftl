@@ -1,1 +1,0 @@
-ent-RMCAreaRover = { "UNS Rover" }

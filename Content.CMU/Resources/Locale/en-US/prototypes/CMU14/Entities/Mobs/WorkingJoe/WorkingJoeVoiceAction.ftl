@@ -1,1 +1,0 @@
-ent-ActionWorkingJoeVoice = { "Voice Synthesizer" }

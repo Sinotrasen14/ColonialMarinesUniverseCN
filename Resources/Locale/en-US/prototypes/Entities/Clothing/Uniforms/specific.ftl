@@ -1,1 +1,0 @@
-ent-ClothingUniformJumpsuitChameleon = { "black jumpsuit" }

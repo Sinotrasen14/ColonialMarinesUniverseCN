@@ -1,4 +1,4 @@
 ﻿# cmu edit start: lore names
-cm-access-xeno = 异形
-cm-access-xeno-queen = 异形女王
+cm-access-xeno = Xenomorph
+cm-access-xeno-queen = Xenomorph Queen
 # cmu edit end

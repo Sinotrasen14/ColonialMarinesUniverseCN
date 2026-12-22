@@ -1,1 +1,1 @@
-reflect-shot = 已反射！
+reflect-shot = Reflected!

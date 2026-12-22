@@ -1,0 +1,19 @@
+cmu-dropship-belt-empty = 空
+cmu-dropship-belt-slot = 槽位 {$slot}：{$ammo}
+cmu-dropship-belt-slot-one = 弹链槽位 1
+cmu-dropship-belt-slot-two = 弹链槽位 2
+cmu-dropship-belt-wrong-ammo = 请插入装有弹药的 GAU 弹药箱。弹链载具无法直接合并或重新装填。
+cmu-dropship-belt-full = 两个弹链槽位均已占用。
+cmu-dropship-belt-loaded = GAU 弹药箱已加入弹链序列。
+cmu-dropship-laser-ring = 激光：宽环
+cmu-dropship-laser-line = 激光：扫掠线
+cmu-dropship-airburst-low = 空爆：低
+cmu-dropship-airburst-medium = 空爆：中
+cmu-dropship-airburst-high = 空爆：高
+cmu-dropship-payload-preview = 剩余连发：{$bursts} | 每轮命中数：{$impacts}
+    下一发：{$ammo}
+cmu-dropship-preview-help = 黄色：预估载荷覆盖范围。橙色：散布包络。掩体和抗爆性会影响实际伤害。激光模式跟随倾转旋翼机的朝向。
+cmu-dropship-hand-load-flight = 请先降落飞行器，再进行手动装填弹药。
+cmu-dropship-hand-load-failed = 无法装填弹药。
+cmu-dropship-load-flight = 请先降落倾转旋翼机，再装填弹药。
+cmu-dropship-internal-weapon-limit = 该倾转旋翼机已达到内部武器上限。请先移除一件武器，再安装另一件。

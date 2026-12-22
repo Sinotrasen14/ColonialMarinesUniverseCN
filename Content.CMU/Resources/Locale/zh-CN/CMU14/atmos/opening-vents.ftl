@@ -1,0 +1,9 @@
+cmu-opening-vent-state-open = 气道开启。
+cmu-opening-vent-state-closed = 气道关闭。
+cmu-opening-vent-state-locked = 气道自动密封：一层甲板低于锁定压力。
+cmu-opening-vent-examine = 本地压力：{$here} kPa。连接：{$there} kPa。
+cmu-opening-vent-unlinked = 未连接。相邻甲板上没有匹配的通风口。
+cmu-opening-vent-open = 开启
+cmu-opening-vent-closed = 关闭
+cmu-opening-vent-toggle-state = 你用螺丝刀{$state}通风口。
+cmu-opening-vent-dir-toggled = 你撬开通风口朝{$direction}看。

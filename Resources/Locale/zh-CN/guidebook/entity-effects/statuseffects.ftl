@@ -1,0 +1,12 @@
+entity-effect-status-effect-Stun = 眩晕
+entity-effect-status-effect-KnockedDown = 倒地
+entity-effect-status-effect-Jitter = 颤抖
+entity-effect-status-effect-SeeingRainbows = 幻觉
+entity-effect-status-effect-Stutter = 口吃
+entity-effect-status-effect-ForcedSleep = 失去意识
+entity-effect-status-effect-Unconscious = 失去意识
+entity-effect-status-effect-Drunk = 醉酒
+entity-effect-status-effect-Pacified = 战斗安抚
+entity-effect-status-effect-StaminaModifier = 耐力变化
+entity-effect-status-effect-RadiationProtection = 辐射防护
+entity-effect-status-effect-Drowsiness = 困倦

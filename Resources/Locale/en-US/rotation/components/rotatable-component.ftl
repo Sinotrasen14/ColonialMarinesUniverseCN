@@ -1,11 +1,11 @@
 # RotatableComponent
-rotatable-component-try-rotate-stuck = 它卡住了。
+rotatable-component-try-rotate-stuck = It's stuck.
 
 # RotateVerb
-rotate-verb-get-data-text = 顺时针旋转
+rotate-verb-get-data-text = Rotate clockwise
 
 # RotateCounterVerb
-rotate-counter-verb-get-data-text = 逆时针旋转
+rotate-counter-verb-get-data-text = Rotate counter-clockwise
 
 # ResetVerb
-rotate-reset-verb-get-data-text = 重置
+rotate-reset-verb-get-data-text = Reset

@@ -1,0 +1,15 @@
+names-regal-rat-kingdom-dataset-1 = 瘟疫
+names-regal-rat-kingdom-dataset-2 = 氨
+names-regal-rat-kingdom-dataset-3 = 维修
+names-regal-rat-kingdom-dataset-4 = 垃圾
+names-regal-rat-kingdom-dataset-5 = 废料
+names-regal-rat-kingdom-dataset-6 = 老鼠
+names-regal-rat-kingdom-dataset-7 = 害虫
+names-regal-rat-kingdom-dataset-8 = 奶酪
+names-regal-rat-kingdom-dataset-9 = 咀嚼
+names-regal-rat-kingdom-dataset-10 = 大
+names-regal-rat-kingdom-dataset-11 = 污秽
+names-regal-rat-kingdom-dataset-12 = 下水道
+names-regal-rat-kingdom-dataset-13 = 处理
+names-regal-rat-kingdom-dataset-14 = 服务
+names-regal-rat-kingdom-dataset-15 = 那

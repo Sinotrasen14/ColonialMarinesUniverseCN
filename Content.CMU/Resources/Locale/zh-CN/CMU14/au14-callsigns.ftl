@@ -1,0 +1,30 @@
+au14-callsign-console-title = 通信网目录
+au14-callsign-console-header = 通信网目录
+au14-callsign-console-net = { $faction } 网络
+au14-callsign-console-mode-edit = 网络控制
+au14-callsign-console-mode-readonly = 只读
+au14-callsign-console-stations = { $count } 个空间站
+au14-callsign-console-command-element = 指挥部
+au14-callsign-console-squad-element = { $squad } 小队
+au14-callsign-console-no-stations = - 无空间站 -
+au14-callsign-console-rename-placeholder = 新词
+au14-callsign-console-suffix-placeholder = 后缀
+au14-callsign-console-set-button = 设置
+au14-callsign-console-footer = 空间站呼号会替换网络上的名称。6 = 指挥官 · 5 = 副指挥官 · 7 = 高级士官 · ACTUAL = 小队队长 · ROMEO = 无线电操作员 · PAPA = 飞行员 · CHIEF = 损害控制中心 · OPS = 参谋 · N-N = 火力小组编号。受过无线电训练的人员可以重命名分队、重新分配后缀并组建任务组。
+au14-callsign-console-not-authorized = 你未受过管理通信网的训练。
+au14-callsign-console-wrong-faction = 此目录不服从你的权限。
+au14-callsign-console-suffix-taken = 呼号后缀 { $suffix } 已在该分队中使用。
+au14-callsign-console-group-element = 任务组
+au14-callsign-console-category-air = 空中船员
+au14-callsign-console-category-armor = 载具船员
+au14-callsign-console-category-mp = 军事警察
+au14-callsign-console-category-medical = 医疗
+au14-callsign-console-category-intel = 情报
+au14-callsign-console-category-synth = 合成体
+au14-callsign-console-group-taken = 该词不可用或已在网络上。
+au14-callsign-console-group-placeholder = 新组词
+au14-callsign-console-create-group-button = 创建组
+au14-callsign-console-delete-group-button = 解散
+au14-callsign-console-group-none = - 分队 -
+au14-callsign-headset-examine = 你在网络上应答 [color=#6BC7FF]{ $callsign }[/color]。
+au14-overwatch-console-comms-directory = 通信网目录

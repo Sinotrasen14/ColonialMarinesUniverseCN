@@ -1,4 +1,4 @@
-cmu-chasm-ledge-climb = 攀爬
-cmu-chasm-ledge-last-try = 最后一次尝试
-cmu-chasm-ledge-grab = { CAPITALIZE(THE($player)) } 抓住了边缘！
-cmu-chasm-rescued = {CAPITALIZE(THE($rescuer))} 将 {THE($target)} 拉上了边缘！
+cmu-chasm-ledge-climb = CLIMB
+cmu-chasm-ledge-last-try = LAST TRY
+cmu-chasm-ledge-grab = { CAPITALIZE(THE($player)) } grabs the edge!
+cmu-chasm-rescued = {CAPITALIZE(THE($rescuer))} pulls {THE($target)} up onto the ledge!

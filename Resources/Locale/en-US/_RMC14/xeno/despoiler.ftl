@@ -1,19 +1,23 @@
-rmc-xeno-despoiler-name = 掠夺者
-rmc-xeno-despoiler-description = 一只巨大而佝偻的异形，脊背两侧排列着超加压的酸囊。蒸汽从甲壳的裂缝中嘶嘶冒出。
+rmc-xeno-despoiler-name = Despoiler
+rmc-xeno-despoiler-description = A massive, hunched xenomorph with hyper-pressurized acid sacs lining its spine. Steam hisses from cracks in its carapace.
 
-rmc-job-name-xeno-despoiler = 掠夺者
+rmc-job-name-xeno-despoiler = Despoiler
 
+ent-RMCActionXenoDespoilerAcidBarrage = Acid Barrage
+    .desc = Activate to arm — the icon lights up green. Hold LMB to charge the volley: the longer you hold, the more projectiles. Release LMB to fire at the cursor.
 
+ent-RMCActionXenoDespoilerCausticEmbrace = Caustic Embrace
+    .desc = Leap toward the click with an acid splash. Empowered lets you strike a chosen target up to 5 tiles away and applies an acid DoT.
 
+ent-RMCActionXenoDespoilerOozingWounds = Oozing Wounds
+    .desc = Creates a ring of acid spray around you. The radius grows as your HP drops. The empowered version stuns and applies acid. Lose stacks upon use.
 
+ent-RMCActionXenoDespoilerCatalyze = Catalyze
+    .desc = Spends 2 Hypertension stacks and empowers your next active ability.
 
-
-
-
-
-rmc-despoiler-no-hypertension = 亢奋层数不足。
-rmc-despoiler-catalyze-active = 下一个能力已强化！
-rmc-despoiler-barrage-armed = 弹幕已布防：按住左键蓄力，松开开火。
-rmc-despoiler-pounce-out-of-range = 距离太远。
-rmc-despoiler-pounce-blocked = 有东西挡住了扑击！
-rmc-despoiler-caustic-no-target = 需要一个目标！
+rmc-despoiler-no-hypertension = Not enough Hypertension stacks.
+rmc-despoiler-catalyze-active = The next ability is empowered!
+rmc-despoiler-barrage-armed = Barrage armed: hold LMB to charge, release to fire.
+rmc-despoiler-pounce-out-of-range = Too far away.
+rmc-despoiler-pounce-blocked = Something blocks the leap!
+rmc-despoiler-caustic-no-target = Need a target!

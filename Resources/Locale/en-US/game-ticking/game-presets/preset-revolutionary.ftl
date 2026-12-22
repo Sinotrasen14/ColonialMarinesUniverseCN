@@ -1,70 +1,70 @@
 ## Rev Head
 
-roles-antag-rev-head-name = 革命领袖
-roles-antag-rev-head-objective = 你的目标是通过把人们转化为你的同志并消灭所有指挥层成员，来夺取空间站。
+roles-antag-rev-head-name = Head Revolutionary
+roles-antag-rev-head-objective = Your objective is to take over the station by converting people to your cause and eliminating all members of Command.
 
 head-rev-role-greeting =
-    你是一名革命领袖。你的任务是通过杀死、拘束或转化，把所有指挥层成员赶下台。
-    辛迪加资助了你一支闪光灯，可以把别人转化为你的同志。注意，它对有眼部防护或植有心盾的人无效。记住，指挥层和安保人员在入职时都植入了心盾。
-    革命万岁！
+    You are a head revolutionary. You are tasked with removing all of Command from power through death, restraint, or conversion.
+    The Syndicate has sponsored you with a flash that converts others to your cause. Beware, this won't work on those with eye protection or mindshield implants. Remember that Command and Security are implanted with mindshields as part of the hiring process.
+    Viva la revolución!
 
 head-rev-briefing =
-    用闪光灯把人们转化为你的同志。
-    杀死、拘束或转化所有指挥层成员，以夺取空间站。
+    Use flashes to convert people to your cause.
+    Kill, restrain, or convert all members of Command to take over the station.
 
-head-rev-break-mindshield = 心盾植入体被破坏了！
+head-rev-break-mindshield = The mindshield implant was destroyed!
 
 ## Rev
 
-roles-antag-rev-name = 革命者
-roles-antag-rev-objective = 你的目标是确保革命领袖的安全、服从他们的命令，并通过消灭所有指挥层成员来帮助他们夺取空间站。
+roles-antag-rev-name = Revolutionary
+roles-antag-rev-objective = Your objective is to ensure the safety and follow the orders of the head revolutionaries, and to help them take over the station by eliminating all members of Command.
 
-rev-break-control = {$name}想起了自己真正的效忠对象！
+rev-break-control = {$name} has remembered their true allegiance!
 
 rev-role-greeting =
-    你是一名革命者。你的任务是保护革命领袖，并帮助他们夺取空间站。
-    革命必须齐心协力，杀死、拘束或转化所有指挥层成员。
-    革命万岁！
+    You are a revolutionary. You are tasked with protecting the head revolutionaries and helping them take over the station.
+    The revolution must work together to kill, restrain, or convert all members of Command.
+    Viva la revolución!
 
-rev-briefing = 帮助革命领袖杀死、拘束或转化所有指挥层成员，以夺取空间站。
+rev-briefing = Help the head revolutionaries kill, restrain, or convert all members of Command to take over the station.
 
 ## General
 
-rev-title = 革命者
-rev-description = 隐藏在船员中的革命者正试图把他人转化为同志并推翻指挥层。
+rev-title = Revolutionaries
+rev-description = Revolutionaries hidden among the crew are seeking to convert others to their cause and overthrow Command.
 
-rev-not-enough-ready-players = 准备参与游戏的玩家不足。已有{$readyPlayersCount}名玩家准备就绪，而所需人数为{$minimumPlayers}名。无法开始革命者。
-rev-no-one-ready = 没有玩家已准备！无法开始革命者。
-rev-no-heads = 没有可供选出的革命领袖。无法开始革命者。
+rev-not-enough-ready-players = Not enough players readied up for the game. There were {$readyPlayersCount} players readied up out of {$minimumPlayers} needed. Can't start Revolutionaries.
+rev-no-one-ready = No players readied up! Can't start Revolutionaries.
+rev-no-heads = There were no Head Revolutionaries to be selected. Can't start Revolutionaries.
 
-rev-won = 革命领袖活了下来，并成功夺取了空间站的控制权。
+rev-won = The head revolutionaries survived and successfully seized control of the station.
 
-rev-lost = 所有革命领袖都已死亡，指挥层幸存。
+rev-lost = All head revolutionaries have died, and Command survived.
 
-rev-stalemate = 指挥层和革命领袖全部死亡。平局。
+rev-stalemate = Both Command and the head revolutionaries have all died. It's a draw.
 
-rev-reverse-stalemate = 指挥层和革命领袖都幸存了下来。
+rev-reverse-stalemate = Both Command and the head revolutionaries survived.
 
 rev-headrev-count = {$initialCount ->
     [one] There was one head revolutionary:
     *[other] There were {$initialCount} head revolutionaries:
 }
 
-rev-headrev-name-user = [color=#5e9cff]{$name}[/color]（[color=gray]{$username}[/color]）转化了{$count}{$count ->
+rev-headrev-name-user = [color=#5e9cff]{$name}[/color] ([color=gray]{$username}[/color]) converted {$count} {$count ->
     [one] person
     *[other] people
 }
 
-rev-headrev-name = [color=#5e9cff]{$name}[/color]转化了{$count}{$count ->
+rev-headrev-name = [color=#5e9cff]{$name}[/color] converted {$count} {$count ->
     [one] person
     *[other] people
 }
 
 ## Deconverted window
 
-rev-deconverted-title = 已被去转化！
+rev-deconverted-title = Deconverted!
 rev-deconverted-text =
-    随着最后一名革命领袖的死亡，革命结束了。
+    As the last head revolutionary has died, the revolution is over.
 
-    你不再是一名革命者，所以乖一点。
-rev-deconverted-confirm = 确认
+    You are no longer a revolutionary, so be nice.
+rev-deconverted-confirm = Confirm

@@ -1,0 +1,1 @@
+gas-thermomachine-system-examined = {$machineName}的恒温器设定为[color={$tempColor}]{$temp} K[/color]。

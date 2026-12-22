@@ -1,92 +1,98 @@
-cmu-medical-examine-wound-line = [color=red]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } { $wounds }，位于 { POSS-ADJ($target) } { $part }。[/color]
-cmu-medical-examine-fracture-line = [color=#dca94c]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } { $fracture }，位于 { POSS-ADJ($target) } { $part }。[/color]
-cmu-medical-examine-wounds-line = [color=red]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } 伤口：{ $parts }。[/color]
-cmu-medical-examine-fractures-line = [color=#dca94c]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } 骨折：{ $parts }。[/color]
-cmu-medical-examine-body-part-line = { $part }：{ $conditions }。
-cmu-medical-detailed-examine-verb = 检查伤势
-cmu-medical-detailed-examine-verb-message = 仔细查看其伤势。
-cmu-medical-detailed-examine-start = 你开始检查 { THE($target) } 的伤势。
-cmu-medical-detailed-examine-none = 未发现明显伤势。
-cmu-medical-detailed-examine-window-title = 伤势 - { $target }
-cmu-medical-detailed-examine-window-heading = 伤势报告
-cmu-medical-detailed-examine-window-bleeding = 出血：{ $tier }
+cmu-medical-examine-wound-line = [color=red]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } { $wounds } on { POSS-ADJ($target) } { $part }.[/color]
+cmu-medical-examine-fracture-line = [color=#dca94c]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } { $fracture } in { POSS-ADJ($target) } { $part }.[/color]
+cmu-medical-examine-wounds-line = [color=red]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } wounds: { $parts }.[/color]
+cmu-medical-examine-fractures-line = [color=#dca94c]{ CAPITALIZE(SUBJECT($target)) } { CONJUGATE-HAVE($target) } fractures: { $parts }.[/color]
+cmu-medical-examine-body-part-line = { $part }: { $conditions }.
+cmu-medical-detailed-examine-verb = Inspect injuries
+cmu-medical-detailed-examine-verb-message = Take a closer look at their injuries.
+cmu-medical-detailed-examine-start = You begin checking { THE($target) } for injuries.
+cmu-medical-detailed-examine-none = No obvious injuries found.
+cmu-medical-detailed-examine-window-title = Injuries - { $target }
+cmu-medical-detailed-examine-window-heading = Injury report
+cmu-medical-detailed-examine-window-bleeding = Bleeding: { $tier }
 
-cmu-robotic-limb-material-synthetic = 合成
-cmu-robotic-limb-examine-state = 假肢
-cmu-robotic-limb-examine-brute = 凹陷的镀层
-cmu-robotic-limb-examine-burn = 烧焦的线路
-cmu-robotic-limb-detailed-state = 假肢
-cmu-robotic-limb-detailed-brute = 机械创伤：凹陷的镀层
-cmu-robotic-limb-detailed-burn = 热损伤：烧焦的线路
-cmu-robotic-limb-inspect-header = 机械肢体损伤
+cmu-robotic-limb-material-synthetic = synthetic
+cmu-robotic-limb-examine-state = prosthesis
+cmu-robotic-limb-examine-brute = dented plating
+cmu-robotic-limb-examine-burn = scorched wiring
+cmu-robotic-limb-detailed-state = prosthesis
+cmu-robotic-limb-detailed-brute = mechanical trauma: dented plating
+cmu-robotic-limb-detailed-burn = thermal damage: scorched wiring
+cmu-robotic-limb-inspect-header = Robotic Limb Damage
 
-cmu-medical-examine-and = 和
-cmu-medical-examine-active-bleeding = 活动性出血
-cmu-medical-examine-charred-burn-tissue = 烧焦的烧伤组织
-cmu-medical-examine-severed = 断离
-cmu-medical-detailed-examine-severed = 断离
-cmu-medical-examine-stump-tourniquet = 残端上的止血带
-cmu-medical-examine-stump-bleeding = 残端正在喷血
-cmu-medical-examine-external-bleeding-detailed = 外出血：{ $tier }
-cmu-medical-examine-burn-eschar-detailed = 烧伤焦痂：烧焦组织
-cmu-medical-examine-burn-eschar-header = 烧伤焦痂
-cmu-medical-examine-charred-tissue = 烧焦组织
-cmu-medical-examine-arterial-bleeding-header = 动脉出血
-cmu-medical-examine-wound-indef = 一处{ $stage }
+cmu-medical-examine-and = and
+cmu-medical-examine-active-bleeding = active bleeding
+cmu-medical-examine-charred-burn-tissue = charred burn tissue
+cmu-medical-examine-severed = SEVERED
+cmu-medical-detailed-examine-severed = severed
+cmu-medical-examine-stump-tourniquet = tourniquet on the stump
+cmu-medical-examine-stump-bleeding = the stump is squirting blood
+cmu-medical-examine-external-bleeding-detailed = external bleeding: { $tier }
+cmu-medical-examine-burn-eschar-detailed = burn eschar: charred tissue
+cmu-medical-examine-burn-eschar-header = Burn Eschar
+cmu-medical-examine-charred-tissue = charred tissue
+cmu-medical-examine-arterial-bleeding-header = Arterial Bleeding
+
+cmu-medical-examine-wound-indef = a { $stage }
 cmu-medical-examine-treated-wounds = { $count ->
-    [one] 伤口已处理
-   *[other] 伤口已处理
+    [one] wound treated
+   *[other] wounds treated
 }
-cmu-medical-examine-fracture-simple = 单纯性骨折
-cmu-medical-examine-fracture-simple-stabilized = 已固定的单纯性骨折
-cmu-medical-examine-fracture-compound = 开放性骨折
-cmu-medical-examine-fracture-compound-stabilized = 已固定的开放性骨折
-cmu-medical-examine-fracture-shattered = 粉碎性骨骼
-cmu-medical-examine-fracture-shattered-stabilized = 已固定的粉碎性骨骼
-cmu-medical-examine-fracture-default = 骨折
-cmu-medical-examine-fracture-hairline = 发丝状骨折
-cmu-medical-examine-fracture-hairline-stabilized = 已固定的发丝状骨折
-cmu-medical-examine-wound-title-bullet = 枪伤
-cmu-medical-examine-wound-title-stab = 刺伤
-cmu-medical-examine-wound-title-slash = 割伤
-cmu-medical-examine-wound-title-crush = 挤压伤
-cmu-medical-examine-wound-title-burn = 烧伤
-cmu-medical-examine-wound-title-blast = 爆炸伤
-cmu-medical-examine-wound-title-fragment = 破片伤
-cmu-medical-examine-wound-title-surgical = 手术伤口
-cmu-medical-examine-wound-title-default = 伤口
-cmu-medical-examine-severity-minor = 轻度
-cmu-medical-examine-severity-moderate = 中度
-cmu-medical-examine-severity-severe = 重度
-cmu-medical-examine-severity-massive = 极重度
-cmu-medical-examine-treated = 已处理
-cmu-medical-examine-untreated = 未处理
-cmu-medical-examine-bleed-tier-none = 无
-cmu-medical-examine-bleed-tier-minor = 轻度
-cmu-medical-examine-bleed-tier-moderate = 中度
-cmu-medical-examine-bleed-tier-severe = 重度
-cmu-medical-examine-bleed-tier-arterial = 动脉性
-cmu-medical-examine-part-head = 头部
-cmu-medical-examine-part-head-left = 左侧头部
-cmu-medical-examine-part-head-right = 右侧头部
-cmu-medical-examine-part-torso = 躯干
-cmu-medical-examine-part-torso-left = 左侧躯干
-cmu-medical-examine-part-torso-right = 右侧躯干
-cmu-medical-examine-part-arm = 手臂
-cmu-medical-examine-part-arm-left = 左臂
-cmu-medical-examine-part-arm-right = 右臂
-cmu-medical-examine-part-hand = 手
-cmu-medical-examine-part-hand-left = 左手
-cmu-medical-examine-part-hand-right = 右手
-cmu-medical-examine-part-leg = 腿
-cmu-medical-examine-part-leg-left = 左腿
-cmu-medical-examine-part-leg-right = 右腿
-cmu-medical-examine-part-foot = 脚
-cmu-medical-examine-part-foot-left = 左脚
-cmu-medical-examine-part-foot-right = 右脚
-cmu-medical-examine-part-tail = 尾部
-cmu-medical-examine-part-tail-left = 左侧尾部
-cmu-medical-examine-part-tail-right = 右侧尾部
-cmu-medical-examine-part-other = 其他
-cmu-medical-examine-part-other-left = 左侧其他
-cmu-medical-examine-part-other-right = 右侧其他
+
+cmu-medical-examine-fracture-simple = a simple fracture
+cmu-medical-examine-fracture-simple-stabilized = a stabilized simple fracture
+cmu-medical-examine-fracture-compound = a compound fracture
+cmu-medical-examine-fracture-compound-stabilized = a stabilized compound fracture
+cmu-medical-examine-fracture-shattered = a shattered bone
+cmu-medical-examine-fracture-shattered-stabilized = a stabilized shattered bone
+cmu-medical-examine-fracture-default = a broken bone
+cmu-medical-examine-fracture-hairline = hairline fracture
+cmu-medical-examine-fracture-hairline-stabilized = stabilized hairline fracture
+
+cmu-medical-examine-wound-title-bullet = Bullet Wounds
+cmu-medical-examine-wound-title-stab = Stab Wounds
+cmu-medical-examine-wound-title-slash = Slash Wounds
+cmu-medical-examine-wound-title-crush = Crush Wounds
+cmu-medical-examine-wound-title-burn = Burns
+cmu-medical-examine-wound-title-blast = Blast Wounds
+cmu-medical-examine-wound-title-fragment = Fragment Wounds
+cmu-medical-examine-wound-title-surgical = Surgical Wounds
+cmu-medical-examine-wound-title-default = Wounds
+
+cmu-medical-examine-severity-minor = Minor
+cmu-medical-examine-severity-moderate = Moderate
+cmu-medical-examine-severity-severe = Severe
+cmu-medical-examine-severity-massive = Massive
+
+cmu-medical-examine-treated = treated
+cmu-medical-examine-untreated = untreated
+cmu-medical-examine-bleed-tier-none = none
+cmu-medical-examine-bleed-tier-minor = minor
+cmu-medical-examine-bleed-tier-moderate = moderate
+cmu-medical-examine-bleed-tier-severe = severe
+cmu-medical-examine-bleed-tier-arterial = arterial
+
+cmu-medical-examine-part-head = Head
+cmu-medical-examine-part-head-left = Left head
+cmu-medical-examine-part-head-right = Right head
+cmu-medical-examine-part-torso = Torso
+cmu-medical-examine-part-torso-left = Left torso
+cmu-medical-examine-part-torso-right = Right torso
+cmu-medical-examine-part-arm = Arm
+cmu-medical-examine-part-arm-left = Left arm
+cmu-medical-examine-part-arm-right = Right arm
+cmu-medical-examine-part-hand = Hand
+cmu-medical-examine-part-hand-left = Left hand
+cmu-medical-examine-part-hand-right = Right hand
+cmu-medical-examine-part-leg = Leg
+cmu-medical-examine-part-leg-left = Left leg
+cmu-medical-examine-part-leg-right = Right leg
+cmu-medical-examine-part-foot = Foot
+cmu-medical-examine-part-foot-left = Left foot
+cmu-medical-examine-part-foot-right = Right foot
+cmu-medical-examine-part-tail = Tail
+cmu-medical-examine-part-tail-left = Left tail
+cmu-medical-examine-part-tail-right = Right tail
+cmu-medical-examine-part-other = Other
+cmu-medical-examine-part-other-left = Left other
+cmu-medical-examine-part-other-right = Right other

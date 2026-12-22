@@ -1,0 +1,9 @@
+advertisement-sovietsoda-1 = 为了同志和祖国。
+advertisement-sovietsoda-2 = 你今天完成营养配额了吗？
+advertisement-sovietsoda-3 = 非常好！
+advertisement-sovietsoda-4 = 我们是朴素的人，这就是我们的全部食物。
+advertisement-sovietsoda-5 = 只要有人，就有问题。如果没有人，就没有问题。
+advertisement-sovietsoda-6 = 如果它对日常生活够用，那对我们也就够了！
+thankyou-sovietsoda-1 = 请享用，同志！
+thankyou-sovietsoda-2 = 现在回去干活。
+thankyou-sovietsoda-3 = 你只能拿到这些了。

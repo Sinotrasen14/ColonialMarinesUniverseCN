@@ -1,21 +1,21 @@
 # Foldable
 
-foldable-fold-fail = 你无法在这里折叠{$object}。
-foldable-unfold-fail = 你无法在这里展开{$object}。
+foldable-fold-fail = You can't fold the {$object} here.
+foldable-unfold-fail = You can't unfold the {$object} here.
 
-foldable-deploy-fail = 你无法在这里部署{$object}。
-fold-verb = 折叠
-unfold-verb = 展开
+foldable-deploy-fail = You can't deploy the {$object} here.
+fold-verb = Fold
+unfold-verb = Unfold
 
-fold-flip-verb = 翻转
+fold-flip-verb = Flip
 
-fold-zip-verb = 拉上拉链
-fold-unzip-verb = 拉开拉链
+fold-zip-verb = Zip up
+fold-unzip-verb = Unzip
 
-fold-strap-verb = 系上绑带
-fold-unstrap-verb = 解下绑带
+fold-strap-verb = Strap on
+fold-unstrap-verb = Unstrap
 
 
-fold-lower-visor-verb = 放下面罩
+fold-lower-visor-verb = Lower visor
 
-fold-raise-visor-verb = 拉起面罩
+fold-raise-visor-verb = Raise visor

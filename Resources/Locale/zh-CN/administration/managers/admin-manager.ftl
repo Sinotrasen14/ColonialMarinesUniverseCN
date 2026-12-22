@@ -1,0 +1,13 @@
+admin-manager-self-de-admin-message = {$exAdminName}已自行卸任管理员。
+admin-manager-self-re-admin-message = {$newAdminName}已重新担任管理员。
+admin-manager-became-normal-player-message = 你现在是普通玩家。
+admin-manager-became-admin-message = 你现在是管理员。
+admin-manager-no-longer-admin-message = 你不再是管理员。
+admin-manager-admin-permissions-updated-message = 你的管理员权限已更新。
+admin-manager-admin-logout-message = 管理员退出：{$name}
+admin-manager-admin-login-message = 管理员登录：{$name}
+admin-manager-admin-data-host-title = 主机
+admin-manager-stealthed-message = 你现在是隐藏管理员。
+admin-manager-unstealthed-message = 你不再处于隐藏状态。
+admin-manager-self-enable-stealth = {$stealthAdminName}现在处于隐藏状态。
+admin-manager-self-disable-stealth = {$exStealthAdminName}不再处于隐藏状态。

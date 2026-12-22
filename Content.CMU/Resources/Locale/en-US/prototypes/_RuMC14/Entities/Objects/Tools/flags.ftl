@@ -1,1 +1,0 @@
-ent-RuMCFlagCarriableBEAR = { "BEAR flag" }

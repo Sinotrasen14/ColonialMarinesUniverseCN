@@ -1,1 +1,0 @@
-ent-BoxCardboard = { "cardboard box" }

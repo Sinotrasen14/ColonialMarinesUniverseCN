@@ -1,1 +1,1 @@
-cmu-vendor-section-pressurized-canisters = 加压罐
+cmu-vendor-section-pressurized-canisters = Pressurized Canisters

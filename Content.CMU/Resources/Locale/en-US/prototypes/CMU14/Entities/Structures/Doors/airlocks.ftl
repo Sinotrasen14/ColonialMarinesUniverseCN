@@ -1,1 +1,0 @@
-ent-CMUAirlockEvacuationStyleBlack = { "airlock" }

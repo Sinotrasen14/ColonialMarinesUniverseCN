@@ -1,6 +1,7 @@
 # Generated from explicit Yautja entity name/description fields.
 
-
+ent-CMUActionYautjaToggleLantern = Toggle Light
+    .desc = Turn the light on and off.
 
 ent-CMUActionYautjaAddTeleporterLocation = { cmu-yautja-relay-add-destination-action-name }
     .desc = { cmu-yautja-relay-add-destination-action-desc }
@@ -218,7 +219,7 @@ ent-CMUYautjaChainGauntlet = chain gauntlet
 
 ent-CMUYautjaChainGauntletBeam = chain
 
-
+ent-CMUYautjaChainGauntletHookProjectile = hook
 
 ent-CMUYautjaBracerShield = bracer shield
     .desc = A shield made of concentric metal alloy plates. The plates fold into one another for compact storage while still providing superior protection.
@@ -250,7 +251,8 @@ ent-CMUYautjaHealingGel = healing gel capsule
 ent-CMUYautjaStabilizerGel = stabilizer gel
     .desc = A fast-setting alien gel for buying time through shock and blood loss.
 
-
+ent-CMUYautjaWoundClamp = wound clamp
+    .desc = A predator surgical clamp made to seal catastrophic bleeding.
 
 ent-CMUYautjaHealingGun = healing gun
     .desc = A compact alien applicator for rapid emergency treatment.
@@ -427,7 +429,8 @@ ent-CMUYautjaStrandedCommunicator = Damaged Communicator
 ent-CMUYautjaHuntingPouch = hunting pouch
     .desc = A Yautja hunting pouch worn around the waist, made from a thick tanned hide. Capable of holding various devices and tools and used for the transport of trophies.
 
-
+ent-CMUYautjaLantern = lantern
+    .desc = A mining lantern.
 
 ent-CMUYautjaRelayBeacon = relay beacon
     .desc = A device covered in sacred text. It whirrs and beeps every couple of seconds.
@@ -495,7 +498,7 @@ ent-CMUWeYuHivebreaker = salvaged hivebreaker
 ent-CMUYautjaTemporaryLandingZoneFolded = temporary landing zone
     .desc = PLACEHOLDER
 
-
+ent-CMUYautjaTemporaryLandingZone = Yautja LZ
 
 ent-CMUYautjaBadBloodMaskBase = clan mask
     .desc = A beautifully designed metallic face mask, both ornate and functional.
@@ -871,21 +874,21 @@ ent-CMUYautjaCannonPack = plasma cannon pack
 ent-CMUYautjaDualPlasmaCannons = dual plasma cannons
     .desc = A pair of powerful, shoulder-mounted energy weapons that are remotely operated via bracers. Unlike normal plasma casters, they only feature one fire mode, and are designed to obliterate most targets without leaving any material behind.
 
+ent-CMUYautjaPlasmaPistolBolt = plasma pistol bolt
 
+ent-CMUYautjaPlasmaPistolIncendiaryBolt = incendiary plasma pistol bolt
 
+ent-CMUYautjaPlasmaRifleBolt = plasma rifle bolt
 
+ent-CMUYautjaCasterStunBolt = stun bolt
 
+ent-CMUYautjaCasterImmobilizerBolt = plasma immobilizer
 
+ent-CMUYautjaCasterLethalBolt = plasma bolt
 
+ent-CMUYautjaCasterLanceBolt = plasma lance bolt
 
-
-
-
-
-
-
-
-
+ent-CMUYautjaCasterEradicatorBolt = plasma eradicator
 
 ent-CMUYautjaHumanSkullTrophy = skull
     .desc = A bone that appears to be of human origin.
@@ -1151,7 +1154,7 @@ ent-CMUYautjaDuellingHatchet = duelling hatchet
 ent-CMUYautjaDuellingKnife = duelling knife
     .desc = A length of leather-bound wood studded with razor-sharp teeth. How crude.
 
-
+ent-CMUYautjaSpikeProjectile = alloy spike
 
 ent-CMUYautjaSpikeLauncher = spike launcher
     .desc = A compact Yautja device in the shape of a crescent. It can rapidly fire damaging spikes and automatically recharges.
@@ -1192,13 +1195,13 @@ ent-CMUYautjaSnareArrow = snare arrow
 ent-CMUYautjaQuiverStrap = quiver strap
     .desc = A strap that holds up to eight bows and arrows in total, with room for one hunting bow and seven arrows.
 
+ent-CMUYautjaArrowProjectile = arrow
 
+ent-CMUYautjaExplosiveArrowProjectile = explosive arrow
 
+ent-CMUYautjaEmpArrowProjectile = EMP arrow
 
-
-
-
-
+ent-CMUYautjaSnareArrowProjectile = snare arrow
 
 ent-CMUXenoPredalienLarva = Predalien Larva
 
@@ -1879,7 +1882,8 @@ ent-CMUYautjaStructureYautjaMachinesAutolatheR = yautja autolathe r
 ent-CMUYautjaStructureYautjaMachinesAutolatheO = yautja autolathe o
     .desc = An ancient Yautja hunting-ground structure.
 
-
+ent-CMUYautjaStructureYautjaMachinesAutolathe = yautja autolathe
+    .desc = It produces items using metal and glass.
 
 ent-CMUYautjaStructureYautjaMachinesAutolatheT = yautja autolathe t
     .desc = An ancient Yautja hunting-ground structure.
@@ -2007,7 +2011,8 @@ ent-CMUYautjaStructureYautjaMachinesBeaker4 = yautja +beaker4
 ent-CMUYautjaStructureYautjaMachinesBeaker5 = yautja +beaker5
     .desc = An ancient Yautja hunting-ground structure.
 
-
+ent-CMUYautjaStructureYautjaMachinesSodaDispenser = Soda fountain
+    .desc = A drink fabricating machine, capable of producing many sugary drinks with just one touch.
 
 ent-CMUYautjaStructureYautjaMachinesBoozeDispenser = Booze dispenser
     .desc = A technological marvel, supposedly able to mix just the mixture you'd like to drink the moment you ask for one.
@@ -2129,9 +2134,11 @@ ent-CMUYautjaStructureYautjaMachinesLadderup = yautja ladderup
 ent-CMUYautjaStructureYautjaMachinesLadder00 = yautja ladder00
     .desc = An ancient Yautja hunting-ground structure.
 
+ent-CMUYautjaStructureYautjaMachinesSeeds = MegaSeed Servitor
+    .desc = When you need seeds fast!
 
-
-
+ent-CMUYautjaStructureYautjaMachinesNutri = NutriMax
+    .desc = A plant nutrients vendor.
 
 ent-CMUYautjaStructureYautjaMachinesNutriDeny = yautja nutri deny
     .desc = An ancient Yautja hunting-ground structure.

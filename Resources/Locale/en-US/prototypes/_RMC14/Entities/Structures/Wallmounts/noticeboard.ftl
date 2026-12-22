@@ -1,1 +1,0 @@
-ent-RMCNoticeBoard = { "notice board" }

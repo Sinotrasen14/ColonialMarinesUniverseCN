@@ -1,6 +1,6 @@
-
-configuration-menu-confirm = 确认
-configuration-menu-device-title = 设备配置
+﻿
+configuration-menu-confirm = Confirm
+configuration-menu-device-title = Device Configuration
 
 ## ConfigureVerb
-configure-verb-get-data-text = 打开配置
+configure-verb-get-data-text = Open Configuration

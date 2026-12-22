@@ -1,10 +1,10 @@
 command-description-scale-set =
-    将实体的精灵尺寸设为特定比例（不改变其碰撞体）。
+    Sets an entity's sprite size to a certain scale (without changing its fixture).
 command-description-scale-get =
-    获取由ScaleVisualsComponent设置的实体精灵缩放。不包括直接在SpriteComponent中所做的更改。
+    Get an entity's sprite scale as set by ScaleVisualsComponent. Does not include any changes directly made in the SpriteComponent.
 command-description-scale-multiply =
-    将实体的精灵尺寸乘以特定系数（不改变其碰撞体）。
+    Multiply an entity's sprite size with a certain factor (without changing its fixture).
 command-description-scale-multiplyvector =
-    将实体的精灵尺寸乘以特定的二维向量（不改变其碰撞体）。
+    Multiply an entity's sprite size with a certain 2d vector (without changing its fixture).
 command-description-scale-multiplywithfixture =
-    将实体的精灵尺寸乘以特定系数（包括其碰撞体）。
+    Multiply an entity's sprite size with a certain factor (including its fixture).

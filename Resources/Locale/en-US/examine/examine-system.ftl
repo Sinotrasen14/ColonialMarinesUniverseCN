@@ -1,11 +1,11 @@
 ## ExamineSystem
 
-examine-system-entity-does-not-exist = 该实体不存在
+examine-system-entity-does-not-exist = That entity doesn't exist
 
-examine-system-cant-see-entity = 你分辨不出那是什么。
+examine-system-cant-see-entity = You can't make out whatever that is.
 
-examine-verb-name = 基本
+examine-verb-name = Basic
 
-examinable-anchored = 它被[color=darkgreen]固定[/color]在地板上。
+examinable-anchored = It is [color=darkgreen]anchored[/color] to the floor.
 
-examinable-unanchored = 它[color=darkred]未固定[/color]在地板上。
+examinable-unanchored = It is [color=darkred]unanchored[/color] from the floor.

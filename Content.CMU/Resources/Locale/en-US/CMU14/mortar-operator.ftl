@@ -1,5 +1,5 @@
-cmu-job-name-govformortaroperator = 迫击炮操作员
-cmu-job-description-govformortaroperator = 部署并操作排属轻型迫击炮，对已发现的目标呼叫高爆弹、燃烧弹和照明弹火力。
+cmu-job-name-govformortaroperator = Mortar Operator
+cmu-job-description-govformortaroperator = Deploy and crew the platoon's light mortar, calling in high explosive, incendiary and illumination fire on spotted targets.
 cmu-job-prefix-govformortaroperator = MTR
-cmu-spawn-role-mortar-operator-govfor = 迫击炮操作员（GOVFOR）
-cmu-spawn-role-mortar-operator-opfor = 迫击炮操作员（OPFOR）
+cmu-spawn-role-mortar-operator-govfor = Mortar Operator (GOVFOR)
+cmu-spawn-role-mortar-operator-opfor = Mortar Operator (OPFOR)

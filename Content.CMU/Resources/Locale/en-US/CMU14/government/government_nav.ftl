@@ -1,8 +1,8 @@
 # The sections of the menu at the side of the windows
-rumc-nav-diplomacy = 外交
-rumc-nav-economy = 经济
-rumc-nav-land = 土地
-rumc-nav-people = 民众
-rumc-nav-contact = 联系市长
-rumc-nav-work = 工作与金钱
-rumc-nav-deals = 交易
+rumc-nav-diplomacy = DIPLOMACY
+rumc-nav-economy = ECONOMY
+rumc-nav-land = LAND
+rumc-nav-people = PEOPLE
+rumc-nav-contact = CONTACT THE MAYOR
+rumc-nav-work = WORK AND MONEY
+rumc-nav-deals = DEALS

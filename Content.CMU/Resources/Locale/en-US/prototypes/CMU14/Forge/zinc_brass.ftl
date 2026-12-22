@@ -1,2 +1,0 @@
-ent-RUMCZincOre =
-    .suffix = { "Full" }

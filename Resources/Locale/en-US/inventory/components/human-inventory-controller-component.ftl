@@ -1,1 +1,1 @@
-set-outfit-verb-get-data-text = 设置服装
+set-outfit-verb-get-data-text = Set Outfit

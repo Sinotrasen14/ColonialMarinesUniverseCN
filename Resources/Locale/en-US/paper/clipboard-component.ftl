@@ -1,1 +1,1 @@
-clipboard-slot-component-slot-name-pen = 笔
+clipboard-slot-component-slot-name-pen = Pen

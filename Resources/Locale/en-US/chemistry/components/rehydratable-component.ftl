@@ -1,1 +1,1 @@
-rehydratable-component-expands-message = {$owner}膨胀开来！
+rehydratable-component-expands-message = {$owner} expands!

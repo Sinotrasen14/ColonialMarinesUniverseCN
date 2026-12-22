@@ -1,3 +1,3 @@
-stack-thin-hv-cable = 细高压电缆
-stack-thin-mv-cable = 细中压电缆
-stack-thin-lv-cable = 细低压电缆
+stack-thin-hv-cable = thin HV cable
+stack-thin-mv-cable = thin MV cable
+stack-thin-lv-cable = thin LV cable

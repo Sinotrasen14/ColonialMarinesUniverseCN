@@ -1,23 +1,23 @@
 command-description-body-insert =
-    将指定器官植入身体。
+    Inserts the given organ into the body.
 
 command-description-body-organs =
-    返回身体内的所有器官。
+    Returns all organs contained within the body.
 
 command-description-organ-parent =
-    返回器官的上级节点。
+    Returns the parent of the organ.
 
 command-description-organ-children =
-    返回器官的下级节点。
+    Returns the children of the organ.
 
 command-description-organ-detach =
-    （仅限调试）将器官从当前身体分离至独立身体。
+    (DEBUG ONLY) Detaches an organ from its current body into a detached body.
 
 command-description-organ-attach =
-    将一个器官连接至另一个器官。
+    Attaches an organ to another organ.
 
 command-description-organ-is =
-    返回器官是否属于指定类型。
+    Returns if an organ is the given type.
 
 command-description-organ-of_type =
-    筛选出指定类型的器官。
+    Filters to organs of the given type.

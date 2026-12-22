@@ -1,0 +1,17 @@
+advertisement-medibot-1 = 这算什么医疗舱？大家像死苍蝇一样倒下。
+advertisement-medibot-2 = 我就知道，我该去做整形医生的。
+advertisement-medibot-3 = 凡事总有陷阱，而我是最擅长此道的。
+advertisement-medibot-4 = 一天一个苹果，我就不会来。
+advertisement-medibot-5 = 我不一样！
+advertisement-medibot-6 = 去你的。
+advertisement-medibot-7 = 我们为什么还在这里？就为了受苦吗？
+advertisement-medibot-8 = 我……我以前从没失去过病人。我是说，今天没有。
+advertisement-medibot-9 = 莱克索林注入。
+advertisement-medibot-10 = 祝你今天愉快！
+advertisement-medibot-11 = 希望你不用再回来！
+advertisement-medibot-12 = 记得刷牙。
+advertisement-medibot-13 = 我希望我有手。
+advertisement-medibot-14 = 我是来帮忙的！
+advertisement-medibot-15 = 找医生要根棒棒糖吧！
+advertisement-medibot-16 = 早日康复！
+advertisement-medibot-17 = 一天一个苹果，医生远离你！

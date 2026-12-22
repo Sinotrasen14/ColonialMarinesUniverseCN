@@ -1,37 +1,37 @@
 ## CM13 colony machinery and items (colony floodlights, nanopaste).
 
-cmu-colony-floodlight-examine-unpowered = [color=lightblue]它似乎没有通电。[/color]
-cmu-colony-floodlight-powered-elsewhere = 什么也没发生。看起来它在别处通电了。
-cmu-colony-floodlight-switch-nice-try = 想得美。
-cmu-colony-floodlight-switch-nothing = 什么也没发生。
+cmu-colony-floodlight-examine-unpowered = [color=lightblue]It doesn't seem powered.[/color]
+cmu-colony-floodlight-powered-elsewhere = Nothing happens. Looks like it's powered elsewhere.
+cmu-colony-floodlight-switch-nice-try = Nice try.
+cmu-colony-floodlight-switch-nothing = Nothing happens.
 
-cmu-nanopaste-nothing-to-fix = 这里没有什么需要修复的。
-cmu-nanopaste-apply-self = 你在自己身上涂抹了一些纳米修复膏。
-cmu-nanopaste-apply-user = 你在{THE($target)}上涂抹了一些纳米修复膏。
-cmu-nanopaste-apply-others = {CAPITALIZE(THE($user))}在{THE($target)}上涂抹了一些纳米修复膏。
+cmu-nanopaste-nothing-to-fix = Nothing to fix here.
+cmu-nanopaste-apply-self = You apply some nanite paste to yourself.
+cmu-nanopaste-apply-user = You apply some nanite paste to {THE($target)}.
+cmu-nanopaste-apply-others = {CAPITALIZE(THE($user))} applies some nanite paste to {THE($target)}.
 
-cmu-food-processor-busy = 处理器正在处理中。
-cmu-food-processor-full = 处理仓里已经有东西了。
-cmu-food-processor-no-recipe = 那东西大概搅不碎。
-cmu-food-processor-unskilled = 你没有受过从食物中去除危险物质的训练！
-cmu-food-processor-empty = 处理器是空的。
-cmu-food-processor-insert-user = 你把{THE($item)}放进了{THE($machine)}。
-cmu-food-processor-start-user = 你启动了{THE($machine)}。
-cmu-food-processor-start-others = {CAPITALIZE(THE($user))}启动了{THE($machine)}。
-cmu-food-processor-finished = {CAPITALIZE(THE($machine))}处理完毕。
-cmu-food-processor-examine-contents = 它的处理仓里有{THE($item)}。
+cmu-food-processor-busy = The processor is in the process of processing.
+cmu-food-processor-full = Something is already in the processing chamber.
+cmu-food-processor-no-recipe = That probably won't blend.
+cmu-food-processor-unskilled = You aren't trained to remove dangerous substances from food!
+cmu-food-processor-empty = The processor is empty.
+cmu-food-processor-insert-user = You put {THE($item)} into {THE($machine)}.
+cmu-food-processor-start-user = You turn on {THE($machine)}.
+cmu-food-processor-start-others = {CAPITALIZE(THE($user))} turns on {THE($machine)}.
+cmu-food-processor-finished = {CAPITALIZE(THE($machine))} finished processing.
+cmu-food-processor-examine-contents = It has {THE($item)} in its processing chamber.
 
-cmu-laptop-verb-open = 打开
-cmu-laptop-verb-on = 开机
-cmu-laptop-verb-off = 关机
-cmu-laptop-examine-closed = 盖子合着。
-cmu-laptop-examine-off = 它开着，屏幕是黑的。
-cmu-laptop-examine-on = 屏幕卡在某种启动循环里，显示着刺眼的绿色。
+cmu-laptop-verb-open = Open
+cmu-laptop-verb-on = Turn on
+cmu-laptop-verb-off = Turn off
+cmu-laptop-examine-closed = The lid is closed.
+cmu-laptop-examine-off = It is open, the screen is dark.
+cmu-laptop-examine-on = The screen is stuck on some sort of boot-loop in terrible garish green.
 
-cmu-weldpack-refilled = 焊枪已加满！
-cmu-weldpack-welder-full = 焊枪已经满了！
-cmu-weldpack-empty = {CAPITALIZE(THE($pack))}没燃料了。
-cmu-weldpack-close = 好险！
-cmu-weldpack-stupid = 你刚才真蠢。
-cmu-weldpack-examine-damaged = {CAPITALIZE(THE($pack))}似乎受损了，自密封内衬已经露了出来。
-cmu-weldpack-examine-intact = 仔细检查{THE($pack)}，没有发现穿孔。
+cmu-weldpack-refilled = Welder refilled!
+cmu-weldpack-welder-full = The welder is already full!
+cmu-weldpack-empty = {CAPITALIZE(THE($pack))} is out of fuel.
+cmu-weldpack-close = That was close!
+cmu-weldpack-stupid = That was stupid of you.
+cmu-weldpack-examine-damaged = {CAPITALIZE(THE($pack))} appears to have been damaged, as the self sealing liner has been exposed.
+cmu-weldpack-examine-intact = No punctures are seen on {THE($pack)} upon closer inspection.

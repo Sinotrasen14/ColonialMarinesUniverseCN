@@ -1,1 +1,1 @@
-scramble-on-trigger-popup = 你的外貌发生了变化！
+scramble-on-trigger-popup = Your appearance shifts and changes!

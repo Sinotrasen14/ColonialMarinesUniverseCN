@@ -1,1 +1,1 @@
-guide-help-verb = 帮助
+guide-help-verb = Help

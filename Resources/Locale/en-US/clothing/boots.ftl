@@ -1,1 +1,1 @@
-clothing-boots-sidearm = 随身武器
+clothing-boots-sidearm = Sidearm

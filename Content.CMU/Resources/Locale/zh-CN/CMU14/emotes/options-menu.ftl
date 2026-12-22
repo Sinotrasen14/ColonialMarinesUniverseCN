@@ -1,0 +1,9 @@
+ui-options-header-cmu-emotes = 表情动作
+ui-options-function-cmu-emote-slot1 = 表情动作槽位 1
+ui-options-function-cmu-emote-slot2 = 表情动作槽位 2
+ui-options-function-cmu-emote-slot3 = 表情动作槽位 3
+ui-options-function-cmu-emote-slot4 = 表情动作槽位 4
+ui-options-function-cmu-emote-slot5 = 表情动作槽位 5
+ui-options-function-cmu-emote-slot6 = 表情动作槽位 6
+ui-options-function-cmu-emote-slot7 = 表情动作槽位 7
+ui-options-function-cmu-emote-slot8 = 表情动作槽位 8

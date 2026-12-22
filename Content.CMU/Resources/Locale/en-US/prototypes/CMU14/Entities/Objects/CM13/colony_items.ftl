@@ -1,2 +1,0 @@
-ent-CMUNanopaste =
-    .suffix = { "Full" }

@@ -1,0 +1,14 @@
+advertisement-goodcleanfun-1 = 逃往奇幻世界！
+advertisement-goodcleanfun-2 = 助长你的赌瘾！
+advertisement-goodcleanfun-3 = 毁掉你的友谊！
+advertisement-goodcleanfun-4 = 投先攻骰！
+advertisement-goodcleanfun-5 = 精灵与矮人！
+advertisement-goodcleanfun-6 = 疑神疑鬼的电脑！
+advertisement-goodcleanfun-7 = 绝对不邪门！
+advertisement-goodcleanfun-8 = 永远的欢乐时光！
+advertisement-goodcleanfun-9 = 墓穴与鲤鱼！
+advertisement-goodcleanfun-10 = 和朋友一起玩！
+thankyou-goodcleanfun-1 = 玩得开心！
+thankyou-goodcleanfun-2 = 现在你是在玩力量了！
+thankyou-goodcleanfun-3 = 去开始你的游戏吧！
+thankyou-goodcleanfun-4 = 开始写你的角色卡吧！

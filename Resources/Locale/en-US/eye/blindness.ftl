@@ -1,1 +1,1 @@
-blindness-fail-attempt = 你看不见，无法这么做！
+blindness-fail-attempt = You can't do that if you're blind!

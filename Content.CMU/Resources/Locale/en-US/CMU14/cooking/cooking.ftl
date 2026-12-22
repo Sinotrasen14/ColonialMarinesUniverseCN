@@ -1,109 +1,119 @@
-au14-soup-recipe-trash-name = 不明酿造物
-au14-soup-recipe-trash-desc = 一次失败的汤品尝试。
+au14-soup-recipe-trash-name = unidentified brew
+au14-soup-recipe-trash-desc = A failed attempt at soup.
 
-au14-soup-recipe-veg-name = 蔬菜汤
-au14-soup-recipe-veg-desc = 无麸质、无肉、无色素、无防腐剂、无转基因。用水和洋甘菊滋养。
+au14-soup-recipe-veg-name = vegetarian soup
+au14-soup-recipe-veg-desc = Gluten-free, meat-free, dye-free, preservative-free, and gmo-free. Nourished with water and chamomile.
 
-au14-soup-recipe-meat-name = 肉汤
-au14-soup-recipe-meat-desc = 还有什么比一锅炖得恰到好处的肉汤更简单呢？
+au14-soup-recipe-meat-name = meat soup
+au14-soup-recipe-meat-desc = What could be simpler than a well-cooked meat broth?
 
-au14-soup-recipe-meat-cheese-name = 肉奶酪汤
-au14-soup-recipe-meat-cheese-desc = 融化的芳香奶酪配上嫩滑的肉块。美味。
+au14-soup-recipe-meat-cheese-name = сheese soup with meat
+au14-soup-recipe-meat-cheese-desc = Melted aromatic cheese with tender pieces of meat. Delicious.
 
-au14-soup-recipe-cheese-name = 奶酪汤
-au14-soup-recipe-cheese-desc = 不，嗯，基本上就是用奶酪做的汤。里面除了奶酪什么都没有。
+au14-soup-recipe-cheese-name = cheese soup
+au14-soup-recipe-cheese-desc = No, well, basically it's just soup made from cheese. There's nothing else in it but cheese.
 
-au14-soup-recipe-meat-salad-name = 香草肉汤
-au14-soup-recipe-meat-salad-desc = 用香草调味的鲜美肉汤。
+au14-soup-recipe-meat-salad-name = meat soup with herbs
+au14-soup-recipe-meat-salad-desc = Delicious meat broth seasoned with herbs.
 
-au14-soup-recipe-pumpkin-puree-name = 南瓜浓汤
-au14-soup-recipe-pumpkin-puree-desc = 甜南瓜的细腻奶油口感。配脆面包绝佳。
+au14-soup-recipe-pumpkin-puree-name = pumpkin soup puree
+au14-soup-recipe-pumpkin-puree-desc = The delicate creamy taste of sweet pumpkin. Perfect with crispy bread.
 
-au14-soup-recipe-monster-brew-name = 怪物拌饭
-au14-soup-recipe-monster-brew-desc = 用怪物肉和蛋做成的异域汤品。
+au14-soup-recipe-monster-brew-name = monstrous bibimbap
+au14-soup-recipe-monster-brew-desc = Exotic soup made from monster meat and eggs.
 
-au14-meal-recipe-trash-name = 难以下咽的泔水
-au14-meal-recipe-trash-desc = 看一眼就让人反胃。
+au14-meal-recipe-trash-name = inedible slop
+au14-meal-recipe-trash-desc = One glance makes you feel nauseous.
 
-au14-meal-recipe-burned-trash-name = 焦黑团块
-au14-meal-recipe-burned-trash-desc = 这本来可以是一顿美餐，但厨师热处理过头了。
+au14-meal-recipe-burned-trash-name = burnt mass
+au14-meal-recipe-burned-trash-desc = This could have been a delicious meal, but the cook overdid it with the heat treatment.
 
-au14-meal-recipe-green-salad-name = 蔬菜沙拉
-au14-meal-recipe-green-salad-desc = 用各种香草和蔬菜做成的绿色沙拉。
+au14-meal-recipe-green-salad-name = vegetable salad
+au14-meal-recipe-green-salad-desc = Green salad made from various herbs and vegetables.
 
-au14-meal-recipe-green-salad-meat-name = 肉蔬菜沙拉
-au14-meal-recipe-green-salad-meat-desc = 用各种香草和蔬菜做成的绿色沙拉，加了肉以增加营养。
+au14-meal-recipe-green-salad-meat-name = vegetable salad with meat
+au14-meal-recipe-green-salad-meat-desc = Green salad made from various herbs and vegetables, with added meat for extra nutrition.
 
-au14-meal-recipe-zellasian-breakfast-name = 泽拉西亚早餐
-au14-meal-recipe-zellasian-breakfast-desc = 炒蛋配肉和面包。美味、传统、始终如一。
+au14-meal-recipe-zellasian-breakfast-name =zellasian breakfast
+au14-meal-recipe-zellasian-breakfast-desc = Scrambled eggs with meat and bread. Delicious, traditional, consistent.
 
-au14-meal-recipe-monster-egg-name = 怪物煎蛋卷
-au14-meal-recipe-monster-egg-desc = 怪物肉和煎蛋的可怕组合。幸好这些不是怪物蛋。
+au14-meal-recipe-monster-egg-name = monstrous omelet
+au14-meal-recipe-monster-egg-desc = A terrifying combination of monster meat and fried eggs. Thankfully, these aren't monster eggs.
 
-au14-meal-recipe-bread-plate-name = 面包拼盘
-au14-meal-recipe-bread-plate-desc = 面包、面包，只有面包。除了面包什么都没有。
+au14-meal-recipe-bread-plate-name = bread plate
+au14-meal-recipe-bread-plate-desc = Bread, bread, and only bread. Nothing but bread.
 
-au14-meal-recipe-pig-cheese-name = 奶酪火腿
-au14-meal-recipe-pig-cheese-desc = 多汁软嫩的火腿，裹着奶酪和生菜叶。就像顶级餐厅里的一样。
+au14-meal-recipe-pig-cheese-name = ham in cheese
+au14-meal-recipe-pig-cheese-desc = Juicy and oozy ham, in cheese and lettuce leaves. Just like in the best restaurants.
 
-au14-meal-recipe-stuffed-potato-name = 奶酪酿土豆
-au14-meal-recipe-stuffed-potato-desc = 塞满拉丝奶酪和肉片的土豆。
+au14-meal-recipe-stuffed-potato-name = stuffed cheese potato
+au14-meal-recipe-stuffed-potato-desc = Potatoes stuffed with stringy cheese and slices of meat.
 
-au14-meal-recipe-meat-plate-name = 肉拼盘
-au14-meal-recipe-meat-plate-desc = 给真正的野兽。给那些只需要肉的人。
+au14-meal-recipe-meat-plate-name = meat plate
+au14-meal-recipe-meat-plate-desc = For real beasts. For those who need nothing but meat.
 
-au14-meal-recipe-mashed-potato-meat-name = 肉配土豆泥
-au14-meal-recipe-mashed-potato-meat-desc = 今天我们盘子里是道德上被压碎的土豆。不过旁边的肉看起来乐观多了。
+au14-meal-recipe-mashed-potato-meat-name = mashed potatoes with meat
+au14-meal-recipe-mashed-potato-meat-desc = Today we have morally smashed potatoes on plate. The meat next to them, however, looks more optimistic.
 
-au14-meal-recipe-mashed-potato-salad-name = 香草土豆泥
-au14-meal-recipe-mashed-potato-salad-desc = 今天我们盘子里是道德上被压碎的土豆。它们的悲伤用绿叶点缀。
+au14-meal-recipe-mashed-potato-salad-name = mashed potatoes with herbs
+au14-meal-recipe-mashed-potato-salad-desc = Today we have morally smashed potatoes on plate. Their sadness is embellished with greens.
 
-au14-meal-recipe-mashed-potato-name = 土豆泥
-au14-meal-recipe-mashed-potato-desc = 今天我们盘子里是道德上被压碎的土豆。
+au14-meal-recipe-mashed-potato-name = mashed potatoes
+au14-meal-recipe-mashed-potato-desc = Today we have morally smashed potatoes on plate.
 
-au14-meal-recipe-cheese-bread-name = 加工奶酪三明治
-au14-meal-recipe-cheese-bread-desc = 酥脆的烤面包，上面铺着融化拉丝的滚烫奶酪。
+au14-meal-recipe-cheese-bread-name = sandwiches with processed cheese
+au14-meal-recipe-cheese-bread-desc = Crispy toasted bread with melted, stringy hot cheese on top.
 
-au14-soup-recipe-pie-name = 派
-au14-soup-recipe-pie-desc = 是时候拿把刀切开派，看看里面是什么了！
+au14-soup-recipe-pie-name = pie
+au14-soup-recipe-pie-desc = It's time to get a knife and cut the pie to see what's inside!
 
-au14-cooking-examine = 这里是 [color=gold]{$name}[/color]。剩余：[color=gold]{$count}u[/color]
-au14-cooking-popup-not-empty = 首先，把 {$name} 里的东西全部拿出来！
+au14-cooking-examine = Here is [color=gold]{$name}[/color]. Remainig: [color=gold]{$count}u[/color]
+au14-cooking-popup-not-empty = First, remove everything from {$name}!
 
-reagent-name-au14-burnt-food = 烧焦的食物
-reagent-desc-au14-burnt-food = 一道被遗忘在火上的菜肴所剩下的东西。
+reagent-name-au14-burnt-food = burnt food
+reagent-desc-au14-burnt-food = What is left of a dish that was forgotten on the fire.
 
-au14-cooking-burned-name = 烧焦的糊状物
-au14-cooking-burned-desc = 它曾经是食物。
+au14-cooking-burned-name = burnt mess
+au14-cooking-burned-desc = It was food once.
 
-au14-stove-open = 打开炉门
-au14-stove-close = 关上炉门
-au14-stove-examine-open = 炉门是[color=yellow]打开的[/color]。
-au14-stove-examine-closed = 炉门是[color=lightgray]关着的[/color]。
-au14-stove-examine-lit = 火正在[color=orange]燃烧[/color]。
-au14-stove-examine-cold = 炉子是[color=lightgray]冷的[/color]：必须用能燃烧的东西点燃。
-au14-stove-already-lit = 炉子已经在燃烧了。
-au14-stove-no-fuel = 炉子里没有燃料可以点燃。
-au14-stove-lit-by-user = 你点燃了炉子。
+au14-stove-open = Open the door
+au14-stove-close = Shut the door
+au14-stove-examine-open = The door is [color=yellow]open[/color].
+au14-stove-examine-closed = The door is [color=lightgray]shut[/color].
+au14-stove-examine-lit = The fire is [color=orange]burning[/color].
+au14-stove-examine-cold = The stove is [color=lightgray]cold[/color]: it must be lit with something that burns.
+au14-stove-already-lit = The stove is already burning.
+au14-stove-no-fuel = There is no fuel in the stove to light.
+au14-stove-lit-by-user = You light the stove.
 
+ent-RUMCCookingPot = cooking pot
+    .desc = A pot for cooking soups: put the ingredients in it, pour water in it, shut it and put it in a stove.
+ent-RUMCFryingPan = frying pan
+    .desc = You can always watch three things: how fire burns, how water flows, and how delicious meat is cooked.
+ent-RUMCPiePlate = pie plate
+    .desc = A mould for making a delicious pie.
+ent-RUMCBowlWooden = wooden bowl
+    .desc = A bowl for a good soup.
+ent-RUMCBowlIron = iron bowl
+    .desc = A bowl for a good soup.
+ent-RUMCPlateWooden = wooden plate
+    .desc = A plate for a good meal.
+ent-RUMCPlateIron = iron plate
+    .desc = A plate for a good meal.
+ent-RUMCStoveBarrel = barrel stove
+    .desc = A barrel with a grate, a stove of the poor. Put the pot on it, open the lid and put firewood in, and light it with a lighter or a match: then it cooks.
+ent-RUMCStoveWood = wood kitchen stove
+    .desc = A kitchen stove that burns wood. Put the pot or the pan on it, open the door and put firewood in, and light it with a lighter or a match: then it cooks.
+ent-RUMCStoveOven = kitchen stove with an oven
+    .desc = A compact kitchen stove with an oven, as handy as a microwave and as good as an oven: it runs on power, takes up to two vessels, and cooks while its door is shut.
 
-
-
-
-
-
-
-
-
-
-
-au14-craft-recipe-cooking-pot = 烹饪锅
-au14-craft-recipe-frying-pan = 煎锅
-au14-craft-recipe-pie-plate = 派盘
-au14-craft-recipe-bowl-wooden = 木碗
-au14-craft-recipe-bowl-iron = 铁碗
-au14-craft-recipe-plate-wooden = 木盘
-au14-craft-recipe-plate-iron = 铁盘
-au14-craft-recipe-stove-barrel = 桶式炉
-au14-craft-recipe-stove-wood = 木柴厨房炉
-au14-craft-recipe-stove-oven = 带烤箱的厨房炉
+au14-craft-recipe-cooking-pot = Cooking pot
+au14-craft-recipe-frying-pan = Frying pan
+au14-craft-recipe-pie-plate = Pie plate
+au14-craft-recipe-bowl-wooden = Wooden bowl
+au14-craft-recipe-bowl-iron = Iron bowl
+au14-craft-recipe-plate-wooden = Wooden plate
+au14-craft-recipe-plate-iron = Iron plate
+au14-craft-recipe-stove-barrel = Barrel stove
+au14-craft-recipe-stove-wood = Wood kitchen stove
+au14-craft-recipe-stove-oven = Kitchen stove with an oven

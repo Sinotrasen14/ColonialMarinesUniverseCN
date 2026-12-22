@@ -1,8 +1,8 @@
 cmu-insfor-ballot-title = Cell faction vote
-cmu-insfor-ballot-briefing = 简报
-cmu-insfor-ballot-available = 可用
-cmu-insfor-ballot-unavailable = 本轮不可用
-cmu-insfor-ballot-remaining = 剩余 { $seconds }s
-cmu-insfor-ballot-no-briefing = 暂无可用简报。
-cmu-insfor-ballot-vote = 投票给该阵营
-cmu-insfor-ballot-exclude = 排除该阵营
+cmu-insfor-ballot-briefing = Briefing
+cmu-insfor-ballot-available = Available
+cmu-insfor-ballot-unavailable = Unavailable this round
+cmu-insfor-ballot-remaining = { $seconds }s left
+cmu-insfor-ballot-no-briefing = No briefing available.
+cmu-insfor-ballot-vote = Vote for faction
+cmu-insfor-ballot-exclude = Exclude this faction

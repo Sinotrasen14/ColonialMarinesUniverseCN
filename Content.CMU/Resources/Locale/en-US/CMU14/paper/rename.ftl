@@ -1,2 +1,2 @@
-cmu-paper-rename = 重命名论文
-cmu-paper-rename-prompt = 新标题（最多 { $limit } 个字符）
+cmu-paper-rename = Rename paper
+cmu-paper-rename-prompt = New title (up to { $limit } characters)

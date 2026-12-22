@@ -1,1 +1,1 @@
-cm-job-name-xeno-reaper = 收割者
+cm-job-name-xeno-reaper = Reaper

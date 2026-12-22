@@ -1,1 +1,0 @@
-ent-CMURiderLatchedMarker = writhing shape

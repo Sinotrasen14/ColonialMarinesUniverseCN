@@ -1,3 +1,3 @@
-cmu-xeno-healer-human-heal-self = 我们将再生树脂药膏涂抹在{$target}的伤口上。
-cmu-xeno-healer-human-heal-target = {$healer}将再生树脂药膏涂抹在你的伤口上。
-cmu-xeno-healer-human-no-wounds = 这个人类没有我们的药膏能处理的伤口。
+cmu-xeno-healer-human-heal-self = We apply our regenerative resin salve to {$target}'s wounds.
+cmu-xeno-healer-human-heal-target = {$healer} applies a regenerative resin salve to your wounds.
+cmu-xeno-healer-human-no-wounds = This human has no wounds our salve can treat.

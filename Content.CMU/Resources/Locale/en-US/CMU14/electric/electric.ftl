@@ -46,7 +46,8 @@ ent-RUMCMachineWiremill = wiremill
     .desc = Draws ingots into fine wire, twice as much as hands could.
 ent-RUMCMachineBender = bending machine
     .desc = Presses ingots into sheets. On circuit 2 it presses steel into floor tiles.
-
+ent-RUMCMachineLathe = lathe
+    .desc = Turns a sheet of steel into rods (circuit 1), straight into bolts (circuit 2) or into metal rods for building (circuit 3).
 ent-RUMCMachineCutter = cutting machine
     .desc = Cuts rods into fasteners and silicon into wafers. Select the glass output with the circuit setting: 0 for small beakers, 1 for large beakers, or 2 for electronics kits.
 ent-RUMCMachinePolarizer = polarizer
@@ -75,7 +76,8 @@ ent-RUMCMachinePyrolysisOven = pyrolysis oven
     .desc = Cooks wood, branches and coal without air into coke, and the tar that comes off it is resin.
 ent-RUMCMachineGalvanicBath = galvanic bath
     .desc = Coats a steel sheet with zinc or chrome out of its powder in water, with current.
-
+ent-RUMCMachineRecycler = recycler
+    .desc = Takes parts and finished things apart and gives back half of the material they were made of. It takes any item.
 ent-RUMCMachineFertilizerMixer = fertilizer mixer
     .desc = Dissolves saltpeter and phosphorus in water into a fertilizer that plants take up. Pipe it to an automatic tray.
 ent-RUMCMachineCannery = cannery

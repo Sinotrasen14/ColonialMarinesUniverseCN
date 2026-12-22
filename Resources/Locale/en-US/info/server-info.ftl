@@ -1,9 +1,9 @@
-server-info-rules-button = 规则
-server-info-guidebook-button = 指南
+server-info-rules-button = Rules
+server-info-guidebook-button = Guidebook
 server-info-discord-button = Discord
-server-info-website-button = 网站
+server-info-website-button = Website
 server-info-wiki-button = Wiki
-server-info-forum-button = 论坛
+server-info-forum-button = Forum
 server-info-telegram-button = Telegram
-server-info-report-button = 反馈漏洞
-server-info-credits-button = 制作人员
+server-info-report-button = Report Bugs
+server-info-credits-button = Credits

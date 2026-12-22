@@ -1,2 +1,0 @@
-ent-CMUPyrotriniumTrayEmpty =
-    .suffix = { "Empty" }

@@ -1,1 +1,1 @@
-base-computer-ui-component-not-powered = {CAPITALIZE(THE($machine))}没有通电。
+base-computer-ui-component-not-powered = {CAPITALIZE(THE($machine))} is not powered.

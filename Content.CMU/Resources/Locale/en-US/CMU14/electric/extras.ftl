@@ -1,17 +1,20 @@
-ent-RUMCAutoHydroponicsTray = 自动水培托盘
-    .desc = 自带水泵和水箱的水培托盘。给它水和肥料，接通电源，种下一次种子，它就会为植物浇水和施肥，成熟时收获，并从种子槽中种下下一包种子。
+ent-RUMCAutoHydroponicsTray = automatic hydroponics tray
+    .desc = A hydroponics tray with a pump and a tank of its own. Give it water and fertilizer, and power, plant a seed once, and it waters and feeds the plant, harvests it when it is ripe and plants the next seed packet from its seed slot.
+ent-RUMCElectricWelder = electric welder
+    .desc = A welding tool that runs on a power cell instead of fuel. Put a charged cell in it and weld. Mind your eyes.
 
+au14-craft-recipe-buildautohydroponicstray = Automatic hydroponics tray
+au14-craft-recipe-buildelectricwelder = Electric welder
 
-au14-craft-recipe-buildautohydroponicstray = 自动水培托盘
-au14-craft-recipe-buildelectricwelder = 电焊工具
+au14-autotray-examine-powered = It is fed by its own tank: { $water } of water and { $fertilizer } of fertilizer left.
+au14-autotray-examine-unpowered = It has no power, so it feeds nobody. The tank holds { $water } of water and { $fertilizer } of fertilizer.
+au14-autotray-verb-load-seed = Load seed for replanting
+au14-autotray-verb-take-seed = Take out the replanting seed
 
-au14-autotray-examine-powered = 它由自带水箱供给：剩余 { $water } 水和 { $fertilizer } 肥料。
-au14-autotray-examine-unpowered = 它没有电力，因此无法供给任何东西。水箱中存有 { $water } 水和 { $fertilizer } 肥料。
-au14-autotray-verb-load-seed = 装入用于补种的种子
-au14-autotray-verb-take-seed = 取出补种种子
+ent-RUMCMachineCharger = charger
+    .desc = Charges the power cell set in it much faster than the old recharger, as long as it has power.
+ent-RUMCMachineBatteryBuffer = battery buffer
+    .desc = A small energy store for the high voltage line. It takes in power when the generators make more than is used and gives it back when they make less. Join it through a cable terminal, as a big SMES is.
 
-
-
-
-au14-craft-recipe-buildcharger = 充电器
-au14-craft-recipe-buildbatterybuffer = 电池缓冲器
+au14-craft-recipe-buildcharger = Charger
+au14-craft-recipe-buildbatterybuffer = Battery buffer

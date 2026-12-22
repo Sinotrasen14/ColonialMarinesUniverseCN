@@ -1,9 +1,9 @@
-rmc-keycard-device = 钥匙卡认证装置
-rmc-keycard-device-description = 此装置用于触发某些
-  高安全等级事件。
-  它需要同时刷两张
-  高级身份卡。
+﻿rmc-keycard-device = Keycard Authentication Device
+rmc-keycard-device-description = This device is used to trigger some
+  high security events.
+  It requires the simultaneous swipe
+  of two high-level ID cards.
 # CMU14: alert level stepping UI
-rmc-keycard-device-current = 当前警戒等级: {$level}.
-rmc-keycard-device-cooldown = 设备仍在充能中。{$seconds} 秒后再试。
-rmc-keycard-device-already = 警报级别已经是 {$level}。
+rmc-keycard-device-current = Current alert level: {$level}.
+rmc-keycard-device-cooldown = The device is still recharging. Try again in {$seconds} seconds.
+rmc-keycard-device-already = The alert level is already {$level}.

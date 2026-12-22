@@ -1,0 +1,11 @@
+metabolizer-type-animal = 动物
+metabolizer-type-bloodsucker = 吸血生物
+metabolizer-type-dragon = 巨龙
+metabolizer-type-human = 人类
+metabolizer-type-slime = 史莱姆
+metabolizer-type-rat = 老鼠
+metabolizer-type-plant = 植物
+metabolizer-type-dwarf = 矮人
+metabolizer-type-moth = 蛾人
+metabolizer-type-arachnid = 蛛形人
+metabolizer-type-changeling = 变形怪

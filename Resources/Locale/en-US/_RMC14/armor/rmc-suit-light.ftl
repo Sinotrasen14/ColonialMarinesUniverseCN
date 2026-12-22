@@ -1,1 +1,1 @@
-rmc-suit-light-short = 你的光源短路了。
+﻿rmc-suit-light-short = Your source of light shorts out.

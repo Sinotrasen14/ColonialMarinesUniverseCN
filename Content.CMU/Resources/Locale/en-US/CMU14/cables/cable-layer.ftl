@@ -1,3 +1,3 @@
-au14-cable-layer-buried = 你把电缆塞到地砖下面。
-au14-cable-layer-raised = 你把电缆从地砖下面拉出来。
-au14-cable-layer-no-tile = 这里只有裸露的金属板，没有可以把电缆塞到下面的东西。
+au14-cable-layer-buried = You tuck the cables under the tile.
+au14-cable-layer-raised = You bring the cables out from under the tile.
+au14-cable-layer-no-tile = There is only bare plating here, nothing to tuck the cables under.

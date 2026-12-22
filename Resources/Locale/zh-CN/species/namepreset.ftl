@@ -1,0 +1,1 @@
+namepreset-thefirstoflast = {$first}·{$last}

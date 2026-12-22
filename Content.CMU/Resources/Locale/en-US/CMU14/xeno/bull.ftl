@@ -1,11 +1,14 @@
-cm-job-name-xeno-bull = 公牛
+cm-job-name-xeno-bull = Bull
 
+ent-CMUActionXenoBullPlow = Plow
+    .desc = Set your charge to plow through targets without stopping.
 
+ent-CMUActionXenoBullHeadbutt = Headbutt
+    .desc = Set your charge to slam a target aside and end the rush.
 
+ent-CMUActionXenoBullGore = Gore
+    .desc = Set your charge to gore a target for heavier damage and end the rush.
 
-
-
-
-cmu-xeno-bull-mode-plow-popup = 你蓄势待发，准备犁过下一个目标。
-cmu-xeno-bull-mode-headbutt-popup = 你低下冠角准备头槌。
-cmu-xeno-bull-mode-gore-popup = 你准备穿刺下一个目标。
+cmu-xeno-bull-mode-plow-popup = You brace to plow through your next target.
+cmu-xeno-bull-mode-headbutt-popup = You lower your crest for a headbutt.
+cmu-xeno-bull-mode-gore-popup = You prepare to gore your next target.

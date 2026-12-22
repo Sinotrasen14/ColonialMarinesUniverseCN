@@ -1,1 +1,1 @@
-admin-ui-teleport = 传送
+admin-ui-teleport = Teleport

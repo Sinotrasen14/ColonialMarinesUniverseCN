@@ -1,1 +1,1 @@
-cm-access-press = 按
+﻿cm-access-press = Press

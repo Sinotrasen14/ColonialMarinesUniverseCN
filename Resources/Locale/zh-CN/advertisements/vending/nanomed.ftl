@@ -1,0 +1,9 @@
+advertisement-nanomed-1 = 去救几条命吧！
+advertisement-nanomed-2 = 你医疗舱能有的最好的东西。
+advertisement-nanomed-3 = 只有最精良的工具。
+advertisement-nanomed-4 = 天然化学物质！
+advertisement-nanomed-5 = 这东西能救命。
+advertisement-nanomed-6 = 你不想要点吗？
+advertisement-nanomed-7 = 叮！
+advertisement-nanomed-8 = 千万别给人用药过量！
+advertisement-nanomed-9 = 去给人用药过量吧！

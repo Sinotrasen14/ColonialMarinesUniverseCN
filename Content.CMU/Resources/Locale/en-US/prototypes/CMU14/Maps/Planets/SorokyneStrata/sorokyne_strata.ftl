@@ -1,1 +1,0 @@
-ent-AUPlanetSorokyne = { "Sorokyne Strata" }

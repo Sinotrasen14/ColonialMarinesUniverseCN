@@ -1,1 +1,1 @@
-flash-protection = 它可以防护[color=lightblue]强光闪光[/color]。
+flash-protection = It provides protection from [color=lightblue]bright flashes[/color].

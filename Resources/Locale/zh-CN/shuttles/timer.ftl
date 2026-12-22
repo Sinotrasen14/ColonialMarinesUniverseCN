@@ -1,0 +1,11 @@
+shuttle-timer-eta = 预计到达
+shuttle-timer-etd = 预计出发
+shuttle-timer-shuttle-time = 穿梭机时间
+shuttle-timer-source-time = 起点时间
+shuttle-timer-dest-time = 终点时间
+shuttle-timer-shuttle-map = 穿梭机地图
+shuttle-timer-source-map = 起点地图
+shuttle-timer-dest-map = 终点地图
+shuttle-timer-docked = 已对接
+shuttle-timer-bye = 再见！
+shuttle-timer-kill = 终止

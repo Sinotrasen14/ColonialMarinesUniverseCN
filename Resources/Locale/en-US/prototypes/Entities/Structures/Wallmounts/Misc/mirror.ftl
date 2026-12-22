@@ -1,5 +1,0 @@
-ent-Mirror = { "mirror" }
-    .desc = { "Mirror mirror on the wall , who's the most robust of them all?" }
-
-ent-MirrorModern =
-    .desc = { "Mirror mirror on the wall , who's the most robust of them all?" }

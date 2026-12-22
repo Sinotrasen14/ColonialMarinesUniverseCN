@@ -1,0 +1,10 @@
+cmu-photocopier-inserted = 机器接住了纸张。
+cmu-photocopier-occupied = 玻璃板上已经有一张纸了。
+cmu-photocopier-copying = 扫描灯开始扫过。
+cmu-photocopier-printed = 一份新复印件滑了出来。
+cmu-photocopier-no-toner = 显示屏闪烁着红光。碳粉用完了。
+cmu-photocopier-ejected = 机器把纸吐了出来。
+cmu-photocopier-verb-copy = 复印
+cmu-photocopier-verb-eject = 弹出纸张
+cmu-photocopier-toner = 碳粉计量表显示为 {$toner}/{$max}。
+cmu-photocopier-paper-inside = 玻璃板上有一张纸。

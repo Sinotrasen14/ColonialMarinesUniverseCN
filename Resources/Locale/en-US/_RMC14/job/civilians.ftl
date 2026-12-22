@@ -1,34 +1,34 @@
 ﻿# Non Marine Personnel
-cm-job-name-correspondent = 战地记者
-cm-job-description-correspondent = 报道任何你认为适合刊登在报纸上的事情。
+cm-job-name-correspondent = Correspondent
+cm-job-description-correspondent = You report on anything and everything that you deem fit to put within the pages of the news.
 cm-job-prefix-correspondent = PRESS
-CMJobCorrespondent = 战地记者
+CMJobCorrespondent = Correspondent
 
-cm-job-name-liaison = 企业联络官
-cm-job-description-liaison = 通过发送传真和与殖民地管理者沟通，成为殖民地与威兰-尤塔尼之间的直接沟通渠道。确保WY的利益得到维护。
+cm-job-name-liaison = Corporate Liaison
+cm-job-description-liaison = Be the direct line of communication between the colony and Weyland-Yutani by sending faxes and communicating with the colony administrator. Make sure the interests of the WY are retained.
 cm-job-prefix-liaison = CL
-CMJobLiaison = 企业联络官
+CMJobLiaison = Corporate Liaison
 
 # cmu edit start: lore names
-rmc-job-name-synth = USCM合成体
-rmc-job-description-synth = 支援并协助USCM各部门和人员。
+rmc-job-name-synth = USCM Synthetic
+rmc-job-description-synth = Support and assist the USCM Departments and Personnel.
 # cmu edit end
 rmc-job-prefix-synth = SYN
-RMCJobSynthetic = 合成体
+RMCJobSynthetic = Synthetic
 
-rmc-job-name-synth-colony = 殖民地合成体
-rmc-job-description-synth-colony = 支援并协助殖民地人员。
+rmc-job-name-synth-colony = Colony Synthetic
+rmc-job-description-synth-colony = Support and assist the Colony Personnel.
 
-rmc-job-name-dynagrid-engineer = 动力网工程师
-rmc-job-description-dynagrid-engineer = 维护动力网枢纽以及海布莉莎繁荣地的其他电力设施。
+rmc-job-name-dynagrid-engineer = Dynagrid Engineer
+rmc-job-description-dynagrid-engineer = Maintain the Dynagrid Nexus and other power facilities of Hybrisa Prospera.
 rmc-job-prefix-dynagrid-engineer = DG ENG
 
-rmc-job-name-novamed-doctor = 新星医疗医生
-rmc-job-description-novamed-doctor = 在新星医疗医院治疗送来的患者。
+rmc-job-name-novamed-doctor = Nova Medica Doctor
+rmc-job-description-novamed-doctor = Treat inbound patients at the Nova Medica Hospital.
 rmc-job-prefix-novamed-doctor = NM DOC
 
-rmc-job-name-hybrisa-civilian = 海布莉莎繁荣地殖民者
-rmc-job-description-hybrisa-civilian = 在海布莉莎繁荣地度过你的一生。
+rmc-job-name-hybrisa-civilian = Hybrisa Prospera Colonist
+rmc-job-description-hybrisa-civilian = Live out your life within Hybrisa Prospera.
 
-rmc-job-name-corp-synthetic = 企业合成体
-rmc-job-description-corp-synthetic = 在需要的地方支援维兰德-汤谷的利益和人员。
+rmc-job-name-corp-synthetic = Corporate Synthetic
+rmc-job-description-corp-synthetic = Support Weyland-Yutani interests and personnel wherever needed.

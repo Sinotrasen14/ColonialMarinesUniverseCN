@@ -1,3 +1,3 @@
-cmu-wall-climb-up = 向上攀爬
-cmu-wall-climb-start = 你开始缓慢地向上攀爬墙壁。
-cmu-wall-climb-blocked = 你无法再攀爬到上一层。
+cmu-wall-climb-up = Climb up
+cmu-wall-climb-start = You begin the slow climb up the wall.
+cmu-wall-climb-blocked = You can no longer climb onto the level above.

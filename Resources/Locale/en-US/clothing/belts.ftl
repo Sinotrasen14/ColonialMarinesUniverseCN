@@ -1,2 +1,2 @@
-sheath-insert-verb = 收入刀鞘
-sheath-eject-verb = 拔出
+sheath-insert-verb = Sheathe
+sheath-eject-verb = Unsheathe

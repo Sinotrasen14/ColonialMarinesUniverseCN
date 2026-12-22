@@ -1,0 +1,14 @@
+job-icon-group-cargo = 货运部
+job-icon-group-command = 指挥部
+job-icon-group-engineering = 工程部
+job-icon-group-medical = 医疗部
+job-icon-group-research = 科研部
+job-icon-group-security = 安保部
+job-icon-group-service = 服务部
+job-icon-group-entertainer = 娱乐
+job-icon-group-civilian = 平民
+job-icon-group-centcomm = 中央指挥部
+job-icon-group-silicon = 硅基
+job-icon-group-blank = 空白
+job-icon-group-threat = 威胁
+job-icon-group-admin = 管理员

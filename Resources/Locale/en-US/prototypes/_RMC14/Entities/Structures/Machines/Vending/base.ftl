@@ -1,1 +1,0 @@
-ent-ColMarTechBase = { "ColMarTech vendor" }

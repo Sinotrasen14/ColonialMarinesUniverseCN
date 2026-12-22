@@ -1,1 +1,1 @@
-storage-component-transfer-verb = 转移内容物
+storage-component-transfer-verb = Transfer contents

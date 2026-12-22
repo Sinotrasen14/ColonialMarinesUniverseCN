@@ -1,1 +1,1 @@
-equip-spray-verb-press = 按压
+equip-spray-verb-press = Press

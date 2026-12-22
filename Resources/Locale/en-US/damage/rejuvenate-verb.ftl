@@ -1,1 +1,1 @@
-rejuvenate-verb-get-data-text = 恢复状态
+rejuvenate-verb-get-data-text = Rejuvenate

@@ -1,0 +1,12 @@
+names-tribal-clan-dataset-1 = 骨矛部族
+names-tribal-clan-dataset-2 = 高枝部族
+names-tribal-clan-dataset-3 = 深水部族
+names-tribal-clan-dataset-4 = 石心部族
+names-tribal-clan-dataset-5 = 晶谷部族
+names-tribal-clan-dataset-6 = 落星部族
+names-tribal-clan-dataset-7 = 棘堡部族
+names-tribal-clan-dataset-8 = 雾行部族
+names-tribal-clan-dataset-9 = 灰脊部族
+names-tribal-clan-dataset-10 = 日牙部族
+names-tribal-clan-dataset-11 = 根居部族
+names-tribal-clan-dataset-12 = 缚天部族

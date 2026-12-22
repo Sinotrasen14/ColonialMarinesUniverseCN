@@ -1,0 +1,17 @@
+chat-radio-marine-highcommand = 最高指挥部
+chat-radio-marine-common = 战舰
+chat-radio-marine-medical = 医疗科研
+chat-radio-marine-engineer = 工程
+chat-radio-marine-military-police = 宪兵
+chat-radio-marine-requisition = 军需
+chat-radio-marine-intel = 情报
+chat-radio-marine-alpha = 阿尔法
+chat-radio-marine-bravo = 布拉沃
+chat-radio-marine-charlie = 查理
+chat-radio-marine-foxtrot = 福克斯
+chat-radio-provost = 宪兵
+chat-radio-spp-command = UPP指挥部
+chat-radio-spp-engi = UPP工程
+chat-radio-spp-med = UPP医疗
+chat-radio-royal-marine = 皇家陆战队
+chat-radio-tse = 三阳帝国

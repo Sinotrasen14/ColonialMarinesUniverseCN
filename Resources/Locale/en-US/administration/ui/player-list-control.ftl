@@ -1,1 +1,1 @@
-player-list-filter = 筛选
+player-list-filter = Filter

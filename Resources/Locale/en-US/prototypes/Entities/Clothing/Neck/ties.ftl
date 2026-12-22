@@ -1,1 +1,0 @@
-ent-ClothingNeckTieRed = { "red tie" }

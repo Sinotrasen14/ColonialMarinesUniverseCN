@@ -1,1 +1,1 @@
-cmu-round-end-hidden-username = （隐藏）
+cmu-round-end-hidden-username = (hidden)

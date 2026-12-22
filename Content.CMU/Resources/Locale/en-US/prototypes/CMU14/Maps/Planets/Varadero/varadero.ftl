@@ -1,1 +1,0 @@
-ent-CMUPlanetVaradero = { "New Varadero" }

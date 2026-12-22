@@ -1,3 +1,3 @@
-cmu-boom-mic-synced = 你将挑杆麦克风同步到 {THE($camera)}。
-cmu-boom-mic-examine-synced = 它已同步到 {THE($camera)}。
-cmu-boom-mic-examine-unsynced = 它未同步到任何摄像机。用它点击一台正在广播的摄像机即可将其同步。
+cmu-boom-mic-synced = You sync the boom mic to {THE($camera)}.
+cmu-boom-mic-examine-synced = It is synced to {THE($camera)}.
+cmu-boom-mic-examine-unsynced = It is not synced to a camera. Click a broadcasting camera with it to sync it.

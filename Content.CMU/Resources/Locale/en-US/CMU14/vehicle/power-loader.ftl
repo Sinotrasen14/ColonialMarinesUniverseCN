@@ -1,7 +1,7 @@
-cmu-power-loader-pry-start = 你将夹具抵住{THE($door)}，开始用力撬动它。
-cmu-power-loader-pry-fail = {CAPITALIZE(THE($door))}纹丝不动。
+cmu-power-loader-pry-start = You brace the clamps against {THE($door)} and start forcing it.
+cmu-power-loader-pry-fail = {CAPITALIZE(THE($door))} won't budge.
 
-cmu-power-loader-damaged = {CAPITALIZE(THE($mech))}的液压系统正在失效！
-cmu-power-loader-critical = {CAPITALIZE(THE($mech))}快要散架了！
-cmu-power-loader-examine-damaged = [color=orange]它正在冒火花，移动时关节发出刺耳的摩擦声。[/color]
-cmu-power-loader-examine-critical = [color=red]它正在冒烟，勉强维持着整体结构。[/color]
+cmu-power-loader-damaged = {CAPITALIZE(THE($mech))}'s hydraulics are failing!
+cmu-power-loader-critical = {CAPITALIZE(THE($mech))} is about to fall apart!
+cmu-power-loader-examine-damaged = [color=orange]It's sparking, and its joints grind as it moves.[/color]
+cmu-power-loader-examine-critical = [color=red]It's smoking and barely holding together.[/color]

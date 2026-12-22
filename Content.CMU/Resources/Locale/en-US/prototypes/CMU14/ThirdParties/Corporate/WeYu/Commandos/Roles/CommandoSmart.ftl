@@ -1,2 +1,0 @@
-ent-CMUVP78Commando = { "VP-78 pistol" }
-    .desc = { "A massive, formidable semi-automatic handgun chambered in 9mm squash-head rounds. A common sight throughout both UA and TWE space, often held by both We-Yu PMC units and corporate executives. This weapon is also undergoing limited field testing as part of the Marines' next generation pistol program. The slide is engraved with the We-Yu logo reminding you who's really in charge." }

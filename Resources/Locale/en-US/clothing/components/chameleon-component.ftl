@@ -1,7 +1,7 @@
-
+﻿
 ## UI
-chameleon-component-ui-window-name = 变色龙设置
-chameleon-component-ui-search-placeholder = 搜索……
+chameleon-component-ui-window-name = Chameleon Settings
+chameleon-component-ui-search-placeholder = Search...
 
 ## Verb
-chameleon-component-verb-text = 变色龙
+chameleon-component-verb-text = Chameleon

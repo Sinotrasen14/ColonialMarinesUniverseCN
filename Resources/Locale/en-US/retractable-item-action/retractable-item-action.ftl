@@ -1,1 +1,1 @@
-retractable-item-hand-cannot-drop = 你的手已占用。
+retractable-item-hand-cannot-drop = Your hand is already occupied.

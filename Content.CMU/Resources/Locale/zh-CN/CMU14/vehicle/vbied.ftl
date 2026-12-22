@@ -1,0 +1,10 @@
+cmu-vbied-verb-rig-impact = 给 IED 布线（撞击时引爆）
+cmu-vbied-verb-rig-proximity = 给 IED 布线（接近敌对目标时引爆）
+cmu-vbied-verb-inspect = 检查是否有爆炸物
+cmu-vbied-rig-start = 你开始将 IED 接入 {THE($vehicle)}……
+cmu-vbied-rig-done-impact = 你完成了 {THE($vehicle)} 的布线。IED 会在撞到东西时引爆，或在受到过多伤害时引爆。
+cmu-vbied-rig-done-proximity = 你完成了 {THE($vehicle)} 的布线。IED 会在任何对你怀有敌意的人靠近时引爆，或在受到过多伤害时引爆。
+cmu-vbied-rig-already = {THE($vehicle)} 上已经接入了东西。
+cmu-vbied-inspect-start = 你开始检查 {THE($vehicle)} 是否有任何异常……
+cmu-vbied-inspect-found = {THE($vehicle)} 上接有爆炸物！
+cmu-vbied-inspect-clear = 你在 {THE($vehicle)} 中没有发现任何可疑之处。

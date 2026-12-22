@@ -1,2 +1,2 @@
 command-description-unpolymorph =
-    还原变形。
+    Reverts a polymorph.

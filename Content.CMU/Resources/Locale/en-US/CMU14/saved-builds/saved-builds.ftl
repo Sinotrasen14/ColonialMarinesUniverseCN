@@ -2,7 +2,6 @@
 # Copyright (c) 2026 wray-git
 # SPDX-License-Identifier: AGPL-3.0-only
 # Examine line shown on any entity a player constructed.
-construction-player-built-examine = 由 [color=cyan]{ $name }[/color] 建造。
 
 # Build-partner verbs (right-click another player).
 build-partner-add-verb = 添加为建造伙伴

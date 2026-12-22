@@ -1,1 +1,1 @@
-materials-metal = 金属
+﻿materials-metal = metal

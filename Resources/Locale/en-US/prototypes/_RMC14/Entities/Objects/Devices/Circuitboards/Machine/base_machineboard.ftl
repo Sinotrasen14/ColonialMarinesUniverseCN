@@ -1,1 +1,0 @@
-ent-CMBaseMachineCircuitboard = { "machine board" }

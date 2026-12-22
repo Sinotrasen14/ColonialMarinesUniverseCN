@@ -1,0 +1,10 @@
+au14-assembly-title = 装配机
+au14-assembly-result-label = 结果
+au14-assembly-charge-label = 充能
+au14-assembly-status-assembling = 正在装配：{ $percent }%
+au14-assembly-status-no-blueprint = 未编程配方
+au14-assembly-status-ready = 就绪
+au14-assembly-examine-progress = 正在装配：{ $percent }%。
+au14-assembly-examine-no-blueprint = 未装入蓝图，或蓝图未编程配方。
+au14-assembly-examine-idle = 空闲。
+au14-assembly-blueprint-title = 编程蓝图

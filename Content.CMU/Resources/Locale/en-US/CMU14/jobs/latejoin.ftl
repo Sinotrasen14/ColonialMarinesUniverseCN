@@ -1,1 +1,1 @@
-cmu-latejoin-selection-unavailable = 该站点或任务已不再可用。
+cmu-latejoin-selection-unavailable = That station or job is no longer available.

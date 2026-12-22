@@ -1,1 +1,1 @@
-cmu-quiver-full = 箭袋中已经装有八件物品，包括任何弓。
+cmu-quiver-full = The quiver already holds eight items, including any bow.

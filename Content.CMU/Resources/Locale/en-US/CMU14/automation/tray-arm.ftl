@@ -1,13 +1,15 @@
-
-
-cmu-tray-arm-examine-harvest = 收割位于{ $side }侧 3x3 范围内的水培托盘，最远可达三格，并将产物保留供其后方机械臂取走。
-cmu-tray-arm-examine-plant = 在位于{ $side }侧 3x3 范围内的水培托盘中播种种子包，最远可达三格。
-cmu-tray-arm-examine-filter = 它只播种 { $count ->
-    [one] 一个物种
-   *[other] { $count } 个物种
-    }。
-cmu-tray-arm-verb-filter-add = 播种此物种
-cmu-tray-arm-verb-filter-clear = 清除种子过滤器
-cmu-tray-arm-filter-added = 播种臂现在将播种 { $seed }。
-cmu-tray-arm-filter-cleared = 播种臂将重新播种任意种子。
-cmu-tray-arm-verb-take-seeds = 取出种子包
+ent-CMUTrayArmHarvester = harvester arm
+    .desc = Faces left or right and works the 3x3 block of hydroponics trays on that side, up to three tiles away, one tray at a time. It harvests a ripe plant, clears away a dead one, and keeps the produce for an inserter to take. It leaves automatic trays alone. Needs power. Wrench it to anchor or move it; right-click to turn it to face the other way.
+ent-CMUTrayArmPlanter = planter arm
+    .desc = Faces left or right and works the 3x3 block of hydroponics trays on that side, up to three tiles away, one tray at a time. It plants a seed packet from its seed slots in an empty tray. It leaves automatic trays alone. Load it by hand or with an inserter. Needs power. Wrench it to anchor or move it; right-click to turn it to face the other way.
+cmu-tray-arm-examine-harvest = Harvests the 3x3 block of hydroponics trays to the { $side }, up to three tiles away, and keeps the produce for an inserter to take from behind it.
+cmu-tray-arm-examine-plant = Plants seed packets in the 3x3 block of hydroponics trays to the { $side }, up to three tiles away.
+cmu-tray-arm-examine-filter = It only plants { $count ->
+    [one] one species
+   *[other] { $count } species
+    }.
+cmu-tray-arm-verb-filter-add = Plant this species
+cmu-tray-arm-verb-filter-clear = Clear the seed filter
+cmu-tray-arm-filter-added = The planter will now plant { $seed }.
+cmu-tray-arm-filter-cleared = The planter will plant any seed again.
+cmu-tray-arm-verb-take-seeds = Take the seed packets

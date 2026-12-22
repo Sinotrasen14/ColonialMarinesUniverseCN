@@ -1,1 +1,1 @@
-firebot-fire-detected = 检测到火情！
+firebot-fire-detected = Fire detected!

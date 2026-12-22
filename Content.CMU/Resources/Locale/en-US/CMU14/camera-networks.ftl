@@ -1,1 +1,1 @@
-cmu-camera-network-bush = USS George W. Bush 摄像头
+cmu-camera-network-bush = USS George W. Bush cameras

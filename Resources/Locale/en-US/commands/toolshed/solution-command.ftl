@@ -1,4 +1,4 @@
 command-description-solution-get =
-    从指定实体上获取指定的溶液。
+    Grabs the given solution off the given entity.
 command-description-solution-adjreagent =
-    调整指定溶液中的指定试剂。
+    Adjusts the given reagent on the given solution.

@@ -1,84 +1,84 @@
-cmu-ship-weapons-title = 舰载武器武装
-cmu-ship-weapons-instructions = 选择 1 到 {$max} 件武器。所有选中的武器共享 {$uses} 次射击任务。每次射击都会烧毁发射它的炮组，直到修复为止。
-cmu-ship-weapons-unarmed = 未武装任何武器。确认后本次操作将永久生效。
-cmu-ship-weapons-arm = 武装所选武器
-cmu-ship-weapons-confirm = 永久锁定此配置？
-cmu-ship-weapons-locked = 此舰船的配置已永久锁定。
-cmu-ship-weapons-no-ship = 终端必须安装在舰船网格或甲板网络上。
-cmu-ship-weapons-access-denied = 需要指挥权限。
-cmu-ship-weapons-invalid-selection = 从可用列表中选择 1 到 {$max} 件不同的武器。
-cmu-ship-weapons-not-armed = 该武器未在此舰船上武装。
-cmu-ship-weapons-depleted = 此舰船已耗尽所有共享射击任务。
-cmu-ship-weapons-cooldown = 舰船支援炮组正在充能。
-cmu-ship-weapons-invalid-target = 无效的轨道目标：超出边界、位于地下或受保护。
-cmu-ship-weapons-launched = {$weapon} 已接受。24 秒后命中。
-cmu-ship-weapons-incoming = 警告！舰载武器来袭！清空目标区域！
-cmu-ship-weapons-directional = 警告！轨道打击目标位于你的{$direction}方！清空区域！
-cmu-ship-weapons-directional-above = 警告！轨道打击正瞄准你的位置！立即移动！
-cmu-ship-weapons-squad-warning = 警告！{$weapon} 来袭！远离危险近距离区域！
-cmu-ship-weapons-select = 轨道武器
-cmu-ship-weapons-armed-hint = 消耗此舰船的一次共享射击任务。
-cmu-ship-weapons-remaining = {$weapon}（剩余 {$uses}/{$max} 次共享任务）
-cmu-ship-weapons-bearing = 徐进弹幕方向
-cmu-ship-weapons-bearing-north = 北
-cmu-ship-weapons-bearing-east = 东
-cmu-ship-weapons-bearing-south = 南
-cmu-ship-weapons-bearing-west = 西
-cmu-ship-weapons-gatling = 加特林弹幕
-cmu-ship-weapons-walking = 徐进弹幕
-cmu-ship-weapons-120mm = 120mm 高爆弹幕
-cmu-ship-weapons-380mm = 380mm 高爆弹幕
-cmu-ship-weapons-gas = 毒气打击
-cmu-ship-weapons-ems = 电磁脉冲打击
-cmu-ship-weapons-smoke = 烟雾打击
-cmu-ship-weapons-airburst = 空爆打击
-cmu-ship-weapons-precision = 精确打击
-cmu-ship-weapons-railcannon = 磁轨炮打击
-cmu-ship-weapons-missing-gun = 必须在此舰船上安装兼容的轨道炮组才能武装该武器。
-cmu-ship-weapons-no-loaded-gun = 此舰船上的所有炮组均已烧毁。再次开火前请先修复一个。
-cmu-ship-weapons-crt-heading = 轨道火控
-cmu-ship-weapons-crt-subheading = 舰载支援炮组 // 任务武装控制台
-cmu-ship-weapons-crt-status-open = 配置开放
-cmu-ship-weapons-crt-status-locked = 配置已锁定
-cmu-ship-weapons-crt-status-offline = 无舰船连接
-cmu-ship-weapons-crt-selected = 已选 {$count}/{$max}
+cmu-ship-weapons-title = Ship Weapons Arming
+cmu-ship-weapons-instructions = Select 1 to {$max} weapons. All selected weapons share {$uses} fire missions. Each shot burns out the battery that fires it until it's repaired.
+cmu-ship-weapons-unarmed = No weapons armed. Confirmation is permanent for this operation.
+cmu-ship-weapons-arm = Arm selected weapons
+cmu-ship-weapons-confirm = Permanently lock this loadout?
+cmu-ship-weapons-locked = This ship's loadout is permanently locked.
+cmu-ship-weapons-no-ship = The terminal must be installed on a ship grid or deck network.
+cmu-ship-weapons-access-denied = Command access is required.
+cmu-ship-weapons-invalid-selection = Select 1 to {$max} different weapons from the available list.
+cmu-ship-weapons-not-armed = That weapon is not armed on this ship.
+cmu-ship-weapons-depleted = This ship has expended all of its shared fire missions.
+cmu-ship-weapons-cooldown = The ship's support batteries are recharging.
+cmu-ship-weapons-invalid-target = Invalid orbital target: out of bounds, underground, or protected.
+cmu-ship-weapons-launched = {$weapon} accepted. Impact in 24 seconds.
+cmu-ship-weapons-incoming = WARNING! Incoming ship weapon strike! Clear the target area!
+cmu-ship-weapons-directional = WARNING! Orbital strike target to your {$direction}! Clear the area!
+cmu-ship-weapons-directional-above = WARNING! Orbital strike targeting your position! Move immediately!
+cmu-ship-weapons-squad-warning = WARNING! {$weapon} incoming! Get clear of danger close!
+cmu-ship-weapons-select = Orbital weapon
+cmu-ship-weapons-armed-hint = Uses one of this ship's shared fire missions.
+cmu-ship-weapons-remaining = {$weapon} ({$uses}/{$max} shared missions remaining)
+cmu-ship-weapons-bearing = Walking barrage direction
+cmu-ship-weapons-bearing-north = North
+cmu-ship-weapons-bearing-east = East
+cmu-ship-weapons-bearing-south = South
+cmu-ship-weapons-bearing-west = West
+cmu-ship-weapons-gatling = Gatling Barrage
+cmu-ship-weapons-walking = Walking Barrage
+cmu-ship-weapons-120mm = 120mm HE Barrage
+cmu-ship-weapons-380mm = 380mm HE Barrage
+cmu-ship-weapons-gas = Gas Strike
+cmu-ship-weapons-ems = EMS Strike
+cmu-ship-weapons-smoke = Smoke Strike
+cmu-ship-weapons-airburst = Airburst Strike
+cmu-ship-weapons-precision = Precision Strike
+cmu-ship-weapons-railcannon = Railcannon Strike
+cmu-ship-weapons-missing-gun = A compatible orbital battery must be installed on this ship to arm that weapon.
+cmu-ship-weapons-no-loaded-gun = Every battery on this ship is burnt out. Repair one before firing again.
+cmu-ship-weapons-crt-heading = ORBITAL FIRE CONTROL
+cmu-ship-weapons-crt-subheading = SHIPBOARD SUPPORT BATTERY // MISSION ARMING CONSOLE
+cmu-ship-weapons-crt-status-open = LOADOUT OPEN
+cmu-ship-weapons-crt-status-locked = LOADOUT LOCKED
+cmu-ship-weapons-crt-status-offline = NO SHIP LINK
+cmu-ship-weapons-crt-selected = SELECTED {$count}/{$max}
 cmu-ship-weapons-crt-armed-count = {$count} {$count ->
-    [one] 项任务
-   *[other] 项任务
-} 已武装
-cmu-ship-weapons-crt-pool = 剩余射击任务：{$uses}/{$max}
-cmu-ship-weapons-crt-pool-pending = 锁定时共享射击任务：{$uses}
-cmu-ship-weapons-crt-tag-ready = > 可武装
-cmu-ship-weapons-crt-tag-selected = > 已选
-cmu-ship-weapons-crt-tag-no-battery = ! 未安装炮组
-cmu-ship-weapons-crt-tag-unavailable = ! 不可用
-cmu-ship-weapons-crt-tag-armed = > 已武装 // {$uses}/{$max} 项任务
-cmu-ship-weapons-crt-tag-standby = - 待命
-cmu-ship-weapons-crt-detail-barrage = {$shots} 发 // {$blast}T 爆炸 // {$spread}T 散布
+    [one] MISSION
+   *[other] MISSIONS
+} ARMED
+cmu-ship-weapons-crt-pool = FIRE MISSIONS REMAINING: {$uses}/{$max}
+cmu-ship-weapons-crt-pool-pending = SHARED FIRE MISSIONS ON LOCK: {$uses}
+cmu-ship-weapons-crt-tag-ready = > READY TO ARM
+cmu-ship-weapons-crt-tag-selected = > SELECTED
+cmu-ship-weapons-crt-tag-no-battery = ! NO BATTERY INSTALLED
+cmu-ship-weapons-crt-tag-unavailable = ! UNAVAILABLE
+cmu-ship-weapons-crt-tag-armed = > ARMED // {$uses}/{$max} MISSIONS
+cmu-ship-weapons-crt-tag-standby = - STANDBY
+cmu-ship-weapons-crt-detail-barrage = {$shots} SHOTS // {$blast}T BLAST // {$spread}T SCATTER
 cmu-ship-weapons-crt-detail-single = {$shots ->
-    [one] 单发
-   *[other] {$shots} 发
-} // {$blast}T 爆炸 // 无散布
-cmu-ship-weapons-crt-detail-walking = {$shots} 发 // {$blast}T 爆炸 // {$distance}T 徐进
-cmu-ship-weapons-crt-detail-cloud = {$radius}T 烟云 // 30 秒
-cmu-ship-weapons-crt-detail-ems = {$radius}T 眩晕场 // 所有目标
-cmu-ship-weapons-crt-detail-rail = 5x5 磁轨命中 // 所有甲板
-cmu-ship-weapons-gun-ready = [color=green]炮组已就绪，可以开火。[/color]
-cmu-ship-weapons-gun-needs-repair = [color=yellow]已烧毁。修复步骤 {$step}/{$steps}：{$hint}。[/color]
-cmu-ship-weapons-repair-complete = 炮组重新发出嗡鸣。可以开火。
-cmu-ship-weapons-repair-hatch-hint = 用撬棍撬开炮闩舱盖
-cmu-ship-weapons-repair-hatch-done = 你撬开了炮闩舱盖。
-cmu-ship-weapons-repair-housing-hint = 拧开线圈外壳
-cmu-ship-weapons-repair-housing-done = 你拧开了线圈外壳。
-cmu-ship-weapons-repair-unbolt-hint = 用扳手卸下烧毁的线圈组件螺栓
-cmu-ship-weapons-repair-unbolt-done = 你卸下了烧毁的线圈组件。
-cmu-ship-weapons-repair-wiring-hint = 割除熔化的线路
-cmu-ship-weapons-repair-wiring-done = 你割除了熔化的线路。
-cmu-ship-weapons-repair-weld-hint = 焊接替换导轨的接缝
-cmu-ship-weapons-repair-weld-done = 你焊接了替换导轨的接缝。
-cmu-ship-weapons-repair-bolt-hint = 用扳手将线圈组件重新拧紧
-cmu-ship-weapons-repair-bolt-done = 你将线圈组件重新拧紧。
-cmu-ship-weapons-repair-calibrate-hint = 用多功能工具重新校准瞄准继电器
-cmu-ship-weapons-repair-calibrate-done = 你重新校准了瞄准继电器。
-cmu-ship-weapons-repair-secure-hint = 拧紧外壳
-cmu-ship-weapons-repair-secure-done = 你拧紧了外壳。
+    [one] SINGLE SHOT
+   *[other] {$shots} SHOTS
+} // {$blast}T BLAST // NO SCATTER
+cmu-ship-weapons-crt-detail-walking = {$shots} SHOTS // {$blast}T BLAST // {$distance}T WALK
+cmu-ship-weapons-crt-detail-cloud = {$radius}T CLOUD // 30 SEC
+cmu-ship-weapons-crt-detail-ems = {$radius}T STUN FIELD // ALL TARGETS
+cmu-ship-weapons-crt-detail-rail = 5x5 RAIL IMPACT // ALL DECKS
+cmu-ship-weapons-gun-ready = [color=green]The battery is ready to fire.[/color]
+cmu-ship-weapons-gun-needs-repair = [color=yellow]Burnt out. Repair step {$step}/{$steps}: {$hint}.[/color]
+cmu-ship-weapons-repair-complete = The battery hums back to life. Ready to fire.
+cmu-ship-weapons-repair-hatch-hint = pry open the breech hatch with a crowbar
+cmu-ship-weapons-repair-hatch-done = You pry the breech hatch open.
+cmu-ship-weapons-repair-housing-hint = unscrew the coil housing
+cmu-ship-weapons-repair-housing-done = You unscrew the coil housing.
+cmu-ship-weapons-repair-unbolt-hint = unbolt the burnt-out coil assembly with a wrench
+cmu-ship-weapons-repair-unbolt-done = You unbolt the burnt-out coil assembly.
+cmu-ship-weapons-repair-wiring-hint = cut away the fused wiring
+cmu-ship-weapons-repair-wiring-done = You cut away the fused wiring.
+cmu-ship-weapons-repair-weld-hint = weld the replacement rail seams
+cmu-ship-weapons-repair-weld-done = You weld the replacement rail seams.
+cmu-ship-weapons-repair-bolt-hint = bolt the coil assembly back in with a wrench
+cmu-ship-weapons-repair-bolt-done = You bolt the coil assembly back in.
+cmu-ship-weapons-repair-calibrate-hint = recalibrate the targeting relay with a multitool
+cmu-ship-weapons-repair-calibrate-done = You recalibrate the targeting relay.
+cmu-ship-weapons-repair-secure-hint = screw the housing shut
+cmu-ship-weapons-repair-secure-done = You screw the housing shut.

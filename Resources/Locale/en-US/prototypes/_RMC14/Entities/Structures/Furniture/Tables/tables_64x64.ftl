@@ -1,1 +1,0 @@
-ent-RMCTablePoolTable = { "pool table" }

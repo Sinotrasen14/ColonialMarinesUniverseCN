@@ -1,18 +1,18 @@
-cmu-sas-description = 你是 TWE 一级特种部队特别空勤团的一员。TWE 大使已召见你，前去报到并保护大使。
+cmu-sas-description = You are part of Special Air Service - Tier One special forces of the TWE. You have been called by TWE Ambassador, report in and protect the Ambassador.
 
-cmu-sas-greeting = 你是特别空勤团的一名成员。
-             殖民地上的 TWE 大使已召见你。
-             尽快报到，与大使取得联系并保护他们。
+cmu-sas-greeting = You are a member of Special Air Service regiment.
+             You have been called by TWE Ambassador on the colony.
+             Report in ASAP, make contact with the Ambassador and protect them.
 
-             “我们将深入敌后，全力以赴。
+             'We going deep, and we going hard.
 
-             你肯定不是在开玩笑吧。
+             Surely you can't be serious.
 
-             我是认真的，别叫我雪莉。”
+             I am serious, and don't call me Shirley.'
 
-cmu-sas-rules = 你向最近的最高权威报到，无论是 TWE 大使还是你的 SAS 指挥官。不惜一切代价保护大使。
+cmu-sas-rules = You report to the nearest highest authority, either TWE Ambassador or your SAS Commander. Protect the Ambassador at all cost.
 
-cmu-sas-assault-description = 你是特别空勤团突击小队的一员，应地面部队请求部署，以支援此次行动。
-cmu-sas-assault-greeting = 你的 SAS 突击小队已被召来支援此次行动。联系请求支援的部队，与其指挥部协调，并服从你的 SAS 指挥官的命令。
-cmu-sas-assault-rules = 你与 TWE 及其盟友结盟。在你的 SAS 指挥官领导下，支援请求支援部队的行动。
-cmu-sas-assault-supervisors = 请求支援部队的指挥官
+cmu-sas-assault-description = You are part of a Special Air Service assault squad, deployed to support the operation at the request of the forces on the ground.
+cmu-sas-assault-greeting = Your SAS assault squad has been called in to support the operation. Contact the requesting force, coordinate with its command, and follow your SAS Commander's orders.
+cmu-sas-assault-rules = You are allied to the TWE and its allies. Support the requesting force's operation under your SAS Commander's leadership.
+cmu-sas-assault-supervisors = the requesting force's Commanding Officer

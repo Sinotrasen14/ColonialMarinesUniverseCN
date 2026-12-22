@@ -1,1 +1,1 @@
-action-name-crit-last-words = 留下遗言
+﻿action-name-crit-last-words = Say Last Words

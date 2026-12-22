@@ -1,0 +1,11 @@
+materials-unit-sheet = 片
+materials-unit-bar = 条
+materials-unit-plank = 块
+materials-unit-roll = 卷
+materials-unit-piece = 块
+materials-unit-bunch = 束
+materials-unit-slab = 板
+materials-unit-web = 张
+materials-unit-chunk = 块
+materials-unit-boll = 团
+materials-unit-bill = 张

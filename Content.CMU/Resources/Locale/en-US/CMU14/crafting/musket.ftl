@@ -1,1 +1,1 @@
-cmu-craft-musket-cartridge = 卷制火枪弹药筒
+cmu-craft-musket-cartridge = Roll a musket cartridge

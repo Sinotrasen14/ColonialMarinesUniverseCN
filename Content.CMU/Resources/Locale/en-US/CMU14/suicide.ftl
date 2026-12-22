@@ -1,2 +1,2 @@
-cmu-suicide-survive-self = 你扣动扳机，但这一枪没有要了你的命。
-cmu-suicide-survive-others = {$user}扣动扳机……然后活了下来。
+cmu-suicide-survive-self = You pull the trigger, but the shot doesn't kill you.
+cmu-suicide-survive-others = {$user} pulls the trigger... and survives.

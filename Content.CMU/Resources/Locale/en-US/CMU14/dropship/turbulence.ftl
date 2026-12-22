@@ -1,18 +1,18 @@
-cmu-dropship-turbulence-start-1 = 运输机猛地撞上一堵湍流之墙，机身发出呻吟！
-cmu-dropship-turbulence-start-2 = 运输机冲进一片无风区，甲板从你脚下骤然下坠！
-cmu-dropship-turbulence-start-3 = 引擎尖啸，整架运输机剧烈摇晃，仿佛要散架一般！
-cmu-dropship-turbulence-start-4 = 侧风猛击运输机，货舱里每一条绑带和每一颗螺栓都在震颤作响！
-cmu-dropship-turbulence-start-5 = 运输机颠簸着穿过风暴锋面，警示灯闪烁不定！
-cmu-dropship-turbulence-start-6 = 大气切变撕扯着机体，运输机猛地向一侧剧烈倾斜！
-cmu-dropship-turbulence-start-7 = 运输机俯仰翻滚，松动的装备在甲板上哐当作响！
+cmu-dropship-turbulence-start-1 = The hull groans as the dropship slams into a wall of turbulence!
+cmu-dropship-turbulence-start-2 = The deck drops out from under you as the dropship hits a pocket of dead air!
+cmu-dropship-turbulence-start-3 = The engines scream and the whole bird shakes like it's coming apart!
+cmu-dropship-turbulence-start-4 = Crosswinds hammer the dropship, rattling every strap and bolt in the hold!
+cmu-dropship-turbulence-start-5 = Warning lights flicker as the dropship bucks through a storm front!
+cmu-dropship-turbulence-start-6 = Atmospheric shear tears at the airframe and the dropship lurches hard to one side!
+cmu-dropship-turbulence-start-7 = The dropship pitches and rolls, loose gear clattering across the deck!
 
-cmu-dropship-turbulence-knocked-down-1 = 甲板猛然起伏，把你掀翻在地！
-cmu-dropship-turbulence-knocked-down-2 = 你脚下一滑，重重摔在甲板上！
-cmu-dropship-turbulence-knocked-down-3 = 运输机猛地一晃，你整个人摔了出去！
-cmu-dropship-turbulence-knocked-down-4 = 你伸手去抓扶手却没抓住，重重摔在地板上！
-cmu-dropship-turbulence-knocked-down-5 = 一次突如其来的下坠把你甩倒在甲板上！
+cmu-dropship-turbulence-knocked-down-1 = The deck heaves and throws you off your feet!
+cmu-dropship-turbulence-knocked-down-2 = You lose your footing and slam into the deck!
+cmu-dropship-turbulence-knocked-down-3 = The dropship lurches and you go sprawling!
+cmu-dropship-turbulence-knocked-down-4 = You grab for a handhold and miss, hitting the floor hard!
+cmu-dropship-turbulence-knocked-down-5 = A sudden drop pitches you onto the deck!
 
-cmu-dropship-launch-drop-1 = 运输机从舰船舱室中自由落体般坠出，你的胃猛地一沉！
-cmu-dropship-launch-drop-2 = 对接夹具砰然松开，运输机像石头一样从舱室中坠落！
-cmu-dropship-launch-drop-3 = 舱门缓缓敞开，运输机坠入黑暗之中，你的胃仿佛还留在身后！
-cmu-dropship-launch-drop-4 = 运输机急速下坠脱离舰船，失重感瞬间攫住了你！
+cmu-dropship-launch-drop-1 = Your stomach lurches as the dropship freefalls out of the ship's bay!
+cmu-dropship-launch-drop-2 = The docking clamps release with a bang and the dropship drops like a stone out of the bay!
+cmu-dropship-launch-drop-3 = The bay doors yawn open and the dropship falls away into the dark, your stomach left somewhere behind you!
+cmu-dropship-launch-drop-4 = Weightlessness grabs you as the dropship plummets clear of the ship!

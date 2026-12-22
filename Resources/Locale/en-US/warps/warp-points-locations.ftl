@@ -1,15 +1,15 @@
 # Markers
-location-beacon = 信标
+location-beacon = beacon
 
 # Mobs
-location-nar-sie = 纳尔斯
-location-ratvar = 拉特瓦
-location-mothership-core = 母舰核心
+location-nar-sie = Nar'Sie
+location-ratvar = Ratvar
+location-mothership-core = Mothership Core
 
 # Objects
-location-tesla-ball = 特斯拉球
-location-singularity = 奇点
-location-powersink = 电力汲取器
-location-immovable-rod = 不可移动之杆
-location-nuke-disk = 核弹磁盘
-location-nuclear-bomb = 核弹
+location-tesla-ball = tesla ball
+location-singularity = singularity
+location-powersink = powersink
+location-immovable-rod = immovable rod
+location-nuke-disk = nuke disk
+location-nuclear-bomb = nuclear bomb

@@ -1,0 +1,9 @@
+cmu-platoon-uscm-name = 美国殖民地海军陆战队
+cmu-platoon-lacn-name = 拉丁美洲殖民地海军
+cmu-platoon-upp-name = UPP 海军步兵
+cmu-platoon-cmbciu-name = CMB 危机干预部队
+cmu-platoon-hazops-name = USCM 危险作业部队
+cmu-platoon-vaipo-name = VAI 主要作战部队
+cmu-platoon-rmc-name = TWE 皇家海军陆战队突击队
+cmu-platoon-bear-name = PMC“BEAR”
+cmu-platoon-prodigysf-name = Prodigy 安全部队

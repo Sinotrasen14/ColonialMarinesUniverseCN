@@ -1,1 +1,1 @@
-marking-LongEarsStandard = 标准长耳
+﻿marking-LongEarsStandard = Long Ears Standard

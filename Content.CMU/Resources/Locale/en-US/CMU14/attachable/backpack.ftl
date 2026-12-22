@@ -1,1 +1,1 @@
-cmu-aslot-backpack = 背包
+cmu-aslot-backpack = Backpack

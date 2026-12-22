@@ -1,54 +1,58 @@
-
-
-
-
+ent-CMUBasketballHoopLeft = left basketball hoop
+    .desc = Scores for the left team when a ball goes through it. Link it to a scoreboard with a multitool.
+ent-CMUBasketballHoopRight = right basketball hoop
+    .desc = Scores for the right team when a ball goes through it. Link it to a scoreboard with a multitool.
+ent-CMUBasketballScoreboard = basketball scoreboard
+    .desc = Displays the score of the hoops linked to it. Right-click it to name the teams or pick the winning score.
+ent-CMUBasketballReset = basketball scoreboard reset
+    .desc = Resets the scoreboards linked to it and starts a new game.
 
 # Default team names. Used as {$team} below, so keep them usable as the subject of a sentence.
-cmu-basketball-side-left = 左队
-cmu-basketball-side-right = 右队
+cmu-basketball-side-left = Left
+cmu-basketball-side-right = Right
 
-cmu-basketball-shot = {$team}得分，{$points} { $points ->
-    [one] 分
-   *[other] 分
-}！
-cmu-basketball-dunk = {$team}扣篮得分，获得{$points}分！
-cmu-basketball-win = {$team}获胜，{$score}比{$otherScore}！
-cmu-basketball-miss = 球从篮筐上弹开了！
+cmu-basketball-shot = {$team} scores {$points} { $points ->
+    [one] point
+   *[other] points
+}!
+cmu-basketball-dunk = {$team} slams in a {$points}-point dunk!
+cmu-basketball-win = {$team} wins, {$score} to {$otherScore}!
+cmu-basketball-miss = The shot bounces off the rim!
 
-cmu-basketball-reset = 篮球比分已重置。
-cmu-basketball-reset-cooldown = 重置按钮正在充能。
-cmu-basketball-reset-unlinked = 重置按钮未连接到记分牌。
+cmu-basketball-reset = The basketball score has been reset.
+cmu-basketball-reset-cooldown = The reset button is recharging.
+cmu-basketball-reset-unlinked = The reset button isn't linked to a scoreboard.
 
 # {$side} is "left" or "right".
-cmu-basketball-verb-name = 设置{ $side ->
-    [left] 左队
-   *[right] 右队
-}队名
-cmu-basketball-verb-target = 设置获胜分数
-cmu-basketball-locked = 比赛正在进行中。按重置以更改队伍或获胜分数。
+cmu-basketball-verb-name = Set { $side ->
+    [left] left
+   *[right] right
+} team name
+cmu-basketball-verb-target = Set winning score
+cmu-basketball-locked = A game is in progress. Press reset to change the teams or the winning score.
 
-cmu-basketball-name-title = 队名
-cmu-basketball-name-prompt = 输入{ $side ->
-    [left] 左队
-   *[right] 右队
-}的名称。留空以重置。
-cmu-basketball-name-set = { $side ->
-    [left] 左队
-   *[right] 右队
-}现在名为{$name}。
+cmu-basketball-name-title = Team name
+cmu-basketball-name-prompt = Enter a name for the { $side ->
+    [left] left
+   *[right] right
+} team. Leave it blank to reset it.
+cmu-basketball-name-set = The { $side ->
+    [left] left
+   *[right] right
+} team is now called {$name}.
 
-cmu-basketball-target-title = 获胜分数
-cmu-basketball-target-score = 先得{$score}分者胜
-cmu-basketball-target-none = 无限制
-cmu-basketball-target-set = 获胜分数已设置：{$target}。
+cmu-basketball-target-title = Winning score
+cmu-basketball-target-score = First to {$score}
+cmu-basketball-target-none = No limit
+cmu-basketball-target-set = Winning score set: {$target}.
 
 cmu-basketball-scoreboard-examine = [color=yellow]{$left}[/color] {$leftScore} - {$rightScore} [color=yellow]{$right}[/color]
-cmu-basketball-scoreboard-examine-target = 获胜分数：{$target}。
-cmu-basketball-scoreboard-examine-winner = [color=green]{$team}获胜！[/color]按重置以再次比赛。
+cmu-basketball-scoreboard-examine-target = Winning score: {$target}.
+cmu-basketball-scoreboard-examine-winner = [color=green]{$team} won![/color] Press reset to play again.
 
-cmu-signal-port-name-basketball-score = 得分
-cmu-signal-port-description-basketball-score-source = 将此篮球筐的进球发送到记分牌。
-cmu-signal-port-description-basketball-score-sink = 将连接的篮球筐的进球加到其所在队伍的得分中。
-cmu-signal-port-name-basketball-reset = 重置
-cmu-signal-port-description-basketball-reset-source = 按下时重置连接的记分牌。
-cmu-signal-port-description-basketball-reset-sink = 将双方的得分重置为零。
+cmu-signal-port-name-basketball-score = Score
+cmu-signal-port-description-basketball-score-source = Sends this hoop's baskets to the scoreboard.
+cmu-signal-port-description-basketball-score-sink = Adds the linked hoop's baskets to its side of the score.
+cmu-signal-port-name-basketball-reset = Reset
+cmu-signal-port-description-basketball-reset-source = Resets the linked scoreboards when pressed.
+cmu-signal-port-description-basketball-reset-sink = Sets both sides of the score back to zero.

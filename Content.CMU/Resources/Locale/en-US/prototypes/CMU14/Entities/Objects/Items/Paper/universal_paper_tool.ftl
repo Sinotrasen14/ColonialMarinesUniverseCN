@@ -1,2 +1,0 @@
-ent-CMUUniversalPaperTool = { "universal paper tool" }
-    .desc = { "A compact document fabrication device manufactured by Weyland-Yutani's Communications & Research and Development Division. Designed for rapid field administration, it accepts standardized paper stock and prints pre-authorized corporate, military, and governmental stationery from its internal template library. Do not ask where the ink comes from." }

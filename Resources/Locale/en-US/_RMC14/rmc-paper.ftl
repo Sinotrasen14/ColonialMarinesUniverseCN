@@ -1,1 +1,1 @@
-rmc-paper = 纸张
+rmc-paper = paper

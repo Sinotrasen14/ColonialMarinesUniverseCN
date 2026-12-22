@@ -1,1 +1,1 @@
-throwing-user-threw-others = {$user}扔出了{$thrown}
+﻿throwing-user-threw-others = {$user} throws {$thrown}

@@ -1,5 +1,0 @@
-ent-AU14SpikeBoots = { "M-19 \"Treadnailer\" assault boots" }
-    .desc = { "Heavy-duty assault boots fitted with hardened tungsten-carbide spike plates press-welded into the sole. Originally prototyped for contested terrain operations and close-quarters breaching engagements. The spike array is rated to pierce standard soft armor at zero standoff distance and engage organic obstructions underfoot with extreme prejudice. Impedes normal movement speed by approximately 20% under full operational load. Handle with care around friendly downed personnel." }
-
-ent-CMUSpikeBootsFilled = { "M-19 \"Treadnailer\" assault boots" }
-    .desc = { "Heavy-duty assault boots fitted with hardened tungsten-carbide spike plates press-welded into the sole. Originally prototyped for contested terrain operations and close-quarters breaching engagements. The spike array is rated to pierce standard soft armor at zero standoff distance and engage organic obstructions underfoot with extreme prejudice. Impedes normal movement speed by approximately 20% under full operational load. Handle with care around friendly downed personnel." }

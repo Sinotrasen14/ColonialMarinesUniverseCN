@@ -1,2 +1,0 @@
-ent-ClothingHeadHelmetJusticeEmpty =
-    .suffix = { "Empty" }

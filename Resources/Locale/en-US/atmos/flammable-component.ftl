@@ -1,1 +1,1 @@
-flammable-component-resist-message = 你停下、倒地并翻滚！
+flammable-component-resist-message = You stop, drop, and roll!

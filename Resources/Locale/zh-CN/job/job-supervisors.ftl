@@ -1,0 +1,16 @@
+job-supervisors-centcom = 中央指挥部
+job-supervisors-captain = 舰长
+job-supervisors-hop = 人事主管
+job-supervisors-hos = 安保主管
+job-supervisors-ce = 总工程师
+job-supervisors-cmo = 首席医疗官
+job-supervisors-rd = 科研主管
+job-supervisors-qm = 军需官
+job-supervisors-service = 厨师、植物学家、酒保和人事主管
+job-supervisors-engineering = 空间站工程师、大气技师和总工程师
+job-supervisors-medicine = 医生、急救员、化学师和首席医疗官
+job-supervisors-security = 安保人员、看守长和安保主管
+job-supervisors-science = 科学家和科研主管
+job-supervisors-hire = 雇用你的人
+job-supervisors-everyone = 绝对所有人
+job-supervisors-nobody = 没有人
