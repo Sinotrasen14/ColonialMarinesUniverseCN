@@ -13,7 +13,7 @@ public sealed partial class AdminLogsEui
     // Prefer the closest event at the cursor. Fill in uncovered terrain from nearby snapshots
     // without duplicating moving people or inventing tiles outside the recorded area.
     private static async Task<(CMUIncidentScene? Scene, short? At, bool Reference)> LoadScenery(
-        CMUIncidentSceneSystem recorder, AdminLogManager manager,
+        CMUIncidentSceneSystem.ReplayWorld world, AdminLogManager manager,
         int round, SharedAdminLog anchor, CMULogPoint origin, AdminLogManager.ReplaySlice page, CancellationToken token, bool dynamicItems,
         DateTime displayed)
     {
@@ -44,7 +44,7 @@ public sealed partial class AdminLogsEui
             parts.Add(new(initial, background, null));
 
         var count = parts.Count;
-        recorder.AddTerrain(round, origin, displayed, parts, page.At);
+        world.AddTerrain(origin, displayed, parts, page.At);
         return parts.Count == 0 ? (null, null, false) : (ComposeScene(origin, parts, dynamicItems), parts[0].Millis, parts.Count > count);
     }
 

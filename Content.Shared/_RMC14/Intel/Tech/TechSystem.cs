@@ -41,6 +41,7 @@ public sealed partial class TechSystem : EntitySystem
 
     public override void Initialize()
     {
+        InitializeCellSupport(); // CMU14
         SubscribeLocalEvent<TechAnnounceEvent>(OnTechAnnounce);
         SubscribeLocalEvent<TechUnlockTierEvent>(OnTechUnlockTier);
         SubscribeLocalEvent<TechRequisitionsBudgetEvent>(OnTechRequisitionsBudget);

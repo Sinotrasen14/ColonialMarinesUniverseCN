@@ -32,6 +32,8 @@
     - GOVFOR
   - type: Marine
     Faction: govfor
+  - type: CMURecoveryCaller
+    faction: CCA
   - type: Ambassador
 
   name: au14-job-name-civilianambassadorcca
@@ -138,6 +140,8 @@
     - GOVFOR
   - type: Marine
     Faction: govfor
+  - type: CMURecoveryCaller
+    faction: ICSC
   - type: Ambassador
 
   name: au14-job-name-civilianambassadoricsc
@@ -245,6 +249,8 @@
     - CMUTWE
   - type: Marine
     Faction: ""
+  - type: CMURecoveryCaller
+    faction: TWE
   - type: Ambassador
 
   name: au14-job-name-civilianambassadortwe
@@ -351,6 +357,8 @@
   # - CMUVAI
   - type: Marine
   # Faction: ""
+  - type: CMURecoveryCaller
+    faction: UA
   - type: Ambassador
 
   name: au14-job-name-civilianambassadorua
@@ -457,6 +465,8 @@
     - AUUpp
   - type: Marine
     Faction: ""
+  - type: CMURecoveryCaller
+    faction: UPP
   - type: Ambassador
 
   name: au14-job-name-civilianambassadorupp

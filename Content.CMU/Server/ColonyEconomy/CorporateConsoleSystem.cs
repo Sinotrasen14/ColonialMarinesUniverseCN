@@ -134,6 +134,8 @@ public sealed partial class CorporateConsoleSystem : EntitySystem
 
     private void OnCallThirdParty(EntityUid uid, CorporateConsoleComponent comp, CorporateConsoleCallThirdPartyBuiMsg msg)
     {
+        if (_thirdParty.ReinforcementsBlocked(msg.Actor))
+            return;
         if (!comp.CallableParties.TryGetValue(msg.ThirdPartyId, out var cost))
             return;
         if (comp.CalledParties.Contains(msg.ThirdPartyId))
