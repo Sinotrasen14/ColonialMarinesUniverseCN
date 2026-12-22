@@ -45,11 +45,7 @@ public sealed partial class NuclearWarSystem
 
         _crashDropship.RefreshCrashUi(rule.CrashShip.Value);
         if (!crash.Landed)
-        {
             PrepareCrashHive(rule);
-            CheckCrashPopulation(rule, checkVictory: false);
-            UpdateBuildings();
-        }
         return crash.Landed;
     }
 

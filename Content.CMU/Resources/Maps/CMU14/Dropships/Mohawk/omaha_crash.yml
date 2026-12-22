@@ -4,15 +4,15 @@ meta:
   engineVersion: 299.1.1
   forkId: ""
   forkVersion: ""
-  time: 12/21/2026 12:12:34
-  entityCount: 364
+  time: 12/22/2026 07:41:51
+  entityCount: 404
 maps:
 - 333
 grids:
 - 1
 orphans: []
 nullspace:
-- 345
+- 385
 tilemap:
   0: Space
   1: CMShuttleTileInvisible
@@ -44,10 +44,12 @@ entities:
       fixedRotation: False
       bodyType: Dynamic
       bodyStatus: InAir
+    - type: BecomesStation
+      id: CMUOmahaCrash
     - type: Broadphase
     - type: ChunkContainer
       chunkEntities:
-      - 345
+      - 385
     - type: Dropship
       unidentifledlifesignsSound: !type:SoundPathSpecifier
         path: /Audio/_RMC14/Announcements/ARES/unidentified_lifesigns.ogg
@@ -101,7 +103,6 @@ entities:
         path: /Audio/Effects/alert.ogg
     - type: GravityShake
       shakeTimes: 10
-      nextShake: 0
     - type: GridAtmosphere
       version: 2
       data:
@@ -117,6 +118,11 @@ entities:
             Oxygen: 21.824879
             Nitrogen: 82.10312
         - temperature: 293.1493
+          volume: 2500
+          moles:
+            Oxygen: 21.824879
+            Nitrogen: 82.10312
+        - temperature: 293.14807
           volume: 2500
           moles:
             Oxygen: 21.824879
@@ -152,8 +158,10 @@ entities:
           0,-2:
             0: 65535
           0,-1:
-            0: 61439
-            2: 4096
+            0: 60111
+            1: 48
+            2: 1280
+            3: 4096
           0,0:
             0: 65535
           0,1:
@@ -207,8 +215,6 @@ entities:
     - type: OccluderTree
     - type: OmahaAutoShuttle
     - type: RadiationGridResistance
-    - type: BecomesStation
-      id: CMUOmahaCrash
     - type: ShipFaction
       faction: govfor
     - type: Shuttle
@@ -227,6 +233,24 @@ entities:
     - type: Map
       mapPaused: True
     - type: OccluderTree
+- proto: AU14BeltUtilityFilled
+  entities:
+  - uid: 370
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 372
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
 - proto: AU14DropshipRadioSet
   entities:
   - uid: 900
@@ -234,9 +258,49 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,-4.5
+- proto: AU14InteriorWeaponAttachmentPoint
+  entities:
+  - uid: 289
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 4.5,1.5
+  - uid: 290
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -3.5,1.5
+  - uid: 291
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,-1.5
+  - uid: 348
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,0.5
+- proto: AU14TabletGovfor
+  entities:
+  - uid: 76
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.74720716,4.4161434
+    - type: TacticalMapComputer
+      map: invalid
+  - uid: 352
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.044082165,4.627081
+    - type: TacticalMapComputer
+      map: invalid
 - proto: ChunkEntity
   entities:
-  - uid: 345
+  - uid: 385
     components:
     - type: ChunkEntity
       root: 1
@@ -276,31 +340,91 @@ entities:
             angle: 1.5707963267948966 rad
           decals:
             5: -2,-2
+- proto: CMSheetMetal50
+  entities:
+  - uid: 357
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 371
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
 - proto: CMUBosenmoriExactfdc6964175ad138c
   entities:
   - uid: 56
     components:
     - type: Transform
       parent: 1
-      pos: 0.57372785,3.668766
+      pos: 0.8348739,3.9532995
+    - type: CMULastHolder
   - uid: 263
     components:
     - type: Transform
       parent: 1
-      pos: 0.8781557,4.263858
+      pos: 0.87550974,3.2982397
     - type: CMULastHolder
-- proto: CMUGunshipUtilityAttachmentPoint
+- proto: CMUCrateBoxM16Colony
   entities:
-  - uid: 290
+  - uid: 215
+    components:
+    - type: MetaData
+      name: 备用设备箱
+    - type: Transform
+      parent: 1
+      pos: 2.5,-1.5
+    - type: ContainerContainer
+      containers:
+        entity_storage: !type:Container
+          ents:
+          - 355
+          - 372
+          - 370
+          - 369
+          - 368
+          - 367
+          - 366
+          - 365
+          - 364
+          - 363
+          - 362
+          - 361
+          - 360
+          - 359
+          - 358
+          - 357
+          - 356
+          - 371
+          showEnts: False
+          occludes: True
+        paper_label: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
+- proto: CMUDrinkBeerGanucci
+  entities:
+  - uid: 377
     components:
     - type: Transform
       parent: 1
-      pos: 4.5,0.5
-  - uid: 336
+      pos: -2.5345836,3.5060358
+    - type: CMULastHolder
+- proto: CMUDrinkBeerMono
+  entities:
+  - uid: 376
     components:
     - type: Transform
       parent: 1
-      pos: -3.5,0.5
+      pos: -2.792396,3.5685358
+    - type: CMULastHolder
 - proto: CMULifeSupportVent
   entities:
   - uid: 910
@@ -310,88 +434,6 @@ entities:
       pos: -3.5,-4.5
     - type: Fixtures
       fixtures: {}
-- proto: CMUMagazineRifleM16Colony
-  entities:
-  - uid: 81
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 82
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 83
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 84
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 85
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 86
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 87
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 88
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 258
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-  - uid: 261
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
 - proto: CMUMohawkOmahaBody309f5b2892b6
   entities:
   - uid: 27
@@ -1513,44 +1555,35 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 2.5,10.5
-- proto: CMUMohawkOmahaOmaha00ceda5e26
+- proto: CMUMohawkOmahaOmaha35179224a8
   entities:
-  - uid: 134
+  - uid: 261
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
-      pos: -0.5,1.5
-  - uid: 193
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
       pos: 1.5,1.5
-- proto: CMUMohawkOmahaOmaha25bd513ae7
-  entities:
-  - uid: 252
+  - uid: 264
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
+      pos: -0.5,1.5
+  - uid: 284
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,6.5
+  - uid: 345
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
       pos: 3.5,0.5
-- proto: CMUMohawkOmahaOmaha3098f2de4a
-  entities:
-  - uid: 76
+  - uid: 346
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -2.5,0.5
-- proto: CMUMohawkOmahaOmaha35179224a8
-  entities:
-  - uid: 155
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 0.5,6.5
 - proto: CMUMohawkOmahaOmaha48279cda78
   entities:
   - uid: 123
@@ -1601,6 +1634,94 @@ entities:
       pos: 3.5,3.5
     - type: TacticalMapComputer
       map: invalid
+      blips:
+        34952:
+          status: Alive
+          occupantCount: 0
+          indices: -30,88
+          image:
+            sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+            state: nuke_off
+          hiveLeader: False
+          fireteamNumber: 0
+          color: '#FFFFFFFF'
+          cMUFobLabel: null
+          background: null
+        34953:
+          status: Alive
+          occupantCount: 0
+          indices: 0,5
+          image:
+            sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+            state: red_disk_off
+          hiveLeader: False
+          fireteamNumber: 0
+          color: '#FF6868FF'
+          cMUFobLabel: null
+          background: null
+        34954:
+          status: Alive
+          occupantCount: 0
+          indices: -57,77
+          image:
+            sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+            state: green_disk_off
+          hiveLeader: False
+          fireteamNumber: 0
+          color: '#64FF97FF'
+          cMUFobLabel: null
+          background: null
+        34955:
+          status: Alive
+          occupantCount: 0
+          indices: 45,-29
+          image:
+            sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+            state: blue_disk_off
+          hiveLeader: False
+          fireteamNumber: 0
+          color: '#64ACFFFF'
+          cMUFobLabel: null
+          background: null
+        33995:
+          status: Alive
+          occupantCount: 0
+          indices: -76,-20
+          image:
+            sprite: /Textures/_RMC14/Interface/map_blips.rsi
+            state: supply
+          hiveLeader: False
+          fireteamNumber: 0
+          color: '#FFFFFFFF'
+          cMUFobLabel: null
+          background: null
+        33996:
+          status: Alive
+          occupantCount: 0
+          indices: 50,-29
+          image:
+            sprite: /Textures/_RMC14/Interface/map_blips.rsi
+            state: supply
+          hiveLeader: False
+          fireteamNumber: 0
+          color: '#FFFFFFFF'
+          cMUFobLabel: null
+          background: null
+    - type: TacticalMapLabels
+      xenoLabels: {}
+      weYuLabels: {}
+      opforLabels: {}
+      marineLabels: {}
+      govforLabels: {}
+      clfLabels: {}
+    - type: TacticalMapLines
+      xenoLines: []
+      weYuLines: []
+      sharedLines: []
+      opforLines: []
+      marineLines: []
+      govforLines: []
+      clfLines: []
 - proto: CMUMohawkOmahaOmahaa6e99a8ffd
   entities:
   - uid: 186
@@ -1749,14 +1870,6 @@ entities:
       pos: 2.5,-8.5
 - proto: CMUMohawkOmahaOmahaPilot0ca6fca404
   entities:
-  - uid: 102
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,2.5
-    missingComponents:
-    - Damageable
-    - Injurable
   - uid: 220
     components:
     - type: Transform
@@ -1767,14 +1880,6 @@ entities:
     - Injurable
 - proto: CMUMohawkOmahaOmahaPilot38b358d7ef
   entities:
-  - uid: 103
-    components:
-    - type: Transform
-      parent: 1
-      pos: -1.5,2.5
-    missingComponents:
-    - Damageable
-    - Injurable
   - uid: 219
     components:
     - type: Transform
@@ -1811,14 +1916,6 @@ entities:
     missingComponents:
     - Damageable
     - Injurable
-  - uid: 216
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,5.5
-    missingComponents:
-    - Damageable
-    - Injurable
 - proto: CMUMohawkOmahaOmahaPilotba141ec2be
   entities:
   - uid: 99
@@ -1826,14 +1923,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.5,5.5
-    missingComponents:
-    - Damageable
-    - Injurable
-  - uid: 215
-    components:
-    - type: Transform
-      parent: 1
-      pos: 2.5,5.5
     missingComponents:
     - Damageable
     - Injurable
@@ -2448,79 +2537,174 @@ entities:
     - type: Transform
       parent: 1
       pos: 1.5,-5.5
+- proto: CMUPaperBrown
+  entities:
+  - uid: 373
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.8610759,3.246015
+    - type: CMULastHolder
+    - type: Paper
+      content: "[color=SlateBlue][italic] 3 3 [/italic]    \r\n                                     [italic]{官方副本}[/italic] [/color] \r\n          \r\n                                         [italic]威斯顿公司版权所有。[/italic]\r\n\r\n[color=Gray]----------------------------------------------------------------------------------------[/color]\r\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\r\n\n                                                \n                                        \r\n        [head=1]军用烹饪手册[/head]\n       [head=1]太空航行膳食。[/head]\r\n\r\n                         [bullet]  [head=2] [bold]2093[/bold][/head]   [bullet] \r\n\r\n\r\n                                              [bold]第33号[/bold]\r\n[color=Gray]----------------------------------------------------------------------------------------[/color]\r\n▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\r\n\r\n[bold]配餐 [bullet]100人份。[/bold]\r\n[color=Gray]----------------------------------------------------------------------------------[/color]\r\n\r\n制备与烹饪方法。\r\n\r\n[color=Gray]----------------------------------------------------------------------------------[/color]\r\n   稀粥（GRUEL）。[bullet] 清洗蔬菜，任何营养价值丰富的蔬菜均可；如使用可可，须使用整个豆荚。\r\n肉类和蛋类必须按标准方法完全煮熟（详见第3号配餐）。\r\n准备一个标准的1000单位储水罐，确保其清洁并彻底冲洗干净。\r\n将蔬菜和肉类磨碎，把得到的浆料倒入罐中，加至500单位处。\r\n加入150单位面粉、50单位糖、20单位盐，然后向罐中加水至满。\r\n水可用牛奶或任何其他合适的补水液体替代或增强营养。\r\n\r\n重复上述步骤，共装满5个罐，每个罐可为20人各提供1份50单位的配餐。\r\n\r\n趁热食用为佳。\r\n\r\n\r\n\r\n[color=SlateBlue][italic](G12600) 与山田公司（Yamada Corporation）合作印刷及编辑。 [/italic]   [/color]"
+- proto: CMUPaperGreenSlip
+  entities:
+  - uid: 216
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.61526537,3.4356713
+    - type: CMULastHolder
+- proto: CMUPaperPink
+  entities:
+  - uid: 375
+    components:
+    - type: MetaData
+      name: 额外机载设备
+    - type: Transform
+      parent: 1
+      pos: 0.06420088,3.277265
+    - type: CMULastHolder
+    - type: Paper
+      content: >2-
+         发件方:内罗伊德星区司令部
+        收件方:Mohawk Omaha
+
+
+        额外机载设备:
+
+        - 1 P-5200 工作装载机
+
+        - 3 A/A32P 哨戒防御系统
+
+        - 3 额外设备箱
 - proto: CMUPaperPurple
   entities:
   - uid: 58
     components:
+    - type: MetaData
+      name: 指挥部公文
     - type: Transform
       parent: 1
-      pos: 0.5652232,3.9742165
-    - type: CMULastHolder
-- proto: CMUPaperRedSlip
-  entities:
-  - uid: 284
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.22745895,4.0679665
-- proto: CMUPaperSEEGSON
-  entities:
-  - uid: 57
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.78214645,3.9898415
-    - type: CMULastHolder
-- proto: CMUResearchReportSynthesis
-  entities:
-  - uid: 264
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.38971066,3.4898415
+      pos: 1.0407634,3.7069526
     - type: CMULastHolder
     - type: Paper
-      stampState: paper_stamp-ok
-      stampedBy:
-      - stampedName: stamp-component-stamped-name-approved
-        stampedColor: '#00BE00FF'
-      content: >2-
+      content: >-
+        [color=#1b67a5]█[/color][color=#ffffff00]░░[/color][color=#383838]█ [color=#1b67a5]█▄[/color] █[/color] [head=3]联[/head][bold]合国 [head=3]海[/head]军 [head=3]陆[/head]战 [head=3]队[/head][/bold]      [bold]表格编号：[/bold][color=#ff0000]C-402[/color]
 
-        [mono]────────────────────────────────[/mono]
+        [color=#383838]▀▄▄[color=#1b67a5]▀[/color] █[/color] [color=#1b67a5]▀█[/color] [color=#AAAAAA][italic]联合国星舰“阿尔迈耶号”；第2连“坠鹰”[/color][/italic]
 
-        发件方：内罗伊德星区司令部
+        [color=#383838]▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]
 
-        收件方： Mohawk Omaha
+        [color=#1b67a5]▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀[/color]
+           [head=1]指挥部公文[/head]
 
-        [mono]────────────────────────────────[/mono]
+        [bold]收件人：[/bold] [bolditalic][color=#1b67a5]Mohawk Omaha[/color][/bolditalic]
 
+        [bold]发件人：[/bold] [color=#cb0000]内罗伊德星区司令部[/color]
 
-        指挥官：
+        [bold]主题：[/bold] [italic]核净化任务指令[/italic]
+
+        ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+
+        [italic]指挥官：
 
 
         目标殖民地已确认被生物威胁彻底沦陷，常规搜救取消；现命令你部降落至地表，执行核净化任务：
 
-        1. 回收殖民地内的 3 枚核弹认证磁盘。
+        [bullet] 回收殖民地内的3枚核弹认证磁盘。
 
-        2. 集齐后解除核弹保险并引爆，清除所有生物威胁。
+        [bullet] 集齐后解除核弹保险并启动，清除所有生物威胁。
 
-        3. 完成后立即升空撤离。
+        [bullet] 起爆前升空撤离。
 
+        [bullet] 严禁任何人阻挠引爆。
 
-        注意：
-
-        - 严禁任何人阻挠引爆。
-
-        - 严禁将受感染者带离星球。
+        [bullet] 严禁将受感染者带离星球。
 
 
-        SEMPER FI
+        SEMPER FI[/italic]
 
 
-        [mono]────────────────────────────────[/mono]
-- proto: CMUWeaponRifleM16A1Colony
+        [bold]谨上，[/bold]
+
+        [color=#AAAAAA]===================================================[/color]
+
+        [color=#E41B1B][bolditalic]本公文可随时转发至 UNMC 高级指挥部。[/bolditalic][italic]
+
+        未按《统一军事司法法典》（UCMJ）规定及 UNMC 政策 MIL-891 使用本文件属于违反联邦法律的行为，将依法予以起诉。[/color][/italic]
+- proto: CMUPaperSEEGSON
   entities:
-  - uid: 256
+  - uid: 57
+    components:
+    - type: MetaData
+      name: 飞行前检查单
+    - type: Transform
+      parent: 1
+      pos: 0.40013838,3.371015
+    - type: CMULastHolder
+    - type: Paper
+      content: >-
+        [color=#5f698a]█[/color][color=#ffffff00]░░[/color][color=#5f698a]█ [color=#f39f27]█▄[/color] █[/color] [head=3]联[/head][bold]合国 [head=3]海[/head]军 [head=3]陆[/head]战 [head=3]队[/head][/bold]      [bold]表格编号：[/bold][color=#ff0000]X-F45[/color]
+
+        [color=#5f698a]▀▄▄▀ █[/color] [color=#f39f27]▀█[/color] [color=#AAAAAA][italic]联合国星舰“阿尔迈耶号”；第2连“坠鹰”[/color][/italic]
+
+        [color=#f39f27]▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀[/color] 
+
+        [head=1][color=#1b67a5]飞行前检查清单[/color][/head]
+
+
+        [bold]AUD-25 编号：[/bold] 73512
+
+
+        [bold]飞行前检查项目：[/bold]
+
+        - <X> 外部检查
+
+        - <X> 燃油液位检查
+
+        - <X> 液压系统检查
+
+        - <X> 电气系统检查
+
+        - <X> 导航系统检查
+
+        - <X> 通讯系统检查
+
+        - <X > 引擎启动程序
+
+        - < > 飞行控制系统检查
+
+        - <X> 武器系统检查
+
+        - <X> 安全设备检查
+
+
+        [bold]备注：[/bold]
+         [italic]无[/italic]
+        [bolditalic][color=#f39f27]‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾[/color][/bolditalic]
+
+        [italic]本人证明已完成上述所有飞行前检查，并确认该飞行器符合联合国海军陆战队（UNMC）的条例和安全规程，具备适航条件。
+
+        发现的任何异常情况均已报告并妥善处理。[/italic][bold]签名，[/bold]
+
+        [head=3][color=#AA8760][italic]Anthony Ivanov[/italic][/color][/head]
+
+        [bolditalic][color=#f39f27]‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾[/color]
+- proto: RMCBoxMagazineRifleL42A
+  entities:
+  - uid: 257
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: CMULastHolder
+    - type: InsideEntityStorage
+      storage: 80
+- proto: RMCBoxShellsBuckshotEmpty
+  entities:
+  - uid: 381
     components:
     - type: Transform
       parent: 80
@@ -2528,7 +2712,188 @@ entities:
       canCollide: False
     - type: InsideEntityStorage
       storage: 80
-  - uid: 257
+- proto: RMCBoxShellsFlechetteEmpty
+  entities:
+  - uid: 379
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+- proto: RMCBoxShellsSlugsEmpty
+  entities:
+  - uid: 380
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+- proto: RMCCoffeeCupFilled
+  entities:
+  - uid: 55
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.35377836,4.388367
+- proto: RMCCrateMagazineNapthalUT
+  entities:
+  - uid: 384
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,-1.5
+- proto: RMCCrateRestrictedEquipmentArmorM4
+  entities:
+  - uid: 80
+    components:
+    - type: MetaData
+      name: 备用设备箱
+    - type: Transform
+      parent: 1
+      pos: 0.5,-0.5
+    - type: ContainerContainer
+      containers:
+        entity_storage: !type:Container
+          ents:
+          - 381
+          - 379
+          - 380
+          - 82
+          - 260
+          - 259
+          - 258
+          - 257
+          - 256
+          - 252
+          - 193
+          - 155
+          - 134
+          - 103
+          - 102
+          - 88
+          - 87
+          - 86
+          - 85
+          - 84
+          - 83
+          - 81
+          showEnts: False
+          occludes: True
+        paper_label: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
+- proto: RMCDrinkCanSequoiaBeer
+  entities:
+  - uid: 378
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.51229143,4.6388483
+    - type: CMULastHolder
+- proto: RMCDropshipAttachmentSentryDefenseSystem
+  entities:
+  - uid: 336
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,4.5
+  - uid: 347
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,3.5
+  - uid: 349
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,2.5
+- proto: RMCGunRackM34IncineratorFilled
+  entities:
+  - uid: 382
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-0.5
+- proto: RMCGunRackM42A2Filled
+  entities:
+  - uid: 383
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-0.5
+- proto: RMCMagazineRifleL42AExtended
+  entities:
+  - uid: 82
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 83
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: CMULastHolder
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 84
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 85
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 86
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 134
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 155
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 252
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 256
     components:
     - type: Transform
       parent: 80
@@ -2544,66 +2909,6 @@ entities:
       canCollide: False
     - type: InsideEntityStorage
       storage: 80
-  - uid: 260
-    components:
-    - type: Transform
-      parent: 80
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-      storage: 80
-- proto: DrinkHotCoffee
-  entities:
-  - uid: 55
-    components:
-    - type: Transform
-      parent: 1
-      pos: 0.35377836,4.388367
-- proto: RMCCrateAttachmentBurstfire
-  entities:
-  - uid: 80
-    components:
-    - type: MetaData
-      name: 备用武器箱
-    - type: Transform
-      parent: 1
-      pos: 0.5,-0.5
-    - type: ContainerContainer
-      containers:
-        entity_storage: !type:Container
-          ents:
-          - 261
-          - 260
-          - 259
-          - 258
-          - 257
-          - 256
-          - 88
-          - 87
-          - 86
-          - 85
-          - 84
-          - 83
-          - 82
-          - 81
-          showEnts: False
-          occludes: True
-        paper_label: !type:ContainerSlot
-          ent: null
-          showEnts: False
-          occludes: True
-- proto: RMCDropshipAttachmentDoorGun
-  entities:
-  - uid: 289
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,3.5
-  - uid: 291
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,4.5
 - proto: RMCMechPowerLoaderBlue
   entities:
   - uid: 337
@@ -2618,6 +2923,152 @@ entities:
     - type: Transform
       parent: 1
       pos: 3.5,-1.5
+- proto: RMCPamphletAdminPowerLoader1
+  entities:
+  - uid: 350
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.38278222,3.84745
+  - uid: 351
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.12496972,3.800575
+- proto: RMCPowerCell
+  entities:
+  - uid: 356
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: CMULastHolder
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 358
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 359
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 360
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 361
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 362
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 363
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 364
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 365
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 366
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 367
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 368
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+  - uid: 369
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 215
+- proto: RMCPowerCellHighEmpty
+  entities:
+  - uid: 355
+    components:
+    - type: Transform
+      parent: 215
+    - type: Physics
+      canCollide: False
+    - type: CMULastHolder
+    - type: InsideEntityStorage
+      storage: 215
+- proto: RMCRotaryPhone
+  entities:
+  - uid: 354
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.7323852,3.7387722
+    - type: Fixtures
+      fixtures: {}
+- proto: RMCSecureCaseStrappedMRE
+  entities:
+  - uid: 374
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,3.5
 - proto: RMCTinyFan
   entities:
   - uid: 901
@@ -2672,14 +3123,85 @@ entities:
     - type: Transform
       parent: 1
       pos: 3.5,-7.5
+- proto: RMCWeaponRifleL42A
+  entities:
+  - uid: 81
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 87
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 88
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 102
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 103
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 193
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 258
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
+  - uid: 260
+    components:
+    - type: Transform
+      parent: 80
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 80
 - proto: RubberStampApproved
   entities:
   - uid: 285
     components:
     - type: Transform
       parent: 1
-      pos: 0.7808734,4.5742545
+      pos: 0.6015322,4.4412003
     - type: CMULastHolder
+  - uid: 353
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.86862946,3.6540513
 - proto: SpawnPointAnyJob
   entities:
   - uid: 51

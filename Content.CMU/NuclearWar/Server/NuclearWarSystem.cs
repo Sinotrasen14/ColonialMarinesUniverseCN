@@ -322,8 +322,10 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             return;
 
         rule.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds(1);
-        if (rule.Crash && !UpdateCrashRoute(rule))
+        var crashLanded = !rule.Crash || UpdateCrashRoute(rule);
+        if (rule.Finished)
             return;
+
         if (rule.Target == null)
         {
             if (_surface is not { } grid || !Exists(grid) || !Setup(rule, grid))
@@ -336,7 +338,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
         var duration = GameTicker.RoundDuration();
         if (rule.Crash)
-            CheckCrashPopulation(rule);
+            CheckCrashPopulation(rule, checkVictory: crashLanded);
         else
             CheckPopulation(rule);
         if (rule.Finished)

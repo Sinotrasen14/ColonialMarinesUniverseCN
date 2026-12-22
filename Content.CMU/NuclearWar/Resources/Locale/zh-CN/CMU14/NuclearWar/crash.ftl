@@ -1,4 +1,4 @@
-cmu-crash-title = 迫降
+cmu-crash-title = crash · 迫降
 cmu-crash-description = 搭乘 Omaha 降落，取得核弹授权磁盘，引爆核弹并撤离。
 cmu-crash-inbound = Omaha 正飞往目标星球，预计七分钟后抵达。请做好部署准备。
 cmu-crash-route-error = 坠落行动未能找到 Omaha 或有效的降落点。
