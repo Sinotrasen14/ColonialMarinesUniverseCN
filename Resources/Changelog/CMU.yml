@@ -21892,5 +21892,24 @@
   id: 1234
   time: '2026-12-21T21:33:12.0000000+00:00'
   url: https://github.com/cmss13-devs/ColonialMarines14/pull/2872
+- author: TheHellFireo
+  changes:
+  - message: Ship bombardments now strike the first blocking surface unless the weapon
+      can breach the roof.
+    type: Fix
+  - message: Fixed lingering lag from ore trapped in collapsed cave walls.
+    type: Fix
+  - message: Lesser drones that manually attach a parasite get first choice of the
+      larva. Parasites that have already latched keep their claim.
+    type: Tweak
+  - message: Restored xeno speech replacements for human equipment, jobs, species
+      and hive terminology.
+    type: Tweak
+  - message: Colony Fall is available in votes with up to 60 players. Force on Force
+      requires at least 110 players.
+    type: Tweak
+  id: 1235
+  time: '2026-12-21T23:53:28.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2873
 Name: CMU
 Order: -1
