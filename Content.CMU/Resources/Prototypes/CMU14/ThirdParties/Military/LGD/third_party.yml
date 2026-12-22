@@ -117,7 +117,7 @@
   - type: RandomHumanoidAppearance
 
 - type: startingGear
-  id: CMUGearLGDLightInfantryBase
+  id: CMUGearLGDInfantryCommon
   equipment:
     jumpsuit: CMUCANCUniformT52
     outerClothing: CMUCANCArmorT62
@@ -128,6 +128,12 @@
     belt: CMBeltMarine
     pocket1: AU14PouchIFAKFill
     back: RMCSatchelLightpackWelder
+  inhand:
+  - CMUWeaponRifleLW317
+
+- type: startingGear
+  parent: CMUGearLGDInfantryCommon
+  id: CMUGearLGDLightInfantryBase
   storage:
     belt:
     - CMUMagazineSMGLW317
@@ -138,8 +144,6 @@
     - CMUMagazineSMGLW317
     - CMUMagazineSMGLW317
     - RMCMRECLF
-  inhand:
-  - CMUWeaponRifleLW317
 
 - type: job
   parent: CMJobBase
@@ -371,7 +375,7 @@
       settings: short
 
 - type: startingGear
-  parent: CMUGearLGDLightInfantryBase
+  parent: CMUGearLGDInfantryCommon
   id: CMUGearLGDLightInfantryMedicalSpecialist
   equipment:
     id: CMUIDCardLGDLightInfantryMedicalSpecialist
@@ -381,6 +385,16 @@
     back: RMCSatchelSPPMedic
     pocket1: RMCPouchMedkitFillSPP
     pocket2: AU14PouchMedicalFilled
+  # The medic belt accepts medical supplies only. Keep all six spare magazines in the satchel.
+  storage:
+    back:
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
+    - RMCMRECLF
 
 - type: job
   parent: CMJobBase
@@ -575,16 +589,10 @@
       settings: short
 
 - type: startingGear
-  parent: CMUGearLGDLightInfantryBase
+  parent: CMUGearLGDLightInfantryMedicalSpecialist
   id: CMUGearLGDHeavyInfantryMedic
   equipment:
     id: CMUIDCardLGDHeavyInfantryMedic
-    eyes: RMCGlassesMedicalHUDGlasses
-    gloves: CMHandsLatex
-    belt: CMBeltMedicBagFilled
-    back: RMCSatchelSPPMedic
-    pocket1: RMCPouchMedkitFillSPP
-    pocket2: AU14PouchMedicalFilled
 
 - type: job
   parent: CMJobBase

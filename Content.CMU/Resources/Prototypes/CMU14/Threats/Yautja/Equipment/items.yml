@@ -720,6 +720,7 @@
   - type: Fixtures
     fixtures:
       fix1:
+        shape: !type:PhysShapeAabb {}
         hard: false
   - type: Clothing
     slots:
@@ -756,6 +757,7 @@
   - type: Fixtures
     fixtures:
       fix1:
+        shape: !type:PhysShapeAabb {}
         hard: false
   - type: YautjaTechItem
     damageMultiplier: 1

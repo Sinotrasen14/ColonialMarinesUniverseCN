@@ -7,8 +7,7 @@ namespace Content.Client.Placement.Modes
 {
     public sealed class WallmountLight : PlacementMode
     {
-        // CMU14: public WallmountLight(PlacementManager pMan) : base(pMan)
-        public WallmountLight(PlacementSystem pMan) : base(pMan)
+        public WallmountLight(PlacementManager pMan) : base(pMan)
         {
         }
 

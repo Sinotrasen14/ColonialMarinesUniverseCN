@@ -31,7 +31,6 @@ public sealed partial class CrashOmahaComponent : Component
 
 public sealed partial class DropshipSystem
 {
-    [Dependency] private IRobustRandom _crashRandom = default!;
     [Dependency] private IAdminManager _crashAdmins = default!;
 
     public bool StartCrashRoute(EntityUid ship, EntityUid surface)
