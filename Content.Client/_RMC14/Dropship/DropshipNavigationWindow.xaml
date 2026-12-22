@@ -1,4 +1,4 @@
-﻿<controls:DropshipNavigationWindow
+<controls:DropshipNavigationWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client._RMC14.Dropship"
     xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
@@ -11,6 +11,13 @@
                                    BorderColor="#02E74E" BorderThickness="2" />
         </PanelContainer.PanelOverride>
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Name="CrashControls" Access="Public" Orientation="Vertical" Margin="8" Visible="False">
+                <Label Name="CrashArrivalLabel" Access="Public" />
+                <ProgressBar Name="CrashArrivalProgress" Access="Public" Margin="0 4" />
+                <Button Name="CrashArrivalReduceButton" Access="Public" HorizontalExpand="True" Margin="0 4" Visible="False" Disabled="True" />
+                <Button Name="CrashEvacuateButton" Access="Public" HorizontalExpand="True" Margin="0 4" Disabled="True" />
+            </BoxContainer>
+            <BoxContainer Name="StandardControls" Access="Public" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="5">
                 <RichTextLabel Name="Header" Access="Public" />
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Align="End">
@@ -130,6 +137,7 @@
                                              BorderColor="#02E74E" BorderThickness="1"
                                              Text="???" />
                 </BoxContainer>
+            </BoxContainer>
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

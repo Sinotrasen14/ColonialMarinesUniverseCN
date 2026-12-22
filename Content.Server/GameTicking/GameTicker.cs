@@ -165,7 +165,8 @@ namespace Content.Server.GameTicking
             if (remaining > TimeSpan.Zero)
             {
                 _chatManager.DispatchServerMessage(args.SenderSession,
-                    Loc.GetString("cmu-fof-respawn-wait", ("seconds", (int) Math.Ceiling(remaining.TotalSeconds))));
+                    Loc.GetString(presetId == "crash" ? "cmu-crash-respawn-wait" : "cmu-fof-respawn-wait",
+                        ("seconds", (int) Math.Ceiling(remaining.TotalSeconds))));
                 return;
             }
 

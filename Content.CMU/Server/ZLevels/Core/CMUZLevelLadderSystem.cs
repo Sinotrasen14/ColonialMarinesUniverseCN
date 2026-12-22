@@ -1,4 +1,5 @@
 using Content.Server.CMU14.ZLevelBuilding.Pit; // RUMC: the hatch of a pit
+using Content.Server.CMU14.Dropship.Rappel;
 using Content.Shared.CMU14.ZLevelBuilding.Pit; // RUMC: the hatch of a pit
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared._RMC14.Dropship;
@@ -25,6 +26,7 @@ public sealed partial class CMUZLevelLadderSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private CMUZLevelsSystem _zLevels = default!;
+    [Dependency] private EEXRappelSystem _rappel = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private HatchSystem _hatch = default!; // RUMC: opens the hatch that is shut over a ladder of a pit
 
@@ -298,8 +300,7 @@ public sealed partial class CMUZLevelLadderSystem : EntitySystem
 
         // Recheck when the climb finishes: the floor or supporting ladder may have disappeared during it.
         if (!HasComp<GhostComponent>(user) &&
-            ((offset > 0 && _map.TryFindGridAt(destination.Value.Owner, ladderPosition, out var overhead, out _) &&
-              HasComp<DropshipComponent>(overhead) && Transform(ent).GridUid != overhead) ||
+            (!TryResolveClimbPosition(ent, destination.Value, offset, ref ladderPosition) ||
              !TryClimbLanding(user, destination.Value, ref ladderPosition, ent.Comp.LandingLocalPosition)))
         {
             _popup.PopupEntity(Loc.GetString("cmu-zlevel-ladder-no-footing"), ent, user, PopupType.SmallCaution);
@@ -322,6 +323,26 @@ public sealed partial class CMUZLevelLadderSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.FinishSound, user);
         var othersMessage = Loc.GetString("cmu-zlevel-ladder-finish-others", ("user", user));
         _popup.PopupEntity(selfMessage, othersMessage, user, user);
+    }
+
+    private bool TryResolveClimbPosition(Entity<CMUZLevelLadderComponent> ladder,
+        Entity<CMUZLevelMapComponent> destination, int offset, ref System.Numerics.Vector2 position)
+    {
+        if (offset <= 0)
+            return true;
+
+        // A deployed EEX rope is the intentional connection between the terrain and the dropship above it.
+        if (HasComp<EEXRappelGroundEndpointComponent>(ladder))
+        {
+            if (!_rappel.TryGetUpperLanding(ladder, destination.Owner, out var landing))
+                return false;
+            position = landing;
+            return true;
+        }
+
+        // Ordinary ground ladders cannot be used to board a passing dropship.
+        return !_map.TryFindGridAt(destination.Owner, position, out var overhead, out _) ||
+               !HasComp<DropshipComponent>(overhead) || Transform(ladder).GridUid == overhead;
     }
 
     private bool TryClimbLanding(EntityUid user, Entity<CMUZLevelMapComponent> destination,

@@ -155,6 +155,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 subs.Event<DropshipLaunchAlarmToggleMsg>(OnDropshipLaunchAlarmToggleMsg);
                 subs.Event<DropshipMasterAlarmToggleMsg>(OnDropshipMasterAlarmToggleMsg); // CMU14
                 subs.Event<DropshipWithdrawReturnMsg>(OnDropshipWithdrawReturn);
+                subs.Event<CrashEvacuateMsg>(OnCrashEvacuate);
+                subs.Event<CrashReduceArrivalMsg>(OnCrashReduceArrival);
                 subs.Event<OmahaAutoShuttleToggleMsg>(OnOmahaAutoShuttleToggle);
                 subs.Event<OmahaAutoShuttleDelayMsg>(OnOmahaAutoShuttleDelay);
             });
@@ -244,6 +246,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         if (ent.Comp.RechargeTime is { } rechargeTime && TryComp(ent, out FTLComponent? ftl))
             ftl.StateTime = StartEndTime.FromCurTime(_timing, rechargeTime);
 
+        OnCrashFlightCompleted(ent);
         OnOmahaAutoShuttleLanded(ent);
         OnRefreshUI(ent, ref args);
 
@@ -299,6 +302,9 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     {
         if (TryComp(ent, out FTLComponent? ftl))
         {
+            if (TryComp<CrashOmahaComponent>(ent, out var crash) && crash.ArrivalAccelerated)
+                ApplyCrashArrivalDeadline(ent, crash, ftl);
+
             ent.Comp.State = ftl.State;
             Dirty(ent);
 
@@ -599,6 +605,10 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     // CMU14: public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false)
     public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false, bool fleetTransfer = false)
     {
+        if (Transform(computer).GridUid is { } crashShip && HasComp<CrashOmahaComponent>(crashShip) &&
+            (!fleetTransfer || user != null))
+            return false;
+
         // CMU14: Force on Force roles, hijacking, announcements and identification.
         if (!hijack && user is { } actor && !CanUseNavigation(computer, actor))
         {
@@ -1014,10 +1024,13 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             Dirty(computer);
         }
 
-        if (_tacticalLand.TryRefreshActiveSessionUi(computer))
+        if (Transform(computer).GridUid is not { } grid)
             return;
 
-        if (Transform(computer).GridUid is not { } grid)
+        if (RefreshCrashFlightUI(computer, grid))
+            return;
+
+        if (_tacticalLand.TryRefreshActiveSessionUi(computer))
             return;
 
         var doorLockStatus = GetDoorLockStatus(grid);

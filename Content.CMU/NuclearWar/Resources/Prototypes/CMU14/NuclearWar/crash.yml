@@ -1,0 +1,61 @@
+- type: gamePreset
+  id: Crash
+  alias: [crash]
+  name: cmu-crash-title
+  description: cmu-crash-description
+  showInVote: true
+  allowDiggingDown: false
+  requiresGovforVote: true
+  supportedPlanets:
+  - CMUPlanetFortMcNeilNuclear
+  - CMUPlanetSolarisRidge
+  - CMUPlanetChancesClaimNuclear
+  - CMUPlanetPortNereidNuclear
+  rules:
+  - PlatoonSpawn
+  - RemoveAllJobs
+  - CMUCrashJobs
+  - CMUCrashRule
+  - CMUXenoMutationsRule
+
+- type: entity
+  id: CMUCrashRule
+  parent: BaseGameRule
+  components:
+  - type: AuVoteRule
+  - type: CMUNuclearWarRule
+    crash: true
+
+- type: entity
+  id: CMUCrashJobs
+  parent: BaseGameRule
+  components:
+  - type: AddJobsRule
+    addToShip: true
+    shipFaction: govfor
+    jobs:
+      AU14JobGOVFORPlatCo: 1
+      AU14JobGOVFORSquadSergeant: 1
+      AU14JobGOVFORSquadRifleman: 30
+      AU14JobGOVFORSquadAutomaticRifleman: 2
+      AU14JobGOVFORWeaponsSpecialist: 1
+      AU14JobGOVFORSquadCombatTech: 3
+      AU14JobGOVFORPlatoonCorpsman: 3
+      AU14JobGOVFORMilitaryDoctor: 1
+      AU14JobGOVFORAuxSupportSynth: 1
+
+- type: gameMap
+  id: CMUOmahaCrash
+  mapName: Omaha
+  allegiance: Neutral
+  mapPath: /Maps/CMU14/Dropships/Mohawk/omaha_crash.yml
+  minPlayers: 0
+  maxPlayers: 75
+  maxRandomOffset: 0
+  randomRotation: false
+  stations:
+    CMUOmahaCrash:
+      stationProto: StandardUNMCWarship
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: Omaha

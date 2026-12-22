@@ -224,6 +224,8 @@ public sealed partial class ThreatSystem : EntitySystem
             StringComparison.OrdinalIgnoreCase);
         int playerCount = assignedJobs.Count;
         int playerBudget = ThreatVoteSelection.CalculateThreatPlayerBudget(playerCount, threat.ThreatRatio);
+        if (_auRound.SelectedPreset?.ID == AuRoundSystem.CrashPreset)
+            playerBudget = Math.Max(2, playerBudget);
 
         if (isColonyFall)
         {
@@ -269,6 +271,8 @@ public sealed partial class ThreatSystem : EntitySystem
         bool isColonyFall = string.Equals(_auRound.SelectedPreset?.ID, "ColonyFall",
             StringComparison.OrdinalIgnoreCase);
         int playerBudget = ThreatVoteSelection.CalculateThreatPlayerBudget(playerCount, threat.ThreatRatio);
+        if (_auRound.SelectedPreset?.ID == AuRoundSystem.CrashPreset)
+            playerBudget = Math.Max(2, playerBudget);
 
         if (isColonyFall)
         {

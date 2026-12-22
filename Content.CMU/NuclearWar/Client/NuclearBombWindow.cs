@@ -65,6 +65,7 @@ public sealed class NuclearBombWindow : DefaultWindow
     private readonly ProgressBar _countdown;
     private readonly Label _hint;
     private TimeSpan? _deadline;
+    private int _finalSeconds = NuclearRules.FinalSeconds;
 
     /// <summary>Shown to admins only; the server checks again.</summary>
     public readonly (Button SpawnDisks, Button AddMinute, Button RemoveMinute)? Admin;
@@ -151,6 +152,7 @@ public sealed class NuclearBombWindow : DefaultWindow
     public void UpdateState(CMUNuclearBombBuiState state)
     {
         _deadline = state.Deadline;
+        _finalSeconds = state.FinalSeconds;
         var armed = state.Deadline != null;
         var inserted = 0;
         for (var i = 0; i < DiskButtons.Length && i < state.Disks.Length; i++)
@@ -200,7 +202,7 @@ public sealed class NuclearBombWindow : DefaultWindow
 
     private void UpdateTimer()
     {
-        var total = TimeSpan.FromSeconds(NuclearRules.FinalSeconds);
+        var total = TimeSpan.FromSeconds(_finalSeconds);
         var left = _deadline is { } end ? end - _timing.CurTime : total;
         // An admin can add time past the usual countdown.
         if (left > total)

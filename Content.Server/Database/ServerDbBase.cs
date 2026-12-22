@@ -1595,7 +1595,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         {
             return record.Preset switch
             {
-                CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar => record.Winner == CMURoundStatisticsWinner.Xeno, // CMU14
+                CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar or CMURoundStatisticsPreset.Crash => record.Winner == CMURoundStatisticsWinner.Xeno, // CMU14
                 CMURoundStatisticsPreset.Insurgency => record.Winner == CMURoundStatisticsWinner.Govfor,
                 CMURoundStatisticsPreset.ColonyFall => record.Winner == CMURoundStatisticsWinner.Colonists,
                 CMURoundStatisticsPreset.ForceOnForce => record.Winner == CMURoundStatisticsWinner.Govfor, // CMU14
@@ -1607,7 +1607,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         {
             return record.Preset switch
             {
-                CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar => record.Winner == CMURoundStatisticsWinner.Govfor, // CMU14
+                CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar or CMURoundStatisticsPreset.Crash => record.Winner == CMURoundStatisticsWinner.Govfor, // CMU14
                 CMURoundStatisticsPreset.Insurgency => record.Winner == CMURoundStatisticsWinner.Clf,
                 CMURoundStatisticsPreset.ColonyFall => record.Winner == CMURoundStatisticsWinner.Threat,
                 CMURoundStatisticsPreset.ForceOnForce => record.Winner == CMURoundStatisticsWinner.Opfor, // CMU14

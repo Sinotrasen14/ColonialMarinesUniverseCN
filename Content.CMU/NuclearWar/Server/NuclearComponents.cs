@@ -8,9 +8,15 @@ namespace Content.Server.CMU14.NuclearWar;
 [RegisterComponent]
 public sealed partial class CMUNuclearWarRuleComponent : Component
 {
+    [DataField] public bool Crash;
+    public EntityUid? CrashShip;
+    public TimeSpan CrashNextLarvaCheck;
+    public bool CrashHivePrepared;
+    public readonly HashSet<EntityUid> CrashInitialLarvae = new();
     public readonly List<EntityUid> Printers = new();
     public EntityUid? Target;
     public TimeSpan? Deadline;
+    public bool BombDetonated;
     /// <summary>The detonation sound is playing; the deadline has moved to where it ends.</summary>
     public bool DetonationStarted;
     public EntityUid? DetonationAudio;
@@ -38,6 +44,9 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     {
         HadMarines |= marines;
         HadXenos |= xenos;
+        if (BombDetonated)
+            return null;
+
         if (HadXenos && !xenos)
             return HadMarines && !marines ? CMURoundStatisticsWinner.Draw : CMURoundStatisticsWinner.Govfor;
 

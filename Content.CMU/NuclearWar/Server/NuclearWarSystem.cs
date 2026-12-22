@@ -46,7 +46,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
     [Dependency] private RMCPlanetSystem _planet = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     /// <summary>Game maps whose surface grid hosts the war; markers on it pick the sites.</summary>
-    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "ChancesClaimNuclear", "FortMcNeilNuclear"];
+    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "ChancesClaimNuclear", "FortMcNeilNuclear", "PortNereidNuclear"];
     private EntityUid? _surface;
     private string? _surfaceMap;
 
@@ -58,6 +58,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         {
             _surface = null;
             _surfaceMap = null;
+            _crashOmaha = null;
             RestoreTowerTakeover();
         });
         SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractHandEvent>(OnPrinter);
@@ -75,6 +76,11 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
     private void OnMap(PostGameMapLoad ev)
     {
+        if (ev.GameMap.ID == NuclearRules.CrashShipMap)
+        {
+            _crashOmaha = ev.Grids.FirstOrDefault(grid => HasComp<Content.Shared._RMC14.Dropship.DropshipComponent>(grid));
+            return;
+        }
         if (!SurfaceMaps.Contains(ev.GameMap.ID))
             return;
 
@@ -107,8 +113,16 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         var channels = NuclearRules.Channels;
         for (var i = 0; i < channels.Length; i++)
         {
-            rule.Printers.Add(Spawn("CMUNuclearPrinter" + channels[i], sites[i]));
+            var printer = Spawn("CMUNuclearPrinter" + channels[i], sites[i]);
+            rule.Printers.Add(printer);
+            if (rule.Crash && TryComp<CMUNuclearPrinterComponent>(printer, out var component))
+            {
+                while (component.Broken)
+                    component.CompleteRepairStep(component.Revision);
+            }
         }
+        if (rule.Crash)
+            return true;
         SetupEconomy(rule, grid);
         // Govfor starts lean and earns its requisitions from the printers.
         _requisitions.ChangeBudget(NuclearRules.StartingFunds - _requisitions.GetFunds("govfor"), "govfor");
@@ -308,6 +322,8 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             return;
 
         rule.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds(1);
+        if (rule.Crash && !UpdateCrashRoute(rule))
+            return;
         if (rule.Target == null)
         {
             if (_surface is not { } grid || !Exists(grid) || !Setup(rule, grid))
@@ -319,14 +335,18 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         }
 
         var duration = GameTicker.RoundDuration();
-        CheckPopulation(rule);
+        if (rule.Crash)
+            CheckCrashPopulation(rule);
+        else
+            CheckPopulation(rule);
         if (rule.Finished)
             return;
 
-        UpdateEconomy(rule);
+        if (!rule.Crash)
+            UpdateEconomy(rule);
         UpdateBuildings();
 
-        if (rule.Cycle.ScanDue(duration))
+        if (!rule.Crash && rule.Cycle.ScanDue(duration))
         {
             // Attach only for this scan so the stock adaptive scheduler cannot run between scans.
             var scan = EnsureComp<BioscanComponent>(id);
@@ -335,7 +355,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             RemComp<BioscanComponent>(id);
         }
 
-        if (rule.Hijacked)
+        if (rule.Hijacked || rule.BombDetonated)
             return;
 
         var collapse = rule.Cycle.SecondsLeft(Timing.CurTime);
@@ -344,8 +364,10 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             if (TickCountdown(rule))
             {
                 RaiseNetworkEvent(new NuclearStatusEvent([], 0, true));
-                Detonate(rule);
-                Finish(rule, CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
+                if (rule.Crash)
+                    FinishCrashDetonation(rule);
+                else
+                    DetonateAndContinue(rule);
                 return;
             }
 
@@ -362,7 +384,9 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         {
             var uid = rule.Printers[i];
             var printer = Comp<CMUNuclearPrinterComponent>(uid);
-            GrantStageReward(uid, printer, printer.CompleteStageAndGetReward(Timing.CurTime));
+            var reward = printer.CompleteStageAndGetReward(Timing.CurTime);
+            if (!rule.Crash)
+                GrantStageReward(uid, printer, reward);
             printer.Disks.RemoveAll(disk =>
             {
                 if (!Exists(disk))
@@ -456,6 +480,10 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         if (gained > 0)
             _hive.ChangeBurrowedLarva(main, gained);
 
+        // The nuclear objective has already been won; the blast must not end the continuing round through collapse.
+        if (rule.BombDetonated)
+            return;
+
         if (!collapsing && rule.Cycle.CollapseAt != null)
         {
             _hive.ResetHiveCoreCooldown(main);
@@ -477,6 +505,29 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
         _explosion.QueueExplosion(_xforms.GetMapCoordinates(bomb), ExplosionSystem.DefaultExplosionPrototypeId,
             NuclearRules.BlastIntensity, NuclearRules.BlastSlope, NuclearRules.BlastMaxTileIntensity, bomb);
+    }
+
+    private void DetonateAndContinue(CMUNuclearWarRuleComponent rule)
+    {
+        Detonate(rule);
+        rule.BombDetonated = true;
+        rule.Deadline = null;
+        rule.FinalRevision++;
+        ResetCountdownEffects(rule);
+
+        if (rule.Target is { } bomb && Exists(bomb))
+        {
+            _ui.CloseUis(bomb);
+            QueueDel(bomb);
+        }
+        foreach (var printer in rule.Printers)
+        {
+            if (Exists(printer))
+                _ui.CloseUis(printer);
+        }
+
+        _stats.RecordNuclearWar(CMURoundStatisticsWinner.Govfor, "cmu-nw-victory");
+        ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-detonated-continue"));
     }
 
     private void Finish(CMUNuclearWarRuleComponent rule, CMURoundStatisticsWinner winner, string message)

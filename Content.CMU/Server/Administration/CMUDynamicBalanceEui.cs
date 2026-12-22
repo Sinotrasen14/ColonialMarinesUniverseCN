@@ -1,0 +1,105 @@
+using System.Threading;
+using Content.Server.Administration;
+using Content.Server.Administration.Managers;
+using Content.Server.EUI;
+using Content.Shared._RMC14.CCVar;
+using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.Administration;
+using Content.Shared.Administration.Logs;
+using Content.Shared.CMU14.Administration;
+using Content.Shared.Database;
+using Content.Shared.Eui;
+using Robust.Shared.Configuration;
+using Timer = Robust.Shared.Timing.Timer;
+
+namespace Content.Server.CMU14.Administration;
+
+public sealed partial class CMUDynamicBalanceEui : BaseEui
+{
+    [Dependency] private IAdminManager _admin = default!;
+    [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IEntityManager _entities = default!;
+
+    private readonly CancellationTokenSource _refresh = new();
+
+    public override void Opened()
+    {
+        _admin.OnPermsChanged += OnAdminPermsChanged;
+        StateDirty();
+        Timer.SpawnRepeating(TimeSpan.FromSeconds(1), StateDirty, _refresh.Token);
+    }
+
+    public override void Closed()
+    {
+        _admin.OnPermsChanged -= OnAdminPermsChanged;
+        _refresh.Cancel();
+        _refresh.Dispose();
+    }
+
+    private void OnAdminPermsChanged(AdminPermsChangedEventArgs args)
+    {
+        if (args.Player == Player && !_admin.HasAdminFlag(Player, AdminFlags.Admin))
+            Close();
+    }
+
+    private CMUDynamicBalanceValues GetValues() => new(
+        _config.GetCVar(RMCCVars.CMXenoDamageReceivedMultiplier),
+        _config.GetCVar(RMCCVars.CMXenoSpeedMultiplier),
+        _config.GetCVar(RMCCVars.CMXenoDamageDealtMultiplier));
+
+    public override EuiStateBase GetNewState()
+    {
+        var hives = new List<CMUDynamicBalanceHive>();
+        var query = _entities.EntityQueryEnumerator<HiveComponent, MetaDataComponent>();
+        while (query.MoveNext(out var id, out var hive, out var metadata))
+        {
+            hives.Add(new CMUDynamicBalanceHive(_entities.GetNetEntity(id), metadata.EntityName,
+                hive.BurrowedLarva, hive.BurrowedLarvaEnabled));
+        }
+
+        hives.Sort((left, right) => StringComparer.Ordinal.Compare(left.Name, right.Name));
+        return new CMUDynamicBalanceState(GetValues(), hives);
+    }
+
+    public override void HandleMessage(EuiMessageBase msg)
+    {
+        base.HandleMessage(msg);
+        if (IsShutDown || !_admin.HasAdminFlag(Player, AdminFlags.Admin))
+            return;
+
+        switch (msg)
+        {
+            case CMUDynamicBalanceSetMsg set when set.Values.IsValid:
+                var old = GetValues();
+                var values = set.Values;
+                if (old == values)
+                    return;
+
+                _config.SetCVar(RMCCVars.CMXenoDamageReceivedMultiplier, values.DamageReceived);
+                _config.SetCVar(RMCCVars.CMXenoSpeedMultiplier, values.Speed);
+                _config.SetCVar(RMCCVars.CMXenoDamageDealtMultiplier, values.DamageDealt);
+                _adminLog.Add(LogType.Action, LogImpact.High,
+                    $"{Player.Name} changed global xeno balance from {old} to {values}");
+                break;
+
+            case CMUDynamicBalanceLarvaMsg larva when larva.Delta is 1 or -1:
+                if (!_entities.TryGetEntity(larva.Hive, out var id) ||
+                    !_entities.TryGetComponent<HiveComponent>(id, out var hive) || !hive.BurrowedLarvaEnabled ||
+                    larva.Delta < 0 && hive.BurrowedLarva <= 0 ||
+                    larva.Delta > 0 && hive.BurrowedLarva == int.MaxValue)
+                    return;
+
+                var previous = hive.BurrowedLarva;
+                _entities.System<SharedXenoHiveSystem>().ChangeBurrowedLarva((id.Value, hive), larva.Delta);
+                _adminLog.Add(LogType.Action, LogImpact.High,
+                    $"{Player.Name} changed hive {id} burrowed larva from {previous} to {hive.BurrowedLarva}");
+                break;
+
+            default:
+                return;
+        }
+
+        StateDirty();
+    }
+}

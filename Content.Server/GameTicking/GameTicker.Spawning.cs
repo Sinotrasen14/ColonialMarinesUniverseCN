@@ -795,6 +795,23 @@ namespace Content.Server.GameTicking
                 return;
             }
 
+            if (lateJoin && CurrentPreset?.ID == Content.Shared.CMU14.NuclearWar.NuclearRules.CrashPreset)
+            {
+                var respawn = EntityManager.System<Content.Server.CMU14.ForceOnForce.ForceOnForceRespawnSystem>();
+                var remaining = respawn.Remaining(player.UserId);
+                if (remaining > TimeSpan.Zero)
+                {
+                    _chatManager.DispatchServerMessage(player,
+                        Loc.GetString("cmu-crash-respawn-wait", ("seconds", (int) Math.Ceiling(remaining.TotalSeconds))));
+                    return;
+                }
+                if (EntityManager.System<Content.Server.CMU14.NuclearWar.NuclearWarSystem>().CrashEvacuationStarted)
+                {
+                    _chatManager.DispatchServerMessage(player, Loc.GetString("cmu-crash-join-closed"));
+                    return;
+                }
+            }
+
             if (lateJoin && CurrentPreset?.ID.Equals("ForceOnForce", StringComparison.OrdinalIgnoreCase) == true)
             {
                 var respawn = EntityManager.System<Content.Server.CMU14.ForceOnForce.ForceOnForceRespawnSystem>();

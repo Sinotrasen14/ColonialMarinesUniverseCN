@@ -27,6 +27,15 @@ public sealed class NuclearWarTest
     }
 
     [Test]
+    public void CompletedDetonationDoesNotEndRoundOnElimination()
+    {
+        var rule = new CMUNuclearWarRuleComponent { BombDetonated = true, HadMarines = true, HadXenos = true };
+        Assert.That(rule.CheckElimination(true, false), Is.Null);
+        Assert.That(rule.CheckElimination(false, true), Is.Null);
+        Assert.That(rule.CheckElimination(false, false), Is.Null);
+    }
+
+    [Test]
     public void ScansFollowRoundClockWithoutDuplicateReports()
     {
         var cycle = new NuclearHiveCycle();

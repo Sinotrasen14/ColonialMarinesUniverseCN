@@ -62,7 +62,7 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
         }
 
         // If the platoon has a jobSlotOverride, use ONLY those jobs and skip all other job logic
-        if (platoon != null && platoon.JobSlotOverride.Count > 0)
+        if (presetId != AuRoundSystem.CrashPreset && platoon != null && platoon.JobSlotOverride.Count > 0)
         {
             var jobsToAdd = new Dictionary<ProtoId<JobPrototype>, int>();
             var team = component.ShipFaction != null && component.ShipFaction.Equals("opfor", StringComparison.OrdinalIgnoreCase)

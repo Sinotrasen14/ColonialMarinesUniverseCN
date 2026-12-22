@@ -17,13 +17,19 @@ public sealed partial class NuclearWarSystem
         SubscribeLocalEvent<DropshipHijackStartEvent>(OnHijackStart);
     }
 
-    /// <summary>The rule while its objectives are still in play. A hijack ends them, as in TGMC.</summary>
-    private CMUNuclearWarRuleComponent? Objective() => Active() is { Hijacked: false } rule ? rule : null;
+    /// <summary>The rule while its nuclear objectives are still in play.</summary>
+    private CMUNuclearWarRuleComponent? Objective() => Active() is { Hijacked: false, BombDetonated: false } rule ? rule : null;
 
     private void OnHijackAttempt(ref CMUDropshipHijackAttemptEvent ev)
     {
         if (ev.Reason != null || Active() == null)
             return;
+
+        if (Active() is { Crash: true })
+        {
+            ev.Reason = Loc.GetString("cmu-crash-hijack-blocked");
+            return;
+        }
 
         var (ground, total) = CountGovfor();
         if (ground * 100 < total * HijackGroundPercent)
