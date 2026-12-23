@@ -409,7 +409,8 @@ public sealed class CMUGunGameTest : GameTest
                 crowd.Add(player);
             }
             CheckSpacing();
-            state.ChangeMobState(attacker.Body, MobState.Critical, origin: attacker.Body);
+            // The second stage can be a Wendigo or biomorph, which skips critical entirely.
+            state.ChangeMobState(attacker.Body, MobState.Dead, origin: attacker.Body);
             rule.NextMove = SGameTiming.CurTime;
         });
 
@@ -441,7 +442,7 @@ public sealed class CMUGunGameTest : GameTest
             foreach (var player in crowd)
                 rule.Players.Remove(player.Mind);
             Assert.That(rule.RelocateAt, Is.Null);
-            state.ChangeMobState(attacker.Body, MobState.Critical, origin: victim.Body);
+            state.ChangeMobState(attacker.Body, MobState.Dead, origin: victim.Body);
         });
         await Pair.RunTicksSync(2);
         await Server.WaitAssertion(() =>
