@@ -1215,6 +1215,10 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
         if (IsWoundPhysiologySuspended(body) || Unrevivable.IsUnrevivable(body))
             return;
 
+        // CMU14: natural wound healing is suspended once the patient is dead.
+        if (TryComp<MobStateComponent>(body, out var mobState) && mobState.CurrentState == MobState.Dead)
+            return;
+
         var dirty = false;
         var untreatedBlocked = HasUntreatedBurden(pw);
         var partHealth = CompOrNull<BodyPartHealthComponent>(partUid);
@@ -1267,7 +1271,8 @@ public abstract partial class SharedCMUWoundsSystem : EntitySystem
             // Commit this row before aggregate observers can heal, replace or
             // delete tissue. A callback must never leave an old row write pending.
             var revision = pw.Revision;
-            ApplyWoundHealingDamage(body, partUid, w.Type, healing, groupRemaining);
+            // CMU14: natural wound healing only closes the treated wound ledger entry.
+            // It no longer restores aggregate Brute/Burn damage; damage recovery requires actual treatment.
             if (!IsEnabled() || !IsCurrentWoundOwner(body, partUid, part, pw) || pw.Revision != revision ||
                 !ReferenceEquals(partHealth, CompOrNull<BodyPartHealthComponent>(partUid)) ||
                 !ReferenceEquals(bodyDamage, CompOrNull<DamageableComponent>(body)) ||
