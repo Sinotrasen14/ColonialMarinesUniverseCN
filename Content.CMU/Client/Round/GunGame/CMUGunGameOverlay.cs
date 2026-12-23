@@ -69,6 +69,8 @@ public sealed class CMUGunGameOverlay(IEntityManager entities, IPlayerManager pl
 {
     private static readonly Color Safe = Color.FromHex("#72EDC4");
     private static readonly Color Warning = Color.FromHex("#FFBE58");
+    internal const float RadarInset = 16;
+    internal static float RadarRadius(float width) => Math.Clamp(width * 0.058f, 46f, 76f);
     private readonly CMUGunGameRings _worldRings = new();
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 
@@ -88,8 +90,8 @@ public sealed class CMUGunGameOverlay(IEntityManager entities, IPlayerManager pl
         var position = entities.System<SharedTransformSystem>().GetMapCoordinates(uid);
         if (entities.TryGetComponent(uid, out CMUGunGameRadarComponent? radar))
         {
-            var radius = Math.Clamp(bounds.Width * 0.058f, 46f, 76f);
-            var origin = new Vector2(bounds.Right - radius - 16, bounds.Top + radius + 16);
+            var radius = RadarRadius(bounds.Width);
+            var origin = new Vector2(bounds.Right - radius - RadarInset, bounds.Top + radius + RadarInset);
             var grid = Safe.WithAlpha(0.35f);
             handle.DrawCircle(origin, radius, Color.FromHex("#04191ED4"));
             handle.DrawCircle(origin, radius, Safe.WithAlpha(0.8f), false);

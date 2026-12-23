@@ -3,10 +3,12 @@ using System.Numerics;
 using Content.Client.CMU14.Lobby;
 using Content.Client.CMU14.Round.GunGame;
 using Content.Client.Lobby.UI;
+using Content.Client.UserInterface.Systems.Ghost.Widgets;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.Round;
 using Content.Server.CMU14.Round.GunGame;
 using Content.Server.GameTicking;
+using Content.Server.Ghost;
 using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Evolution;
@@ -16,12 +18,15 @@ using Content.Shared.CMU14.util;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.GameTicking;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Preferences;
+using Content.Shared.Roles;
+using Content.Shared.Roles.Components;
 using Content.Shared.Storage;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Client.GameObjects;
@@ -38,8 +43,8 @@ public sealed class CMUGunGameTestLateJoin : GameTest
 {
     public override PoolSettings PoolSettings => new() { Dirty = true, InLobby = true };
 
-    [Test, CancelAfter(300000)]
-    public async Task JoinFromArmory()
+    [TestCase(false), TestCase(true), CancelAfter(300000)]
+    public async Task JoinFromArmory(bool observeFirst)
     {
         var ticker = Server.System<GameTicker>();
         var look = new CMUGunGameLook { Hair = new(5, new CMUGunGameTint(80, 125, 200)) };
@@ -70,9 +75,16 @@ public sealed class CMUGunGameTestLateJoin : GameTest
             panel.SelectSlot(7);
             panel.ChooseStyle(5);
             panel.Paint(look.Hair.Color, true);
-            lobby.Lineup.JoinGunGame();
+            if (!observeFirst)
+                lobby.Lineup.JoinGunGame();
         });
         await Pair.RunSeconds(1);
+        if (observeFirst)
+        {
+            await Server.WaitPost(() => ticker.JoinAsObserver(ServerSession!));
+            await Pair.RunSeconds(1);
+            await JoinFromGhostToolbar();
+        }
         await Server.WaitAssertion(() =>
         {
             var player = SEntMan.EntityQuery<CMUGunGameRuleComponent>().Single().Players.Values.Single();
@@ -80,7 +92,55 @@ public sealed class CMUGunGameTestLateJoin : GameTest
             Assert.That(ticker.PlayerGameStatuses[ServerSession.UserId], Is.EqualTo(PlayerGameStatus.JoinedGame));
             Assert.That(SComp<CMUGunGameComponent>(player.Body).Level, Is.EqualTo(1));
             Assert.That(SComp<CMUGunGameOutfitComponent>(player.Body).Look, Is.EqualTo(look));
+            Assert.That(Server.System<SharedRoleSystem>().MindHasRole<ObserverRoleComponent>(player.Mind), Is.False);
         });
+
+        if (!observeFirst)
+            return;
+
+        await Server.WaitPost(() =>
+        {
+            var player = SEntMan.EntityQuery<CMUGunGameRuleComponent>().Single().Players.Values.Single();
+            player.Stage = 1;
+            player.Advancing = true;
+        });
+        await Pair.RunSeconds(1);
+        var original = EntityUid.Invalid;
+        EntityUid? weapon = null;
+        await Server.WaitAssertion(() =>
+        {
+            var player = SEntMan.EntityQuery<CMUGunGameRuleComponent>().Single().Players.Values.Single();
+            original = player.Body;
+            weapon = player.Weapon;
+            Assert.That(SComp<CMUGunGameComponent>(original).Level, Is.EqualTo(2));
+            Assert.That(Server.System<GhostSystem>().OnGhostAttempt(player.Mind, false), Is.True);
+        });
+        await Pair.RunSeconds(1);
+        await JoinFromGhostToolbar();
+        await Server.WaitAssertion(() =>
+        {
+            var player = SEntMan.EntityQuery<CMUGunGameRuleComponent>().Single().Players.Values.Single();
+            Assert.That(ServerSession!.AttachedEntity, Is.EqualTo(original));
+            Assert.That(player.Body, Is.EqualTo(original));
+            Assert.That(player.Weapon, Is.EqualTo(weapon));
+            Assert.That(SComp<CMUGunGameComponent>(original).Level, Is.EqualTo(2));
+        });
+    }
+
+    private async Task JoinFromGhostToolbar()
+    {
+        await Server.WaitAssertion(() => Assert.That(SEntMan.HasComponent<GhostComponent>(ServerSession!.AttachedEntity)));
+        await Client.WaitAssertion(() =>
+        {
+            var gui = Client.ResolveDependency<IUserInterfaceManager>().GetActiveUIWidgetOrNull<GhostGui>();
+            Assert.That(gui?.VisibleInTree, Is.True);
+            var join = gui!.FindControl<Button>("LateJoinButton");
+            Assert.That(join.Text, Is.EqualTo(Loc.GetString("cmu-gun-game-join")));
+            Assert.That(join.Disabled, Is.False);
+            CEntMan.EntityNetManager.SendSystemNetworkMessage(new TickerJoinLobbyEvent());
+            CEntMan.EntityNetManager.SendSystemNetworkMessage(new TickerJoinLobbyEvent());
+        });
+        await Pair.RunSeconds(1);
     }
 }
 
@@ -124,6 +184,22 @@ public sealed class CMUGunGameTest : GameTest
             Assert.That(playlist.Count, Is.GreaterThan(1));
             Assert.That(playlist.Select(song => song.ID), Is.Unique);
             music.Open();
+            using var hud = new LayoutContainer();
+            var button = new Button { Text = Loc.GetString("cmu-gun-game-music") };
+            hud.AddChild(button);
+            LayoutContainer.SetAnchorPreset(button, LayoutContainer.LayoutPreset.TopRight);
+            LayoutContainer.SetGrowHorizontal(button, LayoutContainer.GrowDirection.Begin);
+            foreach (var (width, scale) in new[] { (800, 1f), (1100, 1.25f), (1920, 2f) })
+            {
+                CMUGunGameMusicSystem.PositionSoundtrack(button, width, scale);
+                var size = new Vector2(width / scale, 600);
+                hud.Measure(size);
+                hud.Arrange(new UIBox2(Vector2.Zero, size));
+                Assert.That(button.Position.Y * scale,
+                    Is.GreaterThan(CMUGunGameOverlay.RadarInset + 2 * CMUGunGameOverlay.RadarRadius(width)));
+                Assert.That((button.Position.X + button.Size.X) * scale,
+                    Is.EqualTo(width - CMUGunGameOverlay.RadarInset).Within(1));
+            }
             using var panel = new CMUGunGameLobbyPanel();
             panel.SetActive(true);
             var gear = panel.FindControl<BoxContainer>("Gear");

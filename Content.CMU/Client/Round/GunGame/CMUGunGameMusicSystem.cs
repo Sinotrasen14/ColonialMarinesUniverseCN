@@ -39,6 +39,8 @@ public sealed partial class CMUGunGameMusicSystem : EntitySystem
     private Label? _nowPlaying;
     private Button? _button;
     private InGameScreen? _screen;
+    private Control? _viewport;
+    private (int Width, float Scale) _layout;
     private EntityUid? _stream;
     private JukeboxPrototype? _current;
     private TimeSpan _next;
@@ -148,16 +150,30 @@ public sealed partial class CMUGunGameMusicSystem : EntitySystem
         {
             _screen = screen;
             var parent = screen.FindControl<LayoutContainer>("ViewportContainer");
+            _viewport = screen.FindControl<Control>("MainViewport");
+            _layout = default;
             _button?.Orphan();
-            _button = new Button { Text = Loc.GetString("cmu-gun-game-music") };
+            _button = new Button { Name = "GunGameSoundtrack", Text = Loc.GetString("cmu-gun-game-music") };
             _button.OnPressed += _ => Open();
             parent.AddChild(_button);
-            LayoutContainer.SetAnchorPreset(_button, LayoutContainer.LayoutPreset.TopLeft);
-            LayoutContainer.SetMarginLeft(_button, 14);
-            LayoutContainer.SetMarginTop(_button, 14);
+            LayoutContainer.SetAnchorPreset(_button, LayoutContainer.LayoutPreset.TopRight);
+            LayoutContainer.SetGrowHorizontal(_button, LayoutContainer.GrowDirection.Begin);
+        }
+        if (_viewport != null && _button != null && _layout != (_viewport.PixelWidth, _viewport.UIScale))
+        {
+            _layout = (_viewport.PixelWidth, _viewport.UIScale);
+            PositionSoundtrack(_button, _layout.Width, _layout.Scale);
         }
         if (Enabled && _time.CurTime >= _next)
             Next();
+    }
+
+    internal static void PositionSoundtrack(Button button, int width, float scale)
+    {
+        // The radar is drawn in viewport pixels. Layout margins use scaled UI units.
+        var bottom = CMUGunGameOverlay.RadarInset + 2 * CMUGunGameOverlay.RadarRadius(width);
+        LayoutContainer.SetMarginRight(button, -CMUGunGameOverlay.RadarInset / scale);
+        LayoutContainer.SetMarginTop(button, (bottom + 8) / scale);
     }
 
     private void Hide()
@@ -166,6 +182,7 @@ public sealed partial class CMUGunGameMusicSystem : EntitySystem
         _button?.Orphan();
         _button = null;
         _screen = null;
+        _viewport = null;
         _next = TimeSpan.Zero;
         _queue.Clear();
         Stop();

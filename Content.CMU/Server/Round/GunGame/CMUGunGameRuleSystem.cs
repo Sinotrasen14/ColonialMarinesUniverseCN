@@ -7,6 +7,7 @@ using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Mind;
+using Content.Shared._RMC14.Admin.AdminGhost;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Xenonids.CriticalGrace;
@@ -17,6 +18,7 @@ using Content.Shared.CCVar;
 using Content.Shared.CMU14.Round.GunGame;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.Ghost.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Item;
@@ -24,6 +26,8 @@ using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Projectiles;
+using Content.Shared.Roles;
+using Content.Shared.Roles.Components;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Components;
@@ -44,6 +48,7 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private CmtvSystem _broadcast = default!;
     [Dependency] private MindSystem _mind = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private MetaDataSystem _meta = default!;
@@ -74,8 +79,10 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
 
     private void OnLook(CMUGunGameLookRequest ev, EntitySessionEventArgs args)
     {
-        if (GameTicker.RunLevel != GameRunLevel.PreRoundLobby ||
-            (GameTicker.CurrentPreset ?? GameTicker.Preset)?.ID != "CMUGunGame" || !ev.Look.IsValid)
+        if ((GameTicker.CurrentPreset ?? GameTicker.Preset)?.ID != "CMUGunGame" || !ev.Look.IsValid ||
+            GameTicker.RunLevel == GameRunLevel.PostRound ||
+            !GameTicker.PlayerGameStatuses.TryGetValue(args.SenderSession.UserId, out var status) ||
+            status == PlayerGameStatus.JoinedGame)
             return;
 
         _looks[args.SenderSession.UserId] = ev.Look;
@@ -132,10 +139,43 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
             status == PlayerGameStatus.JoinedGame || !ev.Look.IsValid || !TryGetArena(out _))
             return;
 
+        _looks[session.UserId] = ev.Look;
+        LateJoin(session);
+    }
+
+    internal void JoinFromGhost(ICommonSession session)
+    {
+        if (GameTicker.RunLevel != GameRunLevel.InRound || !TryGetArena(out var arena) ||
+            !GameTicker.PlayerGameStatuses.TryGetValue(session.UserId, out var status) ||
+            status != PlayerGameStatus.JoinedGame || _broadcast.IsCameraAccount(session.UserId) ||
+            session.AttachedEntity is not { } ghost || !HasComp<GhostComponent>(ghost) ||
+            HasComp<RMCAdminGhostComponent>(ghost) ||
+            !_mind.TryGetMind(session.UserId, out var mindId, out var mind) || mind.CurrentEntity != ghost)
+            return;
+
+        if (!arena.Comp.Players.TryGetValue(mindId.Value, out var player))
+        {
+            if (!GameTicker.DisallowLateJoin && mind.OwnedEntity == ghost && _roles.MindHasRole<ObserverRoleComponent>(mindId.Value))
+                LateJoin(session);
+            return;
+        }
+
+        // Pending replacements (including missing bodies) are already handled by ActiveTick.
+        // Reclaiming a fighter must never refill their health or equipment.
+        if (player.Respawning || player.Advancing || TerminatingOrDeleted(player.Body))
+            return;
+
+        if (mind.OwnedEntity == player.Body)
+            _mind.UnVisit(session);
+        else if (mind.OwnedEntity == ghost && !_mind.TryGetMind(player.Body, out _, out _))
+            _mind.TransferTo(mindId.Value, player.Body, ghostCheckOverride: true);
+    }
+
+    private void LateJoin(ICommonSession session)
+    {
         // Use the normal late-join checks, but Gun Game has no station job to select.
         if (_admins.IsAdmin(session) && _config.GetCVar(CCVars.AdminDeadminOnJoin))
             _admins.DeAdmin(session);
-        _looks[session.UserId] = ev.Look;
         GameTicker.MakeJoinGame(session, EntityUid.Invalid);
     }
 
@@ -163,6 +203,8 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
     private void Join(Entity<CMUGunGameRuleComponent> rule, ICommonSession session, string name)
     {
         var mind = _mind.GetMind(session.UserId) ?? _mind.CreateMind(session.UserId, name).Owner;
+        if (_roles.MindHasRole<ObserverRoleComponent>(mind))
+            _roles.MindRemoveRole<ObserverRoleComponent>(mind);
         JoinMind(rule, mind, name, _looks.GetValueOrDefault(session.UserId));
     }
 

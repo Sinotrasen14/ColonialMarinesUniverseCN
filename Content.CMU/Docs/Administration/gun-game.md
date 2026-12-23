@@ -6,6 +6,8 @@ Run `setgamepreset CMUGunGame` with round admin permissions in the lobby before 
 
 The Gun Game armory replaces the lobby lineup while this preset is selected. If the match has already started, choose your look and press **Join Gun Game** to enter at stage one. The server still enforces the round's late-join setting.
 
+If you chose **Observe**, press **Join Gun Game** on the ghost toolbar to enter at stage one with your selected look. If you ghosted during a fight, the same button returns you to your fighter at your current stage with your health and gear intact. If your body is gone, the usual respawn rules apply.
+
 Choose a slot along the top, then pick a thumbnail. The slashed circle clears optional gear. Uniforms, jackets, headwear, masks and eyewear each have 63 choices. Gloves have 42 and footwear has 56. The Hair tab offers 62 hairstyles and a bald option. Older saved outfits open with no hair selected.
 
 Each slot remembers its own tint. Drag on the wheel and use the brightness strip, enter a hex color and press Enter, or choose one of 28 swatches. Switch to Xeno to tint the xeno independently. Xeno brightness stays at or above 70% and saturation at or below 75% for visibility. Shuffle rolls a complete look and Reset restores the defaults.
@@ -18,7 +20,7 @@ The server remembers each player's choices for the round. Human stages draw clot
 
 ## Soundtrack
 
-Open **Soundtrack** from the armory or the upper left of the match HUD. Enable **Play in match** to hear music during Gun Game. Search the jukebox catalog and check the tracks you want. **Clear** empties the playlist and **All** restores the whole catalog. **Shuffle** plays the selection in random order. During play, press **Skip** to advance to the next song.
+Open **Soundtrack** from the armory or below the radar in the upper right of the match HUD. Enable **Play in match** to hear music during Gun Game. Search the jukebox catalog and check the tracks you want. **Clear** empties the playlist and **All** restores the whole catalog. **Shuffle** plays the selection in random order. During play, press **Skip** to advance to the next song.
 
 Music starts off. Your playlist, volume, shuffle and playback preferences are saved locally. Only you hear your music.
 
