@@ -464,3 +464,16 @@
   - type: ExaminableCharacter
   - type: MobGibbedByExplosionType
   - type: RMCCanBeFultoned
+  - type: FlareStomper
+  - type: EmoteOnDamage
+    emotes:
+    - Scream
+    emoteChance: 1
+    damageThreshold: 5
+    emoteCooldown: 6
+    withChat: true
+    hiddenFromChatWindow: true
+  - type: GaspOnAsphyxiation
+  - type: YautjaTrophySource
+  - type: CMUBurnPanic
+  - type: CMUCombatHearing
