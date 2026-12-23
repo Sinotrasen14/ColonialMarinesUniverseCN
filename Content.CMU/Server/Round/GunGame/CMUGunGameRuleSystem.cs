@@ -7,6 +7,7 @@ using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Mind;
+using Content.Server.NPC.HTN;
 using Content.Shared._RMC14.Admin.AdminGhost;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.TacticalMap;
@@ -16,6 +17,9 @@ using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.Actions;
 using Content.Shared.CCVar;
 using Content.Shared.CMU14.Round.GunGame;
+using Content.Shared.CMU14.Threats.Mobs.Biomorph;
+using Content.Shared.CMU14.Threats.Mobs.Wendigo;
+using Content.Shared.CMU14.Threats.Mobs.Wendigo.Pack;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost.Components;
@@ -98,14 +102,32 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
     protected override void Started(EntityUid uid, CMUGunGameRuleComponent component, GameRuleComponent gameRule,
         GameRuleStartedEvent args)
     {
-        // Roll once on the rule, before anyone joins. Keep the YAML opener and finale in place.
-        var stages = component.Stages;
-        if (stages.Count <= 3)
-            return;
+        component.Stages = RollLadder(component);
+    }
 
-        var middle = stages.GetRange(1, stages.Count - 2);
-        RobustRandom.Shuffle(middle);
-        component.Stages = [stages[0], .. middle.Take(30), stages[^1]];
+    internal List<CMUGunGameStage> RollLadder(CMUGunGameRuleComponent rule)
+    {
+        // Draw once for the whole round. Unused starting pistols can still turn up later.
+        var opener = RobustRandom.Pick(rule.Pistols);
+        var weapons = rule.Weapons.Concat(rule.Pistols).Where(s => s != opener).ToList();
+        var threats = rule.Threats.ToList();
+        var xenos = rule.Xenos.SkipLast(1).ToList();
+        RobustRandom.Shuffle(weapons);
+        RobustRandom.Shuffle(threats);
+        RobustRandom.Shuffle(xenos);
+
+        // Use distinct gaps between weapons, leaving a weapon immediately before the finale.
+        var ladder = new List<CMUGunGameStage>(32) { opener };
+        ladder.AddRange(weapons.Take(21));
+        var gaps = Enumerable.Range(1, ladder.Count - 1).ToList();
+        RobustRandom.Shuffle(gaps);
+        var creatures = threats.Take(4).Concat(xenos.Take(5)).ToList();
+        RobustRandom.Shuffle(creatures);
+        var index = 0;
+        foreach (var gap in gaps.Take(creatures.Count).OrderDescending())
+            ladder.Insert(gap, creatures[index++]);
+        ladder.Add(rule.Xenos[^1]);
+        return ladder;
     }
 
     private void OnRoundStart(RulePlayerSpawningEvent ev)
@@ -229,6 +251,11 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
         var body = EntityManager.CreateEntityUninitialized(stage.Body, at);
         RemComp<GhostTakeoverAvailableComponent>(body);
         RemComp<GhostRoleComponent>(body);
+        // Arena creatures have no NPC controller, pack allies, or infection team.
+        RemComp<HTNComponent>(body);
+        RemComp<CMUWendigoJobComponent>(body);
+        RemComp<CMUWendigoPackComponent>(body);
+        RemComp<BiomorphComponent>(body);
         EntityManager.InitializeAndStartEntity(body, true);
         if (HasComp<XenoComponent>(body))
         {
@@ -237,9 +264,13 @@ public sealed partial class CMUGunGameRuleSystem : GameRuleSystem<CMUGunGameRule
             _appearance.SetData(body, XenoHiveVisuals.Color, player.Look.XenoColor);
             RemComp<XenoEvolutionComponent>(body);
             RemComp<XenoDevolveComponent>(body);
+        }
+
+        if (stage.Weapon == null)
+        {
             foreach (var action in _actions.GetActions(body).ToArray())
             {
-                if (MetaData(action.Owner).EntityPrototype?.ID is "ActionXenoEvolve" or "ActionXenoDevolve")
+                if (MetaData(action.Owner).EntityPrototype?.ID is "ActionXenoEvolve" or "ActionXenoDevolve" or "ActionXenoWatch")
                     _actions.RemoveAction(body, action.Owner);
             }
         }

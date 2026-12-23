@@ -1,4 +1,6 @@
 cmu-gun-game-name = Gun Game
+cmu-gun-game-lesser-wendigo = Lesser Wendigo
+cmu-gun-game-suppressed-pistol = Suppressed Beretta M92X
 cmu-gun-game-join = Join Gun Game
 cmu-gun-game-tab-hair = Hair
 cmu-gun-game-look-hair = Hairstyle

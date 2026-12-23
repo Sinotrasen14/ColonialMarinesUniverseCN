@@ -7,7 +7,11 @@ namespace Content.Server.CMU14.Round.GunGame;
 [RegisterComponent]
 public sealed partial class CMUGunGameRuleComponent : Component
 {
-    [DataField(required: true)] public List<CMUGunGameStage> Stages = new();
+    [DataField(required: true)] public List<CMUGunGameStage> Pistols = new();
+    [DataField(required: true)] public List<CMUGunGameStage> Weapons = new();
+    [DataField(required: true)] public List<CMUGunGameStage> Threats = new();
+    [DataField(required: true)] public List<CMUGunGameStage> Xenos = new();
+    public List<CMUGunGameStage> Stages = new();
     [DataField] public int Radius = 32;
     [DataField] public int SpawnOffset = 6;
     [DataField] public int SpawnSpacing = 6;
