@@ -9,11 +9,17 @@ using Content.Server.CMU14.Round;
 using Content.Server.CMU14.Round.GunGame;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
+using Content.Server.NPC.HTN;
 using Content.Shared._RMC14.TacticalMap;
+using Content.Shared._RMC14.Weapons.Ranged;
+using Content.Shared._RMC14.Weapons.Ranged.IFF;
+using Content.Shared._RMC14.Weapons.Ranged.Whitelist;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.CMU14.Round.GunGame;
+using Content.Shared.CMU14.Threats.Mobs.Biomorph;
+using Content.Shared.CMU14.Threats.Mobs.Wendigo.Pack;
 using Content.Shared.CMU14.util;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -307,16 +313,29 @@ public sealed class CMUGunGameTest : GameTest
             SSpawnAtPosition("CMSpawnPointSurvivor", new EntityCoordinates(map.Grid, separation + 0.5f, 0.5f));
             var uid = ticker.AddGameRule(Rule);
             rule = SComp<CMUGunGameRuleComponent>(uid);
-            var configured = rule.Stages.ToArray();
+            var configured = rule.Pistols.Concat(rule.Weapons).Concat(rule.Threats).Concat(rule.Xenos).ToArray();
             Assert.That(ticker.StartGameRule(uid), Is.True);
             order = rule.Stages.ToArray();
-            Assert.That(order, Has.Length.EqualTo(32));
-            Assert.That(order[0].Weapon?.Id, Is.EqualTo("CMWeaponPistolM1984"));
-            Assert.That(order[^1].Body.Id, Is.EqualTo("CMXenoRavager"));
-            Assert.That(configured.Length, Is.EqualTo(62));
+            Assert.That(rule.Pistols.Count, Is.GreaterThan(1));
+            Assert.That(rule.Threats.Count, Is.GreaterThan(4));
             Assert.That(configured.Select(s => (s.Weapon ?? s.Body).Id), Is.Unique);
-            Assert.That(order, Is.SubsetOf(configured));
-            Assert.That(order.Select(s => (s.Weapon ?? s.Body).Id), Is.Unique);
+            CheckRoll(order);
+            for (var i = 0; i < 100; i++)
+                CheckRoll(system.RollLadder(rule));
+
+            void CheckRoll(IReadOnlyList<CMUGunGameStage> roll)
+            {
+                Assert.That(roll.Count, Is.EqualTo(32));
+                Assert.That(rule.Pistols, Does.Contain(roll[0]));
+                Assert.That(roll[^1].Body.Id, Is.EqualTo("CMXenoRavager"));
+                Assert.That(roll, Is.SubsetOf(configured));
+                Assert.That(roll.Select(s => (s.Weapon ?? s.Body).Id), Is.Unique);
+                Assert.That(roll.Count(s => s.Weapon != null), Is.EqualTo(22));
+                Assert.That(roll.Count(rule.Threats.Contains), Is.EqualTo(4));
+                Assert.That(roll.Count(rule.Xenos.Contains), Is.EqualTo(6));
+                for (var i = 1; i < roll.Count; i++)
+                    Assert.That(roll[i].Weapon != null || roll[i - 1].Weapon != null, Is.True);
+            }
 
             system.PrepareArena(rule, map.MapId);
             Assert.That(rule.Radius, Is.EqualTo(32));
@@ -334,11 +353,11 @@ public sealed class CMUGunGameTest : GameTest
             CheckRadar();
             Assert.That(SComp<CMUGunGameOutfitComponent>(victim.Body).Look, Is.EqualTo(look));
 
-            // Exercise the unselected half too, so a broken stage cannot hide behind the random draw.
+            // Exercise every unselected prototype without drawing a second random subset.
             extra = ticker.AddGameRule(Rule);
             remainder = SComp<CMUGunGameRuleComponent>(extra);
-            remainder.Stages = [configured[0], .. configured.Except(order), configured[^1]];
             Assert.That(ticker.StartGameRule(extra), Is.True);
+            remainder.Stages = [order[0], .. configured.Except(order)];
             system.PrepareArena(remainder, map.MapId);
             var third = minds.CreateMind(null).Owner;
             system.JoinMind((extra, remainder), third, "Tester", look);
@@ -437,11 +456,10 @@ public sealed class CMUGunGameTest : GameTest
         });
         await Pair.RunTicksSync(2);
 
-        for (var level = 1; level < rule.Stages.Count; level++)
+        for (var level = 1; level < remainder.Stages.Count; level++)
         {
             await Server.WaitAssertion(() =>
             {
-                CheckStage(level);
                 CheckBody(tester, remainder.Stages[level]);
                 if (level + 1 < remainder.Stages.Count)
                 {
@@ -450,6 +468,15 @@ public sealed class CMUGunGameTest : GameTest
                 }
                 else
                     ticker.EndGameRule(extra);
+            });
+            await Pair.RunTicksSync(2);
+        }
+
+        for (var level = 1; level < rule.Stages.Count; level++)
+        {
+            await Server.WaitAssertion(() =>
+            {
+                CheckStage(level);
                 Assert.That(rule.Winner, Is.Null);
                 state.ChangeMobState(victim.Body, MobState.Critical, origin: attacker.Body);
                 state.ChangeMobState(victim.Body, MobState.Dead, origin: attacker.Body);
@@ -557,6 +584,10 @@ public sealed class CMUGunGameTest : GameTest
             Assert.That(SEntMan.HasComponent<TacticalMapUserComponent>(body));
             Assert.That(Server.System<SharedXenoHiveSystem>().HasHive(body), Is.False);
             Assert.That(SEntMan.HasComponent<XenoEvolutionComponent>(body), Is.False);
+            Assert.That(SEntMan.HasComponent<XenoComponent>(body), Is.EqualTo(rule.Xenos.Contains(stage)), stage.Body.Id);
+            Assert.That(SEntMan.HasComponent<HTNComponent>(body), Is.False);
+            Assert.That(SEntMan.HasComponent<BiomorphComponent>(body), Is.False);
+            Assert.That(SEntMan.HasComponent<CMUWendigoPackComponent>(body), Is.False);
             Assert.That(SComp<MetaDataComponent>(body).EntityPrototype!.ID, Is.EqualTo(stage.Body.Id));
             if (SEntMan.HasComponent<XenoComponent>(body))
             {
@@ -572,9 +603,17 @@ public sealed class CMUGunGameTest : GameTest
             Assert.That(Server.System<SharedHandsSystem>().TryGetActiveItem(body, out var gun), Is.True);
             Assert.That(gun, Is.EqualTo(player.Weapon));
             Assert.That(SComp<MetaDataComponent>(gun!.Value).EntityPrototype!.ID, Is.EqualTo(stage.Weapon?.Id));
+            if (SEntMan.TryGetComponent<GunIFFComponent>(gun.Value, out var iff))
+                Assert.That(iff.Enabled, Is.False, stage.Weapon?.Id);
+            Assert.That(SEntMan.HasComponent<GunIDLockComponent>(gun.Value), Is.False, stage.Weapon?.Id);
+            Assert.That(SEntMan.HasComponent<GunUserWhitelistComponent>(gun.Value), Is.False, stage.Weapon?.Id);
+            Assert.That(SEntMan.HasComponent<GunRequiresSkillsComponent>(gun.Value), Is.False, stage.Weapon?.Id);
             Assert.That(Server.System<SharedGunSystem>().GetAmmoCount(gun!.Value), Is.Positive, stage.Weapon?.Id);
             Assert.That(inventory.TryGetSlotEntity(body, "pocket1", out var pouch), Is.True);
-            Assert.That(SComp<StorageComponent>(pouch!.Value).Container.ContainedEntities, Has.Count.EqualTo(2), stage.Weapon?.Id);
+            var spares = SComp<StorageComponent>(pouch!.Value).Container.ContainedEntities;
+            Assert.That(spares, Has.Count.EqualTo(2), stage.Weapon?.Id);
+            foreach (var spare in spares)
+                Assert.That(SComp<MetaDataComponent>(spare).EntityPrototype!.ID, Is.EqualTo(stage.Magazine?.Id), stage.Weapon?.Id);
         }
     }
 }

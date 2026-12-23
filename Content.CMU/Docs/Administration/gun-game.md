@@ -16,7 +16,7 @@ Click an empty `+` slot, name the current outfit and save. Click a saved name to
 
 Use the arrows beside the rotation button to turn the marine, or pause automatic rotation to inspect a side. Automatic rotation starts paused when reduced motion is enabled.
 
-The server remembers each player's choices for the round. Human stages draw clothing directly on the character sprite. These visuals grant no armor, inventory space or item effects. All gun stages get the same functional ammo pouch. Xeno stages keep their caste and strain sprites with the selected color tint. The ape keeps its usual appearance. Choices survive respawns and stage changes without changing saved characters.
+The server remembers each player's choices for the round. Human stages draw clothing directly on the character sprite. These visuals grant no armor, inventory space or item effects. All gun stages get the same functional ammo pouch. Xeno stages keep their caste and strain sprites with the selected color tint. Other creatures keep their usual appearance. Choices survive respawns and stage changes without changing saved characters.
 
 ## Soundtrack
 
@@ -26,7 +26,9 @@ Music starts off. Your playlist, volume, shuffle and playback preferences are sa
 
 ## Playing
 
-Everyone starts with the M4A3 service pistol and finishes as a Ravager. The server draws 30 different middle stages from a pool of 60 once per round. Everyone follows that same 32-stage ladder, including late joiners.
+Everyone follows the same 32-stage ladder, including late joiners. Each round starts with a random pistol and ends as a Ravager. The server picks 22 weapons, four creature threats and six xenos including those two stages. No stage repeats. At least one weapon separates every pair of nonhuman stages.
+
+The six possible threats are the ape, invasive carp, spider biomorph, grunt biomorph, Wendigo and Lesser Wendigo. Arena biomorphs cannot spread infection, and creatures can attack others of their own kind.
 
 Bringing another contestant from alive to critical or directly to dead advances you one stage and restores full health at your current position. A death following a crit gives no extra credit. The downed player respawns outside the border at their current stage. Self-inflicted and environmental downs give no credit. A down on the last stage wins the round.
 
@@ -40,7 +42,13 @@ Gun Game players see warm daylight outdoors, indoors and in caves. Walls still b
 
 ## Tuning the round
 
-Edit [gun_game.yml](../../Resources/Prototypes/CMU14/RoundSetup/GameModes/gun_game.yml). The first and last entries in `stages` stay fixed. Keep at least 30 unique entries between them. Each middle entry has the same chance of selection regardless of how the list is grouped. Use a playable entity prototype for `body`, including a direct strain prototype for a specialized xeno. The optional `label` is a Fluent key for the stage name. Gun stages use a loaded `weapon` prototype and a matching `magazine`. The marine's pouch holds two spares.
+Edit the four lists in [gun_game.yml](../../Resources/Prototypes/CMU14/RoundSetup/GameModes/gun_game.yml). Keep each weapon or creature unique across the lists.
+
+- `pistols` supplies the opener. Unused pistols join `weapons` for the remaining 21 gun stages. Keep at least one pistol and at least 22 guns in total.
+- `threats` needs at least four playable creatures.
+- `xenos` needs at least six castes or strains. Its last entry is the guaranteed finale. The server draws five from the rest.
+
+Use a playable entity prototype for `body`, including a direct strain prototype for a specialized xeno. The optional `label` is a Fluent key for the stage name. Gun stages use a loaded `weapon` prototype and a matching `magazine`. The pouch holds two spare magazines, speedloaders or handfuls of shells.
 
 The default `radius` is 32 tiles. Each `moveInterval` of 90 seconds starts a new rotation with a `moveWarning` of 30 seconds. Keep the warning shorter than the interval. The centers come from area labels and spawn markers on the primary map level.
 
