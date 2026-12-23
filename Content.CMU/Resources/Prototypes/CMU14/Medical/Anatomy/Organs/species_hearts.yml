@@ -1,0 +1,13 @@
+# CMU14: species that originally had no heart receive a CMU-compatible heart so
+# defibrillation, cardiac physiology, organ injury and surgery follow the same
+# CMU medical pipeline as humans.
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganHumanInternal, OrganDionaMetabolizer ]
+  id: CMUOrganDionaHeart
+  name: diona heart
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganHumanInternal, OrganSlimePersonMetabolizer ]
+  id: CMUOrganSlimeHeart
+  name: slime heart
