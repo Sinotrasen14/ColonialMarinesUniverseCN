@@ -1,3 +1,11 @@
+-air-alarm-state-name = { $state ->
+    [normal] 正常
+    [warning] 警告
+    [danger] 危险
+    [emagged] 已被破解
+   *[invalid] 无效
+}
+
 air-alarm-ui-title = 空气警报器
 air-alarm-ui-access-denied = 访问权限不足！
 air-alarm-ui-window-pressure-label = 压力

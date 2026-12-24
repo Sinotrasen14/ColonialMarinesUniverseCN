@@ -1,3 +1,13 @@
+-solution-vague-fill-level =
+    { $fillLevel ->
+        [full] [color=white]全满[/color]
+        [mostlyfull] [color=#DFDFDF]接近全满[/color]
+        [halffull] [color=#C8C8C8]半满[/color]
+        [halfempty] [color=#C8C8C8]半空[/color]
+        [mostlyempty] [color=#A4A4A4]接近全空[/color]
+       *[empty] [color=gray]空[/color]
+    }
+
 shared-solution-container-component-on-examine-main-text = 它含有{INDEFINITE($desc)} [color={$color}]{$colorName} {$desc}[/color] { $chemCount ->
     [1] chemical.
    *[other] mixture of chemicals.

@@ -36,6 +36,8 @@ namespace Content.Shared.Localizations
 
             _loc.AddFunction(english, "MAKEPLURAL", FormatMakePlural);
             _loc.AddFunction(english, "MANY", FormatMany);
+            // Chinese has no plural forms, so its messages get the word back unchanged.
+            _loc.AddFunction(chinese, "MAKEPLURAL", args => args.Args[0]);
 
             // During migration, the existing UI translations still live in en-US.
             _loc.SetFallbackCulture(english);

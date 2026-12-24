@@ -1,3 +1,12 @@
+-entity-heater-setting-name =
+    { $setting ->
+        [off] 关闭
+        [low] 低
+        [medium] 中
+        [high] 高
+       *[other] 未知
+    }
+
 entity-heater-examined = 它被设为{ $setting ->
     [off] [color=gray]{ -entity-heater-setting-name(setting: "off") }[/color]
     [low] [color=yellow]{ -entity-heater-setting-name(setting: "low") }[/color]

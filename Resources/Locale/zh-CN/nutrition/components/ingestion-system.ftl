@@ -1,3 +1,14 @@
+# $verb arrives in English from the messages below and already translated from edible-force-feed-success.
+-edible-satiated = { $satiated ->
+    [true] 你觉得自己再也{ $verb ->
+        [eat] 吃
+        [drink] 喝
+        [swallow] 吞
+       *[other] { $verb }
+    }不下了。
+   *[false] {""}
+}
+
 ingestion-you-need-to-hold-utensil = 你需要手持{INDEFINITE($utensil)} {$utensil}才能吃那个！
 ingestion-try-use-is-empty = {CAPITALIZE(THE($entity))}是空的！
 ingestion-try-use-wrong-utensil = 你不能{$verb}{THE($food)}，用的是{INDEFINITE($utensil)} {$utensil}。
