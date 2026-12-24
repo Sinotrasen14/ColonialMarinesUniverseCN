@@ -43,6 +43,8 @@ public sealed partial class XenoAlchemistSystem : EntitySystem
     [Dependency] private XenoPlasmaSystem _xenoPlasma = default!;
     [Dependency] private XenoSystem _xeno = default!;
 
+    private readonly List<EntityUid> _expiredTemporaryModifiers = new();
+
     public override void Initialize()
     {
         SubscribeLocalEvent<XenoAlchemistComponent, MeleeHitEvent>(OnMeleeHit);
@@ -142,7 +144,7 @@ public sealed partial class XenoAlchemistSystem : EntitySystem
 
         var doAfter = new DoAfterArgs(EntityManager, xeno.Owner, xeno.Comp.ProduceDelay, new XenoProduceChemicalDoAfterEvent(), xeno.Owner)
         {
-            BreakOnMove = true,
+            BreakOnMove = false,
             DuplicateCondition = DuplicateConditions.SameEvent,
             CancelDuplicate = true,
         };
@@ -255,16 +257,24 @@ public sealed partial class XenoAlchemistSystem : EntitySystem
             return;
 
         var time = _timing.CurTime;
+        _expiredTemporaryModifiers.Clear();
         var query = EntityQueryEnumerator<XenoTemporaryStatModifierComponent>();
         while (query.MoveNext(out var uid, out var temp))
         {
             if (time < temp.ExpiresAt)
                 continue;
 
-            RemCompDeferred<XenoTemporaryStatModifierComponent>(uid);
+            _expiredTemporaryModifiers.Add(uid);
+        }
+
+        foreach (var uid in _expiredTemporaryModifiers)
+        {
+            RemComp<XenoTemporaryStatModifierComponent>(uid);
             _speed.RefreshMovementSpeedModifiers(uid);
             _armor.UpdateArmorValue((uid, null));
         }
+
+        _expiredTemporaryModifiers.Clear();
     }
 
     private void AddChemical(Entity<XenoAlchemistComponent> xeno, AlchemistChemical chemical, int amount)
@@ -348,10 +358,10 @@ public sealed partial class XenoAlchemistSystem : EntitySystem
             return false;
 
         var reagent = GetReagent(mixture);
-        var amount = FixedPoint2.New(potency);
         var available = solutionEnt.Value.Comp.Solution.AvailableVolume;
-        if (available < amount)
-            _solution.SplitSolution(solutionEnt.Value, amount - available);
+        var amount = FixedPoint2.Min(FixedPoint2.New(potency + 2), available);
+        if (amount <= FixedPoint2.Zero)
+            return false;
 
         _solution.TryAddReagent(solutionEnt.Value, reagent, amount, out var accepted);
         return accepted > FixedPoint2.Zero;

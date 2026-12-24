@@ -39,6 +39,7 @@
     - ActionXenoTailStab
     - ActionXenoAcidNormal
     - ActionXenoSpitPraetorian
+    - ActionXenoPraetorianEnzymaticBreath
     - ActionXenoDash
     - ActionXenoAcidBall
     - ActionXenoSprayAcidPraetorian
@@ -80,14 +81,14 @@
     maxPlasma: 800
     plasmaRegenOnWeeds: 3
   - type: CMArmor
-    xenoArmor: 25
+    xenoArmor: 30
     explosionArmor: 40
   - type: MeleeWeapon
     damage:
       types:
-        Blunt: 13.33
-        Slash: 13.33
-        Piercing: 13.34
+        Blunt: 14
+        Slash: 14
+        Piercing: 14
   - type: XenoTailStab
     tailDamage:
       types:
@@ -122,6 +123,12 @@
     prefix: praetorian
   - type: XenoSpit
     projectileId: XenoSpitProjectilePraetorian
+  - type: XenoScatteredSpit
+    plasmaCost: 55
+    speed: 22
+    projectileId: XenoVenatorBreathProjectile
+    maxProjectiles: 5
+    maxDeviation: 25
   - type: XenoSprayAcid
     barricadeDamage:
       types:
@@ -294,9 +301,9 @@
   - type: XenoImpale
     damage:
       types:
-        Blunt: 20
-        Slash: 20
-        Piercing: 20
+        Blunt: 21
+        Slash: 21
+        Piercing: 23
   - type: XenoTailTrip
     # CMU14 cmss13 pred slow timing
     yautjaSlow:
@@ -344,9 +351,9 @@
   - type: XenoPierce
     damage:
       types:
-        Blunt: 15
-        Slash: 15
-        Piercing: 15
+        Blunt: 16
+        Slash: 16
+        Piercing: 16
   - type: XenoLeap
     plasmaCost: 50
     delay: 0
@@ -356,9 +363,9 @@
   - type: XenoBlitz
     damage:
       types:
-        Blunt: 13.33
-        Slash: 13.33
-        Piercing: 13.34
+        Blunt: 14
+        Slash: 14
+        Piercing: 14
   - type: XenoCleave
   - type: XenoHidden
   - type: RMCActionOrder
@@ -387,9 +394,9 @@
   - type: MeleeWeapon
     damage:
       types:
-        Blunt: 10
-        Slash: 10
-        Piercing: 10
+        Blunt: 13
+        Slash: 13
+        Piercing: 13
   - type: XenoStrain
     name: rmc-xeno-oppressor-name
     baseCaste: CMXenoPraetorian # CMU14: allow returning to the unstrained caste.
