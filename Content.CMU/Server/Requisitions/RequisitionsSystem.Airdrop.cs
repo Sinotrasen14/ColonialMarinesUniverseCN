@@ -28,7 +28,6 @@ public sealed partial class RequisitionsSystem
 {
     [Dependency] private AreaSystem _airdropAreas = default!;
     [Dependency] private DialogSystem _airdropDialog = default!;
-    [Dependency] private EntityLookupSystem _airdropLookup = default!;
     [Dependency] private RMCMapSystem _airdropMap = default!;
     [Dependency] private SharedContainerSystem _airdropContainers = default!;
     [Dependency] private SharedHandsSystem _airdropHands = default!;
@@ -219,8 +218,8 @@ public sealed partial class RequisitionsSystem
                !_airdropMap.IsTileBlocked(target) &&
                _airdropMap.TryGetTileDef(target, out var tile) &&
                tile.ID != ContentTileDefinition.SpaceID &&
-               _airdropLookup.GetEntitiesInRange<CMUAirdropCargoComponent>(target, 0.45f).Count == 0 &&
-               _airdropLookup.GetEntitiesInRange<RequisitionsCrateComponent>(target, 0.45f).Count == 0;
+               _lookup.GetEntitiesInRange<CMUAirdropCargoComponent>(target, 0.45f).Count == 0 &&
+               _lookup.GetEntitiesInRange<RequisitionsCrateComponent>(target, 0.45f).Count == 0;
     }
 
     /// <summary>Clear tiles around the beacon, nearest first. A landing crate crushes whatever is on its tile.</summary>
