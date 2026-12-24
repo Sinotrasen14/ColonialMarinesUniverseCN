@@ -15,7 +15,7 @@
     contents:
     - id: CMUDronePlatformKit
 
-- type: entity
+- type: entityFen
   parent: BaseItem
   id: CMUDronePlatformKit
   name: drone selection kit
@@ -221,7 +221,7 @@
     skills:
       RMCSkillCqc: 5
       RMCSkillMeleeWeapons: 4
-      RMCSkillEndurance: 4
+      RMCSkillEndurance: 5
 
 - type: entity
   parent: CMUDroneModuleBase
