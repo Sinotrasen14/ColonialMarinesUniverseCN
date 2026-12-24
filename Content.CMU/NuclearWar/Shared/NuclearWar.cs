@@ -8,7 +8,7 @@ public static class NuclearRules
     public const string Preset = "NuclearWar";
     public const string CrashPreset = "Crash";
     public const string CrashShipMap = "CMUOmahaCrash";
-    public const int CrashArrivalSeconds = 420;
+    public const int CrashArrivalSeconds = 600;
     public const int CrashEvacUnlockSeconds = 900;
     public const int CrashEvacSeconds = 120;
     public const int Stages = 5;

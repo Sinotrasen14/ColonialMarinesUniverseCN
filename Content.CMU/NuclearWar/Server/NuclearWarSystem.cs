@@ -46,7 +46,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
     [Dependency] private RMCPlanetSystem _planet = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     /// <summary>Game maps whose surface grid hosts the war; markers on it pick the sites.</summary>
-    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "ChancesClaimNuclear", "FortMcNeilNuclear", "PortNereidNuclear"];
+    private static readonly HashSet<string> SurfaceMaps = ["SolarisRidge", "ChancesClaimNuclear", "FortMcNeilNuclear", "PortNereidNuclear", "LV624Nuclear"];
     private EntityUid? _surface;
     private string? _surfaceMap;
 

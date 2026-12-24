@@ -1,6 +1,5 @@
 cmu-crash-title = crash · 迫降
 cmu-crash-description = Deploy from Omaha, collect nuclear authorization disks, detonate the bomb and evacuate.
-cmu-crash-inbound = Omaha is en route to the planet. Landing in seven minutes. Prepare for deployment.
 cmu-crash-route-error = Crash could not find Omaha or a valid landing destination.
 cmu-crash-ship-lost = Omaha has been lost. The hive wins.
 cmu-crash-xeno-major = Major hive victory. The marines have been wiped out.

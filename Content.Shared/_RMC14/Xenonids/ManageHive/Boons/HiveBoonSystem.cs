@@ -349,6 +349,7 @@ public sealed partial class HiveBoonSystem : EntitySystem
         args.Popup = $"The {Name(ent)} is entangled in resin. Impossible to interact with.";
     }
 
+    // CMU14: announcements use the cocoon's AnnouncementPrefix.
     private void OnCocoonTerminating(Entity<HiveKingCocoonComponent> ent, ref EntityTerminatingEvent args)
     {
         if (!TryComp(ent, out TransformComponent? xform) ||
@@ -359,8 +360,8 @@ public sealed partial class HiveBoonSystem : EntitySystem
         }
 
         var areaName = _area.GetAreaName(ent);
-        _marineAnnounce.AnnounceToMarines(Loc.GetString("rmc-boon-king-announcement-stopped-marine", ("area", areaName)));
-        _xenoAnnounce.AnnounceSameHiveDefaultSound(ent.Owner, Loc.GetString("rmc-boon-king-announcement-stopped-xeno"));
+        _marineAnnounce.AnnounceToMarines(Loc.GetString($"{ent.Comp.AnnouncementPrefix}-stopped-marine", ("area", areaName)));
+        _xenoAnnounce.AnnounceSameHiveDefaultSound(ent.Owner, Loc.GetString($"{ent.Comp.AnnouncementPrefix}-stopped-xeno"));
     }
 
     public bool HasEnoughAliveMarines()
@@ -436,7 +437,9 @@ public sealed partial class HiveBoonSystem : EntitySystem
             if (!vote.Comp.OpenedFor.Add(actor.PlayerSession.UserId))
                 continue;
 
-            _dialog.OpenOptions(uid, "Choose a sister", options, "Vote for a sister you wish to become the King.");
+            // CMU14: localized, and per cocoon.
+            // _dialog.OpenOptions(uid, "Choose a sister", options, "Vote for a sister you wish to become the King.");
+            _dialog.OpenOptions(uid, Loc.GetString(cocoon.Comp.VoteTitle), options, Loc.GetString(cocoon.Comp.VoteDescription));
         }
     }
 
@@ -763,6 +766,7 @@ public sealed partial class HiveBoonSystem : EntitySystem
         AnnounceKingUnlock();
         GainResin();
 
+        // CMU14: cocoon announcements use the cocoon's AnnouncementPrefix, so other cocoons can reuse this loop.
         var cocoonQuery = EntityQueryEnumerator<HiveKingCocoonComponent>();
         while (cocoonQuery.MoveNext(out var cocoonId, out var cocoonComp))
         {
@@ -781,9 +785,9 @@ public sealed partial class HiveBoonSystem : EntitySystem
                 if (cocoonComp.LastPylons < cocoonComp.RequiredPylons)
                 {
                     var areaName = _area.GetAreaName(cocoonId);
-                    _marineAnnounce.AnnounceToMarines(Loc.GetString("rmc-boon-king-announcement-resumed-marine",
+                    _marineAnnounce.AnnounceToMarines(Loc.GetString($"{cocoonComp.AnnouncementPrefix}-resumed-marine",
                         ("area", areaName)));
-                    _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId, Loc.GetString("rmc-boon-king-announcement-resumed-xeno"));
+                    _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId, Loc.GetString($"{cocoonComp.AnnouncementPrefix}-resumed-xeno"));
                 }
 
                 cocoonComp.LastPylons = pylons;
@@ -801,9 +805,9 @@ public sealed partial class HiveBoonSystem : EntitySystem
                 if (cocoonComp.LastPylons >= cocoonComp.RequiredPylons)
                 {
                     var areaName = _area.GetAreaName(cocoonId);
-                    _marineAnnounce.AnnounceToMarines(Loc.GetString("rmc-boon-king-announcement-paused-marine",
+                    _marineAnnounce.AnnounceToMarines(Loc.GetString($"{cocoonComp.AnnouncementPrefix}-paused-marine",
                         ("area", areaName)));
-                    _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId, Loc.GetString("rmc-boon-king-announcement-paused-xeno"));
+                    _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId, Loc.GetString($"{cocoonComp.AnnouncementPrefix}-paused-xeno"));
                 }
 
                 cocoonComp.LastPylons = pylons;
@@ -812,7 +816,8 @@ public sealed partial class HiveBoonSystem : EntitySystem
 
             cocoonComp.TimeLeft -= TimeSpan.FromSeconds(frameTime);
 
-            if (cocoonComp.TimeLeft > _kingVoteStartTime && !HasEnoughAliveMarines())
+            // CMU14: cocoons can opt out of hurrying with few marines.
+            if (cocoonComp.HurryWithFewMarines && cocoonComp.TimeLeft > _kingVoteStartTime && !HasEnoughAliveMarines())
             {
                 cocoonComp.TimeLeft = _kingVoteStartTime;
                 cocoonComp.FirstWarning = true;
@@ -826,8 +831,8 @@ public sealed partial class HiveBoonSystem : EntitySystem
                 Dirty(cocoonId, cocoonComp);
 
                 var areaName = _area.GetAreaName(cocoonId);
-                _marineAnnounce.AnnounceToMarines(Loc.GetString("rmc-boon-king-announcement-minutes-marine", ("area", areaName), ("minutes", (int) cocoonComp.TimeLeft.TotalMinutes + 1)));
-                _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId, Loc.GetString("rmc-boon-king-announcement-minutes-xeno", ("minutes", (int) cocoonComp.TimeLeft.TotalMinutes + 1)));
+                _marineAnnounce.AnnounceToMarines(Loc.GetString($"{cocoonComp.AnnouncementPrefix}-minutes-marine", ("area", areaName), ("minutes", (int) cocoonComp.TimeLeft.TotalMinutes + 1)));
+                _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId, Loc.GetString($"{cocoonComp.AnnouncementPrefix}-minutes-xeno", ("minutes", (int) cocoonComp.TimeLeft.TotalMinutes + 1)));
             }
 
             if (cocoonComp.TimeLeft > _kingVoteStartTime)
@@ -853,11 +858,11 @@ public sealed partial class HiveBoonSystem : EntitySystem
                 Dirty(cocoonId, cocoonComp);
 
                 var areaName = _area.GetAreaName(cocoonId);
-                _marineAnnounce.AnnounceToMarines(Loc.GetString("rmc-boon-king-announcement-seconds-marine",
+                _marineAnnounce.AnnounceToMarines(Loc.GetString($"{cocoonComp.AnnouncementPrefix}-seconds-marine",
                     ("area", areaName),
                     ("seconds", (int) cocoonComp.TimeLeft.TotalSeconds + 1)));
                 _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId,
-                    Loc.GetString("rmc-boon-king-announcement-seconds-xeno",
+                    Loc.GetString($"{cocoonComp.AnnouncementPrefix}-seconds-xeno",
                         ("seconds", (int) cocoonComp.TimeLeft.TotalSeconds + 1)));
             }
 
@@ -885,9 +890,9 @@ public sealed partial class HiveBoonSystem : EntitySystem
             QueueDel(vote);
 
             var hatchAreaName = _area.GetAreaName(cocoonId);
-            _marineAnnounce.AnnounceToMarines(Loc.GetString("rmc-boon-king-announcement-hatch-marine",
+            _marineAnnounce.AnnounceToMarines(Loc.GetString($"{cocoonComp.AnnouncementPrefix}-hatch-marine",
                 ("area", hatchAreaName)));
-            _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId, Loc.GetString("rmc-boon-king-announcement-hatch-xeno"));
+            _xenoAnnounce.AnnounceSameHiveDefaultSound(cocoonId, Loc.GetString($"{cocoonComp.AnnouncementPrefix}-hatch-xeno"));
             return;
         }
     }

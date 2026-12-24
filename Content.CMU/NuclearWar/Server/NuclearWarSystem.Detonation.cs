@@ -23,9 +23,16 @@ public sealed partial class NuclearWarSystem
     private static readonly SoundSpecifier DetonationSound =
         new SoundPathSpecifier("/Audio/CMU14/RoundEnd/nuclear_detonation2.ogg");
 
-    // Music for everyone: one piece as the countdown starts, another from six minutes left.
-    private static readonly SoundSpecifier StartMusic = new SoundPathSpecifier("/Audio/CMU14/NuclearWar/nuke_start.ogg");
-    private static readonly SoundSpecifier StageMusic = new SoundPathSpecifier("/Audio/CMU14/NuclearWar/nuke_stage.ogg");
+    // Music for everyone: one piece as the countdown starts, another from six minutes left, both at 60% of the
+    // files' level.
+    private static readonly AudioParams MusicParams =
+        AudioParams.Default.WithVolume(Robust.Shared.Audio.Systems.SharedAudioSystem.GainToVolume(0.6f));
+
+    private static readonly SoundSpecifier StartMusic =
+        new SoundPathSpecifier("/Audio/CMU14/NuclearWar/nuke_start.ogg", MusicParams);
+
+    private static readonly SoundSpecifier StageMusic =
+        new SoundPathSpecifier("/Audio/CMU14/NuclearWar/nuke_stage.ogg", MusicParams);
     private static readonly TimeSpan StageMusicAt = TimeSpan.FromMinutes(6);
 
     private static readonly SoundSpecifier CountdownBeep = new SoundPathSpecifier("/Audio/Machines/Nuke/general_beep.ogg",

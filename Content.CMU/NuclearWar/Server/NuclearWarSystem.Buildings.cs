@@ -12,9 +12,12 @@ using Content.Shared.Actions;
 using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.Interaction;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server.CMU14.NuclearWar;
 
@@ -81,9 +84,39 @@ public sealed partial class NuclearWarSystem
             var first = spawner.NextSpawn == TimeSpan.Zero;
             spawner.NextSpawn = Timing.CurTime + spawner.Interval;
             if (!first)
-                _swarm.TrySpawnLesser(hive, uid);
+                SpawnerWave((uid, spawner), hive);
         }
     }
+
+    /// <summary>
+    ///     Tops the spawner back up towards its tier caps, at most <see cref="CMUHiveSpawnerComponent.PerWave"/>
+    ///     xenos, taking turns between the tiers and starting with the one furthest below its cap.
+    /// </summary>
+    private void SpawnerWave(Entity<CMUHiveSpawnerComponent> spawner, EntityUid hive)
+    {
+        var comp = spawner.Comp;
+        comp.TierOneAlive.RemoveAll(IsGone);
+        comp.TierTwoAlive.RemoveAll(IsGone);
+
+        for (var added = 0; added < comp.PerWave; added++)
+        {
+            var oneShort = comp.TierOne.Count == 0 ? 0 : comp.TierOneMax - comp.TierOneAlive.Count;
+            var twoShort = comp.TierTwo.Count == 0 ? 0 : comp.TierTwoMax - comp.TierTwoAlive.Count;
+            if (oneShort <= 0 && twoShort <= 0)
+                return;
+
+            var tierOne = oneShort > twoShort || oneShort == twoShort && comp.TierOneAlive.Count <= comp.TierTwoAlive.Count;
+            var castes = tierOne ? comp.TierOne : comp.TierTwo;
+            if (_swarm.SpawnMember(hive, spawner, RobustRandom.Pick(castes)) is not { } xeno)
+                return;
+
+            (tierOne ? comp.TierOneAlive : comp.TierTwoAlive).Add(xeno);
+        }
+    }
+
+    /// <summary>Dead or deleted; a critical xeno still holds its place.</summary>
+    private bool IsGone(EntityUid xeno) =>
+        TerminatingOrDeleted(xeno) || TryComp(xeno, out MobStateComponent? state) && state.CurrentState == MobState.Dead;
 
     private bool IsBuilderCaste(EntityUid uid)
     {

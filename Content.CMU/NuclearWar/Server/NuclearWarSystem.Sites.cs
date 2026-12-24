@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared._RMC14.Areas;
+using Content.Shared._RMC14.TacticalMap;
 using Content.Shared.CMU14.NuclearWar;
 using Robust.Shared.Map;
 
@@ -7,10 +8,13 @@ namespace Content.Server.CMU14.NuclearWar;
 
 public sealed partial class NuclearWarSystem
 {
-    [Dependency] private AreaSystem _areas = default!;
+    [Dependency] private AreaInfoSystem _areaInfo = default!;
 
-    /// <summary>Ceiling tier from which a marker counts as a cave site (3 blocks CAS, 4 is underground).</summary>
-    private const int CaveTier = AreaSystem.CMUTierBlocksCAS;
+    /// <summary>
+    ///     Area protection level, as players see it in the area info, from which a marker counts as a cave site:
+    ///     3 blocks close air support, 4 orbital bombardment. A destructible roof that CAS can strike shows 2.
+    /// </summary>
+    private const int CaveLevel = AreaSystem.CMUTierBlocksCAS;
 
     /// <summary>
     ///     One printer in a cave, two outdoors, and the bomb in a second cave. A map with a single cave
@@ -31,9 +35,9 @@ public sealed partial class NuclearWarSystem
         var outdoors = new List<EntityCoordinates>();
         foreach (var site in markers)
         {
-            var tier = _areas.CMUTryGetCeilingTier(site, out _);
-            (tier >= CaveTier ? caves : outdoors).Add(site);
-            Log.Info($"Nuclear War site {site.Position} has ceiling tier {tier}.");
+            var level = _areaInfo.CMUGetProtectionLevel(site);
+            (level >= CaveLevel ? caves : outdoors).Add(site);
+            Log.Info($"Nuclear War site {site.Position} has area protection level {level}.");
         }
 
         RobustRandom.Shuffle(caves);

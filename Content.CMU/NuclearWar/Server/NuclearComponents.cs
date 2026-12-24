@@ -26,6 +26,8 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     public bool StageMusicPlayed;
     /// <summary>When the bomb beeps next during the countdown.</summary>
     public TimeSpan NextBeep;
+    /// <summary>The hive has grown its King or crusher cocoon; only the first countdown of a round grows one.</summary>
+    public bool CocoonSpawned;
     /// <summary>The hive has heard the five- and one-minute warnings for the current countdown.</summary>
     public bool XenoWarnedFive;
     public bool XenoWarnedOne;

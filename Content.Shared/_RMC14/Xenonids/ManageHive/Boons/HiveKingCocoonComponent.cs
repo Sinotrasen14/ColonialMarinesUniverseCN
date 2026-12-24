@@ -31,4 +31,19 @@ public sealed partial class HiveKingCocoonComponent : Component
 
     [DataField]
     public bool AnyoneCanBeKing;
+
+    // CMU14: other cocoons (the Nuclear War crusher) reuse the countdown, vote and hatching with their own text.
+    /// <summary>Prefix of the paused, resumed, minutes, seconds, hatch and stopped announcements.</summary>
+    [DataField]
+    public string AnnouncementPrefix = "rmc-boon-king-announcement";
+
+    [DataField]
+    public LocId VoteTitle = "cmu-king-vote-title";
+
+    [DataField]
+    public LocId VoteDescription = "cmu-king-vote-description";
+
+    /// <summary>With too few living marines on the planet, skip straight to the vote.</summary>
+    [DataField]
+    public bool HurryWithFewMarines = true;
 }

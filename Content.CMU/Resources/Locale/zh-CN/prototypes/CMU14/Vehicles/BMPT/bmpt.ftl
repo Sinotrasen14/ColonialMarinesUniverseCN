@@ -1,0 +1,10 @@
+ent-CMUVehicleBMPT = BMPT“终结者”坦克支援战车
+    .desc = UPP 的坦克支援战车，建在重型坦克底盘上，炮塔上挤满了双联机炮和反坦克导弹，为坦克开路。
+ent-CMUVehicleBMPTCMUPaint = { ent-CMUVehicleBMPT }
+    .desc = { ent-CMUVehicleBMPT.desc }
+    .suffix = CMU 涂装
+ent-CMUVehicleBMPTTurret = BMPT 炮塔
+    .desc = 装有双联 30 毫米机炮和“进攻”反坦克导弹箱的 BMPT 炮塔。
+ent-CMUVehicleBMPTTurretCMUPaint = { ent-CMUVehicleBMPTTurret }
+    .desc = { ent-CMUVehicleBMPTTurret.desc }
+    .suffix = CMU 涂装

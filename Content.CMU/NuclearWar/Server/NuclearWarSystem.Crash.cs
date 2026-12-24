@@ -34,7 +34,6 @@ public sealed partial class NuclearWarSystem
                 return false;
             }
             rule.CrashShip = ship;
-            ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-crash-inbound"));
         }
 
         if (!TryComp<CrashOmahaComponent>(rule.CrashShip, out var crash))

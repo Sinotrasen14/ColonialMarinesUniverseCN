@@ -21,14 +21,38 @@ public sealed partial class CMUHiveTurretComponent : Component
     public TimeSpan NextFire;
 }
 
-/// <summary>Grows a queen-swarm lesser every <see cref="Interval"/> while the swarm has room.</summary>
+/// <summary>
+///     Keeps up to <see cref="TierOneMax"/> tier 1 and <see cref="TierTwoMax"/> tier 2 xenos of the listed castes
+///     alive, growing at most <see cref="PerWave"/> every <see cref="Interval"/>. They join the queen's swarm as NPCs.
+/// </summary>
 [RegisterComponent]
 public sealed partial class CMUHiveSpawnerComponent : Component
 {
     [DataField]
     public TimeSpan Interval = TimeSpan.FromSeconds(90);
 
+    [DataField]
+    public List<EntProtoId> TierOne = new();
+
+    [DataField]
+    public List<EntProtoId> TierTwo = new();
+
+    [DataField]
+    public int TierOneMax = 2;
+
+    [DataField]
+    public int TierTwoMax = 2;
+
+    /// <summary>Most xenos one wave may add, across both tiers.</summary>
+    [DataField]
+    public int PerWave = 2;
+
     public TimeSpan NextSpawn;
+
+    /// <summary>This spawner's living xenos per tier; each spawner keeps its own cap.</summary>
+    public readonly List<EntityUid> TierOneAlive = new();
+
+    public readonly List<EntityUid> TierTwoAlive = new();
 }
 
 /// <summary>Counts as a hive structure for larva production and collapse, like TGMC's silos.</summary>
