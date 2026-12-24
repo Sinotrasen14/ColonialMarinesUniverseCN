@@ -129,6 +129,7 @@
       shader: unshaded
   - type: Physics
     bodyType: Dynamic
+    canCollide: false # no fixtures: the engine turns collision off on spawn anyway
     linearDamping: 0
     angularDamping: 0
   - type: TileFrictionModifier

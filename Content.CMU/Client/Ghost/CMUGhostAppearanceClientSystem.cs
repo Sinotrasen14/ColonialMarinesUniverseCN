@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared.CMU14.Ghost;
+using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
@@ -132,6 +133,12 @@ public sealed class CMUGhostAppearanceClientSystem : EntitySystem
             // after copying a body; a later appearance update would recreate them against the body's RSI.
             RemComp<GenericVisualizerComponent>(uid);
             _sprite.CopySprite((source, sourceSprite), (uid, sprite));
+            // The copy replaced every layer, so forget held-item layers that went with them.
+            if (TryComp<HandsComponent>(uid, out var hands))
+            {
+                foreach (var layers in hands.RevealedLayers.Values)
+                    layers.RemoveWhere(key => !_sprite.LayerMapTryGet((uid, sprite), key, out _, false));
+            }
             _sprite.SetDrawDepth((uid, sprite), drawDepth);
             _sprite.SetVisible((uid, sprite), visible);
             // a ghost stays upright however it's turned, even when the body it copies doesn't (e.g. a lobby stand-in)
