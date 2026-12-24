@@ -113,16 +113,13 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         var channels = NuclearRules.Channels;
         for (var i = 0; i < channels.Length; i++)
         {
-            var printer = Spawn("CMUNuclearPrinter" + channels[i], sites[i]);
-            rule.Printers.Add(printer);
-            if (rule.Crash && TryComp<CMUNuclearPrinterComponent>(printer, out var component))
-            {
-                while (component.Broken)
-                    component.CompleteRepairStep(component.Revision);
-            }
+            rule.Printers.Add(Spawn("CMUNuclearPrinter" + channels[i], sites[i]));
         }
         if (rule.Crash)
+        {
+            SetupCrashFunds(rule);
             return true;
+        }
         SetupEconomy(rule, grid);
         // Govfor starts lean and earns its requisitions from the printers.
         _requisitions.ChangeBudget(NuclearRules.StartingFunds - _requisitions.GetFunds("govfor"), "govfor");
@@ -344,7 +341,9 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         if (rule.Finished)
             return;
 
-        if (!rule.Crash)
+        if (rule.Crash)
+            PayCrashIncome(rule);
+        else
             UpdateEconomy(rule);
         UpdateBuildings();
 

@@ -48,6 +48,21 @@ public sealed partial class NuclearWarSystem
         return crash.Landed;
     }
 
+    private void SetupCrashFunds(CMUNuclearWarRuleComponent rule)
+    {
+        _requisitions.ChangeBudget(NuclearRules.CrashStartingFunds - _requisitions.GetFunds("govfor"), "govfor");
+        rule.CrashNextIncome = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.CrashIncomeSeconds);
+    }
+
+    private void PayCrashIncome(CMUNuclearWarRuleComponent rule)
+    {
+        if (Timing.CurTime < rule.CrashNextIncome)
+            return;
+
+        rule.CrashNextIncome += TimeSpan.FromSeconds(NuclearRules.CrashIncomeSeconds);
+        _requisitions.ChangeBudget(NuclearRules.CrashIncome(_players.PlayerCount), "govfor");
+    }
+
     private void PrepareCrashHive(CMUNuclearWarRuleComponent rule)
     {
         EntityCoordinates? hiveLocation = null;

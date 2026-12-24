@@ -22,6 +22,12 @@ public static class NuclearRules
     public const int StartingFunds = 5000;
     /// <summary>Minutes into the round before the hive can turn a broken communication tower into a pylon.</summary>
     public const int TowerTakeoverMinutes = 30;
+    /// <summary>Govfor's requisitions budget when Crash starts. Its printers pay nothing; the income below does.</summary>
+    public const int CrashStartingFunds = 1000;
+    public const int CrashIncomeSeconds = 60;
+    /// <summary>Paid every <see cref="CrashIncomeSeconds"/> for every ten players online, in proportion.</summary>
+    public const int CrashIncomePerTenPlayers = 50;
+    public static int CrashIncome(int players) => CrashIncomePerTenPlayers * players / 10;
     public const int StageReward = 500;
     public const int FinalStageReward = 5000;
     // The detonation: enough total intensity to level everything out to the explosion size limit.
