@@ -213,7 +213,7 @@
   parent: CMUDroneModuleBase
   id: CMUDroneModuleMelee
   name: drone melee combat module
-  description: A close-quarters module focusing upon direct melee combat, forgoing the firearm routines it overclocks the androids proccessors. 
+  description: A close-quarters module focusing upon direct melee combat.
   components:
   - type: Sprite
     state: mcontroller
@@ -221,7 +221,7 @@
     skills:
       RMCSkillCqc: 5
       RMCSkillMeleeWeapons: 4
-      RMCSkillEndurance: 5
+      RMCSkillEndurance: 4
 
 - type: entity
   parent: CMUDroneModuleBase
