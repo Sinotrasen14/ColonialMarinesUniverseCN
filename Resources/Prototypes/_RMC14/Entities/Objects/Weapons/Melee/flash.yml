@@ -5,7 +5,7 @@
   description: Used for blinding and being an asshole. Recharges one flash every 60 seconds.
   components:
   - type: Flash
-    slowTo: 1
+    slowTo: 0.9
     meleeStunDuration: 8
     range: 3
   - type: Sprite
