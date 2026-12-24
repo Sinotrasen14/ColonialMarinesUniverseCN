@@ -68,8 +68,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         faxEyes:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.FaxMachineVisuals.VisualState:
         printing:
           Printing: {visible: true}

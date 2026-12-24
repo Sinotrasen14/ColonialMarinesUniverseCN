@@ -21,8 +21,8 @@
     visuals:
       enum.SwapTeleporterVisuals.Linked:
         base:
-          true: {state: linked}
-          false: {state: icon}
+          True: {state: linked}
+          False: {state: icon}
   - type: Tag
     tags:
     - QuantumSpinInverter

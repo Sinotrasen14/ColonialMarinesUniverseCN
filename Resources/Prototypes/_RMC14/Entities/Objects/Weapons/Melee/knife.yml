@@ -372,8 +372,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: razor}
-          false: {state: razor-off}
+          True: {state: razor}
+          False: {state: razor-off}
   - type: Appearance
   - type: Item
     size: Small

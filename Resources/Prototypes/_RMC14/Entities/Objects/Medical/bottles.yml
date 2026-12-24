@@ -43,8 +43,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger

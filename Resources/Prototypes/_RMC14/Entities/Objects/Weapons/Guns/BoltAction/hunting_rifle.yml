@@ -46,8 +46,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: bolt-open}
-          false: {state: base}
+          True: {state: bolt-open}
+          False: {state: base}
   - type: ItemSlots
     slots:
       gun_magazine:

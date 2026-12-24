@@ -28,14 +28,14 @@
     visuals:
       enum.PowerConsumerVisuals.Consuming:
         base:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
         running:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         light:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger

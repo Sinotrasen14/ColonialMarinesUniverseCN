@@ -37,8 +37,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Damageable
     damageModifierSet: SteelMod
   - type: Destructible

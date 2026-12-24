@@ -38,11 +38,11 @@
           pride: {visible: true}
       enum.NukeVisuals.Deployed:
         enum.NukeVisualLayers.Base:
-          false: {state: nuclearbomb_base}
-          true: {state: nuclearbomb_deployed}
+          False: {state: nuclearbomb_base}
+          True: {state: nuclearbomb_deployed}
         enum.NukeVisualLayers.Unlit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.NukeVisuals.State:
         enum.NukeVisualLayers.Unlit:
           Idle: {state: nuclearbomb_deployed_unlit}

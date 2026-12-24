@@ -41,8 +41,8 @@
     visuals:
       enum.PinpointerVisuals.IsActive:
         enum.PinpointerLayers.Screen:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PinpointerVisuals.TargetDistance:
         enum.PinpointerLayers.Screen:
           Unknown: {state: pinonnull}

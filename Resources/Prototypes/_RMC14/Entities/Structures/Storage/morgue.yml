@@ -67,12 +67,12 @@
       enum.StorageVisuals.Open:
         # basic open.close layer:
         enum.MorgueVisualLayers.Base:
-          true: {state: morgue_open}
-          false: {state: morgue_closed}
+          True: {state: morgue_open}
+          False: {state: morgue_closed}
         # show/hide morgue tray:
         enum.StorageVisualLayers.Door:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.MorgueVisuals.Contents:
         # toggle contents light indicator:
         enum.MorgueVisualLayers.Light:
@@ -128,9 +128,9 @@
     visuals:
       enum.CrematoriumVisuals.Burning:
         enum.CrematoriumVisualLayers.LightBurning:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.StorageVisuals.HasContents:
         enum.CrematoriumVisualLayers.LightContent:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}

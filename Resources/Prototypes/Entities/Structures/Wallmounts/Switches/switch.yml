@@ -25,11 +25,11 @@
     visuals:
       enum.SwitchVisuals.Visuals:
         shaded:
-          true: {state: on}
-          false: {state: off}
+          True: {state: on}
+          False: {state: off}
         unshaded:
-          true: {state: on-unshaded}
-          false: {state: off-unshaded}
+          True: {state: on-unshaded}
+          False: {state: off-unshaded}
   - type: SignalSwitch
   - type: UseDelay
     delay: 0.5 # prevent light-toggling auto-clickers.
@@ -126,11 +126,11 @@
     visuals:
       enum.SwitchVisuals.Visuals:
         shaded:
-          true: {state: on}
-          false: {state: off}
+          True: {state: on}
+          False: {state: off}
         unshaded:
-          true: {state: on-unshaded}
-          false: {state: off-unshaded}
+          True: {state: on-unshaded}
+          False: {state: off-unshaded}
   - type: WallMount
     arc: 175
   - type: Rotatable
@@ -216,11 +216,11 @@
     visuals:
       enum.LockVisuals.Locked:
         lock-shaded:
-          true: {state: lock-locked}
-          false: {state: lock-unlocked}
+          True: {state: lock-locked}
+          False: {state: lock-unlocked}
         lock-unshaded:
-          true: {state: lock-locked-unshaded}
-          false: {state: lock-unlocked-unshaded}
+          True: {state: lock-locked-unshaded}
+          False: {state: lock-unlocked-unshaded}
 
 - type: entity
   parent: LockableButton

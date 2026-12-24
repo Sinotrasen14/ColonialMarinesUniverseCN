@@ -35,8 +35,8 @@
     visuals:
       enum.StorageVisuals.Open:
         base:
-          true: {state: icon-open}
-          false: {state: icon}
+          True: {state: icon-open}
+          False: {state: icon}
   - type: Appearance
 
 - type: entity

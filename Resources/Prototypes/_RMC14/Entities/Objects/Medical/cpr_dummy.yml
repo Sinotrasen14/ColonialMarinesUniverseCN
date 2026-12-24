@@ -14,8 +14,8 @@
     visuals:
       enum.CPRDummyVisuals.Deployed:
         base:
-          true: {state: cpr_dummy_deployed}
-          false: {state: cpr_dummy}
+          True: {state: cpr_dummy_deployed}
+          False: {state: cpr_dummy}
   - type: Item
     size: Normal
     sprite: _RMC14/Objects/Medical/cpr_dummy.rsi

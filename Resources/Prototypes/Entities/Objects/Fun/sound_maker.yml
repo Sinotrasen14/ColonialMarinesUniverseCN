@@ -359,8 +359,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: icon}
-          false: {state: icon-off}
+          True: {state: icon}
+          False: {state: icon-off}
   - type: ItemToggle
   - type: UseDelay
     delay: 1

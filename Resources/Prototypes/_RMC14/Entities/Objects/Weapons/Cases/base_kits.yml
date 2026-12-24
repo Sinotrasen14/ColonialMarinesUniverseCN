@@ -19,8 +19,8 @@
     visuals:
       enum.StorageVisuals.Open:
         base:
-          true: {state: open}
-          false: {state: closed}
+          True: {state: open}
+          False: {state: closed}
   - type: Item
     size: Huge
   - type: Storage

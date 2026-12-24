@@ -60,8 +60,8 @@
           Full: {state: fuelpump_100}
       enum.PowerDeviceVisuals.Powered:
         enum.EvacuationPumpLayers.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         unpowered:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}

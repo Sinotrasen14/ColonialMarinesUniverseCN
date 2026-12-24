@@ -99,8 +99,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: bolt-open}
-          false: {state: base}
+          True: {state: bolt-open}
+          False: {state: base}
   - type: BallisticAmmoProvider
     cycleable: true
     capacity: 2

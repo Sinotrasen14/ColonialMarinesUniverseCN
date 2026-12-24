@@ -19,8 +19,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: full_icon}
-          false: {state: empty_icon}
+          True: {state: full_icon}
+          False: {state: empty_icon}
   - type: Storage
     maxItemSize: Small
     grid:

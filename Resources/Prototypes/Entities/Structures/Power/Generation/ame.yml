@@ -182,8 +182,8 @@
     visuals:
       enum.AmeShieldVisuals.Core:
         core:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.AmeShieldVisuals.CoreState:
         core_glow:
           Off: {visible: false}

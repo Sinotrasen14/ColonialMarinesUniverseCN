@@ -29,34 +29,34 @@
     visuals:
       enum.DisposalUnitVisuals.IsReady:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: trashcan}
-          false: {state: trashcan}
+          True: {state: trashcan}
+          False: {state: trashcan}
       enum.DisposalUnitVisuals.IsFlushing:
         enum.DisposalUnitVisualLayers.OverlayFlushing:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsEngaged:
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsCharging:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          true: {state: dispover-charge, visible: true}
-          false: {state: dispover-ready, visible: true}
+          True: {state: dispover-charge, visible: true}
+          False: {state: dispover-ready, visible: true}
       enum.DisposalUnitVisuals.IsFull:
         enum.DisposalUnitVisualLayers.OverlayFull:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.AnchorVisuals.Anchored:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: trashcan}
-          false: {state: condisposal}
+          True: {state: trashcan}
+          False: {state: condisposal}
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          false: {visible: false}
+          False: {visible: false}
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          false: {visible: false}
+          False: {visible: false}
         enum.DisposalUnitVisualLayers.OverlayFull:
-          false: {visible: false}
+          False: {visible: false}
   - type: Physics
     bodyType: Static
   - type: Destructible
@@ -121,28 +121,28 @@
     visuals:
       enum.DisposalUnitVisuals.IsReady:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: trashgreen}
-          false: {state: trashgreen}
+          True: {state: trashgreen}
+          False: {state: trashgreen}
       enum.DisposalUnitVisuals.IsFlushing:
         enum.DisposalUnitVisualLayers.OverlayFlushing:
-          true: {state: trashgreen, visible: true}
-          false: {visible: false}
+          True: {state: trashgreen, visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsEngaged:
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          true: {state: trashgreen, visible: true}
-          false: {visible: false}
+          True: {state: trashgreen, visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsCharging:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          true: {state: trashgreen, visible: true}
-          false: {state: trashgreen, visible: true}
+          True: {state: trashgreen, visible: true}
+          False: {state: trashgreen, visible: true}
       enum.DisposalUnitVisuals.IsFull:
         enum.DisposalUnitVisualLayers.OverlayFull:
-          true: {state: trashgreen, visible: true}
-          false: {visible: false}
+          True: {state: trashgreen, visible: true}
+          False: {visible: false}
       enum.AnchorVisuals.Anchored:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: trashgreen}
-          false: {state: trashgreen}
+          True: {state: trashgreen}
+          False: {state: trashgreen}
   - type: DisposalUnit
     flushingState: trashgreen
     container:
@@ -172,28 +172,28 @@
     visuals:
       enum.DisposalUnitVisuals.IsReady:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: trashblue}
-          false: {state: trashblue}
+          True: {state: trashblue}
+          False: {state: trashblue}
       enum.DisposalUnitVisuals.IsFlushing:
         enum.DisposalUnitVisualLayers.OverlayFlushing:
-          true: {state: trashblue, visible: true}
-          false: {visible: false}
+          True: {state: trashblue, visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsEngaged:
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          true: {state: trashblue, visible: true}
-          false: {visible: false}
+          True: {state: trashblue, visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsCharging:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          true: {state: trashblue, visible: true}
-          false: {state: trashblue, visible: true}
+          True: {state: trashblue, visible: true}
+          False: {state: trashblue, visible: true}
       enum.DisposalUnitVisuals.IsFull:
         enum.DisposalUnitVisualLayers.OverlayFull:
-          true: {state: trashblue, visible: true}
-          false: {visible: false}
+          True: {state: trashblue, visible: true}
+          False: {visible: false}
       enum.AnchorVisuals.Anchored:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: trashblue}
-          false: {state: trashblue}
+          True: {state: trashblue}
+          False: {state: trashblue}
   - type: DisposalUnit
     flushingState: trashblue
     container:

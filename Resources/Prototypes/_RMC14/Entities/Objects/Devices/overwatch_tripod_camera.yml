@@ -19,8 +19,8 @@
     visuals:
       enum.RMCOverwatchTripodCameraVisuals.Deployed:
         tripod:
-          true: {state: deployed}
-          false: {state: undeployed}
+          True: {state: deployed}
+          False: {state: undeployed}
   - type: Damageable
   - type: Injurable
     damageContainer: Inorganic

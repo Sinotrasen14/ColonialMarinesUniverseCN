@@ -181,11 +181,11 @@
     visuals:
       enum.FlashVisuals.Burnt:
         enum.FlashVisualLayers.BaseLayer:
-          true: {state: burnt}
+          True: {state: burnt}
       enum.FlashVisuals.Flashing:
         enum.FlashVisualLayers.LightLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   name: "floodlight"

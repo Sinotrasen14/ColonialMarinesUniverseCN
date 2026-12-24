@@ -34,11 +34,11 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Enabled:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
         enum.ToggleableVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Item
     size: Small
     sprite: _RMC14/Objects/Tools/welder.rsi

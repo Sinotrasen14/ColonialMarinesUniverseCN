@@ -63,8 +63,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "packet-layer-open"}
-          false: {state: "packet-layer"}
+          True: {state: "packet-layer-open"}
+          False: {state: "packet-layer"}
   - type: Icon
     state: packet-empty
   - type: PhysicalComposition
@@ -357,8 +357,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "bottle-open"}
-          false: {state: "bottle-empty"}
+          True: {state: "bottle-open"}
+          False: {state: "bottle-empty"}
   - type: PhysicalComposition
     materialComposition:
       Glass: 50

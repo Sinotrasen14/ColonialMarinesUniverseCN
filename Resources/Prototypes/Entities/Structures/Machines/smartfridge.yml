@@ -118,14 +118,14 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         powered-base:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         powered-open:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         powered-closed:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: AmbientMusicMarkerMedical
 
 - type: entity

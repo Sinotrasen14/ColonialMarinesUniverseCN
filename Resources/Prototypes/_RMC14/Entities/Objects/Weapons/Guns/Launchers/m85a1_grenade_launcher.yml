@@ -14,8 +14,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: bolt-open}
-          false: {state: base}
+          True: {state: bolt-open}
+          False: {state: base}
   - type: Clothing
     sprite: _RMC14/Objects/Weapons/Guns/GrenadeLaunchers/m85a1/m85a1_inhands.rsi
     slots:

@@ -8,12 +8,12 @@
     visuals:
       enum.DeliveryVisuals.IsFragile:
         enum.DeliveryVisualLayers.FragileStamp:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DeliveryVisuals.IsLocked:
         enum.DeliveryVisualLayers.Lock:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DeliveryVisuals.PriorityState:
         enum.DeliveryVisualLayers.PriorityTape:
           Off: {visible: false}
@@ -21,12 +21,12 @@
           Inactive: {visible: true, shader: shaded, state: priority_inactive}
       enum.DeliveryVisuals.IsBroken:
         enum.DeliveryVisualLayers.Breakage:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DeliveryVisuals.IsTrash:
         enum.DeliveryVisualLayers.Trash:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DeliveryVisuals.IsBomb:
         enum.DeliveryVisualLayers.Bomb:
           Off: {visible: false}

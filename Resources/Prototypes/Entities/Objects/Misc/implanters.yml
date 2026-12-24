@@ -71,12 +71,12 @@
     visuals:
       enum.ImplanterVisuals.Full:
         implantFull:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          true: {state: broken}
-          false: {state: implanter0}
+          True: {state: broken}
+          False: {state: implanter0}
   - type: UserInterface
     interfaces:
       enum.DeimplantUiKey.Key:
@@ -146,12 +146,12 @@
     visuals:
       enum.ImplanterVisuals.Full:
         implantFull:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          true: {state: broken}
-          false: {state: implanter1}
+          True: {state: broken}
+          False: {state: implanter1}
   - type: Tag
     tags: []
 

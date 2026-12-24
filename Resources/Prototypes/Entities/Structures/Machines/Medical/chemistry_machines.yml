@@ -75,12 +75,12 @@
     visuals:
       enum.SolutionContainerMixerVisuals.Mixing:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: "spinning"}
-          false: {state: "unshaded"}
+          True: {state: "spinning"}
+          False: {state: "unshaded"}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Machine
     board: ElectrolysisUnitMachineCircuitboard
   - type: ApcPowerReceiver
@@ -122,12 +122,12 @@
     visuals:
       enum.SolutionContainerMixerVisuals.Mixing:
         beyblade:
-          true: {state: "base-spinning"}
-          false: {state: "base"}
+          True: {state: "base-spinning"}
+          False: {state: "base"}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: ItemSlots
     slots:
       mixer:

@@ -45,8 +45,8 @@
     visuals:
       enum.VialVisuals.Occupied:
         enum.VialVisuals.Occupied:
-          false: {state: "empty"}
-          true: {state: "hypospray"}
+          False: {state: "empty"}
+          True: {state: "hypospray"}
   - type: RMCHypospray
     slotId: vial
     tacticalSkills:

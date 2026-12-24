@@ -273,21 +273,21 @@
     visuals:
       enum.StorageVisuals.Open:
         base:
-          true: {state: borgcharger-u0}
-          false: {state: borgcharger-u1}
+          True: {state: borgcharger-u0}
+          False: {state: borgcharger-u1}
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: borgcharger0}
-          false: {state: borgcharger2}
+          True: {state: borgcharger0}
+          False: {state: borgcharger2}
         charged:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         charged:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.CellVisual.Light:
         charged:
           Off: {visible: false}

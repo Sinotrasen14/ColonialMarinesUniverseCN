@@ -223,12 +223,12 @@
     visuals:
       enum.ItemCabinetVisuals.ContainsItem:
         enum.ItemCabinetVisuals.Layer:
-          true: {state: extinguisher_full}
-          false: {state: extinguisher_empty}
+          True: {state: extinguisher_full}
+          False: {state: extinguisher_empty}
       enum.OpenableVisuals.Opened:
         enum.ItemCabinetVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   parent: VehicleInteriorExtinguisherCabinetBase
@@ -283,12 +283,12 @@
     visuals:
       enum.ItemCabinetVisuals.ContainsItem:
         enum.ItemCabinetVisuals.Layer:
-          true: {state: extinguisher_mini}
-          false: {state: extinguisher_empty}
+          True: {state: extinguisher_mini}
+          False: {state: extinguisher_empty}
       enum.OpenableVisuals.Opened:
         enum.ItemCabinetVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   parent: VehicleInteriorExtinguisherCabinetBase

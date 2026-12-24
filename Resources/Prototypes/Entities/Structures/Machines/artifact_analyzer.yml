@@ -82,8 +82,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   id: MachineArtifactCrusher
@@ -147,12 +147,12 @@
     visuals:
       enum.ArtifactCrusherVisuals.Crushing:
         pistonlayer:
-          true: {state: piston-push}
-          false: {state: piston}
+          True: {state: piston-push}
+          False: {state: piston}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: EntityStorageVisuals
     stateDoorClosed: door-closed
     openDrawDepth: 0

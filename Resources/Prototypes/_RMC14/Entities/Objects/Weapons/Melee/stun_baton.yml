@@ -23,8 +23,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: stunbaton_on}
-          false: {state: stunbaton_off}
+          True: {state: stunbaton_on}
+          False: {state: stunbaton_off}
 
 - type: entity
   parent: RMCStunBatonDamaged

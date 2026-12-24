@@ -32,8 +32,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: fire_extinguisher1}   # TODO RMC14
-          false: {state: fire_extinguisher0}
+          True: {state: fire_extinguisher1}   # TODO RMC14
+          False: {state: fire_extinguisher0}
   - type: InteractedBlacklist
     blacklist:
       components:
@@ -72,8 +72,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: minife1}   # TODO RMC14
-          false: {state: minife0}
+          True: {state: minife1}   # TODO RMC14
+          False: {state: minife0}
   - type: Tag
     tags:
     - CMFireExtinguisherPortable

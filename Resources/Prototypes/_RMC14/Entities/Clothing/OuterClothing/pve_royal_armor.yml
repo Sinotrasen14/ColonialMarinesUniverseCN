@@ -98,9 +98,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_a
   - type: StorageFill
     contents:
@@ -133,9 +133,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_s
   - type: StorageFill
     contents:
@@ -168,9 +168,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_t
   - type: StorageFill
     contents:
@@ -203,9 +203,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_h
   - type: StorageFill
     contents:

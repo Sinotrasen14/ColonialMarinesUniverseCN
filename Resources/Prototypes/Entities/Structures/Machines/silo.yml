@@ -15,8 +15,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         base:
-          true: {state: silo_active}
-          false: {state: silo}
+          True: {state: silo_active}
+          False: {state: silo}
   - type: OreSilo
   - type: MaterialStorage
     whitelist:

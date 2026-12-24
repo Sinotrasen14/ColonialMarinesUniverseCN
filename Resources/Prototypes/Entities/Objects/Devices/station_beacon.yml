@@ -18,8 +18,8 @@
     visuals:
       enum.NavMapBeaconVisuals.Enabled:
         base:
-          true: {state: blink}
-          false: {state: icon}
+          True: {state: blink}
+          False: {state: icon}
   - type: ConfigurableNavMapBeacon
   - type: NavMapBeacon
     defaultText: station-beacon-general

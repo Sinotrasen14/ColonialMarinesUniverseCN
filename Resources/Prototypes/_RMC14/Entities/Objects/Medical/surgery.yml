@@ -262,8 +262,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: scalpel_laser_on}
-          false: {state: scalpel_laser}
+          True: {state: scalpel_laser_on}
+          False: {state: scalpel_laser}
 
 # - - Improved
 - type: entity
@@ -280,8 +280,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: scalpel_laser_2_on}
-          false: {state: scalpel_laser_2}
+          True: {state: scalpel_laser_2_on}
+          False: {state: scalpel_laser_2}
 
 # - - Advanced
 - type: entity
@@ -298,8 +298,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: scalpel_laser_3_on}
-          false: {state: scalpel_laser_3}
+          True: {state: scalpel_laser_3_on}
+          False: {state: scalpel_laser_3}
 
 # - Pict System
 - type: entity

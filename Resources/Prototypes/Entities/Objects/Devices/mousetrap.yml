@@ -41,8 +41,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: mousetraparmed}
-          false: {state: mousetrap}
+          True: {state: mousetraparmed}
+          False: {state: mousetrap}
   - type: Physics
     bodyType: Dynamic
   - type: CollisionWake

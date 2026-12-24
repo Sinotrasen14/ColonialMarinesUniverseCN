@@ -14,8 +14,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Enabled:
-          true: {state: hangar_comp}
-          false: {state: hangar_comp_open}
+          True: {state: hangar_comp}
+          False: {state: hangar_comp_open}
   - type: Item
     size: Large
     sprite: _RMC14/Objects/Devices/dropship_maint_comp.rsi
@@ -39,8 +39,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Enabled:
-          true: {state: hangar_comp}
-          false: {state: hangar_comp_open}
+          True: {state: hangar_comp}
+          False: {state: hangar_comp_open}
   - type: Item
     size: Large
     sprite: _RMC14/Objects/Devices/dropship_maint_comp.rsi

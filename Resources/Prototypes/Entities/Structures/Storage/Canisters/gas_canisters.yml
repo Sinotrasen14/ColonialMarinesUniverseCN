@@ -29,16 +29,16 @@
     visuals:
       enum.AnchorVisuals.Anchored:
         connectedToPort:
-          false: {state: can-connector, visible: false}
-          true: {state: can-connector, visible: true}
+          False: {state: can-connector, visible: false}
+          True: {state: can-connector, visible: true}
       enum.GasCanisterVisuals.TankInserted:
         tankInserted:
-          false: {state: can-open, visible: false}
-          true: {state: can-open, visible: true}
+          False: {state: can-open, visible: false}
+          True: {state: can-open, visible: true}
       enum.LockVisuals.Locked:
         locked:
-          false: {state: unlocked, shader: "unshaded"}
-          true: {state: locked, shader: "unshaded"}
+          False: {state: unlocked, shader: "unshaded"}
+          True: {state: locked, shader: "unshaded"}
       enum.GasCanisterVisuals.PressureState:
         pressureLight:
           0: {state: can-o0, shader: "unshaded"}
@@ -47,11 +47,11 @@
           3: {state: can-o3, shader: "unshaded"}
       enum.PaperLabelVisuals.HasLabel:
         enum.PaperLabelVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.StorageVisuals.Open:
         enum.PaperLabelVisuals.Layer:
-          true: {visible: false}
+          True: {visible: false}
       enum.PaperLabelVisuals.LabelType:
         enum.PaperLabelVisuals.Layer:
           Paper: {state: paper}

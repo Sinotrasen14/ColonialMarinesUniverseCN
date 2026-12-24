@@ -36,8 +36,8 @@
     visuals:
       enum.StorageVisuals.Open:
         enum.StorageFillLayers.Fill:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Tag
     tags:
     - Trash

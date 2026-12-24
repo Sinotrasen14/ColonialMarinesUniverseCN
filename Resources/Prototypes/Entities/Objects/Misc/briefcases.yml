@@ -58,11 +58,11 @@
     visuals:
       enum.StorageVisuals.Open:
         base:
-          true: {state: icon-open}
-          false: {state: icon}
+          True: {state: icon-open}
+          False: {state: icon}
         light:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   parent: BriefcaseWeapon

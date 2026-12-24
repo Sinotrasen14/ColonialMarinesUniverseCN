@@ -74,16 +74,16 @@
           Xnor: {state: xnor}
       enum.LogicGateVisuals.InputA:
         enum.LogicGateLayers.InputA:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.LogicGateVisuals.InputB:
         enum.LogicGateLayers.InputB:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.LogicGateVisuals.Output:
         enum.LogicGateLayers.Output:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 - type: entity
   parent: LogicGateOr
   id: LogicGateAnd

@@ -63,8 +63,8 @@
           BulletEnergyTurretLaser: {state: lethal}
       enum.DeployableTurretVisuals.Broken:
         base:
-          true: {state: destroyed}
-          false: {state: base}
+          True: {state: destroyed}
+          False: {state: base}
   - type: HTN
     enabled: false
   - type: StationAiWhitelist

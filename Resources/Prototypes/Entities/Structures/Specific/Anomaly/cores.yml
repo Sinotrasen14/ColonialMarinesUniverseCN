@@ -17,8 +17,8 @@
     visuals:
       enum.AnomalyCoreVisuals.Decaying:
         decay:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Item
     size: Tiny
   - type: EmitSoundOnUse #placeholder for future unical mechanic

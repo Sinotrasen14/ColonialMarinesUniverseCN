@@ -28,8 +28,8 @@
     visuals:
       enum.FoldedVisuals.State:
         foldedLayer:
-          true: {state: folded_extraction}
-          false: {state: extraction_point}
+          True: {state: folded_extraction}
+          False: {state: extraction_point}
   - type: Sprite
     sprite: Objects/Tools/thief_beacon.rsi
     drawdepth: SmallObjects

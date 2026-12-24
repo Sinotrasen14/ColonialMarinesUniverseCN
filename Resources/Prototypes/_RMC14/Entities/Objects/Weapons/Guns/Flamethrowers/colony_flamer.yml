@@ -81,12 +81,12 @@
     visuals:
       enum.RMCFlamerVisualLayers.Strip:
         enum.RMCFlamerVisualLayers.Strip:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.RMCIgniterVisuals.Ignited:
         enum.RMCIgniterVisuals.Ignited:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Tag
     tags:
     - RMCTankFlamerColony

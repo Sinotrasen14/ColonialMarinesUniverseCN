@@ -39,39 +39,39 @@
     visuals:
       enum.DisposalUnitVisuals.IsReady:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: disposal}
-          false: {state: disposal-charging}
+          True: {state: disposal}
+          False: {state: disposal-charging}
       enum.DisposalUnitVisuals.IsFlushing:
         enum.DisposalUnitVisualLayers.OverlayFlushing:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsEngaged:
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsCharging:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          true: {state: dispover-charge, visible: true}
-          false: {state: dispover-ready, visible: true}
+          True: {state: dispover-charge, visible: true}
+          False: {state: dispover-ready, visible: true}
       enum.DisposalUnitVisuals.IsFull:
         enum.DisposalUnitVisualLayers.OverlayFull:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PowerDeviceVisuals.Powered:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          false: {visible: false}
+          False: {visible: false}
         enum.DisposalUnitVisualLayers.OverlayFull:
-          false: {visible: false}
+          False: {visible: false}
       enum.AnchorVisuals.Anchored:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: disposal}
-          false: {state: condisposal}
+          True: {state: disposal}
+          False: {state: condisposal}
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          false: {visible: false}
+          False: {visible: false}
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          false: {visible: false}
+          False: {visible: false}
         enum.DisposalUnitVisualLayers.OverlayFull:
-          false: {visible: false}
+          False: {visible: false}
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -176,39 +176,39 @@
     visuals:
       enum.DisposalUnitVisuals.IsFlushing:
         enum.DisposalUnitVisualLayers.OverlayFlushing:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsReady:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: mailing}
-          false: {state: mailing-charging}
+          True: {state: mailing}
+          False: {state: mailing-charging}
       enum.DisposalUnitVisuals.IsEngaged:
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          true: {state: mailover-handle}
-          false: {state: mailover-handle-off}
+          True: {state: mailover-handle}
+          False: {state: mailover-handle-off}
       enum.DisposalUnitVisuals.IsCharging:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.DisposalUnitVisuals.IsFull:
         enum.DisposalUnitVisualLayers.OverlayFull:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PowerDeviceVisuals.Powered:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          false: {visible: false}
+          False: {visible: false}
         enum.DisposalUnitVisualLayers.OverlayFull:
-          false: {visible: false}
+          False: {visible: false}
       enum.AnchorVisuals.Anchored:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: mailing}
-          false: {state: conmailing}
+          True: {state: mailing}
+          False: {state: conmailing}
         enum.DisposalUnitVisualLayers.OverlayEngaged:
-          false: {visible: false}
+          False: {visible: false}
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          false: {visible: false}
+          False: {visible: false}
         enum.DisposalUnitVisualLayers.OverlayFull:
-          false: {visible: false}
+          False: {visible: false}
   - type: Construction
     graph: DisposalMachine
     node: mailing_unit

@@ -69,8 +69,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "base"}
-          false: {state: "base"}
+          True: {state: "base"}
+          False: {state: "base"}
   - type: Construction
     graph: FireBomb
     node: empty

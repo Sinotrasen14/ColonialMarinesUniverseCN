@@ -35,12 +35,12 @@
     visuals:
       enum.TeslaCoilVisuals.Enabled:
         enabled:
-          true: {state: coil_open}
-          false: {state: coil}
+          True: {state: coil_open}
+          False: {state: coil}
       enum.TeslaCoilVisuals.Lightning:
         hit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: LightningSparking
   - type: AnimationPlayer
   - type: NodeContainer
@@ -144,12 +144,12 @@
     visuals:
       enum.TeslaCoilVisuals.Lightning:
         hit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.TeslaCoilVisuals.Enabled:
         power:
-          true: {state: grounding_rod}
-          false: {state: grounding_rod_open}
+          True: {state: grounding_rod}
+          False: {state: grounding_rod_open}
   - type: LightningSparking
   - type: LightningTarget
     priority: 3

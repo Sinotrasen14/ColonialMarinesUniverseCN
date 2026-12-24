@@ -106,8 +106,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "icon_open"}
-          false: {state: "icon"}
+          True: {state: "icon_open"}
+          False: {state: "icon"}
   - type: Glue
     consumptionUnit: 10
   - type: Item
@@ -147,8 +147,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "icon_open"}
-          false: {state: "icon"}
+          True: {state: "icon_open"}
+          False: {state: "icon"}
   - type: Lube
   - type: TrashOnSolutionEmpty
     solution: drink
@@ -258,8 +258,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: ItemToggleExaminableStatus
   - type: ItemToggle
   - type: ProximityBeeper

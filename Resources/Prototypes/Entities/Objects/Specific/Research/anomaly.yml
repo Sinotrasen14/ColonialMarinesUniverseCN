@@ -39,11 +39,11 @@
     visuals:
       enum.AnomalyScannerVisuals.HasAnomaly:
         enum.AnomalyScannerVisualLayers.Screen:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         enum.AnomalyScannerVisualLayers.SeverityMask:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.AnomalyScannerVisuals.AnomalyStability:
         enum.AnomalyScannerVisualLayers.Stability:
           Stable: {visible: false}
@@ -59,8 +59,8 @@
           5: {visible: true, state: timer_5}
       enum.AnomalyScannerVisuals.AnomalyIsSupercritical:
         enum.AnomalyScannerVisualLayers.Supercritical:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: AnomalyScanner
   - type: AnomalyScannerScreen
   - type: GuideHelp
@@ -101,8 +101,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: ItemToggleExaminableStatus
   - type: ItemToggle
   - type: ProximityBeeper

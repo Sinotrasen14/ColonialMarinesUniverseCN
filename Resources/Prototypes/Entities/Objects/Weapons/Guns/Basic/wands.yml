@@ -90,11 +90,11 @@
     visuals:
       enum.AmmoVisuals.HasAmmo:
         effect:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
         base:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   name: "magical wand of instant death"

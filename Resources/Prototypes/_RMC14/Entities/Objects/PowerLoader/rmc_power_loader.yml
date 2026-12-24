@@ -80,8 +80,8 @@
     visuals:
       enum.StrapVisuals.State:
         buckledLayer:
-          true: {state: powerloader_overlay}
-          false: {state: powerloader_open}
+          True: {state: powerloader_overlay}
+          False: {state: powerloader_open}
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger
@@ -175,9 +175,9 @@
   - type: Hands
   - type: GiveHands
     hands:
-    - name: 右手
+    - name: Right Hand
       location: Right
-    - name: 左手
+    - name: Left Hand
       location: Left
   - type: IgnoreInteractionRange
     whitelist:
@@ -255,8 +255,8 @@
     visuals:
       enum.StrapVisuals.State:
         buckledLayer:
-          true: {state: powerloader_overlay_jd}
-          false: {state: powerloader_open_jd}
+          True: {state: powerloader_overlay_jd}
+          False: {state: powerloader_open_jd}
   - type: SpawnOnTerminate
     spawn: RMCMechPowerLoaderWreckageGreen
   # CMU14 Begin: the John Deere is 20% slower than the P-5000
@@ -281,8 +281,8 @@
     visuals:
       enum.StrapVisuals.State:
         buckledLayer:
-          true: {state: powerloader_overlay_ft}
-          false: {state: powerloader_open_ft}
+          True: {state: powerloader_overlay_ft}
+          False: {state: powerloader_open_ft}
   - type: SpawnOnTerminate
     spawn: RMCMechPowerLoaderWreckageBlue
   # CMU14 Begin: the P-5200 is 12% faster than the P-5000

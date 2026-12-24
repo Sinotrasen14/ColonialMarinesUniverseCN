@@ -22,8 +22,8 @@
     visuals:
       enum.TetherVisualsStatus.Key:
         unshaded:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   parent: [BaseWeaponGravityGun, PowerCellSlotMediumItem]

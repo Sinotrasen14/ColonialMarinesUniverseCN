@@ -60,8 +60,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: washing_machine_open}
-          false: {state: washing_machine_closed}
+          True: {state: washing_machine_open}
+          False: {state: washing_machine_closed}
   - type: RMCMesonsNonviewable
 
 - type: entity
@@ -80,5 +80,5 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: washing_machine_double_open}
-          false: {state: washing_machine_double_closed}
+          True: {state: washing_machine_double_open}
+          False: {state: washing_machine_double_closed}

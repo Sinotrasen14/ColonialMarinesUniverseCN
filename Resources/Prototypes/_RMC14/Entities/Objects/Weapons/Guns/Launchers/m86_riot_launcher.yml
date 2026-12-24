@@ -30,8 +30,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: bolt-open}
-          false: {state: base}
+          True: {state: bolt-open}
+          False: {state: base}
   - type: UniqueAction
   - type: BreechLoaded
     needOpenClose: false

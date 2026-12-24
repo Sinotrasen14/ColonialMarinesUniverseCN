@@ -247,8 +247,8 @@
     visuals:
       enum.NetworkConfiguratorVisuals.Mode:
         enum.NetworkConfiguratorLayers.ModeLight:
-          true: {state: mode-link}
-          false: {state: mode-list}
+          True: {state: mode-link}
+          False: {state: mode-list}
   - type: NetworkConfigurator
   - type: ActivatableUI
     key: enum.NetworkConfiguratorUiKey.List

@@ -69,8 +69,8 @@
     visuals:
       enum.PumpVisuals.Enabled:
         enabled:
-          true: {state: pumpPressureOn}
-          false: {state: pumpPressure}
+          True: {state: pumpPressureOn}
+          False: {state: pumpPressure}
   - type: PipeColorVisuals
   - type: GasPressurePump
     enabled: false
@@ -211,8 +211,8 @@
     visuals:
       enum.PressureRegulatorVisuals.State:
         enabled:
-          true: {state: pumpPressureRegulatorOn}
-          false: {state: pumpPressureRegulator}
+          True: {state: pumpPressureRegulatorOn}
+          False: {state: pumpPressureRegulator}
   - type: PipeColorVisuals
   - type: GasPressureRegulator
     enabled: false
@@ -320,8 +320,8 @@
     visuals:
       enum.FilterVisuals.Enabled:
         enabled:
-          true: {state: pumpManualValveOn}
-          false: {state: pumpManualValve}
+          True: {state: pumpManualValveOn}
+          False: {state: pumpManualValve}
   - type: PipeColorVisuals
   - type: GasValve
   - type: NodeContainer
@@ -383,8 +383,8 @@
     visuals:
       enum.FilterVisuals.Enabled:
         enabled:
-          true: {state: pumpSignalValveOn}
-          false: {state: pumpSignalValve}
+          True: {state: pumpSignalValveOn}
+          False: {state: pumpSignalValve}
   - type: PipeColorVisuals
   - type: GasValve
   - type: SignalControlledValve
@@ -569,8 +569,8 @@
     visuals:
       enum.PumpVisuals.Enabled:
         enabled:
-          true: {state: running}
-          false: {state: unlit}
+          True: {state: running}
+          False: {state: unlit}
   - type: PipeColorVisuals
   - type: GasRecycler
   - type: PipeRestrictOverlap

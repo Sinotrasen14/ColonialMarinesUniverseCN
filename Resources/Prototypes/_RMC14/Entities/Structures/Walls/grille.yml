@@ -74,8 +74,8 @@
     visuals:
       enum.ElectrifiedVisuals.IsElectrified:
         enum.ElectrifiedLayers.Sparks:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: AnimationPlayer
   - type: DamageMultiplierFlags
     flags: Breaching

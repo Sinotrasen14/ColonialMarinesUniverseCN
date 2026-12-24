@@ -29,8 +29,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
   - type: ApcPowerReceiver
     powerLoad: 4 # CMU14
   - type: RMCPowerReceiver

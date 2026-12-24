@@ -77,8 +77,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: EntityStorageVisuals
     stateBaseClosed: lamp
     stateDoorOpen: lamp

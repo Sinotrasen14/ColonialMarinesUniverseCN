@@ -16,21 +16,21 @@
     visuals:
       enum.DisposalUnitVisuals.IsReady:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: disposal}
-          false: {state: disposal-charging}
+          True: {state: disposal}
+          False: {state: disposal-charging}
       enum.DisposalUnitVisuals.IsCharging:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          true: {state: dispover-charge, visible: true}
-          false: {state: dispover-ready, visible: true}
+          True: {state: dispover-charge, visible: true}
+          False: {state: dispover-ready, visible: true}
       enum.PowerDeviceVisuals.Powered:
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          false: {visible: false}
+          False: {visible: false}
       enum.AnchorVisuals.Anchored:
         enum.DisposalUnitVisualLayers.Base:
-          true: {state: disposal}
-          false: {state: condisposal}
+          True: {state: disposal}
+          False: {state: condisposal}
         enum.DisposalUnitVisualLayers.OverlayCharging:
-          false: {visible: false}
+          False: {visible: false}
       enum.ToiletVisuals.SeatVisualState:
         SeatVisualState.SeatUp:
           SeatUp: {state: disposal-up}

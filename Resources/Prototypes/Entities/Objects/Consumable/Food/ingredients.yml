@@ -103,8 +103,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "flour-big_open"} # open
-          false: {state: "flour-big"} # closed
+          True: {state: "flour-big_open"} # open
+          False: {state: "flour-big"} # closed
   - type: Sprite
     layers:
     - state: flour-big
@@ -140,8 +140,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "cornmeal-big_open"} # open
-          false: {state: "cornmeal-big"} # closed
+          True: {state: "cornmeal-big_open"} # open
+          False: {state: "cornmeal-big"} # closed
   - type: Sprite
     layers:
     - state: cornmeal-big
@@ -177,8 +177,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "rice-big_open"} # open
-          false: {state: "rice-big"} # closed
+          True: {state: "rice-big_open"} # open
+          False: {state: "rice-big"} # closed
   - type: Sprite
     layers:
     - state: rice-big
@@ -214,8 +214,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "sugar-big_open"} # open
-          false: {state: "sugar-big"} # closed
+          True: {state: "sugar-big_open"} # open
+          False: {state: "sugar-big"} # closed
   - type: Sprite
     layers:
     - state: sugar-big
@@ -253,8 +253,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "oliveoil_open"} # open
-          false: {state: "oliveoil"} # closed
+          True: {state: "oliveoil_open"} # open
+          False: {state: "oliveoil"} # closed
   - type: Sprite
     layers:
     - state: oliveoil
@@ -279,8 +279,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "mayo_open"} # open
-          false: {state: "mayo"} # closed
+          True: {state: "mayo_open"} # open
+          False: {state: "mayo"} # closed
   - type: Sprite
     layers:
     - state: mayo

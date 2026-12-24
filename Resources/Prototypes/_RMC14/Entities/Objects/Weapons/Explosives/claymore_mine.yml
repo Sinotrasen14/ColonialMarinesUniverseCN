@@ -45,8 +45,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: active}
-          false: {state: icon}
+          True: {state: active}
+          False: {state: icon}
   - type: Damageable
   - type: Injurable
     damageContainer: Inorganic

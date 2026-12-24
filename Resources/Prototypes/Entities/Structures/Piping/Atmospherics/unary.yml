@@ -235,8 +235,8 @@
        # toggle color of the unshaded light:
       enum.OutletInjectorVisuals.Enabled:
         enum.LightLayers.Unshaded:
-          true: {color: "#5eff5e"}
-          false: {color: "#990000"}
+          True: {color: "#5eff5e"}
+          False: {color: "#990000"}
   - type: PipeColorVisuals
   - type: GasOutletInjector
   - type: Construction
@@ -344,8 +344,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: freezerOn}
-          false: {state: freezerOff}
+          True: {state: freezerOn}
+          False: {state: freezerOff}
   - type: GasThermoMachine
     coefficientOfPerformance: -3.9
   - type: ApcPowerReceiver
@@ -409,8 +409,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: heaterOn}
-          false: {state: heaterOff}
+          True: {state: heaterOn}
+          False: {state: heaterOff}
   - type: GasThermoMachine
     coefficientOfPerformance: 0.95
   - type: ApcPowerReceiver
@@ -507,8 +507,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: on}
-          false: {state: off}
+          True: {state: on}
+          False: {state: off}
   - type: SolutionContainerVisuals
     maxFillLevels: 7
     fillBaseName: fill-

@@ -69,8 +69,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: stunprod_on}
-          false: {state: stunprod_off}
+          True: {state: stunprod_on}
+          False: {state: stunprod_off}
   - type: StaticPrice
     price: 100
   - type: Construction

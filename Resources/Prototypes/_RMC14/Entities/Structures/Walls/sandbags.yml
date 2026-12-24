@@ -26,11 +26,11 @@
           WiredClosed: {state: sandbag_wire, visible: true}
       enum.SprayAcidedVisuals.Acided:
         acided:
-          true:
+          True:
             sprite: _RMC14/Effects/xeno_spray_acid.rsi
             state: acid
             visible: true
-          false:
+          False:
             visible: false
   - type: Damageable
     damageModifierSet: CMSandbag
@@ -120,11 +120,11 @@
       enum.BarbedWireVisualLayers.Wire:
       enum.SprayAcidedVisuals.Acided:
         acided:
-          true:
+          True:
             sprite: _RMC14/Effects/xeno_spray_acid.rsi
             state: acid
             visible: true
-          false:
+          False:
             visible: false
   - type: Damageable
     damageModifierSet: CMHescoBarricade

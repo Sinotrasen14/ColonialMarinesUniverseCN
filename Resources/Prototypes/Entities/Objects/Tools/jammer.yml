@@ -29,8 +29,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: BatteryVisuals
   - type: StaticPrice
     price: 1500
@@ -50,8 +50,8 @@
           Empty: {state: jammer_low_charge}
       enum.ToggleableVisuals.Enabled:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: ToggleCellDraw
   - type: BatteryVisuals
   - type: StaticPrice

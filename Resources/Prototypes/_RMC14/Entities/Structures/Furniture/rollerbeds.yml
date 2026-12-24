@@ -59,15 +59,15 @@
     visuals:
       enum.StrapVisuals.State:
         buckledLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.FoldedVisuals.State:
         foldedLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         unfoldedLayer:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
   - type: InteractedBlacklist
     blacklist:
       components:
@@ -283,23 +283,23 @@
     visuals:
       enum.StrapVisuals.State:
         buckledLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.FoldedVisuals.State: # Copypasta from BaseFoldable b/c collections don't merge when overriding component prototypes.
         foldedLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         unfoldedLayer:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
       enum.MedevacStretcherVisuals.BeaconState:
         buckledBeaconLayer:
           On: {visible: true}
           Off: {visible: false}
       enum.MedevacStretcherVisuals.MedevacingState:
         buckledLayer:
-          true: {state: winched_stretcher}
-          false: {state: stretcher_box}
+          True: {state: winched_stretcher}
+          False: {state: stretcher_box}
   - type: Corrodible
   - type: MedevacStretcher
   - type: Tag

@@ -58,8 +58,8 @@
     visuals:
       enum.JetpackVisuals.Enabled:
         enum.JetpackVisuals.Layer:
-          true: {state: icon-on}
-          false: {state: icon}
+          True: {state: icon-on}
+          False: {state: icon}
   - type: StaticPrice
     price: 100
 

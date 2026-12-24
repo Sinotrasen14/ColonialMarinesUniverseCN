@@ -45,8 +45,8 @@
     visuals:
       enum.CryostorageVisuals.Full:
         enum.HyperSleepChamberLayers.Base:
-          true: {state: closed}
-          false: {state: open}
+          True: {state: closed}
+          False: {state: open}
   - type: InsertBlacklist
     blacklist:
       components:

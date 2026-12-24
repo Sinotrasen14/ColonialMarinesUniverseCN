@@ -116,8 +116,8 @@
     visuals:
       enum.ReleaseGasOnTriggerVisuals.Key:
         enabled:
-          true: {state: active}
-          false: {state: spent}
+          True: {state: active}
+          False: {state: spent}
   - type: RemoveComponentsOnTrigger # should prevent it from being re-triggered
     keysIn:
     - timer

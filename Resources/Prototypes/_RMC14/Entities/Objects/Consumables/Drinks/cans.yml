@@ -7,8 +7,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "icon"}
-          false: {state: "icon"}
+          True: {state: "icon"}
+          False: {state: "icon"}
   - type: Sprite
     state: icon
     layers:
@@ -367,8 +367,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: icon}
-          false: {state: icon}
+          True: {state: icon}
+          False: {state: icon}
   - type: Item
     sprite: _RMC14/Objects/Consumable/Drinks/beer_pack.rsi
   - type: Tag

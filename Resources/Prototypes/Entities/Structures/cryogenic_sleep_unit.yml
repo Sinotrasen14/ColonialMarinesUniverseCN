@@ -52,8 +52,8 @@
     visuals:
       enum.CryostorageVisuals.Full:
         base:
-          true: {state: sleeper_1}
-          false: {state: sleeper_0}
+          True: {state: sleeper_1}
+          False: {state: sleeper_0}
 
 # This one handles all spawns, latejoin and roundstart.
 - type: entity

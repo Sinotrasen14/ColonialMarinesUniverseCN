@@ -19,8 +19,8 @@
     visuals:
       enum.GeigerVisuals.IsEnabled:
         GeigerLayers.Screen:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.GeigerVisuals.DangerLevel:
         GeigerLayers.Screen:
           None: {state: geiger_on_idle}

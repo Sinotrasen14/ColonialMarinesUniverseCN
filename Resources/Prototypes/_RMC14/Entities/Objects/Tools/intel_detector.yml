@@ -22,8 +22,8 @@
     visuals:
       enum.IntelDetectorLayer.State:
         base:
-          true: {state: datadetector_on_0}
-          false: {state: datadetector}
+          True: {state: datadetector_on_0}
+          False: {state: datadetector}
   - type: Tag
     tags:
     - RMCDetector

@@ -132,11 +132,11 @@
     visuals:
       enum.GeneratorVisuals.Running:
         enum.GeneratorVisualLayers.Body:
-          true: {state: portgen0on}
-          false: {state: portgen0}
+          True: {state: portgen0on}
+          False: {state: portgen0}
         enum.GeneratorVisualLayers.Unlit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
   - type: Machine
     board: PortableGeneratorPacmanMachineCircuitboard
@@ -191,11 +191,11 @@
     visuals:
       enum.GeneratorVisuals.Running:
         enum.GeneratorVisualLayers.Body:
-          true: {state: portgen1on}
-          false: {state: portgen1}
+          True: {state: portgen1on}
+          False: {state: portgen1}
         enum.GeneratorVisualLayers.Unlit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
   - type: Machine
     board: PortableGeneratorSuperPacmanMachineCircuitboard
@@ -260,11 +260,11 @@
     visuals:
       enum.GeneratorVisuals.Running:
         enum.GeneratorVisualLayers.Body:
-          true: {state: portgen3on}
-          false: {state: portgen3}
+          True: {state: portgen3on}
+          False: {state: portgen3}
         enum.GeneratorVisualLayers.Unlit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
   - type: Machine
     board: PortableGeneratorJrPacmanMachineCircuitboard

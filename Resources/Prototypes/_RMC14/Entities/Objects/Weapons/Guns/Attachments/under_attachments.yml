@@ -635,8 +635,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: grenade-open}
-          false: {state: grenade}
+          True: {state: grenade-open}
+          False: {state: grenade}
   - type: AttachableToggleable
     userOnly: true
     attachedOnly: true
@@ -686,8 +686,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: grenade-mk1-open}
-          false: {state: grenade-mk1}
+          True: {state: grenade-mk1-open}
+          False: {state: grenade-mk1}
   - type: AttachableToggleable
     actionName: Switch to the MK1 Underslung Grenade Launcher
     icon:
@@ -729,8 +729,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: grenade-m203-open}
-          false: {state: grenade-m203}
+          True: {state: grenade-m203-open}
+          False: {state: grenade-m203}
   - type: AttachableToggleable
     actionName: Switch to the MK1 Underslung Grenade Launcher
     icon:
@@ -957,8 +957,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: grenade-l90-open}
-          false: {state: grenade-l90}
+          True: {state: grenade-l90-open}
+          False: {state: grenade-l90}
   - type: AttachableToggleable
     actionName: Switch to the L90U3 Grenade Launcher
     actionDesc: Switch to using the underbarrel grenade launcher.

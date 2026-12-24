@@ -49,8 +49,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: fire_extinguisher_open}
-          false: {state: fire_extinguisher_closed}
+          True: {state: fire_extinguisher_open}
+          False: {state: fire_extinguisher_closed}
 
 - type: entity
   parent: [SolutionFireExtinguisher, BaseFireExtinguisher]

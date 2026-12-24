@@ -18,8 +18,8 @@
     visuals:
       enum.PlantableFlagVisuals.Planted:
         base:
-          true: {state: deploy}
-          false: {state: icon}
+          True: {state: deploy}
+          False: {state: icon}
 
 - type: entity
   parent: RMCFlagCarriableBase

@@ -93,8 +93,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: gsensor1}
-          false: {state: gsensor0}
+          True: {state: gsensor1}
+          False: {state: gsensor0}
   - type: Tag
     tags:
     - AirSensor

@@ -38,15 +38,15 @@
     visuals:
       enum.DogtagVisuals.Taken:
         enum.DogtagVisuals.Taken:
-          true: {state: "dogtag_taken"}
-          false: {state: "dogtag"}
+          True: {state: "dogtag_taken"}
+          False: {state: "dogtag"}
       enum.FoldedVisuals.State:
         foldedLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         unfoldedLayer:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
   - type: Corrodible
     isCorrodible: false
   - type: RMCUnstrippable

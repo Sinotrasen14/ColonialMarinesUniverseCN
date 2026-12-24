@@ -35,8 +35,8 @@
     visuals:
       enum.RadiationCollectorVisuals.TankInserted:
         tankInserted:
-          false: {state: ca-tank, visible: false}
-          true: {state: ca-tank, visible: true}
+          False: {state: ca-tank, visible: false}
+          True: {state: ca-tank, visible: true}
       enum.RadiationCollectorVisuals.PressureState:
         pressureLight:
           0: {state: ca-o0, shader: "unshaded"}

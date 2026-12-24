@@ -83,14 +83,14 @@
     visuals:
       enum.WieldableVisuals.Wielded:
         arrow:
-          true: {state: wielded-arrow}
-          false: {state: unwielded-arrow}
+          True: {state: wielded-arrow}
+          False: {state: unwielded-arrow}
         plunger:
-          true: {state: wielded-plunger}
-          false: {state: unwielded-plunger}
+          True: {state: wielded-plunger}
+          False: {state: unwielded-plunger}
         base:
-          true: {state: wielded}
-          false: {state: unwielded}
+          True: {state: wielded}
+          False: {state: unwielded}
   - type: Construction
     graph: ImprovisedBow
     node: ImprovisedBow

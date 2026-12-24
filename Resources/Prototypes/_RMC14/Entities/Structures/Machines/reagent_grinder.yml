@@ -17,8 +17,8 @@
     visuals:
       enum.ReagentGrinderVisualState.BeakerAttached:
         grinder:
-          true: {state: "juicer1"}
-          false: {state: "juicer0"}
+          True: {state: "juicer1"}
+          False: {state: "juicer0"}
   - type: ReagentGrinder
     storageMaxEntities: 50
   - type: ApcPowerReceiver # CMU14
