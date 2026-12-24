@@ -1,4 +1,4 @@
-cmu-crash-title = crash · 迫降
+cmu-crash-title = 迫降 · Crash
 cmu-crash-description = 搭乘 Omaha 降落，取得核弹授权磁盘，引爆核弹并撤离。
 cmu-crash-route-error = 坠落行动未能找到 Omaha 或有效的降落点。
 cmu-crash-ship-lost = Omaha 已失去，异形胜利。

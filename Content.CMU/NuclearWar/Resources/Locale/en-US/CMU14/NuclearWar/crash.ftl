@@ -1,4 +1,4 @@
-cmu-crash-title = crash · 迫降
+cmu-crash-title = 迫降 · Crash
 cmu-crash-description = Deploy from Omaha, collect nuclear authorization disks, detonate the bomb and evacuate.
 cmu-crash-route-error = Crash could not find Omaha or a valid landing destination.
 cmu-crash-ship-lost = Omaha has been lost. The hive wins.
