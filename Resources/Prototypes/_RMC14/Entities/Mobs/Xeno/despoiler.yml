@@ -99,27 +99,27 @@
     # CMU14: reduce ability damage by 30%.
     tailDamage:
       types:
-        Blunt: 4.66
-        Slash: 4.67
-        Piercing: 4.67
+        Blunt: 8
+        Slash: 8
+        Piercing: 8
   - type: MeleeWeapon
     damage:
       types:
-        Blunt: 6
-        Slash: 6
-        Piercing: 6
-        Heat: 7
+        Blunt: 9
+        Slash: 9
+        Piercing: 9
+        Heat: 10
   - type: XenoDespoiler
     # CMU14: reduce finishing-stab bonuses by 30%.
     finishingStabBonusByTier:
     - types:
-        Heat: 7
+        Heat: 9
     - types:
-        Heat: 14
+        Heat: 18
     - types:
-        Heat: 21
+        Heat: 24
     - types:
-        Heat: 28
+        Heat: 33
     # CMU14: complete tier effects, totaling 14 / 70 / 183.6 before armor.
     # acidComponents:
     # - type: UserAcided
@@ -133,22 +133,22 @@
     - duration: 20
       damage:
         types:
-          Heat: 0.7
+          Heat: 1
     - duration: 40
       damage:
         types:
-          Heat: 1.75
+          Heat: 2
     - duration: 40
       damage:
         types:
-          Heat: 4.59
+          Heat: 5
   - type: XenoDespoilerHypertension
     maxStacks: 4
     pointsPerStack: 200
     pointsPerSlash: 200
     decayDelay: 10
     decayPerSecond: 120
-    bonusBurnPerStack: 14 # CMU14: reduce empowered bonus damage by 30%.
+    bonusBurnPerStack: 16 # CMU14: reduce empowered bonus damage by 30%.
   - type: XenoDespoilerSlashOnHit
     enhanceStacksThreshold: 3
   - type: Tackle
@@ -193,7 +193,7 @@
   - type: Flammable
     damage:
       types:
-        Heat: 2
+        Heat: 1.2
   - type: FixedIdentity
     name: cmu-job-name-xeno-unknown
   - type: RMCActionOrder
