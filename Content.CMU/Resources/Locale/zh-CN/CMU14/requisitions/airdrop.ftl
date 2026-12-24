@@ -1,5 +1,5 @@
 cmu-airdrop-title = ASRS 空投
-cmu-airdrop-button = 空投 / 信标
+cmu-airdrop-button = 选择信标/打印信标
 cmu-airdrop-status = 空投：{ $state } | { $slots } 个槽位空闲
 cmu-airdrop-status-ready = 就绪
 cmu-airdrop-status-busy = 装箱中
@@ -13,7 +13,7 @@ cmu-airdrop-beacon-on = 信标开始发送信号。请把它放在露天地面�
 cmu-airdrop-beacon-off = 信标停止发送信号。
 cmu-airdrop-no-funds = 资金不足。打印信标需要 ${ $cost }。
 cmu-airdrop-empty = 没有待发订单。
-cmu-airdrop-cooldown = 发射器仍在复位。
+cmu-airdrop-cooldown = 发射器或信标仍在冷却。
 cmu-airdrop-beacon-lost = 信标信号已丢失。
 cmu-airdrop-covered = 信标不在无遮挡的露天地面上。
 cmu-airdrop-launched = 货物已发射。请远离着陆区！

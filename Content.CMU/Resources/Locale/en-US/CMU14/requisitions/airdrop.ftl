@@ -1,5 +1,5 @@
 cmu-airdrop-title = ASRS airdrop
-cmu-airdrop-button = Airdrop / beacons
+cmu-airdrop-button = Select/print beacon
 cmu-airdrop-status = AIRDROP: { $state } | { $slots } SLOTS FREE
 cmu-airdrop-status-ready = READY
 cmu-airdrop-status-busy = PACKING
@@ -13,7 +13,7 @@ cmu-airdrop-beacon-on = The beacon starts transmitting. Leave it on open ground.
 cmu-airdrop-beacon-off = The beacon stops transmitting.
 cmu-airdrop-no-funds = Not enough funds. A beacon costs ${ $cost }.
 cmu-airdrop-empty = No orders are waiting.
-cmu-airdrop-cooldown = The launcher is still resetting.
+cmu-airdrop-cooldown = The launcher or the beacon is still resetting.
 cmu-airdrop-beacon-lost = The beacon's signal was lost.
 cmu-airdrop-covered = The beacon is not on clear, open ground.
 cmu-airdrop-launched = Shipment launched. Keep the landing zone clear!

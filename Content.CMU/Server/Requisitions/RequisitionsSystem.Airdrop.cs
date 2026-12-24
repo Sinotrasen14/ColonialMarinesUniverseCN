@@ -28,6 +28,7 @@ public sealed partial class RequisitionsSystem
 {
     [Dependency] private AreaSystem _airdropAreas = default!;
     [Dependency] private DialogSystem _airdropDialog = default!;
+    [Dependency] private EntityLookupSystem _airdropLookup = default!;
     [Dependency] private RMCMapSystem _airdropMap = default!;
     [Dependency] private SharedContainerSystem _airdropContainers = default!;
     [Dependency] private SharedHandsSystem _airdropHands = default!;
@@ -36,7 +37,7 @@ public sealed partial class RequisitionsSystem
 
     private const float AirdropConsoleRange = 3f;
 
-    /// <summary>How far from the beacon cargo that can't be crated may land.</summary>
+    /// <summary>How far from the beacon cargo may land when closer tiles are taken.</summary>
     private const int AirdropScatter = 3;
 
     private void InitializeAirdrop()
@@ -182,7 +183,13 @@ public sealed partial class RequisitionsSystem
         }
 
         var target = AirdropTile(_transform.GetMapCoordinates(beacon.Value));
-        if (!CanAirdropOn(target))
+        if (_timing.CurTime < beaconComp.NextLaunch)
+        {
+            Refuse("cmu-airdrop-cooldown");
+            return;
+        }
+
+        if (!_airdropAreas.CanSupplyDrop(target) || !GetAirdropLandings(target).Any())
         {
             Refuse("cmu-airdrop-covered");
             return;
@@ -191,7 +198,7 @@ public sealed partial class RequisitionsSystem
         airdrop.Target = target;
         airdrop.NextLaunch = _timing.CurTime + airdrop.LaunchCooldown;
         hold.Busy = true;
-        QueueDel(beacon.Value);
+        beaconComp.NextLaunch = airdrop.NextLaunch;
         _airdropPopup.PopupEntity(Loc.GetString("cmu-airdrop-launched"), computer, user, PopupType.Medium);
         _adminLogs.Add(LogType.RMCRequisitionsBuy,
             $"{ToPrettyString(user):actor} airdropped {hold.Orders.Count} requisitions orders to {target}");
@@ -211,7 +218,22 @@ public sealed partial class RequisitionsSystem
         return _airdropAreas.CanSupplyDrop(target) &&
                !_airdropMap.IsTileBlocked(target) &&
                _airdropMap.TryGetTileDef(target, out var tile) &&
-               tile.ID != ContentTileDefinition.SpaceID;
+               tile.ID != ContentTileDefinition.SpaceID &&
+               _airdropLookup.GetEntitiesInRange<CMUAirdropCargoComponent>(target, 0.45f).Count == 0 &&
+               _airdropLookup.GetEntitiesInRange<RequisitionsCrateComponent>(target, 0.45f).Count == 0;
+    }
+
+    /// <summary>Clear tiles around the beacon, nearest first. A landing crate crushes whatever is on its tile.</summary>
+    private IEnumerable<MapCoordinates> GetAirdropLandings(MapCoordinates target)
+    {
+        var offsets = new List<Vector2>();
+        for (var x = -AirdropScatter; x <= AirdropScatter; x++)
+        for (var y = -AirdropScatter; y <= AirdropScatter; y++)
+            offsets.Add(new Vector2(x, y));
+
+        return offsets.OrderBy(offset => offset.LengthSquared())
+            .Select(offset => target.Offset(offset))
+            .Where(CanAirdropOn);
     }
 
     /// <summary>Spawns launched orders within the shared delivery budget, then drops them.</summary>
@@ -280,14 +302,8 @@ public sealed partial class RequisitionsSystem
             QueueDel(crate);
         }
 
-        // One tile each: a landing crate crushes whatever shares its tile.
-        var tiles = new List<Vector2>();
-        for (var x = -AirdropScatter; x <= AirdropScatter; x++)
-        for (var y = -AirdropScatter; y <= AirdropScatter; y++)
-            tiles.Add(new Vector2(x, y));
-        var landing = new Queue<MapCoordinates>(tiles.OrderBy(offset => offset.LengthSquared())
-            .Select(offset => target.Offset(offset))
-            .Where(CanAirdropOn));
+        // One tile each.
+        var landing = new Queue<MapCoordinates>(GetAirdropLandings(target));
 
         foreach (var cargo in loose)
         {
@@ -378,6 +394,8 @@ public sealed partial class RequisitionsSystem
         var xform = Transform(cargo);
         if (xform.Anchored)
             _transform.Unanchor(cargo, xform);
+
+        EnsureComp<CMUAirdropCargoComponent>(cargo);
 
         var fall = TimeSpan.FromSeconds(9);
         var drop = TimeSpan.FromSeconds(3);

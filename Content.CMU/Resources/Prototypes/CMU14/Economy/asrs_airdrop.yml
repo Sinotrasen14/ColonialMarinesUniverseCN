@@ -114,30 +114,22 @@
   parent: BaseItem
   id: CMUAirdropBeacon
   name: "ASRS airdrop beacon"
-  description: "A single-use landing beacon. Switch it on, leave it on open ground, then pick it at the airdrop console. Stand clear: the crate crushes whatever is under it."
+  description: "A reusable landing beacon. Switch it on, leave it on open ground, then pick it at an airdrop console or tablet. Stand clear: the crate crushes whatever is under it."
   components:
   - type: CMUAirdropBeacon
   - type: Sprite
-    sprite: _RMC14/Objects/Weapons/Grenades/m40smoke.rsi
+    sprite: _RMC14/Objects/Devices/communication.rsi
     layers:
-    - state: icon
-      color: "#FFA040"
-    - state: primed
-      color: "#FFA040"
+    - state: walkietalkie
+    - state: walkietalkie-on
       visible: false
       map: [ "enum.ToggleableVisuals.Layer" ]
   - type: Icon
-    sprite: _RMC14/Objects/Weapons/Grenades/m40smoke.rsi
-    state: icon
+    sprite: _RMC14/Objects/Devices/communication.rsi
+    state: walkietalkie
   - type: Item
-    sprite: _RMC14/Objects/Weapons/Grenades/m40smoke.rsi
-    inhandVisuals:
-      left:
-      - state: inhand-left
-        color: "#FFA040"
-      right:
-      - state: inhand-right
-        color: "#FFA040"
+    sprite: _RMC14/Objects/Devices/communication.rsi
+    heldPrefix: walkietalkie
   - type: UseDelay
   - type: ItemToggle
     soundActivate:

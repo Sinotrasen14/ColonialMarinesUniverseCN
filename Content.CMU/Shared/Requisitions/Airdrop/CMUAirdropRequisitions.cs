@@ -14,7 +14,7 @@ public sealed partial class CMUAirdropConsoleComponent : Component
     public EntProtoId Beacon = "CMUAirdropBeacon";
 
     [DataField]
-    public int BeaconCost = 400;
+    public int BeaconCost = 500;
 
     /// <summary>Everything that fits is delivered in one of these.</summary>
     [DataField]
@@ -45,7 +45,7 @@ public sealed partial class CMUAirdropConsoleComponent : Component
 [RegisterComponent]
 public sealed partial class CMUAirdropHoldComponent : Component;
 
-/// <summary>A single-use landing marker. Works while switched on and lying on the ground.</summary>
+/// <summary>A reusable landing marker. Works while switched on and lying on the ground.</summary>
 [RegisterComponent]
 public sealed partial class CMUAirdropBeaconComponent : Component
 {
@@ -54,7 +54,15 @@ public sealed partial class CMUAirdropBeaconComponent : Component
 
     [DataField]
     public int Number;
+
+    /// <summary>Shared by every console, so two shipments can't fall on the same spot at once.</summary>
+    [ViewVariables]
+    public TimeSpan NextLaunch;
 }
+
+/// <summary>Cargo that was airdropped. Later shipments land next to it instead of crushing it.</summary>
+[RegisterComponent]
+public sealed partial class CMUAirdropCargoComponent : Component;
 
 [Serializable, NetSerializable]
 public sealed record CMUAirdropPrintBeaconEvent(NetEntity Console, NetEntity User);

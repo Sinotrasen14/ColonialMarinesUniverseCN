@@ -2,6 +2,8 @@ using Content.Server.Administration.Managers;
 using Content.Server.Shuttles.Components;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
 using Content.Shared.Administration;
 using Content.Shared.CMU14.Dropship;
 using Content.Shared.CMU14.Dropship.TacticalLand;
@@ -32,6 +34,7 @@ public sealed partial class CrashOmahaComponent : Component
 public sealed partial class DropshipSystem
 {
     [Dependency] private IAdminManager _crashAdmins = default!;
+    [Dependency] private AccessReaderSystem _crashAccess = default!;
 
     public bool StartCrashRoute(EntityUid ship, EntityUid surface)
     {
@@ -55,6 +58,10 @@ public sealed partial class DropshipSystem
 
         if (candidates.Count == 0)
             return false;
+
+        // Anyone aboard may fly her out: the pilots may not survive the landing.
+        if (TryComp(console, out AccessReaderComponent? access))
+            _crashAccess.SetActive((console.Owner, access), false);
 
         // Return to the original isolated map after the mission, using its ground level.
         var crash = EnsureComp<CrashOmahaComponent>(ship);

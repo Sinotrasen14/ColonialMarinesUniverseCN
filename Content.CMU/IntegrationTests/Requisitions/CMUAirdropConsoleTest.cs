@@ -96,7 +96,7 @@ public sealed class CMUAirdropConsoleTest : GameTest
             var balance = account.Balance;
             SEntMan.EventBus.RaiseEvent(EventSource.Local,
                 new CMUAirdropPrintBeaconEvent(SEntMan.GetNetEntity(console), SEntMan.GetNetEntity(user)));
-            Assert.That(account.Balance, Is.EqualTo(balance - 400));
+            Assert.That(account.Balance, Is.EqualTo(balance - 500));
             beacon = SEntMan.EntityQuery<CMUAirdropBeaconComponent>().Single().Owner;
 
             // Neither a carried beacon nor one that is switched off can be targeted.
@@ -118,7 +118,7 @@ public sealed class CMUAirdropConsoleTest : GameTest
         await RunSeconds(3);
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SEntMan.EntityExists(beacon), Is.False);
+            Assert.That(SEntMan.EntityExists(beacon), Is.True);
             Assert.That(airdrop.Target, Is.Null);
             Assert.That(hold.Orders, Is.Empty);
 
@@ -149,6 +149,38 @@ public sealed class CMUAirdropConsoleTest : GameTest
             var landed = transform.GetMapCoordinates(crate);
             Assert.That(landed.MapId, Is.EqualTo(mapId));
             Assert.That((landed.Position - transform.ToMapCoordinates(target).Position).Length(), Is.LessThan(1f));
+        });
+
+        // The beacon works again after the cooldown, and the next crate must not crush the first one.
+        await RunSeconds(15);
+        await Server.WaitAssertion(() =>
+        {
+            hold.Orders.Add(new RequisitionsEntry { Crate = "CMWirecutter", Cost = 10 });
+            Launch();
+            Assert.That(airdrop.Target, Is.Not.Null);
+        });
+
+        await RunSeconds(18);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.EntityExists(beacon), Is.True);
+            Assert.That(SEntMan.EntityExists(crate), Is.True);
+            Assert.That(SEntMan.GetComponent<EntityStorageComponent>(crate).Contents.ContainedEntities, Has.Count.EqualTo(12));
+
+            var transform = SEntMan.System<SharedTransformSystem>();
+            var crates = new List<EntityUid>();
+            var query = SEntMan.EntityQueryEnumerator<CMUAirdropCargoComponent, MetaDataComponent>();
+            while (query.MoveNext(out var uid, out _, out var meta))
+            {
+                if (meta.EntityPrototype?.ID == "CMUAirdropCrate")
+                    crates.Add(uid);
+            }
+
+            Assert.That(crates, Has.Count.EqualTo(2));
+            var second = crates.Single(uid => uid != crate);
+            var distance = (transform.GetMapCoordinates(second).Position - transform.GetMapCoordinates(crate).Position).Length();
+            Assert.That(transform.GetMapCoordinates(second).MapId, Is.EqualTo(mapId));
+            Assert.That(distance, Is.InRange(0.9f, 4.3f));
         });
     }
 }
