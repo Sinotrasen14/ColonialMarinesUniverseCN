@@ -52,6 +52,9 @@ public sealed partial class CipherHintPaperSystem : EntitySystem
                     var query = EntityQueryEnumerator<RequisitionsElevatorComponent, TransformComponent>();
                     while (query.MoveNext(out var uid, out var elevator, out var xform))
                     {
+                        if (HasComp<Content.Shared.CMU14.Requisitions.Airdrop.CMUAirdropHoldComponent>(uid))
+                            continue;
+
                         elevators.Add((uid, elevator, xform));
                     }
                     if (elevators.Count != 0)

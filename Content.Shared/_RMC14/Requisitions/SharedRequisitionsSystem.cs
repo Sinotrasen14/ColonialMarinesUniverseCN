@@ -1,6 +1,7 @@
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Requisitions.Components;
 using Content.Shared._RMC14.Scaling;
+using Content.Shared.CMU14.Requisitions.Airdrop; // CMU14
 using Content.Shared.Climbing.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.StepTrigger.Systems;
@@ -187,10 +188,21 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
 
     protected Entity<RequisitionsElevatorComponent>? GetElevator(Entity<RequisitionsComputerComponent> computer)
     {
+        // CMU14: airdrop consoles queue into their own hold and never use an elevator.
+        if (TryComp(computer, out CMUAirdropConsoleComponent? airdrop))
+        {
+            return airdrop.Hold is { } hold && TryComp(hold, out RequisitionsElevatorComponent? holdComp)
+                ? (hold, holdComp)
+                : null;
+        }
+
         var elevators = new List<Entity<RequisitionsElevatorComponent, TransformComponent>>();
         var query = EntityQueryEnumerator<RequisitionsElevatorComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var elevator, out var xform))
         {
+            if (HasComp<CMUAirdropHoldComponent>(uid)) // CMU14
+                continue;
+
             elevators.Add((uid, elevator, xform));
         }
 

@@ -5,6 +5,7 @@ using Content.Client.Stylesheets;
 using Content.Client.CMU14.Interface;
 using Content.Shared._RMC14.Requisitions;
 using Content.Shared._RMC14.Requisitions.Components;
+using Content.Shared.CMU14.Requisitions.Airdrop; // CMU14
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
 using Robust.Client.Audio;
@@ -203,6 +204,16 @@ public sealed partial class RequisitionsBui(EntityUid owner, Enum uiKey) : Bound
                 break;
         }
 
+        // CMU14: the platform button opens the beacon menu on an airdrop console.
+        var airdrop = _entities.HasComponent<CMUAirdropConsoleComponent>(Owner);
+        if (airdrop)
+        {
+            platformLabel = Loc.GetString(uiState.Busy ? "cmu-airdrop-status-busy" : "cmu-airdrop-status-ready");
+            platformButtonLabel = Loc.GetString("cmu-airdrop-button");
+            platformButtonDisabled = uiState.Busy;
+            raise = true;
+        }
+
         _raisePlatform = raise;
 
         _window!.MainView.PlatformLabel.SetMessage(platformLabel);
@@ -217,6 +228,13 @@ public sealed partial class RequisitionsBui(EntityUid owner, Enum uiKey) : Bound
             "cmu-asrs-platform-status",
             ("state", GetPlatformState(uiState)),
             ("slots", uiState.AvailableSlots));
+        if (airdrop) // CMU14
+        {
+            _window.ItemizedView.PlatformLabel.Text = Loc.GetString("cmu-airdrop-status",
+                ("state", platformLabel),
+                ("slots", uiState.AvailableSlots));
+        }
+
         _window.ItemizedView.PlatformButton.Text = platformButtonLabel;
         _window.ItemizedView.PlatformButton.Disabled = platformButtonDisabled;
     }

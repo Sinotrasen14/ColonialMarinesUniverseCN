@@ -1,0 +1,96 @@
+# ASRS consoles that parachute orders onto a printed beacon instead of raising a cargo elevator.
+- type: entity
+  abstract: true
+  id: CMUAirdropConsoleBase
+  name: "ASRS airdrop console"
+  description: "An ASRS console wired to an orbital launcher instead of a cargo elevator. It prints landing beacons and drops orders onto them in a single crate."
+  components:
+  - type: CMUAirdropConsole
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#E07B2E"
+
+- type: entity
+  parent: [ CMUAirdropConsoleBase, CMASRSConsoleGovfor ]
+  id: CMUAirdropConsoleGovfor
+  suffix: Requisitions, Airdrop, Govfor
+
+- type: entity
+  parent: [ CMUAirdropConsoleBase, CMASRSConsoleOpfor ]
+  id: CMUAirdropConsoleOpfor
+  suffix: Requisitions, Airdrop, Opfor
+
+- type: entity
+  parent: [ CMUAirdropConsoleBase, CMASRSConsoleColony ]
+  id: CMUAirdropConsoleColony
+  suffix: Requisitions, Airdrop, Colony
+
+# Off-map queue that stands in for the elevator. Its faction must not match a real one.
+- type: entity
+  id: CMUAirdropHold
+  name: "ASRS airdrop hold"
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: CMUAirdropHold
+  - type: RequisitionsElevator
+    faction: airdrop
+
+- type: entity
+  parent: CMUASRSShipmentCrate
+  id: CMUAirdropCrate
+  name: "ASRS airdrop crate"
+  description: "A reinforced requisitions crate holding a whole airdropped shipment."
+  components:
+  - type: EntityStorage
+    capacity: 1000
+
+- type: entity
+  parent: BaseItem
+  id: CMUAirdropBeacon
+  name: "ASRS airdrop beacon"
+  description: "A single-use landing beacon. Switch it on, leave it on open ground, then pick it at the airdrop console. Stand clear: the crate crushes whatever is under it."
+  components:
+  - type: CMUAirdropBeacon
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Grenades/m40smoke.rsi
+    layers:
+    - state: icon
+      color: "#FFA040"
+    - state: primed
+      color: "#FFA040"
+      visible: false
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Icon
+    sprite: _RMC14/Objects/Weapons/Grenades/m40smoke.rsi
+    state: icon
+  - type: Item
+    sprite: _RMC14/Objects/Weapons/Grenades/m40smoke.rsi
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#FFA040"
+      right:
+      - state: inhand-right
+        color: "#FFA040"
+  - type: UseDelay
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Machines/button.ogg
+    soundDeactivate:
+      path: /Audio/Machines/button.ogg
+    popupActivate: cmu-airdrop-beacon-on
+    popupDeactivate: cmu-airdrop-beacon-off
+  - type: ItemTogglePointLight
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: PointLight
+    enabled: false
+    color: "#FF8020"
+    radius: 2
+    energy: 2

@@ -9,6 +9,7 @@ using Content.Server.Cargo.Components;
 // CMU14: industry exports now handle cargo pricing.
 // using Content.Server.Cargo.Systems;
 using Content.Shared.CMU14.Requisitions;
+using Content.Shared.CMU14.Requisitions.Airdrop; // CMU14
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Storage.EntitySystems;
@@ -104,6 +105,7 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
         _chasmQuery = GetEntityQuery<ChasmComponent>();
         _chasmFallingQuery = GetEntityQuery<ChasmFallingComponent>();
         SubscribeLocalEvent<RequisitionsDeliveryComponent, ComponentShutdown>(OnDeliveryShutdown); // CMU14
+        InitializeAirdrop(); // CMU14
         SubscribeLocalEvent<ColonyAtmComponent, EntInsertedIntoContainerMessage>(OnMoneyInserted);
 
         SubscribeLocalEvent<RequisitionsComputerComponent, MapInitEvent>(OnComputerMapInit);
@@ -244,6 +246,7 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
 
     private void OnComputerBeforeActivatableUIOpen(Entity<RequisitionsComputerComponent> computer, ref BeforeActivatableUIOpenEvent args)
     {
+        EnsureAirdropHold(computer); // CMU14
         SetUILastInteracted(computer);
         SendUIState(computer);
     }
@@ -302,6 +305,13 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
 
     private void OnPlatform(Entity<RequisitionsComputerComponent> computer, ref RequisitionsPlatformMsg args)
     {
+        // CMU14: an airdrop console picks a landing beacon instead of moving a platform.
+        if (TryComp(computer, out CMUAirdropConsoleComponent? airdrop))
+        {
+            OpenAirdropMenu(computer, airdrop, args.Actor);
+            return;
+        }
+
         if (GetElevator(computer) is not { } elevator)
             return;
 
@@ -706,6 +716,9 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
             if (comp.Account != account)
                 continue;
 
+            if (HasComp<CMUAirdropConsoleComponent>(uid)) // CMU14: free deliveries need a real elevator
+                continue;
+
             computer = (uid, comp);
             foreach (var category in comp.Categories)
             {
@@ -813,6 +826,8 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
                 continue;
 
         }
+
+        UpdateAirdrops(); // CMU14
 
         if (updateUI)
             SendUIStateAll();
