@@ -1,0 +1,311 @@
+# BMPT "Terminator": a UPP tank support vehicle, the Cheetah 2A (VehicleSPPTank) reskinned. Its armour, speed,
+# hardpoints, crew and interior are the Cheetah's; only the art differs. It comes in two paints, each its own
+# vehicle: weathered Russian green (bmpt.rsi) and the cleaner olive of the other RMC/CMU vehicles (bmpt_cmu.rsi).
+# The art is drawn by Content.CMU/Tools/Sprites/draw_bmpt.py.
+#
+# The turret art already carries the twin 30 mm cannons, the Ataka missile containers and the commander's gun, so
+# the weapons fitted to it draw nothing ("blank"); they are the Cheetah's own, with their numbers, only fitted to
+# BMPT turrets (compatibility BMPT) so no Cheetah art ends up drawn over this one. The hull's other hardpoints
+# (armour, support) are the Cheetah's, drawn into the hull art: their states are empty in the BMPT art.
+
+# --- Vehicles -------------------------------------------------------------------------------------------------------
+
+- type: entity
+  parent: VehicleSPPTank
+  id: CMUVehicleBMPT
+  name: BMPT "Terminator" tank support vehicle
+  description: A UPP tank support vehicle on a heavy tank hull, its turret bristling with twin autocannons and anti-tank missiles to clear the way for the tanks.
+  components:
+  - type: TankCookOff
+    turretSprite:
+      sprite: CMU14/Structures/vehicles/bmpt.rsi
+      state: bmpt_turret
+  - type: Sprite
+    sprite: CMU14/Structures/vehicles/bmpt.rsi
+    layers:
+    - map: [base]
+      state: bmpt_base
+    - map: [armor]
+      state: ARMOR
+      visible: false
+    # Empty: the turret is drawn by the turret's own overlay, which turns. The Cheetah puts its turret art here
+    # too, but this art is centred on the ring and would show as a second, fixed turret 6 px behind.
+    - map: [primary]
+      state: blank
+    - map: [secondary]
+      state: SECONDARY
+      visible: false
+    - map: [support]
+      state: SUPPORT
+      visible: false
+    - map: [rmc-wheels]
+      state: wheels_1
+  - type: ItemSlots
+    slots:
+      armor:
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      primary:
+        startingItem: CMUVehicleBMPTTurret
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      secondary:
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      support:
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      wheel-1:
+        startingItem: VehicleTankTreads
+        disableEject: true
+        whitelist:
+          components:
+          - VehicleWheelItem
+  # The Cheetah's slots; the turret and the hull's missile launcher only take BMPT parts.
+  - type: HardpointSlots
+    vehicleFamily: Tank
+    slots:
+    - id: armor
+      hardpointType: Armor
+      slotType: Armor
+      compatibilityId: SPPTank
+      visualLayer: armor
+      insertDelay: 2.5
+      required: false
+    - id: primary
+      hardpointType: Turret
+      slotType: Turret
+      compatibilityId: BMPT
+      visualLayer: primary
+      insertDelay: 3.0
+      required: false
+    - id: secondary
+      hardpointType: Secondary
+      compatibilityId: BMPT
+      visualLayer: secondary
+      insertDelay: 2.5
+      required: false
+    - id: support
+      hardpointType: Support
+      slotType: SupportAttachment
+      compatibilityId: SPPTank
+      visualLayer: support
+      insertDelay: 2.0
+      required: false
+    - id: wheel-1
+      hardpointType: Wheel
+      slotType: Treads
+      insertDelay: 2.0
+
+- type: entity
+  parent: CMUVehicleBMPT
+  id: CMUVehicleBMPTCMUPaint
+  suffix: CMU paint
+  components:
+  - type: TankCookOff
+    turretSprite:
+      sprite: CMU14/Structures/vehicles/bmpt_cmu.rsi
+      state: bmpt_turret
+  - type: Sprite
+    sprite: CMU14/Structures/vehicles/bmpt_cmu.rsi
+    layers:
+    - map: [base]
+      state: bmpt_base
+    - map: [armor]
+      state: ARMOR
+      visible: false
+    # Empty: the turret is drawn by the turret's own overlay, which turns. The Cheetah puts its turret art here
+    # too, but this art is centred on the ring and would show as a second, fixed turret 6 px behind.
+    - map: [primary]
+      state: blank
+    - map: [secondary]
+      state: SECONDARY
+      visible: false
+    - map: [support]
+      state: SUPPORT
+      visible: false
+    - map: [rmc-wheels]
+      state: wheels_1
+  - type: ItemSlots
+    slots:
+      armor:
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      primary:
+        startingItem: CMUVehicleBMPTTurretCMUPaint
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      secondary:
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      support:
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      wheel-1:
+        startingItem: VehicleTankTreads
+        disableEject: true
+        whitelist:
+          components:
+          - VehicleWheelItem
+
+# --- Turrets --------------------------------------------------------------------------------------------------------
+
+# The turret art is drawn with the turret ring at the centre of the frame, so it turns on the spot; the ring sits
+# 6 px ahead of the hull's centre, so the turret is drawn that far forward of it, whichever way the hull faces.
+- type: entity
+  parent: VehicleSPPTankTurret
+  id: CMUVehicleBMPTTurret
+  name: BMPT turret
+  description: A BMPT turret with twin 30 mm autocannons and Ataka missile containers.
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/vehicles/bmpt.rsi
+    state: bmpt_turret
+  - type: HardpointItem
+    compatibilityId: BMPT
+    repairRate: 0.01
+  - type: VehicleTurret
+    rotateToCursor: true
+    stabilizedRotation: false
+    rotationSpeed: 80
+    showOverlay: true
+    overlayRsi: CMU14/Structures/vehicles/bmpt.rsi
+    overlayState: bmpt_turret
+    useDirectionalOffsets: true
+    pixelOffsetNorth: "0,6"
+    pixelOffsetEast: "6,0"
+    pixelOffsetSouth: "0,-6"
+    pixelOffsetWest: "-6,0"
+  - type: ItemSlots
+    slots:
+      turret-cannon:
+        startingItem: CMUVehicleBMPTCannon
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+      turret-launcher:
+        startingItem: CMUVehicleBMPTCupola
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
+  - type: HardpointSlots
+    vehicleFamily: Tank
+    slots:
+    - id: turret-cannon
+      hardpointType: Cannon
+      slotType: Cannon
+      compatibilityId: BMPT
+      required: false
+      insertDelay: 2.0
+    - id: turret-launcher
+      hardpointType: Launcher
+      slotType: Launcher
+      compatibilityId: BMPT
+      required: false
+      insertDelay: 2.0
+
+- type: entity
+  parent: CMUVehicleBMPTTurret
+  id: CMUVehicleBMPTTurretCMUPaint
+  suffix: CMU paint
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/vehicles/bmpt_cmu.rsi
+    state: bmpt_turret
+  - type: VehicleTurret
+    rotateToCursor: true
+    stabilizedRotation: false
+    rotationSpeed: 80
+    showOverlay: true
+    overlayRsi: CMU14/Structures/vehicles/bmpt_cmu.rsi
+    overlayState: bmpt_turret
+    useDirectionalOffsets: true
+    pixelOffsetNorth: "0,6"
+    pixelOffsetEast: "6,0"
+    pixelOffsetSouth: "0,-6"
+    pixelOffsetWest: "-6,0"
+
+# --- Weapons: the Cheetah's, drawn on the turret art ----------------------------------------------------------------
+
+# The Cheetah's P-17702 cannon. Its shots and muzzle flash leave the drawn barrels: from the turret ring out along
+# the aim, 10 px up the screen from the ring's ground point (16 px of height, less the 6 px the art sits low in its
+# frame). The muzzle brakes are 62.5 px out, but the flash is drawn half a tile further on along the shot (the
+# ammo's muzzle flash offset), so the origin is set 12.5 px short of them: the flash then starts at the brakes.
+- type: entity
+  parent: VehicleUPPTankP17702
+  id: CMUVehicleBMPTCannon
+  components:
+  - type: HardpointItem
+    compatibilityId: BMPT
+  - type: VehicleTurret
+    fireWhileRotatingGraceDegrees: 180
+    useBarrelDirectionForShots: true
+    maxShotCurvatureDegrees: 10
+    offsetRotatesWithTurret: true
+    showOverlay: true
+    overlayRsi: CMU14/Structures/vehicles/bmpt.rsi
+    overlayState: blank
+  - type: HardpointVisual
+    vehicleState: blank
+  - type: CMUVehicleGunOrigin
+    pivot: "0,-0.1875"
+    barrel: 1.5625
+    muzzleUp: 0.3125
+
+# The Cheetah's T60P3M GPMG, as the BMPT's commander's gun.
+- type: entity
+  parent: VehicleUPPTankCupola
+  id: CMUVehicleBMPTCupola
+  components:
+  - type: HardpointItem
+    compatibilityId: BMPT
+  - type: VehicleTurret
+    offsetRotatesWithTurret: true
+    useDirectionalOffsets: true
+    pixelOffsetNorth: "0,-10"
+    pixelOffsetEast: "-10,0"
+    pixelOffsetSouth: "0,10"
+    pixelOffsetWest: "10,0"
+    showOverlay: true
+    overlayRsi: CMU14/Structures/vehicles/bmpt.rsi
+    overlayState: blank
+  - type: HardpointVisual
+    vehicleState: blank
+
+# The Cheetah's HJ35T missile launcher, for the Ataka containers.
+- type: entity
+  parent: VehicleUPPTankHJ35TLauncher
+  id: CMUVehicleBMPTHJ35TLauncher
+  components:
+  - type: HardpointItem
+    compatibilityId: BMPT
+  - type: VehicleTurret
+    offsetRotatesWithTurret: true
+    useDirectionalOffsets: true
+    pixelOffsetNorth: "0,-10"
+    pixelOffsetEast: "-10,0"
+    pixelOffsetSouth: "0,10"
+    pixelOffsetWest: "10,0"
+    showOverlay: true
+    overlayRsi: CMU14/Structures/vehicles/bmpt.rsi
+    overlayState: blank
+  - type: HardpointVisual
+    vehicleState: blank

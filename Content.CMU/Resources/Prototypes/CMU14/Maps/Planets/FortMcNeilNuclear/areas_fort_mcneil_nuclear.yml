@@ -1,0 +1,22 @@
+# Nuclear War cave sites on Fort McNeil (Nuclear). Each holds one printer marker and its own APC, so the APC
+# powers just the site, not the whole cave. They inherit the cave's CAS shelter: protection level 3, a cave site.
+
+- type: entity
+  parent: CMUAreaMcneilSouthEastCaves
+  id: CMUAreaMcneilSouthEastCavesNuclearSite
+  name: Fort Mcneil - Southeastern Caves Nuclear Site
+
+- type: entity
+  parent: CMUAreaMcneilCentralCaves
+  id: CMUAreaMcneilCentralCavesNuclearSite
+  name: Fort Mcneil - Central Caves Nuclear Site
+
+- type: entity
+  parent: CMUAreaMcneilNorthCaves
+  id: CMUAreaMcneilNorthCavesNuclearSite
+  name: Fort Mcneil - North Caves Nuclear Site
+
+- type: entity
+  parent: CMUAreaMcneilSouthCaves
+  id: CMUAreaMcneilSouthCavesNuclearSite
+  name: Fort Mcneil - South Caves Nuclear Site

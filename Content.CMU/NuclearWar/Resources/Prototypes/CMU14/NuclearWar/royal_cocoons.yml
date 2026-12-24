@@ -1,0 +1,31 @@
+# Cocoons the hive grows when the nuke's countdown first starts: a King with more than 15 players online, a crusher
+# otherwise. They reuse the King boon's cocoon (destructible, countdown, vote and hatching), without its pylons and
+# without the five-minute warning, since they hatch five minutes after they appear, and always take the full five
+# minutes, however few marines are left.
+
+- type: entity
+  parent: RMCHiveCocoonKing
+  id: CMUNuclearKingCocoon
+  suffix: Nuclear War
+  components:
+  - type: HiveKingCocoon
+    timeLeft: 5m
+    requiredPylons: 0
+    firstWarning: true
+    hurryWithFewMarines: false
+    announcementPrefix: cmu-nw-king-announcement
+
+- type: entity
+  parent: RMCHiveCocoonKing
+  id: CMUNuclearCrusherCocoon
+  suffix: Nuclear War, Crusher
+  components:
+  - type: HiveKingCocoon
+    timeLeft: 5m
+    requiredPylons: 0
+    firstWarning: true
+    hurryWithFewMarines: false
+    spawn: RMCXenoCrusher
+    announcementPrefix: cmu-nw-crusher-announcement
+    voteTitle: cmu-nw-crusher-vote-title
+    voteDescription: cmu-nw-crusher-vote-description

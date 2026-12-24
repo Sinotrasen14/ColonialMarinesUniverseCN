@@ -85,7 +85,7 @@
   parent: CMUHiveBuildingBase
   id: CMUHiveMinionSpawner
   name: 仆从仓
-  description: 一座孕育次级工蜂的树脂巢。每 90 秒孵出一只听从女王蜂群指令的次级工蜂。
+  description: 一座孕育异形的树脂巢。每 90 秒最多孵出两只听从女王蜂群指令的异形，直到养满两只一阶、两只二阶。
   components:
   - type: CMUHiveBuilding
     cost: 600
@@ -94,6 +94,17 @@
       sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
       state: spawner_passive
   - type: CMUHiveSpawner
+    # Base castes only; hivelords and carriers are left out.
+    tierOne:
+    - CMXenoDrone
+    - CMXenoRunner
+    - CMXenoSentinel
+    - CMXenoDefender
+    tierTwo:
+    - CMXenoBurrower
+    - CMXenoLurker
+    - CMXenoSpitter
+    - CMXenoWarrior
   - type: Sprite
     sprite: CMU14/NuclearWar/hive_spawner.rsi
     state: spawner

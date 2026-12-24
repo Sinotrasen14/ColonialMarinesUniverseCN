@@ -31,6 +31,8 @@
             <cc:CommandButton Command="rmcdelayroundend" Text="{Loc rmc-ui-delay-round-end}" />
             <!-- CMU14: live balance and hive reserves. -->
             <cc:CommandButton RequiredAdminFlag="Admin" Command="cmudynamicbalance" Text="{Loc cmu-dynamic-balance-title}" />
+            <!-- CMU14: jukebox tracks, played to yourself, the GovFor ship, the planet or everyone. -->
+            <cc:CommandButton RequiredAdminFlag="Fun" Command="cmumusiclist" Text="{Loc cmu-admin-music-list}" />
         </GridContainer>
     </BoxContainer>
 </Control>

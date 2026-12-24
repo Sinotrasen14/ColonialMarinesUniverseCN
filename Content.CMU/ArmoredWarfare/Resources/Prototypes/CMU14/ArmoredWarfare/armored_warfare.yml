@@ -73,6 +73,33 @@
           front: { thickness: 100, slope: 55 }
           side: { thickness: 20 }
           rear: { thickness: 45, slope: 8.5 }
+      # CMU14: the BMPT is the Cheetah 2A reskinned, with its armour.
+      CMUVehicleBMPT:
+        upper:
+          front: { thickness: 200, slope: 30 }
+          side: { thickness: 135, slope: 15 }
+          rear: { thickness: 65, slope: 15 }
+        middle:
+          front: { thickness: 100, slope: 60 }
+          side: { thickness: 80 }
+          rear: { thickness: 45, slope: 8.5 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 20 }
+          rear: { thickness: 45, slope: 8.5 }
+      CMUVehicleBMPTCMUPaint:
+        upper:
+          front: { thickness: 200, slope: 30 }
+          side: { thickness: 135, slope: 15 }
+          rear: { thickness: 65, slope: 15 }
+        middle:
+          front: { thickness: 100, slope: 60 }
+          side: { thickness: 80 }
+          rear: { thickness: 45, slope: 8.5 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 20 }
+          rear: { thickness: 45, slope: 8.5 }
       # Leopard 1 reference for the FV150 Hobelar.
       VehicleTankTWE:
         upper:

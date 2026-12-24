@@ -1559,27 +1559,37 @@ entities:
   entities:
   - uid: 261
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       pos: 1.5,1.5
   - uid: 264
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       pos: -0.5,1.5
   - uid: 284
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       pos: 0.5,6.5
   - uid: 345
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 3.5,0.5
   - uid: 346
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
@@ -1733,6 +1743,8 @@ entities:
   entities:
   - uid: 160
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       pos: 0.5,0.5
