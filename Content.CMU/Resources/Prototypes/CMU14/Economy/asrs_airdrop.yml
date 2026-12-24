@@ -26,6 +26,71 @@
   id: CMUAirdropConsoleColony
   suffix: Requisitions, Airdrop, Colony
 
+# Handheld version. It opens the same interface, keeps its own order queue and takes no cash.
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: CMUAirdropTabletBase
+  name: "ASRS airdrop tablet"
+  description: "A handheld ASRS terminal wired to an orbital launcher. It prints landing beacons and drops orders onto them in a single crate."
+  components:
+  - type: CMUAirdropConsole
+  - type: Sprite
+    sprite: _RMC14/Objects/Devices/command_tablet.rsi
+    state: cotablet
+  - type: Item
+    sprite: _RMC14/Objects/Devices/command_tablet.rsi
+    size: Normal
+  - type: ActivatableUI
+    key: enum.RequisitionsUIKey.Key
+    inHandsOnly: true
+  - type: ActivatableUIRequiresAccess
+  - type: UserInterface
+    interfaces:
+      enum.RequisitionsUIKey.Key:
+        type: RequisitionsBui
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: RMCKeyboardTyping
+      params:
+        volume: -1
+  - type: GuideHelp
+    guides:
+    - RMCRequisitions
+  - type: CargoSellBlacklist
+  - type: Corrodible
+    isCorrodible: false
+
+- type: entity
+  parent: [ CMUAirdropTabletBase, CMCargoCatalog, CMUASRSVehicleGoodies ]
+  id: CMUAirdropTabletGovfor
+  suffix: Requisitions, Airdrop, Govfor
+  components:
+  - type: AccessReader
+    access: [ [ "AU14AccessGovforCommand" ], [ "AU14AccessGovforReq" ] ]
+  - type: RequisitionsComputer
+    faction: govfor
+
+- type: entity
+  parent: [ CMUAirdropTabletBase, CMCargoCatalog, CMUASRSVehicleGoodies ]
+  id: CMUAirdropTabletOpfor
+  suffix: Requisitions, Airdrop, Opfor
+  components:
+  - type: AccessReader
+    access: [ [ "AU14AccessOpforCommand" ], [ "AU14AccessOpforReq" ] ]
+  - type: RequisitionsComputer
+    faction: opfor
+
+- type: entity
+  parent: [ CMUAirdropTabletBase, CMCargoCatalog, CMUASRSColonyJeepKits ]
+  id: CMUAirdropTabletColony
+  suffix: Requisitions, Airdrop, Colony
+  components:
+  - type: AccessReader
+    access: [ [ "CMAccessRequisitions" ], [ "CMAccessColonyCommand" ] ]
+  - type: RequisitionsComputer
+    faction: colony
+
 # Off-map queue that stands in for the elevator. Its faction must not match a real one.
 - type: entity
   id: CMUAirdropHold

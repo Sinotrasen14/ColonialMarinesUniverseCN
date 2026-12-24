@@ -39,6 +39,9 @@ public sealed partial class VehicleSupplySystem
         {
             if (!IsSupplySide(req.Faction) || xform.MapID != position.MapId)
                 continue;
+            // CMU14: an airdrop tablet carried past an enemy depot must not claim it.
+            if (HasComp<Content.Shared.Item.ItemComponent>(computer))
+                continue;
             var distance = (_transform.GetMapCoordinates(computer, xform).Position - position.Position).LengthSquared();
             if (distance >= nearest)
                 continue;

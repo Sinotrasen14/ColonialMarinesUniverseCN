@@ -10,6 +10,18 @@ ent-CMUAirdropConsoleOpfor = { ent-CMUAirdropConsoleBase }
 ent-CMUAirdropConsoleColony = { ent-CMUAirdropConsoleBase }
     .desc = { ent-CMUAirdropConsoleBase.desc }
 
+ent-CMUAirdropTabletBase = ASRS 空投平板
+    .desc = 连接轨道发射器的手持 ASRS 终端。可打印着陆信标，并把订单装进一个箱子空投到信标处。
+
+ent-CMUAirdropTabletGovfor = { ent-CMUAirdropTabletBase }
+    .desc = { ent-CMUAirdropTabletBase.desc }
+
+ent-CMUAirdropTabletOpfor = { ent-CMUAirdropTabletBase }
+    .desc = { ent-CMUAirdropTabletBase.desc }
+
+ent-CMUAirdropTabletColony = { ent-CMUAirdropTabletBase }
+    .desc = { ent-CMUAirdropTabletBase.desc }
+
 ent-CMUAirdropHold = ASRS 空投货舱
     .desc = { "" }
 

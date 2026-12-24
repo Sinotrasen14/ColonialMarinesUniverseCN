@@ -8,6 +8,7 @@ using Content.Shared._RMC14.Requisitions.Components;
 using Content.Shared.CMU14.Requisitions.Airdrop;
 using Content.Shared.CMU14.util;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Item;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Storage.Components;
 using Content.Shared.UserInterface;
@@ -38,8 +39,9 @@ public sealed class CMUAirdropConsoleTest : GameTest
     - id: CMWirecutter
 ";
 
-    [Test]
-    public async Task OrdersLandInOneCrateOnTheChosenBeacon()
+    [TestCase("CMUAirdropConsoleGovfor")]
+    [TestCase("CMUAirdropTabletGovfor")]
+    public async Task OrdersLandInOneCrateOnTheChosenBeacon(string prototype)
     {
         EntityUid console = default, user = default, beacon = default, crate = default;
         MapId mapId = default;
@@ -64,8 +66,10 @@ public sealed class CMUAirdropConsoleTest : GameTest
 
             var at = new EntityCoordinates(planet, .5f, .5f);
             target = new EntityCoordinates(planet, 10.5f, .5f);
-            console = SEntMan.SpawnEntity("CMUAirdropConsoleGovfor", at);
+            console = SEntMan.SpawnEntity(prototype, at);
             user = SEntMan.SpawnEntity("CMMobHuman", at);
+            if (SEntMan.HasComponent<ItemComponent>(console))
+                Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(user, console), Is.True);
             airdrop = SEntMan.GetComponent<CMUAirdropConsoleComponent>(console);
             var computer = SEntMan.GetComponent<RequisitionsComputerComponent>(console);
             var account = SEntMan.GetComponent<RequisitionsAccountComponent>(computer.Account!.Value);
