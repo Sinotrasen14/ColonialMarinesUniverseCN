@@ -15,3 +15,7 @@ ent-CMUDropshipAmmoJDAMAP-desc = GBU-89D/AP 联合直接攻击弹药牺牲爆炸
 ent-CMUDropshipAmmoJDAMCluster-desc = GBU-89E/CL 联合直接攻击弹药会在广阔区域内散开成一片低当量子弹药。装入 JDAM 炸弹挂架。
 
 ent-CMUDropshipAmmoJDAMNapalm-desc = GBU-89F/N 联合直接攻击弹药会让目标区域笼罩在持续燃烧的凝固汽油火暴中。装入 JDAM 炸弹挂架。
+
+ent-CMUDropshipAmmoJDAMAP = { "GBU-89D/AP JDAM-AP" }
+
+ent-CMUDropshipAmmoJDAMCluster = { "GBU-89E/CL JDAM-集束" }

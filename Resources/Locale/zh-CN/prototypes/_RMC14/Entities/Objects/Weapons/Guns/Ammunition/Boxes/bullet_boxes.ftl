@@ -1,49 +1,79 @@
 ent-RMCBoxBulletsPistolAPEmpty =
-    .desc = { "A 10x20mm-APC armor-piercing ammunition box. Used to refill M13 regular, extended and drum AP magazines. It comes with a leather strap allowing to wear it on the back." }
+    .desc = { "10x20mm-APC穿甲弹药箱。用于补充M13普通、加长和弹鼓式穿甲弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsPistolEmpty =
-    .desc = { "A 10x20mm-APC ammunition box. Used to refill M13 regular, extended and drum magazines. It comes with a leather strap allowing to wear it on the back." }
+    .desc = { "10x20mm-APC弹药箱。用于补充M13普通弹匣、加长弹匣和弹鼓。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsRifle = { "步枪弹药盒（10x24mm）" }
+    .desc = { "10x24mm弹药箱。用于补充兼容的10x24mm步枪弹匣。带有皮带，可背在背上。" }
 
 ent-RMCBoxBulletsRifleAP = { "步枪弹药盒（10x24mm AP）" }
+    .desc = { "10x24mm穿甲弹药箱。用于补充兼容的10x24mm穿甲步枪弹匣。带有皮带，可背在背上。" }
 
 ent-RMCBoxBulletsRifleAPEmpty = { "步枪弹药盒（10x24mm AP）" }
-    .desc = { "A 10x24mm armor-piercing ammunition box. Used to refill compatible 10x24mm armor-piercing rifle magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "10x24mm穿甲弹药箱。用于补充兼容的10x24mm穿甲步枪弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsRifleEmpty = { "步枪弹药盒（10x24mm）" }
-    .desc = { "A 10x24mm ammunition box. Used to refill compatible 10x24mm rifle magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "10x24mm弹药箱。用于补充兼容的10x24mm步枪弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsRifleL90APEmpty =
-    .desc = { "A 7x43mm armor-piercing ammunition box. Used to refill L90/91 AP magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "7x43mm穿甲弹药箱。用于补充L90/91穿甲弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsRifleL90Empty =
-    .desc = { "A 7x43mm ammunition box. Used to refill L90/91 magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "7x43mm弹药箱。用于补充L90/91弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsRifleTSEAPEmpty =
-    .desc = { "An 8.88x51mm ammunition box. Used to refill L24 and L64A3 AP magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "8.88x51mm弹药箱。用于补充L24和L64A3穿甲弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsRifleTSEEmpty =
-    .desc = { "An 8.88x51mm ammunition box. Used to refill L24 and L64A3 magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "8.88x51mm弹药箱。用于补充L24和L64A3弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsSmartGunEmpty =
-    .desc = { "A 10x30mm ammunition box. Used to refill Smart Gun magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "10x30mm弹药箱。用于补充智能枪弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsSMG = { "冲锋枪弹药盒（10×20毫米）" }
+    .desc = { "10x20mm弹药箱。用于补充M63高速弹匣和加长弹匣。带有皮带，可背在背上。" }
 
 ent-RMCBoxBulletsSMGAPEmpty =
-    .desc = { "A 10x20mm armor-piercing ammunition box. Used to refill M63 AP magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "10x20mm穿甲弹药箱。用于补充M63穿甲弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
 
 ent-RMCBoxBulletsSMGEmpty = { "冲锋枪弹药盒（10×20毫米）" }
-    .desc = { "A 10x20mm ammunition box. Used to refill M63 HV and extended magazines. It comes with a leather strap allowing someone to wear it on their back." }
+    .desc = { "10x20mm弹药箱。用于补充M63高速弹匣和加长弹匣。带有皮带，可背在背上。" }
     .suffix = { "空" }
+
+ent-RMCBoxBulletsRifleIncendiary = { "步枪弹药箱（10x24mm燃烧）" }
+    .desc = { "10x24mm燃烧弹药箱。用于补充M54C MK2和M4SPR燃烧弹匣。带有皮带，可背在背上。" }
+
+ent-RMCBoxBulletsSMGAP = { "冲锋枪弹药箱（10x20mm穿甲）" }
+    .desc = { "10x20mm穿甲弹药箱。用于补充M63穿甲弹匣。带有皮带，可背在背上。" }
+
+ent-RMCBoxBulletsSmartGun = { "智能枪弹药箱（10x30mm）" }
+    .desc = { "10x30mm弹药箱。用于补充智能枪弹匣。带有皮带，可背在背上。" }
+
+ent-RMCBoxBulletsPistol = { "手枪弹药箱（10x20mm-APC）" }
+    .desc = { "10x20mm-APC弹药箱。用于补充M13普通弹匣、加长弹匣和弹鼓。带有皮带，可背在背上。" }
+
+ent-RMCBoxBulletsPistolAP = { "手枪弹药箱（10x20mm-APC穿甲）" }
+    .desc = { "10x20mm-APC穿甲弹药箱。用于补充M13普通、加长和弹鼓式穿甲弹匣。带有皮带，可背在背上。" }
+
+ent-RMCBoxBulletsRifleL90 = { "步枪弹药箱（7x43mm）" }
+    .desc = { "7x43mm弹药箱。用于补充L90/91弹匣。带有皮带，可背在背上。" }
+
+ent-RMCBoxBulletsRifleL90AP = { "步枪弹药箱（7x43mm穿甲）" }
+    .desc = { "7x43mm穿甲弹药箱。用于补充L90/91穿甲弹匣。带有皮带，可背在背上。" }
+
+ent-RMCBoxBulletsRifleL24 = { "步枪弹药箱（8.88x51mm）" }
+    .desc = { "8.88x51mm弹药箱。用于补充L24和L64A3弹匣。带有皮带，可背在背上。" }
+
+ent-RMCBoxBulletsRifleL24AP = { "步枪弹药箱（8.88x51mm穿甲）" }
+    .desc = { "8.88x51mm弹药箱。用于补充L24和L64A3穿甲弹匣。带有皮带，可背在背上。" }

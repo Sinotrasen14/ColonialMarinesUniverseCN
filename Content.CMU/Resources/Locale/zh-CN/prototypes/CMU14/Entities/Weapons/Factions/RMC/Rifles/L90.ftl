@@ -78,3 +78,6 @@ ent-AU14WeaponSMGL90A2old = { "L90A2“突击队”PDW" }
 
 ent-AU14WeaponSMGL90A2oldnoattachments = { "L90A2“突击队”PDW" }
     .desc = { "L90A2个人防卫武器，常见于三界帝国的军械库中。此版本采用缩短枪管与改进后的击发机构，可实现全自动与点射射击。使用10x20mm帕拉贝鲁姆弹。" }
+
+ent-CMUWeaponRifleWYL90A3B = { "L90A3/B公司巡逻步枪" }
+    .desc = { "F9030A1的升级型，是3WE在L-23之前的旧制式步枪。维兰德-汤谷用它武装在边境殖民地守卫小型设施的公司安保。适合在维兰德-汤谷设施的狭窄走廊中近距离作战。" }

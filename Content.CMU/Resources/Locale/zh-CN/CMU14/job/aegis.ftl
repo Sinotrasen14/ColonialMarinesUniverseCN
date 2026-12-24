@@ -19,3 +19,8 @@ cmu-job-description-aegis-observer = 来自 AEGIS Armaments 战略行动部的�
     隶属于此次行动，以亲眼见证 AEG-538-KRA 平台的实地评估。所有部署数据都必须保存以供行动后分析。
 cmu-ghost-name-aegis-observer = AEGIS 观察员
 cmu-ghost-role-information-aegis-observer-description = 来自 AEGIS Armaments 的战略行动部观察员，前来亲自观看 KRAKEN 的实地评估。你的军衔高于研究团队。最高指挥部正在注视着，该资产绝不能令人失望。
+cmu-job-supervisors-aegis = AEGIS军备战略行动部
+cmu-department-aegis = AEGIS军备
+cmu-job-prefix-aegis-researcher = AEGIS
+cmu-job-prefix-aegis-lead-researcher = AEGIS主任
+cmu-job-prefix-aegis-observer = AEGIS观察

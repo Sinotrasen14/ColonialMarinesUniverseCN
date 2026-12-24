@@ -1,3 +1,3 @@
 ent-RUMCCokeCoal =
-    .desc = { "Coal baked until little but carbon is left. It burns hotter and cleaner than coal does." }
+    .desc = { "烘焙至几乎只剩碳的煤。燃烧时比煤更热、更清洁。" }
     .suffix = { "满" }

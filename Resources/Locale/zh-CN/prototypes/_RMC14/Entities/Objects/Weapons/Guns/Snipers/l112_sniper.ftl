@@ -24,4 +24,4 @@ ent-RMCL112SniperRifleSH = { "L112A2 精确射手步枪" }
     .desc = { "L112A2精确射手步枪，A1型号的更模块化变体。该型号舍弃了一体式消音器，改用螺纹枪管，并配有用于安装前握把的附件导轨。" }
 
 ent-RMCL112SniperRifleSuppressedSH = { "L112A1精确射手步枪" }
-    .desc = { "The L112A1 DMR, adopted by the TWE's Royal Marines Commando following a recognised need for long-range firepower on reconnaissance and covert operations and developed in tandem with the 7.7x56mmR HESH round." }
+    .desc = { "L112A1 DMR由TWE皇家陆战队突击队采用，源于对侦察和隐蔽行动中远程火力的需求，并与7.7x56mmR HESH弹同步研发。" }

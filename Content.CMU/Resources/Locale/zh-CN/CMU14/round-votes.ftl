@@ -15,3 +15,5 @@ cmu-fof-balance-confirm-join = 加入 {$target}
 cmu-fof-balance-confirm-join-desc = 现在加入会将你安排到 {$target} 以平衡双方。如果你在出生前差距回落到 {$max} 以下，将尊重你最初的选择。
 cmu-fof-balance-confirm-stay = 留在 lobby
 cmu-fof-balance-confirm-stay-desc = 保留你当前的选择，等待队伍平衡。
+cmu-fof-target-govfor = GOVFOR
+cmu-fof-target-opfor = OPFOR

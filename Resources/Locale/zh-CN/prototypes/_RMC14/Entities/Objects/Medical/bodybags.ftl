@@ -29,4 +29,4 @@ ent-RMCThermalTarpFolded = { "V3反应式热能篷布" }
     .desc = { "V2热能篷布的更紧凑且改进版本，主要用于运送阵亡或受伤的陆战队员。它比早期型号拥有更先进的隐形技术，能够以更高程度且更快地隐形，但只能经过特殊训练后使用。" }
 
 ent-RMCThermalTarpV2Folded = { "V2反应式热伪装篷布" }
-    .desc = { "A tarp carried by some USCM infantry. This updated tarp is capable of blending into its environment nearly flawlessly, given that it can properly collate data once deployed. The tarp is able to hide the wearer's heat signature." }
+    .desc = { "部分USCM步兵携带的罩布。这款改进型罩布在展开后若能正确整合数据，便能近乎完美地融入环境。可隐藏使用者的热信号。" }

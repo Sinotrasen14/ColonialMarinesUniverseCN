@@ -1,14 +1,6 @@
 ent-AU14MobK9BagMedicGhostRoleGOVFOR = 搜救K9
-  .suffix = 搜救，GOVFOR
-  .desc = A Hyperdyne-produced synthetic dog. Standard model without special harness gear.
-  .suffix = Ghost Role
-  .suffix = GOVFOR, Ghost Role
-  .desc = A Hyperdyne-produced synthetic dog in a military police harness.
-  .suffix = MP, Ghost Role
-  .suffix = MP, GOVFOR
-  .desc = A Hyperdyne-produced synthetic dog in a harness for carrying medical supplies.
-  .suffix = S&R, Ghost Role
-  .suffix = S&R, GOVFOR
+    .desc = 由Hyperdyne生产的合成犬，配有携带医疗用品的背带。
+    .suffix = 搜救，GOVFOR
 rmc-action-k9-arm-grab = 咬住手臂
 rmc-action-k9-arm-grab-desc = 咬住目标的手臂，将其束缚并拖拽。再次使用会将其绊倒在地。
 rmc-action-k9-track-master = 追踪主人

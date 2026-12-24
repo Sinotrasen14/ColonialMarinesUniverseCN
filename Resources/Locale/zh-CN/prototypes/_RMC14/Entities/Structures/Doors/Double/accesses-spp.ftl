@@ -1,11 +1,11 @@
 ent-RMCAirlockSecureSPPSecLocked = { "安全气闸" }
     .desc = { "" }
-    .suffix = { "UPP Security, Locked" }
+    .suffix = { "UPP安保，上锁" }
 
 ent-RMCAirlockSecuritySPPLocked = { "安全气闸" }
     .desc = { "" }
-    .suffix = { "UPP, Solid, Locked" }
+    .suffix = { "UPP，实心，上锁" }
 
 ent-RMCAirlockSecuritySPPSecLocked = { "安全气闸" }
     .desc = { "" }
-    .suffix = { "UPP Security, Solid, Locked" }
+    .suffix = { "UPP安保，实心，上锁" }

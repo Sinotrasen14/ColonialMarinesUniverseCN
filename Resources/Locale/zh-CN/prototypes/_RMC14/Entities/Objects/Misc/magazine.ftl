@@ -63,3 +63,9 @@ ent-RMCMagazineBootsN58 = { "《靴子！》第58期。" }
 
 ent-RMCMagazineWeYaOrreryN175 = { "WeYa《星象仪》第175期" }
     .desc = { "一本WeYa旗下的杂志，报道职场八卦和企业新闻。封面展示了一座庞大的轨道船坞正在建造一艘飞船，标题为“无畏舰的诞生”" }
+
+ent-RMCMagazineLaVoz34 = { "《La Voz》第34期" }
+    .desc = { "UPP出版的杂志。封面上两位看起来很聪明的人隔着棋盘相对而坐，标题是“智慧的对决”。" }
+
+ent-RMCMagazineLaVoz112 = { "《La Voz》第112期" }
+    .desc = { "UPP出版的杂志。封面上是一位看起来很重要的UPP人士与一位TWE贵宾握手。标题写着“和平、外交与希望；GD 432争端化解”。" }

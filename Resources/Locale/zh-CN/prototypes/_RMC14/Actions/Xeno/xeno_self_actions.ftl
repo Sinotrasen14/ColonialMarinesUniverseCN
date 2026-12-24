@@ -14,6 +14,7 @@ ent-ActionXenoDodge = { "闪避（200）" }
     .desc = { "获得15秒速度提升，并可无阻地穿过友军和敌人。在站立的敌人附近时，你的速度加倍。" }
 
 ent-ActionXenoEmpower = { "赋能（50）" }
+    .desc = { "首次启用时获得少量护盾。6秒后或再次使用时，根据周围敌人（最多6个）获得强化，每个敌人都会提供护盾。如果从至少3个目标获得强化，则进入超级强化状态，近战攻击造成额外伤害，并改变部分其他能力的效果。" }
 
 ent-ActionXenoEncasedPlates = { "包覆板" }
     .desc = { "切换至更缓慢的防御姿态，正面装甲板更强。" }
@@ -28,16 +29,16 @@ ent-ActionXenoGenerateEggs = { "生成卵（50）" }
     .desc = { "每30秒生成一颗卵，进入你的储存空间。[color=cyan]每2秒消耗15等离子。[/color]" }
 
 ent-ActionXenoGiveOrder = { "下达命令（100）" }
-    .desc = { "Send a psychic order to the xenomorph you are watching." }
+    .desc = { "向你正在监视的异形发送灵能命令。" }
 
 ent-ActionXenoGrowOvipositor = { "长出产卵管（500）" }
-    .desc = { "Become immobile and start laying eggs which will produce children. Has a 5 minute cooldown. [color=red]You must be in ovipositor mode for other xenomorphs to gain evolution points after round-start![/color]" }
+    .desc = { "停止移动并开始产卵，这些卵会孵化出幼体。冷却时间5分钟。[color=red]回合开始后，你必须处于产卵模式，其他异形才能获得进化点！[/color]" }
 
 ent-ActionXenoHide = { "隐藏" }
     .desc = { "躲在桌子和其他物体下面。" }
 
 ent-ActionXenoPheromones = { "释放信息素（35）" }
-    .desc = { "Gives a buff to nearby xenomorphs. [color=cyan]Consumes 2.5 plasma per second.[/color]" }
+    .desc = { "为附近的异形提供增益。[color=cyan]每秒消耗2.5等离子。[/color]" }
 
 ent-ActionXenoProduceChemical = { "产生化学物质（50）" }
     .desc = { "将等离子转化为选定的炼金储备。" }
@@ -76,6 +77,7 @@ ent-ActionXenoThermoregulation =
     .desc = { "将活跃的火焰转化为短暂的爆发速度，然后熄灭自身。" }
 
 ent-ActionXenoToggleCrest = { "切换纹章防御" }
+    .desc = { "提高你对直接伤害的抗性，但会减速。头冠放低时，你的体型视为大一级。" }
 
 ent-ActionXenoTurnInvisible = { "变为隐形（20）" }
     .desc = { "变为半隐形状态，持续30秒，或在伤害或试图吞噬敌人时解除。可以主动关闭以重新显形，并返还剩余隐形时间的90%。在技能失效前，你的移动速度提高15%。" }
@@ -87,3 +89,16 @@ ent-ActionXenoZoom = { "切换远距离视野" }
 
 ent-RMCGuidebookActionXenoRest = { "休息" }
     .desc = { "躺在菌毯上以更快恢复生命值。[color=red]你的休息快捷键也会激活此动作，默认是 Shift+R。[/color]" }
+
+ent-ActionXenoWatch = { "监视异形" }
+
+ent-ActionXenoRetrieveEgg = { "取出卵" }
+    .desc = { "空手时，从储存中取出一枚卵。对未种下的卵使用时，会拾取附近所有未种下的卵。使用手中的卵会将其放入储存。" }
+
+ent-ActionXenoThrowParasite = { "运载者的羁绊" }
+    .desc = { "空手时，从储存中取出一只幼体。对地上的幼体使用时，会拾取附近所有幼体。手持幼体时选择一格，可将其投掷至最远4格外，幼体会眩晕5秒。使用手中的幼体会将其放入储存。[color=green]幼体被你持有或携带时，不会随时间死亡。[/color]" }
+
+ent-ActionXenoParasiteReserve = { "设置幼体保留数" }
+    .desc = { "设置幼体保留数。如果储存的幼体数量不高于保留数，观察者便无法以储存幼体的身份加入。" }
+
+ent-ActionXenoManageHive = { "管理巢穴" }

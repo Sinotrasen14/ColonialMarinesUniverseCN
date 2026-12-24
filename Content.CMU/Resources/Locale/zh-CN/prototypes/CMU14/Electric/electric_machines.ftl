@@ -1,5 +1,5 @@
 ent-RUMCMachineLathe = { "车床 | lathe" }
-    .desc = Turns a sheet of steel into rods (circuit 1), straight into bolts (circuit 2) or into metal rods for building (circuit 3).
+    .desc = 将钢板加工成钢棒（电路1）、直接加工成螺栓（电路2），或加工成建筑用金属棒（电路3）。
 
 ent-RUMCMachineRecycler = { "回收机 | recycler" }
-    .desc = Takes parts and finished things apart and gives back half of the material they were made of. It takes any item.
+    .desc = 拆解零件和成品，返还其一半的制造材料。可处理任何物品。

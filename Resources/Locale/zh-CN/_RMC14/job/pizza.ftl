@@ -5,3 +5,4 @@ rmc-ghost-role-information-pizza-rules = 你是一名[color=red][bold]披萨配�
 rmc-ghost-role-information-pizza-description = 你的工作是送你的披萨。你*相当*确定这里是正确的地方……
 rmc-ghost-name-pizza = 披萨配送员（中立）
 rmc-job-name-pizza = 披萨配送员
+rmc-job-prefix-pizza = 披萨

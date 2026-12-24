@@ -6,3 +6,5 @@ ent-AU14WeaponPistolM50HAZOPS = { "M50“白头鹰”手炮" }
 
 ent-AU14MagazinePistolM50 = { "M50秃鹰手炮弹匣（.50 JP）" }
     .desc = { "一把手枪弹匣。" }
+
+ent-AU14CartridgePistol50JP = { ".50 JP" }

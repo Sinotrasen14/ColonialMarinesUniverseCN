@@ -3,4 +3,4 @@ ent-CMArmylathe = { "军用自动车床" }
 
 ent-RMCArmylatheEmpty = { "军用自动车床" }
     .suffix = { "空" }
-    .desc = { "The armylathe is a specialized USCM autolathe meant for printing parts to construct various ordnance, such as grenade casings and mortar shells." }
+    .desc = { "军用车床是USCM的专用自动车床，用于打印制造各种弹药的零件，例如手榴弹外壳和迫击炮弹。" }

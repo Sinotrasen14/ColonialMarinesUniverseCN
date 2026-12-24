@@ -254,3 +254,28 @@ cm-xeno-reaper-harvest-permadead-marine = 你只能收割永久死亡的陆战�
 cm-xeno-reaper-harvest-spent = 这具尸体已经被收割过了。
 cm-xeno-reaper-not-enough-flesh = 你需要更多血肉树脂。
 cm-xeno-reaper-carrion-mantle = 腐肉硬化成一层保护性的外壳。
+rmc-xeno-bloodletter-name = 放血者
+rmc-xeno-bloodletter-description = 你放弃触手抓取和大部分伤害，换取使目标失血的能力。
+    你获得：
+    - 撕裂、穿刺、尾刺和近战攻击会使目标失血。
+    - 撕裂命中时总会使敌人减速。
+    - 放血能力：杀死倒地目标，抽取大量血液并治疗自己。你的攻击也会治疗自己。
+    - 少量生命值和移动速度。
+    你失去：
+    - 少量护甲。
+    - 少量攻击速度。
+    - 枯萎打击和触手抓取能力。
+    - 攻击和能力的大部分原始伤害。
+rmc-xeno-bloodletter-popup = 割开他们的血管，放干他们的血。菌丝将被染红。
+cmu-xeno-haze-healer-name = 治愈者
+cmu-xeno-haze-healer-description = 你放弃分泌建筑和散播孢子的能力，换取治疗姐妹伤口的能力。
+    你获得：
+    - 消耗等离子和自身部分生命值治疗姐妹的能力。
+    - 更快的等离子传输。
+    - 牺牲能力：献出生命治疗一名姐妹。只有治疗转移的生命值已达上限时才能重生。
+    - 少量生命值和移动速度。
+    你失去：
+    - 孢子囊和直接孢子感染能力。
+    - 建造建筑的能力。
+    - 少量擒抱强度和攻击强度。
+cmu-xeno-haze-healer-popup = 汇流自会供给。治愈菌华，菌华便会治愈你。

@@ -129,3 +129,6 @@ ent-AU14PamphletLanguageLatin = { "永恒共和国论" }
 
 ent-AU14PamphletLanguageSpanish = { "两个西班牙论" }
     .desc = { "这似乎是一部编年史，记载了塑造西班牙语世界的诸王国、诗人与革命。" }
+
+ent-CM14PamphletLMGGunner = { "支援机枪手手册" }
+    .desc = { "用于快速传授重要知识的手册。这本教授如何更有效地使用武器以及如何承受攻击。" }

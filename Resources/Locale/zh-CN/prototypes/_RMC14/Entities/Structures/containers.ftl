@@ -78,15 +78,15 @@ ent-RMCContainerPathosMiddle = { "帕索斯货运集装箱" }
 
 ent-RMCContainerSPPAltLeft = { "UPP货运集装箱" }
     .desc = { "一个巨大的工业货运集装箱。\u000A这个来自社会主义进步人民，正如侧面巨大的标志所示。" }
-    .suffix = { "UPP Alt, Left" }
+    .suffix = { "UPP备用，左" }
 
 ent-RMCContainerSPPAltMiddle = { "UPP货运集装箱" }
     .desc = { "一个巨大的工业货运集装箱。\u000A这个来自社会主义进步人民，正如侧面巨大的标志所示。" }
-    .suffix = { "UPP Alt, Middle" }
+    .suffix = { "UPP备用，中" }
 
 ent-RMCContainerSPPAltRight = { "UPP货运集装箱" }
     .desc = { "一个巨大的工业货运集装箱。\u000A这个来自社会主义进步人民，正如侧面巨大的标志所示。" }
-    .suffix = { "UPP Alt, Right" }
+    .suffix = { "UPP备用，右" }
 
 ent-RMCContainerSPPMiddle = { "UPP货运集装箱" }
     .desc = { "一个巨大的工业货运集装箱。\u000A这个来自社会主义进步人民，正如侧面巨大的标志所示。" }
@@ -113,15 +113,15 @@ ent-RMCContainerTrijentRight = { "Trijent公司货运集装箱" }
 
 ent-RMCContainerWeYaAltLeft = { "维兰德-汤谷货运集装箱" }
     .desc = { "一个巨大的工业货运集装箱。\u000A这个是来自维兰德-汤谷公司的，你以前很可能听说过他们。" }
-    .suffix = { "WeYu Alt, Left" }
+    .suffix = { "WeYu备用，左" }
 
 ent-RMCContainerWeYaAltMiddle = { "维兰德-汤谷货运集装箱" }
     .desc = { "一个巨大的工业货运集装箱。\u000A这个是来自维兰德-汤谷公司的，你以前很可能听说过他们。" }
-    .suffix = { "WeYu Alt, Middle" }
+    .suffix = { "WeYu备用，中" }
 
 ent-RMCContainerWeYaAltRight = { "维兰德-汤谷货运集装箱" }
     .desc = { "一个巨大的工业货运集装箱。\u000A这个是来自维兰德-汤谷公司的，你以前很可能听说过他们。" }
-    .suffix = { "WeYu Alt, Right" }
+    .suffix = { "WeYu备用，右" }
 
 ent-RMCContainerWeYaMiddle = { "维兰德-汤谷货运集装箱" }
     .desc = { "一个巨大的工业货运集装箱。\u000A这个是来自维兰德-汤谷公司的，你以前很可能听说过他们。" }

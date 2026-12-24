@@ -17,6 +17,7 @@ ent-CMUMagazineRifleABR40Colony =
     .desc = { "一个装有全金属被甲弹的 ABR-40 弹匣，可在射击场或狩猎时使用。理论上可与 L42A 战斗步枪交叉兼容。" }
 
 ent-CMUMagazineSMGNailgunColony = { "钉枪弹匣（7×45毫米）" }
+    .desc = { "装有建筑级钉子的大型弹匣，在殖民地销售。" }
 
 ent-CMUWeaponNailgunColony = { "钉枪" }
     .desc = { "一种木工工具，用于将钉子钉入坚硬的表面。当然，如果那里什么都没有，那就只是一枚非常锋利的钉子以高速发射出去……" }
@@ -41,3 +42,28 @@ ent-CMUWeaponRifleHuntingColony =
 
 ent-CMUWeaponRifleKramerColony =
     .desc = { "一款半自动民用版Kramer突击步枪，在全美联地区销售，用于运动和自卫。使用标准Kramer弹匣。" }
+
+ent-CMUMagazineRifleM16Colony = { "AR15运动型弹匣（5.56x45mm）" }
+    .desc = { "供AR15运动型使用的5发5.56x45mm弹匣，在殖民地销售。" }
+
+ent-CMUMagazineRifleAR10Colony = { "AR10殖民地弹匣（7.62x51mm）" }
+    .desc = { "供AR10使用的9发7.62x51mm弹匣，在殖民地销售。" }
+
+ent-CMUMagazineRifleKramerColony = { "Kramer殖民地弹匣（10x24mm）" }
+    .desc = { "符合殖民地法律的9发10x24mm弹匣，供Kramer使用，在殖民地销售。" }
+
+ent-CMUMagazineRifleHuntingColony = { "Basira-Armstrong殖民地弹匣（6.5mm）" }
+
+ent-CMUMagazinePistolM1984Colony = { "M4A3殖民地弹匣（9mm）" }
+
+ent-CMUMagazinePistolGlock75Colony = { "格洛克75殖民地弹匣（9mm）" }
+
+ent-CMUWeaponRifleM16A1Colony = { "AR15运动型步枪" }
+    .desc = { "M16的半自动民用版，配有5发弹匣，口径为5.56x45mm。它当年以现代运动步枪之名销售，如今在殖民地十分常见，用于狩猎野生动物和抵御海盗。" }
+
+ent-CMUWeaponPistolGlock75Colony = { "格洛克75殖民地手枪" }
+
+ent-CMUWeaponShotgunM37A1Colony = { "M37A1殖民地泵动霰弹枪" }
+    .desc = { "民用版M37A1，弹仓管经过封堵，最多装9发霰弹。" }
+
+ent-CMUGunCasePistolM77Colony = { "Mod 88殖民地手枪盒" }

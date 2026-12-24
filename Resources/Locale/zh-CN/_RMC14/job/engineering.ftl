@@ -7,3 +7,6 @@ CMJobOrdnanceTech = 军械技师
 cm-job-name-maint-tech = 维护技师
 cm-job-description-maint-tech = 保持S-52聚变反应堆供电。维护并改装阿尔梅耶及其运输机。
 CMJobMaintTech = 维护技师
+cm-job-prefix-chief-engineer = 总工程师
+cm-job-prefix-ordnance-tech = 军械技师
+cm-job-prefix-maint-tech = 维修技师

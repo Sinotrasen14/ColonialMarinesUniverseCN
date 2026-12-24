@@ -14,3 +14,5 @@ ent-RuMCMagazineUTES-CTracter = { "一盒UTES-C弹药（12.7×108毫米穿甲曳
 
 ent-RuMCMagazineUTES-C = { "一盒UTES-C弹药（12.7×108毫米钢芯弹）" }
     .desc = { "一盒110发12.7×108毫米穿甲弹，用于UTES-C重机枪。" }
+
+ent-RuMCCartridgeHMG127x108mm = { "12.7x108mm" }

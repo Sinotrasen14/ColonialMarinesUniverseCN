@@ -1,3 +1,3 @@
 ent-CMUPlanterBoxPlatedDarkEmpty =
-    .desc = { "A metal-plated planter box. It is empty; put a shovel to it, and it takes the earth." }
+    .desc = { "镀金属板的花箱。里面是空的；用铲子对其使用即可填入泥土。" }
     .suffix = { "空" }

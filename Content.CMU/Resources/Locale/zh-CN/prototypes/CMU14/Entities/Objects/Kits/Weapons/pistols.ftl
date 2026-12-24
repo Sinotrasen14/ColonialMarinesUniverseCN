@@ -41,15 +41,19 @@ ent-AU14KitWeaponType74 = { "74式手枪盒" }
     .desc = { "它只是一个普通的工具箱。" }
 
 ent-AU14GunCasePistolHG45 = { "HG-45 Marina手枪盒" }
+    .desc = { "无" }
 
 ent-AU14GunCasePistolT73 = { "73式服务部手枪盒" }
+    .desc = { "无" }
 
 ent-AU14GunCasePistolL45 = { "L54服务手枪枪盒" }
+    .desc = { "无" }
 
 ent-CMU14KitWeaponGlock75Rubber = { "格洛克75非致命手枪箱" }
     .desc = { "它只是一个普通的工具箱。" }
 
 ent-AU14GunCasePistolM2019 = { "M2019手枪盒" }
+    .desc = { "无" }
 
 ent-AU14KitWeaponL165A1 = { "L165A1手枪盒" }
     .desc = { "它只是一个普通的工具箱。" }

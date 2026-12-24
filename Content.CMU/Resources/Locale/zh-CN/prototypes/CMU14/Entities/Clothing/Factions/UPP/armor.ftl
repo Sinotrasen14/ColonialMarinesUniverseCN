@@ -21,3 +21,7 @@ ent-AU14ArmorSmartGunDesertCombatHarnessUPP = { "RVS-37装甲自动机枪背带"
 
 ent-AU14UPPArmorBulky = { "UH7重型板甲" }
     .desc = { "一套相当笨重的进步人民联盟护甲。" }
+
+ent-AU146B79 = { "6B79-D“民权主义”" }
+
+ent-AU14UPPArmorMinimalisticNRA = { "UL-4M" }

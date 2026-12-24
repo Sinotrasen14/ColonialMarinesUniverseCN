@@ -18,7 +18,7 @@ ent-CMUBosenmoriExact0694a1708b03131f = { "数据探测器" }
     .desc = { "一种用于探测可能有助于情报收集的物体的装置。" }
 
 ent-CMUBosenmoriExact078c85f1cf46c6b5 = { "Mk16型防弹头盔" }
-    .desc = { "A High-cut ballistic helmet. Designed to be used by Royal Marines Commando as part of the kestrel armour system." }
+    .desc = { "高切防弹头盔。作为Kestrel护甲系统的一部分，供皇家陆战队突击队使用。" }
 
 ent-CMUBosenmoriExact092fb8e6a88548e0 =
     .desc = { "一种手持式应急灯。" }
@@ -76,7 +76,7 @@ ent-CMUBosenmoriExact2207e4f5f14edcc4 = { "蜡笔 | crayon" }
     .desc = { "一支彩色蜡笔。请勿食用，也不要把它放进鼻子里。" }
 
 ent-CMUBosenmoriExact248f9e0c94d7eaaa = { "Mk16型防弹头盔" }
-    .desc = { "A High-cut ballistic helmet. Designed to be used by Royal Marines Commando as part of the kestrel armour system." }
+    .desc = { "高切防弹头盔。作为Kestrel护甲系统的一部分，供皇家陆战队突击队使用。" }
 
 ent-CMUBosenmoriExact25109753f183a5b1 = { "塑料烟灰缸" }
     .desc = { "便宜的塑料烟灰缸。" }
@@ -319,7 +319,7 @@ ent-CMUBosenmoriExact7c12c12849882825 =
     .desc = { "一种手持式应急灯。" }
 
 ent-CMUBosenmoriExact7c3acddcdd5e89ff = { "红隼轻型装甲背心" }
-    .desc = { "A suit of armor designed by the Royal Marines Commando to be modular, flexible, and lightweight." }
+    .desc = { "皇家陆战队突击队设计的护甲，模块化、灵活且轻便。" }
 
 ent-CMUBosenmoriExact7cceed2c6008c0af = { "WEYU笔" }
     .desc = { "这是一支 WEYU 品牌的按动声格外清脆的黑色墨水笔。" }
@@ -375,7 +375,7 @@ ent-CMUBosenmoriExact9456e9b0205acc4a = { "巴卡利定包装纸" }
     .desc = { "一个巴卡利定棒的空包装纸。你注意到里面有几张医疗标签。你不确定自己是否在意这件事。" }
 
 ent-CMUBosenmoriExact95f65fe6c1e24411 = { "红隼尖兵护甲" }
-    .desc = { "A suit of armor designed by the Royal Marines Commando to be modular, flexible, and lightweight." }
+    .desc = { "皇家陆战队突击队设计的护甲，模块化、灵活且轻便。" }
 
 ent-CMUBosenmoriExact97c4242b5fe07450 = { "纸箱 | paper bin" }
     .desc = { "无尽的纸堆底部藏着什么秘密？ | What secrets lie at the bottom of its endless stack?" }
@@ -493,7 +493,7 @@ ent-CMUBosenmoriExactcdde9f33e32778c2 = { "小瓶储存盒" }
     .desc = { "不使用时用来存放易碎小瓶的地方。" }
 
 ent-CMUBosenmoriExactce4334e8974a3967 = { "非凡英勇勋章" }
-    .desc = { "An extremely rare golden medal awarded only by the USCM. To receive such a medal is the highest honor and as such, very few exist." }
+    .desc = { "仅由USCM颁发的极其罕见的金质勋章。获得此勋章是最高荣誉，因此存世极少。" }
 
 ent-CMUBosenmoriExactcf92ac8c95a5af4d = { "防暴头盔" }
     .desc = { "BA 伤痕累累的防暴头盔，布满蛛网。它仍然可以护住耳朵。" }
@@ -545,7 +545,7 @@ ent-CMUBosenmoriExactea51da4b86a7431a = { "骷髅护甲涂装" }
     .desc = { "一套将骷髅蚀刻到陆战队员护甲上的涂料色调。" }
 
 ent-CMUBosenmoriExacteade50c5886fb007 = { "非凡英勇勋章" }
-    .desc = { "An extremely rare golden medal awarded only by the USCM. To receive such a medal is the highest honor and as such, very few exist." }
+    .desc = { "仅由USCM颁发的极其罕见的金质勋章。获得此勋章是最高荣誉，因此存世极少。" }
 
 ent-CMUBosenmoriExacteb4b60842b041ed0 = { "对讲机袋" }
     .desc = { "它可以容纳两部手持对讲机。" }

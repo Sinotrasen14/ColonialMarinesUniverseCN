@@ -47,3 +47,12 @@ rmc-xeno-tracker-target-HiveCore = 虫巢核心
 rmc-xeno-ui-ovi-needed-label = [bold][color=red]女王必须待在它的\n产卵器中，你才能获得点数！[/color][/bold]
 rmc-xeno-ui-evolution-points = 进化点数：{ $points } / { $maxPoints }
 rmc-ui-xeno-strain-confirm = 确认
+rmc-xeno-tracker-target-Overmind = 主宰
+rmc-xeno-hive-leader-none = 没有异形领袖。监视一只异形即可将其任命为领袖。
+rmc-xeno-hive-leader-max-promoted = 晋升的领袖不能超过{ $max }名。
+rmc-xeno-hive-leader-demote-user = 你已撤销{ $target }的巢穴领袖身份。
+rmc-xeno-hive-leader-demote-target = { $name }撤销了你的巢穴领袖身份。你的领导权力和能力已经消退。
+rmc-xeno-hive-leader-promote-user = 你已选定{ $target }为巢穴领袖。
+rmc-xeno-hive-leader-promote-target = { $name }选定你为巢穴领袖。其他异形必须听从你。你还会作为女王信息素的信标。
+rmc-xeno-hive-leader-watch-title = 与领袖一起监视？
+rmc-xeno-hive-leader-watch-confirm = 目标

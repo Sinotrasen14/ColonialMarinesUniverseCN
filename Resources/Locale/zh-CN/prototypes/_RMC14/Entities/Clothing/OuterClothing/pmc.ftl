@@ -17,6 +17,7 @@ ent-CMArmorM4PMCCorporateLead = { "M1型企业安保护甲" }
     .desc = { "一件基础背心，右胸前有一枚 We-Yu 徽章。这种款式由因“在外勤中表现良好”而晋升的低级警卫穿着，也被称为对公司溜须拍马。" }
 
 ent-CMArmorM4PMCCorporate = { "M1型企业安保护甲" }
+    .desc = { "右胸带有维-汤徽章的普通背心。常由守卫维-汤设施的低级警卫穿着。" }
 
 ent-RMCArmorM4PMCBulletProof = { "M4 型 PMC 防弹护甲" }
     .desc = { "标准 M3 护甲的改良版。专为高级安保操作员和企业雇佣兵设计。该套装旨在防御弹道攻击，对刀刃和生物危害的防护能力极低。" }

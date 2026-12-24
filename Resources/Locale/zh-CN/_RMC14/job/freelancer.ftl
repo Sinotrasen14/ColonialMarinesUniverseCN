@@ -13,3 +13,6 @@ rmc-job-name-freelancer-medic = 医护兵
 rmc-ghost-name-freelancer-hostile-leader = 雇佣兵领袖（敌对）
 rmc-ghost-name-freelancer-friendly-leader = 雇佣兵领袖（友方）
 rmc-job-name-freelancer-leader = 领袖
+rmc-job-prefix-freelancer-standard = 佣兵
+rmc-job-prefix-freelancer-medic = 医护兵
+rmc-job-prefix-freelancer-leader = 班长

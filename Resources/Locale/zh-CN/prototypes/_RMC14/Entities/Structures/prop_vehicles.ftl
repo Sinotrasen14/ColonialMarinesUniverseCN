@@ -183,7 +183,7 @@ ent-RMCPropVehicleMonoSupronWYDestroyed = { "莫诺-苏普龙" }
 
 ent-RMCPropVehicleMonoSupronWYDestroyedFlipped = { "莫诺-苏普龙" }
     .desc = { "“莫诺-苏普龙”是一款面向联合国境内外殖民地市场批量生产的民用车辆。由“水谷”生产，这是维兰德-汤谷公司旗下的汽车品牌及关联运营部门。" }
-    .suffix = { "WeYu, Destroyed, Flipped" }
+    .suffix = { "WeYu，已摧毁，翻倒" }
 
 ent-RMCPropVehicleMonoSupronWYFlipped = { "莫诺-苏普龙" }
     .desc = { "“莫诺-苏普龙”是一款面向联合国境内外殖民地市场批量生产的民用车辆。由“水谷”生产，这是维兰德-汤谷公司旗下的汽车品牌及关联运营部门。" }

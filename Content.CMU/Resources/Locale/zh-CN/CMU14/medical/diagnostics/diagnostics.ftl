@@ -110,3 +110,10 @@ cmu-medical-stethoscope-pain-mild          = 病人看起来不太舒服。
 cmu-medical-stethoscope-pain-moderate      = 病人明显在痛。
 cmu-medical-stethoscope-pain-severe        = 病人非常疼。
 cmu-medical-stethoscope-pain-shock         = 病人休克了。
+cmu-medical-scanner-pulse-bpm = { $bpm }次/分
+cmu-medical-scanner-part-line = { $part }：{ $current }/{ $max } HP
+cmu-medical-scanner-organ-removed = { $organ }：[color=red]已摘除[/color]
+cmu-medical-stethoscope-raspy-breathing = 你听到粗重嘶哑的呼吸声。
+cmu-medical-scanner-hp = HP
+cmu-medical-scanner-chip-suppressed-suffix = （受抑）
+cmu-medical-scanner-chip-tourniquet = 止血带

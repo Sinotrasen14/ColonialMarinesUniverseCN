@@ -20,11 +20,13 @@ ent-RMCCoatKommissarShortBlack =
     .desc = { "一件略带护甲的夹克，主要供政治委员使用，会让你想起十月。" }
 
 ent-RMCArmorSPPHeavy = { "UH7重型板甲" }
+    .desc = { "SPP军队服役的极重型防弹衣。UH7（联盟重型MK7）以强大的防弹能力和醒目的护颈著称，护颈经过加固，使穿戴者能承受笨重头盔的负荷。" }
 
 ent-RMCArmorSPPSupport = { "UL6个人护甲" }
     .desc = { "UPP军队的标准护甲，UL6（Union Light MK6）是一种轻型护甲，比UNMC现役的M3制式护甲稍弱，专门偏向弹道防护。这套个人护甲为了使用者的机动性，舍弃了标志性的颈部护件和部分护甲。" }
 
 ent-RMCArmorSPP = { "UM5个人护甲" }
+    .desc = { "UPP军队的标准防弹衣。UM5（联盟中型MK5）是一种中型防弹衣，与UNMC服役的M3式大致相当，侧重防弹。但与M3不同，它的颈部护板更厚重，因此许多UN人员称UPP士兵为“铁皮人”。" }
 
 ent-RMCCoatOfficerShortWhite =
     .desc = { "一件略具装甲防护的夹克，主要由海军或海军陆战队步兵指挥官使用。" }
@@ -36,9 +38,9 @@ ent-RMCCoatOfficerLongWhite = { "SPP UL5-W 军大衣" }
     .desc = { "海军 UL5-W 夹克的长款变体，主要见于礼仪活动和冬季。主要由指挥官使用。" }
 
 ent-RMCArmorSPPHeavySpecialist = { "UH7重型板甲" }
-    .desc = { "An extremely heavy-duty set of body armor in service with the UPP military, the UH7 (Union Heavy MK7) is known for having powerful ballistic protection, alongside a noticeable neck guard, fortified in order to allow the wearer to endure the stresses of the bulky helmet." }
+    .desc = { "UPP军队服役的极重型防弹衣。UH7（联盟重型MK7）以强大的防弹能力和醒目的护颈著称，护颈经过加固，使穿戴者能承受笨重头盔的负荷。" }
 
 ent-RMCArmorSPPRifleman = { "UM5个人护甲" }
-    .desc = { "Standard body armor of the UPP military, the UM5 (Union Medium MK5) is a medium body armor, roughly on par with the M3 pattern body armor in service with the USCM, specialized towards ballistics protection. Unlike the M3, however, the plate has a heavier neckplate. This has earned many UN members to refer to UPP soldiers as 'tin men'." }
+    .desc = { "UPP军队的标准防弹衣。UM5（联盟中型MK5）是一种中型防弹衣，与USCM服役的M3式大致相当，侧重防弹。但与M3不同，它的颈部护板更厚重，因此许多UN人员称UPP士兵为“铁皮人”。" }
 
 ent-RMCCoatSPPSeniorFilled = { "UPP UL4 高级军官夹克" }

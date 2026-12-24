@@ -44,6 +44,7 @@ ent-RMCArmorHelmetM3TDemo = { "M3-T 轰炸员头盔" }
     .desc = { "为爆炸性武器使用者定制的头盔。配备内置耳部爆震防护，不建议未佩戴此头盔就发射火箭筒。" }
 
 ent-CMArmorHelmetM12 = { "M12型防尘头盔" }
+    .desc = { "实验型头盔。后方垂着防尘褶边。以丢脸为代价，稍微更能弹开钝器。但追悼会上谁会笑呢？不会是你，你会忙着因情报工作或卓越领导力而领取勋章。" }
 
 ent-CMArmorHelmetM11CGeneral = { "M11C型礼仪头盔" }
     .desc = { "一种特殊的M11型礼仪头盔，UNMC的将官偶尔佩戴。" }
@@ -52,6 +53,7 @@ ent-CMArmorHelmetM10ChiefMP = { "M10头盔 宪兵队长" }
     .desc = { "海军陆战队宪兵队长佩戴的M10型头盔的特殊变体。" }
 
 ent-RMCArmorHelmetM10Welding = { "M10 焊接头盔" }
+    .desc = { "改装后的M10陆战队头盔，配有可切换的焊接屏幕以保护眼睛。与技术员头盔不同，关闭时完全不可见。" }
 
 ent-CMArmorHelmetM45 = { "M45吉利头盔" }
     .desc = { "一款轻量级M45头盔，配吉利伪装头套，供海军陆战队狙击手在侦察任务中使用。" }

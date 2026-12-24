@@ -321,3 +321,44 @@ cmu-ghost-name-iasf-mortar-gunner = IASF 迫击炮手
 cmu-ghost-name-iasf-mortar-loader = IASF 迫击炮装填手
 cmu-job-description-iasf-mortar = 你是来自第24伞兵团的IASF迫击炮小队成员，奉命前往战区为地面部队提供间接火力支援。
 cmu-job-greeting-iasf-mortar = 你的迫击炮小队已被派遣支援本次作战。寻找安全的开火阵地，架设好L53A1迫击炮，并接收地面部队指派的火力打击任务。
+au14-job-prefix-mobboss = 黑帮
+au14-job-prefix-wyguard = WY警卫
+cmu-ghost-role-description-unisc-operations-officer = 协调UNISC排的维和行动，并向各班长传达命令。
+chat-radio-unisc = UNISOF
+au14-uppgrom-rru-greeting = 你是UPP精锐GROM特种部队的一员。你们收到了当地大使的紧急信号。
+    当地UPP大使呼叫了一支快速反应部队。
+    调查原因并听从其命令。
+
+    不惜一切代价确保大使安全！
+    你们与UPP结盟，对其他国家保持中立！
+au14-uppgrom-rru-description = 你是UPP精锐GROM快速反应队的一员！你们收到了当地大使的紧急信号。
+au-14-job-prefix-papthirdparty-investigator = PAP督察
+au-14-job-prefix-papthirdparty-captain = PAP高级督察
+au-14-job-prefix-papthirdparty-observer = PAP观察员
+au-14-job-prefix-upptd-squadleader = 国防班长
+au-14-job-prefix-upptd-rifleman = 国防步枪兵
+au-14-job-prefix-upptd-loader = 国防装填手
+au14-job-prefix-forecon-spotter = 观察员
+au-14-job-prefix-uacg-squadleader = 失联CG班长
+au-14-job-prefix-uacg-rifleman = CG步枪兵
+au-14-job-prefix-uacg-ammobearer = CG弹药手
+au14-job-prefix-usarmy-trooper = 士兵
+au14-job-prefix-usarmy-trooper-lat = 轻反坦克
+au14-job-prefix-usarmy-cet = 战斗工程
+au14-job-prefix-usarmy-cmt = 战斗医疗
+au14-job-prefix-usarmy-hg = 重机枪手
+au14-job-prefix-usarmy-tankcommander = 车长
+au14-job-prefix-usarmy-tankdriver = 驾驶员
+au14-job-prefix-usarmy-tankgunner = 炮手
+au14-job-prefix-usarmy-tankloader = 装填手
+au14-job-prefix-forecon-corpsman = 医护兵
+au14-job-prefix-vai-mercenary = VAI承包商
+au14-job-prefix-vai-teamleader = VAI队长
+au14-job-prefix-vai-medic = VAI医护兵
+au14-job-prefix-vai-engi = VAI工程师
+au14-job-prefix-vai-machinegunner = VAI机枪手
+au14-job-prefix-msg-watchstander = 武器专家
+au14-job-prefix-iasf = 24伞兵
+au14-job-prefix-tweiasf-sl = 24伞兵队长
+au14-job-prefix-tweiasf-co = 24伞兵指挥
+au14-job-prefix-tweiasf-pl = 24伞兵排长

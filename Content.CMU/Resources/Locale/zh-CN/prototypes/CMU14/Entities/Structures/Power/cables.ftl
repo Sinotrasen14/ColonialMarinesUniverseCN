@@ -1,11 +1,11 @@
 ent-CMUCableThinHVStack =
-    .desc = { "A thin high voltage cable coil. Half the footprint of a standard run, just as lethal." }
+    .desc = { "细型高压电缆卷。占地仅为标准线路的一半，但同样致命。" }
     .suffix = { "满" }
 
 ent-CMUCableThinLVStack =
-    .desc = { "A thin low voltage cable coil for machine runs. Half the footprint of a standard run." }
+    .desc = { "供机器布线用的细型低压电缆卷。占地仅为标准线路的一半。" }
     .suffix = { "满" }
 
 ent-CMUCableThinMVStack =
-    .desc = { "A thin medium voltage cable coil. Half the footprint of a standard run." }
+    .desc = { "细型中压电缆卷。占地仅为标准线路的一半。" }
     .suffix = { "满" }

@@ -24,3 +24,4 @@ cmu-medical-shrapnel-extract-finish = 移除了 { $count } 嵌入弹片{ $count 
     [one] {""}
    *[other] s
 }.
+cmu-medical-pain-reflection-moderate-3 = 疼痛不断搅扰你的思绪。

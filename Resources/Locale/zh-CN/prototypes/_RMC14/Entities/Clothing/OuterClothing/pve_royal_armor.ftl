@@ -1,4 +1,5 @@
 ent-RMCArmorRoyalHarnessPVE = { "L3H 红隼模块化胸挂" }
+    .desc = { "L3 Kestrel模块化背心的“背带”变型，名副其实，是皇家陆战队枪手的标准防弹衣。" }
 
 ent-RMCPVEArmorCaseRoyalPointman = { "L3T 红隼模块化护甲套件" }
     .desc = { "一个装有 L3T 红隼模块化护甲套件、L5A3 头盔及相关配件的箱子。" }

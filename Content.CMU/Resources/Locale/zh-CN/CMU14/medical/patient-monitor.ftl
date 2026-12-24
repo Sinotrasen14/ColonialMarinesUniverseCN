@@ -86,3 +86,4 @@ cmu-monitor-key-nibp = 无创血压
 cmu-monitor-key-alarms = 警报
 cmu-monitor-key-alarms-silenced = 警报（静音）
 cmu-monitor-key-disconnect = 断开导联
+cmu-monitor-unit-mmhg = mmHg

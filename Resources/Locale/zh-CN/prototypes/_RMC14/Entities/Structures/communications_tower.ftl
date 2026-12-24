@@ -14,4 +14,4 @@ ent-RMCCommunicationsTowerProp = { "被摧毁的通讯塔" }
 
 ent-RMCCommunicationsTowerOn = { "TC-3T固定式电信塔" }
     .desc = { "一座固定式重型TC-3T电信塔。用于在行星与行星外地点之间建立亚空间通信线路。需要使用多功能工具将额外通信频率编程到其中。" }
-    .suffix = { "On, Colony, WeYu" }
+    .suffix = { "开启，殖民地，WeYu" }

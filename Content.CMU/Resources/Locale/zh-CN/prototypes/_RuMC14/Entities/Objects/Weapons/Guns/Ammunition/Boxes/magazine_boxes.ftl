@@ -38,31 +38,31 @@ ent-RuMCBoxMagazinePistolType73 = { "73式弹匣盒（15发装）" }
     .suffix = { "满" }
 
 ent-RuMCBoxMagazineRifleAG80 = { "弹匣盒（AG80 x 10）" }
-    .desc = { "A box of rifle magazines." }
+    .desc = { "一箱步枪弹匣。" }
     .suffix = { "满" }
 
 ent-RuMCBoxMagazineRifleAG80AP = { "弹匣盒（AG80 x 10）" }
-    .desc = { "A box of rifle magazines." }
+    .desc = { "一箱步枪弹匣。" }
     .suffix = { "满" }
 
 ent-RuMCBoxMagazineRifleAG80EXT = { "弹匣盒（AG80 x 10）" }
-    .desc = { "A box of rifle magazines." }
+    .desc = { "一箱步枪弹匣。" }
     .suffix = { "满" }
 
 ent-RuMCBoxMagazineRifleAK4047 = { "弹匣箱（AK4047 x 10）" }
-    .desc = { "A box of rifle magazines." }
+    .desc = { "一箱步枪弹匣。" }
     .suffix = { "满" }
 
 ent-RuMCBoxMagazineRifleAK4047AP = { "弹匣箱（AK4047 x 10）" }
-    .desc = { "A box of rifle magazines." }
+    .desc = { "一箱步枪弹匣。" }
     .suffix = { "满" }
 
 ent-RuMCBoxMagazineRifleType71 =
-    .desc = { "A box of rifle magazines." }
+    .desc = { "一箱步枪弹匣。" }
     .suffix = { "满" }
 
 ent-RuMCBoxMagazineRifleType71AP =
-    .desc = { "A box of rifle magazines." }
+    .desc = { "一箱步枪弹匣。" }
     .suffix = { "满" }
 
 ent-RuMCBoxMagazineSMGType64 = { "64式弹匣箱（10个装）" }

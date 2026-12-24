@@ -12,3 +12,6 @@ ent-RMCActionToggleMotionDetector = { "切换运动探测器" }
 
 ent-RMCActionToggleRecoil = { "切换后坐力补偿" }
     .desc = { "使用此枪射击时消除所有后坐力。" }
+
+ent-RMCActionToggleAimAssist = { "切换辅助瞄准" }
+    .desc = { "将你的射击导向光标两格内最近的可见敌人。使用标准智能枪时，被导向的射击精度降低25%。启用后会显著增加电池消耗。" }

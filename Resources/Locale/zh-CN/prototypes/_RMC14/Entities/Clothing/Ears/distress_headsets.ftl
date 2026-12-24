@@ -53,3 +53,7 @@ ent-RMCHeadsetDistressPMCPVE = { "企业耳机" }
     .desc = { "企业人员使用的一种特殊耳机。" }
 
 ent-RMCHeadsetDistressPMCLeader = { "PMC耳机" }
+    .desc = { "无" }
+
+ent-RMCHeadsetDistressGoonLeader =
+    .desc = { "无" }

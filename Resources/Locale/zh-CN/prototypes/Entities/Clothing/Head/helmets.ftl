@@ -1,3 +1,3 @@
 ent-ClothingHeadHelmetJusticeEmpty =
-    .desc = { "Advanced security gear. Protects the station from ne'er-do-wells." }
+    .desc = { "先进的安保装备。保护空间站免受坏蛋侵扰。" }
     .suffix = { "空" }

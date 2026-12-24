@@ -5,3 +5,4 @@ no-eorg-popup-rule-text = 这包括回合结束时的任何友军伤害，无论
 no-eorg-popup-close-button = 没问题！
 no-eorg-popup-close-button-wait = 关闭按钮将在{$time}秒后启用。
 no-eorg-popup-skip-checkbox = 不再显示此内容。
+no-eorg-popup-title = CM14

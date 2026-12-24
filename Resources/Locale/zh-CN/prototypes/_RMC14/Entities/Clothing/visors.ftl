@@ -44,10 +44,10 @@ ent-RMCVisorPilotRed = { "MK30红色飞行面罩" }
     .desc = { "UNMC 空降艇飞行员使用的标准配发卡扣式护目镜。采用偏光设计以减少眩光，并在大气层再入和轨道部署期间保护眼睛。" }
 
 ent-RMCVisorMedicalAdvancedIntegrated = { "高级医疗光学目镜" }
-    .desc = { "An insertable visor HUD into a standard USCM helmet. This type gives a heads-up display that shows data about nearby humanoids health status and research notes." }
+    .desc = { "可插入标准USCM头盔的平视显示面罩。此款可显示附近人形生物的健康状态和研究备注。" }
 
 ent-RMCVisorSquadIntegrated = { "小队光学目镜" }
-    .desc = { "An insertable visor HUD into a standard USCM helmet. This type gives a heads-up display of marine squads." }
+    .desc = { "可插入标准USCM头盔的平视显示面罩。此款可显示陆战队班别信息。" }
 
 ent-RMCVisorWeldingIntegrated = { "焊接护目镜" }
-    .desc = { "An insertable visor HUD into a standard USCM helmet. This type protects the eyes from welders." }
+    .desc = { "可插入标准USCM头盔的平视显示面罩。此款可保护眼睛免受焊光伤害。" }

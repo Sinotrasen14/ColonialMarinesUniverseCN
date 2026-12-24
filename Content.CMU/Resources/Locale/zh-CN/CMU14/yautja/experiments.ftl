@@ -1,2 +1,2 @@
 cmu-yautja-experiment-search = Find a procedure…
-cmu-yautja-experiment-working-compact = Working… keep the tool in place.
+cmu-yautja-experiment-working-compact = 工作中……请保持工具位置。

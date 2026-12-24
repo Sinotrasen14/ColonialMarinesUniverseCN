@@ -13,3 +13,5 @@ cmu-wysecteam-name-officer = WY 安保小队警员
 cmu-wysecteam-description-officer = 被派往增援公司站点的企业安保警员。保护公司员工、财产和研究。
 cmu-wysecteam-greeting = 你是 Weyland-Yutani 企业安保人员，被派往增援公司站点。向站点的资深员工报到，听从你的中士指挥，并保护公司的人员、财产和研究。
 cmu-wysecteam-rules = 你是增援公司站点的 Weyland-Yutani 企业安保人员。听从站点资深员工和你的中士指挥，并使用相称的武力。
+cmu-wyriot-prefix-leader = 防暴队长
+cmu-wyriot-prefix-specialist = 防暴队员

@@ -1,1 +1,1 @@
-cmu-graphics-z-resolution = Other floors’ resolution
+cmu-graphics-z-resolution = 其他楼层分辨率

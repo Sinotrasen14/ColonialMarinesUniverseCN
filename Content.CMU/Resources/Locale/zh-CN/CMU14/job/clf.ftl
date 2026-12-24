@@ -29,3 +29,12 @@ au14-clfsurv-greeting = 在经历了过去几天的恐怖之后，你的小组�
     你对 LOCAL 政府敌对，除 CLF 外不受任何其他势力管辖。
 au14-clfsurv-desription = 你是殖民解放阵线的一名战士。但此刻你正在为生存而战。
 au14-clfsurv-rules = 你对 LOCAL 政府敌对，除 CLF 外不受任何其他势力管辖。在亲眼目睹了数天的当地威胁之后，你对其了如指掌。
+au14-job-prefix-clfguerilla = 平民
+au14-job-prefix-clfphysician = 医师
+au14-job-prefix-clfsurgeon = 外科医
+au14-job-prefix-clfmachinegunner = 平民
+au14-job-prefix-clfradiooperator = 平民
+au14-job-prefix-clfcellleader = 平民
+au14-job-prefix-clfkommissar = 政委
+au14-job-prefix-clfcombatlifesaver = 战救员
+au14-job-prefix-clfrifleman = 游击队员

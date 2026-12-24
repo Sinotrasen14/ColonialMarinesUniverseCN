@@ -48,3 +48,4 @@ cmu-job-name-lacn-commando-pointman-title = 尖兵
 cmu-job-name-lacn-commando-scout-title = 侦察兵
 cmu-job-name-lacn-commando-automatic-rifleman-title = 自动步枪手
 cmu-job-name-lacn-commando-rifleman-title = 步枪手
+cmu-job-title-ipie-ppo = IPIE个保官

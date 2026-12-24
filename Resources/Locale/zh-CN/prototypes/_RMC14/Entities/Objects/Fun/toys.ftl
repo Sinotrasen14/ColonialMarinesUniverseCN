@@ -8,11 +8,13 @@ ent-CMPlushieFarwa = { "法尔瓦毛绒玩偶" }
     .desc = { "法尔瓦毛绒玩偶。它柔软又舒适！" }
 
 ent-RMCPlushieGnarpGnarpAlt = { "gnarp毛绒玩具" }
+    .desc = { "gnarp gnarp。" }
 
 ent-CMPlushieRock = { "石头毛绒玩具" }
     .desc = { "至少标签上写着它是毛绒玩具。" }
 
 ent-RMCPlushieGnarpGnarp = { "gnarp毛绒玩具" }
+    .desc = { "gnarp gnarp。" }
 
 ent-RMCPlushieAlec = { "显眼的毛绒玩具" }
     .desc = { "你几乎能感觉到它散发出的怨毒。它的背上有一个小标签，上面列出了制作它所用的几种廉价且低致敏性的织物。最下方是制造商的名字，德雷克工业公司。" }

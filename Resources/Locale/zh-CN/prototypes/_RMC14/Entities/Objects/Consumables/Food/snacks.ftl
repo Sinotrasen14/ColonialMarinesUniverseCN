@@ -90,3 +90,9 @@ ent-RMCFoodPacketHotdogTrash = { "热狗包装膜" }
 
 ent-RMCFoodDonkpocket = { "叛徒口袋 | donk-pocket" }
     .desc = { "老练叛徒的首选食物。 | The food of choice for the seasoned traitor." }
+
+ent-RMCFoodSnackSamosaPackaged = { "包装咖喱角" }
+    .desc = { "单个室温的干咖喱角。没有标明烹饪时间，你估计它大概可以直接吃。由维-汤包装。" }
+
+ent-RMCFoodSnackSamosa = { "包装咖喱角" }
+    .desc = { "单个室温的干咖喱角。没有标明烹饪时间，你估计它大概可以直接吃。由维-汤包装。" }

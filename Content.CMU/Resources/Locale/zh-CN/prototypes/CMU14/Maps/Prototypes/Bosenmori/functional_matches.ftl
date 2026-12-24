@@ -55,7 +55,7 @@ ent-CMUBosenmoriFunctional2207e4f5f14edcc4 = { "蜡笔 | crayon" }
     .desc = { "一支彩色蜡笔。请勿食用，也不要把它放进鼻子里。" }
 
 ent-CMUBosenmoriFunctional248f9e0c94d7eaaa = { "Mk16型防弹头盔" }
-    .desc = { "A High-cut ballistic helmet. Designed to be used by Royal Marines Commando as part of the kestrel armour system." }
+    .desc = { "高切防弹头盔。作为Kestrel护甲系统的一部分，供皇家陆战队突击队使用。" }
 
 ent-CMUBosenmoriFunctional25109753f183a5b1 = { "塑料烟灰缸" }
     .desc = { "便宜的塑料烟灰缸。" }
@@ -358,7 +358,7 @@ ent-CMUBosenmoriFunctionalcdde9f33e32778c2 = { "小瓶储存盒" }
     .desc = { "不使用时用来存放易碎小瓶的地方。" }
 
 ent-CMUBosenmoriFunctionalce4334e8974a3967 = { "非凡英勇勋章" }
-    .desc = { "An extremely rare golden medal awarded only by the USCM. To receive such a medal is the highest honor and as such, very few exist." }
+    .desc = { "仅由USCM颁发的极其罕见的金质勋章。获得此勋章是最高荣誉，因此存世极少。" }
 
 ent-CMUBosenmoriFunctionald1df1e014d75c178 = { "加压罐" }
     .desc = { "一个加压容器。加压试剂罐软袋的内部部件。仅与其软袋、机器或储罐兼容。" }
@@ -387,7 +387,7 @@ ent-CMUBosenmoriFunctionalea51da4b86a7431a = { "骷髅护甲涂装" }
     .desc = { "一套将骷髅蚀刻到陆战队员护甲上的涂料色调。" }
 
 ent-CMUBosenmoriFunctionaleade50c5886fb007 = { "非凡英勇勋章" }
-    .desc = { "An extremely rare golden medal awarded only by the USCM. To receive such a medal is the highest honor and as such, very few exist." }
+    .desc = { "仅由USCM颁发的极其罕见的金质勋章。获得此勋章是最高荣誉，因此存世极少。" }
 
 ent-CMUBosenmoriFunctionaleb4b60842b041ed0 = { "对讲机袋" }
     .desc = { "它可以容纳两部手持对讲机。" }

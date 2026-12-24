@@ -7,3 +7,5 @@ rmc-ghost-name-marine-raider = 陆战队突击队员（友方）
 rmc-job-name-marine-raider = 陆战队突击队员
 rmc-ghost-name-marine-raider-leader = 陆战队突击队队长（友方）
 rmc-job-name-marine-raider-leader = 陆战队突击队队长
+rmc-job-prefix-marine-raider = 队员
+rmc-job-prefix-marine-raider-leader = 队长

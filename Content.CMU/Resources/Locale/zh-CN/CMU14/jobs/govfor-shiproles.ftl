@@ -5,3 +5,6 @@ cmu-govfor-description-brigadier-general = 殖民地海军陆战队的准将。�
 cmu-govfor-name-vip-escort = 贵宾护送分队
 cmu-govfor-description-vip-escort = 护送分队的一名海军陆战队员，被指派保护来访的要员，身着蓝色礼服，面无表情。
 cmu-govfor-supervisors-adjutant-dress = 指挥部
+cmu-govfor-prefix-adjutant-dress = 副官
+cmu-govfor-prefix-brigadier-general = 准将
+cmu-govfor-prefix-vip-escort = 护卫

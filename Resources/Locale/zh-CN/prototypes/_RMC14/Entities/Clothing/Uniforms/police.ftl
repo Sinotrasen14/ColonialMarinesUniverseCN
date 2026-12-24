@@ -26,6 +26,7 @@ ent-CMJumpsuitWardenCorporate = { "公司典狱长制服" }
     .desc = { "标准配发的典狱长制服。" }
 
 ent-CMJumpsuitWO = { "宪兵队长制服" }
+    .desc = { "通常由UNMC宪兵长穿着的制服。含有轻质凯夫拉碎片，有助于抵御刺击武器、子弹和爆炸弹片。制服还带有小型电磁场分布器，可帮助抵消能量武器火力，材料中还编入了防化过滤层，可阻挡生物和辐射危害。" }
 
 ent-CMJumpsuitWardenRed = { "红色典狱长制服" }
     .desc = { "标准配发的典狱长制服。" }

@@ -9,3 +9,7 @@ ent-AU14ActionToggleAltynVisor = { "切换面罩" }
 
 ent-AU14Altyn = { "阿尔金-R2M" }
     .desc = { "一种旧地球时代的设计，最初为特种部队和内部安保在近距离战斗中使用而创造。一个多世纪后，UPP部队仍在使用。" }
+
+ent-AU14UPPPilot = { "ZSh-7A" }
+
+ent-AU14UPPConscriptHelmetmask = { "GK 42" }

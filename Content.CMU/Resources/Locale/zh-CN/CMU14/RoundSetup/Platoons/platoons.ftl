@@ -7,3 +7,4 @@ cmu-platoon-vaipo-name = VAI 主要作战部队
 cmu-platoon-rmc-name = TWE 皇家海军陆战队突击队
 cmu-platoon-bear-name = PMC“BEAR”
 cmu-platoon-prodigysf-name = Prodigy 安全部队
+cmu-platoon-weyu-name = WY PMC

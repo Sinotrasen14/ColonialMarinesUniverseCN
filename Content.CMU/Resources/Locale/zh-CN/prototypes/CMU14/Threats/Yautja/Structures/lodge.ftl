@@ -11,11 +11,11 @@ ent-CMUSandstoneHandrailFlat =
     .desc = { "扶手，给你的手用的。哇哦。" }
 
 ent-CMUSheetRunedSandstone =
-    .desc = { "Sandstone with strange glyphs etched into it, cut by hunter hands." }
+    .desc = { "刻有奇异符文的砂岩，由猎手亲手凿成。" }
     .suffix = { "满" }
 
 ent-CMUSheetSandstone =
-    .desc = { "This appears to be a combination of both sand and stone." }
+    .desc = { "似乎是沙与石的混合物。" }
     .suffix = { "满" }
 
 ent-CMUYautjaAlienChair = { "外星椅子" }

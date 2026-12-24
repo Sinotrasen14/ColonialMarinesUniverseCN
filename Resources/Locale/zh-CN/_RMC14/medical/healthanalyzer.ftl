@@ -24,3 +24,5 @@ rmc-health-analyzer-advice-dexalin = [color=#5887D5][font="Emoji"]💉[/font][/c
 rmc-health-analyzer-advice-bicaridine = [color=#ed4847][font="Emoji"]💉[/font][/color] 施用一剂Bicaridine (比卡利啶)。
 rmc-health-analyzer-advice-kelotane = [color=#f5e123][font="Emoji"]💉[/font][/color] 施用一剂Kelotane (凯洛坦)。
 rmc-health-analyzer-advice-dylovene = [color=#3fc92a][font="Emoji"]💉[/font][/color] 施用一剂Dylovene (地洛芬)。
+rmc-health-analyzer-fumbling = 你开始笨手笨脚地摆弄{ THE($target) }……
+rmc-health-analyzer-cannot-analyze = 你无法分析那个！

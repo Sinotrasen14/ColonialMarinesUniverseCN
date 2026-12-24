@@ -47,7 +47,7 @@ ent-RMCOrbitalCannon = { "轨道加农炮" }
     .desc = { "UNMC轨道加农炮系统。用于射击其环绕行星上的大型目标。它使用固体燃料加速载荷，在撞击时造成毁灭性效果。" }
 
 ent-AU14OrbitalCannonGovfor = { "轨道加农炮" }
-    .desc = { "The USCM Orbital Cannon System. Used for shooting large targets on the planet that is orbited. It accelerates its payload with solid fuel for devastating results upon impact." }
+    .desc = { "USCM轨道炮系统。用于轰击所环绕行星上的大型目标。它以固体燃料加速弹药，命中时造成毁灭性效果。" }
 
 ent-AU14OrbitalCannonOpfor = { "轨道加农炮" }
-    .desc = { "The USCM Orbital Cannon System. Used for shooting large targets on the planet that is orbited. It accelerates its payload with solid fuel for devastating results upon impact." }
+    .desc = { "USCM轨道炮系统。用于轰击所环绕行星上的大型目标。它以固体燃料加速弹药，命中时造成毁灭性效果。" }

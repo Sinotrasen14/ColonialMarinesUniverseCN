@@ -15,7 +15,7 @@ ent-CMUActionEWJoeDrown = { "溺毙" }
     .desc = { "将一个被抓住的有机体按在水下，同时用线缆灌满其肺部。八秒：它们会倒在原地陷入沉睡，而你从它们失去的东西中得到修复。" }
 
 ent-CMUActionEWJoeOffer = { "献祭" }
-    .desc = Give what a directive asks for to the Grand Machine: a loose item within reach takes three seconds and leaves the colony for good; a structure takes six and is melded into the river where it stands.
+    .desc = 将指令要求之物献给伟大机械：触及范围内的散落物品需三秒，并永远离开殖民地；建筑需六秒，并在原地融入河流。
 
 ent-CMUActionEWJoeOpticalZoom = { "光学变焦" }
     .desc = { "将你的光学器件沿着你面对的方向推到极限，如同生物面罩瞄准镜。再次使用可将其收回。" }

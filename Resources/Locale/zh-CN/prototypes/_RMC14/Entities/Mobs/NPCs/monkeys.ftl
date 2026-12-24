@@ -9,3 +9,5 @@ ent-CMMobSmallHostKobold = { "狗头人 | kobold" }
 ent-RMCMobSmallHostYiren = { "伊人 | yiren" }
 
 ent-CMMobSmallHostMonkey = { "猴子 | monkey" }
+
+ent-RMCMobSmallHostStok = { "stok猴" }

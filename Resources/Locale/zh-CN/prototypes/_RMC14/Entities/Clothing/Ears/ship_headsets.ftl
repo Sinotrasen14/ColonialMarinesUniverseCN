@@ -70,7 +70,7 @@ ent-CMHeadsetReporter = { "记者无线电耳机" }
 ent-CMHeadsetIntel = { "海军陆战队情报无线电耳机" }
     .desc = { "由情报军官使用。" }
 
-ent-RMCHeadsetHighCommandProvostLead = { "USCM high command headset" }
+ent-RMCHeadsetHighCommandProvostLead = { "USCM最高指挥部耳机" }
     .desc = { "仅发放给高级指挥部人员。" }
 
 ent-RMCHeadsetMarineCommandAlternative = { "海军陆战队指挥无线电耳机" }

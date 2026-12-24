@@ -75,3 +75,33 @@ ent-CMUMREPacketUSCMSnackPretzels =
 
 ent-CMUMREPacketUSCMSnackSushi =
     .desc = { "MRE 零食组件。内含一份轻食，以备你不太饿时食用。" }
+
+ent-CMUMREPacketUSCMMainBonelessPorkRibs = { "MRE主菜（无骨猪肋排）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainGrilledChicken = { "MRE主菜（烤鸡肉）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainPizzaSquare = { "MRE主菜（披萨方块）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainChickenTender = { "MRE主菜（鸡柳）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainPepperoniPizzaSquare = { "MRE主菜（意大利辣香肠披萨方块）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainMeatSpaghetti = { "MRE主菜（肉酱意面）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainChiliConCarne = { "MRE主菜（墨西哥辣肉酱）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainNoodleSoup = { "MRE主菜（面条汤）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainGrilledChickenBreast = { "MRE主菜（烤鸡胸肉）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }
+
+ent-CMUMREPacketUSCMMainFeijoada = { "MRE主菜（巴西黑豆炖肉）" }
+    .desc = { "MRE的主菜组件。内含提供营养的主菜。" }

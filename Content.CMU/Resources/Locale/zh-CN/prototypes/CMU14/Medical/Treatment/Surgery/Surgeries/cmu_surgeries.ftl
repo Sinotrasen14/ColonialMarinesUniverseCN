@@ -1,4 +1,5 @@
 ent-CMUSurgeryAlienEmbryoRemoval = 外星胚胎摘除
+    .desc = { "从体内取出异形胚胎。" }
 
 ent-CMUSurgeryCauterizeInternalBleeding = 止住内出血
 

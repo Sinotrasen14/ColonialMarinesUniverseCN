@@ -19,5 +19,5 @@ ent-VehicleSPPVanStorageBase = { "SPP厢式车储物柜" }
 ent-VehicleSPPVanInteriorDoorRoof = { "SPP 厢式车内部车顶门" }
     .desc = { "侧门" }
 
-ent-VehicleSPPVanInteriorDoor = { "UPP van interior roof" }
+ent-VehicleSPPVanInteriorDoor = { "UPP厢式车内顶" }
     .desc = { "侧门" }

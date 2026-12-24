@@ -21,3 +21,12 @@ ent-VehicleCartridgeAPCFrontalCannon10x50mm = { "弹药筒（10x50mm）" }
 ent-VehicleCartridgeBoyarsDualCannon10x50mm = { "弹药筒（10x50mm）" }
 
 ent-VehicleCartridgeSentry10x50mm = { "弹药筒（10x50mm）" }
+
+ent-VehicleAmmoBoxFrontal = { "前炮弹药箱" }
+    .desc = { "供载具前炮使用的弹药。" }
+
+ent-VehicleAmmoBoxSmokeLauncher = { "烟幕发射器弹药箱" }
+    .desc = { "供载具烟幕发射器使用的弹药。" }
+
+ent-VehicleAmmoBoxFlareLauncher = { "信号弹发射器弹药箱" }
+    .desc = { "供载具信号弹发射器使用的弹药。" }

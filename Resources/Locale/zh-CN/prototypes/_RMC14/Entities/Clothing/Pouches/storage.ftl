@@ -94,4 +94,4 @@ ent-RMCPouchToolsSocFilledTactical = { "战术工具袋" }
 
 ent-RMCPouchToolsSocRCMPVEAssaultEngi = { "战术工具袋" }
     .desc = { "这个装满锋利沉重物件的特殊工具包，设计初衷是破开东西，而不是修理东西。不过，它用来修理也相当不错。" }
-    .suffix = { "Filled, RMC, PVE" }
+    .suffix = { "已装填，RMC，PVE" }

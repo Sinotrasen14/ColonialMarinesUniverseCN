@@ -29,6 +29,7 @@ ent-RMCJumpsuitLiaisonKhakiWorkwear = { "卡其色工作服" }
     .desc = { "一条牛仔裤搭配一件卡其色工作服。由于外观单调，这是蓝领工人中常见的搭配。" }
 
 ent-RMCJumpsuitLiaisonCharcoalSuitskirt = { "联络员的炭灰色西装裙" }
+    .desc = { "维-汤公司商务人士常穿的笔挺时髦的炭灰色女装。做工精湛，让你看起来像个混蛋。" }
 
 ent-RMCJumpsuitCharcoalTailored = { "炭灰色定制西装" }
     .desc = { "炭灰色西装搭配红领带。非常专业。" }
@@ -46,6 +47,7 @@ ent-RMCJumpsuitNavyTailored = { "藏青色定制西装" }
     .desc = { "藏青色西装和红色领带，专为船上最优秀的人准备。" }
 
 ent-CMJumpsuitLiaisonCharcoal = { "联络员的炭灰色西装" }
+    .desc = { "维-汤公司商务人士常穿的笔挺时髦的炭灰色男装。做工精湛，让你看起来像个混蛋。" }
 
 ent-RMCJumpsuitLiaisonDisco = { "时尚正装衬衫" }
     .desc = { "一件粉紫色正装衬衫，搭配灰色正装长裤。大胆宣示了迪斯科的经久不衰。" }
@@ -84,6 +86,7 @@ ent-RMCJumpsuitBluePantsUniform = { "简约白衬衫配蓝裤子" }
     .desc = { "优雅的衬衫配领带。" }
 
 ent-CMJumpsuitLiaisonFormal = { "联络员的白色西装" }
+    .desc = { "正式白色西装。像是参加葬礼、维-汤公司晚宴或两者兼有时会穿的衣服。硬得像木板，却让你想从劳斯莱斯里走出来。" }
 
 ent-RMCJumpsuitLiaisonLegalUniform = { "法务部连体服" }
     .desc = { "一件灰白相间、带有蓝色点缀的连体服，通常配发给在边境工作的法务主管。这套制服可防刺穿与割伤，适合律师们需要前往的各种险恶之地。" }
@@ -107,6 +110,7 @@ ent-RMCJumpsuitJetblackExecutiveSuit = { "乌黑高管西装" }
     .desc = { "一套正式的黑色西装和红色领带，专为船上最优秀的人准备。" }
 
 ent-CMJumpsuitLiaisonBlazer = { "联络员的蓝色西装外套" }
+    .desc = { "笔挺而休闲的蓝色西装外套。在维-汤的任何办公室都能见到类似款式。唯有最精良的服饰才配得上银河系最狡猾的人。" }
 
 ent-RMCJumpsuitBlackTailored = { "黑色定制西装" }
     .desc = { "一套黑色西装和红色领带。非常正式。" }

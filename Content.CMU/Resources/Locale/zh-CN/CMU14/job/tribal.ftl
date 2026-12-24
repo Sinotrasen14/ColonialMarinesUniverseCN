@@ -6,3 +6,7 @@ au14-job-name-tribal-bowman = 部落弓手
 au14-job-description-tribal-bowman = 部落中技艺娴熟的弓箭手。从远处打击入侵者。
 au14-job-name-tribal-shaman = 部落萨满
 au14-job-description-tribal-shaman = 部落的治疗者与精神向导。救治受伤的战士，让队伍存活下去。
+au14-job-prefix-tribal-leader = 长老
+au14-job-prefix-tribal-spear = 战士
+au14-job-prefix-tribal-bowman = 猎人
+au14-job-prefix-tribal-shaman = 萨满

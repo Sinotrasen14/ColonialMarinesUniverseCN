@@ -23,3 +23,6 @@ ent-AU14WeaponPistolM48A4Empty = { "M48A4 服务部手枪" }
 
 ent-AU14WeaponPistolM48A5CO = { "M48A5服务部手枪" }
     .desc = { "自第一次世界大战以来便是永恒的经典，M1911A1在USCM中用途有限，但由于其可靠性，常被非政府机构用作随身武器。M48A4的改进型，强化了弹膛、枪管和套筒以承受更高压力的弹药，被命名为M48A5。口径为.45 Super，但也可装填普通的.45 ACP。" }
+
+ent-CMUWeaponPistolM45E2 = { "M45E2执勤手枪" }
+    .desc = { "M45E2是Armat为CMB生产的现代化M1911A1，用以取代过时的M4A3和不可靠的MK-45。" }

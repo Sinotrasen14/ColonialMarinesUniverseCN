@@ -13,3 +13,8 @@ ui-supply-drop-console-ready = 准备发射！
 ui-supply-drop-console-launch = 发射补给空投
 ui-supply-drop-console-launch-confirmation = 确认补给空投？
 ui-supply-drop-console-cooldown = {$time}秒后可再次发射
+requisition-paper-print-manifest = [head=2]
+    {$containerName}[/head][bold]{$content}[/bold][head=2]
+    重量 {$weight} 磅
+    批号 {$lot}
+    序列号 {$serialNumber}[/head]

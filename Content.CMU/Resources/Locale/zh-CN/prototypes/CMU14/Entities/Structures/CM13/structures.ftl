@@ -2,7 +2,7 @@ ent-CMUChairComfyBlueDark =
     .desc = { "一把配有皮革软垫和可调节头枕的椅子。你大概能在这类椅子上坐很久。" }
 
 ent-CMUInflatableDoorBlack =
-    .desc = { "An inflated membrane with a zipper. Do not puncture." }
+    .desc = { "带拉链的充气薄膜。请勿刺破。" }
     .suffix = { "黑色" }
 
 ent-CMUInflatableDoorBrokenBlack = { "爆裂的充气门" }
@@ -10,7 +10,7 @@ ent-CMUInflatableDoorBrokenBlack = { "爆裂的充气门" }
     .suffix = { "黑色" }
 
 ent-CMUInflatableWallBlack =
-    .desc = { "An inflated membrane. Do not puncture." }
+    .desc = { "充气薄膜。请勿刺破。" }
     .suffix = { "黑色" }
 
 ent-CMUInflatableWallBrokenBlack = { "爆裂的充气墙" }

@@ -8,3 +8,7 @@ cm-job-name-militarypolice = 宪兵
 cm-job-description-militarypolice = 执行陆战队法律。拘留罪犯。保障舰上人员安全。
 CMJobMilitaryPolice = 宪兵
 rmc-job-name-honor-guard = 仪仗队
+cm-job-prefix-mp = 宪兵长
+cm-job-prefix-militarywarden = 典狱长
+cm-job-prefix-militarypolice = 宪兵
+rmc-job-prefix-honor-guard = 重机枪手

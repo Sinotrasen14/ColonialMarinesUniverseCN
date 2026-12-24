@@ -10,3 +10,5 @@ rmc-job-name-hefa-grandmaster = HEFA大宗师
 rmc-ghost-name-hefa-hostile-shrapnelsworn = HEFA弹片誓约者（敌对）
 rmc-ghost-name-hefa-friendly-shrapnelsworn = HEFA弹片誓约者（友方）
 rmc-job-name-hefa-shrapnelsworn = HEFA弹片誓约者
+rmc-job-prefix-hefa-grandmaster = HEFA大师
+rmc-job-prefix-hefa-shrapnelsworn = HEFA大师

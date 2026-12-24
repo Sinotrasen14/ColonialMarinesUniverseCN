@@ -17,7 +17,7 @@ ent-RMCPouchFlareFilled = { "信号弹袋" }
     .desc = { "一个用于装信号弹的袋子。可使用 M94 信号弹包补充。" }
 
 ent-RMCPouchFlareL96Filled = { "L96 信号弹袋" }
-    .desc = { "A pouch designed to hold flares used by the Royal Marines Commando. Refillable with an L96 flare pack." }
+    .desc = { "皇家陆战队突击队使用的信号弹袋。可用L96信号弹包补充。" }
 
 ent-RMCPouchGeneralLargeBureauObserverFill = { "大号通用收纳袋" }
     .desc = { "一种通用收纳袋，用于携带更多不同尺寸的物品。" }

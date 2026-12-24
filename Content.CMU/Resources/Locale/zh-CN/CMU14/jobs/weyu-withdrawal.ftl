@@ -7,3 +7,5 @@ cmu-wy-withdrawal-description-security = 一名 Weyland-Yutani 安保官，随�
 cmu-wy-withdrawal-greeting-security = 你是撤离穿梭机上的一名 Weyland-Yutani 安保官。确保着陆区安全，护送公司员工和资产登机，并阻止殖民地方面妨碍撤离。
 cmu-wy-withdrawal-supervisors-security = 商业飞行员
 cmu-wy-withdrawal-rules = 你是 Weyland-Yutani 撤离团队的一员。你的任务是将公司员工和资产安全撤离殖民地。仅在自卫或撤离受到威胁时升级武力。
+cmu-wy-withdrawal-prefix-pilot = WY驾驶员
+cmu-wy-withdrawal-prefix-security = 警官

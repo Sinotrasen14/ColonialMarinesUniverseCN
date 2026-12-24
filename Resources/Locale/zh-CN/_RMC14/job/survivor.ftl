@@ -320,3 +320,11 @@ rmc-job-greeting-shivas-panic-room-engineer = 你是殖民地上的一名工程�
   你是一名在'伊夫利特'为维兰德-汤谷工作的工程师。这场疫情爆发简直一团糟，你和其他所有公司人员都逃进了行动部的避难室，直到听见外面传来枪声，你们关上了百叶门。你们的食物、水和武器弹药都快耗尽了。你记得异形似乎能在黑暗中视物，因为停电后你看到一只异形抓走了一位正在试图修理发电机的同事。那些所谓的'异形'试图破门而入，攻击了百叶门，但没有得逞。它们很快会再次尝试。你必须活下去，并设法联系维兰德-汤谷。
 
   你[bold][color=#51A16C][font size=16]对USCM没有敌意！[/font][/color][/bold]
+rmc-job-prefix-fire-protection-specialist-hybrisa = 消防专家
+rmc-job-prefix-paramarine = 24伞兵
+rmc-job-prefix-para-team-leader = 24伞兵队长
+rmc-job-prefix-para-synth = 24伞兵合成
+rmc-job-prefix-para-commander = 24伞兵指挥
+rmc-job-prefix-army-reservist = 202陆军
+rmc-job-prefix-fire-protection-specialist = 消防专家
+cm-job-prefix-survivor-riot-officer = CMB防暴官

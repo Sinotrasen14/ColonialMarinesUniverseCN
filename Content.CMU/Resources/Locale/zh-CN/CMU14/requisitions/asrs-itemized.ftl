@@ -98,3 +98,9 @@ cmu-asrs-budget-prefix = 预算：
 cmu-asrs-after-prefix = 之后：
 cmu-asrs-conveyor-crate = ▥  板条箱 { $number }  //  已密封
 cmu-asrs-seal-stamp = { $code } // 已密封
+cmu-asrs-category-faction-requisitions = 阵营军需
+cmu-asrs-category-faction-specialist-ammo = 阵营专家弹药
+cmu-asrs-idle = ASRS装载区 // 待命
+    ═══════════════════════════════════
+    吊车位置 { $position } // 等待货单
+    仓储总线静默 // 平台监控运行中

@@ -26,7 +26,7 @@ ent-RMCPVEArmorCaseB12 = { "B12型海军陆战队装甲套装" }
     .desc = { "一个装有B12型海军陆战队装甲、M10头盔和可附加装甲部件的箱子。" }
 
 ent-RMCArmorM3PVERidged = { "M3型海军陆战队装甲" }
-    .desc = { "Standard USCM issue M3 Pattern Personal Armor. Composite ballistic armor, integral biomonitoring system, and brackets for the IMP system as well as the TNR Shoulder Lamp." }
+    .desc = { "USCM制式M3式个人护甲。复合防弹护甲，带有一体式生理监测系统，以及IMP系统和TNR肩灯的安装支架。" }
 
 ent-RMCArmorM3PVESmooth = { "M3型海军陆战队装甲" }
-    .desc = { "Standard USCM issue M3 Pattern Personal Armor. Composite ballistic armor, integral biomonitoring system, and brackets for the IMP system as well as the TNR Shoulder Lamp." }
+    .desc = { "USCM制式M3式个人护甲。复合防弹护甲，带有一体式生理监测系统，以及IMP系统和TNR肩灯的安装支架。" }

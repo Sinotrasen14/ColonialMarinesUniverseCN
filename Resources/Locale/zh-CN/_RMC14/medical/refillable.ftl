@@ -11,3 +11,4 @@ rmc-reagent-pouch-unskilled = 你不知道里面是什么。
 rmc-reagent-pouch-examine-contains = 这个{$target}含有：{$reagents}
 rmc-reagent-pouch-examine-empty = 这个{$target}含有：无试剂
 rmc-smart-refill-not-enough = {CAPITALIZE(THE($tank))}不含所需的化学物质。
+rmc-refillable-solution-examine = [color=cyan]用它点击医疗售货机即可补充！[/color]

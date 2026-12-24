@@ -6,3 +6,7 @@ rmc-job-name-tsepa-inspector = TSEPA督察
 rmc-job-description-tsepa-inspector = 监督TWE法律的执行。
 rmc-job-name-tsepa-synth = TSEPA支援合成体
 rmc-job-description-tsepa-synth = 支援并协助TSEPA人员。
+rmc-job-prefix-tsepa-constable = NSPA警员
+rmc-job-prefix-tsepa-senior-constable = NSPA高警
+rmc-job-prefix-tsepa-inspector = NSPA督察
+rmc-job-prefix-tsepa-synth = 合成人

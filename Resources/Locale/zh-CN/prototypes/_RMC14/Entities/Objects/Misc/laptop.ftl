@@ -3,3 +3,6 @@ ent-RMCDropshipMaintsComputerOpen = { "空投船维护计算机" }
 
 ent-RMCDropshipMaintsComputer = { "运输机维护计算机" }
     .desc = { "一台打开着的运输机维护计算机，不过它似乎处于关闭状态。技术人员和飞行员用它来查找运输机上损坏或发生故障的系统。它有用于不同系统的各种接口。" }
+
+ent-RMCLaptop = { "笔记本电脑" }
+    .desc = { "笔记本电脑、便携式电脑和卷盘式电脑，统统都在你附近的WEYU超市电子产品区有售！" }

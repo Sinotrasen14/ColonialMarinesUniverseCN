@@ -24,3 +24,6 @@ ent-AU14PacketGrenadeIncendiaryUPPFilled = { "8式燃烧手榴弹包" }
 
 ent-AU14PacketGrenadeSmokeUPPFilled = { "RDG-17烟雾弹包" }
     .desc = { "它包含六枚RDG-17烟雾弹。" }
+
+ent-AU14PacketGrenadeSmokePoisonUPP = { "RDG-8催泪弹包" }
+    .desc = { "六枚RDG-8催泪弹。包装上用红色中文大字警告“切勿掉落！！！”" }

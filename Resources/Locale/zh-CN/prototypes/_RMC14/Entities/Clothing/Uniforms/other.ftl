@@ -98,6 +98,7 @@ ent-RMCJumpsuitNormCivilianYellow = { "黄色连体服" }
     .desc = { "一件黄色连体服。" }
 
 ent-RMCJumpsuitCivilianFrontier = { "边境连体服" }
+    .desc = { "经过简化、活动自如的货运连体服，配有最先进的边境温控功能。是外层星幕中工程师能穿的最佳服装。" }
 
 ent-RMCJumpsuitCorrespondent = { "记者制服" }
     .desc = { "标准配发的记者制服。" }

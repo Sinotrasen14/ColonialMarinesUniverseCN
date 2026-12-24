@@ -1,3 +1,3 @@
 ent-RUMCZincOre =
-    .desc = { "A chunk of unrefined zinc ore, bright grey." }
+    .desc = { "一块亮灰色的未精炼锌矿石。" }
     .suffix = { "满" }

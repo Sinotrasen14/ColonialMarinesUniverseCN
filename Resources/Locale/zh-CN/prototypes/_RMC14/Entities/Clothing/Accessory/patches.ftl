@@ -8,6 +8,7 @@ ent-RMCPatchWeYa = { "维兰德-汤谷徽章" }
     .desc = { "一种耐火白色肩章，带有维兰德-汤谷标志。它象征着对公司的忠诚，或者也许是带有讽刺意味的嘲弄，取决于你的观点。" }
 
 ent-RMCPatchSEA = { "UNMC 高级士兵顾问臂章" }
+    .desc = { "耐火肩章，由UNMC第4旅第2营“坠落猎鹰”的男男女女佩戴。底部有银线刺绣的“我们誓死捍卫”。" }
 
 ent-RMCPatchTSEPara = { "TSE RCM 伞兵臂章" }
     .desc = { "一种防火臂章，由RCM伞兵团的男女成员佩戴。臂章以红色为底，自豪地饰有一把带有森林绿翅膀的银色小刀。" }
@@ -77,3 +78,6 @@ ent-RMCPatchUnitedNationsSquare = { "联合国臂章" }
 
 ent-RMCPatchWeYaBlackSquare = { "维兰德-汤谷徽章" }
     .desc = { "一块阻燃的黑色肩章，上面带有维兰德-尤塔尼标志。它象征着对公司的忠诚，或者，取决于你的观点，也可能是一种讽刺性的嘲弄。" }
+
+ent-RMCPatchWeYaFury161 = { "维兰德-汤谷Fury“161”臂章" }
+    .desc = { "耐火肩章。曾由Fiorina“Fury”161设施的工人佩戴，后来是囚犯。该设施于2079年失去联系后，它成了罕见的遗物。" }

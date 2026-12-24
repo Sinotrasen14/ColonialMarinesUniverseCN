@@ -23,19 +23,19 @@ ent-RMCGunRackM54CMk1Empty = { "M54C Mk1 枪架" }
     .desc = { "AEGIS生产的用于存放长枪的枪架。虽然最初型号本应具有极强的可改装性，但UNMC定制的枪架带有固定槽位，只能容纳M54C Mk1步枪。有人说它们更便宜，也有人说主要原因是陆战队员很容易弄坏任何比钨球更复杂的东西。" }
 
 ent-RMCGunRackL90A1Filled = { "L90A1枪架" }
-    .desc = { "A large, heavy-duty rack designed to store L90A1 rifles - locked, loaded, waiting to be fired at a moment's notice. Officially, RMC legislations advise against this practice, but it doesn't stop many armories from keeping their rifles stowed in such a condition." }
+    .desc = { "用于存放L90A1步枪的大型重型枪架 - 已上膛装弹，随时准备击发。按规定，RMC条例不建议这样做，但许多军械库仍以这种状态存放步枪。" }
 
 ent-RMCGunRackL90A2Filled = { "L90A2枪架" }
-    .desc = { "A large, heavy-duty rack designed to store L90A2 rifles - locked, loaded, waiting to be fired at a moment's notice. Officially, RMC legislations advise against this practice, but it doesn't stop many armories from keeping their rifles stowed in such a condition." }
+    .desc = { "用于存放L90A2步枪的大型重型枪架 - 已上膛装弹，随时准备击发。按规定，RMC条例不建议这样做，但许多军械库仍以这种状态存放步枪。" }
 
 ent-RMCGunRackM54C2Filled = { "M54C/2 枪架" }
     .desc = { "由AEGIS生产的用于存放长枪的枪架。虽然最初型号本应具有极强的可改装性，但维兰德-汤谷公司委托制造的是带固定插槽的枪架，这些插槽只能容纳M54C/2步枪。有人说它们更便宜，也有人说主要原因是操作员能轻易弄坏任何比钨球更复杂的东西。" }
 
 ent-RMCGunRackM54CFilled = { "M54C枪架" }
-    .desc = { "AEGIS-produced gun rack for storage of long guns. While initial model was supposed to be extremely modifiable, USCM commissioned racks with fixed slots which only fit M54C rifles. Some say they were cheaper, and some say the main reason was marine's ability to easily break anything more complex than a tungsten ball." }
+    .desc = { "AEGIS生产的长枪枪架。虽然最初的型号本应高度可改装，但USCM订购的枪架采用固定槽位，只能放M54C步枪。有人说是因为更便宜，也有人说主要原因是陆战队员能轻易弄坏任何比钨球更复杂的东西。" }
 
 ent-RMCGunRackM54CMk1Filled = { "M54C Mk1 枪架" }
-    .desc = { "AEGIS-produced gun rack for storage of long guns. While initial model was supposed to be extremely modifiable, USCM commissioned racks with fixed slots which only fit M54C Mk1 rifles. Some say they were cheaper, and some say the main reason was marine's ability to easily break anything more complex than a tungsten ball." }
+    .desc = { "AEGIS生产的长枪枪架。虽然最初的型号本应高度可改装，但USCM订购的枪架采用固定槽位，只能放M54C Mk1步枪。有人说是因为更便宜，也有人说主要原因是陆战队员能轻易弄坏任何比钨球更复杂的东西。" }
 
 ent-RMCGunRackSSG45Filled = { "SSG45枪架" }
     .desc = { "AEGIS生产的用于存放长枪的枪架。虽然初始型号本应具有极强的可改装性，维兰德-汤谷公司却委托生产了带有固定槽位的枪架，这些槽位只能适配SSG45步枪。有人说它们更便宜，也有人说主要原因是操作员有能力轻易弄坏任何比钨球更复杂的东西。" }

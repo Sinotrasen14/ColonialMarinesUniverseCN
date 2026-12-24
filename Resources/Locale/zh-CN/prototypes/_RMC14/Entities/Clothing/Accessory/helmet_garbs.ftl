@@ -53,6 +53,7 @@ ent-RMCHelmetGarbUNMCFlair = { "UNMC 徽章" }
     .desc = { "这些徽章在征兵办公室就像糖果一样随意发放。自豪地戴上它吧，陆战队员。" }
 
 ent-RMCHelmetGarbNightVisionPVE = { "旧式M1多光谱护目镜" }
+    .desc = { "为海军陆战队研制的下一代平视显示器光学装置，原型以失败告终，后被现役一体式红外光学装置超越。这款翻盖面罩具备多光谱全套功能。非常酷，直到你意识到磕一下头就会失去夜视能力。" }
 
 ent-RMCHelmetGarbRosary = { "玫瑰经" }
     .desc = { "耶稣拯救生命！" }
@@ -96,3 +97,6 @@ ent-RMCHelmetGarbGasmaskJungle = 丛林 M5 集成防毒面具
 
 ent-RMCHelmetGarbGasmaskUrban = 城市 M5 集成防毒面具
     .desc = { ent-RMCHelmetGarbGasmask.desc }
+
+ent-RMCHelmetGarbIoFlair = { "Io徽饰" }
+    .desc = { "大角星人如今或许是我们的盟友，但Io永远是跨物种关系上的污点。永远不要忘记那些在USS Doramin号上献出生命的人……" }

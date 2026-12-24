@@ -36,3 +36,4 @@ rmc-hivemanagement-must-overwatch = 你必须监视你想让其退化的异形�
 rmc-hivemanagement-cant-be-devolved = { $name }无法退化！
 rmc-hivemanagement-cant-deevolve-larva = 你不能让异形退化为幼虫。
 rmc-hivemanagement-cant-deevolve-other-hive = 你不能让其他虫巢的成员退化！
+cmu-hivemanagement-cant-deevolve-incapacitated = { $name }伤势过重，无法退化！

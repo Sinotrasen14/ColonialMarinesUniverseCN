@@ -1,11 +1,20 @@
 ent-CMUStripperClipPKDEmpty =
-    .desc = { "Flip up the two side latches (three on PKL) and push after aligning with feed lips on blaster. Clip can be re-used." }
+    .desc = { "掀起两侧的卡扣（PKL为三个），对准爆能枪供弹口后推入。桥夹可重复使用。" }
     .suffix = { "空" }
 
 ent-CMUWeaponRevolverM2049Empty =
-    .desc = { "In service since 2049, the LAPD 2049 .44 special has been used to retire more replicants than there are colonists in the American Corridor. The top mounted attachment rail allows this revised version to mount a wide variety of optics for the aspiring detective. Although replicants aren't permitted past the outer core systems, this piece occasionally finds its way to the rim in the hand of defects, collectors, and thieves." }
+    .desc = { "LAPD 2049 .44特种型自2049年服役至今，用它“退役”的复制人比美国走廊的殖民者还多。这款改进型配有顶部附件导轨，可安装各种光学瞄具，适合有抱负的警探。虽然复制人不得越过外核心星系，但这把枪偶尔也会随逃兵、收藏家和窃贼流入边缘地区。" }
     .suffix = { "空" }
 
 ent-CMUWeaponRevolverPKLDoubleEmpty =
-    .desc = { "Sold to civilians and private corporations, the Pflager Katsumata Series-L Blaster is a premium double barrel sidearm that can fire two rounds at the same time. Usually found in the hands of combat synths and replicants, this hand cannon is worth more than the combined price of three Emanators. Originally commissioned by the Wallace Corporation, it has since been released onto public market as a luxury firearm." }
+    .desc = { "Pflager Katsumata L系列爆能枪面向平民和私人公司销售，是一款高级双管手枪，可同时射出两发子弹。这把手炮常见于战斗合成人和复制人手中，价值超过三台Emanator的总价。它最初由华莱士公司委托制造，后来作为奢侈枪械投放公开市场。" }
     .suffix = { "空" }
+
+ent-CMUWeaponRevolverM2049 = { "M2049爆能枪" }
+    .desc = { "LAPD 2049 .44特种型自2049年服役至今，用它“退役”的复制人比美国走廊的殖民者还多。这款改进型配有顶部附件导轨，可安装各种光学瞄具，适合有抱负的警探。虽然复制人不得越过外核心星系，但这把枪偶尔也会随逃兵、收藏家和窃贼流入边缘地区。" }
+
+ent-CMUWeaponRevolverPKLDouble = { "PKL“双管”爆能枪" }
+    .desc = { "Pflager Katsumata L系列爆能枪面向平民和私人公司销售，是一款高级双管手枪，可同时射出两发子弹。这把手炮常见于战斗合成人和复制人手中，价值超过三台Emanator的总价。它最初由华莱士公司委托制造，后来作为奢侈枪械投放公开市场。" }
+
+ent-CMUStripperClipPKD = { "Pflager Katsumata桥夹（.44）" }
+    .desc = { "掀起两侧的卡扣（PKL为三个），对准爆能枪供弹口后推入。桥夹可重复使用。" }

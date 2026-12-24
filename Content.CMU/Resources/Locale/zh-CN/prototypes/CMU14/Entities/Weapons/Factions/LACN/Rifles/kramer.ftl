@@ -22,3 +22,8 @@ ent-AU14WeaponRifleKramerMagazineStandard = { "克莱默弹匣（10x24毫米）"
 
 ent-CMUBulletRifle10x24mmHP = { "基础子弹 | BaseBullet" }
     .desc = { "如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!" }
+
+ent-CMUWeaponRifleKramerMagazineHP = { "Kramer空尖弹匣（10x24mm）" }
+
+ent-CMUCartridgeRifle10x24mmHP = { "空尖子弹（10x24mm）" }
+    .desc = { "10x24mm空尖弹。适用于10x24mm空尖弹匣。" }

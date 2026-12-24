@@ -71,3 +71,6 @@ cmu-round-stats-round-file = 回合文件
 cmu-round-stats-round-label = 回合
 cmu-round-stats-winner = 胜者
 cmu-round-stats-all-time = 全部时间
+cmu-round-stats-force-on-force = 阵营对抗
+cmu-round-stats-opfor = OPFOR
+cmu-round-stats-pair = { $platoon } 对 { $opponent }

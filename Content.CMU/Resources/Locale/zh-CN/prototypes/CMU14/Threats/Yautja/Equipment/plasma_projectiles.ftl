@@ -7,7 +7,7 @@ ent-CMUYautjaCasterEradicatorBolt = plasma eradicator
 ent-CMUYautjaCasterImmobilizerBolt = plasma immobilizer
     .desc = { "如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!" }
 
-ent-CMUYautjaCasterLanceBolt = plasma lance bolt
+ent-CMUYautjaCasterLanceBolt = 等离子长矛弹
     .desc = { "如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!" }
 
 ent-CMUYautjaCasterLethalBolt = plasma bolt
@@ -16,11 +16,11 @@ ent-CMUYautjaCasterLethalBolt = plasma bolt
 ent-CMUYautjaCasterStunBolt = stun bolt
     .desc = { "如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!" }
 
-ent-CMUYautjaPlasmaPistolBolt = plasma pistol bolt
+ent-CMUYautjaPlasmaPistolBolt = 等离子手枪弹
     .desc = { "如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!" }
 
-ent-CMUYautjaPlasmaPistolIncendiaryBolt = incendiary plasma pistol bolt
+ent-CMUYautjaPlasmaPistolIncendiaryBolt = 燃烧等离子手枪弹
     .desc = { "如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!" }
 
-ent-CMUYautjaPlasmaRifleBolt = plasma rifle bolt
+ent-CMUYautjaPlasmaRifleBolt = 等离子步枪弹
     .desc = { "如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!" }

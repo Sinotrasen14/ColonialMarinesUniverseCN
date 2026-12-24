@@ -26,3 +26,4 @@ rmc-job-name-tse-responder = TWE通讯官
 rmc-job-description-tse-responder = "你代表TWE地区指挥部，回复发送给TWE指挥部的传真。"
 rmc-job-name-cmb-responder = CMB通讯官
 rmc-job-description-cmb-responder = "你是CMB当地分部的调度员。请据此回复传真。"
+rmc-job-prefix-clf-responder = 情报员

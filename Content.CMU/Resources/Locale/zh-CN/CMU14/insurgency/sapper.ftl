@@ -80,3 +80,4 @@ insfor-sapper-snare-caught = 一个套索猛地收紧缠住你，缚住你的双
 insfor-sapper-snare-struggled-free = 你挣脱了套索。
 insfor-sapper-snare-cutting = 你开始割断束缚他们的套索。
 insfor-sapper-snare-cut-free = 套索被割断，你脱身落下。
+au14-job-prefix-clfsapper = 平民

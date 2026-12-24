@@ -9,3 +9,24 @@ ent-RuMCBEARRequisitionVendor =
 
 ent-RuMCBEARShipsideUniformVendor =
     .desc = { "一个精简的配发架，备有供舰上穿着的非执勤制服、鞋类和轻便个人装备。" }
+
+ent-RuMCBEARAirCrewWeaponsVendor = { "BEAR机组武器架" }
+    .desc = { "连接着小型仓储的自动装备架，存放机组武器。" }
+
+ent-RuMCBEARclothingapparelvendor = { "BEAR服装售货机" }
+
+ent-RuMCBEARequipmentvendor = { "BEAR装备售货机" }
+
+ent-RuMCBEARMedicalVendor = { "BEAR医疗售货机" }
+
+ent-RuMCBEARaircrewvendor = { "BEAR机组售货机" }
+
+ent-RuMCBEARcommandvendor = { "BEAR指挥售货机" }
+
+ent-RuMCBEARgunnerequipment = { "BEAR自动步枪手装备售货机" }
+
+ent-RuMCBEARSectionLeaderVendor = { "BEAR分队长售货机" }
+
+ent-RuMCBEARWeaponsVendor = { "BEAR武器架" }
+
+ent-RuMCBEARSpecialWeaponsVendor = { "BEAR武器专家装备架" }

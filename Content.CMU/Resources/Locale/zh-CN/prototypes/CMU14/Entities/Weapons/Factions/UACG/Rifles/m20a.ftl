@@ -10,3 +10,6 @@ ent-AU14CartridgeRifleM20A = { "弹药（10x24毫米）" }
 
 ent-AU14BulletRifleM20A = { "基础子弹 | BaseBullet" }
     .desc = { "如果你能看到这个，你大概已经死了！ | If you can see this you're probably dead!" }
+
+ent-CMUMagazineRifleM20AAP = { "M20a穿甲弹匣（10x24mm）" }
+    .desc = { "装有10x24mm无壳穿甲弹的40发M20a弹匣。" }

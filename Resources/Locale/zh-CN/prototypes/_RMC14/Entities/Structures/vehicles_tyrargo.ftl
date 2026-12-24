@@ -53,13 +53,13 @@ ent-RMCPropTyrargoVehicleAPCMedicalDestroyed = { "M577装甲运兵车 (停摆)" 
     .desc = { "一辆M577装甲运兵车。一种装有四个大轮子的装甲运输车。这一辆已经无法正常工作，如今被用作路障。" }
 
 ent-RMCPropTyrargoVehicleATVDestroyed = { "BISON自动运输车 (停摆)" }
-    .desc = { "The BISON ATV is an remote-controlled logistical supply vehicle, intended to assist USCM rear-line logistics forces in moving supplies. It requires someone to be standing near it for the auto-pilot functions to work. This model is non-functional." }
+    .desc = { "BISON全地形车是遥控后勤补给载具，旨在协助USCM后方后勤部队运送补给。自动驾驶功能需要有人站在附近才能运作。此型号无法使用。" }
 
 ent-RMCPropTyrargoVehicleATVOpen = { "BISON自动运输车 (停摆)" }
-    .desc = { "The BISON ATV is an remote-controlled logistical supply vehicle, intended to assist USCM rear-line logistics forces in moving supplies. It requires someone to be standing near it for the auto-pilot functions to work. This model is non-functional." }
+    .desc = { "BISON全地形车是遥控后勤补给载具，旨在协助USCM后方后勤部队运送补给。自动驾驶功能需要有人站在附近才能运作。此型号无法使用。" }
 
 ent-RMCPropTyrargoVehicleATVOpenDestroyed = { "BISON自动运输车 (停摆)" }
-    .desc = { "The BISON ATV is an remote-controlled logistical supply vehicle, intended to assist USCM rear-line logistics forces in moving supplies. It requires someone to be standing near it for the auto-pilot functions to work. This model is non-functional." }
+    .desc = { "BISON全地形车是遥控后勤补给载具，旨在协助USCM后方后勤部队运送补给。自动驾驶功能需要有人站在附近才能运作。此型号无法使用。" }
 
 ent-RMCPropTyrargoVehicleHalfTrackAlt = { "M255装甲半履带车 (停摆)" }
     .desc = { "一辆联合国半履带车，在海军陆战队中随处可见。它有多种不同配置，从运送部队到架设移动迫击炮都行。用途广泛且廉价。这一辆似乎因在近期疫情爆发期间过度使用而无法使用。" }

@@ -1,3 +1,3 @@
 ent-ClothingBackpackSatchelSmuggler =
-    .desc = { "A handy, suspicious looking satchel. Just flat enough to fit underneath floor tiles." }
+    .desc = { "方便而可疑的挎包。扁平得刚好能塞进地板下。" }
     .suffix = { "空" }

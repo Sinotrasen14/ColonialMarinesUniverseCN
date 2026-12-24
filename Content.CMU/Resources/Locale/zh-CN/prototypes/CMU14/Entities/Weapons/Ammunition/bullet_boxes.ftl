@@ -130,3 +130,18 @@ ent-CMUBoxBulletsSMGP90Empty = { "冲锋枪弹药箱（5.7×28mm）" }
 ent-CMUBoxBulletsSMGType19Empty = { "冲锋枪弹药箱（7.62×25毫米）" }
     .desc = { "一把7.62×25毫米弹药盒。用于补充19式弹匣。附有皮革背带，可背在背上。" }
     .suffix = { "空" }
+
+ent-CMU14BoxBulletsRifle10x24mmRubber = { "步枪弹药箱（10x24mm橡胶）" }
+    .desc = { "一箱低致命性10x24mm橡胶弹。" }
+
+ent-CMU14BoxBulletsSMG10x20mmRubber = { "冲锋枪弹药箱（10x20mm橡胶）" }
+    .desc = { "一箱低致命性10x20mm橡胶弹。" }
+
+ent-CMU14BoxBulletsPistol9MMRubber = { "手枪弹药箱（9mm橡胶）" }
+    .desc = { "一箱低致命性9mm橡胶弹。" }
+
+ent-CMU14BoxBulletsPistol45Rubber = { "手枪弹药箱（.45 ACP橡胶）" }
+    .desc = { "一箱低致命性.45 ACP橡胶弹。" }
+
+ent-CMU14BoxBulletsRifleAG80Rubber = { "步枪弹药箱（9.7x16mm橡胶）" }
+    .desc = { "一箱低致命性9.7x16mm橡胶弹，供AG80弹匣使用。" }

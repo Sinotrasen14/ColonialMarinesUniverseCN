@@ -11,3 +11,4 @@ cmu-manpad-low-altitude-examine-locking = [color=orange]正在获取目标：{ $
 cmu-manpad-low-altitude-examine-locked = [color=red]目标已锁定：{ $target }。准备开火。[/color]
 cmu-manpad-low-altitude-target-gunship = 炮艇
 cmu-manpad-low-altitude-target-none = 无
+cmu-manpad-low-altitude-target-blackfoot = Blackfoot
