@@ -13,5 +13,4 @@ cmu-crash-admin-reduce-arrival = 到达时间 -1 分钟
 cmu-crash-landed = 已抵达
 cmu-crash-evacuate = 撤离
 cmu-crash-evacuating = 正在撤离
-cmu-crash-respawn-wait = 你可以在 {$seconds} 秒后重新部署，阵亡后的等待时间为15分钟。
 cmu-crash-join-closed = Omaha 正在撤离，已停止接收增援。

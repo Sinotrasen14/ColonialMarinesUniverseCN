@@ -54,6 +54,14 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<bool> HideRoundEndUsername =
         CVarDef.Create("cmu.hide_round_end_username", false, CVar.ARCHIVE | CVar.REPLICATED | CVar.CLIENT);
 
+    /// <summary>Whether players who died may go back to the lobby and join the round again.</summary>
+    public static readonly CVarDef<bool> RespawnEnabled =
+        CVarDef.Create("cmu.respawn_enabled", true, CVar.SERVERONLY);
+
+    /// <summary>Minutes from death until a player may join again. Read on every attempt, so it applies to the already dead.</summary>
+    public static readonly CVarDef<int> RespawnMinutes =
+        CVarDef.Create("cmu.respawn_minutes", 10, CVar.SERVERONLY);
+
     // Hours in a role needed for each playtime medal on non-xeno jobs. Platinum is the highest medal.
     // Xeno rank icons in the playtime stats window keep using the rmc.playtime_*_medal_time_hours cvars.
     public static readonly CVarDef<int> PlaytimeMedalBronzeHours =

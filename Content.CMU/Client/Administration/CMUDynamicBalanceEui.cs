@@ -55,6 +55,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     private readonly LineEdit _received = new() { MinWidth = 95 };
     private readonly LineEdit _speed = new() { MinWidth = 95 };
     private readonly LineEdit _dealt = new() { MinWidth = 95 };
+    private readonly CheckBox _respawnEnabled = new() { Text = Loc.GetString("cmu-dynamic-balance-respawn-enabled") };
+    private readonly LineEdit _respawnMinutes = new() { MinWidth = 95 };
     private readonly Label _feedback = new();
     private readonly BoxContainer _hiveList = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4 };
     private readonly Button _apply;
@@ -65,7 +67,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     public CMUDynamicBalanceWindow()
     {
         Title = Loc.GetString("cmu-dynamic-balance-title");
-        MinSize = new Vector2(440, 310);
+        MinSize = new Vector2(440, 370);
 
         var root = new BoxContainer
         {
@@ -78,6 +80,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-damage-received", _received));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-speed", _speed));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-damage-dealt", _dealt));
+        root.AddChild(CreateFactorRow("cmu-dynamic-balance-respawn-minutes", _respawnMinutes));
+        root.AddChild(_respawnEnabled);
 
         _apply = new Button { Text = Loc.GetString("cmu-dynamic-balance-apply"), Disabled = true, HorizontalExpand = true };
         _apply.OnPressed += _ => Apply();
@@ -148,19 +152,22 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         _received.Text = values.DamageReceived.ToString(CultureInfo.InvariantCulture);
         _speed.Text = values.Speed.ToString(CultureInfo.InvariantCulture);
         _dealt.Text = values.DamageDealt.ToString(CultureInfo.InvariantCulture);
+        _respawnEnabled.Pressed = values.RespawnEnabled;
+        _respawnMinutes.Text = values.RespawnMinutes.ToString(CultureInfo.InvariantCulture);
     }
 
     private void Apply()
     {
         if (!float.TryParse(_received.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var received) ||
             !float.TryParse(_speed.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var speed) ||
-            !float.TryParse(_dealt.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var dealt))
+            !float.TryParse(_dealt.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var dealt) ||
+            !int.TryParse(_respawnMinutes.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var respawnMinutes))
         {
             _feedback.Text = Loc.GetString("cmu-dynamic-balance-invalid");
             return;
         }
 
-        var values = new CMUDynamicBalanceValues(received, speed, dealt);
+        var values = new CMUDynamicBalanceValues(received, speed, dealt, _respawnEnabled.Pressed, respawnMinutes);
         if (!values.IsValid)
         {
             _feedback.Text = Loc.GetString("cmu-dynamic-balance-invalid");

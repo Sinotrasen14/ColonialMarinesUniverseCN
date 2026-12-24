@@ -4,11 +4,19 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.CMU14.Administration;
 
 [Serializable, NetSerializable]
-public readonly record struct CMUDynamicBalanceValues(float DamageReceived, float Speed, float DamageDealt)
+public readonly record struct CMUDynamicBalanceValues(
+    float DamageReceived,
+    float Speed,
+    float DamageDealt,
+    bool RespawnEnabled,
+    int RespawnMinutes)
 {
-    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f);
+    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10);
 
-    public bool IsValid => IsMultiplier(DamageReceived) && IsMultiplier(Speed) && IsMultiplier(DamageDealt);
+    public const int MaxRespawnMinutes = 120;
+
+    public bool IsValid => IsMultiplier(DamageReceived) && IsMultiplier(Speed) && IsMultiplier(DamageDealt) &&
+        RespawnMinutes is >= 0 and <= MaxRespawnMinutes;
 
     private static bool IsMultiplier(float value) => float.IsFinite(value) && value is >= 0f and <= 10f;
 }

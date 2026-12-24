@@ -7,6 +7,7 @@ using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CMU14.Administration;
+using Content.Shared.CMU14.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Eui;
 using Robust.Shared.Configuration;
@@ -46,7 +47,9 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
     private CMUDynamicBalanceValues GetValues() => new(
         _config.GetCVar(RMCCVars.CMXenoDamageReceivedMultiplier),
         _config.GetCVar(RMCCVars.CMXenoSpeedMultiplier),
-        _config.GetCVar(RMCCVars.CMXenoDamageDealtMultiplier));
+        _config.GetCVar(RMCCVars.CMXenoDamageDealtMultiplier),
+        _config.GetCVar(AU14CCVars.RespawnEnabled),
+        _config.GetCVar(AU14CCVars.RespawnMinutes));
 
     public override EuiStateBase GetNewState()
     {
@@ -79,8 +82,10 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
                 _config.SetCVar(RMCCVars.CMXenoDamageReceivedMultiplier, values.DamageReceived);
                 _config.SetCVar(RMCCVars.CMXenoSpeedMultiplier, values.Speed);
                 _config.SetCVar(RMCCVars.CMXenoDamageDealtMultiplier, values.DamageDealt);
+                _config.SetCVar(AU14CCVars.RespawnEnabled, values.RespawnEnabled);
+                _config.SetCVar(AU14CCVars.RespawnMinutes, values.RespawnMinutes);
                 _adminLog.Add(LogType.Action, LogImpact.High,
-                    $"{Player.Name} changed global xeno balance from {old} to {values}");
+                    $"{Player.Name} changed dynamic balance from {old} to {values}");
                 break;
 
             case CMUDynamicBalanceLarvaMsg larva when larva.Delta is 1 or -1:

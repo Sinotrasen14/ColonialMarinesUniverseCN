@@ -63,6 +63,14 @@ namespace Content.Server.GameTicking.Commands
                 return;
             }
 
+            // CMU14: a player may already sit in the lobby when an admin closes or lengthens respawning.
+            if (_entManager.System<Content.Server.CMU14.ForceOnForce.ForceOnForceRespawnSystem>()
+                    .BlockedReason(player.UserId) is { } blocked)
+            {
+                IoCManager.Resolve<Content.Server.Chat.Managers.IChatManager>().DispatchServerMessage(player, blocked);
+                return;
+            }
+
             var id = args[0];
             if (!int.TryParse(args[1], out var sid))
             {

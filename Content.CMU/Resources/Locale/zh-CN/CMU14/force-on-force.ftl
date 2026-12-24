@@ -1,7 +1,8 @@
 cmu-fof-respawn-alive = 你必须先阵亡，才能返回大厅重生。
 cmu-fof-respawn-side-locked = 本轮剩余时间内，你只能在你原本所属的一方重生。
 cmu-fof-locked-side-full = 你原本所属的一方当前玩家较多。请等待队伍平衡后再重生。
-cmu-fof-respawn-wait = 你可以在 {$seconds} 秒后重生。等待时间从阵亡起为五分钟。
+cmu-respawn-wait = 你可以在 {$seconds} 秒后重生。等待时间从阵亡起为 {$minutes} 分钟。
+cmu-respawn-disabled = 重生目前已关闭。
 cmu-fof-dropship-wrong-faction = 此运输机未获准在另一阵营的目的地降落。
 cmu-dropship-navigation-access-denied = 你无权使用此运输机的导航控制。
 cmu-fof-hijack-no-destination = 敌舰上没有可用的突击航向。

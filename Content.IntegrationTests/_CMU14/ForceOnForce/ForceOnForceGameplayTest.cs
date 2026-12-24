@@ -20,6 +20,7 @@ using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Roles;
 using Content.Shared._RMC14.Rules;
 using Content.Shared.CCVar;
+using Content.Shared.CMU14.CCVar;
 using Content.Shared.CMU14.Fighter;
 using Content.Shared.Damage.Components;
 using Content.Shared.FixedPoint;
@@ -528,10 +529,10 @@ public sealed class ForceOnForceGameplayTest : GameTest
         await Server.WaitAssertion(() =>
         {
             var respawn = Server.System<ForceOnForceRespawnSystem>();
-            var expected = alreadyDead ? respawn.Remaining(player) : ForceOnForceRespawnSystem.RespawnDelay;
+            var expected = alreadyDead ? respawn.Remaining(player) : respawn.RespawnDelay;
             Assert.That(expected, Is.GreaterThan(TimeSpan.Zero));
             if (alreadyDead)
-                Assert.That(expected, Is.LessThan(ForceOnForceRespawnSystem.RespawnDelay));
+                Assert.That(expected, Is.LessThan(respawn.RespawnDelay));
             Server.System<Content.Shared.Gibbing.GibbingSystem>().Gib(body);
             Assert.That(respawn.HasDied(player), Is.True, "Dropship gibbing must count as death even without a dead mob-state transition.");
             Assert.That(respawn.Remaining(player), Is.EqualTo(expected));
@@ -559,18 +560,41 @@ public sealed class ForceOnForceGameplayTest : GameTest
             minds.TransferTo(mind, body);
             var states = Server.System<MobStateSystem>();
             states.ChangeMobState(body, MobState.Dead);
-            Assert.That(respawn.Remaining(player), Is.EqualTo(TimeSpan.FromMinutes(5)));
+            Assert.That(respawn.Remaining(player), Is.EqualTo(TimeSpan.FromMinutes(10)));
             states.ChangeMobState(body, MobState.Alive);
             Assert.That(respawn.HasDied(player), Is.False);
             states.ChangeMobState(body, MobState.Dead);
-            Assert.That(respawn.Remaining(player), Is.EqualTo(TimeSpan.FromMinutes(5)));
+            Assert.That(respawn.Remaining(player), Is.EqualTo(TimeSpan.FromMinutes(10)));
             minds.TransferTo(mind, SEntMan.Spawn());
-            Assert.That(respawn.Remaining(player), Is.EqualTo(TimeSpan.FromMinutes(5)), "leaving the body cannot clear the account's wait");
+            Assert.That(respawn.Remaining(player), Is.EqualTo(TimeSpan.FromMinutes(10)), "leaving the body cannot clear the account's wait");
         });
-        await Pair.RunSeconds(299);
+        await Pair.RunSeconds(59);
         await Server.WaitAssertion(() => Assert.That(respawn.Remaining(player), Is.GreaterThan(TimeSpan.Zero)));
         await Pair.RunSeconds(2);
-        await Server.WaitAssertion(() => Assert.That(respawn.Remaining(player), Is.EqualTo(TimeSpan.Zero)));
+        // An admin's change applies to the already dead, counted from their death.
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(respawn.Remaining(player), Is.GreaterThan(TimeSpan.FromMinutes(8)));
+            var config = Server.ResolveDependency<IConfigurationManager>();
+            try
+            {
+                config.SetCVar(AU14CCVars.RespawnMinutes, 1);
+                Assert.That(respawn.Remaining(player), Is.EqualTo(TimeSpan.Zero));
+                Assert.That(respawn.BlockedReason(player), Is.Null);
+                config.SetCVar(AU14CCVars.RespawnEnabled, false);
+                Assert.That(respawn.BlockedReason(player), Is.Not.Null, "a closed respawn holds back even those whose wait is over");
+                config.SetCVar(AU14CCVars.RespawnEnabled, true);
+                config.SetCVar(AU14CCVars.RespawnMinutes, 20);
+                Assert.That(respawn.Remaining(player), Is.GreaterThan(TimeSpan.FromMinutes(18)));
+                respawn.ClearDeath(player);
+                Assert.That(respawn.BlockedReason(player), Is.Null, "an admin's respawn skips the wait");
+            }
+            finally
+            {
+                config.SetCVar(AU14CCVars.RespawnEnabled, AU14CCVars.RespawnEnabled.DefaultValue);
+                config.SetCVar(AU14CCVars.RespawnMinutes, AU14CCVars.RespawnMinutes.DefaultValue);
+            }
+        });
     }
 
 }

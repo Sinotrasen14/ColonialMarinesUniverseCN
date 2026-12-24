@@ -13,5 +13,4 @@ cmu-crash-admin-reduce-arrival = Arrival time -1 minute
 cmu-crash-landed = Arrived
 cmu-crash-evacuate = Evacuate
 cmu-crash-evacuating = Evacuating
-cmu-crash-respawn-wait = You can redeploy in {$seconds} seconds. The wait after death is fifteen minutes.
 cmu-crash-join-closed = Omaha is evacuating. The mission is closed to reinforcements.

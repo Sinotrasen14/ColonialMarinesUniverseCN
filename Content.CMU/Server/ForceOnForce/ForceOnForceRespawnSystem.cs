@@ -1,6 +1,7 @@
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Shared._RMC14.Marines;
+using Content.Shared.CMU14.CCVar;
 using Content.Shared.CMU14.Round.Roles;
 using Content.Shared.GameTicking;
 using Content.Shared.Gibbing;
@@ -9,6 +10,7 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Roles;
+using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -20,12 +22,12 @@ public sealed partial class ForceOnForceRespawnSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     private readonly Dictionary<NetUserId, TimeSpan> _deaths = new();
     private readonly HashSet<NetUserId> _spawned = new();
     private readonly Dictionary<NetUserId, RoundJobSide> _sides = new();
-    public static readonly TimeSpan RespawnDelay = TimeSpan.FromMinutes(5);
-    public static readonly TimeSpan CrashRespawnDelay = TimeSpan.FromMinutes(15);
+    public TimeSpan RespawnDelay => TimeSpan.FromMinutes(_config.GetCVar(AU14CCVars.RespawnMinutes));
 
     public override void Initialize()
     {
@@ -104,11 +106,33 @@ public sealed partial class ForceOnForceRespawnSystem : EntitySystem
 
     public TimeSpan Remaining(NetUserId player)
     {
-        var delay = (_ticker.CurrentPreset?.ID ?? _ticker.Preset?.ID) == Content.Shared.CMU14.NuclearWar.NuclearRules.CrashPreset
-            ? CrashRespawnDelay : RespawnDelay;
         return _deaths.TryGetValue(player, out var death)
-            ? TimeSpan.FromSeconds(Math.Max(0, (death + delay - _timing.CurTime).TotalSeconds))
+            ? TimeSpan.FromSeconds(Math.Max(0, (death + RespawnDelay - _timing.CurTime).TotalSeconds))
             : TimeSpan.Zero;
+    }
+
+    /// <summary>Why a player who died may not join again yet, or null when nothing holds them back.</summary>
+    public string? BlockedReason(NetUserId player)
+    {
+        if (!HasDied(player))
+            return null;
+
+        if (!_config.GetCVar(AU14CCVars.RespawnEnabled))
+            return Loc.GetString("cmu-respawn-disabled");
+
+        var remaining = Remaining(player);
+        return remaining > TimeSpan.Zero
+            ? Loc.GetString("cmu-respawn-wait",
+                ("seconds", (int) Math.Ceiling(remaining.TotalSeconds)),
+                ("minutes", _config.GetCVar(AU14CCVars.RespawnMinutes)))
+            : null;
+    }
+
+    /// <summary>Lets a player an admin respawned join at once. Their Force on Force side stays locked.</summary>
+    public void ClearDeath(NetUserId player)
+    {
+        _deaths.Remove(player);
+        _spawned.Remove(player);
     }
 
     public bool HasDied(NetUserId player) => _deaths.ContainsKey(player);

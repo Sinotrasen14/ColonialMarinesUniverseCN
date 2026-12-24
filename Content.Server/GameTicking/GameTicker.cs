@@ -145,8 +145,6 @@ namespace Content.Server.GameTicking
 
         private void OnTickerJoinLobbyEvent(Content.Shared.GameTicking.TickerJoinLobbyEvent ev, EntitySessionEventArgs args)
         {
-            var presetId = CurrentPreset?.ID?.ToLowerInvariant();
-
             if (_auobjectivesystem.IsWinActive)
             {
 
@@ -161,12 +159,9 @@ namespace Content.Server.GameTicking
                 return;
             }
 
-            var remaining = respawn.Remaining(args.SenderSession.UserId);
-            if (remaining > TimeSpan.Zero)
+            if (respawn.BlockedReason(args.SenderSession.UserId) is { } blocked)
             {
-                _chatManager.DispatchServerMessage(args.SenderSession,
-                    Loc.GetString(presetId == "crash" ? "cmu-crash-respawn-wait" : "cmu-fof-respawn-wait",
-                        ("seconds", (int) Math.Ceiling(remaining.TotalSeconds))));
+                _chatManager.DispatchServerMessage(args.SenderSession, blocked);
                 return;
             }
 
