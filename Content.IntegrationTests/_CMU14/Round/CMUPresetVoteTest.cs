@@ -36,6 +36,7 @@ public sealed class CMUPresetVoteTest : GameTest
     {
         InLobby = true,
         Fresh = true,
+        // Changes the game preset, round and vote state, which a recycled pair could keep.
         Destructive = true,
     };
 
