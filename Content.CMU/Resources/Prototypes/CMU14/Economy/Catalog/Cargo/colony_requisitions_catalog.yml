@@ -11,7 +11,7 @@
     speechVerb: Robotic
   - type: RequisitionsComputer
     categories:
-    - name: 殖民地管理
+    - name: Colony Administration
       entries:
       - cost: 100
         crate: CMUReplacementColonyIDs
@@ -21,7 +21,7 @@
         crate: CMStampApproved
       - cost: 5
         crate: CMStampDenied
-    - name: 工程
+    - name: Engineering
       entries:
       - cost: 250
         crate: CMWelder
@@ -78,7 +78,7 @@
       - cost: 350
         crate: CMUCrateBiosuitGeneral # Yellow engineering colors
     # CMU14 (ARCH-04): every machine board, and every crate that only holds one, is sold here.
-    - name: 机器面板
+    - name: Machine Boards
       entries:
       - cost: 60
         crate: CMUChemSynthesizerMachineCircuitboard
@@ -92,7 +92,7 @@
         crate: RMCCratePacmanParts
       - cost: 375
         crate: RMCCrateSuperPacmanParts
-    - name: 材料
+    - name: Materials
       entries:
       - cost: 350
         crate: RMCCrateResearchPhoron
@@ -112,7 +112,7 @@
         crate: RMCCrateFoldingBarricades
       - cost: 350
         crate: RMCCrateSuppliesBoxes
-    - name: 食品与饮料
+    - name: Food and Drinks
       entries:
       - cost: 600
         crate: CMUCrateLivestockCow
@@ -126,7 +126,7 @@
         crate: AU14CrateBoxPizza
       - cost: 350
         crate: AU14Cratealcoholicdrinks
-    - name: 装备
+    - name: Gear
       entries:
       - cost: 150
         crate: FishingRod
@@ -178,7 +178,7 @@
         crate: CMUCrateElectronicHearingProtection
       - cost: 350
         crate: CMUCrateBiosuitSecurity
-    - name: 医疗
+    - name: Medical
       entries:
       - cost: 350
         crate: RMCCrateMedicalSurgery
@@ -208,7 +208,7 @@
         crate: CMUCrateHyposprayStation
         maxStock: 2
         stockReplenishDelay: 7200
-    - name: 补给
+    - name: Supplies
       entries:
       - cost: 350
         crate: RMCCrateSupplyInternals
@@ -222,7 +222,7 @@
         crate: AU14CrateCivilianClothingRandom
       - cost: 2000
         crate: RMCCrateSuppliesCrayons
-    - name: 武器
+    - name: Weapons
       entries:
       - cost: 1200
         maxStock: 4
@@ -278,7 +278,7 @@
         crate: CMUCrateFlamerColony
         maxStock: 1
         stockReplenishDelay: 1800
-    - name: 弹药
+    - name: Ammunition
       entries:
       - cost: 500
         crate: RMCBoxBulletsRifle
@@ -328,7 +328,7 @@
         crate: AU14CrateBoxABR40Magazines
       - cost: 180
         crate: CMUCrateBoxNailgunMagazines
-    - name: 家具
+    - name: Furniture
       entries:
       - cost: 320
         crate: AU14CrateBoxReinforcedTableParts
@@ -338,7 +338,7 @@
         crate: AU14CrateBoxGrayTableParts
       - cost: 390
         crate: AU14CrateBoxtanTableParts
-    - name: "机器与自动售货机（需要扳手）"
+    - name: Machines and Vendors (Wrench Required)
       entries:
       - cost: 350
         crate: RMCTelevision
@@ -351,7 +351,7 @@
   components:
   - type: RequisitionsComputer
     categories:
-    - name: 载具弹药
+    - name: Vehicle Ammo
       entries:
       - cost: 1900
         crate: CMUCrateVehicleAmmoLTBCannonMixed
@@ -426,7 +426,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: 载具武器 M
+    - name: Vehicle Armaments M
       entries:
       - cost: 3800
         crate: CMUCrateVehiclePartLTB86
@@ -453,7 +453,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: 载具武器 A
+    - name: Vehicle Armaments A
       entries:
       - cost: 3800
         crate: CMUCrateVehiclePartAuxFlamer
@@ -484,7 +484,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: 载具主要模块
+    - name: Vehicle Main Modules
       entries:
       - cost: 3800
         crate: CMUCrateVehiclePartTreads
@@ -519,7 +519,7 @@
         maxStock: 2
         stockReplenishDelay: 300
 
-    - name: 载具辅助模块
+    - name: Vehicle Aux Modules
       entries:
       - cost: 5000
         crate: CMUCrateVehiclePartSupportSensor

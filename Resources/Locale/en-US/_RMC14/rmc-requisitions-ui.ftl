@@ -35,3 +35,5 @@ rmc-requisitions-category-weysec-ammo = WEYSEC Ammo
 rmc-requisitions-category-weysec-gear = WEYSEC Gear
 rmc-requisitions-category-weysec-weapons = WEYSEC Weapons
 rmc-requisitions-category-weyland-yutani-research = Weyland-Yutani Research
+rmc-requisitions-category-machine-boards = Machine Boards
+rmc-requisitions-category-vehicle-fuel = Vehicle Fuel
