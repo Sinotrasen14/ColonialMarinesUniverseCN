@@ -18,4 +18,5 @@ ent-RMCWelderPVE = { "改装喷灯" }
 ent-CMWelder = { "喷灯" }
 
 ent-RMCWelderEmpty = { "喷灯" }
+    .desc = { ent-RMCWelderBase.desc }
     .suffix = { "空" }

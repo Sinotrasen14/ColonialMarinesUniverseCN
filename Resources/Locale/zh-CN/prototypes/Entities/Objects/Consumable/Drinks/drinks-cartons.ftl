@@ -55,6 +55,7 @@ ent-DrinkCartonOrange = { "橙汁 | orange juice" }
     .suffix = { "空" }
 
 ent-DrinkCreamCarton = { "牛奶奶油 | milk cream" }
+    .desc = { ent-DrinkCartonCream.desc }
     .suffix = { "满" }
 
 ent-DrinkJuiceLimeCarton = { "青柠汁 | lime juice" }
@@ -62,6 +63,7 @@ ent-DrinkJuiceLimeCarton = { "青柠汁 | lime juice" }
     .suffix = { "满" }
 
 ent-DrinkJuiceOrangeCarton = { "橙汁 | orange juice" }
+    .desc = { ent-DrinkCartonOrange.desc }
     .suffix = { "满" }
 
 ent-DrinkJuiceTomatoCarton = { "番茄汁 | tomato juice" }

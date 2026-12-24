@@ -37,6 +37,7 @@ ent-RMCLightFixtureBlueDoubleAlwaysPoweredOffset = { "灯具" }
 ent-RMCLightFixtureBlueDoubleEmpty = { "灯具" }
 
 ent-RMCLightFixtureBlueDoubleEmptyOffset = { "灯具" }
+    .desc = { ent-RMCLightFixtureDoubleEmpty.desc }
     .suffix = { "空" }
 
 ent-RMCLightFixtureBlueDoubleOffset = { "灯具" }
@@ -54,6 +55,7 @@ ent-RMCLightFixtureBlueOffset = { "灯具" }
 ent-RMCLightFixtureDoubleAlwaysPoweredOffset = { "灯具" }
 
 ent-RMCLightFixtureDoubleEmptyOffset = { "灯具" }
+    .desc = { ent-RMCLightFixtureDoubleEmpty.desc }
     .suffix = { "空" }
 
 ent-RMCLightFixtureDoubleOffset = { "灯具" }

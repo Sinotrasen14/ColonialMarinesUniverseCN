@@ -9,6 +9,7 @@ ent-RMCBeltHolsterPistol = { "M276型通用手枪枪套装置" }
 ent-RMCBeltHolsterPistolFilledL54 = { "M276型通用手枪枪套装置" }
 
 ent-RMCBeltRCM = { "L70型弹药装载装备" }
+    .desc = { "Good for carrying around extra ammo in the heat of the jungle. Made of special rot-resistant fabric." }
     .suffix = { "RMC, Ammo" }
 
 ent-RMCBeltSPPBrown = { "6B80式弹药携行具" }

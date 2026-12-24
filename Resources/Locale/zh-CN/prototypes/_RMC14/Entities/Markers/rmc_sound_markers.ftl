@@ -51,6 +51,7 @@ ent-RMCMarkerSoundRain2 = { "环境音标记 | ambient sound marker" }
 ent-RMCMarkerSoundRainHeavy = { "环境音标记 | ambient sound marker" }
 
 ent-RMCMarkerSoundRoar = { "非循环声音标记 | non-loop sound marker" }
+    .desc = { "" }
     .suffix = { "Xenomorph Roar" }
 
 ent-RMCMarkerSoundScaryWhispers = { "环境音标记 | ambient sound marker" }

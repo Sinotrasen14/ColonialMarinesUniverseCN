@@ -63,6 +63,7 @@ ent-RMCToolWebbingFilled = { "工具带" }
 ent-RMCToolWebbingSmallFilled = { "小工具袋" }
 
 ent-RMCToolWebbingSmallFilledRCMPVEAssaultEngi = { "小工具袋" }
+    .desc = { "A brown synthcotton webbing that is similar in function to civilian tool aprons, but is more durable for field usage. This is the small low-budget version." }
     .suffix = { "Filled, RMC, PVE" }
 
 ent-RMCWebbingBuckshot = { "黑色胸挂背心" }

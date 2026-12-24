@@ -1,10 +1,13 @@
 ent-RMCSilverOre = { "自然银矿石" }
+    .desc = { "" }
     .suffix = { "满" }
 
 ent-RMCGoldOre = { "自然金矿石" }
+    .desc = { "" }
     .suffix = { "满" }
 
 ent-RMCCoal = { "碳质岩Coal" }
+    .desc = { "" }
     .suffix = { "满" }
 
 ent-RMCUraniumOre = { "沥青铀矿" }
@@ -12,15 +15,19 @@ ent-RMCUraniumOre = { "沥青铀矿" }
     .suffix = { "满" }
 
 ent-RMCDiamondOre = { "钻石" }
+    .desc = { "" }
     .suffix = { "满" }
 
 ent-RMCPlatinumOre = { "粗铂" }
+    .desc = { "" }
     .suffix = { "满" }
 
 ent-RMCIronOre = { "赤铁矿" }
+    .desc = { "" }
     .suffix = { "满" }
 
 ent-RMCPlasmaOre = { "等离子矿" }
+    .desc = { "" }
     .suffix = { "满" }
 
 ent-RMCCoal1 = { "碳质岩Coal" }

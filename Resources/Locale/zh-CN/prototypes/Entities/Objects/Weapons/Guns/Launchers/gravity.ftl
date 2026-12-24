@@ -11,7 +11,9 @@ ent-WeaponForceGunAdmin = { "重力枪 | force gun" }
     .desc = { "操纵物体周围的重力，将其高速抛射出去。 | Manipulates gravity around objects to fling them at high velocities." }
 
 ent-WeaponForceGunEmpty = { "重力枪 | force gun" }
+    .desc = { ent-WeaponForceGun.desc }
     .suffix = { "空" }
 
 ent-WeaponTetherGunEmpty = { "牵引枪 | tether gun" }
+    .desc = { ent-WeaponTetherGun.desc }
     .suffix = { "空" }

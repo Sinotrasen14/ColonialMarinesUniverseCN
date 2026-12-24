@@ -7,7 +7,9 @@ ent-CarpetBase = { "地毯 | carpet" }
     .desc = { "华丽的地面。 | Fancy walking surface." }
 
 ent-CarpetBlack =
+    .desc = { ent-CarpetBase.desc }
     .suffix = { "黑色" }
 
 ent-CarpetWhite =
+    .desc = { ent-CarpetBase.desc }
     .suffix = { "白色" }

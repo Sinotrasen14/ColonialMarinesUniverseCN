@@ -15,9 +15,11 @@ ent-RMCWindowFrameSPPReinforcedWhite = { "窗框" }
     .suffix = { "白色" }
 
 ent-RMCWindowSPPHullWhite =
+    .desc = { ent-RMCWindowSPPHull.desc }
     .suffix = { "白色" }
 
 ent-RMCWindowSPPReinforcedGrey = { "军用级窗户" }
 
 ent-RMCWindowSPPReinforcedWhite = { "军用级窗户" }
+    .desc = { ent-RMCWindowSPPReinforced.desc }
     .suffix = { "白色" }

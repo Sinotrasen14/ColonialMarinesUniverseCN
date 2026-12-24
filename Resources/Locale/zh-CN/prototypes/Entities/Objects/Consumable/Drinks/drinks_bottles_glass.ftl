@@ -3,6 +3,7 @@ ent-DrinkBottlePatron = { "包装艺术家培恩瓶 | Wrapp Artiste Patrón bott
     .suffix = { "空" }
 
 ent-DrinkBottleNTCahors = { "nt cahors 酒瓶 | nt cahors bottle" }
+    .desc = { "" }
     .suffix = { "空" }
 
 ent-DrinkBottleVermouth = { "金眼苦艾酒瓶 | Goldeneye vermouth bottle" }
@@ -54,6 +55,7 @@ ent-DrinkBottleGin = { "格里菲特杜松子酒 | Griffeater gin" }
     .suffix = { "空" }
 
 ent-DrinkNTCahorsBottleFull = { "nt cahors 酒瓶 | nt cahors bottle" }
+    .desc = { "" }
     .suffix = { "满" }
 
 ent-DrinkBottleBeer = { "啤酒瓶 | beer bottle" }
@@ -101,6 +103,7 @@ ent-DrinkBottleCognac = { "干邑瓶 | cognac bottle" }
     .suffix = { "空" }
 
 ent-DrinkAbsintheBottleFull = { "越狱者 Verte | Jailbreaker Verte" }
+    .desc = { ent-DrinkBottleAbsinthe.desc }
     .suffix = { "满" }
 
 ent-DrinkAleBottleFull = { "岩浆麦酒瓶 | Magm-Ale bottle" }
@@ -112,6 +115,7 @@ ent-DrinkBeerBottleFull = { "啤酒瓶 | beer bottle" }
     .suffix = { "满" }
 
 ent-DrinkBlueCuracaoBottleFull = { "蓝库拉索小姐 | Miss Blue Curaçao" }
+    .desc = { ent-DrinkBottleAlcoClear.desc }
     .suffix = { "满" }
 
 ent-DrinkCoffeeLiqueurBottleFull = { "咖啡利口酒瓶 | coffee liqueur bottle" }
@@ -119,6 +123,7 @@ ent-DrinkCoffeeLiqueurBottleFull = { "咖啡利口酒瓶 | coffee liqueur bottle
     .suffix = { "满" }
 
 ent-DrinkCognacBottleFull = { "干邑瓶 | cognac bottle" }
+    .desc = { ent-DrinkBottleCognac.desc }
     .suffix = { "满" }
 
 ent-DrinkGildlagerBottleFull = { "吉尔德拉格瓶 | Gildlager bottle" }
@@ -130,6 +135,7 @@ ent-DrinkGinBottleFull = { "格里菲特杜松子酒 | Griffeater gin" }
     .suffix = { "满" }
 
 ent-DrinkPatronBottleFull = { "包装艺术家培恩瓶 | Wrapp Artiste Patrón bottle" }
+    .desc = { ent-DrinkBottlePatron.desc }
     .suffix = { "满" }
 
 ent-DrinkRumBottleFull = { "皮特船长的古巴香料朗姆酒 | Captain Pete's Cuban spiced rum" }
@@ -137,6 +143,7 @@ ent-DrinkRumBottleFull = { "皮特船长的古巴香料朗姆酒 | Captain Pete'
     .suffix = { "满" }
 
 ent-DrinkTequilaBottleFull = { "卡卡沃保证品质龙舌兰酒瓶 | Caccavo Guaranteed Quality tequila bottle" }
+    .desc = { ent-DrinkBottleTequila.desc }
     .suffix = { "满" }
 
 ent-DrinkVermouthBottleFull = { "金眼苦艾酒瓶 | Goldeneye vermouth bottle" }

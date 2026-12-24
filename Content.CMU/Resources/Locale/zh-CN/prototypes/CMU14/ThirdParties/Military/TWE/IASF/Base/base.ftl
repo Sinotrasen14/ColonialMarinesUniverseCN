@@ -2,6 +2,7 @@ ent-AU14BeltUtilityCombatRMCFilledSurvivor = { "L177型战斗工具腰带装备"
     .desc = { "皇家海军陆战队突击队工程师在战区执行维修任务时配发的制式装备。它由一条模块化腰带组成，带有各种扣具和工具袋，以及一个侧arm枪套。由于侧arm的体积较大，它无法像标准型号那样携带那么多工具。" }
 
 ent-AU14BoxMagazineRifleL90 =
+    .desc = { "A box of rifle magazines." }
     .suffix = { "满" }
 
 ent-AU14IASFPouchMagazineL90A2 = { "弹匣袋" }
@@ -17,6 +18,7 @@ ent-AU14RMCRTTPouchMagazineL90 = { "弹匣袋" }
     .desc = { "它可以携带弹匣。" }
 
 ent-CMUBoxMagazineRifleL90Extended =
+    .desc = { "A box of rifle magazines." }
     .suffix = { "满" }
 
 ent-RMCPouchConstructionSurvivor = { "施工袋" }

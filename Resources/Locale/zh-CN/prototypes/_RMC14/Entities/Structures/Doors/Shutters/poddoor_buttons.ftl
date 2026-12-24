@@ -138,6 +138,7 @@ ent-RMCPodDoorButtonResearch = { "按钮" }
 ent-RMCPodDoorButtonWeYaOfficeEvacPod = { "撤离舱门控制" }
 
 ent-RMCPodDoorButtonSPP = { "按钮" }
+    .desc = { ent-RMCPodDoorButton.desc }
     .suffix = { "Locked, UPP" }
 
 ent-RMCPodDoorButtonWeYa = { "按钮" }

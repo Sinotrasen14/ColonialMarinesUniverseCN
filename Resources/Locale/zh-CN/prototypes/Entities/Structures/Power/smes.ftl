@@ -9,4 +9,5 @@ ent-SMESAdvancedEmpty = { "高级超导磁储能 | advanced SMES" }
     .suffix = { "空" }
 
 ent-SMESBasicEmpty =
+    .desc = { ent-BaseSMES.desc }
     .suffix = { "空" }

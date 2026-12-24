@@ -7,7 +7,9 @@ ent-RMCWallSPPHull = { "带肋船体墙" }
 ent-RMCWallSPPGreyHull = { "带肋船体墙" }
 
 ent-RMCWallSPPWhiteHull = { "带肋船体墙" }
+    .desc = { ent-RMCWallSPPHull.desc }
     .suffix = { "白色" }
 
 ent-RMCWallSPPWhiteReinforced =
+    .desc = { ent-RMCWallSPPReinforced.desc }
     .suffix = { "白色" }

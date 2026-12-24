@@ -1,4 +1,5 @@
 ent-CMUBloodCooler =
+    .desc = { "A compact insulated cooler for blood packs and IV bags. Blood and plasma kept inside it stay fresh. Small enough to fit in a satchel." }
     .suffix = { "空" }
 
 ent-CMUBloodPackFullABNegative =

@@ -1,4 +1,5 @@
 ent-CMUBackpackSprayerEmpty =
+    .desc = { "A commercially-produced backpack tank, capable of holding and spraying various liquids. Widely used in the agricultural industry on colonies and in space stations." }
     .suffix = { "空" }
 
 ent-CMUFuelCanAlt1 =
