@@ -2,7 +2,7 @@
   parent: Flash
   id: CMFlash
   name: flash
-  description: Used for blinding and being an asshole. Recharges one flash every 60 seconds. You must wait 5 seconds between uses for the capacitor to recharge.
+  description: Used for blinding and being an asshole. Recharges one flash every 60 seconds.
   components:
   - type: Flash
     slowTo: 1
@@ -18,8 +18,6 @@
     lastCharges: 3
   - type: AutoRecharge
     rechargeDuration: 60
-  - type: UseDelay
-    delay: 5
   - type: Appearance
   - type: GenericVisualizer
     visuals:

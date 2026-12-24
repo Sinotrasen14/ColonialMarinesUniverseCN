@@ -109,14 +109,14 @@ public abstract partial class SharedFlashSystem : EntitySystem
                 if (counter != null)
                 {
                     counter.Count = 1;
-                    counter.ExpiresAt = now + TimeSpan.FromSeconds(5);
+                    counter.ExpiresAt = now + ent.Comp.MeleeDuration;
                     Dirty(target, counter);
                 }
                 else
                 {
                     var newCounter = AddComp<FlashHitCounterComponent>(target);
                     newCounter.Count = 1;
-                    newCounter.ExpiresAt = now + TimeSpan.FromSeconds(5);
+                    newCounter.ExpiresAt = now + ent.Comp.MeleeDuration;
                     Dirty(target, newCounter);
                 }
             }
