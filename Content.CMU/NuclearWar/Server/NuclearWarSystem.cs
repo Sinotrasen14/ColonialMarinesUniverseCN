@@ -12,6 +12,7 @@ using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared.CMU14.NuclearWar;
+using Content.Shared.CMU14.Requisitions.Airdrop;
 using Content.Shared.CMU14.RoundStatistics;
 using Content.Shared.DoAfter;
 using Content.Shared.GameTicking;
@@ -67,6 +68,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         SubscribeLocalEvent<CMUNuclearTargetComponent, InteractUsingEvent>(OnInsert);
         SubscribeLocalEvent<CMUNuclearTargetComponent, InteractHandEvent>(OnActivate);
         SubscribeLocalEvent<CMUNuclearTargetComponent, NuclearWorkEvent>(OnDisrupt);
+        SubscribeLocalEvent<CMUAirdropConsoleComponent, MapInitEvent>(OnAirdropConsoleInit);
         InitializeUi();
         InitializeHijack();
         InitializePower();
@@ -118,6 +120,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         if (rule.Crash)
         {
             SetupCrashFunds(rule);
+            UnlockCrashAirdrops();
             return true;
         }
         SetupEconomy(rule, grid);

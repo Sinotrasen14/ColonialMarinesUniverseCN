@@ -4,6 +4,9 @@ using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Pheromones;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
+using Content.Shared.CMU14.Requisitions.Airdrop;
 using Content.Shared.CMU14.Threats;
 using Content.Shared.Coordinates.Helpers;
 using Robust.Shared.Map;
@@ -18,6 +21,7 @@ public sealed partial class NuclearWarSystem
 {
     [Dependency] private DropshipSystem _crashDropship = default!;
     [Dependency] private XenoEvolutionSystem _crashEvolution = default!;
+    [Dependency] private AccessReaderSystem _crashAccess = default!;
     private EntityUid? _crashOmaha;
 
     public bool CrashEvacuationStarted => Active() is { Crash: true, CrashShip: { } ship } &&
@@ -52,6 +56,26 @@ public sealed partial class NuclearWarSystem
     {
         _requisitions.ChangeBudget(NuclearRules.CrashStartingFunds - _requisitions.GetFunds("govfor"), "govfor");
         rule.CrashNextIncome = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.CrashIncomeSeconds);
+    }
+
+    /// <summary>Crash has no requisitions crew, so anyone may use its airdrop consoles and tablets.</summary>
+    private void UnlockCrashAirdrops()
+    {
+        var query = AllEntityQuery<CMUAirdropConsoleComponent>();
+        while (query.MoveNext(out var uid, out _))
+            UnlockCrashAirdrop(uid);
+    }
+
+    private void OnAirdropConsoleInit(Entity<CMUAirdropConsoleComponent> ent, ref MapInitEvent args)
+    {
+        if (Active() is { Crash: true })
+            UnlockCrashAirdrop(ent);
+    }
+
+    private void UnlockCrashAirdrop(EntityUid console)
+    {
+        if (TryComp(console, out AccessReaderComponent? access))
+            _crashAccess.SetActive((console, access), false);
     }
 
     private void PayCrashIncome(CMUNuclearWarRuleComponent rule)

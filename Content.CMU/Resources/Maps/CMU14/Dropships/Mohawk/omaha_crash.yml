@@ -1172,9 +1172,13 @@ entities:
   entities:
   - uid: 179
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       pos: 1.5,9.5
+    missingComponents:
+    - RequiresSkill
 - proto: CMUMohawkOmahaDropshipOmahab96b34e24c
   entities:
   - uid: 159
@@ -1759,6 +1763,8 @@ entities:
   entities:
   - uid: 187
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
@@ -1790,6 +1796,8 @@ entities:
   entities:
   - uid: 105
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
@@ -1798,6 +1806,8 @@ entities:
   entities:
   - uid: 222
     components:
+    - type: AccessReader
+      enabled: False
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
