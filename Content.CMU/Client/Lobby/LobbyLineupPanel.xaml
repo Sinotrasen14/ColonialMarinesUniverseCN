@@ -1,6 +1,7 @@
 <lobby:LobbyLineupPanel xmlns="https://spacestation14.io"
                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                        xmlns:lobby="clr-namespace:Content.Client.CMU14.Lobby" Visible="False">
+    <lobby:CMUGunGameLobbyPanel Name="GunGame" Visible="False" />
     <PanelContainer Name="Backing">
         <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="6">
             <BoxContainer Orientation="Horizontal">

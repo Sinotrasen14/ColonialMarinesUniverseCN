@@ -590,11 +590,19 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
 
         if (spreadFrom is { } spreadOrigin && !TerminatingOrDeleted(spreadOrigin))
         {
-            var originPos = _transform.GetMoverCoordinates(spreadOrigin).Position;
-            var direction = (tile - originPos).Normalized();
+            // CMU14: reject spreading out of solid/airtight blockers and aim from tile center to tile center.
+            var originCoords = _transform.GetMoverCoordinates(spreadOrigin);
+            var originTile = _mapSystem.CoordinatesToTile(grid, grid, originCoords);
+            if (HasStructureBlockingWeeds(grid, originTile))
+                return false;
+
+            var originPos = originCoords.Position;
+            var targetPos = _mapSystem.GridTileToLocal(grid, grid, tileIndex).Position;
+            var diff = targetPos - originPos;
             // CMU14: barricades only, like natural spreading. the default mask also hit a closed
             // resin door standing on the origin weeds, so nothing could be expanded out of a door tile
-            if (_directionBlocker.IsDirectionBlocked(spreadOrigin, direction, collisionGroup: CollisionGroup.BarricadeImpassable))
+            if (diff != Vector2.Zero &&
+                _directionBlocker.IsDirectionBlocked(spreadOrigin, diff.Normalized(), collisionGroup: CollisionGroup.BarricadeImpassable))
                 return false;
         }
 
@@ -688,7 +696,7 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
 
     private bool HasWeedBlocker(Entity<MapGridComponent> grid, Vector2i tile)
     {
-        if (HasBlocker(grid, tile))
+        if (HasBlocker(grid, tile, checkStructures: true))
             return true;
 
         // CMU: boarding ramps overlap the landing site's grid. Check the same
@@ -705,24 +713,39 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
         foreach (var other in grids)
         {
             if (other.Owner != grid.Owner &&
-                HasBlocker(other, _mapSystem.WorldToTile(other, other, coordinates.Position)))
+                HasBlocker(other, _mapSystem.WorldToTile(other, other, coordinates.Position), checkStructures: false))
                 return true;
         }
 
         return false;
 
-        bool HasBlocker(Entity<MapGridComponent> owner, Vector2i indices)
+        bool HasBlocker(Entity<MapGridComponent> owner, Vector2i indices, bool checkStructures)
         {
             var anchored = _mapSystem.GetAnchoredEntities(owner, owner, indices);
             while (anchored.MoveNext(out var uid))
             {
-                if (_blockWeedsQuery.HasComp(uid))
+                if (_blockWeedsQuery.HasComp(uid) || (checkStructures && IsTileStructureBlockingWeeds(uid.Value)))
                     return true;
             }
 
             return false;
         }
     }
+
+    // CMU14: keep manual weed expansion/planting aligned with natural spreading structure blockers.
+    protected bool HasStructureBlockingWeeds(Entity<MapGridComponent> grid, Vector2i tile)
+    {
+        var anchored = _mapSystem.GetAnchoredEntities(grid, grid, tile);
+        while (anchored.MoveNext(out var uid))
+        {
+            if (IsTileStructureBlockingWeeds(uid.Value))
+                return true;
+        }
+
+        return false;
+    }
+
+    protected virtual bool IsTileStructureBlockingWeeds(EntityUid uid) => false;
 
     public void UpdateQueued(EntityUid update)
     {
