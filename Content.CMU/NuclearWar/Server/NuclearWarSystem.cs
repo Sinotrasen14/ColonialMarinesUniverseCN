@@ -74,6 +74,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         InitializePower();
         InitializeEconomy();
         InitializeBuildings();
+        InitializeDrills();
     }
 
     private void OnMap(PostGameMapLoad ev)
@@ -117,6 +118,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         {
             rule.Printers.Add(Spawn("CMUNuclearPrinter" + channels[i], sites[i]));
         }
+        SpawnDrills(grid);
         if (rule.Crash)
         {
             SetupCrashFunds(rule);
@@ -359,6 +361,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             RemComp<BioscanComponent>(id);
         }
 
+        UpdateDrills(rule);
         if (rule.Hijacked || rule.BombDetonated)
             return;
 
@@ -389,8 +392,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             var uid = rule.Printers[i];
             var printer = Comp<CMUNuclearPrinterComponent>(uid);
             var reward = printer.CompleteStageAndGetReward(Timing.CurTime);
-            if (!rule.Crash)
-                GrantStageReward(uid, printer, reward);
+            GrantStageReward(uid, printer, reward);
             printer.Disks.RemoveAll(disk =>
             {
                 if (!Exists(disk))
@@ -413,6 +415,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
     private void GrantStageReward(EntityUid uid, CMUNuclearPrinterComponent printer, int reward)
     {
+        reward = NuclearRules.ScaledReward(reward, _players.PlayerCount);
         if (reward <= 0)
             return;
 

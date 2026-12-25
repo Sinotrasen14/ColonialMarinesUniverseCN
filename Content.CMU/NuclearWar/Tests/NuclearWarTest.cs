@@ -169,8 +169,8 @@ public sealed class NuclearWarTest
             printer.Disks.Clear();
             Assert.That(printer.CompleteStageAndGetReward(TimeSpan.FromHours(1)), Is.Zero);
         }
-        // Three printers of five stages: 4 x 500 + 5000 each.
-        Assert.That(total, Is.EqualTo(21000));
+        // Three printers of five stages: 4 x 500 + 2500 each, before scaling with the players online.
+        Assert.That(total, Is.EqualTo(13500));
     }
 
     [Test]
@@ -213,6 +213,44 @@ public sealed class NuclearWarTest
     [TestCase(37, 185)]
     public void CrashIncomeFollowsPlayersOnline(int players, int income)
         => Assert.That(NuclearRules.CrashIncome(players), Is.EqualTo(income));
+
+    [Test]
+    public void DrillPaysEachMinuteAfterItsLastRepairUntilWrecked()
+    {
+        var drill = new CMUNuclearDrillComponent { Income = 80 };
+        TimeSpan At(int seconds) => TimeSpan.FromSeconds(seconds);
+        foreach (var quality in new[] { "Welding", "Screwing", "Anchoring" })
+        {
+            Assert.That(drill.Running, Is.False);
+            Assert.That(drill.CollectIncome(At(1000)), Is.Zero);
+            Assert.That(drill.Repair.RequiredTool.Id, Is.EqualTo(quality));
+            drill.CompleteRepairStep(At(100));
+        }
+
+        Assert.That(drill.Running, Is.True);
+        Assert.That(drill.CollectIncome(At(159)), Is.Zero);
+        Assert.That(drill.CollectIncome(At(160)), Is.EqualTo(80));
+        Assert.That(drill.CollectIncome(At(161)), Is.Zero);
+        Assert.That(drill.CollectIncome(At(220)), Is.EqualTo(80));
+
+        var revision = drill.Revision;
+        drill.Break();
+        Assert.That(drill.Running, Is.False);
+        Assert.That(drill.Revision, Is.Not.EqualTo(revision));
+        Assert.That(drill.CollectIncome(At(1000)), Is.Zero);
+        Assert.That(drill.Repair.RequiredTool.Id, Is.EqualTo("Welding"));
+    }
+
+    [TestCase(0, 0, 0)]
+    [TestCase(1, 25, 125)]
+    [TestCase(20, 500, 2500)]
+    [TestCase(37, 925, 4625)]
+    [TestCase(100, 2500, 12500)]
+    public void StageRewardsFollowPlayersOnline(int players, int stage, int final)
+    {
+        Assert.That(NuclearRules.ScaledReward(NuclearRules.StageReward, players), Is.EqualTo(stage));
+        Assert.That(NuclearRules.ScaledReward(NuclearRules.FinalStageReward, players), Is.EqualTo(final));
+    }
 
     [Test]
     public void AdminStageCountsKeepStagesInRangeAndPayOnTheNewLastStage()

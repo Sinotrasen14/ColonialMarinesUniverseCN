@@ -201,3 +201,74 @@
   - type: Sprite
     state: nucleardisk
     color: "#64ACFF"
+
+# TGMC's mining wells. They need no power, and pay every minute from the last repair step until a xeno wrecks them.
+- type: entity
+  id: CMUNuclearDrill
+  name: 钻井
+  description: 依次使用焊枪、螺丝刀、扳手修复后自动开机，每分钟向政府军后勤账户转入资金。异形可空手持续 8 秒破坏运行中的钻井。
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 255
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+    offset: 0, 0.25
+    sprite: CMU14/NuclearWar/drill.rsi
+    layers:
+    - state: broken
+      map: ["base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUNuclearDrillVisuals.Running:
+        base:
+          True: { state: running }
+          False: { state: broken }
+  - type: CMUNuclearDrill
+    income: 80
+    mapState: drill
+  # Shown live to both sides, like the printers.
+  - type: CMUNuclearMarker
+  - type: TacticalMapTracked
+  - type: TacticalMapAlwaysVisible
+    visibleToXenos: true
+    visibleToGovfor: true
+    visibleToMarines: true
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/drill_blips.rsi
+      state: drill_off
+
+- type: entity
+  parent: CMUNuclearDrill
+  id: CMUNuclearDrillAdvanced
+  name: 二级钻井
+  components:
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUNuclearDrillVisuals.Running:
+        base:
+          True: { state: running_advanced }
+          False: { state: broken }
+  - type: CMUNuclearDrill
+    income: 160
+    mapState: drill_advanced
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/drill_blips.rsi
+      state: drill_advanced_off

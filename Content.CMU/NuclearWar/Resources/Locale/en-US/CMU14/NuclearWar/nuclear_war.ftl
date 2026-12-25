@@ -10,6 +10,11 @@ cmu-nw-repair-screw = 维修 2/3 · 使用螺丝刀
 cmu-nw-repair-wrench = 维修 3/3 · 使用扳手
 cmu-nw-repaired = 维修完成。
 cmu-nw-stage-reward = { $status } 政府军后勤已获得 { $amount } 点。
+cmu-nw-drill-start = 地表发现 { $count } 座损坏的钻井，位置见战术地图。修复后每分钟为政府军后勤提供资金，洞穴内的二级钻井收益更高。钻井运行时地图图标闪烁，异形可将其破坏。
+cmu-nw-drill-running = 钻井运行中。
+cmu-nw-drill-broken = 钻井被破坏，已停止运行！
+cmu-nw-drill-paid = 政府军后勤已获得 ${ $amount }。
+cmu-nw-drill-examine = 运行时每分钟提供 [color=gold]${ $income }[/color]。
 cmu-nw-ready = 等待启动
 cmu-nw-print = 可打印
 cmu-nw-replace = 可补打

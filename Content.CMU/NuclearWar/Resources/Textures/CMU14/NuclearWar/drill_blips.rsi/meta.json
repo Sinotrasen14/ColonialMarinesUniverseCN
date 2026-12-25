@@ -1,0 +1,35 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Taken from TerraGov Marine Corps https://github.com/tgstation/TerraGov-Marine-Corps/blob/9926a8d6cb256ed227b3230a928b871bb36d0068/icons/UI_Icons/map_blips.dmi; the on states blink between TGMC's running and stopped markers.",
+    "size": {
+        "x": 7,
+        "y": 7
+    },
+    "states": [
+        {
+            "name": "drill_off"
+        },
+        {
+            "name": "drill_on",
+            "delays": [
+                [
+                    0.5,
+                    0.5
+                ]
+            ]
+        },
+        {
+            "name": "drill_advanced_off"
+        },
+        {
+            "name": "drill_advanced_on",
+            "delays": [
+                [
+                    0.5,
+                    0.5
+                ]
+            ]
+        }
+    ]
+}

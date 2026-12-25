@@ -19,17 +19,22 @@ public static class NuclearRules
     public const int FinalSeconds = 480;
     public const int DisruptSeconds = 18;
     /// <summary>Govfor's requisitions budget when the war starts; the printers pay for the rest.</summary>
-    public const int StartingFunds = 5000;
+    public const int StartingFunds = 1000;
     /// <summary>Minutes into the round before the hive can turn a broken communication tower into a pylon.</summary>
     public const int TowerTakeoverMinutes = 30;
-    /// <summary>Govfor's requisitions budget when Crash starts. Its printers pay nothing; the income below does.</summary>
+    /// <summary>Govfor's requisitions budget when Crash starts. The income below adds to what the printers pay.</summary>
     public const int CrashStartingFunds = 1000;
     public const int CrashIncomeSeconds = 60;
     /// <summary>Paid every <see cref="CrashIncomeSeconds"/> for every ten players online, in proportion.</summary>
     public const int CrashIncomePerTenPlayers = 50;
     public static int CrashIncome(int players) => CrashIncomePerTenPlayers * players / 10;
+    /// <summary>What finishing a printer stage pays with <see cref="RewardPlayers"/> online; see <see cref="ScaledReward"/>.</summary>
     public const int StageReward = 500;
-    public const int FinalStageReward = 5000;
+    public const int FinalStageReward = 2500;
+    public const int RewardPlayers = 20;
+    /// <summary>A stage reward in proportion to the players online.</summary>
+    public static int ScaledReward(int reward, int players) => reward * players / RewardPlayers;
+    public const int DrillIncomeSeconds = 60;
     // The detonation: enough total intensity to level everything out to the explosion size limit.
     public const float BlastIntensity = 100_000_000f;
     public const float BlastSlope = 500f;
@@ -115,6 +120,16 @@ public sealed class CMUNuclearAdminMsg(CMUNuclearAdminAction action) : BoundUser
 
 [RegisterComponent]
 public sealed partial class CMUNuclearPrinterSpawnPointComponent : Component;
+
+/// <summary>A mining drill spawns here when the printers do, an advanced one under a cave roof.</summary>
+[RegisterComponent]
+public sealed partial class CMUNuclearDrillSpawnPointComponent : Component;
+
+[Serializable, NetSerializable]
+public enum CMUNuclearDrillVisuals : byte
+{
+    Running,
+}
 
 [RegisterComponent]
 public sealed partial class CMUNuclearMarkerComponent : Component

@@ -72,10 +72,9 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     public bool Finished;
 }
 
-[RegisterComponent]
-public sealed partial class CMUNuclearPrinterComponent : Component
+/// <summary>The welder, screwdriver and wrench steps that bring a broken printer or drill back up.</summary>
+public sealed class NuclearRepair
 {
-    [DataField(required: true)] public string Channel = default!;
     private static readonly (ProtoId<ToolQualityPrototype> Quality, string Hint)[] Repairs =
     [
         ("Welding", "cmu-nw-repair-weld"),
@@ -83,17 +82,30 @@ public sealed partial class CMUNuclearPrinterComponent : Component
         ("Anchoring", "cmu-nw-repair-wrench"),
     ];
 
-    private int _repairStep;
-    public bool Broken => _repairStep < Repairs.Length;
-    public ProtoId<ToolQualityPrototype> RequiredTool => Repairs[_repairStep].Quality;
-    public string RepairHint => Repairs[_repairStep].Hint;
+    private int _step;
+    public bool Broken => _step < Repairs.Length;
+    public ProtoId<ToolQualityPrototype> RequiredTool => Repairs[_step].Quality;
+    public string Hint => Repairs[_step].Hint;
+
+    public void Advance() => _step++;
+    public void Reset() => _step = 0;
+}
+
+[RegisterComponent]
+public sealed partial class CMUNuclearPrinterComponent : Component
+{
+    [DataField(required: true)] public string Channel = default!;
+    private readonly NuclearRepair _repair = new();
+    public bool Broken => _repair.Broken;
+    public ProtoId<ToolQualityPrototype> RequiredTool => _repair.RequiredTool;
+    public string RepairHint => _repair.Hint;
 
     public bool CompleteRepairStep(int revision)
     {
         if (!Broken || revision != Revision)
             return false;
 
-        _repairStep++;
+        _repair.Advance();
         Revision++;
         return true;
     }
@@ -116,6 +128,7 @@ public sealed partial class CMUNuclearPrinterComponent : Component
         return (float) ((Completed + fraction) / Total);
     }
 
+    /// <summary>Returns the reward before <see cref="NuclearRules.ScaledReward"/>, or 0 if no stage finished.</summary>
     public int CompleteStageAndGetReward(TimeSpan now)
     {
         if (StageEnd is not { } end || now < end || Completed >= Total)
@@ -157,7 +170,49 @@ public sealed partial class CMUNuclearPrinterComponent : Component
     public void Interrupt()
     {
         StageEnd = null;
-        _repairStep = 0;
+        _repair.Reset();
+        Revision++;
+    }
+}
+
+[RegisterComponent]
+public sealed partial class CMUNuclearDrillComponent : Component
+{
+    /// <summary>Paid into govfor's requisitions for every minute it runs.</summary>
+    [DataField(required: true)] public int Income;
+    /// <summary>Its tactical map icon, without the _on or _off ending.</summary>
+    [DataField(required: true)] public string MapState = default!;
+
+    public readonly NuclearRepair Repair = new();
+    public int Revision;
+    public TimeSpan NextIncome;
+    public bool Running => !Repair.Broken;
+
+    /// <summary>The last step starts the drill, which first pays a full minute later.</summary>
+    public void CompleteRepairStep(TimeSpan now)
+    {
+        if (!Repair.Broken)
+            return;
+
+        Repair.Advance();
+        Revision++;
+        if (Running)
+            NextIncome = now + TimeSpan.FromSeconds(NuclearRules.DrillIncomeSeconds);
+    }
+
+    /// <summary>Returns the income of the minute that just ended, or 0.</summary>
+    public int CollectIncome(TimeSpan now)
+    {
+        if (!Running || now < NextIncome)
+            return 0;
+
+        NextIncome += TimeSpan.FromSeconds(NuclearRules.DrillIncomeSeconds);
+        return Income;
+    }
+
+    public void Break()
+    {
+        Repair.Reset();
         Revision++;
     }
 }
