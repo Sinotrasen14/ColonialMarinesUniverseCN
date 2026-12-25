@@ -171,6 +171,8 @@ def main():
     enabled = ask_yes("启用？关掉后所有玩家都从游戏服务器下载", get(old, "redirect", "enabled", "true") == "true")
     threshold = ask_number("单次缺失资源的未压缩大小阈值（MiB，超过需重连；全量下载始终需重连）",
                            get(old, "redirect", "download_threshold_mib", "150"))
+    max_origin = str(int(float(ask_number("最多几人同时从游戏服务器下载资源（超过的人重连后走 CDN；0 为不启用）",
+                                          get(old, "redirect", "max_origin_downloads", "0")))))
     reconnect_window = ask_number("IP 分流记录保留时间（分钟）", get(old, "redirect", "reconnect_window_minutes", "10"))
     quota = ask_number("每个 IP 每小时最多领取几个下载链接（超过就从游戏服务器下载）",
                        get(old, "redirect", "quota_per_ip", "3"))
@@ -271,6 +273,7 @@ listen = {get(old, 'redirect', 'listen', '127.0.0.1:1219')}
 quota_per_ip = {quota}
 quota_window_minutes = {get(old, 'redirect', 'quota_window_minutes', '60')}
 download_threshold_mib = {threshold}
+max_origin_downloads = {max_origin}
 reconnect_window_minutes = {reconnect_window}
 
 ; Mainland China: Bitiful S4, one-download links.

@@ -1,4 +1,5 @@
 """Live bandwidth limits for proxied SS14 resource downloads."""
+import collections
 import ctypes
 import contextlib
 import http.client
@@ -20,6 +21,7 @@ SETTINGS_PATH = HERE / "download_bandwidth.json"
 STATUS_PATH = HERE / "download_bandwidth_status.json"
 LOG = logging.getLogger("download_bandwidth")
 CHUNK = 16 * 1024
+RESERVATION_SECONDS = 5
 MBPS = 125_000  # Mbps (decimal megabits per second) to bytes per second.
 
 
@@ -110,6 +112,8 @@ class BandwidthController:
         self.sampler = sampler
         self.condition = threading.Condition()
         self.active = 0
+        self.downloads = 0
+        self.reservations = collections.deque()
         self.sent = 0
         self.budget = 0.0
         self.tokens = 0.0
@@ -210,13 +214,30 @@ class BandwidthController:
         except OSError:
             LOG.debug("Could not update bandwidth status", exc_info=True)
 
-    def admit(self):
+    def reserve_origin(self, limit: int) -> bool:
+        """Claim a game server download slot for a request nginx is about to send back to relay_download."""
         with self.condition:
+            now = time.monotonic()
+            while self.reservations and self.reservations[0] <= now:
+                self.reservations.popleft()
+            pending = len(self.reservations)
+            # Past max_connections the relay would refuse the download, so that limit applies here as well.
+            if (self.downloads + pending >= limit
+                    or self.active + pending >= self.settings.max_connections):
+                return False
+            self.reservations.append(now + RESERVATION_SECONDS)
+            return True
+
+    def admit(self, resource=False):
+        with self.condition:
+            if resource and self.reservations:
+                self.reservations.popleft()
             if self.active >= self.settings.max_connections:
                 return None
             self.active += 1
+            self.downloads += resource
             self.condition.notify_all()
-            return DownloadStream(self)
+            return DownloadStream(self, resource)
 
     def current_download(self, count):
         with self.condition:
@@ -224,8 +245,9 @@ class BandwidthController:
 
 
 class DownloadStream:
-    def __init__(self, controller):
+    def __init__(self, controller, resource=False):
         self.controller = controller
+        self.resource = resource
         self.tokens = 0.0
         self.time = time.monotonic()
         self.mode = None
@@ -236,6 +258,7 @@ class DownloadStream:
     def __exit__(self, *_):
         with self.controller.condition:
             self.controller.active -= 1
+            self.controller.downloads -= self.resource
             self.controller.condition.notify_all()
 
     def permit(self, maximum):
@@ -279,7 +302,9 @@ HOP_HEADERS = {"connection", "keep-alive", "proxy-authenticate", "proxy-authoriz
 def relay_download(handler, upstream, controller):
     """Stream an origin response through the controller, preserving the ACZ HTTP protocol."""
     paced = handler.command not in ("OPTIONS", "HEAD")
-    stream = controller.admit() if paced else None
+    # Manifest requests are paced too, but only resource downloads count towards max_origin_downloads.
+    resource = handler.command == "POST" and urlsplit(handler.path).path == "/download"
+    stream = controller.admit(resource) if paced else None
     if paced and stream is None:
         handler._answer(429, b"Too many resource downloads; please retry", reason="Too many resource downloads")
         return

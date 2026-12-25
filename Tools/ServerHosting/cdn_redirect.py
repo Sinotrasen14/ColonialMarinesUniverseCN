@@ -3,7 +3,8 @@
 Routes large ACZ updates to a full CDN ZIP on the player's next connection.
 
 nginx forwards /info and /download with X-Real-IP and X-CDN-Mainland.
-Small updates return 418 so nginx forwards the original request to the game server.
+Small updates return 418 so nginx forwards the original request to the game server, unless max_origin_downloads
+players are already downloading from it: then they are treated as large.
 Large updates return 409 and remember the address and manifest; the next /info advertises the CDN ZIP.
 
 Settings live in cdn_redirect.ini next to this file (see cdn_redirect.example.ini) and are re-read whenever the
@@ -36,6 +37,7 @@ from download_bandwidth import BandwidthController, BandwidthSettings, SETTINGS_
 HERE = Path(__file__).resolve().parent
 log = logging.getLogger("cdn_redirect")
 MIB = 1024 * 1024
+CLEAR_ROUTES_PATH = "/admin/clear-routes"
 MAX_REQUEST_BODY = 16 * MIB
 DEFAULT_THRESHOLD_MIB = 150
 DEFAULT_RECONNECT_MINUTES = 10
@@ -271,6 +273,14 @@ class Routes:
         with self._lock:
             self._routes.pop(address, None)
 
+    def clear(self) -> int:
+        """Forget every address, returning how many unexpired records there were."""
+        with self._lock:
+            now = time.monotonic()
+            count = sum(expiry > now for _, _, expiry in self._routes.values())
+            self._routes.clear()
+            return count
+
 
 @dataclass(frozen=True)
 class DownloadPolicy:
@@ -474,7 +484,17 @@ def make_handler(config: Config, quota: Quota, catalog: BuildCatalog, routes: Ro
                 return relay_download(self, upstream, bandwidth)
             self._answer(418)
 
+        def _clear_routes(self):
+            # nginx never forwards this path here. The header keeps web pages open on this machine from calling it.
+            if self.headers.get("X-CMU-Admin") != "1":
+                return self._answer(403)
+            count = routes.clear()
+            log.info("Cleared %d address route records", count)
+            self._answer(200, json.dumps({"cleared": count}).encode("ascii"), "application/json")
+
         def do_POST(self):
+            if self.path == CLEAR_ROUTES_PATH:
+                return self._clear_routes()
             if urllib.parse.urlsplit(self.path).path != "/download":
                 return self._answer(404)
             if self._paced_request():
@@ -524,9 +544,17 @@ def make_handler(config: Config, quota: Quota, catalog: BuildCatalog, routes: Ro
 
                 missing, full = build.missing(body)
                 threshold = settings.getfloat("download_threshold_mib", DEFAULT_THRESHOLD_MIB) * MIB
-                if policy.mode == "auto" and not full and missing <= threshold:
-                    log.info("%s: %.1f MiB missing; incremental download", address, missing / MIB)
-                    return self._answer(418)
+                small = policy.mode == "auto" and not full and missing <= threshold
+                overflow = False
+                if small:
+                    limit = settings.getint("max_origin_downloads", 0)
+                    # Without a usable CDN, a small update still belongs on the game server however busy it is.
+                    overflow = (limit > 0 and bandwidth is not None and destination != "blocked"
+                                and build.verified_zip(ini, destination) is not None
+                                and not bandwidth.reserve_origin(limit))
+                    if not overflow:
+                        log.info("%s: %.1f MiB missing; incremental download", address, missing / MIB)
+                        return self._answer(418)
 
                 if destination == "blocked":
                     return self._paused(policy, "CDN disabled by administrator")
@@ -537,7 +565,8 @@ def make_handler(config: Config, quota: Quota, catalog: BuildCatalog, routes: Ro
                     return self._answer(418)
                 routes.set(address, record, "cdn", window)
                 log.info("%s: %.1f MiB missing%s; reconnect required -> target.%s", address, missing / MIB,
-                         " (full download)" if full else "", destination)
+                         " (full download)" if full else " (game server downloads full)" if overflow else "",
+                         destination)
                 self._answer(409, "请重新连接服务器，你会被分配到更快的下载线路。".encode("utf-8"),
                              reason="Reconnect to use a faster download route")
             except ValueError:

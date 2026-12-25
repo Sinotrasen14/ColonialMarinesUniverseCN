@@ -2,6 +2,7 @@
 """Desktop editor for the download proxy and CDN configuration."""
 import configparser
 import contextlib
+import http.client
 import io
 import json
 import math
@@ -18,13 +19,14 @@ from urllib.parse import urlsplit
 
 import setup_cdn_redirect as cdn
 import setup_download_proxy as proxy
-from cdn_redirect import BuildCatalog, DownloadPolicy, manual_object_name, target_signature
+from cdn_redirect import CLEAR_ROUTES_PATH, BuildCatalog, DownloadPolicy, manual_object_name, target_signature
 from download_bandwidth import BandwidthSettings, SETTINGS_PATH, STATUS_PATH
 
 
 HERE = cdn.HERE
 GENERAL = (
     ("download_threshold_mib", "缺失资源阈值 (MiB)", "150"),
+    ("max_origin_downloads", "游戏服务器同时下载人数上限 (超过则走 CDN，0 = 不启用)", "0"),
     ("reconnect_window_minutes", "重连记录有效时间 (分钟)", "10"),
     ("quota_per_ip", "每 IP 链接配额", "3"),
     ("quota_window_minutes", "配额周期 (分钟)", "60"),
@@ -194,7 +196,7 @@ def configure(ini, general, domestic, overseas, proxy_settings):
         if not ini.has_section(section):
             ini.add_section(section)
         for key, label, _ in specs:
-            integer = key == "quota_per_ip"
+            integer = key in ("quota_per_ip", "max_origin_downloads")
             ini[section][key] = numeric(general[key], label, integer=integer)
     for key, label, _ in PROXY[2:]:
         proxy_settings[key] = numeric(proxy_settings[key], label, 1 if key != "DOWNLOAD_RATE" else 0, True)
@@ -285,12 +287,14 @@ class Manager:
                    choice_label(CDN_ACTIONS, policy.default), tuple(CDN_ACTIONS))
         self.field(routing, self.route_vars, "pause_message", "暂停下载提示", policy.pause_message)
         ttk.Button(routing, text="立即应用下载路线", command=self.save_policy).grid(
-            row=4, column=1, sticky="w", pady=12)
+            row=4, column=1, sticky="w", pady=(12, 4))
+        ttk.Button(routing, text="清除 IP 分流记录（测试用）", command=self.clear_routes).grid(
+            row=5, column=1, sticky="w", pady=(4, 12))
         ttk.Label(routing, text="自动模式保留小体积增量下载。强制 CDN 模式下，所有缺失资源均走指定路线，"
                    "首次下载仍需重连。选择暂停时，已有完整缓存的玩家可以正常进入。"
                    "\n如果两个 CDN 都被禁用并互相转发，将暂停需要 CDN 的下载。"
                    "\n如果海外平台设为同国内，海外路线将遵循国内 CDN 的状态。",
-                   wraplength=690, justify="left").grid(row=5, column=0, columnspan=2, sticky="w", pady=8)
+                   wraplength=690, justify="left").grid(row=6, column=0, columnspan=2, sticky="w", pady=8)
         self.domestic = self.platform_tab(tabs, "国内平台", platform_values(ini, True))
         self.overseas = self.platform_tab(tabs, "海外平台", platform_values(ini, False))
         manual = self.tab(tabs, "独立资源包")
@@ -484,6 +488,30 @@ class Manager:
             self.update_status("已即时应用下载路线。")
         except (OSError, ValueError, configparser.Error) as error:
             messagebox.showerror("应用失败", str(error), parent=self.root)
+
+    def clear_routes(self):
+        # The records live in the running router, so ask it directly; http.client ignores any system HTTP proxy.
+        port = int(proxy.read_saved().get("ROUTER_PORT", "1219"))
+
+        def worker():
+            connection = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+            try:
+                connection.request("POST", CLEAR_ROUTES_PATH, headers={"X-CMU-Admin": "1", "Content-Length": "0"})
+                response = connection.getresponse()
+                body = response.read()
+                if response.status == 404:
+                    result = "清除失败：运行中的分流服务是旧版，请重启下载代理。"
+                elif response.status != 200:
+                    result = f"清除失败：分流服务返回 HTTP {response.status}。"
+                else:
+                    result = f"已清除 {json.loads(body)['cleared']} 条 IP 分流记录。"
+            except (OSError, http.client.HTTPException, ValueError, KeyError):
+                result = f"清除失败：连不上分流服务 (127.0.0.1:{port})，请确认下载代理已启动。"
+            finally:
+                connection.close()
+            self.root.after(0, lambda: self.update_status(result))
+
+        threading.Thread(target=worker, daemon=True).start()
 
     def save(self):
         try:
