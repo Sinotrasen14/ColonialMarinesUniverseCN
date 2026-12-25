@@ -7,6 +7,9 @@
 # the weapons fitted to it draw nothing ("blank"); they are the Cheetah's own, with their numbers, only fitted to
 # BMPT turrets (compatibility BMPT) so no Cheetah art ends up drawn over this one. The hull's other hardpoints
 # (armour, support) are the Cheetah's, drawn into the hull art: their states are empty in the BMPT art.
+#
+# Unlike the Cheetah it carries all three weapons at once, the missiles in a slot of their own with 3 rounds instead
+# of 5. They are built into the turret: a weapon only comes out once it, or the turret, is shot to pieces.
 
 # --- Vehicles -------------------------------------------------------------------------------------------------------
 
@@ -174,6 +177,20 @@
   name: BMPT turret
   description: A BMPT turret with twin 30 mm autocannons and Ataka missile containers.
   components:
+  - type: ContainerContainer
+    containers:
+      turret-cannon: !type:ContainerSlot
+        ent: null
+        showEnts: False
+        occludes: True
+      turret-launcher: !type:ContainerSlot
+        ent: null
+        showEnts: False
+        occludes: True
+      turret-missiles: !type:ContainerSlot
+        ent: null
+        showEnts: False
+        occludes: True
   - type: Sprite
     sprite: CMU14/Structures/vehicles/bmpt.rsi
     state: bmpt_turret
@@ -206,6 +223,12 @@
         whitelist:
           components:
           - HardpointItem
+      turret-missiles:
+        startingItem: CMUVehicleBMPTHJ35TLauncher
+        disableEject: true
+        whitelist:
+          components:
+          - HardpointItem
   - type: HardpointSlots
     vehicleFamily: Tank
     slots:
@@ -215,12 +238,22 @@
       compatibilityId: BMPT
       required: false
       insertDelay: 2.0
+      builtIn: true
     - id: turret-launcher
       hardpointType: Launcher
       slotType: Launcher
       compatibilityId: BMPT
       required: false
       insertDelay: 2.0
+      builtIn: true
+    # Its own compatibility, so the machine gun and the missiles can't take each other's place.
+    - id: turret-missiles
+      hardpointType: Launcher
+      slotType: Launcher
+      compatibilityId: BMPTMissiles
+      required: false
+      insertDelay: 2.0
+      builtIn: true
 
 - type: entity
   parent: CMUVehicleBMPTTurret
@@ -252,6 +285,8 @@
 - type: entity
   parent: VehicleUPPTankP17702
   id: CMUVehicleBMPTCannon
+  name: twin 30mm autocannons
+  description: The BMPT's twin 30mm autocannons. Fed from 20mm rotary cannon ammo crates.
   components:
   - type: HardpointItem
     compatibilityId: BMPT
@@ -296,7 +331,11 @@
   id: CMUVehicleBMPTHJ35TLauncher
   components:
   - type: HardpointItem
-    compatibilityId: BMPT
+    compatibilityId: BMPTMissiles
+  - type: BallisticAmmoProvider
+    capacity: 3
+  - type: VehicleHardpointAmmo
+    magazineSize: 3
   - type: VehicleTurret
     offsetRotatesWithTurret: true
     useDirectionalOffsets: true

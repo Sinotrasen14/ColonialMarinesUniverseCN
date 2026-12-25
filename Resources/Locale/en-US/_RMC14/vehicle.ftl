@@ -139,6 +139,7 @@ rmc-hardpoint-ui-repair-frame = Repair frame fault
 rmc-hardpoint-ui-repair-tooltip = Service this installed module using the tool in your active hand.
 rmc-hardpoint-repair-tool-unsuitable = This tool cannot perform the selected repair.
 rmc-hardpoint-maintenance-verb = Vehicle maintenance
+cmu-hardpoint-built-in = {CAPITALIZE(THE($item))} is built in. It only comes out once it is destroyed.
 rmc-hardpoint-removal-tool = Hold a maintenance jack to remove this module.
 rmc-hardpoint-removal-prying-tool = Hold a crowbar or maintenance jack to remove this module.
 

@@ -135,6 +135,7 @@ rmc-hardpoint-ui-repair-frame = 修复框架故障
 rmc-hardpoint-ui-repair-tooltip = 用你惯用手中的工具来维护这个已安装的模块。
 rmc-hardpoint-repair-tool-unsuitable = 这个工具无法执行所选的修复。
 rmc-hardpoint-maintenance-verb = 载具维护
+cmu-hardpoint-built-in = { THE($item) } 是固定安装的，只有被打毁后才能拆下来更换。
 rmc-hardpoint-removal-tool = 拿着维护千斤顶才能移除这个模块。
 rmc-hardpoint-removal-prying-tool = 拿着撬棍或维护千斤顶才能移除这个模块。
 cmu-vehicle-supply-unassigned = 没有分配到这个仓库的小队。

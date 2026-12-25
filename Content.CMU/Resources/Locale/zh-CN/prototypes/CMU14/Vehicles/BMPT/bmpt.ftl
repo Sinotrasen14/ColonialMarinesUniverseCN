@@ -8,3 +8,5 @@ ent-CMUVehicleBMPTTurret = BMPT 炮塔
 ent-CMUVehicleBMPTTurretCMUPaint = { ent-CMUVehicleBMPTTurret }
     .desc = { ent-CMUVehicleBMPTTurret.desc }
     .suffix = CMU 涂装
+ent-CMUVehicleBMPTCannon = 双联 30mm 机炮
+    .desc = BMPT 的双联 30mm 机炮，使用 20mm 转管炮弹药箱。

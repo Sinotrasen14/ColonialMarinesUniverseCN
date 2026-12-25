@@ -124,6 +124,10 @@ public sealed partial class HardpointSlot
     [DataField]
     public bool DisableEject { get; set; }
 
+    /// <summary>CMU14: the module can't be taken out while it and the part it is mounted on still work.</summary>
+    [DataField]
+    public bool BuiltIn { get; set; }
+
     [DataField]
     public EntityWhitelist? Whitelist { get; set; }
 }

@@ -196,6 +196,41 @@
     - id: VehicleUPPTankCupola
       amount: 1
 
+### WEAPONS BMPT ###
+
+- type: entity
+  parent: RMCCrateBase
+  id: CMUCrateVehiclePartBMPTCannon
+  name: BMPT 双联 30mm 机炮
+  description: BMPT 炮塔专用的双联 30mm 机炮，用来替换被打毁的机炮。
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMUVehicleBMPTCannon
+      amount: 1
+
+- type: entity
+  parent: RMCCrateBase
+  id: CMUCrateVehiclePartBMPTMissiles
+  name: BMPT 84mm HJ35T 发射器
+  description: BMPT 炮塔专用的 84mm 反坦克导弹发射器，用来替换被打毁的发射器。
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMUVehicleBMPTHJ35TLauncher
+      amount: 1
+
+- type: entity
+  parent: RMCCrateBase
+  id: CMUCrateVehiclePartBMPTCupola
+  name: BMPT 7.62mm T60P3M 通用机枪
+  description: BMPT 炮塔专用的 7.62mm 通用机枪，用来替换被打毁的机枪。
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMUVehicleBMPTCupola
+      amount: 1
+
 ### HUMVEE & APC WEAPONS ###
 
 - type: entity
