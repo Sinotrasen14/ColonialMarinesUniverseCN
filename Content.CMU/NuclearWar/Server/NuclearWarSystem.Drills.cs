@@ -163,7 +163,7 @@ public sealed partial class NuclearWarSystem
 
             // ChangeBudget only updates existing accounts. GetFunds creates one if needed.
             _requisitions.GetFunds("govfor");
-            _requisitions.ChangeBudget(income, "govfor");
+            _requisitions.ChangeBudget(income, "govfor", "drill");
             _popup.PopupEntity(Loc.GetString("cmu-nw-drill-paid", ("amount", income)), uid, ProgressViewers(uid), true);
         }
     }

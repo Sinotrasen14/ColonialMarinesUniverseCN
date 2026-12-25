@@ -1378,7 +1378,7 @@ public sealed partial class HospitalEmergencySystem : EntitySystem
         if (ent.Comp.LastPayout > 0)
         {
             if (ent.Comp.RequisitionsFaction is { } faction)
-                _requisitions.ChangeBudget(ent.Comp.LastPayout, faction);
+                _requisitions.ChangeBudget(ent.Comp.LastPayout, faction, "hospital");
             else
             {
                 _colonyBudget.AddToBudget(ent.Comp.LastPayout);

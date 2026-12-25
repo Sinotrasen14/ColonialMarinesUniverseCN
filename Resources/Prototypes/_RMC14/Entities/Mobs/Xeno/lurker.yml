@@ -73,6 +73,7 @@
     maxPlasma: 400
     plasmaRegenOnWeeds: 4.5
   - type: CMArmor
+    xenoArmor: 10
     explosionArmor: 20
   - type: XenoEvolution
     max: 500
@@ -87,19 +88,19 @@
   - type: XenoClaws
     clawType: Sharp
   - type: MeleeWeapon
-    attackRate: 0.75
+    attackRate: 0.85
     damage:
       types:
-        Blunt: 11.66
-        Slash: 11.67
-        Piercing: 11.67
+        Blunt: 15
+        Slash: 15
+        Piercing: 15
   - type: Tackle
   - type: MovementSpeedModifier
-    baseWalkSpeed: 2.7
-    baseSprintSpeed: 5
+    baseWalkSpeed: 2.9
+    baseSprintSpeed: 5.4
   - type: SlowOnPull
     slowdowns:
-    - multiplier: 0.53
+    - multiplier: 0.60
       whitelist:
         components:
         - Marine
@@ -160,9 +161,9 @@
   - type: XenoTailStab
     tailDamage:
       types:
-        Blunt: 14
-        Slash: 14
-        Piercing: 14
+        Blunt: 16
+        Slash: 16
+        Piercing: 16
   - type: XenoEvolution
     strains:
     - RMCXenoLurkerVampire
@@ -195,8 +196,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      390: Critical
-      490: Dead
+      450: Critical
+      550: Dead
   - type: XenoLeap
     delay: 0
     range: 4
@@ -208,9 +209,9 @@
     targetCameraShakeStrength: 1
     damage:
       types:
-        Blunt: 13.33
-        Slash: 13.33
-        Piercing: 13.34
+        Blunt: 14
+        Slash: 14
+        Piercing: 14
   - type: XenoTailJab
     attackEffect: RMCEffectTailHit
     # CMU14 cmss13 pred slow timing
@@ -218,15 +219,15 @@
       ticks: 0.5
     damage:
       types:
-        Blunt: 16.66
-        Slash: 16.67
-        Piercing: 16.67
+        Blunt: 17
+        Slash: 17
+        Piercing: 17
   - type: XenoFlurry
     damage:
       types:
-        Blunt: 11.66
-        Slash: 11.67
-        Piercing: 11.67
+        Blunt: 12
+        Slash: 12
+        Piercing: 12
   - type: XenoHeadbite
     damage:
       types:
@@ -237,19 +238,19 @@
     attackRate: 0.93
     damage:
       types:
-        Blunt: 10
-        Slash: 10
-        Piercing: 10
+        Blunt: 12
+        Slash: 12
+        Piercing: 12
   - type: MovementSpeedModifier
-    baseWalkSpeed: 3
-    baseSprintSpeed: 6
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 6.2
   - type: XenoStrain
     name: rmc-xeno-vampire-name
     baseCaste: CMXenoLurker # CMU14: allow returning to the unstrained caste.
     description: rmc-xeno-vampire-description
     popup: rmc-xeno-vampire-popup
   - type: CMArmor
-    xenoArmor: 20
+    xenoArmor: 25
     explosionArmor: 20
   - type: XenoPlasma
     plasma: 0

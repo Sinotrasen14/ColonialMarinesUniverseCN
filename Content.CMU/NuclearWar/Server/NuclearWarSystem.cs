@@ -74,6 +74,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         InitializeEconomy();
         InitializeBuildings();
         InitializeDrills();
+        InitializeIncome();
     }
 
     private void OnMap(PostGameMapLoad ev)
@@ -302,6 +303,8 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
                 Finish(rule, CMURoundStatisticsWinner.Draw, "cmu-nw-map-error");
                 return;
             }
+
+            StartIncomeReports(rule);
         }
 
         var duration = GameTicker.RoundDuration();
@@ -326,6 +329,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         }
 
         UpdateDrills(rule);
+        UpdateIncomeReports(rule);
         if (rule.Hijacked || rule.BombDetonated)
             return;
 
@@ -385,7 +389,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
         // ChangeBudget only updates existing accounts. GetFunds creates one if needed.
         _requisitions.GetFunds("govfor");
-        _requisitions.ChangeBudget(reward, "govfor");
+        _requisitions.ChangeBudget(reward, "govfor", "printer");
         var viewers = ProgressViewers(uid);
         _audio.PlayEntity(new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg"), viewers, uid, true);
         var message = Loc.GetString("cmu-nw-stage-reward", ("status", Status(printer)), ("amount", reward));

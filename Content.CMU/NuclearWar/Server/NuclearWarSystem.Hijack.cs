@@ -67,7 +67,7 @@ public sealed partial class NuclearWarSystem
         // Like TGMC, the nuke and the disk generators go dead too.
         rule.Hijacked = true;
         if (ev.HijackerType == DropshipHijackerType.Xeno)
-            GrantHijackResin();
+            GrantHijackResin(rule);
         if (rule.Deadline != null)
         {
             rule.Deadline = null;

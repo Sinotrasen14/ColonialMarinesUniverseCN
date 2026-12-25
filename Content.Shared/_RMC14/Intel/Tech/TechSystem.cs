@@ -89,7 +89,7 @@ public sealed partial class TechSystem : EntitySystem
         scaling = Math.Max(1, scaling);
         // Apply budget to the specific team's requisitions account if provided
         var faction = string.IsNullOrEmpty(ev.Team) ? null : ev.Team;
-        _requisitions.ChangeBudget(ev.Amount * scaling, faction);
+        _requisitions.ChangeBudget(ev.Amount * scaling, faction, "intel"); // CMU14: income source
     }
 
     private void OnTechDropshipBudget(TechDropshipBudgetEvent ev)

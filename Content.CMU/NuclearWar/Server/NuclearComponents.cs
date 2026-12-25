@@ -41,6 +41,11 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     public int Reactors;
     /// <summary>Fractional passive and reactor income carried between seconds.</summary>
     public double PendingResin;
+    public double PendingReactorResin;
+    /// <summary>What each side earned since the last income report.</summary>
+    public readonly NuclearIncome Funds = new();
+    public readonly NuclearIncome Resin = new();
+    public TimeSpan NextIncomeReport;
 
     public CMURoundStatisticsWinner? CheckElimination(bool marines, bool xenos)
     {

@@ -60,6 +60,8 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
             CMUNotifyBalanceChanged(account); // CMU14
             Dirty(uid, account);
         }
+
+        CMUNotifyFundsEarned(null, (int) ev.Delta * PointsScale, "reinforcements"); // CMU14
     }
 
     private void OnElevatorStepTriggerAttempt(Entity<RequisitionsElevatorComponent> elevator, ref StepTriggerAttemptEvent args)
@@ -113,7 +115,7 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
 
     // ChangeBudget with a null faction, will apply to ALL factions/accounts.
     // If you want to use the shared account, pass the "unassigned" faction.
-    public void ChangeBudget(int amount, string? faction = null)
+    public void ChangeBudget(int amount, string? faction = null, string? source = null) // CMU14: income source
     {
         var accountQuery = EntityQueryEnumerator<RequisitionsAccountComponent>();
         while (accountQuery.MoveNext(out var uid, out var comp))
@@ -131,6 +133,7 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
             }
         }
 
+        CMUNotifyFundsEarned(faction, amount, source); // CMU14
         SendUIStateAll();
     }
 

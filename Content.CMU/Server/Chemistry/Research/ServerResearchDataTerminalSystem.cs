@@ -564,7 +564,7 @@ public sealed partial class ServerResearchDataTerminalSystem : SharedResearchDat
             }
             if (string.Equals(faction, "govfor", StringComparison.OrdinalIgnoreCase))
             {
-                _reqsys.ChangeBudget((int)MathF.Round(ResearchCashRewardMult * proto.Reward), "govfor");
+                _reqsys.ChangeBudget((int)MathF.Round(ResearchCashRewardMult * proto.Reward), "govfor", "research");
                 return;
             }
             if (string.Equals(faction, "opfor", StringComparison.OrdinalIgnoreCase))
