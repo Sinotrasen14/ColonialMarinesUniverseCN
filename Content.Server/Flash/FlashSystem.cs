@@ -1,5 +1,7 @@
+using Robust.Shared.GameObjects.Components;
+using Robust.Shared.Timing;
+using Content.Shared.Flash;
 using Content.Shared.Flash.Components;
-using Content.Shared.MetaData;
 using Content.Shared.Timing;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
