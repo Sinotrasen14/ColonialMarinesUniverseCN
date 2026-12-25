@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/22/2026 07:41:51
-  entityCount: 404
+  entityCount: 407
 maps:
 - 333
 grids:
@@ -298,6 +298,25 @@ entities:
       pos: 0.044082165,4.627081
     - type: TacticalMapComputer
       map: invalid
+- proto: CMUAirdropConsoleGovfor
+  entities:
+  - uid: 985
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,5.5
+- proto: CMUAirdropTabletGovfor
+  entities:
+  - uid: 986
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.25,4.1
+  - uid: 987
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.7,4.15
 - proto: ChunkEntity
   entities:
   - uid: 385
