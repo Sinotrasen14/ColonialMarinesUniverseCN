@@ -11,7 +11,6 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     [DataField] public bool Crash;
     public EntityUid? CrashShip;
     public TimeSpan CrashNextLarvaCheck;
-    public TimeSpan CrashNextIncome;
     public bool CrashHivePrepared;
     public readonly HashSet<EntityUid> CrashInitialLarvae = new();
     public readonly List<EntityUid> Printers = new();

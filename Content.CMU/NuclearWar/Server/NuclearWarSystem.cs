@@ -121,7 +121,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         SpawnDrills(grid);
         if (rule.Crash)
         {
-            SetupCrashFunds(rule);
+            SetupCrashFunds();
             UnlockCrashAirdrops();
             return true;
         }
@@ -346,9 +346,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         if (rule.Finished)
             return;
 
-        if (rule.Crash)
-            PayCrashIncome(rule);
-        else
+        if (!rule.Crash)
             UpdateEconomy(rule);
         UpdateBuildings();
 

@@ -52,10 +52,9 @@ public sealed partial class NuclearWarSystem
         return crash.Landed;
     }
 
-    private void SetupCrashFunds(CMUNuclearWarRuleComponent rule)
+    private void SetupCrashFunds()
     {
         _requisitions.ChangeBudget(NuclearRules.CrashStartingFunds - _requisitions.GetFunds("govfor"), "govfor");
-        rule.CrashNextIncome = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.CrashIncomeSeconds);
     }
 
     /// <summary>Crash has no requisitions crew, so anyone may use its airdrop consoles and tablets.</summary>
@@ -76,15 +75,6 @@ public sealed partial class NuclearWarSystem
     {
         if (TryComp(console, out AccessReaderComponent? access))
             _crashAccess.SetActive((console, access), false);
-    }
-
-    private void PayCrashIncome(CMUNuclearWarRuleComponent rule)
-    {
-        if (Timing.CurTime < rule.CrashNextIncome)
-            return;
-
-        rule.CrashNextIncome += TimeSpan.FromSeconds(NuclearRules.CrashIncomeSeconds);
-        _requisitions.ChangeBudget(NuclearRules.CrashIncome(_players.PlayerCount), "govfor");
     }
 
     private void PrepareCrashHive(CMUNuclearWarRuleComponent rule)

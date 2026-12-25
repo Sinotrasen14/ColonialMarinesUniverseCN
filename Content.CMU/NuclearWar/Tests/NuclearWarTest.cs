@@ -207,13 +207,6 @@ public sealed class NuclearWarTest
         Assert.That(printer.AbortStage(), Is.False);
     }
 
-    [TestCase(0, 0)]
-    [TestCase(5, 25)]
-    [TestCase(10, 50)]
-    [TestCase(37, 185)]
-    public void CrashIncomeFollowsPlayersOnline(int players, int income)
-        => Assert.That(NuclearRules.CrashIncome(players), Is.EqualTo(income));
-
     [Test]
     public void DrillPaysEachMinuteAfterItsLastRepairUntilWrecked()
     {
