@@ -111,7 +111,7 @@ public sealed partial class BudgetConsoleSystem : EntitySystem
                 continue;
 
             _budget.AddToBudget(-msg.Amount);
-            _requisitions.ChangeBudget(msg.Amount, account.Faction);
+            _requisitions.ChangeBudget(msg.Amount, account.Faction, "colony");
             UpdateAllUi();
             _liaisonFunds.RefreshAll();
             return;

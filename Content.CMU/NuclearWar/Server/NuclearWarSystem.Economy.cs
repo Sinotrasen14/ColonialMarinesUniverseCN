@@ -69,16 +69,16 @@ public sealed partial class NuclearWarSystem
 
     private void OnLarvaBurst(ref CMULarvaBurstEvent ev)
     {
-        if (Active() == null || MainHive() is not { } hive || ev.Hive is { } owner && owner != hive.Owner)
+        if (Active() is not { } rule || MainHive() is not { } hive || ev.Hive is { } owner && owner != hive.Owner)
             return;
 
-        _boons.CMUAddRoyalResin(hive, BurstResin);
+        EarnResin(rule, hive, "burst", BurstResin);
     }
 
-    private void GrantHijackResin()
+    private void GrantHijackResin(CMUNuclearWarRuleComponent rule)
     {
         if (MainHive() is { } hive)
-            _boons.CMUAddRoyalResin(hive, HijackResin);
+            EarnResin(rule, hive, "hijack", HijackResin);
     }
 
     private void OnReactorVerbs(Entity<CMUCorruptibleReactorComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -147,14 +147,10 @@ public sealed partial class NuclearWarSystem
 
         rule.PendingResin += PassiveResinPerMinute / 60;
         if (corrupted > 0 && rule.Reactors > 0)
-            rule.PendingResin += ReactorResinPerMinute / 60 * corrupted / rule.Reactors;
+            rule.PendingReactorResin += ReactorResinPerMinute / 60 * corrupted / rule.Reactors;
 
-        var whole = (int) rule.PendingResin;
-        if (whole <= 0)
-            return;
-
-        rule.PendingResin -= whole;
-        _boons.CMUAddRoyalResin(hive, whole);
+        rule.PendingResin = PayResin(rule, hive, "passive", rule.PendingResin);
+        rule.PendingReactorResin = PayResin(rule, hive, "reactor", rule.PendingReactorResin);
     }
 
     /// <summary>Surface reactors the hive holds corrupted; any of them keeps the hive from collapsing.</summary>

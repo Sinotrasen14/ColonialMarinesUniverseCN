@@ -124,3 +124,34 @@ cmu-nw-ui-admin-add-stage = 总阶段 +1
 cmu-nw-xeno-armed = 人类启动了核弹！它会在八分钟后焚毁我们脚下的一切。姐妹们，立刻前往拆除！
 cmu-nw-xeno-five = 核弹只剩五分钟就会引爆！所有姐妹立刻前往拆除！
 cmu-nw-xeno-one = 核弹只剩一分钟就会引爆！不惜一切代价阻止它！
+
+# In-character income reports, every quarter of an hour
+cmu-nw-income-funds = [color=#CECECE][font size=16][bold]APOLLO MK.II - 后勤结算[/bold][/font][/color][color=#FFB454][font size=14]
+
+    过去 { $minutes } 分钟，我部后勤账户共入账 ${ $total }。款项来源如下：
+    { $lines }
+
+    各单位继续执行任务。[/font][/color]
+cmu-nw-income-funds-none = [color=#CECECE][font size=16][bold]APOLLO MK.II - 后勤结算[/bold][/font][/color][color=#FFB454][font size=14]
+
+    过去 { $minutes } 分钟，我部后勤账户没有任何入账。请各单位尽快为后续补给筹措资金。[/font][/color]
+cmu-nw-income-funds-line = · { $source }：${ $amount }
+cmu-nw-income-funds-printer = 磁盘终端数据回传
+cmu-nw-income-funds-drill = 钻井矿石出口
+cmu-nw-income-funds-cargo = 货物回收出售
+cmu-nw-income-funds-cash = 现金上缴
+cmu-nw-income-funds-reinforcements = 增援部队经费
+cmu-nw-income-funds-intel = 情报换取的拨款
+cmu-nw-income-funds-hospital = 医院救治酬金
+cmu-nw-income-funds-research = 科研成果奖金
+cmu-nw-income-funds-colony = 殖民地拨款
+cmu-nw-income-funds-other = 其他拨款
+cmu-nw-income-resin = 姐妹们，过去 { $minutes } 分钟里，蜂巢凝聚了 { $total } 份王室树脂。它们来自：
+    { $lines }
+cmu-nw-income-resin-none = 姐妹们，过去 { $minutes } 分钟里，蜂巢没有凝聚出一滴王室树脂。去扩张蜂巢，让更多幼虫破体而出！
+cmu-nw-income-resin-line = · { $source }：{ $amount } 份
+cmu-nw-income-resin-passive = 蜂巢自身的滋养
+cmu-nw-income-resin-reactor = 被腐化的反应堆
+cmu-nw-income-resin-pylon = 蜂巢塔的供给
+cmu-nw-income-resin-burst = 破体而出的幼虫
+cmu-nw-income-resin-hijack = 被夺下的铁鸟

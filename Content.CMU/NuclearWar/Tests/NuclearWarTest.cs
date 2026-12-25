@@ -189,6 +189,19 @@ public sealed class NuclearWarTest
     }
 
     [Test]
+    public void IncomeAddsUpPerSourceAndStartsOverAfterEachReport()
+    {
+        var income = new NuclearIncome();
+        income.Add("drill", 80);
+        income.Add("printer", 500);
+        income.Add("drill", 160);
+        income.Add("cash", 0);
+        income.Add("other", -50);
+        Assert.That(income.Take(), Is.EqualTo(new[] { ("printer", 500), ("drill", 240) }));
+        Assert.That(income.Take(), Is.Empty);
+    }
+
+    [Test]
     public void DrillPaysEachMinuteAfterItsLastRepairUntilWrecked()
     {
         var drill = new CMUNuclearDrillComponent { Income = 80 };

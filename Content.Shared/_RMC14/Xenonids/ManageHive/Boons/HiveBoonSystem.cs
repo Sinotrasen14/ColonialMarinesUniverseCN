@@ -749,7 +749,10 @@ public sealed partial class HiveBoonSystem : EntitySystem
                 if (_hive.GetHive(uid) is not { } hive)
                     continue;
 
-                CMUAddRoyalResin(hive, CMUPylonResinGainFor(hive)); // CMU14: resin is counted in hundredths
+                // CMU14: resin is counted in hundredths
+                var gained = new Content.Shared.CMU14.Requisitions.CMUPylonResinEvent(
+                    hive, CMUAddRoyalResin(hive, CMUPylonResinGainFor(hive)));
+                RaiseLocalEvent(ref gained);
             }
         }
         catch (Exception e)

@@ -691,6 +691,7 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
             // ChangeBudget(rewards, account.Comp.Faction);
             account.Comp.Balance = Math.Max(0, account.Comp.Balance + rewards);
             CMUNotifyBalanceChanged(account.Comp);
+            CMUNotifyFundsEarned(account.Comp.Faction, rewards, "cargo");
             Dirty(account);
             SendUIStateAll();
             // CMU14: tell only the seller's own consoles. this used to skip the colony since the message went to any
@@ -1249,6 +1250,7 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
 
         reqAccount.Comp.Balance += stackCount;
         CMUNotifyBalanceChanged(reqAccount.Comp); // CMU14
+        CMUNotifyFundsEarned(reqAccount.Comp.Faction, stackCount, "cash"); // CMU14
         Dirty(reqAccount);
 
         QueueDel(args.Entity);
