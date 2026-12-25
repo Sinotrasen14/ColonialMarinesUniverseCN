@@ -188,5 +188,13 @@ public static class CMUReconFurniture
         return pixels;
     }
 
-    private static byte Encode(float value) => checked((byte) MathF.Round(value * 100));
+    /// <remarks>Not a checked cast: the sandbox check of engine 297.0.6 crashes on the opcode it compiles to.</remarks>
+    private static byte Encode(float value)
+    {
+        var encoded = MathF.Round(value * 100);
+        if (encoded is not (>= byte.MinValue and <= byte.MaxValue))
+            throw new ArgumentOutOfRangeException(nameof(value), value, null);
+
+        return (byte) encoded;
+    }
 }
