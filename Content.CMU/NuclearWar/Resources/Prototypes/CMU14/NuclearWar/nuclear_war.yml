@@ -60,7 +60,7 @@
   parent: CMUNuclearStation
   id: CMUNuclearTarget
   name: 核弹
-  description: 异形以外的任何人都可空手打开控制面板：插入红、绿、蓝三张磁盘后可解除固定并拖到目标位置，重新固定、关闭保险后启动八分钟倒计时。异形可空手持续干扰 18 秒拆除核弹，停止倒计时。
+  description: 一枚大当量核裂变装置，沉重的外壳上印着褪色的辐射警告标志。控制面板上并排着红、绿、蓝三个授权磁盘插槽，没人希望看到它们全部亮起。
   components:
   - type: CMUNuclearTarget
   # Static while anchored. Unanchoring makes the body dynamic so it can be pulled into position.
@@ -119,7 +119,7 @@
   parent: CMUNuclearPrinterBase
   id: CMUNuclearPrinterRed
   name: 红色磁盘打印机
-  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。异形以外的任何人都可通过终端界面运行程序并打印磁盘。异形可打断当前阶段。
+  description: 一台老旧的加密终端，用来调取核授权代码并写入磁盘。机壳上的红色标记已经磨损，散热口里积满了灰尘。
   components:
   - type: CMUNuclearPrinter
     channel: Red
@@ -148,7 +148,7 @@
   parent: CMUNuclearPrinterBase
   id: CMUNuclearPrinterGreen
   name: 绿色磁盘打印机
-  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。异形以外的任何人都可通过终端界面运行程序并打印磁盘。异形可打断当前阶段。
+  description: 一台老旧的加密终端，用来调取核授权代码并写入磁盘。机壳上的绿色标记已经磨损，散热口里积满了灰尘。
   components:
   - type: CMUNuclearPrinter
     channel: Green
@@ -177,7 +177,7 @@
   parent: CMUNuclearPrinterBase
   id: CMUNuclearPrinterBlue
   name: 蓝色磁盘打印机
-  description: 任意阵营均可依次使用焊枪、螺丝刀、扳手维修。需要区域供电，断电会中止当前阶段。异形以外的任何人都可通过终端界面运行程序并打印磁盘。异形可打断当前阶段。
+  description: 一台老旧的加密终端，用来调取核授权代码并写入磁盘。机壳上的蓝色标记已经磨损，散热口里积满了灰尘。
   components:
   - type: CMUNuclearPrinter
     channel: Blue
@@ -206,7 +206,7 @@
 - type: entity
   id: CMUNuclearDrill
   name: 钻井
-  description: 依次使用焊枪、螺丝刀、扳手修复后自动开机，每分钟向政府军后勤账户转入资金。异形可空手持续 8 秒破坏运行中的钻井。
+  description: 维兰德-汤谷公司的重型采矿钻井，自带出口模块，采出的矿石会直接售出并结算入账。在这种鬼地方，它往往比守着它的人更值钱。
   components:
   - type: Transform
     anchored: true
@@ -224,6 +224,10 @@
         - MachineMask
         layer:
         - HalfWallLayer
+  # Melee only lands on damageable things. Without Destructible the damage itself does nothing; slashes are counted.
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
   - type: Sprite
     noRot: true
     drawdepth: Objects
@@ -258,6 +262,7 @@
   parent: CMUNuclearDrill
   id: CMUNuclearDrillAdvanced
   name: 二级钻井
+  description: 维兰德-汤谷公司的深层采矿钻井，专为岩层下的富矿脉打造，配有强化钻头和高产出口模块。矿石的成色比地表的好得多，公司的人一定很想把它要回去。
   components:
   - type: GenericVisualizer
     visuals:

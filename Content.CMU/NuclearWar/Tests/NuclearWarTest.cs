@@ -233,8 +233,14 @@ public sealed class NuclearWarTest
         Assert.That(drill.CollectIncome(At(161)), Is.Zero);
         Assert.That(drill.CollectIncome(At(220)), Is.EqualTo(80));
 
+        for (var slash = 1; slash <= NuclearRules.DrillSlashes; slash++)
+        {
+            Assert.That(drill.Slash(), Is.EqualTo(slash == NuclearRules.DrillSlashes));
+        }
+
         var revision = drill.Revision;
         drill.Break();
+        Assert.That(drill.Slash(), Is.False);
         Assert.That(drill.Running, Is.False);
         Assert.That(drill.Revision, Is.Not.EqualTo(revision));
         Assert.That(drill.CollectIncome(At(1000)), Is.Zero);

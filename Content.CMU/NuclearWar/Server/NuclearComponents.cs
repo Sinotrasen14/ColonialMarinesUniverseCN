@@ -187,6 +187,11 @@ public sealed partial class CMUNuclearDrillComponent : Component
     public int Revision;
     public TimeSpan NextIncome;
     public bool Running => !Repair.Broken;
+    /// <summary>Xeno slashes taken since it last started.</summary>
+    public int Slashes;
+
+    /// <summary>Returns whether this slash is the one that wrecks the drill.</summary>
+    public bool Slash() => Running && ++Slashes >= NuclearRules.DrillSlashes;
 
     /// <summary>The last step starts the drill, which first pays a full minute later.</summary>
     public void CompleteRepairStep(TimeSpan now)
@@ -213,6 +218,7 @@ public sealed partial class CMUNuclearDrillComponent : Component
     public void Break()
     {
         Repair.Reset();
+        Slashes = 0;
         Revision++;
     }
 }

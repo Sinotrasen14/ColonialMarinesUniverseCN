@@ -35,6 +35,8 @@ public static class NuclearRules
     /// <summary>A stage reward in proportion to the players online.</summary>
     public static int ScaledReward(int reward, int players) => reward * players / RewardPlayers;
     public const int DrillIncomeSeconds = 60;
+    /// <summary>Xeno slashes that wreck a running drill.</summary>
+    public const int DrillSlashes = 6;
     // The detonation: enough total intensity to level everything out to the explosion size limit.
     public const float BlastIntensity = 100_000_000f;
     public const float BlastSlope = 500f;

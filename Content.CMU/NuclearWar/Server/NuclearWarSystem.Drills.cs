@@ -3,6 +3,7 @@ using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Utility;
 
@@ -22,6 +23,7 @@ public sealed partial class NuclearWarSystem
         SubscribeLocalEvent<CMUNuclearDrillComponent, InteractUsingEvent>(OnDrillRepair);
         SubscribeLocalEvent<CMUNuclearDrillComponent, InteractHandEvent>(OnDrillHand);
         SubscribeLocalEvent<CMUNuclearDrillComponent, NuclearWorkEvent>(OnDrillWork);
+        SubscribeLocalEvent<CMUNuclearDrillComponent, AttackedEvent>(OnDrillAttacked);
         SubscribeLocalEvent<CMUNuclearDrillComponent, ExaminedEvent>(OnDrillExamined);
     }
 
@@ -114,6 +116,18 @@ public sealed partial class NuclearWarSystem
             return;
 
         args.Handled = true;
+        WreckDrill(ent);
+    }
+
+    /// <summary>In combat mode a xeno's click slashes instead of starting the bare-handed work above.</summary>
+    private void OnDrillAttacked(Entity<CMUNuclearDrillComponent> ent, ref AttackedEvent args)
+    {
+        if (HasComp<XenoComponent>(args.User) && Active() != null && ent.Comp.Slash())
+            WreckDrill(ent);
+    }
+
+    private void WreckDrill(Entity<CMUNuclearDrillComponent> ent)
+    {
         BreakDrill(ent);
         _popup.PopupEntity(Loc.GetString("cmu-nw-drill-broken"), ent);
     }
