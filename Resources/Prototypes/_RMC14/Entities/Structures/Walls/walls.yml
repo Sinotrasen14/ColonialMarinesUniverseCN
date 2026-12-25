@@ -8,8 +8,8 @@
 - type: entity
   parent: CMBaseWall
   id: CMWallMetal
-  name: 墙
-  description: 一大块用于分隔房间的金属。
+  name: "wall"
+  description: "A huge chunk of metal used to separate rooms."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/metal.rsi
@@ -58,8 +58,8 @@
 - type: entity
   parent: CMWallMetal
   id: CMWallMetalAlmayer
-  name: 墙
-  description: 用于分隔房间的一大块金属。
+  name: "wall"
+  description: "A huge chunk of metal used to separate rooms."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_black.rsi
@@ -84,7 +84,7 @@
 - type: entity
   parent: CMWallMetal
   id: RMCWallAlmayerDeco1
-  name: 墙壁
+  name: "wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_black.rsi
@@ -167,8 +167,8 @@
 - type: entity
   parent: CMWallMetal
   id: CMWallMetalAlmayerWhite
-  name: 墙壁
-  description: 一大块用于分隔房间的金属。
+  name: "wall"
+  description: "A huge chunk of metal used to separate rooms."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_white.rsi
@@ -194,8 +194,8 @@
 - type: entity
   parent: CMBaseWall
   id: RMCBaseWallReinforced
-  name: 加固墙
-  description: 一大块用于分隔房间的加固金属。
+  name: "reinforced wall"
+  description: "A huge chunk of reinforced metal used to separate rooms."
   abstract: true
   components:
   - type: VehicleReinforcedObstacle
@@ -256,8 +256,8 @@
 - type: entity
   parent: RMCBaseWallReinforced
   id: CMWallReinforcedAlmayer
-  name: 加固船体
-  description: 用于分隔房间并构成船体的加固金属墙。
+  name: "reinforced hull"
+  description: "A reinforced metal wall used to separate rooms and make up the ship."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_black.rsi
@@ -282,7 +282,7 @@
 - type: entity
   parent: RMCBaseWallReinforced
   id: RMCWallAlmayerReinforcedDeco1
-  name: 强化船体
+  name: "reinforced hull"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_black.rsi
@@ -365,8 +365,8 @@
 - type: entity
   parent: RMCBaseWallReinforced
   id: CMWallReinforcedAlmayerWhite
-  name: 强化船体
-  description: 用于分隔房间并构成船体的强化金属墙。
+  name: "reinforced hull"
+  description: "A reinforced metal wall used to separate rooms and make up the ship."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_white.rsi
@@ -391,8 +391,8 @@
 - type: entity
   parent: RMCBaseWallReinforced
   id: CMWallReinforcedAlmayerAI
-  name: 强化船体
-  description: 一种用于隔离潜在危险区域的强化金属墙。
+  name: "reinforced hull"
+  description: "A reinforced metal wall used to isolate potentially dangerous areas."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_aicore.rsi
@@ -418,8 +418,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: CMWallReinforcedHeavy
-  name: 重型加固船体
-  description: 一大块超强加固金属，用于分隔房间。看起来几乎坚不可摧。
+  name: "heavy reinforced hull"
+  description: "A huge chunk of ultra-reinforced metal used to separate rooms. Looks virtually indestructible."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/rwall.rsi
@@ -438,8 +438,8 @@
 - type: entity
   parent: CMWallReinforcedHeavy
   id: CMWallReinforcedHeavyAlmayer
-  name: 重型加固船体
-  description: 高度加固的金属墙，用于分隔房间并构成船体。需要巨大的冲击才能削弱这堵墙。
+  name: "heavy reinforced hull"
+  description: "A highly reinforced metal wall used to separate rooms and make up the ship. It would take a great impact to weaken this wall."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_black.rsi
@@ -456,7 +456,7 @@
 - type: entity
   parent: CMWallReinforcedHeavyAlmayer
   id: RMCWallAlmayerReinforcedHeavyDeco1
-  name: 重型强化船体
+  name: "heavy reinforced hull"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_black.rsi
@@ -531,8 +531,8 @@
 - type: entity
   parent: CMWallReinforcedHeavy
   id: CMWallReinforcedHeavyAlmayerWhite
-  name: 重型加固船体
-  description: 一种高度加固的金属墙，用于分隔房间并构成船体。需要巨大的冲击才能削弱这面墙。
+  name: "heavy reinforced hull"
+  description: "A highly reinforced metal wall used to separate rooms and make up the ship. It would take a great impact to weaken this wall."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_white.rsi
@@ -549,8 +549,8 @@
 - type: entity
   parent: CMWallReinforcedHeavy
   id: CMWallReinforcedHeavyAlmayerAI
-  name: 重型强化船体
-  description: 一堵极度加固的金属墙，用于隔离潜在危险区域。看起来几乎坚不可摧。
+  name: "heavy reinforced hull"
+  description: "An extremely reinforced metal wall used to isolate potentially dangerous areas. Looks virtually indestructible."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_aicore.rsi
@@ -567,8 +567,8 @@
 - type: entity
   parent: CMWallReinforcedHeavy
   id: CMWallReinforcedHeavyAlmayerAINoLights
-  name: 重型强化装甲
-  description: 一堵极度加固的金属墙，用于隔离潜在危险区域。看起来几乎坚不可摧。
+  name: "heavy reinforced hull"
+  description: "An extremely reinforced metal wall used to isolate potentially dangerous areas. Looks virtually indestructible."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/almayer_aicore_nolights.rsi
@@ -621,8 +621,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: CMWallRock
-  name: 岩壁
-  description: 一面由硬化岩石构成的粗糙墙壁。
+  name: "rock wall"
+  description: "A rough wall of hardened rock."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/cave.rsi
@@ -641,8 +641,8 @@
 - type: entity
   parent: CMBaseWall
   id: CMWallCult
-  name: 墙壁
-  description: 墙上刻着的图案似乎在你试图看清它们时不断移动。你感到恶心。
+  name: "wall"
+  description: "The patterns engraved on the wall seem to shift as you try to focus on them. You feel sick."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/cult.rsi
@@ -673,8 +673,8 @@
 - type: entity
   parent: CMBaseWall
   id: CMWallWood
-  name: 木墙
-  description: 用于分隔房间的木墙。
+  name: "wood wall"
+  description: "A wooden wall used to separate rooms."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/wood.rsi
@@ -713,8 +713,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: CMWallJungle
-  name: 丛林植被
-  description: 极其茂密的植被，让人无法看穿。
+  name: "jungle vegetation"
+  description: "Exceptionally dense vegetation that you can't see through."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/jungle.rsi
@@ -752,8 +752,8 @@
 - type: entity
   parent: CMWallJungle
   id: CMWallForest
-  name: 森林植被
-  description: 异常茂密的植被，让人无法看穿。
+  name: "forest vegetation"
+  description: "Exceptionally dense vegetation that you can't see through."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/forest.rsi
@@ -775,8 +775,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallRockForest
-  name: 岩柱
-  description: 异常致密的岩层。
+  name: "rock columns"
+  description: "Exceptionally dense rock formations."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/rock_forest.rsi
@@ -813,7 +813,7 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallElevator
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -833,7 +833,7 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallElevatorBroken
-  name: 电梯壁
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -847,7 +847,7 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallElevatorNoConnect1
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator_single.rsi
@@ -859,7 +859,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorNoConnect2
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator_single.rsi
@@ -871,7 +871,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorNoConnect3
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator_single.rsi
@@ -883,7 +883,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorNoConnect4
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator_single.rsi
@@ -895,7 +895,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorNoConnect5
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator_single.rsi
@@ -907,7 +907,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorNoConnect6
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator_single.rsi
@@ -919,7 +919,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorNoConnect7
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator_single.rsi
@@ -931,7 +931,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorNoConnect8
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator_single.rsi
@@ -943,7 +943,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorButtonArrivals
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -955,7 +955,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorButtonDorm
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -967,7 +967,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorButtonFreight
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -979,7 +979,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorButtonResearch
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -991,7 +991,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorArrivals
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -1003,7 +1003,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorDorm
-  name: 电梯墙壁
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -1015,7 +1015,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorFreight
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -1027,7 +1027,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorResearch
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -1039,7 +1039,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorGear
-  name: 电梯墙
+  name: "elevator wall"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/elevator.rsi
@@ -1051,7 +1051,7 @@
 - type: entity
   parent: RMCWallElevatorNoConnect1
   id: RMCWallElevatorGearAnimated
-  name: 电梯墙
+  name: "elevator wall"
   suffix: animated
   components:
   - type: Sprite
@@ -1066,8 +1066,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallContainment
-  name: 舱壁
-  description: 用于分隔舱室并构成船体的金属壁
+  name: "cell wall"
+  description: "A metal wall used to separate rooms and make up the ship"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/containment.rsi
@@ -1178,7 +1178,7 @@
 - type: entity
   parent: RMCWallContainment
   id: RMCWallContainmentWindow
-  name: 单元格窗口
+  name: "cell window"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/containment.rsi
@@ -1202,8 +1202,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallHunter
-  name: 猎人墙
-  description: 构成猎人飞船船体的近乎坚不可摧的墙壁。
+  name: "hunter wall"
+  description: "Nigh indestructible walls that make up the hull of a hunter ship."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/hunter.rsi
@@ -1223,8 +1223,8 @@
 - type: entity
   parent: CMBaseWallInvincible
   id: RMCWallHunterDegraded
-  name: 破损的猎人墙
-  description: 这些墙壁古老得无法估量，构成了一艘非人类来源舰船的船体。尽管如此，它们仍能像任何其他不透明阻挡物一样被塑胶炸药炸毁。
+  name: "degraded hunter wall"
+  description: "Ancient beyond measure, these walls make up the hull of a vessel of non human origin. Despite this, they can be felled with plastic explosives like any other opaque blocker."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/hunter_degraded.rsi

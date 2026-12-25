@@ -1,4 +1,5 @@
 using Content.Server._RMC14.Dropship;
+using Content.Server.GameTicking;
 using Content.Shared._RMC14.Damage.ObstacleSlamming;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Marines.Skills;
@@ -8,6 +9,7 @@ using Content.Shared._RMC14.Xenonids.Construction.Nest;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
+using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.CMU14.WallLean;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -79,6 +81,7 @@ public sealed class CMUDropshipTurbulenceSystem : EntitySystem
     [Dependency] private SharedCameraRecoilSystem _cameraRecoil = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private DropshipSystem _dropship = default!;
+    [Dependency] private GameTicker _ticker = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private RMCObstacleSlammingSystem _obstacleSlamming = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -115,6 +118,13 @@ public sealed class CMUDropshipTurbulenceSystem : EntitySystem
             return;
 
         _nextUpdate = now + UpdateInterval;
+
+        if (_ticker.CurrentPreset?.ID == NuclearRules.CrashPreset)
+        {
+            _flights.Clear();
+            _nextMessage.Clear();
+            return;
+        }
 
         _gone.Clear();
         foreach (var ship in _flights.Keys)

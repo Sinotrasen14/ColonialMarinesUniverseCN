@@ -543,6 +543,8 @@ public sealed partial class CMURoundStatisticsWindow : DefaultWindow
         return preset switch
         {
             CMURoundStatisticsPreset.DistressSignal => "Distress Signal",
+            CMURoundStatisticsPreset.NuclearWar => Loc.GetString("cmu-nw-title"),
+            CMURoundStatisticsPreset.Crash => Loc.GetString("cmu-crash-title"),
             CMURoundStatisticsPreset.Insurgency => "Insurgency",
             CMURoundStatisticsPreset.ColonyFall => "Colony Fall",
             CMURoundStatisticsPreset.ForceOnForce => Loc.GetString("cmu-round-stats-force-on-force"),
@@ -611,7 +613,7 @@ public sealed partial class CMURoundStatisticsWindow : DefaultWindow
     {
         return preset switch
         {
-            CMURoundStatisticsPreset.DistressSignal => XenoRed,
+            CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar or CMURoundStatisticsPreset.Crash => XenoRed,
             CMURoundStatisticsPreset.Insurgency => GovforBlue,
             CMURoundStatisticsPreset.ForceOnForce => GovforBlue,
             CMURoundStatisticsPreset.ColonyFall => ColonistGreen,
@@ -623,7 +625,7 @@ public sealed partial class CMURoundStatisticsWindow : DefaultWindow
     {
         return preset switch
         {
-            CMURoundStatisticsPreset.DistressSignal => GovforBlue,
+            CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar or CMURoundStatisticsPreset.Crash => GovforBlue,
             CMURoundStatisticsPreset.Insurgency => ClfGold,
             CMURoundStatisticsPreset.ForceOnForce => ClfGold,
             CMURoundStatisticsPreset.ColonyFall => ThreatPurple,

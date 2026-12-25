@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
   id: SalvageMagnet
-  name: 打捞磁铁 | salvage magnet
-  description: 吸入打捞物。 | Pulls in salvage.
+  name: "salvage magnet"
+  description: "Pulls in salvage."
   components:
   - type: Sprite
     sprite: Structures/Machines/salvage.rsi
@@ -48,8 +48,8 @@
 - type: entity
   parent: SalvageMagnet
   id: SalvageLocator
-  name: 打捞定位器 | salvage locator
-  description: 定位打捞物。 | Locates salvage.
+  name: "salvage locator"
+  description: "Locates salvage."
   components:
   - type: SalvageMagnet
   - type: ApcPowerReceiver

@@ -1,0 +1,9 @@
+rmc-bullet-box-amount = 它装有{$amount}发子弹。
+rmc-bullet-box-used-in = 用于：{$vehicle}
+rmc-bullet-box-wrong-rounds = 那些不是同一种子弹。最好别混在一起。
+rmc-bullet-box-box-empty = 箱子没有可提供的子弹了。
+rmc-bullet-box-box-full = 箱子没有空间再装子弹了。
+rmc-bullet-box-mag-empty = 弹匣没有可提供的子弹了。
+rmc-bullet-box-mag-full = 弹匣没有空间再接收子弹了。
+rmc-bullet-box-transfer-done = 你已将{$amount}发子弹转移到{THE($used)}
+rmc-bullet-box-transferto = 装填箱子

@@ -1,5 +1,5 @@
 - type: entity
-  name: 灯笼 | lantern
+  name: "lantern"
   parent: BaseItem
   id: BaseLamp
   abstract: true
@@ -55,10 +55,10 @@
     stealGroup: LAMP
 
 - type: entity
-  name: 灯 | lamp
+  name: "lamp"
   id: Lamp
   parent: BaseLamp
-  description: 一种发光装置。 | A light emitting device.
+  description: "A light emitting device."
   components:
   - type: Sprite
     sprite: Objects/Misc/Lights/lamp.rsi
@@ -84,10 +84,10 @@
           festive: {state: christmaslamp-on}
 
 - type: entity
-  name: 香蕉灯 | banana lamp
+  name: "banana lamp"
   id: LampBanana
   parent: BaseLamp
-  description: 一种发光装置，形状像香蕉。 | A light emitting device, shaped like a banana.
+  description: "A light emitting device, shaped like a banana."
   components:
   - type: Sprite
     layers:
@@ -98,10 +98,10 @@
       map: ["light"]
 
 - type: entity
-  name: 台灯 | desk lamp
+  name: "desk lamp"
   id: LampGold
   parent: BaseLamp
-  description: 一个放在书桌上会很好看的发光装置。 | A light emitting device that would look great on a desk.
+  description: "A light emitting device that would look great on a desk."
   components:
   - type: Sprite
     sprite: Objects/Misc/Lights/lampgreen.rsi
@@ -131,10 +131,10 @@
             state: christmaslamp-on
 
 - type: entity
-  name: 审讯灯 | interrogator lamp
+  name: "interrogator lamp"
   id: LampInterrogator
   parent: [BaseLamp, BaseSecurityContraband]
-  description: 超亮灯，专为坏警察准备。 | Ultra-bright lamp for the bad cop.
+  description: "Ultra-bright lamp for the bad cop."
   components:
   - type: Sprite
     sprite: Objects/Misc/Lights/lampint.rsi
@@ -181,17 +181,17 @@
     visuals:
       enum.FlashVisuals.Burnt:
         enum.FlashVisualLayers.BaseLayer:
-          true: {state: burnt}
+          True: {state: burnt}
       enum.FlashVisuals.Flashing:
         enum.FlashVisualLayers.LightLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
-  name: 泛光灯 | floodlight
+  name: "floodlight"
   id: Floodlight
   parent: BaseLamp
-  description: 一根装有强力固定灯的杆子。 | A pole with powerful mounted lights on it.
+  description: "A pole with powerful mounted lights on it."
   components:
   - type: Item
     size: Normal
@@ -249,10 +249,10 @@
       Steel: 200
 
 - type: entity
-  name: 损坏的泛光灯 | broken floodlight
+  name: "broken floodlight"
   id: FloodlightBroken
   parent: BaseItem
-  description: 一根杆子上装有强力照明灯。它已经损坏了。 | A pole with powerful mounted lights on it. It's broken.
+  description: "A pole with powerful mounted lights on it. It's broken."
   components:
   - type: Item
     size: Normal

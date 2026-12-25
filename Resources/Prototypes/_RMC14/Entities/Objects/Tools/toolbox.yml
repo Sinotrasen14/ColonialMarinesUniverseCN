@@ -33,7 +33,7 @@
       - Xeno
 
 - type: entity
-  name: 应急工具箱
+  name: "emergency toolbox"
   parent: [RMCToolboxBase, ToolboxEmergency]
   id: RMCToolboxEmergency
   components:
@@ -62,7 +62,7 @@
   suffix: RMC14, Filled
 
 - type: entity
-  name: 电气工具箱
+  name: "electrical toolbox"
   parent: [RMCToolboxBase, ToolboxElectrical]
   id: RMCToolboxElectrical
   components:
@@ -94,7 +94,7 @@
   suffix: RMC14, Filled
 
 - type: entity
-  name: 机械工具箱
+  name: "mechanical toolbox"
   parent: [RMCToolboxBase, ToolboxMechanical]
   id: RMCToolboxMechanical
   components:
@@ -137,8 +137,8 @@
   suffix: RMC14, Filled, Green
 
 - type: entity
-  name: 可疑工具箱
-  description: 一个小巧且看起来可疑的工具箱。这个小到可以放进包里。
+  name: "suspicious toolbox"
+  description: "A compact and suspicious looking toolbox. This one is small enough to fit into a bag."
   parent: RMCToolboxBase
   id: RMCToolboxSyndicate
   components:

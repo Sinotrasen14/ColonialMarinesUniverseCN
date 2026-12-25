@@ -2,8 +2,8 @@
 - type: entity
   parent: BaseStructureDynamic
   id: RMCCrateBase
-  name: 板条箱
-  description: 一个长方形的金属板条箱。
+  name: "crate"
+  description: "A rectangular metal crate."
   components:
   - type: Transform
     noRot: true
@@ -68,8 +68,8 @@
     visuals:
       enum.PaperLabelVisuals.HasLabel:
         enum.PaperLabelVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PaperLabelVisuals.LabelType:
         enum.PaperLabelVisuals.Layer:
           Invoice: {state: invoice}
@@ -130,8 +130,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateAlpha
-  name: 阿尔法小队箱子
-  description: 一个上面有阿尔法小队标志的箱子。
+  name: "alpha squad crate"
+  description: "A crate with alpha squad's symbol on it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/alpha.rsi
@@ -153,8 +153,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateBravo
-  name: 布拉沃小队箱子
-  description: 一个上面有布拉沃小队标志的箱子。
+  name: "bravo squad crate"
+  description: "A crate with bravo squad's symbol on it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/bravo.rsi
@@ -176,8 +176,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateCharlie
-  name: 查理小队箱子
-  description: 一个上面有查理小队标志的箱子。
+  name: "charlie squad crate"
+  description: "A crate with charlie squad's symbol on it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/charlie.rsi
@@ -199,8 +199,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateDelta
-  name: 德尔塔小队板条箱
-  description: 一个上面有德尔塔小队标志的板条箱。
+  name: "delta squad crate"
+  description: "A crate with delta squad's symbol on it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/delta.rsi
@@ -222,8 +222,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateAmmo
-  name: 弹药箱
-  description: 一个弹药箱。
+  name: "ammunitions crate"
+  description: "An ammunitions crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/ammo.rsi
@@ -245,8 +245,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateGreen
-  name: 绿色板条箱
-  description: 海军陆战队使用的标准绿色板条箱。这东西太常见了，里面几乎什么都可能有。
+  name: "green crate"
+  description: "A standard green storage crate employed by the Marines. These things are so common, just about anything could be inside."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/green.rsi
@@ -268,8 +268,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateConstruction
-  name: 建造箱
-  description: 一个建造箱。
+  name: "construction crate"
+  description: "A construction crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/construction.rsi
@@ -291,8 +291,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateExplosives
-  name: 炸药箱
-  description: 一个炸药箱。
+  name: "explosives crate"
+  description: "An explosives crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/explosives.rsi
@@ -314,8 +314,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateFreezer
-  name: 冷冻箱
-  description: 一个冷冻箱。
+  name: "freezer crate"
+  description: "A freezer crate."
   components:
   - type: CMUBloodRefrigerator # CMU14: keeps blood and plasma fresh
   - type: Sprite
@@ -339,8 +339,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateHydro
-  name: 水培箱
-  description: 消灭那些烦人的菌毯和害虫所需的一切。
+  name: "hydroponics crate"
+  description: "All you need to destroy those pesky weeds and pests."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/hydro.rsi
@@ -424,8 +424,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateInternals
-  name: 内部 crate
-  description: 一个内部 crate。
+  name: "internals crate"
+  description: "An internals crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/oxygen.rsi
@@ -447,8 +447,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCratePlastic
-  name: 塑料箱
-  description: 一个长方形的塑料箱。
+  name: "plastic crate"
+  description: "A rectangular plastic crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/plastic.rsi
@@ -470,8 +470,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateRadiation
-  name: 放射性装备箱
-  description: 一个上面有辐射标志的箱子。
+  name: "radioactive gear crate"
+  description: "A crate with a radiation sign on it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/radioactive.rsi
@@ -493,8 +493,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateScience
-  name: 科学板条箱
-  description: 一个科学板条箱。
+  name: "science crate"
+  description: "A science crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/science.rsi
@@ -516,8 +516,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateSupply
-  name: 补给箱
-  description: 一个补给箱。
+  name: "supply crate"
+  description: "A supply crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/supply.rsi
@@ -539,8 +539,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateWeapons
-  name: 武器箱
-  description: 一个武器箱。
+  name: "weapons crate"
+  description: "A weapons crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/weapons.rsi
@@ -562,8 +562,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateMedical
-  name: 医疗箱
-  description: 一个医疗箱。
+  name: "medical crate"
+  description: "A medical crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/medical.rsi
@@ -586,8 +586,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateSecure
-  name: 安全箱
-  description: 一个安全的箱子。
+  name: "secure crate"
+  description: "A secure crate."
   suffix: Secure
   components:
   - type: Sprite
@@ -618,8 +618,8 @@
 - type: entity
   parent: RMCCrateSecure
   id: RMCCrateSecureAmmo
-  name: 安全弹药箱
-  description: 一个安全的弹药箱。
+  name: "secure ammunitions crate"
+  description: "A secure ammunitions crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/secure_ammo.rsi
@@ -644,8 +644,8 @@
 - type: entity
   parent: RMCCrateSecure
   id: RMCCrateSecureExplosives
-  name: 炸药箱
-  description: 一个炸药箱。
+  name: "explosives crate"
+  description: "An explosives crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/secure_explosives.rsi
@@ -670,15 +670,15 @@
 - type: entity
   parent: RMCCrateSecureAmmo
   id: RMCCrateSecureGear
-  name: 装备箱
-  description: 一个安全的装备箱。
+  name: "gear crate"
+  description: "A secure gear crate."
 
 - type: entity
   parent: RMCCrateHydro
   id: RMCCrateSecureHydro
-  name: 安全水培箱
+  name: "secure hydroponics crate"
   suffix: Secure
-  description: 一个带锁的箱子，涂装采用了空间站植物学家的配色方案。
+  description: "A crate with a lock on it, painted in the scheme of the station's botanists."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/secure_hydro.rsi
@@ -707,8 +707,8 @@
 - type: entity
   parent: RMCCrateSecure
   id: CMCrateSecureSurgery
-  name: 手术箱
-  description: 一个手术箱。
+  name: "surgery crate"
+  description: "A surgery crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/secure_medical.rsi
@@ -735,8 +735,8 @@
 - type: entity
   parent: RMCCrateSecure
   id: RMCCrateSecureWeapons
-  name: 武器箱
-  description: 一个安全的武器箱。
+  name: "weapons crate"
+  description: "A secure weapons crate."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/secure_weapons.rsi
@@ -761,8 +761,8 @@
 - type: entity
   parent: RMCCrateSecure
   id: RMCCrateSecureWeYa
-  name: We-Yu安全箱
-  description: 一个带有We-Yu标志的安全箱。
+  name: "secure We-Yu crate"
+  description: "A secure crate with a We-Yu insignia on it."
   suffix: We-Yu, Req, Locked
   components:
   - type: Sprite
@@ -790,8 +790,8 @@
 - type: entity
   parent: RMCCrateSecure
   id: RMCCrateSecurePhoron
-  name: 福龙箱
-  description: 一个福龙箱。
+  name: "phoron crate"
+  description: "A phoron crate."
   components:
   - type: AccessReader
     access: [["CMAccessResearch"], ["CMAccessEngineering"]]
@@ -799,8 +799,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateMinecart
-  name: 矿车
-  description: 本质上是一个带轮子的大金属桶。这辆矿车配有一个现代化的塑料护罩。
+  name: "minecart"
+  description: "Essentially a big metal bucket on wheels. This one has a modern plastic shroud."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/minecart.rsi
@@ -818,8 +818,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateMortarAmmo
-  name: 迫击炮弹药箱
-  description: 一个装有多种装药的实弹迫击炮弹的箱子。严禁摔落。远离火源。
+  name: "mortar ammo crate"
+  description: "A crate containing live mortar shells with various payloads. DO NOT DROP. KEEP AWAY FROM FIRE SOURCES."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/mortar_ammo.rsi
@@ -841,9 +841,9 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateAmmoAlt
-  name: 弹药箱
+  name: "ammunitions crate"
   suffix: black
-  description: 一个装有弹药的箱子，这个是黑色的。
+  description: "A crate that contains ammunition, this one is black."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/ammo_alt.rsi
@@ -865,9 +865,9 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCCrateAmmoAlt2
-  name: 弹药箱
+  name: "ammunitions crate"
   suffix: flammable
-  description: 一个黑色板条箱。警告，内装物品易燃！
+  description: "A black crate. Warning, contents are flammable!"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/ammo_alt2.rsi
@@ -889,8 +889,8 @@
 - type: entity
   parent: RMCCrateBase
   id: RMCTrashCart
-  name: 垃圾推车
-  description: 一辆带轮子的重型金属垃圾推车。
+  name: "trash cart"
+  description: "A heavy, metal trashcart with wheels."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/Crates/trash_cart.rsi
@@ -929,8 +929,8 @@
 - type: entity
   parent: RMCCrateMetalBuildable
   id: RMCCrateWoodenBuildable
-  name: 木箱
-  description: 一个木箱。组装粗糙，空间宽敞，但在ASRS上毫无价值。
+  name: "wooden crate"
+  description: "A wooden crate. Shoddily assembled, spacious and worthless on the ASRS."
   suffix: Buildable, No Req Reward
   components:
   - type: Sprite

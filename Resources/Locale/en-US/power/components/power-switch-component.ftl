@@ -1,1 +1,1 @@
-power-switch-component-toggle-verb = 切换电源
+power-switch-component-toggle-verb = Toggle power

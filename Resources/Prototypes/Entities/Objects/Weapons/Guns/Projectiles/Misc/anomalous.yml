@@ -1,7 +1,7 @@
 - type: entity
   parent: BaseBullet
   id: AnomalousParticleDelta
-  name: delta粒子 | delta particles
+  name: "delta particles"
   categories: [HideSpawnMenu]
   components:
   - type: PointLight
@@ -52,7 +52,7 @@
 - type: entity
   parent: AnomalousParticleDelta
   id: AnomalousParticleEpsilon
-  name: ε粒子 | epsilon particles
+  name: "epsilon particles"
   categories: [HideSpawnMenu]
   components:
   - type: PointLight
@@ -82,7 +82,7 @@
 - type: entity
   parent: AnomalousParticleDelta
   id: AnomalousParticleZeta
-  name: ζ粒子 | zeta particles
+  name: "zeta particles"
   categories: [HideSpawnMenu]
   components:
   - type: PointLight
@@ -112,7 +112,7 @@
 - type: entity
   parent: AnomalousParticleDelta
   id: AnomalousParticleOmegaStrong
-  name: 欧米伽粒子 | omega particles
+  name: "omega particles"
   categories: [HideSpawnMenu]
   components:
   - type: PointLight
@@ -141,7 +141,7 @@
 - type: entity
   parent: AnomalousParticleDelta
   id: AnomalousParticleSigma
-  name: σ粒子 | sigma particles
+  name: "sigma particles"
   categories: [HideSpawnMenu]
   components:
   - type: PointLight
@@ -159,7 +159,7 @@
 - type: entity
   parent: AnomalousParticleSigma
   id: AnomalousParticleSigmaStrong
-  name: σ粒子 | sigma particles
+  name: "sigma particles"
   categories: [HideSpawnMenu]
   components:
   - type: AnomalousParticle

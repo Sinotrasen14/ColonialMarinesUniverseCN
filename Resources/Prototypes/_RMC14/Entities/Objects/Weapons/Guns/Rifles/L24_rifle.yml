@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
   id: RMCWeaponRifleL24
-  name: L23突击步枪
-  description: 皇家海军陆战队突击队的脉冲式8.8×51毫米无壳突击步枪，每一名皇家海军陆战队突击队员的私人挚友。具备半自动和点射射击模式，并配有内置30毫米榴弹发射器，可备用携带两枚榴弹，另有一枚已上膛。
+  name: "L23 assault rifle"
+  description: "Pulse action 8.8x51mm caseless assault rifle of the Royal Marine Commandos, personal friend of any Marine Commando. Comes with semi-auto and burst-fire firemodes and features an integrated 30mm grenade launcher that can hold two grenades on backup with one in the chamber."
   components:
   # cmu edit start: built-in ammo counter
   - type: CMUAmmoCounter
@@ -124,8 +124,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleL24
-  name: L23弹匣（8.88×51毫米）
-  description: "用于L23步枪的8.88×51毫米弹药弹匣。"
+  name: "L23 Magazine (8.88x51mm)"
+  description: "A magazine of 8.88x51mm rounds for use in the L23 rifle."
   components:
   - type: Tag
     tags:
@@ -151,8 +151,8 @@
 - type: entity
   parent: RMCMagazineRifleL24
   id: RMCMagazineRifleL24AP
-  description: "用于L23步枪的8.88×51毫米穿甲弹弹匣。"
-  name: L23穿甲弹匣（8.88×51毫米）
+  description: "A magazine of armor-piercing 8.88x51mm rounds for use in the L23 rifle."
+  name: "L23 AP Magazine (8.88x51mm)"
   suffix: AP
   components:
   - type: Tag
@@ -180,8 +180,8 @@
 - type: entity
   parent: RMCMagazineRifleL24
   id: RMCMagazineRifleL24HEAP
-  description: "用于L23步枪的高爆穿甲8.88×51毫米弹药弹匣。"
-  name: L23高爆穿甲弹匣（8.88×51毫米）
+  description: "A magazine of high-explosive armor-piercing 8.88x51mm rounds for use in the L23 rifle."
+  name: "L23 HEAP Magazine (8.88x51mm)"
   suffix: HEAP
   components:
   - type: Tag
@@ -208,8 +208,8 @@
 - type: entity
   parent: RMCMagazineRifleL24
   id: RMCMagazineRifleL24Incendiary
-  description: "用于L23步枪的8.88x51毫米燃烧弹弹匣。"
-  name: L23燃烧弹弹匣（8.88×51毫米）
+  description: "A magazine of incendiary 8.88x51mm rounds for use in the L23 rifle."
+  name: "L23 Incendiary Magazine (8.88x51mm)"
   suffix: Incendiary
   components:
   - type: Tag
@@ -236,8 +236,8 @@
 - type: entity
   parent: RMCMagazineRifleL24
   id: RMCMagazineRifleL24Extended
-  description: "L23步枪使用的8.88x51mm高容量弹鼓。"
-  name: L23 扩容弹匣（8.88x51mm）
+  description: "A high-capacity drum magazine of 8.88x51mm rounds for use in the L23 rifle."
+  name: "L23 Extended Magazine (8.88x51mm)"
   suffix: Extended
   components:
   - type: Tag
@@ -264,8 +264,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL24
-  name: 枪弹（8.88×51毫米）
-  description: 一发8.88×51毫米步枪弹
+  name: "Cartridge (8.88x51mm)"
+  description: "A 8.88x51mm rifle cartridge"
   components:
   - type: Tag
     tags:
@@ -278,8 +278,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL24AP
-  name: 穿甲弹（8.88x51mm）
-  description: 一发8.88x51mm穿甲步枪弹
+  name: "AP Cartridge (8.88x51mm)"
+  description: "A 8.88x51mm AP rifle cartridge"
   components:
   - type: Tag
     tags:
@@ -292,8 +292,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL24HEAP
-  name: 高爆穿甲弹（8.88×51毫米）
-  description: 一种8.88×51毫米高爆穿甲步枪弹
+  name: "HEAP Cartridge (8.88x51mm)"
+  description: "A 8.88x51mm HEAP rifle cartridge"
   components:
   - type: Tag
     tags:
@@ -306,8 +306,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleL24Incendiary
-  name: 燃烧弹（8.88×51mm）
-  description: 一发8.88×51毫米燃烧步枪弹
+  name: "Incendiary Cartridge (8.88x51mm)"
+  description: "A 8.88x51mm Incendiary rifle cartridge"
   components:
   - type: Tag
     tags:

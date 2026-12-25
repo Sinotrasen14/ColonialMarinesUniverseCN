@@ -7,8 +7,8 @@
   - RMCXenoCommendationReceiver
   - RMCXenoMobCollision
   id: CMXenoWarrior
-  name: 战士 | Warrior
-  description: 一个肌肉发达、长着装甲甲壳的外星人。 | A beefy alien with an armored carapace.
+  name: "Warrior"
+  description: "A beefy alien with an armored carapace."
   components:
   - type: FiremanCarriable # CMU14: Yautja can aggressively grab, carry and throw this caste, matching
     canThrow: true           # CM-SS13's grab gate (mob_grab.dm:82-89: Yautja reach MOB_SIZE_XENO, 3).

@@ -2,7 +2,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardCorporateExecutive
-  name: corporate executive ID card
+  name: 企业高管身份证
   components:
   - type: PresetIdCard
     job: CMUJobCorporateExecutive
@@ -13,7 +13,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardCorporateDivisionManager
-  name: division manager ID card
+  name: 部门经理身份证
   components:
   - type: PresetIdCard
     job: CMUJobCorporateDivisionManager
@@ -24,7 +24,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardCorporateChiefExecutive
-  name: chief executive ID card
+  name: 首席执行官身份证
   components:
   - type: PresetIdCard
     job: CMUJobCorporateChiefExecutive
@@ -35,7 +35,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardCorporateLegalSpecialist
-  name: legal specialist ID card
+  name: 法律专员身份证
   components:
   - type: PresetIdCard
     job: CMUJobCorporateLegalSpecialist
@@ -46,7 +46,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardCorporateLegalSupervisor
-  name: legal supervisor ID card
+  name: 法律主管身份证
   components:
   - type: PresetIdCard
     job: CMUJobCorporateLegalSupervisor
@@ -57,7 +57,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardCorporateLeadResearcher
-  name: lead researcher ID card
+  name: 首席研究员身份证
   components:
   - type: PresetIdCard
     job: CMUJobCorporateLeadResearcher
@@ -68,7 +68,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardWYSecuritySergeant
-  name: WY security sergeant ID card
+  name: WY 安保警长身份证
   components:
   - type: PresetIdCard
     job: CMUJobWYSecuritySergeant
@@ -79,7 +79,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardWYPersonalProtection
-  name: WY personal protection ID card
+  name: WY 个人保护身份证
   components:
   - type: PresetIdCard
     job: CMUJobWYPersonalProtection
@@ -90,7 +90,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardWYPersonalProtectionCoordinator
-  name: WY protection coordinator ID card
+  name: WY 保护协调员身份证
   components:
   - type: PresetIdCard
     job: CMUJobWYPersonalProtectionCoordinator

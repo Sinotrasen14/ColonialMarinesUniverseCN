@@ -1,0 +1,9 @@
+admin-player-actions-window-ban = 封禁面板
+admin-player-actions-window-admin-ghost = 管理员幽灵
+admin-player-actions-window-permissions = 权限面板
+admin-player-actions-window-announce = 公告
+admin-player-actions-window-shuttle = （重新）呼叫穿梭机
+admin-player-actions-window-event-log = 事件日志
+admin-player-actions-window-admin-logs = 管理员日志
+admin-player-actions-window-admin-fax = 管理员传真
+admin-player-actions-window-admin-chat = 管理员聊天

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: CMWindoorAssembly
-  name: 门窗组件
-  description: 它能打开，能关上，还能透过它看外面！
+  name: "windoor assembly"
+  description: "It opens, it closes, and you can see through it!"
   placement:
     mode: SnapgridCenter
   components:
@@ -51,8 +51,8 @@
 - type: entity
   parent: CMWindoorAssembly
   id: CMWindoorAssemblySecure
-  name: 安全玻璃门组件
-  description: 它可以打开，可以关闭，还能透过它看到另一边！这个看起来很结实。
+  name: "secure windoor assembly"
+  description: "It opens, it closes, and you can see through it! This one looks tough."
   components:
   - type: Sprite
     state: secure_assembly01

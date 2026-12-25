@@ -1,1 +1,1 @@
-rmc-television-title = 电视机
+﻿rmc-television-title = Television Set

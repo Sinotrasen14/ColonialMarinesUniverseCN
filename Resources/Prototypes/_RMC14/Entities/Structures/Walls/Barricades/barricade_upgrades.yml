@@ -11,7 +11,7 @@
 - type: entity
   parent: RMCBarricadeUpgradeBase
   id: RMCExplosiveUpgrade
-  name: 复合升级（++爆炸，++投射物，++火焰）
+  name: "composite upgrade (++Explosive, ++Projectile, ++Fire)"
   categories: [HideSpawnMenu]
   components:
   - type: RMCConstructionUpgrade
@@ -24,7 +24,7 @@
 - type: entity
   parent: RMCBarricadeUpgradeBase
   id: RMCBiohazardUpgrade
-  name: 生物危害升级（+燃烧）
+  name: "biohazard upgrade (+Burn)"
   categories: [HideSpawnMenu]
   components:
   - type: RMCConstructionUpgrade
@@ -37,7 +37,7 @@
 - type: entity
   parent: RMCBarricadeUpgradeBase
   id: RMCBruteUpgrade
-  name: 强化升级（+蛮兵）
+  name: "reinforced upgrade (+Brute)"
   categories: [HideSpawnMenu]
   components:
   - type: RMCConstructionUpgrade

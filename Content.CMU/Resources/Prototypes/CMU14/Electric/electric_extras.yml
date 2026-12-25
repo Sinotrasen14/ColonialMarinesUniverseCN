@@ -6,8 +6,8 @@
 - type: entity
   parent: CMHydroponicsTray
   id: RUMCMachineAutoHydroponicsTray
-  name: automatic hydroponics tray
-  description: A hydroponics tray with a pump and a tank of its own. Give it water and fertilizer, and power, plant a seed once, and it waters and feeds the plant, harvests it when it is ripe and plants the next seed packet from its seed slot.
+  name: 自动水培托盘
+  description: 一个自带水泵和水箱的水培托盘。给它水和肥料以及电力，种下一次种子，它就会为植物浇水和施肥，在成熟时收获，并从其种子槽中种下下一包种子。
   components:
   - type: GuideHelp
     guides:
@@ -53,8 +53,8 @@
 - type: entity
   parent: [ SolutionWelder, SolutionSmall, BaseWelder ]
   id: RUMCElectricWelder
-  name: electric welder
-  description: A welding tool that runs on a power cell instead of fuel. Put a charged cell in it and weld. Mind your eyes.
+  name: 电焊机
+  description: 一种使用电池而非燃料运行的焊接工具。放入一块充电电池即可焊接。注意保护眼睛。
   components:
   - type: GuideHelp
     guides:
@@ -118,8 +118,8 @@
 - type: entity
   parent: PowerCellRecharger
   id: RUMCMachineCharger
-  name: charger
-  description: Charges the power cell set in it much faster than the old recharger, as long as it has power.
+  name: 充电器
+  description: 只要通电，就能比旧式充电器更快地为放入其中的电池充电。
   components:
   - type: GuideHelp
     guides:
@@ -146,8 +146,8 @@
 - type: entity
   parent: BaseSMES
   id: RUMCMachineBatteryBuffer
-  name: battery buffer
-  description: A small energy store for the high voltage line. It takes in power when the generators make more than is used and gives it back when they make less. Join it through a cable terminal, as a big SMES is.
+  name: 电池缓冲器
+  description: 用于高压线路的小型储能装置。当发电机发电量大于用电量时它储存电力，当发电量不足时它释放电力。像大型 SMES 一样通过电缆终端接入。
   components:
   - type: GuideHelp
     guides:

@@ -1,0 +1,13 @@
+advertisement-chefvend-1 = 保证至少六成鸡蛋完好无损！
+advertisement-chefvend-2 = 米，米，宝贝。
+advertisement-chefvend-3 = 抹点黄油上去！
+advertisement-chefvend-4 = 你对得起你的盐吗？我们对得起。
+advertisement-chefvend-5 = 嗯，肉。
+advertisement-chefvend-6 = 驾驭面粉的力量。
+advertisement-chefvend-7 = 用我们银河闻名、屡获殊荣的烧烤酱，向顾客展示谁才是最棒的厨师。
+advertisement-chefvend-8 = 我就是喜欢那些好吃的生鸡蛋。
+advertisement-chefvend-9 = 享用一些美味的生鸡蛋吧！
+thankyou-chefvend-1 = 该开始做饭了！
+thankyou-chefvend-2 = 感谢你信任我们的优质食材！
+thankyou-chefvend-3 = 这应该能满足他们的渴望！
+thankyou-chefvend-4 = 去做那些汉堡吧！

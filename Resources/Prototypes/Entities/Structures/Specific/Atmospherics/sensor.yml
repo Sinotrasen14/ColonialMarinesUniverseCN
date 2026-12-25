@@ -33,8 +33,8 @@
 - type: entity
   parent: [AirSensorBase, StructureHealthMachineFlimsy]
   id: AirSensor
-  name: 空气传感器 | air sensor
-  description: 空气传感器。它能感知空气。 | Air sensor. It senses air.
+  name: "air sensor"
+  description: "Air sensor. It senses air."
   placement:
     mode: SnapgridCenter
   components:
@@ -93,8 +93,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: gsensor1}
-          false: {state: gsensor0}
+          True: {state: gsensor1}
+          False: {state: gsensor0}
   - type: Tag
     tags:
     - AirSensor
@@ -103,8 +103,8 @@
 - type: entity
   parent: [BaseItem, BaseItemDestructible]
   id: AirSensorAssembly
-  name: 空气传感器组件 | air sensor assembly
-  description: 空气传感器组件。空气传感器的组件？ | Air sensor assembly. An assembly of air sensors?
+  name: "air sensor assembly"
+  description: "Air sensor assembly. An assembly of air sensors?"
   components:
   - type: Item
     size: Small

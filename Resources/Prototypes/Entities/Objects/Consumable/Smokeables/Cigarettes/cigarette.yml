@@ -1,8 +1,8 @@
 - type: entity
   id: Cigarette
   parent: BaseCigar
-  name: 香烟 | cigarette
-  description: 一卷烟草和尼古丁。 | A roll of tobacco and nicotine.
+  name: "cigarette"
+  description: "A roll of tobacco and nicotine."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
@@ -37,9 +37,9 @@
 - type: entity
   id: SoakedCigarette
   parent: BaseCigar
-  name: 香烟 | cigarette
+  name: "cigarette"
   suffix: Soaked
-  description: 一卷浸泡过化学物质的烟草和尼古丁。 | A roll of tobacco and nicotine soaked in some chemical.
+  description: "A roll of tobacco and nicotine soaked in some chemical."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi
@@ -78,7 +78,7 @@
   id: CigaretteSyndicate
   suffix: syndicate
   parent: Cigarette
-  name: 香烟 | cigarette
+  name: "cigarette"
   components:
   - type: Solution
     solution:
@@ -91,7 +91,7 @@
 - type: entity
   id: CigaretteOmnizine
   parent: SoakedCigarette
-  name: 热狗水风味大爆发 | Hot Dog Water Flavor Explosion
+  name: "Hot Dog Water Flavor Explosion"
   components:
   - type: Solution
     solution:
@@ -104,7 +104,7 @@
 - type: entity
   id: CigaretteIron
   parent: SoakedCigarette
-  name: 锈橙色巴哈爆炸 | Rusty Orange Baja Blast
+  name: "Rusty Orange Baja Blast"
   components:
   - type: Solution
     solution:
@@ -117,7 +117,7 @@
 - type: entity
   id: CigaretteTricordrazine
   parent: SoakedCigarette
-  name: 甘草什锦糖 | Licorice Allsorts
+  name: "Licorice Allsorts"
   components:
   - type: Solution
     solution:
@@ -130,7 +130,7 @@
 - type: entity
   id: CigaretteDylovene
   parent: SoakedCigarette
-  name: 小便池除臭块溶解剂 | Urinal Cake Dissolver
+  name: "Urinal Cake Dissolver"
   components:
   - type: Solution
     solution:
@@ -143,7 +143,7 @@
 - type: entity
   id: CigaretteDermaline
   parent: SoakedCigarette
-  name: 芦荟花生酱混合 | Aloe Peanut Butter Medley
+  name: "Aloe Peanut Butter Medley"
   components:
   - type: Solution
     solution:
@@ -156,7 +156,7 @@
 - type: entity
   id: CigaretteArithrazine
   parent: SoakedCigarette
-  name: 罗马管道工厂 | Roman Pipe Works
+  name: "Roman Pipe Works"
   components:
   - type: Solution
     solution:
@@ -169,7 +169,7 @@
 - type: entity
   id: CigaretteNutriment
   parent: SoakedCigarette
-  name: 奶奶的圣诞水果蛋糕 | Grandma's Christmas Fruitcake
+  name: "Grandma's Christmas Fruitcake"
   components:
   - type: Solution
     solution:
@@ -182,7 +182,7 @@
 - type: entity
   id: CigaretteBicaridine
   parent: SoakedCigarette
-  name: 湿狗增强型香烟 | Wet Dog Enhanced Cigarette
+  name: "Wet Dog Enhanced Cigarette"
   components:
   - type: Solution
     solution:
@@ -195,7 +195,7 @@
 - type: entity
   id: CigaretteDexalin
   parent: SoakedCigarette
-  name: 落基山麝香 | Rocky Mountain Musk
+  name: "Rocky Mountain Musk"
   components:
   - type: Solution
     solution:
@@ -208,7 +208,7 @@
 - type: entity
   id: CigaretteSaline
   parent: SoakedCigarette
-  name: 北大西洋邮轮 | North Atlantic Cruise
+  name: "North Atlantic Cruise"
   components:
   - type: Solution
     solution:
@@ -221,7 +221,7 @@
 - type: entity
   id: CigaretteBbqSauce
   parent: SoakedCigarette
-  name: 辛辣木香 | Spicy Wood Aroma
+  name: "Spicy Wood Aroma"
   components:
   - type: Solution
     solution:
@@ -234,7 +234,7 @@
 - type: entity
   id: CigaretteFrezon
   parent: SoakedCigarette
-  name: 大气冒险 | Atmospheric Adventure
+  name: "Atmospheric Adventure"
   components:
   - type: Solution
     solution:
@@ -247,7 +247,7 @@
 - type: entity
   id: CigaretteCapsaicinOil
   parent: SoakedCigarette
-  name: 冷P | Chilly P
+  name: "Chilly P"
   components:
   - type: Solution
     solution:
@@ -260,7 +260,7 @@
 - type: entity
   id: CigaretteRadium
   parent: SoakedCigarette
-  name: 前射线 | Ex Ray
+  name: "Ex Ray"
   components:
   - type: Solution
     solution:
@@ -273,7 +273,7 @@
 - type: entity
   id: CigaretteHaloperidol
   parent: SoakedCigarette
-  name: 温牛提取物 | Warm Bovine Extract
+  name: "Warm Bovine Extract"
   components:
   - type: Solution
     solution:
@@ -286,7 +286,7 @@
 - type: entity
   id: CigaretteLaughter
   parent: SoakedCigarette
-  name: 小丑相邻加成 | Clown Adjacency Bonus
+  name: "Clown Adjacency Bonus"
   components:
   - type: Solution
     solution:
@@ -299,7 +299,7 @@
 - type: entity
   id: CigaretteLipolicide
   parent: SoakedCigarette
-  name: 80年代健身操 | 80's Workout Routine
+  name: "80's Workout Routine"
   components:
   - type: Solution
     solution:
@@ -312,7 +312,7 @@
 - type: entity
   id: CigaretteSodiumPolyacrylate
   parent: SoakedCigarette
-  name: 不健康习惯 | Unhealthy Habits
+  name: "Unhealthy Habits"
   components:
   - type: Solution
     solution:
@@ -325,7 +325,7 @@
 - type: entity
   id: CigaretteMold
   parent: SoakedCigarette
-  name: 水槽下的体验 | Beneath The Sink Experience
+  name: "Beneath The Sink Experience"
   components:
   - type: Solution
     solution:
@@ -338,7 +338,7 @@
 - type: entity
   id: CigaretteLicoxide
   parent: SoakedCigarette
-  name: 唤醒电话 | Wake Up Call
+  name: "Wake Up Call"
   components:
   - type: Solution
     solution:
@@ -351,7 +351,7 @@
 - type: entity
   id: CigaretteWeldingFuel
   parent: SoakedCigarette
-  name: 等离子酱 | Plasma Sauce
+  name: "Plasma Sauce"
   components:
   - type: Solution
     solution:
@@ -364,7 +364,7 @@
 - type: entity
   id: CigaretteRobustHarvest
   parent: SoakedCigarette
-  name: 嬉皮浪漫小说 | Hippie Romance Novel
+  name: "Hippie Romance Novel"
   components:
   - type: Solution
     solution:
@@ -377,7 +377,7 @@
 - type: entity
   id: CigarettePhlogiston
   parent: SoakedCigarette
-  name: 龙之约会模拟 | Dragon Dating Sim
+  name: "Dragon Dating Sim"
   components:
   - type: Solution
     solution:
@@ -390,7 +390,7 @@
 - type: entity
   id: CigaretteBanana
   parent: SoakedCigarette
-  name: Pun Pun的热带度假胜地 | Pun Pun's Tropical Getaway
+  name: "Pun Pun's Tropical Getaway"
   components:
   - type: Solution
     solution:
@@ -403,7 +403,7 @@
 - type: entity
   id: CigaretteBlackPepper
   parent: SoakedCigarette
-  name: 英式香料 | English Spice
+  name: "English Spice"
   components:
   - type: Solution
     solution:

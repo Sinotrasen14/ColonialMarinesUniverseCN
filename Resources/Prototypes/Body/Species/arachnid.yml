@@ -184,43 +184,43 @@
     sprite: Mobs/Species/Arachnid/parts.rsi
 
 - type: entity
-  parent: [ OrganBaseTorso, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorso, OrganArachnidExternal ] # CMU14
   id: OrganArachnidTorso
 
 - type: entity
-  parent: [ OrganBaseHead, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHead, OrganArachnidExternal ] # CMU14
   id: OrganArachnidHead
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganArachnidExternal ] # CMU14
   id: OrganArachnidArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganArachnidExternal ] # CMU14
   id: OrganArachnidArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganArachnidExternal ] # CMU14
   id: OrganArachnidHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganArachnidExternal ] # CMU14
   id: OrganArachnidHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganArachnidExternal ] # CMU14
   id: OrganArachnidLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganArachnidExternal ] # CMU14
   id: OrganArachnidLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganArachnidExternal ] # CMU14
   id: OrganArachnidFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganArachnidExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganArachnidExternal ] # CMU14
   id: OrganArachnidFootRight
 
 - type: entity
@@ -228,7 +228,7 @@
   id: OrganArachnidBrain
 
 - type: entity
-  parent: [ OrganArachnidVisual, OrganBaseEyes, OrganArachnidInternal ]
+  parent: [ CMUOrganSpeciesEyes, OrganArachnidVisual, OrganBaseEyes, OrganArachnidInternal ] # CMU14
   id: OrganArachnidEyes
 
 - type: entity

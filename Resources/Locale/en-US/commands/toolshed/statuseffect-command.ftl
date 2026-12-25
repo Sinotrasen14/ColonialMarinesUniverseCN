@@ -1,8 +1,8 @@
 command-description-statuseffect-add =
-    以秒为单位增加指定状态效果的持续时间，或创建一个持续时间等于该时间的状态效果。
+    Adds time in seconds to a given status effect's duration, or creates one with a duration equal to time.
 command-description-statuseffect-update =
-    将状态效果的持续时间设为输入时间与现有时间中较大的一个。如果时间为0，持续时间将为无限。
+    Sets the duration of a status effect to the higher of the inputted time or existing time. If time is 0, duration will be infinite.
 command-description-statuseffect-set =
-    将状态效果的持续时间设为输入的秒数。如果时间为0，持续时间将为无限。
+    Sets the duration of a status effect to the inputted time in seconds. If time is 0, duration will be infinite.
 command-description-statuseffect-remove =
-    按原型从指定状态效果中移除时间。如果未设置时间，则移除该状态效果。
+    Removes a time from a given status effect by prototype. If time isn't set, removes the status effect.

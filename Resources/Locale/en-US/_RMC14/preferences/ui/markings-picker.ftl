@@ -1,1 +1,1 @@
-markings-category-Eyes = 眼睛
+markings-category-Eyes = Eyes

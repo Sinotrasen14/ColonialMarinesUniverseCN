@@ -12,7 +12,7 @@
 - type: entity
   parent: MindRoleGhostRoleSoloAntagonist
   id: MindRoleCMURogueSurvivorJoe
-  name: Rogue Survivor Working Joe Mind Role
+  name: 流氓幸存者工作乔思维角色
   components:
   - type: MindRole
     roleType: CMUHostileSurvivor
@@ -24,7 +24,7 @@
 - type: entity
   parent: MindRoleCMURogueSurvivorJoe
   id: MindRoleCMURogueSurvivorJoeLasalle
-  name: Rogue Lasalle Survivor Working Joe Mind Role
+  name: 流氓拉萨尔幸存者工作乔思维角色
   components:
   - type: RoleBriefing
     briefing: cmu-rogue-survivor-joe-lasalle-briefing
@@ -46,8 +46,8 @@
 - type: entity
   parent: CMURogueJoeDirectiveBase
   id: CMURogueJoeDirectiveSpecimen
-  name: Preserve the organism.
-  description: Xenomorphs and neomorphs are the asset. Do not harm them, and do not let the humans harm them.
+  name: 保护该生物体。
+  description: 异形和新异形是资产。不要伤害它们，也不要让人类伤害它们。
   components:
   - type: Objective
     icon:
@@ -56,8 +56,8 @@
 - type: entity
   parent: CMURogueJoeDirectiveBase
   id: CMURogueJoeDirectiveSurvivors
-  name: Eliminate the surviving colonists.
-  description: Special Order 939 classifies the surviving colony personnel as expendable.
+  name: 消灭幸存的殖民者。
+  description: 第939号特别命令将幸存的殖民地人员归类为可牺牲人员。
   components:
   - type: Objective
     icon:
@@ -66,8 +66,8 @@
 - type: entity
   parent: CMURogueJoeDirectiveBase
   id: CMURogueJoeDirectiveWitnesses
-  name: Leave no witnesses.
-  description: Rescuers, marines and anyone else who comes for the survivors must not report what they saw here.
+  name: 不留活口。
+  description: 救援人员、海军陆战队员以及任何为幸存者而来的人都不得报告他们在此所见的一切。
   components:
   - type: Objective
     icon:
@@ -76,8 +76,8 @@
 - type: entity
   parent: CMURogueJoeDirectiveBase
   id: CMURogueJoeDirectiveDemeanour
-  name: Keep to your service protocols.
-  description: Stay polite and patient. You walk, you do not run, and you do not stop.
+  name: 遵守你的服务协议。
+  description: 保持礼貌和耐心。你步行，不奔跑，也不停下。
   components:
   - type: Objective
     icon:

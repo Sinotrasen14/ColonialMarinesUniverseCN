@@ -1,1 +1,1 @@
-construction-recipe-closet-freezer = 冷冻柜
+construction-recipe-closet-freezer = closet freezer

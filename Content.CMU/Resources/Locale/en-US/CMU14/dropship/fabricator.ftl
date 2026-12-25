@@ -1,16 +1,15 @@
-cmu-dropship-fabricator-filter-title = 按武器筛选
-cmu-dropship-fabricator-filter-all = 全部 ({$count})
+cmu-dropship-fabricator-filter-title = FILTER BY WEAPON
+cmu-dropship-fabricator-filter-all = All ({$count})
 cmu-dropship-fabricator-filter-weapon = {$weapon} ({$count})
-cmu-dropship-fabricator-filter-support = 支持与实用工具 ({$count})
-cmu-dropship-fabricator-search-placeholder = 搜索武器或弹药...
-cmu-dropship-fabricator-equipment = 设备 ({$count})
-cmu-dropship-fabricator-ammo = 弹药 ({$count})
-cmu-dropship-fabricator-item-weapon = 为: {$weapon}
-cmu-dropship-fabricator-item-penetration = 穿甲: {$ap} | 地板穿透: {$levels ->
-    [0] 无
-    [one] 1 格
-   *[other] {$levels} 格
+cmu-dropship-fabricator-filter-support = Support & Utility ({$count})
+cmu-dropship-fabricator-search-placeholder = Search weapons or ammo...
+cmu-dropship-fabricator-equipment = EQUIPMENT ({$count})
+cmu-dropship-fabricator-ammo = AMMUNITION ({$count})
+cmu-dropship-fabricator-item-weapon = For: {$weapon}
+cmu-dropship-fabricator-item-penetration = Armor piercing: {$ap} | Floor penetration: {$levels ->
+    [0] none
+    [one] 1 level
+   *[other] {$levels} levels
 }
-cmu-dropship-fabricator-item-penetration-max = 穿甲: {$ap} | 地板穿透：最大
-cmu-dropship-fabricator-no-equipment = 未找到匹配的设备。
-cmu-dropship-fabricator-no-ammo = 没有匹配的弹药。
+cmu-dropship-fabricator-no-equipment = No matching equipment.
+cmu-dropship-fabricator-no-ammo = No matching ammunition.

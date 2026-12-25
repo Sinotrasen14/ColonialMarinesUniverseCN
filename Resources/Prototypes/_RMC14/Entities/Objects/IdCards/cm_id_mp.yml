@@ -1,7 +1,7 @@
 - type: entity
   parent: CMIDCardSilver
   id: CMIDCardChiefMP
-  name: 宪兵队长身份卡
+  name: "chief MP ID card"
   components:
   - type: PresetIdCard
     job: CMChiefMP
@@ -9,7 +9,7 @@
 - type: entity
   parent: CMIDCardBase
   id: CMIDCardMilitaryWarden
-  name: 典狱长身份证
+  name: "warden ID card"
   components:
   - type: PresetIdCard
     job: CMMilitaryWarden
@@ -17,7 +17,7 @@
 - type: entity
   parent: CMIDCardBase
   id: CMIDCardMilitaryPolice
-  name: 宪兵身份证
+  name: "military police ID card"
   components:
   - type: PresetIdCard
     job: CMMilitaryPolice

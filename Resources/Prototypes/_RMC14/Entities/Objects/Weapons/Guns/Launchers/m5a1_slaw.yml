@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCBaseWeaponLauncher
   id: RMCWeaponLauncherDisposable
-  name: M5A1 肩射反装甲武器
-  description: M5A1 SLAW 是一种轻型单发反装甲武器，能够打击最远 1,000 米距离上的敌方车辆。其完全为一次性使用，发射后火箭发射器即被丢弃。收纳状态下，SLAW 系统由一个水密碳纤维复合材料防爆管组成，其内部是装有导弹的铝制发射管。该武器通过按压扳机握把上的击发按钮来发射。它采用肩射方式瞄准并发射。
+  name: "M5A1 SLAW"
+  description: "The M5A1 SLAW is a lightweight one-shot anti-armor weapon capable of engaging enemy vehicles at ranges up to 1,000m. Fully disposable, the rocket's launcher is discarded after firing. When stowed, the SLAW system consists of a watertight carbon-fiber composite blast tube, inside of which is an aluminum launch tube containing the missile. The weapon is fired by pushing a charge button on the trigger grip. It is sighted and fired from the shoulder."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/RocketLaunchers/m5a1_disposable.rsi
@@ -42,7 +42,7 @@
   parent: [BaseItem, RMCBaseMeleeWeapon]
   id: RMCWeaponLauncherDisposableFolded
   name: M5A1 SLAW
-  description: M5A1 SLAW反坦克火箭筒，为便于储存进行了紧凑化设计。
+  description: "An M5A1 SLAW Anti-Tank RPG, compacted for easier storage."
   suffix: Folded
   components:
   - type: Sprite

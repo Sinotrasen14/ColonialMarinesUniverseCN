@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RMCBucket
-  name: 桶
-  description: 这是一个桶。可容纳120个单位。
+  name: "bucket"
+  description: "It's a bucket. Holds 120 units."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/Janitorial/bucket.rsi
@@ -73,8 +73,8 @@
 - type: entity
   parent: RMCBucket
   id: CMBucketMop
-  name: 拖把桶
-  description: 一个较大的桶，通常与拖把配合使用。可容纳240个单位
+  name: "mop bucket"
+  description: "A larger bucket, typically used with a mop. Holds 240 units"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/Janitorial/mopbucket.rsi
@@ -99,8 +99,8 @@
 - type: entity
   parent: RMCBucket
   id: RMCBucketJanitorial
-  name: 保洁桶
-  description: 这是一个能装进保洁推车的大桶。可容纳500个单位。
+  name: "janitorial bucket"
+  description: "It's a large bucket that fits in a janitorial cart. Holds 500 units."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/Janitorial/janibucket.rsi
@@ -146,8 +146,8 @@
 - type: entity
   parent: RMCBucketJanitorial
   id: RMCReagentJug
-  name: 试剂壶
-  description: 一个由非反应性塑料制成的大壶，能够将大量各种化学物质运送到需要的地方。可容纳500单位。
+  name: "reagent jug"
+  description: "A large jug made of non-reactive plastic, capable of carrying large amounts of diverse chemicals to wherever they are needed. Holds 500 units."
   components:
   - type: CMUSpillWhenStoredOpen # CMU14: spills in storage without a lid
   - type: Shakeable # CMU14: lid-closed Mix verb (OpenableSystem blocks it while the lid is off)
@@ -189,5 +189,5 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}

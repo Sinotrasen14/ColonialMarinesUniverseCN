@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCDropshipAttachmentAmmo
   id: CMUDropshipMixedGauBelt
-  name: GAU-21 mixed ammunition belt carrier
-  description: An empty two-crate GAU belt carrier. Use a powerloader to insert GAU crates in slot order, then mount the carrier on a GAU-21. Every round cycles through the two slots, skipping exhausted crates. Partially used crates can combine to supply a full burst. Eject crates using the slot verbs to change the sequence.
+  name: GAU-21 混合弹药带载具
+  description: 一个空的双箱 GAU 弹药带载具。使用动力装载机按槽位顺序装入 GAU 弹药箱，然后将载具安装到 GAU-21 上。每一发子弹都会依次经过两个槽位，跳过已耗尽的弹药箱。部分使用的弹药箱可以合并以提供一次完整连射。使用槽位动词弹出弹药箱以更改顺序。
   components:
   - type: Sprite
     layers:

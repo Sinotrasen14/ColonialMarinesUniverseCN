@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseItem
   id: GasPipeSansLayersIndestructible
-  name: 燃气管道 | gas pipe
-  description: 储存燃气。 | Holds gas.
+  name: "gas pipe"
+  description: "Holds gas."
   placement:
     mode: SnapgridCenter
   components:
@@ -317,8 +317,8 @@
 - type: entity
   id: GasPipeBroken
   parent: [GasPipeSansLayersIndestructible, BaseGasPipeLayers, StructureHealthFurniture]
-  name: 破裂的管道 | broken pipe
-  description: 它曾经用来装气体。 | It used to hold gas.
+  name: "broken pipe"
+  description: "It used to hold gas."
   components:
   - type: Sprite
     layers:
@@ -339,8 +339,8 @@
 - type: entity
   parent: GasPipeBase
   id: GasPipeManifold
-  name: 燃气管道歧管 | gas pipe manifold
-  description: 允许将不同配置的燃气管道连接在一起。 | Allows gas pipes of different configurations to be connected together.
+  name: "gas pipe manifold"
+  description: "Allows gas pipes of different configurations to be connected together."
   placement:
     mode: SnapgridCenter
   components:

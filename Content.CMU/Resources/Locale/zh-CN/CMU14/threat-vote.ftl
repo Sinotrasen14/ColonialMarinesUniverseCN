@@ -1,0 +1,17 @@
+au14-threat-ghost-role-name = 威胁
+au14-threat-leader-ghost-role-name = 威胁首领
+au14-threat-ghost-role-description = 作为本轮未被认领的威胁身体加入。
+au14-threat-ghost-role-rules = 你是本轮威胁。遵循你的威胁目标。
+au14-threat-vote-title = 威胁投票
+au14-threat-vote-option-xeno = 异形威胁
+au14-threat-vote-option-abominations = 生物形态威胁
+au14-threat-vote-option-cultist-xeno = 血教徒 + 异形威胁
+au14-threat-vote-option-tribal = 部落威胁
+au14-threat-vote-option-ape = 猿类威胁
+au14-threat-vote-option-wendigo = 温迪戈威胁
+au14-threat-vote-round-join-blocked = 你被选中参与威胁抽取。在你的威胁分配待定期间，你无法以其他角色加入。
+au14-threat-vote-colony-fall-observer-warning = 威胁预计在约 {$min} 至 {$max} 分钟后出现，并将在足够多玩家表示感兴趣时部署。你的投票计为感兴趣。你可以在“威胁与第三方”中撤回；加入其他角色会移除你的兴趣。
+au14-threat-vote-observer-notice = 威胁投票选中了 {$threat}。你的投票计为感兴趣。你可以在“威胁与第三方”中撤回；加入其他角色会移除你的兴趣。
+au14-threat-vote-opted-out-return-to-lobby = "威胁投票选中了 {$threat}，但该威胁在你的偏好设置中已禁用。你已被送回大厅，可以自由加入进行中游戏（JIP）。"
+au14-threat-not-selected-return-to-lobby = "你未被选为本轮威胁。你已被送回大厅，可以自由加入进行中游戏（JIP）。"
+cmu-threat-marker-shortfall-announcement = {$kind} 生成点不足：行星 '{$planet}' 上的 '{$source}' 拥有的生成标记少于所需身体数量（{$short}）。本轮继续；没有标记的身体将不会生成。

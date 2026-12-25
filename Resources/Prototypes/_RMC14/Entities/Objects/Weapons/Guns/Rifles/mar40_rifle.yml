@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
   id: WeaponRifleMAR40
-  name: MAR-40 战斗步枪
-  description: 廉价、可靠的突击步枪，使用7.62×39毫米弹药。常见于罪犯或雇佣兵手中，或是UPP或CLF手中。
+  name: "MAR-40 battle rifle"
+  description: "A cheap, reliable assault rifle chambered in 7.62x39mm. Commonly found in the hands of criminals or mercenaries, or in the hands of the UPP or CLF."
   suffix: Filled
   components:
   - type: Sprite
@@ -117,8 +117,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineRifleMAR40
-  name: MAR弹匣（7.62×39毫米）
-  description: MAR系列枪械的7.62×39毫米弹匣。
+  name: "MAR magazine (7.62x39mm)"
+  description: "A 7.62x39mm magazine for the MAR series of firearms."
   components:
   - type: Tag
     tags:
@@ -144,8 +144,8 @@
 - type: entity
   parent: RMCMagazineRifleMAR40
   id: RMCMagazineRifleMAR40Ext
-  name: MAR 扩容弹匣（7.62×39毫米）
-  description: 一把7.62×39毫米MAR弹匣，其载弹量比普通弹匣更多。
+  name: "MAR extended magazine (7.62x39mm)"
+  description: "A 7.62x39mm MAR magazine, this one carries more rounds than the average magazine."
   components:
   - type: Tag
     tags:
@@ -175,8 +175,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: RMCMagazineMar50LMG
-  name: MAR弹鼓（7.62x39mm）
-  description: 用于MAR-50轻机枪的7.62x39毫米弹鼓。
+  name: "MAR drum magazine (7.62x39mm)"
+  description: "A 7.62x39mm drum magazine for the MAR-50 LMG."
   components:
   - type: Tag
     tags:
@@ -203,8 +203,8 @@
 - type: entity
   parent: CMBaseCartridgeRifle
   id: RMCCartridgeRifleMAR40
-  name: 枪弹（7.62×39毫米）
-  description: 一发7.62×39毫米步枪弹
+  name: "Cartridge (7.62x39mm)"
+  description: "A 7.62x39mm rifle cartridge"
   components:
   - type: Tag
     tags:

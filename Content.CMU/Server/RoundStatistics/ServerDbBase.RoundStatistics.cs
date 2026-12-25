@@ -22,6 +22,8 @@ public abstract partial class ServerDbBase
         var modes = new List<CMURoundModeStatistics>
         {
             BuildModeStatistics(records, CMURoundStatisticsPreset.DistressSignal, "Distress Signal", "Xeno", "Govfor"),
+            BuildModeStatistics(records, CMURoundStatisticsPreset.NuclearWar, "Nuclear War", "Xeno", "Govfor"),
+            BuildModeStatistics(records, CMURoundStatisticsPreset.Crash, "Crash", "Xeno", "Govfor"),
             BuildModeStatistics(records, CMURoundStatisticsPreset.Insurgency, "Insurgency", "Govfor", "CLF"),
             BuildModeStatistics(records, CMURoundStatisticsPreset.ColonyFall, "Colony Fall", "Colonists", "Threat"),
             BuildModeStatistics(records, CMURoundStatisticsPreset.ForceOnForce, "Force on Force", "Govfor", "Opfor"),

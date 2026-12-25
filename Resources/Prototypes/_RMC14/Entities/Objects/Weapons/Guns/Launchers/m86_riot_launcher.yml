@@ -1,8 +1,8 @@
 - type: entity
-  name: M81 防暴榴弹发射器
+  name: "M81 Riot grenade launcher"
   parent: [ RMCBaseWeaponGrenadeLauncher ]
   id: RMCWeaponLauncherM81
-  description: M81防暴榴弹发射器是一款单发、肩射、折开式榴弹发射器，专为警察使用低致命弹药而设计。
+  description: "The M81 riot grenade launcher is a single-shot, shoulder-fired, break-action grenade launcher designed for police use with Less-lethal munitions."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/GrenadeLaunchers/m81.rsi
@@ -30,8 +30,8 @@
     visuals:
       enum.BreechVisuals.Open:
         enum.BreechVisuals.Open:
-          true: {state: bolt-open}
-          false: {state: base}
+          True: {state: bolt-open}
+          False: {state: base}
   - type: UniqueAction
   - type: BreechLoaded
     needOpenClose: false

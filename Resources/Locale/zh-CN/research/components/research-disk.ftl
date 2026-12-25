@@ -1,0 +1,1 @@
+research-disk-inserted = 你插入磁盘，为服务器增加了{$points}点。

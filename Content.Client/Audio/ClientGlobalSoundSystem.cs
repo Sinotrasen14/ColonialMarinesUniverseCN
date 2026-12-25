@@ -31,6 +31,7 @@ public sealed partial class ClientGlobalSoundSystem : SharedGlobalSoundSystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeNetworkEvent<AdminSoundEvent>(PlayAdminSound);
         SubscribeNetworkEvent<CMUStopAdminSoundEvent>(OnCMUStopAdminSound); // CMU14: stop admin audio on request.
+        SubscribeNetworkEvent<CMUFadedAdminSoundEvent>(OnCMUFadedAdminSound); // CMU14: admin music with fades.
         Subs.CVar(_cfg, CCVars.AdminSoundsEnabled, ToggleAdminSound, true);
         Subs.CVar(_cfg, CCVars.CMUBgmVolume, SetBgmVolume, true); // CMU14
 

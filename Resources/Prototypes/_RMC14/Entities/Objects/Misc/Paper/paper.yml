@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseItem
   id: CMBasePaper
-  name: 纸
-  description: 一张白纸。
+  name: "paper"
+  description: "A piece of white paper."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/paper.rsi
@@ -66,7 +66,7 @@
       components:
       - Xeno
   - type: FixedIdentity
-    name: rmc 论文
+    name: rmc-paper
     whitelist:
       components:
       - Xeno
@@ -104,7 +104,7 @@
 - type: entity
   parent: CMBasePaperFaxable
   id: CMPaper
-  name: 纸
+  name: "paper"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/paper.rsi
@@ -131,7 +131,7 @@
 - type: entity
   parent: CMPaperWritten
   id: CMPaperJudgement
-  name: 审判
+  name: "judgement"
   components:
   - type: Paper
     content: "For crimes against the station, the offender is sentenced to:"
@@ -139,7 +139,7 @@
 - type: entity
   parent: CMPaperWritten
   id: CMPaperAlmayerStorage
-  name: 阿尔迈耶紧急储物便条
+  name: "almayer emergency storage note"
   components:
   - type: Paper
     content: "Hey Garry, I got the boys to move most of the emergency supplies down into the ASRS hold just like ya' asked. Next time you're around Chinook I'll buy you a beer ok?"
@@ -147,7 +147,7 @@
 - type: entity
   parent: CMPaper
   id: RMCPaperAegisInfoFax
-  name: 最高指挥部传输
+  name: "High Command Transmission"
   suffix: RMC
   components:
   - type: Paper
@@ -219,8 +219,8 @@
 - type: entity
   parent: CMBasePaper
   id: RMCPaperRequisitionInvoice
-  name: 请购发票
-  description: '一个等待审批的官僚单元。'
+  name: "requisition invoice"
+  description: "A single unit of bureaucracy awaiting for approval."
   components:
   - type: Sprite
     layers:
@@ -249,7 +249,7 @@
 - type: entity
   parent: CMPaper
   id: RMCPaperWeYa
-  name: 维兰德-汤谷官方文件
+  name: "weyland-yutani official document"
   components:
   - type: PaperVisuals
     headerImagePath: "/Textures/_RMC14/Interface/Paper/paper_heading_weya.svg.96dpi.png"
@@ -258,4 +258,4 @@
 - type: entity
   parent: RMCPaperWeYa
   id: RMCPaperWeYaLiaison
-  name: Weyland-Yutani文档
+  name: "weyland-yutani document"

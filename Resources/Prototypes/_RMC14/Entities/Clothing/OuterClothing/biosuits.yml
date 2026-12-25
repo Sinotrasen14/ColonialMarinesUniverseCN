@@ -12,8 +12,8 @@
 - type: entity
   parent: RMCBaseBioSuit
   id: RMCSuitBioGeneral
-  name: 生物防护服
-  description: 用于防止生物污染的防护服。
+  name: "bio suit"
+  description: "A suit that protects against biological contamination."
   suffix: Generic, RMC
   components:
   - type: Sprite
@@ -65,8 +65,8 @@
 - type: entity
   parent: RMCBaseBioSuit
   id: RMCSuitBioWeYa
-  name: WeYu-TSS MK I - 生物防护服
-  description: “维兰德
+  name: "WeYu-TSS MK I - bio suit"
+  description: "The 'Weyland-Yutani TerraScientia bio-suit MK I'. An advanced light-weight bio-suit developed in-house by Weyland-Yutani. It's a suit that protects against biological contamination."
   suffix: Generic, WeYu
   components:
   - type: Sprite

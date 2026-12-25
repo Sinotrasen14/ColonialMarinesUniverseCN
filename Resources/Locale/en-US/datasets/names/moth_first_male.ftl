@@ -1,94 +1,94 @@
 # Agrius
-names-moth-first-male-dataset-1 = 阿格里乌斯
+names-moth-first-male-dataset-1 = Agrius
 
 # Attacus atlas
-names-moth-first-male-dataset-2 = 阿特拉斯
+names-moth-first-male-dataset-2 = Atlas
 
 # Attacus
-names-moth-first-male-dataset-3 = 皇蛾
+names-moth-first-male-dataset-3 = Attacus
 
 # Attacus caesar
-names-moth-first-male-dataset-4 = 凯撒
+names-moth-first-male-dataset-4 = Caesar
 
 # Coscinocera hercules
-names-moth-first-male-dataset-5 = 赫拉克勒斯
+names-moth-first-male-dataset-5 = Hercules
 
 # Itame brunneata, "Rannoch Looper"
-names-moth-first-male-dataset-6 = 兰诺赫
+names-moth-first-male-dataset-6 = Rannoch
 
 # Acosmeryx socrates
-names-moth-first-male-dataset-7 = 苏格拉底
+names-moth-first-male-dataset-7 = Socrates
 
 # Saturniidae solus
-names-moth-first-male-dataset-8 = 索鲁斯
+names-moth-first-male-dataset-8 = Solus
 
 ## Other languages
 # Hebrew עש "moth"
-names-moth-first-male-dataset-9 = 阿什
+names-moth-first-male-dataset-9 = Ash
 
 # Persian "fire"
-names-moth-first-male-dataset-10 = 阿扎尔
+names-moth-first-male-dataset-10 = Azar
 
 # German "emperor" descendant of the Latin caesar
-names-moth-first-male-dataset-11 = 凯泽
+names-moth-first-male-dataset-11 = Kaiser
 
 # Latin "king"
-names-moth-first-male-dataset-12 = 雷克斯
+names-moth-first-male-dataset-12 = Rex
 
 # Sanskrit "darkness" or "dust"
-names-moth-first-male-dataset-13 = 罗阇
+names-moth-first-male-dataset-13 = Rajas
 
 # Greek "clothes moth"
-names-moth-first-male-dataset-14 = 斯科罗斯
+names-moth-first-male-dataset-14 = Skoros
 
 ## Myth and legend
 # Legendary king of the Britons who crafted wings and died in his attempt at flight
-names-moth-first-male-dataset-15 = 布拉杜德
+names-moth-first-male-dataset-15 = Bladud
 
 # Father of Icarus
-names-moth-first-male-dataset-16 = 代达罗斯
+names-moth-first-male-dataset-16 = Daedalus
 
 # Greek primordial deity of darkness
-names-moth-first-male-dataset-17 = 厄瑞玻斯
+names-moth-first-male-dataset-17 = Erebus
 
 # The classic
-names-moth-first-male-dataset-18 = 伊卡洛斯
+names-moth-first-male-dataset-18 = Icarus
 
 # Hindu figure, similar to Icarus
-names-moth-first-male-dataset-19 = 贾塔尤
+names-moth-first-male-dataset-19 = Jatayu
 
 # Japanese reading of 夸父（こほ）
-names-moth-first-male-dataset-20 = 夸父
+names-moth-first-male-dataset-20 = Koho
 
 # Chinese giant 夸父, similar to Icarus
-names-moth-first-male-dataset-21 = 夸父
+names-moth-first-male-dataset-21 = Kuafu
 
 # More commonly-known fall-from-heaven figure
-names-moth-first-male-dataset-22 = 路西法
+names-moth-first-male-dataset-22 = Lucifer
 
 # Arthurian wizard
-names-moth-first-male-dataset-23 = 梅林
+names-moth-first-male-dataset-23 = Merlin
 
 # Another Greek figure, similar to Icarus
-names-moth-first-male-dataset-24 = 法厄同
+names-moth-first-male-dataset-24 = Phaethon
 
 # Rendering of Bladud from the Welsh blaidd "wolf" + iudd "lord"
-names-moth-first-male-dataset-25 = 沃尔福德
+names-moth-first-male-dataset-25 = Wolford
 
 ## Fun names
-names-moth-first-male-dataset-26 = 王牌
-names-moth-first-male-dataset-27 = 河鼓二
-names-moth-first-male-dataset-28 = 尘尘
-names-moth-first-male-dataset-29 = 开局
-names-moth-first-male-dataset-30 = 鹰
-names-moth-first-male-dataset-31 = 蛾修
-names-moth-first-male-dataset-32 = 蒂莫西
+names-moth-first-male-dataset-26 = Ace
+names-moth-first-male-dataset-27 = Altair
+names-moth-first-male-dataset-28 = Dusty
+names-moth-first-male-dataset-29 = Gambit
+names-moth-first-male-dataset-30 = Hawk
+names-moth-first-male-dataset-31 = Mothew
+names-moth-first-male-dataset-32 = Timothy
 
 ## Common names, filler
-names-moth-first-male-dataset-33 = 亚设
-names-moth-first-male-dataset-34 = 以撒
-names-moth-first-male-dataset-35 = 罗曼
-names-moth-first-male-dataset-36 = 撒母耳
-names-moth-first-male-dataset-37 = 塞巴斯蒂安
-names-moth-first-male-dataset-38 = 塞拉斯
-names-moth-first-male-dataset-39 = 西蒙
+names-moth-first-male-dataset-33 = Asher
+names-moth-first-male-dataset-34 = Isaac
+names-moth-first-male-dataset-35 = Roman
+names-moth-first-male-dataset-36 = Samuel
+names-moth-first-male-dataset-37 = Sebastian
+names-moth-first-male-dataset-38 = Silas
+names-moth-first-male-dataset-39 = Simon

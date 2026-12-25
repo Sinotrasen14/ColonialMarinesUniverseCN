@@ -46,8 +46,8 @@
 - type: entity
   parent: BaseFoodPlate
   id: FoodPlate
-  name: 大盘子 | large plate
-  description: 大盘子，非常适合盛放面包。 | A large plate, excellent for bread.
+  name: "large plate"
+  description: "A large plate, excellent for bread."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/plates.rsi
@@ -77,8 +77,8 @@
 - type: entity
   parent: BaseItem
   id: FoodPlateTrash
-  name: 破碎的盘子 | broken plate
-  description: 一个破碎的盘子。毫无用处。 | A broken plate. Useless.
+  name: "broken plate"
+  description: "A broken plate. Useless."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/plates.rsi
@@ -97,8 +97,8 @@
 - type: entity
   parent: BaseFoodPlate
   id: FoodPlateSmall
-  name: 小盘子 | small plate
-  description: 一个小盘子。精致。 | A small plate. Delicate.
+  name: "small plate"
+  description: "A small plate. Delicate."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/plates.rsi
@@ -140,8 +140,8 @@
 - type: entity
   parent: BaseFoodPlate
   id: FoodPlatePlastic
-  name: 大塑料盘 | large plastic plate
-  description: 一个蓝色的大塑料盘，非常适合用来盛放生日蛋糕。
+  name: "large plastic plate"
+  description: "A large blue plastic plate, excellent for a birthday cake."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/plates.rsi
@@ -160,8 +160,8 @@
 - type: entity
   parent: BaseFoodPlate
   id: FoodPlateSmallPlastic
-  name: 小塑料盘 | small plastic plate
-  description: 一个蓝色塑料盘，非常适合盛放生日蛋糕切片。
+  name: "small plastic plate"
+  description: "A blue plastic plate, excellent for slices of birthday cake."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/plates.rsi
@@ -182,8 +182,8 @@
 - type: entity
   parent: BaseItem
   id: FoodPlateTin
-  name: 馅饼锡纸盘 | pie tin
-  description: 一个便宜的馅饼锡纸盘。
+  name: "pie tin"
+  description: "A cheap foil tin for pies."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/plates.rsi
@@ -206,8 +206,8 @@
 - type: entity
   parent: BaseItem
   id: FoodPlateMuffinTin
-  name: 麦芬烤盘 | muffin tin
-  description: 一个便宜的麦芬锡纸烤盘。
+  name: "muffin tin"
+  description: "A cheap foil tin for muffins."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/plates.rsi

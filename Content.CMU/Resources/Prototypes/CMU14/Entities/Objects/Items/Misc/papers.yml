@@ -92,8 +92,8 @@
 - type: entity
   parent: CMUResearchContract
   id: CMUAdminChemicalContract
-  name: 可实现的化学品合同
-  description: 一份由管理员签发的化学品合同，载有经认证的合成数据。
+  name: "materializable chemical contract"
+  description: "An admin-issued chemical contract carrying authenticated synthesis data."
   categories: [ HideSpawnMenu ]
   components:
   - type: ResearchReport
@@ -103,7 +103,7 @@
   parent: CMUWYPaper
   id: CMUCipherHintPaper
   categories: [ HideSpawnMenu ]
-  name: 科研部密码破解突破
+  name: "Research Ciphering Breakthrough"
   components:
   - type: CipherHintPaper
     spawnCrate: true
@@ -111,14 +111,14 @@
 - type: entity
   parent: CMUWYPaper
   id: CMUCipherHintPaperNoSpawn
-  name: 科研部密码破译突破
+  name: "Research Ciphering Breakthrough"
   components:
   - type: CipherHintPaper
 
 - type: entity
   parent: CMUWYPaper
   id: CMUCipherHintPaperInformDeliv
-  name: 科研部密码破解突破
+  name: "Research Ciphering Breakthrough"
   components:
   - type: CipherHintPaper
     informDelivery: true

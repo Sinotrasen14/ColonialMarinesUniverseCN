@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaEndeavour
-  name: UNS奋进号
+  name: "UNS Endeavour"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_endeavour.rsi
@@ -28,22 +28,22 @@
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourBrief
-  name: 简报厅
+  name: "Briefing Hall"
 
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourDormitory
-  name: 宿舍
+  name: "Dormitory"
 
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourCommandDeck
-  name: 指挥甲板
+  name: "Command Deck"
 
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourMess
-  name: 食堂
+  name: "Mess Hall"
   components:
   - type: Sprite
     state: food
@@ -51,7 +51,7 @@
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourHypersleepStorage
-  name: 超睡眠储藏库
+  name: "Hypersleep Storage"
   components:
   - type: Sprite
     state: hypersleep
@@ -59,7 +59,7 @@
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourMaintenance
-  name: 维护
+  name: "Maintenance"
   components:
   - type: Sprite
     state: engineering
@@ -67,7 +67,7 @@
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourPrep
-  name: 齿条
+  name: "Gear Racks"
   components:
   - type: Sprite
     state: prep
@@ -75,7 +75,7 @@
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourMedical
-  name: 医务室
+  name: "Infirmary"
   components:
   - type: Sprite
     state: medical
@@ -83,7 +83,7 @@
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourHangar
-  name: 机库
+  name: "Hangar"
   components:
   - type: Sprite
     state: hangar
@@ -91,7 +91,7 @@
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourSupply
-  name: 补给湾
+  name: "Supply Bay"
   components:
   - type: Sprite
     state: cargo
@@ -99,7 +99,7 @@
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourAICore
-  name: ARES 人工智能核心
+  name: "ARES AI Core"
   components:
   - type: Sprite
     state: ai
@@ -107,12 +107,12 @@
 - type: entity
   parent: RMCAreaEndeavourAICore
   id: RMCAreaEndeavourSyntheticStorage
-  name: 合成存储
+  name: "Synthetic Storage"
 
 - type: entity
   parent: RMCAreaEndeavour
   id: RMCAreaEndeavourOOB
-  name: 界外
+  name: "Out Of Bounds"
   components:
   - type: Sprite
     state: oob

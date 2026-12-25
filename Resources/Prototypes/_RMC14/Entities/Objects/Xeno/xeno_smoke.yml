@@ -1,6 +1,6 @@
 - type: entity
   id: RMCSmokeAcid
-  name: 酸性气体
+  name: "acid gas"
   categories: [HideSpawnMenu]
   components:
   - type: Transform
@@ -57,7 +57,7 @@
 
 - type: entity
   id: RMCSmokeNeurotoxin
-  name: 神经毒素气体
+  name: "neurotoxin gas"
   #categories: [ HideSpawnMenu ]
   components:
   - type: Transform
@@ -124,7 +124,7 @@
 
 - type: entity
   id: RMCSmokeRunner
-  name: 酸烟
+  name: "acid smoke"
   categories: [HideSpawnMenu]
   components:
   - type: Transform
@@ -155,7 +155,7 @@
 
 - type: entity
   id: XenoReaperRedGas
-  name: 红色气体
+  name: "red gas"
   categories: [HideSpawnMenu]
   components:
   - type: Transform
@@ -186,7 +186,7 @@
 
 - type: entity
   id: RMCSmokeKingDoom
-  name: 杜姆王
+  name: "king doom"
   components:
   - type: Transform
     anchored: true
@@ -225,7 +225,7 @@
 - type: entity
   parent: RMCSmokeAcid
   id: RMCSmokeAcidShroud
-  name: 酸性气体
+  name: "acid gas"
   categories: [HideSpawnMenu]
   components:
   - type: EvenSmoke
@@ -235,7 +235,7 @@
 - type: entity
   parent: RMCSmokeNeurotoxin
   id: RMCSmokeNeurotoxinShroud
-  name: 神经毒素气体
+  name: "neurotoxin gas"
   categories: [HideSpawnMenu]
   components:
   - type: EvenSmoke
@@ -245,7 +245,7 @@
 - type: entity
   parent: RMCSmokeAcid
   id: RMCSmokeAcidDeathcloud
-  name: 酸性气体
+  name: "acid gas"
   categories: [HideSpawnMenu]
   components:
   - type: EvenSmoke

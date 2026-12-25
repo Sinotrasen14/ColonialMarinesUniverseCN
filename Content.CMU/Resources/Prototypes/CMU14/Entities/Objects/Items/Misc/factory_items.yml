@@ -7,8 +7,8 @@
 - type: entity
   parent: BaseItem
   id: AUMetalIngot
-  name: 金属锭
-  description: 一块粗制的冶炼金属锭。可供进一步加工。
+  name: "metal ingot"
+  description: "A crude ingot of smelted metal. Ready for further processing."
   components:
   - type: Sprite
     sprite: Objects/Materials/ingots.rsi
@@ -22,8 +22,8 @@
 - type: entity
   parent: BaseItem
   id: AUWeylandYutaniDoorknob
-  name: 维兰德-汤谷门把手
-  description: 一个精密加工的门把手，上面印有Weyland-Yutani的标志。
+  name: "Weyland-Yutani doorknob"
+  description: "A precision-machined doorknob stamped with the Weyland-Yutani logo."
   components:
   - type: Sprite
     sprite: Objects/Misc/coins.rsi

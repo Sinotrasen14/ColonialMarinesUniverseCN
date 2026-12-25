@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: BulletFoam
-  name: 泡沫飞镖 | foam dart
-  description: 我希望你戴着护目镜。 | I hope you're wearing eye protection.
+  name: "foam dart"
+  description: "I hope you're wearing eye protection."
   components:
   - type: Sprite
     sprite: Objects/Fun/Foam/foam_dart.rsi
@@ -37,7 +37,7 @@
   parent: BaseBullet
   id: BulletCap
   categories: [HideSpawnMenu]
-  name: 帽式子弹 | cap bullet
+  name: "cap bullet"
   components:
   - type: Sprite
     sprite: Objects/Fun/capgun.rsi

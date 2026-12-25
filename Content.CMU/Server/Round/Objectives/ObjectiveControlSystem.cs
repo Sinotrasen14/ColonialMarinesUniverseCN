@@ -136,6 +136,9 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         _planetMapId = mapId;
         EnsureComp<RMCPlanetComponent>(_mapSystem.GetMap(mapId));
 
+        if (presetId is AuRoundSystem.NuclearPreset or AuRoundSystem.CrashPreset)
+            return;
+
         SpawnMissingCatalogObjectives(bestPlanetGrid.Value, mapId, presetId);
 
         // RMC intel only spawned under RMC's own distress signal rule, which our presets don't use.

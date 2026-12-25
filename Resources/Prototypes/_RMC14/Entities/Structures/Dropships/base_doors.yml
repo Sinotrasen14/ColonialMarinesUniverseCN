@@ -2,7 +2,7 @@
   parent: CMBaseDoor
   id: RMCDropshipDoorBase
   abstract: true
-  name: 乘员舱门
+  name: "crew hatch"
   placement:
     mode: SnapgridCenter
   components:
@@ -58,7 +58,7 @@
   parent: RMCDropshipDoorBase
   id: RMCDropshipCockpitBase
   abstract: true
-  name: 驾驶舱
+  name: "cockpit"
   components:
   - type: Sprite
     layers:

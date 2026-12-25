@@ -2,7 +2,7 @@
   abstract: true
   parent: BaseItem
   id: BoxDonkSoftBase
-  name: 玩具弹药箱 | toy ammunition box
+  name: "toy ammunition box"
   components:
   - type: BallisticAmmoProvider
     mayTransfer: true
@@ -17,8 +17,8 @@
 - type: entity
   parent: BoxDonkSoftBase
   id: BoxDonkSoftBox
-  name: 泡沫飞镖盒 | foam dart box
-  description: 一个装满泡沫飞镖的纸板盒。 | A cardboard box of foam darts.
+  name: "foam dart box"
+  description: "A cardboard box of foam darts."
   components:
   - type: BallisticAmmoProvider
     whitelist:
@@ -35,8 +35,8 @@
 - type: entity
   parent: BaseMagazineBoxMagnum
   id: BoxCartridgeCap
-  name: 玩具枪弹药盒 | cap gun cartridge box
-  description: 一个装有玩具枪弹药的纸板盒。 | A cardboard box of cap gun cartridges.
+  name: "cap gun cartridge box"
+  description: "A cardboard box of cap gun cartridges."
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeCap

@@ -1,1 +1,1 @@
-spray-bottle-label-space-cleaner = 太空清洁剂
+spray-bottle-label-space-cleaner = space cleaner

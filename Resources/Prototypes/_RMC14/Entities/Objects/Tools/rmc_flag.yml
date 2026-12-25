@@ -2,7 +2,7 @@
   abstract: true
   parent: [BaseItem, CMUFlagCarriableDestructible] # CMU14: was BaseItem
   id: RMCFlagCarriableBase
-  name: 旗帜
+  name: "flag"
   components:
   - type: Sprite
     layers:
@@ -18,14 +18,14 @@
     visuals:
       enum.PlantableFlagVisuals.Planted:
         base:
-          true: {state: deploy}
-          false: {state: icon}
+          True: {state: deploy}
+          False: {state: icon}
 
 - type: entity
   parent: RMCFlagCarriableBase
   id: RMCFlagCarriableUN
-  name: 联合国旗帜
-  description: "联合国旗帜。"              # This one looks ready to be planted into the ground."
+  name: "UN flag"
+  description: "The flag of the UN."              # This one looks ready to be planted into the ground."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Flags/un_flag.rsi
@@ -37,8 +37,8 @@
 - type: entity
   parent: RMCFlagCarriableBase
   id: RMCFlagCarriableUNMC
-  name: UNMC旗帜
-  description: "UNMC的旗帜。"              # This one looks ready to be planted into the ground."
+  name: "UNMC flag"
+  description: "The flag of the UNMC."              # This one looks ready to be planted into the ground."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Flags/unmc_flag.rsi

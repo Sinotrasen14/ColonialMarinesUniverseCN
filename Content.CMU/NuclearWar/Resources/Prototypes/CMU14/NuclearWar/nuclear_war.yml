@@ -1,0 +1,279 @@
+- type: gamePreset
+  id: NuclearWar
+  alias: [nuclearwar, nw]
+  name: cmu-nw-title
+  description: cmu-nw-description
+  showInVote: true
+  allowDiggingDown: false
+  requiresGovforVote: true
+  dropshipFabricatorStartingPoints: 12000
+  # Listed first so it tops the planet vote and wins it when nobody votes or the vote ties.
+  supportedPlanets:
+  - CMUPlanetFortMcNeilNuclear
+  - CMUPlanetSolarisRidgeNuclear
+  - CMUPlanetChancesClaimNuclear
+  - CMUPlanetPortNereidNuclear
+  - CMUPlanetLV624Nuclear
+  rules:
+  - PlatoonSpawn
+  - RemoveAllJobs
+  - AddGovfor
+  - AddGovforAuxiliaryStaffDistress
+  - CMUNuclearWarRule
+  - CMUXenoMutationsRule
+
+- type: entity
+  id: CMUNuclearWarRule
+  parent: BaseGameRule
+  components:
+  # Keep voting without the standard AuVoteRule's population-dependent bioscan.
+  - type: AuVoteRule
+  - type: CMUNuclearWarRule
+
+- type: entity
+  id: CMUNuclearStation
+  abstract: true
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: TacticalMapTracked
+  # Both sides always see the objective live, not only on the last published map. Humans are covered as marines
+  # too: a player's map can keep the default marine faction when the job's govfor faction lands after it syncs.
+  - type: TacticalMapAlwaysVisible
+    visibleToXenos: true
+    visibleToGovfor: true
+    visibleToMarines: true
+  - type: CMUNuclearMarker
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+  - type: UserInterface
+    interfaces:
+      enum.CMUNuclearUi.Bomb:
+        type: CMUNuclearBombBui
+      enum.CMUNuclearUi.Printer:
+        type: CMUNuclearPrinterBui
+
+- type: entity
+  parent: CMUNuclearStation
+  id: CMUNuclearTarget
+  name: 核弹
+  description: 一枚大当量核裂变装置，沉重的外壳上印着褪色的辐射警告标志。控制面板上并排着红、绿、蓝三个授权磁盘插槽，没人希望看到它们全部亮起。
+  components:
+  - type: CMUNuclearTarget
+  # Static while anchored. Unanchoring makes the body dynamic so it can be pulled into position.
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.45
+        density: 255
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+  - type: Pullable
+  - type: TileFrictionModifier
+    modifier: 0.4
+  - type: Sprite
+    sprite: Objects/Devices/nuke.rsi
+    layers:
+    - state: nuclearbomb_base
+      map: ["enum.NukeVisualLayers.Base"]
+    - state: nuclearbomb_deployed_unlit
+      map: ["enum.NukeVisualLayers.Unlit"]
+      shader: unshaded
+  # The stock nuke's lights: steady when idle, timing while counting down, exploding through the final sound.
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NukeVisuals.State:
+        enum.NukeVisualLayers.Unlit:
+          Idle: {state: nuclearbomb_deployed_unlit}
+          Armed: {state: nuclearbomb_timing}
+          YoureFucked: {state: nuclearbomb_exploding}
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+      state: nuke_off
+
+# Disk generators run off the area's equipment power, like TGMC's. Power loss stops the running segment.
+- type: entity
+  parent: CMUNuclearStation
+  id: CMUNuclearPrinterBase
+  abstract: true
+  components:
+  - type: ApcPowerReceiver
+    powerLoad: 300
+    needsPower: true
+  - type: RMCPowerReceiver
+    idleLoad: 300
+    activeLoad: 300
+    channel: Equipment
+
+- type: entity
+  parent: CMUNuclearPrinterBase
+  id: CMUNuclearPrinterRed
+  name: 红色磁盘打印机
+  description: 一台老旧的加密终端，用来调取核授权代码并写入磁盘。机壳上的红色标记已经磨损，散热口里积满了灰尘。
+  components:
+  - type: CMUNuclearPrinter
+    channel: Red
+  - type: CMUNuclearMarker
+    tint: "#FF6868"
+  - type: Sprite
+    sprite: _RMC14/Structures/hybrisa_computer_props.rsi
+    state: mapping_comp
+    color: "#FF6868"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+      state: red_disk_off
+
+- type: entity
+  parent: RMCDisk
+  id: CMUNuclearDiskRed
+  name: 红色授权磁盘
+  description: 运送至核弹，在核弹控制面板中插入对应颜色的槽位。
+  components:
+  - type: Sprite
+    state: nucleardisk
+    color: "#FF6868"
+
+- type: entity
+  parent: CMUNuclearPrinterBase
+  id: CMUNuclearPrinterGreen
+  name: 绿色磁盘打印机
+  description: 一台老旧的加密终端，用来调取核授权代码并写入磁盘。机壳上的绿色标记已经磨损，散热口里积满了灰尘。
+  components:
+  - type: CMUNuclearPrinter
+    channel: Green
+  - type: CMUNuclearMarker
+    tint: "#64FF97"
+  - type: Sprite
+    sprite: _RMC14/Structures/hybrisa_computer_props.rsi
+    state: mapping_comp
+    color: "#64FF97"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+      state: green_disk_off
+
+- type: entity
+  parent: RMCDisk
+  id: CMUNuclearDiskGreen
+  name: 绿色授权磁盘
+  description: 运送至核弹，在核弹控制面板中插入对应颜色的槽位。
+  components:
+  - type: Sprite
+    state: nucleardisk
+    color: "#64FF97"
+
+- type: entity
+  parent: CMUNuclearPrinterBase
+  id: CMUNuclearPrinterBlue
+  name: 蓝色磁盘打印机
+  description: 一台老旧的加密终端，用来调取核授权代码并写入磁盘。机壳上的蓝色标记已经磨损，散热口里积满了灰尘。
+  components:
+  - type: CMUNuclearPrinter
+    channel: Blue
+  - type: CMUNuclearMarker
+    tint: "#64ACFF"
+  - type: Sprite
+    sprite: _RMC14/Structures/hybrisa_computer_props.rsi
+    state: mapping_comp
+    color: "#64ACFF"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/map_blips.rsi
+      state: blue_disk_off
+
+- type: entity
+  parent: RMCDisk
+  id: CMUNuclearDiskBlue
+  name: 蓝色授权磁盘
+  description: 运送至核弹，在核弹控制面板中插入对应颜色的槽位。
+  components:
+  - type: Sprite
+    state: nucleardisk
+    color: "#64ACFF"
+
+# TGMC's mining wells. They need no power, and pay every minute from the last repair step until a xeno wrecks them.
+- type: entity
+  id: CMUNuclearDrill
+  name: 钻井
+  description: 维兰德-汤谷公司的重型采矿钻井，自带出口模块，采出的矿石会直接售出并结算入账。在这种鬼地方，它往往比守着它的人更值钱。
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 255
+        mask:
+        - MachineMask
+        layer:
+        - HalfWallLayer
+  # Melee only lands on damageable things. Without Destructible the damage itself does nothing; slashes are counted.
+  - type: Damageable
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+    offset: 0, 0.25
+    sprite: CMU14/NuclearWar/drill.rsi
+    layers:
+    - state: broken
+      map: ["base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUNuclearDrillVisuals.Running:
+        base:
+          True: { state: running }
+          False: { state: broken }
+  - type: CMUNuclearDrill
+    income: 80
+    mapState: drill
+  # Shown live to both sides, like the printers.
+  - type: CMUNuclearMarker
+  - type: TacticalMapTracked
+  - type: TacticalMapAlwaysVisible
+    visibleToXenos: true
+    visibleToGovfor: true
+    visibleToMarines: true
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/drill_blips.rsi
+      state: drill_off
+
+- type: entity
+  parent: CMUNuclearDrill
+  id: CMUNuclearDrillAdvanced
+  name: 二级钻井
+  description: 维兰德-汤谷公司的深层采矿钻井，专为岩层下的富矿脉打造，配有强化钻头和高产出口模块。矿石的成色比地表的好得多，公司的人一定很想把它要回去。
+  components:
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUNuclearDrillVisuals.Running:
+        base:
+          True: { state: running_advanced }
+          False: { state: broken }
+  - type: CMUNuclearDrill
+    income: 160
+    mapState: drill_advanced
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/NuclearWar/drill_blips.rsi
+      state: drill_advanced_off

@@ -1,3 +1,3 @@
-language-Yautja-name = Яутжа
-language-Yautja-description = Древний инопланетный язык охотников и воинов.
-language-Yautja-first-contact = Звуки следуют паттерну инопланетного охотника.
+language-Yautja-name = 亚乌贾
+language-Yautja-description = 猎人与战士的古老外星语言。
+language-Yautja-first-contact = 声音遵循外星猎人的模式。

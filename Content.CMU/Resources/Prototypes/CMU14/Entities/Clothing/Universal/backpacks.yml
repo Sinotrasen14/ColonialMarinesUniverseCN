@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBackpackMarine
   id: CMUBackpackAmmoBearer # todo
-  name: ammunition bearer pack
-  description: A stripped down lightweight pack issued to squad ammo bearers. Configured to haul spare magazines, shells and speed loaders for everyone else, with spare room for flares, attachments, MREs and documents.
+  name: 弹药手背包
+  description: 一种配发给小队弹药手的精简轻型背包。其配置用于为其他人携带备用弹匣、炮弹和快速装弹器，并留有额外空间存放照明弹、配件、MRE 和文件。
   components:
   - type: Storage
     # shells are Huge; boxes stay excluded by whitelist, the grid rations the count

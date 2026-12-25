@@ -1,0 +1,15 @@
+au14-craft-recipe-ingot-mold = 沙模
+au14-craft-recipe-forge-hammer = 锻造锤
+au14-craft-recipe-forge-tongs = 锻造钳
+au14-craft-recipe-forge-chisel = 凿子
+au14-craft-recipe-anvil = 铁砧
+au14-craft-recipe-solid-fuel-press = 固体燃料压机
+au14-craft-recipe-steam-grinder = 蒸汽研磨机
+au14-craft-recipe-industrial-boiler = 钢制锅炉
+au14-craft-recipe-industrial-steam-generator = 工业蒸汽发生器
+au14-craft-recipe-industrial-steam-smelter = 工业蒸汽熔炉
+au14-craft-recipe-industrial-steam-press = 工业蒸汽压机
+au14-craft-recipe-industrial-steam-drill = 工业蒸汽钻机
+au14-craft-recipe-industrial-solid-fuel-press = 工业固体燃料压机
+au14-craft-recipe-industrial-steam-grinder = 工业蒸汽研磨机
+au14-craft-recipe-industrial-condenser = 工业冷凝器

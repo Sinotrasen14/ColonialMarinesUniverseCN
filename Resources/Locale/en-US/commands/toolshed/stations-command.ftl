@@ -1,20 +1,20 @@
 command-description-stations-list =
-    返回所有空间站的列表。
+    Returns a list of all stations.
 command-description-stations-get =
-    获取当前活动空间站，仅当只有一个时。
+    Gets the active station, if and only if there is only one.
 command-description-stations-getowningstation =
-    获取指定实体“所属”（位于其中）的空间站
+    Gets the station that a given entity is "owned by" (within)
 command-description-stations-grids =
-    返回与输入空间站关联的所有网格。
+    Returns all grids associated with the input station.
 command-description-stations-config =
-    返回与输入空间站关联的配置（若有）。
+    Returns the config associated with the input station, if any.
 command-description-stations-addgrid =
-    向指定空间站添加一个网格。
+    Adds a grid to the given station.
 command-description-stations-rmgrid =
-    从指定空间站移除一个网格。
+    Removes a grid from the given station.
 command-description-stations-rename =
-    重命名指定空间站。
+    Renames the given station.
 command-description-stations-largestgrid =
-    返回指定空间站最大的网格（若有）。
+    Returns the largest grid the given station has, if any.
 command-description-stations-rerollBounties =
-    清除空间站当前的所有悬赏并重新抽取。
+    Clears all the current bounties for the station and gets a new selection.

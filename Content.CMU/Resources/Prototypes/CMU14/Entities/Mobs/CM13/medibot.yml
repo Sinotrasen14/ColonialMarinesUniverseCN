@@ -3,8 +3,8 @@
 - type: entity
   parent: BaseMob
   id: CMUMedibot
-  name: Medibot
-  description: A little medical robot. He looks somewhat underwhelmed.
+  name: 医疗机器人
+  description: 一个小型医疗机器人。他看起来有点无精打采。
   suffix: CMU14
   components:
   - type: Sprite
@@ -302,8 +302,8 @@
 - type: entity
   parent: CMUMedibot
   id: CMUMedibotMysterious
-  name: Mysterious Medibot
-  description: International Medibot of mystery.
+  name: 神秘的医疗机器人
+  description: 国际神秘医疗机器人。
   suffix: CMU14
   components:
   - type: CMUMedibot
@@ -358,7 +358,7 @@
 - type: entity
   parent: MarkerBase
   id: CMUSpawnerMedibot
-  name: Medibot Spawner
+  name: 医疗机器人生成器
   suffix: CMU14
   placement:
     mode: SnapgridCenter

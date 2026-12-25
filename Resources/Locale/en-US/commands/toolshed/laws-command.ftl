@@ -1,4 +1,4 @@
 command-description-laws-list =
-    返回所有受法则约束的实体列表。
+    Returns a list of all law bound entities.
 command-description-laws-get =
-    返回指定实体的所有法则。
+    Returns all of the laws for a given entity.

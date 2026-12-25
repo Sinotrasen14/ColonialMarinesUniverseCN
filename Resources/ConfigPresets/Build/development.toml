@@ -2,8 +2,7 @@
 #
 # This loads whenever TOOLS is defined: Debug, DebugOpt and Tools builds; not Release
 # LoadBuildConfigPresets() and config.preset_development=true config.preset_debug=true
-[build]
-engine_version = "v290.0.0"
+# CMU14: let Robust report its assembly version to the launcher.
 
 [game]
 defaultpreset = "Insurgency"
@@ -22,6 +21,8 @@ server_performance.log_enabled = false
 
 [cmu.game]
 vote_start_delay = 0  # stops "Round start has been paused." on localhost
+planet_vote_duration = 10
+threat_vote_duration = 10
 
 [rmc]
 distress_xenos_minimum = 0  # stop blocking distress testing
@@ -103,3 +104,8 @@ pg_port = 5432
 pg_database = "ss14"
 pg_username = "postgres"
 pg_password = "postgres"
+
+[vote]
+# CMU14: short round-start votes for local testing
+timerpreset = 10
+platoon_duration = 10

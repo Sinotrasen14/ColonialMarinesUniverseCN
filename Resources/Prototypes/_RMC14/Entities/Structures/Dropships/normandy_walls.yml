@@ -2,7 +2,7 @@
   abstract: true
   parent: CMBaseWallInvincible
   id: CMBaseNormandyWall
-  name: 列克星敦墙
+  name: "lexington wall"
   components:
   - type: Corrodible
     isCorrodible: false
@@ -719,8 +719,8 @@
 - type: entity
   parent: [CMBaseNormandyWall, CMAlamoWall61]
   id: CMNormandyWall61
-  name: 左翼武器挂点
-  description: 可使用动力装载机安装重型设备的位置。
+  name: "port wing weapon attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   suffix: 61
   components:
   - type: Sprite
@@ -771,8 +771,8 @@
 - type: entity
   parent: [CMBaseNormandyWall, CMAlamoWall65]
   id: CMNormandyWall65
-  name: 右翼武器挂载点
-  description: 可使用动力装载机安装重型设备的位置。
+  name: "starboard wing weapon attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   suffix: 65
   components:
   - type: Sprite
@@ -988,8 +988,8 @@
 - type: entity
   parent: [CMBaseNormandyWall, CMAlamoWall84]
   id: CMNormandyWall84
-  name: 左舷前部武器挂载点
-  description: 一个可以使用动力装载机安装重型设备的位置。
+  name: "port fore weapon attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   suffix: 84
   components:
   - type: Sprite
@@ -1007,8 +1007,8 @@
 - type: entity
   parent: [CMNormandyWall84, CMAlamoWall84Flipped]
   id: CMNormandyWall84Flipped
-  name: 右舷前部武器挂载点
-  description: 可使用动力装载机安装重型设备的场所。
+  name: "starboard fore weapon attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   suffix: 84, Flipped
   components:
   - type: Sprite
@@ -1306,8 +1306,8 @@
 - type: entity
   parent: CMNormandyWall101a
   id: CMNormandyDirectFireAttachPoint
-  name: 直射挂载点
-  description: 一种用于飞行员控制的炮艇武器的前向挂载点。重型设备必须使用动力装载机安装。
+  name: "direct-fire attach point"
+  description: "A forward-facing mount for pilot-controlled gunship weapons. Heavy equipment must be installed with a powerloader."
   suffix: Direct Fire
   components:
   - type: Sprite

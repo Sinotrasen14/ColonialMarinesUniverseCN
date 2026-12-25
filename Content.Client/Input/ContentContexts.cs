@@ -159,6 +159,8 @@ namespace Content.Client.Input
             human.AddFunction(CMKeyFunctions.RMCRest);
             human.AddFunction(CMUKeyFunctions.CMUOpenWornStorage); // CMU14
             human.AddFunction(CMUKeyFunctions.CMUBraceWeapon); // CMU14
+            human.AddFunction(CMUKeyFunctions.CMUArmoredToggleAim); // CMU14
+            human.AddFunction(CMUKeyFunctions.CMUArmoredCycleAimHeight); // CMU14
             human.AddFunction(CMUKeyFunctions.CMUCycleBodyZoneTarget);
             human.AddFunction(CMUKeyFunctions.CMUCycleBodyZoneTargetReverse);
             human.AddFunction(CMUKeyFunctions.CMUTargetBodyZoneHead);

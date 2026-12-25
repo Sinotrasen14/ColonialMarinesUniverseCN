@@ -6,8 +6,8 @@
 - type: entity
   parent: BaseStructureDynamic
   id: CMUSpecimenCrate
-  name: secure specimen crate
-  description: A Weyland-Yutani secure crate, rated for one sedated specimen. Drag the specimen onto the open crate and close the lid. It stays sedated and sealed until Company security opens it again.
+  name: 安全样本箱
+  description: 一个Weyland-Yutani安全箱，额定可容纳一个处于镇静状态的样本。将样本拖到打开的箱子上并合上盖子。它会保持镇静和密封状态，直到公司安保人员再次打开它。
   components:
   - type: Sprite
     sprite: CMU14/Objects/Specimens/specimen_crate.rsi
@@ -39,7 +39,7 @@
 - type: entity
   parent: MarkerBase
   id: CMUSpawnSpecimenCrate
-  name: secure specimen crate spawner
+  name: 安全样本箱生成器
   components:
   - type: Sprite
     layers:

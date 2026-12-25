@@ -1,8 +1,8 @@
 - type: entity
-  name: 电击棍 | stun baton
+  name: "stun baton"
   parent: [BaseItem, BaseSecurityContraband]
   id: Stunbaton
-  description: 一根用于使人丧失行动能力的电击棍。用它主动伤害他人被认为是不礼貌的。 | A stun baton for incapacitating people with. Actively harming with this is considered bad tone.
+  description: "A stun baton for incapacitating people with. Actively harming with this is considered bad tone."
   components:
   - type: CMUSynthBaton # CMU14
   - type: Sprite
@@ -73,8 +73,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: stunbaton_on}
-          false: {state: stunbaton_off}
+          True: {state: stunbaton_on}
+          False: {state: stunbaton_off}
   - type: StaticPrice
     price: 80
   - type: Riggable
@@ -102,10 +102,10 @@
     - Stunbaton
 
 - type: entity
-  name: 警棍 | truncheon
+  name: "truncheon"
   parent: [BaseItem, BaseSecurityContraband]
   id: Truncheon
-  description: 一根坚硬的、镶有钢钉的警棍，用于伤害。 | A rigid, steel-studded baton, meant to harm.
+  description: "A rigid, steel-studded baton, meant to harm."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/truncheon.rsi
@@ -139,10 +139,10 @@
     - Antagonists
 
 - type: entity
-  name: 闪光弹 | flash
+  name: "flash"
   parent: [BaseItem, BaseSecurityScienceCommandContraband]
   id: Flash
-  description: 带扳机的超亮闪光灯泡，会使受害者眩晕并暂时失去视力。烧坏后即无用。 | An ultrabright flashbulb with a trigger, which causes the victim to be dazed and lose their eyesight for a moment. Useless when burnt out.
+  description: "An ultrabright flashbulb with a trigger, which causes the victim to be dazed and lose their eyesight for a moment. Useless when burnt out."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/flash.rsi
@@ -176,18 +176,18 @@
     visuals:
       enum.FlashVisuals.Burnt:
         enum.FlashVisualLayers.BaseLayer:
-          true: {state: burnt}
+          True: {state: burnt}
       enum.FlashVisuals.Flashing:
         enum.FlashVisualLayers.LightLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: GuideHelp
     guides:
     - Security
     - Antagonists
 
 - type: entity
-  name: 闪光 | flash
+  name: "flash"
   parent: Flash
   suffix: 2 charges
   id: SciFlash
@@ -196,10 +196,10 @@
     maxCharges: 2
 
 - type: entity
-  name: 便携式闪光器 | portable flasher
+  name: "portable flasher"
   parent: [BaseMachine, BaseSecurityContraband, BaseMachineDestructible]
   id: PortableFlasher
-  description: 带有接近触发器的超亮闪光灯泡，可用于将区域设为仅限安保使用。 | An ultrabright flashbulb with a proximity trigger, useful for making an area security-only.
+  description: "An ultrabright flashbulb with a proximity trigger, useful for making an area security-only."
   components:
   - type: EmitSoundOnTrigger
     predicted: true

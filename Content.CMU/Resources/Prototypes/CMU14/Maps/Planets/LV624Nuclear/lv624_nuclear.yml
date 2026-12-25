@@ -1,0 +1,64 @@
+# LV624 Lazarus Landing with Nuclear War sites on the surface. Only Nuclear War and Crash offer it.
+- type: entity
+  id: CMUPlanetLV624Nuclear
+  name: LV624 Lazarus Landing (Nuclear)
+  components:
+  - type: CMUColonyLanguage
+    defaultLanguage: English
+  - type: RMCPlanetMapPrototype
+    roundstartthirdpartiesonground: true # round-start survivors start at the map's third-party markers
+    votename: "LV624 Lazarus Landing (Nuclear)"
+    mapId: LV624Nuclear
+    lorePrimer: AU14PrimerPlanetLV624
+    allegiance: UA
+    camouflage: Jungle
+    announcement: "A distress signal has been received from the frontier colony of Lazarus Landing on LV-624 'Green Hell'. A response force has been dispatched to investigate."
+    platoonsGovfor:
+    - USCM
+    - RMC
+    - LACN
+    - HAZOPS
+    - ProdigySF
+    platoonsOpfor:
+    - UPP
+    - VAIPO
+    defaultgovfor: USCM
+    defaultopfor: UPP
+    govforinship: true
+    opforinship: true
+    daycycleenabled: false
+    thirdparties:
+    - WEYUSurvLarge
+    - WEYUSurvMedium
+    - WEYUSurvSmall
+    threats:
+    - XenoThreat
+    # - NeomorphsThreat
+    # - BadBloodClanThreat
+    joboverrides:
+      AU14JobLEOLeaderBase: AU14JobCivilianCMBMarshal
+      AU14JobLEOBase: AU14JobCivilianCMBDeputy
+    jobScalingFof: DefaultGovforOpforScale
+    jobScalingIns: DefaultInsurgencyScale
+
+- type: gameMap
+  id: LV624Nuclear
+  mapName: LV624 Lazarus Landing (Nuclear)
+  allegiance: UA
+  mapPath: /Maps/CMU14/Planets/LV624Nuclear/LV624NuclearMultiZ0.yml
+  mapsBelow:
+  - /Maps/CMU14/Planets/LV624Nuclear/LV624NuclearMultiZ-1.yml
+  mapsAbove:
+  - /Maps/CMU14/Planets/LV624Nuclear/LV624NuclearMultiZ1.yml
+  - /Maps/CMU14/Planets/LV624Nuclear/LV624NuclearMultiZ2.yml
+  - /Maps/CMU14/Planets/LV624Nuclear/LV624NuclearMultiZ3.yml
+  minPlayers: 0
+  maxPlayers: 500
+  maxRandomOffset: 0
+  randomRotation: false
+  stations:
+    LV-624:
+      stationProto: StandardUNMCWarship
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'LV624 Lazarus Landing'

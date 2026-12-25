@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWeaponSMG
-  name: M39B/2冲锋枪
+  name: "M39B/2 submachine gun"
   id: RMCWeaponSMGM63B2
-  description: M39冲锋枪的改进版本，经过重新设计以优化重量、操控性和精准度。仅配发给精英部队。
+  description: "A modified version M39 submachinegun, re-engineered for better weight, handling and accuracy. Given only to elite units."
   components:
   # cmu edit start: built-in ammo counter
   - type: CMUAmmoCounter

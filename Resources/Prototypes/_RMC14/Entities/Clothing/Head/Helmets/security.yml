@@ -3,8 +3,8 @@
   - RMCHelmetBase
   - RMCFoldableHelmetBase
   id: ArmorHelmetRiot
-  name: 防暴头盔
-  description: 这是一种专门设计用于抵御近距离攻击的头盔。它可以护住耳朵。
+  name: "riot helmet"
+  description: "It's a helmet specifically designed to protect against close range attacks. It covers your ears."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/riot.rsi
@@ -17,7 +17,7 @@
 - type: entity
   parent: ArmorHelmetRiot
   id: ArmorHelmetRiotOld
-  description: BA 伤痕累累的防暴头盔，布满蛛网。它仍然可以护住耳朵。
+  description: "BA scarred riot helmet covered in cobwebs. It still protects your ears."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/old_riot.rsi
@@ -32,8 +32,8 @@
   - RMCHelmetBase
   - RMCFoldableHelmetBase
   id: RMCArmorHelmetSecurity
-  name: 头盔
-  description: 标准安保装备。可保护头部免受撞击。
+  name: "helmet"
+  description: "Standard security gear. Protects the head from impacts."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/security.rsi

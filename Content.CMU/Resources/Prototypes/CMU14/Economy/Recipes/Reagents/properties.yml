@@ -2,8 +2,8 @@
 - type: reagentProperty
   abstract: true
   id: Negative
-  name: Negative property
-  description: Unknown, likely negative effect
+  name: 负面属性
+  description: 未知，可能是负面效果
   rarity: disabled
   category: toxicant
   hint: negative
@@ -205,9 +205,9 @@
 - type: reagentProperty
   id: Neutral
   abstract: true
-  name: Neutral property
+  name: 中性属性
   rarity: disabled
-  description: Unknown effect.
+  description: 未知效果。
   category: irritant
   value: -1
   hint: neutral
@@ -510,10 +510,10 @@
 - type: reagentProperty
   id: Positive
   abstract: true
-  name: Positive property
+  name: 正面属性
   rarity: disabled
   category: medicine
-  description: Unknown, likely positive effect.
+  description: 未知，可能是正面效果。
   value: 2
   hint: positive
 
@@ -782,8 +782,8 @@
 - type: reagentProperty
   parent: Positive
   id: PositiveFire
-  name: Fire Property
-  description: Unknown, likely flammable effect.
+  name: 火焰属性
+  description: 未知，可能是易燃效果。
   rarity: disabled
   value: 2
   category: reactant, combustible
@@ -955,8 +955,8 @@
   rarity: disabled
   abstract: true
   category: anomalous
-  name: Special property
-  description: Unknown, unlikely to be a previously observed effect.
+  name: 特殊属性
+  description: 未知，不太可能是先前观察到的效果。
   value: 8
   hint: legendary
 

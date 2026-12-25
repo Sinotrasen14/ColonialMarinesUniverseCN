@@ -1,0 +1,10 @@
+advertisement-donut-1 = 我们每个人都是个小警察！
+advertisement-donut-2 = 希望你饿了！
+advertisement-donut-3 = 已售出超过100万个甜甜圈！
+advertisement-donut-4 = 我们为产品的稳定性而自豪！
+advertisement-donut-5 = 香甜可口！
+advertisement-donut-6 = 别甜甜圈烦恼，开心点！
+thankyou-donut-1 = 请享用你的甜甜圈！
+thankyou-donut-2 = 又卖出一个甜甜圈！
+thankyou-donut-3 = 祝你今天愉快，警官！
+thankyou-donut-4 = 希望你上瘾！

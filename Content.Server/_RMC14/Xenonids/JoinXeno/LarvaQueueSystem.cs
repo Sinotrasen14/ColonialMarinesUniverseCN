@@ -73,6 +73,7 @@ public sealed partial class LarvaQueueSystem : EntitySystem
         SubscribeLocalEvent<LarvaQueueClaimDeclineEvent>(OnLarvaQueueClaimDecline);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnCleanup);
         SubscribeLocalEvent<BurrowedLarvaAddedEvent>(OnBurrowedLarvaAdded);
+        InitializeCMULarvaLimit(); // CMU14
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<NewXenoEvolvedEvent>(OnNewXenoEvolved);
         SubscribeLocalEvent<XenoDevolvedEvent>(OnXenoDevolved);
@@ -360,6 +361,10 @@ public sealed partial class LarvaQueueSystem : EntitySystem
 
     private bool CanQueueLarva(EntityUid uid, HiveMemberComponent member, Entity<HiveComponent> hive, bool ignoreReservation = false) // CMU14
     {
+        // CMU14: keep incubating larvae out of the queue while the hive is full.
+        if (HasComp<BursterComponent>(uid) && CMUAtLimit(hive, uid))
+            return false;
+
         if (!CanQueueBodyCommon(uid, member, hive, out var xeno))
             return false;
 
@@ -389,7 +394,8 @@ public sealed partial class LarvaQueueSystem : EntitySystem
         // (or another dialog replacing it) left the larva reserved for nobody
         return _player.TryGetSessionById(userId, out var session) &&
                session.AttachedEntity is { } attached &&
-               _ghostQuery.HasComp(attached) &&
+               // CMU14: _ghostQuery.HasComp(attached) &&
+               CMUCanClaimInfection(attached, infected) &&
                _mind.TryGetMind(session, out _, out _) &&
                (infected.InfectorWantsLarva || HasLarvaClaimPrompt(attached, burster.BurstFrom));
     }
@@ -480,7 +486,9 @@ public sealed partial class LarvaQueueSystem : EntitySystem
 
     private bool TryOfferBurrowedLarva(Entity<HiveComponent> hive, LarvaQueueState queue)
     {
-        if (!_hive.HasBurrowedLarvaSpawnPoint(hive))
+        // CMU14: Insurgency banks bursts even though its passive larva pool is disabled.
+        // if (!_hive.HasBurrowedLarvaSpawnPoint(hive))
+        if (hive.Comp.BurrowedLarva <= 0 || CMUAtLimit(hive) || !_hive.CMUHasQueueSpawn(hive))
             return false;
 
         while (hive.Comp.BurrowedLarva - GetPendingBurrowedLarvaClaims(hive.Owner) > 0 &&
@@ -605,7 +613,9 @@ public sealed partial class LarvaQueueSystem : EntitySystem
         }
         else if (_hiveQuery.TryComp(pending.Hive, out var hive))
         {
-            claimed = _hive.JoinBurrowedLarva((pending.Hive, hive), session);
+            // CMU14: revalidate the vacancy when a player accepts.
+            // claimed = _hive.JoinBurrowedLarva((pending.Hive, hive), session);
+            claimed = !CMUAtLimit(pending.Hive) && _hive.CMUJoinQueuedLarva((pending.Hive, hive), session);
         }
 
         if (!claimed && session.AttachedEntity is { } stillAttached)

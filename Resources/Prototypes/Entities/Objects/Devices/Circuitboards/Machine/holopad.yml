@@ -1,8 +1,8 @@
 - type: entity
   id: HolopadMachineCircuitboard
   parent: BaseMachineCircuitboard
-  name: 全息投影仪机器电路板 | holopad machine board
-  description: 全息投影仪机器的印刷电路板。 | A machine printed circuit board for a holopad.
+  name: "holopad machine board"
+  description: "A machine printed circuit board for a holopad."
   components:
   - type: MachineBoard
     prototype: Holopad

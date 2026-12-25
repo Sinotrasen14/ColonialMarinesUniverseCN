@@ -1,7 +1,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeySquadLeader
-  name: 班长的加密密钥
+  name: "squad leader's encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -16,7 +16,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeyAlpha
-  name: Alpha加密密钥
+  name: "alpha encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -29,7 +29,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeyBravo
-  name: Bravo 加密密钥
+  name: "bravo encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -42,7 +42,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeyCharlie
-  name: 查理加密密钥
+  name: "charlie encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -55,7 +55,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeyDelta
-  name: 增量加密密钥
+  name: "delta encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -68,7 +68,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeyEcho
-  name: 回显加密密钥
+  name: "echo encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -81,7 +81,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeyFoxtrot
-  name: 狐步加密密钥
+  name: "foxtrot encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -94,7 +94,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: CMEncryptionKeySOF
-  name: sof 的加密密钥
+  name: "sof's encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -112,7 +112,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: RMCEncryptionKeyFORECON
-  name: forecon 加密密钥
+  name: "forecon encryption key"
   components:
   - type: EncryptionKey
     channels:
@@ -138,7 +138,7 @@
 - type: entity
   parent: CMEncryptionKey
   id: RMCEncryptionKeySunRiders
-  name: 太阳骑士加密密钥
+  name: "sun riders encryption key"
   components:
   - type: EncryptionKey
     channels:

@@ -1,1 +1,1 @@
-pipe-painter-no-color-selected = （未选择颜色）
+pipe-painter-no-color-selected = (No color selected)

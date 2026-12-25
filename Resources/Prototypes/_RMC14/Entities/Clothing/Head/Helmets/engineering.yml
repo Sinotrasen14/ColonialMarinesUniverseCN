@@ -1,8 +1,8 @@
 - type: entity
   parent: ClothingHeadHatWelding
   id: RMCHelmetWelding
-  name: 焊接面罩
-  description: 一种头戴式面罩，旨在完全保护佩戴者免受太空电弧眼伤害
+  name: "welding helmet"
+  description: "A head-mounted face cover designed to protect the wearer completely from space-arc eye"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Head/Helmets/welding_helmet.rsi
@@ -21,9 +21,9 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true:
+          True:
             state: icon-on
-          false:
+          False:
             state: icon
   - type: Appearance
   - type: Tag

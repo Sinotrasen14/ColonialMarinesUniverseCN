@@ -1,1 +1,1 @@
-weldable-component-examine-is-welded = 它已被焊死。
+weldable-component-examine-is-welded = It has been welded shut.

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseStructure
   id: CMRack
-  name: 货架
-  description: 一堆金属货架层层堆叠在一起。非常适合储物，但不太适合用作掩体。
+  name: "rack"
+  description: "A bunch of metal shelves stacked on top of eachother. Excellent for storage purposes, less so as cover."
   components:
   - type: CMUReconFurniture
     material: Shelf

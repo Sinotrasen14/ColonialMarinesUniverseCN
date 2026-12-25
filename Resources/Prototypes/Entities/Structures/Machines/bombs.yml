@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseStructureDynamic
   id: BaseHardBomb
-  description: 只要一直说话，就没人会爆炸。 | Just keep talking and nobody will explode.
-  name: 硬炸弹 | hardbomb
+  description: "Just keep talking and nobody will explode."
+  name: "hardbomb"
   components:
   - type: Appearance
   - type: WiresVisuals
@@ -53,8 +53,8 @@
 - type: entity
   parent: BaseHardBomb
   id: TrainingBomb
-  name: 训练炸弹 | training bomb
-  description: 傻瓜式炸弹，不含说明书。 | A bomb for dummies, manual not included.
+  name: "training bomb"
+  description: "A bomb for dummies, manual not included."
   components:
   - type: Wires
     layoutId: Defusable
@@ -73,12 +73,12 @@
     visuals:
       enum.DefusableVisuals.Active:
         primed:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.WiresVisualLayers.MaintenancePanel:
         enum.WiresVisualLayers.MaintenancePanel:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: PointLight
     color: "#0063C7"
     radius: 1.1
@@ -95,8 +95,8 @@
 - type: entity
   parent: [BaseHardBomb, BaseSyndicateContraband]
   id: SyndicateBomb
-  name: 辛迪加炸弹 | syndicate bomb
-  description: 辛迪加特工和间谍专用的炸弹。货真价实，别再训练了，动手吧！ | A bomb for Syndicate operatives and agents alike. The real deal, no more training, get to it!
+  name: "syndicate bomb"
+  description: "A bomb for Syndicate operatives and agents alike. The real deal, no more training, get to it!"
   components:
   - type: Sprite
     sprite: Structures/Machines/bomb.rsi
@@ -112,12 +112,12 @@
     visuals:
       enum.DefusableVisuals.Active:
         primed:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.WiresVisualLayers.MaintenancePanel:
         enum.WiresVisualLayers.MaintenancePanel:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: PointLight
     color: "#C7001B"
     radius: 1.1
@@ -145,9 +145,9 @@
 - type: entity
   parent: SyndicateBomb
   id: DebugHardBomb
-  name: 调试炸弹 | debug bomb
+  name: "debug bomb"
   suffix: DEBUG
-  description: 我靠，这玩意儿要炸了。 | Holy shit this is gonna explode.
+  description: "Holy shit this is gonna explode."
   components:
   - type: Defusable
     disposable: true

@@ -2,8 +2,8 @@
   abstract: true
   parent: [StorageTankIndestructible, StructureHealthContainerFlimsy]
   id: BaseBarrelChem
-  name: 化学品桶 | chemical barrel
-  description: 一个小金属桶。多么有热带风情啊。 | A small metal drum. How tropical.
+  name: "chemical barrel"
+  description: "A small metal drum. How tropical."
   components:
   - type: Sprite
     sprite: Structures/Storage/barrels.rsi
@@ -46,8 +46,8 @@
   parent: BaseBarrelChem
   id: BaseBarrelChemRadioactive
   abstract: true
-  name: 放射性桶 | radioactive barrel
-  description: 它似乎在轻微泄漏。我觉得你不会想在这附近待太久。 | It seems to be leaking a bit. I don't think you'd want to be around this for long.
+  name: "radioactive barrel"
+  description: "It seems to be leaking a bit. I don't think you'd want to be around this for long."
   components:
   - type: Sprite
     state: radbarrel
@@ -166,7 +166,7 @@
   parent: BaseBarrelChem
   id: BarrelChemFilledLube
   suffix: Lube
-  description: 滑溜…… | Slippery...
+  description: "Slippery..."
   components:
   - type: Sprite
     state: silicatebarrel

@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCTabletCO
   id: AU14TabletOpfor
-  name: opfor command tablet
-  description: A portable command interface for Opfor command, linked to their faction's systems.
+  name: "opfor command tablet"
+  description: "A portable command interface for Opfor command, linked to their faction's systems."
   components:
   - type: AccessReader
     access: [[ "AU14AccessOpforCommand" ]]
@@ -16,7 +16,7 @@
 - type: entity
   parent: AU14TabletGovfor
   id: CMUCommandTabletAdmin
-  name: admin command tablet
+  name: 管理员指挥平板
   suffix: Admin, DO NOT MAP, CM14
   components:
   - type: AccessReader

@@ -401,6 +401,7 @@ public sealed partial class CMUReconstructionControl : Control
         }
         if (_stroke.Count > 0) DrawStroke(handle, _stroke, InkColor(Ink), StrokeWidth);
         DrawContacts(handle);
+        _entities.System<NuclearWar.NuclearHudSystem>().DrawMapStatus(handle, PixelSizeBox, UIScale);
     }
     private void DrawMarker(DrawingHandleScreen handle, Vector2i tile, Color color, string text)
     {

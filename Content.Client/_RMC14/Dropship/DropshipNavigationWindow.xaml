@@ -1,4 +1,4 @@
-﻿<controls:DropshipNavigationWindow
+<controls:DropshipNavigationWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client._RMC14.Dropship"
     xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
@@ -11,6 +11,13 @@
                                    BorderColor="#02E74E" BorderThickness="2" />
         </PanelContainer.PanelOverride>
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Name="CrashControls" Access="Public" Orientation="Vertical" Margin="8" Visible="False">
+                <Label Name="CrashArrivalLabel" Access="Public" />
+                <ProgressBar Name="CrashArrivalProgress" Access="Public" Margin="0 4" />
+                <Button Name="CrashArrivalReduceButton" Access="Public" HorizontalExpand="True" Margin="0 4" Visible="False" Disabled="True" />
+                <Button Name="CrashEvacuateButton" Access="Public" HorizontalExpand="True" Margin="0 4" Disabled="True" />
+            </BoxContainer>
+            <BoxContainer Name="StandardControls" Access="Public" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="5">
                 <RichTextLabel Name="Header" Access="Public" />
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Align="End">
@@ -35,6 +42,31 @@
                 <ProgressBar Name="ProgressBar" Access="Public" />
             </BoxContainer>
             <cc:HSeparator Color="#02E74E" />
+            <!-- CMU14: Nuclear War Omaha automatic shuttle service. -->
+            <BoxContainer Name="OmahaAutoShuttleRow" Access="Public" Orientation="Vertical" Margin="5" Visible="False">
+                <RichTextLabel Name="OmahaAutoShuttleStatus" Access="Public" />
+                <ProgressBar Name="OmahaAutoShuttleProgress" Access="Public" Margin="0 4" />
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 3">
+                    <RichTextLabel Name="OmahaPrimaryLzStatus" Access="Public" />
+                    <Control HorizontalExpand="True" />
+                    <controls:DropshipButton Name="OmahaAutoShuttleToggle" Access="Public"
+                                             Margin="1" BackgroundColor="#004E25"
+                                             BorderColor="#02E74E" BorderThickness="1"
+                                             Text="Enable shuttle" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                    <controls:DropshipButton Name="OmahaDelay10" Access="Public" Margin="1"
+                                             BackgroundColor="#004E25" BorderColor="#02E74E" BorderThickness="1"
+                                             Text="10S" HorizontalExpand="True" />
+                    <controls:DropshipButton Name="OmahaDelay30" Access="Public" Margin="1"
+                                             BackgroundColor="#004E25" BorderColor="#02E74E" BorderThickness="1"
+                                             Text="30S" HorizontalExpand="True" />
+                    <controls:DropshipButton Name="OmahaDelay60" Access="Public" Margin="1"
+                                             BackgroundColor="#004E25" BorderColor="#02E74E" BorderThickness="1"
+                                             Text="60S" HorizontalExpand="True" />
+                </BoxContainer>
+                <cc:HSeparator Color="#02E74E" />
+            </BoxContainer>
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="5">
                 <RichTextLabel Name="DoorHeader" Access="Public" />
                 <Control HorizontalExpand="True" />
@@ -105,6 +137,7 @@
                                              BorderColor="#02E74E" BorderThickness="1"
                                              Text="???" />
                 </BoxContainer>
+            </BoxContainer>
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

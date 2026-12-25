@@ -10,11 +10,7 @@ namespace Content.Server.CMU14.Round;
 public sealed partial class CMUPresetVoteSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private GameTicker _ticker = default!;
-
     [Dependency] private IPrototypeManager _prototypes = default!;
-
-    private ProtoId<GamePresetPrototype>? _lastPlayedPreset;
 
     /// <summary>The only gamemodes the vote offers while an admin has locked them, see <see cref="LockPresets"/>.</summary>
     public IReadOnlyList<ProtoId<GamePresetPrototype>> LockedPresets =>
@@ -37,10 +33,6 @@ public sealed partial class CMUPresetVoteSystem : EntitySystem
     {
         if (ev.New != GameRunLevel.InRound || ev.Old == GameRunLevel.InRound)
             return;
-
-        // Ballots only select a future preset. Failed starts and lobby restarts must
-        // retain the exclusion until another round actually starts, including fallbacks.
-        _lastPlayedPreset = _ticker.CurrentPreset?.ID;
 
         if (LockedPresets.Count == 0 || LockedRounds is not { } locked)
             return;
@@ -68,8 +60,7 @@ public sealed partial class CMUPresetVoteSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Narrows the gamemode vote's options: just the locked gamemodes while there's a lock, otherwise everything but
-    ///     the last mode played.
+    ///     Restricts the gamemode vote to the administrator's locked gamemodes while a lock is active.
     /// </summary>
     public void FilterVotePresets(Dictionary<string, string> presets)
     {
@@ -84,21 +75,6 @@ public sealed partial class CMUPresetVoteSystem : EntitySystem
             presets.Clear();
             foreach (var preset in offered)
                 presets[preset.ID] = Loc.GetString(preset.ModeTitle);
-            return;
         }
-
-        RemoveLastPlayedPreset(presets);
-    }
-
-    /// <summary>
-    /// Excludes the last mode played when enabled, while retaining a sole eligible option.
-    /// </summary>
-    public void RemoveLastPlayedPreset(Dictionary<string, string> presets)
-    {
-        if (!_cfg.GetCVar(CCVars.VoteExcludeLastPlayed))
-            return;
-
-        if (_lastPlayedPreset is { } previous && presets.Count > 1)
-            presets.Remove(previous);
     }
 }

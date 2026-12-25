@@ -3,7 +3,7 @@
   parent: [BaseSpeciesMob, BaseSlicingRefinable]
   id: RMCBaseMobSpeciesOrganic
   abstract: true
-  name: 乌里斯特·C.M.·麦克汉兹 | Urist C.M. McHands
+  name: "Urist C.M. McHands"
   suffix: RMC14
   components:
   - type: Butcherable
@@ -328,8 +328,8 @@
     visuals:
       enum.CreamPiedVisuals.Creamed:
         clownedon:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.UserAcidedVisuals.Acided:
         acided:
           None:
@@ -435,7 +435,7 @@
       Dead: BelowMobs
   - type: IVDripTarget
   - type: FixedIdentity
-    name: rmc主机 | rmc-host
+    name: rmc-host
     whitelist:
       components:
       - Xeno

@@ -1,0 +1,30 @@
+# Nuclear War cave sites on LV624 (Nuclear). Each holds one printer marker and its own APC, so the APC powers just
+# the site, not the whole cave. LV624's caves are not CAS shelters, so the sites add one: protection level 3, a cave.
+
+- type: entity
+  parent: RMCAreaLv624GroundCavesWestCaves
+  id: CMUAreaLv624WestCavesNuclearSiteNorth
+  name: LV624 - West Caves Nuclear Site North
+  components:
+  - type: CMUCasShelter
+
+- type: entity
+  parent: RMCAreaLv624GroundCavesWestCaves
+  id: CMUAreaLv624WestCavesNuclearSiteSouth
+  name: LV624 - West Caves Nuclear Site South
+  components:
+  - type: CMUCasShelter
+
+- type: entity
+  parent: RMCAreaLv624GroundCavesNorthCentralCaves
+  id: CMUAreaLv624NorthCentralCavesNuclearSite
+  name: LV624 - North Central Caves Nuclear Site
+  components:
+  - type: CMUCasShelter
+
+- type: entity
+  parent: RMCAreaLv624GroundCavesEastCaves
+  id: CMUAreaLv624EastCavesNuclearSite
+  name: LV624 - East Caves Nuclear Site
+  components:
+  - type: CMUCasShelter

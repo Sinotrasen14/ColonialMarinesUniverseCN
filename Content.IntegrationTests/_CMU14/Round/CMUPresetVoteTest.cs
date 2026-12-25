@@ -35,8 +35,8 @@ public sealed class CMUPresetVoteTest : GameTest
     public override PoolSettings PoolSettings => new()
     {
         InLobby = true,
-        // Round history intentionally survives the pool's normal round restart cleanup.
         Fresh = true,
+        // Changes the game preset, round and vote state, which a recycled pair could keep.
         Destructive = true,
     };
 
@@ -51,7 +51,7 @@ public sealed class CMUPresetVoteTest : GameTest
     }
 
     [Test]
-    public async Task BallotsDoNotReplaceLastPlayedPreset()
+    public async Task PreviouslyPlayedPresetsRemainEligibleAfterRestart()
     {
         await Server.WaitAssertion(() =>
         {
@@ -69,9 +69,8 @@ public sealed class CMUPresetVoteTest : GameTest
             ticker.PauseStart();
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PreRoundLobby));
 
-            // A second ballot in the next lobby must still exclude the round that ran.
             var vote = CreatePresetVote();
-            Assert.That(vote.VotesPerOption.ContainsKey(PresetA), Is.False);
+            Assert.That(vote.VotesPerOption.ContainsKey(PresetA), Is.True);
             Assert.That(vote.VotesPerOption.ContainsKey(PresetB), Is.True);
             vote.Cancel();
             Votes.Update();
@@ -82,36 +81,20 @@ public sealed class CMUPresetVoteTest : GameTest
 
             vote = CreatePresetVote();
             Assert.That(vote.VotesPerOption.ContainsKey(PresetA), Is.True);
-            Assert.That(vote.VotesPerOption.ContainsKey(PresetB), Is.False);
+            Assert.That(vote.VotesPerOption.ContainsKey(PresetB), Is.True);
             vote.Cancel();
             Votes.Update();
         });
     }
 
-    [TestCase(true)]
-    [TestCase(false)]
-    public async Task ExclusionCanBeToggledBetweenBallots(bool initiallyEnabled)
+    [Test]
+    public async Task DefaultVoteOffersCrashAndHidesDistressSignal()
     {
         await Server.WaitAssertion(() =>
         {
-            Server.CfgMan.SetCVar(CCVars.VoteExcludeLastPlayed, initiallyEnabled);
-            var ticker = Server.System<GameTicker>();
-            ticker.SetGamePreset(PresetA);
-            ticker.StartRound();
-            Assert.That(ticker.CurrentPreset?.ID, Is.EqualTo(PresetA));
-            Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
-
             var vote = CreatePresetVote();
-            Assert.That(vote.VotesPerOption.ContainsKey(PresetA), Is.EqualTo(!initiallyEnabled));
-            Assert.That(vote.VotesPerOption.ContainsKey(PresetB), Is.True);
-            vote.Cancel();
-            Votes.Update();
-
-            // History is retained even when exclusion was disabled when the round started.
-            Server.CfgMan.SetCVar(CCVars.VoteExcludeLastPlayed, !initiallyEnabled);
-            vote = CreatePresetVote();
-            Assert.That(vote.VotesPerOption.ContainsKey(PresetA), Is.EqualTo(initiallyEnabled));
-            Assert.That(vote.VotesPerOption.ContainsKey(PresetB), Is.True);
+            Assert.That(vote.VotesPerOption.ContainsKey("Crash"), Is.True);
+            Assert.That(vote.VotesPerOption.ContainsKey("DistressSignal"), Is.False);
             vote.Cancel();
             Votes.Update();
         });
@@ -145,7 +128,7 @@ public sealed class CMUPresetVoteTest : GameTest
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
 
             var presets = new Dictionary<string, string> { [PresetA] = "mode" };
-            Server.System<CMUPresetVoteSystem>().RemoveLastPlayedPreset(presets);
+            Server.System<CMUPresetVoteSystem>().FilterVotePresets(presets);
             Assert.That(presets.Keys, Is.EquivalentTo(new[] { PresetA }));
         });
     }

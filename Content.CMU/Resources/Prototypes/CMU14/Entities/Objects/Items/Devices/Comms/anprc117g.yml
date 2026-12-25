@@ -1,8 +1,7 @@
 - type: entity
   id: ANPRC117GRadio
   name: AN/PRC-117G
-  description: >-
-    一台加固型多频段便携式无线电，是野战排与其指挥部通信网之间的生命线。沉重、过度设计，却不可或缺。通常由无线电电话操作员携带。
+  description: "A ruggedized multiband manpack radio, the lifeline between a platoon in the field and its command net. Heavy, over-engineered, and utterly indispensable. Commonly carried by Radio Telephone Operators."
   parent: BaseItem
   components:
   - type: Sprite
@@ -192,9 +191,8 @@
 - type: entity
   parent: BaseItem
   id: AU14ANPRCHandset
-  name: AN/PRC-117G 手持机
-  description: >-
-    一根有线手持器接入AN/PRC-117G单兵背负电台。线缆永远拉不到你需要的那么远。
+  name: "AN/PRC-117G handset"
+  description: "A corded handset wired into an AN/PRC-117G manpack. The cord never stretches quite as far as you need it to."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/phone.rsi
@@ -264,10 +262,9 @@
 - type: entity
   parent: ANPRC117GRadioCLFFilled
   id: AU14CLFBaseStation
-  name: 秘密基地站
+  name: "clandestine base station"
   suffix: CLF, Base Station
-  description: >-
-    一座由殖民地勘测设备与一套偷来的军用设备拼凑而成的基站，被螺栓固定在一只经不起运输的板条箱里。太重，无法背在背上；腿足够长，无论藏在哪里都能维持整个小组的联络。
+  description: "A base station cannibalised from colony survey gear and a stolen military set, bolted into a crate that does not travel well. Too heavy to carry on your back, long-legged enough to hold the cell together from wherever it is hidden."
   components:
   # no wearable slots: this only ever works planted, so it can be carried in hand to
   # a hiding spot and set up, but never worn as a manpack the way the RTO's set is
@@ -314,10 +311,9 @@
 - type: entity
   parent: BaseItem
   id: AU14CLFClandestineRelay
-  name: 秘密中继装置
+  name: "clandestine relay set"
   suffix: CLF, Cache Relay
-  description: >-
-    一块拆解过的收发器电路板和一个电源电池，用胶带固定在一台拼凑的野战设备里，还配有一卷用作天线的电线。上面没有任何像样的控制装置——它只会重复被告知要重复的内容，仅此而已。
+  description: "A stripped transceiver board and a power cell taped into a scavenged field set, with a reel of wire for an antenna. There are no controls on it worth the name - it repeats what it is told to repeat and nothing else."
   components:
   - type: Item
     size: Normal
@@ -384,8 +380,8 @@
 - type: entity
   parent: CMPaperWritten
   id: ANPRCNetLogPrintout
-  name: AN/PRC-117G网络日志打印输出
-  description: 一张热敏纸从无线电的记录打印机里吐出来。摸得太多会弄花。
+  name: "AN/PRC-117G net log printout"
+  description: "A strip of thermal paper spat out of a radio's log printer. Smudges if you handle it too much."
   components:
   - type: Item
     size: Small
@@ -394,8 +390,8 @@
 
 - type: entity
   id: AU14ActionANPRCPhone
-  name: AN/PRC-117G 电话
-  description: 用手持机呼叫另一个空间站。接听响铃的设备，或挂断正在进行的通话。
+  name: "AN/PRC-117G phone"
+  description: "Call another station on the handset. Answers a ringing set, or hangs up a call in progress."
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -410,8 +406,8 @@
 
 - type: entity
   id: CMUActionCasUplink
-  name: CAS uplink
-  description: Open the close air support uplink. Call a dropship onto a flare, a laser spot, or an offset from your position.
+  name: CAS 上行链路
+  description: 打开近距空中支援上行链路。呼叫一架空投飞船前往照明弹、激光指示点或你所在位置的偏移点。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -427,8 +423,8 @@
 # Fixed position called by the RTO over the radio.
 - type: entity
   id: CMUCasRadioMark
-  name: radio mark
-  description: A grid reference called up the net. There is nothing here but the aircrew's attention.
+  name: 无线电标记
+  description: 通过无线电网络呼叫的网格参考。这里除了机组人员的注意力之外什么也没有。
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite

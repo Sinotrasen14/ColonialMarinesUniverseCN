@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: VehicleTankInteriorBase
-  name: 鱼缸内部装饰件
-  description: 鱼缸内部的装饰件。
+  name: "tank interior piece"
+  description: "A decorative interior piece for the tank."
   placement:
     mode: SnapgridCenter
   components:
@@ -19,8 +19,8 @@
 - type: entity
   abstract: true
   id: VehicleTankRoofBase
-  name: 坦克内部顶盖
-  description: 坦克内部的可拆卸顶盖部分。
+  name: "tank interior roof"
+  description: "A removable roof section for the tank interior."
   placement:
     mode: SnapgridCenter
   components:
@@ -80,8 +80,8 @@
   abstract: true
   parent: CMClosetBase
   id: VehicleTankLockerBase
-  name: 坦克内部储物柜
-  description: 用于坦克内部的储物柜。
+  name: "tank interior locker"
+  description: "A storage locker for tank interiors."
   placement:
     mode: PlaceFree
   components:
@@ -414,12 +414,12 @@
 - type: entity
   parent: VehicleTankLockerBase
   id: VehicleTankLocker
-  name: 坦克储物柜
+  name: "tank locker"
 
 - type: entity
   parent: VehicleTankLockerBase
   id: VehicleTankLockerOpen
-  name: 坦克储物柜（打开）
+  name: "tank locker (open)"
   components:
   - type: EntityStorageVisuals
     stateBaseClosed: locker_open
@@ -428,8 +428,8 @@
 - type: entity
   parent: VehicleAmmoLoader
   id: VehicleTankAmmoLoader
-  name: 坦克弹药装载器
-  description: 用于坦克挂点弹药的装载器。
+  name: "tank ammo loader"
+  description: "A loader for tank hardpoint ammunition."
   components:
   - type: Sprite
     drawdepth: LowFloors

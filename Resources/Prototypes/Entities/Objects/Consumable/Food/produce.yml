@@ -53,8 +53,8 @@
 - type: entity
   parent: ProduceBaseRuminant
   id: WheatBushel
-  name: 一蒲式耳小麦 | wheat bushel
-  description: 唉……小麦……一粒？ | Sigh... wheat... a-grain?
+  name: "wheat bushel"
+  description: "Sigh... wheat... a-grain?"
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/wheat.rsi
@@ -76,8 +76,8 @@
 - type: entity
   parent: ProduceBaseRuminant
   id: MeatwheatBushel
-  name: 肉麦束 | meatwheat bushel
-  description: 一些浸透鲜血的麦秆。如果你眯起眼睛仔细看，可以把它们碾碎成勉强算得上是肉的东西。 | Some blood-drenched wheat stalks. You can crush them into what passes for meat if you squint hard enough.
+  name: "meatwheat bushel"
+  description: "Some blood-drenched wheat stalks. You can crush them into what passes for meat if you squint hard enough."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/meatwheat.rsi
@@ -103,8 +103,8 @@
 - type: entity
   parent: ProduceBaseRuminant
   id: OatBushel
-  name: 燕麦蒲式耳 | oat bushel
-  description: 吃燕麦，做深蹲。 | Eat oats, do squats.
+  name: "oat bushel"
+  description: "Eat oats, do squats."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/oat.rsi
@@ -130,8 +130,8 @@
 - type: entity
   parent: ProduceBaseRuminant
   id: Sugarcane
-  name: 甘蔗 | sugarcane
-  description: 甜得发腻。 | Sickly sweet.
+  name: "sugarcane"
+  description: "Sickly sweet."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/sugarcane.rsi
@@ -153,8 +153,8 @@
 - type: entity
   parent: [ProduceBase, BaseSlicingRefinable]
   id: Papercane
-  name: 纸藤卷 | papercane roll
-  description: 我们为什么还需要种植纸张？ | Why do we even need to grow paper?
+  name: "papercane roll"
+  description: "Why do we even need to grow paper?"
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/papercane.rsi
@@ -174,8 +174,8 @@
 - type: entity
   parent: FoodProduceBase
   id: FoodLaughinPeaPod
-  name: 笑豌豆荚 | laughin' pea pod
-  description: 小丑最喜欢的植物。 | The clown's favorite plant.
+  name: "laughin' pea pod"
+  description: "The clown's favorite plant."
   components:
   - type: FlavorProfile
     flavors:
@@ -208,8 +208,8 @@
 - type: entity
   parent: [ProduceBase, BaseSlicingRefinable]
   id: Log
-  name: 塔顶帽原木 | tower-cap log
-  description: 它比坏的好，它是好的！ | It's better than bad, it's good!
+  name: "tower-cap log"
+  description: "It's better than bad, it's good!"
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/towercap.rsi
@@ -238,8 +238,8 @@
 - type: entity
   parent: [ProduceBase, BaseSlicingRefinable]
   id: SteelLog
-  name: 钢帽原木 | steel-cap log
-  description: 钢铁可不会长在树上！它当然长在蘑菇上。 | Steel doesn't grow on trees! It grows on mushrooms, of course.
+  name: "steel-cap log"
+  description: "Steel doesn't grow on trees! It grows on mushrooms, of course."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/steelcap.rsi
@@ -262,8 +262,8 @@
 - type: entity
   parent: ProduceBaseRuminant
   id: Nettle
-  name: 荨麻 | nettle
-  description: 刺人的小混蛋。 | Stingy little prick.
+  name: "nettle"
+  description: "Stingy little prick."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/nettle.rsi
@@ -293,8 +293,8 @@
 - type: entity
   parent: [ProduceBase, BaseMajorContraband]
   id: DeathNettle
-  name: 死亡荨麻 | death nettle
-  description: 这种荨麻想要见血。 | This nettle's out for blood.
+  name: "death nettle"
+  description: "This nettle's out for blood."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/death_nettle.rsi
@@ -354,10 +354,10 @@
         Blunt: 5 # The nettle will "wilt" after 5 hits.
 
 - type: entity
-  name: 香蕉 | banana
+  name: "banana"
   parent: [FoodProduceBase, BaseSlicingRefinableFood]
   id: FoodBanana
-  description: 富含钾。 | Rich in potassium.
+  description: "Rich in potassium."
   components:
   - type: FlavorProfile
     flavors:
@@ -398,10 +398,10 @@
       Taco: Banana
 
 - type: entity
-  name: 米玛娜 | mimana
+  name: "mimana"
   parent: [FoodProduceBase, BaseSlicingRefinableFood]
   id: FoodMimana
-  description: 米玛娜的最爱。 | Mime's favorite.
+  description: "Mime's favorite."
   components:
   - type: FlavorProfile
     flavors:
@@ -446,7 +446,7 @@
 - type: entity
   parent: [SolutionFood, SolutionVeryTiny, BaseItem]
   id: TrashBananaPeel
-  name: 香蕉皮 | banana peel
+  name: "banana peel"
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/banana.rsi
@@ -504,7 +504,7 @@
 - type: entity
   parent: TrashBananaPeel
   id: TrashBakedBananaPeel
-  name: 烤香蕉皮 | baked banana peel
+  name: "baked banana peel"
   components:
   - type: Clothing
     sprite: Objects/Specific/Hydroponics/banana.rsi
@@ -528,7 +528,7 @@
 - type: entity
   parent: TrashBananaPeel
   id: TrashMimanaPeel
-  name: mimana果皮 | mimana peel
+  name: "mimana peel"
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/mimana.rsi
@@ -548,7 +548,7 @@
 - type: entity
   parent: TrashBananaPeel
   id: TrashBananiumPeel
-  name: 香蕉皮 | bananium peel
+  name: "bananium peel"
   components:
   - type: Sprite
     sprite: Objects/Materials/materials.rsi
@@ -562,10 +562,10 @@
     equippedPrefix: peel
 
 - type: entity
-  name: 胡萝卜 | carrot
+  name: "carrot"
   parent: FoodProduceBase
   id: FoodCarrot
-  description: 它对眼睛有好处！ | It's good for the eyes!
+  description: "It's good for the eyes!"
   components:
   - type: FlavorProfile
     flavors:
@@ -602,10 +602,10 @@
       Taco: Carrot
 
 - type: entity
-  name: 卷心菜 | cabbage
+  name: "cabbage"
   parent: FoodProduceBase
   id: FoodCabbage
-  description: 呕————卷心菜。 | Ewwwwwwwwww. Cabbage.
+  description: "Ewwwwwwwwww. Cabbage."
   components:
   - type: FlavorProfile
     flavors:
@@ -635,10 +635,10 @@
       Taco: Cabbage
 
 - type: entity
-  name: 大蒜 | garlic
+  name: "garlic"
   parent: FoodProduceBase
   id: FoodGarlic
-  description: 美味，但气味可能过于浓烈。 | Delicious, but with a potentially overwhelming odor.
+  description: "Delicious, but with a potentially overwhelming odor."
   components:
   - type: FlavorProfile
     flavors:
@@ -666,10 +666,10 @@
       Taco: Garlic
 
 - type: entity
-  name: 柠檬 | lemon
+  name: "lemon"
   parent: FoodProduceBase
   id: FoodLemon
-  description: 当生活给你柠檬时，要感恩它们不是青柠。 | When life gives you lemons, be grateful they aren't limes.
+  description: "When life gives you lemons, be grateful they aren't limes."
   components:
   - type: FlavorProfile
     flavors:
@@ -704,10 +704,10 @@
       Taco: Lemon
 
 - type: entity
-  name: 柠檬 | lemoon
+  name: "lemoon"
   parent: FoodProduceBase
   id: FoodLemoon
-  description: 人们说月亮是奶酪做的，但月亮其实是牛奶和月桂做的！ | People says Moon is made out of cheese, but Moon is actually made out of milk and laurel!
+  description: "People says Moon is made out of cheese, but Moon is actually made out of milk and laurel!"
   components:
   - type: FlavorProfile
     flavors:
@@ -739,10 +739,10 @@
       Taco: Lemoon
 
 - type: entity
-  name: 青柠 | lime
+  name: "lime"
   parent: FoodLemon
   id: FoodLime
-  description: 治疗太空坏血病，让你能像太空海盗一样行动。 | Cures Space Scurvy, allows you to act like a Space Pirate.
+  description: "Cures Space Scurvy, allows you to act like a Space Pirate."
   components:
   - type: FlavorProfile
     flavors:
@@ -777,10 +777,10 @@
       Taco: Lime
 
 - type: entity
-  name: 橙色 | orange
+  name: "orange"
   parent: FoodLemon
   id: FoodOrange
-  description: 健康，非常橙色。 | Healthy, very orange.
+  description: "Healthy, very orange."
   components:
   - type: FlavorProfile
     flavors:
@@ -815,10 +815,10 @@
       Taco: Orange
 
 - type: entity
-  name: 超维橙 | extradimensional orange
+  name: "extradimensional orange"
   parent: FoodProduceBase
   id: FoodExtradimensionalOrange
-  description: 你几乎无法理解这个东西。 | You can hardly wrap your head around this thing.
+  description: "You can hardly wrap your head around this thing."
   components:
   - type: FlavorProfile
     flavors:
@@ -856,10 +856,10 @@
       Taco: ExtradimensionalOrange
 
 - type: entity
-  name: 菠萝 | pineapple
+  name: "pineapple"
   parent: [FoodProduceBase, BaseSlicingRefinableFood]
   id: FoodPineapple
-  description: 嗯，热带风味。 | Mmm, tropical.
+  description: "Mmm, tropical."
   components:
   - type: FlavorProfile
     flavors:
@@ -894,10 +894,10 @@
     - Fruit
 
 - type: entity
-  name: 土豆 | potato
+  name: "potato"
   parent: FoodProduceBase
   id: FoodPotato
-  description: 太空爱尔兰人在他们的土豆作物死亡后饿死了。可悲的是，由于那是女王的空间，他们无法捕钓太空鲤鱼。向任何太空爱尔兰共和军成员提起这件事都会让他们气得发疯。 | The space Irish starved to death after their potato crops died. Sadly they were unable to fish for space carp due to it being the queen's space. Bringing this up to any space IRA member will drive them insane with anger.
+  description: "The space Irish starved to death after their potato crops died. Sadly they were unable to fish for space carp due to it being the queen's space. Bringing this up to any space IRA member will drive them insane with anger."
   components:
   - type: FlavorProfile
     flavors:
@@ -923,10 +923,10 @@
       Taco: Potato
 
 - type: entity
-  name: 西红柿 | tomato
+  name: "tomato"
   parent: [FoodProduceBase, ItemHeftyBase]
   id: FoodTomato
-  description: 我说“西红柿”，你说“番茄”。 | I say to-mah-to, you say tom-mae-to.
+  description: "I say to-mah-to, you say tom-mae-to."
   components:
   - type: FlavorProfile
     flavors:
@@ -984,10 +984,10 @@
       Taco: Tomato
 
 - type: entity
-  name: 蓝番茄 | blue tomato
+  name: "blue tomato"
   parent: FoodTomato
   id: FoodBlueTomato
-  description: 这个是蓝色的。 | This one is blue.
+  description: "This one is blue."
   components:
   - type: Solution
     solution:
@@ -1032,10 +1032,10 @@
       Taco: BlueTomato
 
 - type: entity
-  name: 血番茄 | blood tomato
+  name: "blood tomato"
   parent: FoodTomato
   id: FoodBloodTomato
-  description: 等等，那不是番茄酱…… | Wait, that's not ketchup...
+  description: "Wait, that's not ketchup..."
   components:
   - type: Solution
     solution:
@@ -1079,10 +1079,10 @@
       Taco: BloodTomato
 
 - type: entity
-  name: 茄子 | eggplant
+  name: "eggplant"
   parent: FoodProduceBase
   id: FoodEggplant
-  description: 也许里面有一只鸡？ | Maybe there's a chicken inside?
+  description: "Maybe there's a chicken inside?"
   components:
   - type: FlavorProfile
     flavors:
@@ -1100,10 +1100,10 @@
     - Vegetable
 
 - type: entity
-  name: 苹果 | apple
+  name: "apple"
   parent: FoodProduceBase
   id: FoodApple
-  description: 这是伊甸园的一小片。 | It's a little piece of Eden.
+  description: "It's a little piece of Eden."
   components:
   - type: FlavorProfile
     flavors:
@@ -1138,10 +1138,10 @@
       Taco: Apple
 
 - type: entity
-  name: 金苹果 | golden apple
+  name: "golden apple"
   parent: FoodProduceBase
   id: FoodGoldenApple
-  description: 它应该是立方体形状的，不是吗？ | It should be shaped like a cube, shouldn't it?
+  description: "It should be shaped like a cube, shouldn't it?"
   components:
   - type: FlavorProfile
     flavors:
@@ -1178,10 +1178,10 @@
       Taco: GoldenApple
 
 - type: entity
-  name: 可可荚 | cocoa pod
+  name: "cocoa pod"
   parent: FoodProduceBase
   id: FoodCocoaPod
-  description: 你永远不会有太多巧克力！ | You can never have too much chocolate!
+  description: "You can never have too much chocolate!"
   components:
   - type: FlavorProfile
     flavors:
@@ -1210,10 +1210,10 @@
     - Fruit
 
 - type: entity
-  name: 玉米棒 | ear of corn
+  name: "ear of corn"
   parent: [FoodProduceBase, BaseSlicingRefinable]
   id: FoodCorn
-  description: 需要加点黄油！还得煮一下…… | Needs some butter! And some cooking...
+  description: "Needs some butter! And some cooking..."
   components:
   - type: FlavorProfile
     flavors:
@@ -1254,10 +1254,10 @@
       Skewer: CornSkewer
 
 - type: entity
-  name: 玉米芯 | corn cob
+  name: "corn cob"
   parent: BaseItem
   id: FoodCornTrash
-  description: 一颗玉米粒都不剩。 | Not a dang kernel left.
+  description: "Not a dang kernel left."
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/corn.rsi
@@ -1274,10 +1274,10 @@
         Quantity: 15
 
 - type: entity
-  name: 洋葱 | onion
+  name: "onion"
   parent: [FoodProduceBase, BaseSlicingRefinableFood]
   id: FoodOnion
-  description: 没什么好哭的。 | Nothing to cry over.
+  description: "Nothing to cry over."
   components:
   - type: FlavorProfile
     flavors:
@@ -1307,10 +1307,10 @@
     - Vegetable
 
 - type: entity
-  name: 红洋葱 | red onion
+  name: "red onion"
   parent: [FoodProduceBase, BaseSlicingRefinableFood]
   id: FoodOnionRed
-  description: 尽管名字叫红，其实是紫色的。 | Purple despite the name.
+  description: "Purple despite the name."
   components:
   - type: FlavorProfile
     flavors:
@@ -1340,10 +1340,10 @@
     - Vegetable
 
 - type: entity
-  name: 鸡油菌丛 | chanterelle cluster
+  name: "chanterelle cluster"
   parent: FoodProduceBase
   id: FoodMushroom
-  description: "鸡油菌：这些快活的黄色小蘑菇看起来真好吃！ | Cantharellus Cibarius: These jolly yellow little shrooms sure look tasty!"
+  description: "Cantharellus Cibarius: These jolly yellow little shrooms sure look tasty!"
   components:
   - type: Solution
     solution:
@@ -1387,10 +1387,10 @@
     - Slice
 
 - type: entity
-  name: 菠萝片 | pineapple slice
+  name: "pineapple slice"
   parent: ProduceSliceBase
   id: FoodPineappleSlice
-  description: 嗯，热带风味。 | Mmm, tropical.
+  description: "Mmm, tropical."
   components:
   - type: FlavorProfile
     flavors:
@@ -1412,10 +1412,10 @@
       Taco: PineappleSlice
 
 - type: entity
-  name: 洋葱片 | onion slice
+  name: "onion slice"
   parent: ProduceSliceBase
   id: FoodOnionSlice
-  description: 没什么好哭的。 | Nothing to cry over.
+  description: "Nothing to cry over."
   components:
   - type: FlavorProfile
     flavors:
@@ -1441,10 +1441,10 @@
       Taco: OnionSlice
 
 - type: entity
-  name: 红洋葱片 | red onion slice
+  name: "red onion slice"
   parent: ProduceSliceBase
   id: FoodOnionRedSlice
-  description: 虽然名字叫红洋葱，但其实是紫色的。 | Purple despite the name.
+  description: "Purple despite the name."
   components:
   - type: FlavorProfile
     flavors:
@@ -1470,10 +1470,10 @@
       Taco: OnionRedSlice
 
 - type: entity
-  name: 辣椒 | chili pepper
+  name: "chili pepper"
   parent: FoodProduceBase
   id: FoodChiliPepper
-  description: 辣的，最好不要碰眼睛。 | Spicy, best not touch your eyes.
+  description: "Spicy, best not touch your eyes."
   components:
   - type: FlavorProfile
     flavors:
@@ -1504,10 +1504,10 @@
       Skewer: ChiliPepperSkewer
 
 - type: entity
-  name: 冰辣椒 | chilly pepper
+  name: "chilly pepper"
   parent: FoodProduceBase
   id: FoodChillyPepper
-  description: 冰火两重天。 | Icy hot.
+  description: "Icy hot."
   components:
   - type: FlavorProfile
     flavors:
@@ -1535,10 +1535,10 @@
       Skewer: ChillyPepperSkewer
 
 - type: entity
-  name: 芦荟 | aloe
+  name: "aloe"
   parent: FoodProduceBase
   id: FoodAloe
-  description: 一种具有舒缓功效的芳香植物。 | A fragrant plant with soothing properties.
+  description: "A fragrant plant with soothing properties."
   components:
   - type: FlavorProfile
     flavors:
@@ -1567,10 +1567,10 @@
       Burger: Aloe
 
 - type: entity
-  name: 罂粟 | poppy
+  name: "poppy"
   parent: FoodProduceBase
   id: FoodPoppy
-  description: 一种花，其提取物常用于药物生产。 | A flower with extracts often used in the production of medicine.
+  description: "A flower with extracts often used in the production of medicine."
   components:
   - type: Clothing
     slots:
@@ -1601,10 +1601,10 @@
       Burger: Poppy
 
 - type: entity
-  name: 百合 | lily
+  name: "lily"
   parent: FoodPoppy
   id: FoodLily
-  description: 一朵美丽的橙色花朵。 | A beautiful orange flower.
+  description: "A beautiful orange flower."
   components:
   - type: FlavorProfile
     flavors:
@@ -1631,10 +1631,10 @@
       Burger: Lily
 
 - type: entity
-  name: 灵芝 | lingzhi
+  name: "lingzhi"
   parent: [SolutionSmall, FoodProduceBase]
   id: FoodLingzhi
-  description: 一种强效药用蘑菇。不要过量。 | A potent medicinal mushroom. Don't go overboard.
+  description: "A potent medicinal mushroom. Don't go overboard."
   components:
   - type: FlavorProfile
     flavors:
@@ -1662,10 +1662,10 @@
     - Mushroom
 
 - type: entity
-  name: 普通豚草 | ambrosia vulgaris
+  name: "ambrosia vulgaris"
   parent: FoodProduceBase
   id: FoodAmbrosiaVulgaris
-  description: 一种药用植物。可能会让你感觉有点奇怪。 | A medicinal plant. May make you feel a little funny.
+  description: "A medicinal plant. May make you feel a little funny."
   components:
   - type: FlavorProfile
     flavors:
@@ -1705,10 +1705,10 @@
     lifetime: 0.5
 
 - type: entity
-  name: 神之仙馔 | ambrosia deus
+  name: "ambrosia deus"
   parent: FoodProduceBase
   id: FoodAmbrosiaDeus
-  description: 一种极受追捧的药用植物。可能会有一些古怪的副作用。 | An extremely sought-after medicinal plant. May have some funky side effects.
+  description: "An extremely sought-after medicinal plant. May have some funky side effects."
   components:
   - type: FlavorProfile
     flavors:
@@ -1744,10 +1744,10 @@
       Burger: AmbrosiaDeusBurger
 
 - type: entity
-  name: 银河蓟 | galaxythistle
+  name: "galaxythistle"
   parent: [SolutionSmall, FoodProduceBase]
   id: FoodGalaxythistle
-  description: 一种用于解毒的药用植物。 | A medicinal plant used for its antitoxin.
+  description: "A medicinal plant used for its antitoxin."
   components:
   - type: FlavorProfile
     flavors:
@@ -1775,10 +1775,10 @@
       Burger: GalaxythistleBurger
 
 - type: entity
-  name: 玻璃刺 | glasstle
+  name: "glasstle"
   parent: [SolutionSmall, FoodProduceBase]
   id: FoodGlasstle
-  description: 一株脆弱的水晶植物，长着许多尖刺。 | A fragile crystal plant with lot of spiky thorns.
+  description: "A fragile crystal plant with lot of spiky thorns."
   components:
   - type: Item
     size: Small
@@ -1843,10 +1843,10 @@
       Burger: GlasstleBurger
 
 - type: entity
-  name: 毒蝇伞 | fly amanita
+  name: "fly amanita"
   parent: FoodProduceBase
   id: FoodFlyAmanita
-  description: 看起来像动画片里那种美味的蘑菇。 | A delicious-looking mushroom like you see in those cartoons.
+  description: "A delicious-looking mushroom like you see in those cartoons."
   components:
   - type: FlavorProfile
     flavors:
@@ -1876,10 +1876,10 @@
     - Mushroom
 
 - type: entity
-  name: 枪果 | gatfruit
+  name: "gatfruit"
   parent: [FoodProduceBase, BaseSyndicateContraband, BaseSlicingRefinable]
   id: FoodGatfruit
-  description: 一种美味的枪形水果，带有粗壮的木质茎。 | A delicious, gun-shaped fruit with a thick wooden stem.
+  description: "A delicious, gun-shaped fruit with a thick wooden stem."
   components:
   - type: FlavorProfile
     flavors:
@@ -1912,10 +1912,10 @@
       Burger: GatfruitBurger
 
 - type: entity
-  name: 帽果 | capfruit
+  name: "capfruit"
   parent: [FoodProduceBase, BaseSlicingRefinable]
   id: FoodRealCapfruit
-  description: 一种柔软但光滑的枪形果实。 | A soft but smooth gun-shaped fruit.
+  description: "A soft but smooth gun-shaped fruit."
   components:
   - type: FlavorProfile
     flavors:
@@ -1950,7 +1950,7 @@
       Burger: CapfruitBurger
 
 - type: entity
-  name: 卡普果 | capfruit
+  name: "capfruit"
   parent: [FoodRealCapfruit, BaseSlicingRefinable]
   id: FoodFakeCapfruit
   suffix: Fake
@@ -1965,8 +1965,8 @@
     - id: RevolverCapGunFake
 
 - type: entity
-  name: 米蒲式耳 | rice bushel
-  description: 可以磨成米，非常适合做布丁或清酒。 | Can be ground into rice, perfect for pudding or sake.
+  name: "rice bushel"
+  description: "Can be ground into rice, perfect for pudding or sake."
   id: RiceBushel
   parent: ProduceBaseRuminant
   components:
@@ -1987,8 +1987,8 @@
     - Rice
 
 - type: entity
-  name: 大豆 | soybeans
-  description: 对于那些无法忍受看到传统肉类的人。 | For those who can't stand seeing good old meat.
+  name: "soybeans"
+  description: "For those who can't stand seeing good old meat."
   id: FoodSoybeans
   parent: ProduceBaseRuminant
   components:
@@ -2018,8 +2018,8 @@
       Burger: SoybeansBurger
 
 - type: entity
-  name: 太空人的小号 | spaceman's trumpet
-  description: 一朵鲜艳的花，闻起来隐约有刚修剪过的青草气息。触碰这朵花后，皮肤似乎会在一段时间后留下污渍，但大多数其他表面似乎不受这种现象影响。 | A vivid flower that smells faintly of freshly cut grass. Touching the flower seems to stain the skin some time after contact, yet most other surfaces seem to be unaffected by this phenomenon.
+  name: "spaceman's trumpet"
+  description: "A vivid flower that smells faintly of freshly cut grass. Touching the flower seems to stain the skin some time after contact, yet most other surfaces seem to be unaffected by this phenomenon."
   id: FoodSpacemansTrumpet
   parent: FoodProduceBase
   components:
@@ -2053,7 +2053,7 @@
 
 - type: entity
   name: koibean
-  description: 这些豆子似乎有点可疑。 | These beans seem a little bit fishy.
+  description: "These beans seem a little bit fishy."
   id: FoodKoibean
   parent: ProduceBaseRuminant
   components:
@@ -2084,10 +2084,10 @@
       Burger: KoibeanBurger
 
 - type: entity
-  name: 西瓜 | watermelon
+  name: "watermelon"
   parent: [FoodProduceBase, ItemHeftyBase, BaseSlicingRefinableFood]
   id: FoodWatermelon
-  description: 圆形的绿色物体，你可以切开吃。 | Round green object that you can slice and eat.
+  description: "Round green object that you can slice and eat."
   components:
   - type: Item
     size: Normal
@@ -2149,10 +2149,10 @@
     - Fruit
 
 - type: entity
-  name: 西瓜片 | watermelon slice
+  name: "watermelon slice"
   parent: [SolutionTiny, ProduceSliceBase]
   id: FoodWatermelonSlice
-  description: 多汁的绿红切片。 | Juicy green and red slice.
+  description: "Juicy green and red slice."
   components:
   - type: Item
     size: Tiny
@@ -2190,10 +2190,10 @@
       Skewer: WatermelonSliceSkewer
 
 - type: entity
-  name: 圣瓜 | holymelon
+  name: "holymelon"
   parent: [FoodProduceBase, ItemHeftyBase, BaseSlicingRefinableFood]
   id: FoodHolymelon
-  description: 此瓜之水已受某位格外钟爱西瓜的神明祝福。 | The water within this melon has been blessed by some deity that's particularly fond of watermelon.
+  description: "The water within this melon has been blessed by some deity that's particularly fond of watermelon."
   components:
   - type: Item
     size: Normal
@@ -2253,10 +2253,10 @@
     - Fruit
 
 - type: entity
-  name: 神圣瓜片 | holymelon slice
+  name: "holymelon slice"
   parent: [SolutionTiny, ProduceSliceBase]
   id: FoodHolymelonSlice
-  description: 多汁的金色与红色切片。 | Juicy golden and red slice.
+  description: "Juicy golden and red slice."
   components:
   - type: Item
     size: Tiny
@@ -2293,10 +2293,10 @@
       Skewer: HolymelonSliceSkewer
 
 - type: entity
-  name: 葡萄 | grapes
+  name: "grapes"
   parent: FoodProduceBase
   id: FoodGrape
-  description: 皇帝的食物，太空法国居民的食物（通常以葡萄酒形式），以及足球妈妈们的食物。有朝一日，如果酒保的葡萄酒用完了，它还可以用于葡萄酒生产。 | The food of emperors, Space France inhabitants (usually as wine) and soccer moms. One day it could be used in wine production for the bartender if he ever runs out.
+  description: "The food of emperors, Space France inhabitants (usually as wine) and soccer moms. One day it could be used in wine production for the bartender if he ever runs out."
   components:
   - type: FlavorProfile
     flavors:
@@ -2327,10 +2327,10 @@
     - Fruit
 
 - type: entity
-  name: 浆果 | berries
+  name: "berries"
   parent: FoodProduceBase
   id: FoodBerries
-  description: 一把各种类型的浆果。 | A handful of various types of berries.
+  description: "A handful of various types of berries."
   components:
   - type: FlavorProfile
     flavors:
@@ -2365,10 +2365,10 @@
       Burger: BerriesBurger
 
 - type: entity
-  name: 文果 | bungo fruit
+  name: "bungo fruit"
   parent: [FoodProduceBase, BaseSlicingRefinable]
   id: FoodBungo
-  description: 不起眼的文果。 | The humble bungo fruit.
+  description: "The humble bungo fruit."
   components:
   - type: FlavorProfile
     flavors:
@@ -2404,7 +2404,7 @@
       Burger: Bungo
 
 - type: entity
-  name: 文豪坑 | bungo pit
+  name: "bungo pit"
   parent: FoodInjectableBase
   id: FoodBungoPit
   components:
@@ -2433,8 +2433,8 @@
 - type: entity
   parent: FoodProduceBase
   id: FoodPeaPod
-  name: 豌豆荚 | pea pod
-  description: 鸭子最爱的美食！ | A duck's favorite treat!
+  name: "pea pod"
+  description: "A duck's favorite treat!"
   components:
   - type: FlavorProfile
     flavors:
@@ -2464,8 +2464,8 @@
 - type: entity
   parent: FoodProduceBase
   id: FoodWorldPeas
-  name: 世界豌豆簇 | cluster of world peas
-  description: 据说任何食用它的人都能获得和平。 | It's rumored to bring peace to any who consume it.
+  name: "cluster of world peas"
+  description: "It's rumored to bring peace to any who consume it."
   components:
   - type: FlavorProfile
     flavors:
@@ -2494,10 +2494,10 @@
       Burger: WorldPeaBurger
 
 - type: entity
-  name: 南瓜 | pumpkin
+  name: "pumpkin"
   parent: [FoodProduceBase, BaseSlicingRefinable]
   id: FoodPumpkin
-  description: 一个巨大的、橙色的……浆果。说真的。 | A large, orange... berry. Seriously.
+  description: "A large, orange... berry. Seriously."
   components:
   - type: Item
     size: Normal
@@ -2544,10 +2544,10 @@
     - Vegetable
 
 - type: entity
-  name: 蓝色南瓜 | blue pumpkin
+  name: "blue pumpkin"
   parent: FoodProduceBase
   id: FoodBluePumpkin
-  description: 一个巨大的、蓝色的……浆果。说真的。 | A large, blue... berry. Seriously.
+  description: "A large, blue... berry. Seriously."
   components:
   - type: Item
     size: Small
@@ -2597,8 +2597,8 @@
     - Fruit
 
 - type: entity
-  name: 棉铃 | cotton boll
-  description: 蛾类最爱的零食，和它们一样毛茸茸的。 | Moth people's favorite snack, and just as fluffy as them.
+  name: "cotton boll"
+  description: "Moth people's favorite snack, and just as fluffy as them."
   id: CottonBol
   # CMU14: fiber processing accepts slicing tools without requiring a food utensil.
   # parent: [FoodProduceBase, BaseSlicingRefinableFood]
@@ -2633,8 +2633,8 @@
       CottonBurger: CottonBol
 
 - type: entity
-  name: 火棉球 | pyrotton boll
-  description: 这可能会让你着火。 | This will probably set you on fire.
+  name: "pyrotton boll"
+  description: "This will probably set you on fire."
   id: PyrottonBol
   parent: [FoodProduceBase, BaseSlicingRefinableFood]
   components:
@@ -2671,10 +2671,10 @@
       CottonBurger: PyrottonBol
 
 - type: entity
-  name: 樱桃 | cherry
+  name: "cherry"
   parent: [FoodProduceBase, BaseSlicingRefinable]
   id: FoodCherry
-  description: 多汁的红樱桃，里面有一颗核。 | Juicy red cherry with a pit inside.
+  description: "Juicy red cherry with a pit inside."
   components:
   - type: FlavorProfile
     flavors:
@@ -2712,7 +2712,7 @@
       Burger: Cherry
 
 - type: entity
-  name: 樱桃核 | cherry pit
+  name: "cherry pit"
   parent: FoodInjectableBase
   id: TrashCherryPit
   components:
@@ -2743,8 +2743,8 @@
 - type: entity
   parent: [SolutionNormal, FoodProduceBase] # Anomalously large
   id: FoodAnomalyBerry
-  name: 异常浆果 | anomaly berry
-  description: 一颗奇怪的蓝色果实。它有些地方似乎不太对劲。 | A strange blue fruit. Something about it doesn't seem right.
+  name: "anomaly berry"
+  description: "A strange blue fruit. Something about it doesn't seem right."
   components:
   - type: FlavorProfile
     flavors:
@@ -2784,8 +2784,8 @@
       Burger: AnomalyBerryBurger
 
 - type: entity
-  name: 气球洋葱球茎 | bloonion bulb
-  description: 一个奇怪的漂浮球茎……没什么好哭的。 | A strange floating bulb.. Nothing worth crying over.
+  name: "bloonion bulb"
+  description: "A strange floating bulb.. Nothing worth crying over."
   parent: [SolutionCryo, BaseStructureDynamic, ProduceBase]
   id: FoodBloonion
   components:

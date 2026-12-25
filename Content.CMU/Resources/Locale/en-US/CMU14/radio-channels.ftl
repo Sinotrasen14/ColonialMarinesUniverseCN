@@ -25,7 +25,7 @@ chat-radio-alert = ALRT
 chat-radio-WEYU = WEYU
 chat-radio-CMB = CMB
 chat-radio-CLF = INSFOR
-chat-radio-CLFCommand = INSFOR 指挥部
+chat-radio-CLFCommand = INSFOR Command
 
 chat-radio-hivemind = HIVE
 chat-radio-mycelium-link = MYCEL

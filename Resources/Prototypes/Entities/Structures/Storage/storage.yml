@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthContainerFlimsy]
   id: Rack
-  name: 架 | rack
-  description: 用来存放物品的架子。 | A rack for storing things on.
+  name: "rack"
+  description: "A rack for storing things on."
   components:
   - type: MeleeSound
     soundGroups:

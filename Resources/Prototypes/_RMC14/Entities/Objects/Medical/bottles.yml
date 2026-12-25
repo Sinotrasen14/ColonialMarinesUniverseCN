@@ -43,8 +43,8 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
   - type: Destructible
     thresholds:
     - trigger: !type:DamageTrigger
@@ -103,8 +103,8 @@
 - type: entity
   parent: CMBottleFilled
   id: CMBottleBicaridine
-  name: Bicaridine (比卡利啶)瓶
-  description: 一个小瓶子。内含比卡利啶，用于治疗外伤。
+  name: "bicaridine bottle"
+  description: "A small bottle. Contains Bicaridine - Used to treat brute damage."
   components:
   - type: Solution
     id: drink
@@ -120,8 +120,8 @@
 - type: entity
   parent: CMBottleFilled
   id: CMBottleKelotane
-  name: Kelotane (凯洛坦)瓶
-  description: 一个小瓶子。内装凯洛坦，用于治疗烧伤部位。
+  name: "kelotane bottle"
+  description: "A small bottle. Contains kelotane - used to treat burned areas."
   components:
   - type: Solution
     id: drink
@@ -137,8 +137,8 @@
 - type: entity
   parent: CMBottleFilled
   id: CMBottleDylovene
-  name: Dylovene (地洛芬)药瓶
-  description: 一小瓶地洛芬。可抵抗毒素，修复毒素伤害。一种神奇药物。
+  name: "dylovene bottle"
+  description: "A small bottle of dylovene. Counters poisons, and repairs toxin damage. A wonder drug."
   components:
   - type: Solution
     id: drink
@@ -154,8 +154,8 @@
 - type: entity
   parent: CMBottleFilled
   id: CMBottleDexalin
-  name: Dexalin (德沙林)瓶
-  description: 一个小瓶子。内含德沙林——用于治疗缺氧。
+  name: "dexalin bottle"
+  description: "A small bottle. Contains dexalin - used to treat oxygen deprivation."
   components:
   - type: Solution
     id: drink
@@ -171,8 +171,8 @@
 - type: entity
   parent: CMBottleFilled
   id: CMBottleInaprovaline
-  name: Inaprovaline (伊纳普伐林)瓶
-  description: 一个小瓶子。内含伊纳普伐林，用于稳定患者。
+  name: "inaprovaline bottle"
+  description: "A small bottle. Contains inaprovaline - used to stabilize patients."
   components:
   - type: Solution
     id: drink
@@ -188,8 +188,8 @@
 - type: entity
   parent: CMBottleFilled
   id: CMBottleTricordrazine
-  name: Tricordrazine (三可拉嗪)瓶
-  description: 一个小瓶子。内含三可拉嗪——一种药效较弱但能治疗各种损伤的万用药物。
+  name: "tricordrazine bottle"
+  description: "A small bottle. Contains tricordrazine - A weak but catch-all medicine for treating all sorts of damage."
   components:
   - type: Solution
     id: drink
@@ -208,8 +208,8 @@
   parent: CMBottleFilled
   id: RMCBottleAntiZed
   suffix: DO NOT MAP
-  name: "“病原体”解药瓶"
-  description: 瓶身正面有一个生物危害标志，并贴有标签，标明其用于对抗 A0-3959X.91–15 病原体，俗称“黑水”。
+  name: "'Pathogen' cure bottle"
+  description: "The bottle has a biohazard symbol on the front, and has a label, designating its use against Agent A0-3959X.91–15, colloquially known as the \"Black Goo\"."
   components:
   - type: Sprite
     layers:
@@ -232,8 +232,8 @@
 - type: entity
   parent: CMBottleFilled
   id: RMCBottleMindbreaker
-  name: 精神破坏毒素瓶
-  description: 一个小瓶子。装有精神破坏毒素——会让任何服用它的人完蛋。
+  name: "mindbreaker bottle"
+  description: "A small bottle. Contains mindbreaker toxin - Fucks up anyone who takes it."
   components:
   - type: Solution
     id: drink
@@ -251,7 +251,7 @@
 - type: entity
   parent: CMBottleEmpty
   id: RMCLargeBottleEmpty
-  name: 一个大瓶子。
+  name: "A large bottle."
   components:
   - type: Solution
     id: drink
@@ -286,8 +286,8 @@
 - type: entity
   parent: RMCLargeBottleFilled
   id: RMCLargeBottleDexalinPlus
-  name: 大瓶Dexalin Plus (德沙林Plus) 药液
-  description: 一大瓶药液。含有德沙林Plus——用于立即治疗缺氧。
+  name: "large dexalin plus bottle"
+  description: "A large bottle. Contains dexalin plus - used to instantly treat oxygen deprivation."
   components:
   - type: Solution
     id: drink
@@ -303,8 +303,8 @@
 - type: entity
   parent: RMCLargeBottleFilled
   id: RMCLargeBottleMeralyneBicaridine
-  name: 大瓶Mera-Bica (美拉-比卡) 药液
-  description: 一个大瓶子。含有美拉林和比卡利啶的混合药液，用于治疗钝击伤害。
+  name: "large meralyne-bicaridine bottle"
+  description: "A large bottle. Contains a mix of meralyne and bicaridine - used to treat brute damage."
   components:
   - type: Solution
     id: drink
@@ -323,8 +323,8 @@
 - type: entity
   parent: RMCLargeBottleFilled
   id: RMCLargeBottleKelotaneDermaline
-  name: 大瓶Kelo-Derma(凯洛-德马) 药液
-  description: 一个大瓶子。内含凯洛坦与德马林的混合药液，用于治疗烧伤部位。
+  name: "large kelotane-dermaline bottle"
+  description: "A large bottle. Contains a mix of kelotane and dermaline - used to treat burned areas."
   components:
   - type: Solution
     id: drink

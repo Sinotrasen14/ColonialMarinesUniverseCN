@@ -1,1 +1,1 @@
-chameleon-controller-ui-window-name = 变色龙控制
+﻿chameleon-controller-ui-window-name = Chameleon controls

@@ -12,8 +12,8 @@
 - type: entity
   id: FultonBeacon
   parent: BaseFoldable
-  name: 富尔顿信标 | fulton beacon
-  description: 用于接收富尔顿回收的信标。 | Beacon to receive fulton extractions.
+  name: "fulton beacon"
+  description: "Beacon to receive fulton extractions."
   components:
   - type: Physics
     bodyType: Dynamic
@@ -51,9 +51,9 @@
 - type: entity
   parent: [BaseItem, BaseItemDestructible]
   id: Fulton
-  name: 气球回收 | fulton
+  name: "fulton"
   suffix: Full
-  description: 用于提取容器、物品或强行将人员招募到你的行动基地。 | Used to extract containers, items, or forcibly recruit people into your base of operations.
+  description: "Used to extract containers, items, or forcibly recruit people into your base of operations."
   components:
   - type: Fulton
   - type: Item
@@ -74,7 +74,7 @@
 - type: entity
   id: Fulton1
   parent: Fulton
-  name: 富尔顿 | fulton
+  name: "fulton"
   suffix: One
   components:
   - type: Stack
@@ -83,7 +83,7 @@
 - type: entity
   id: FultonEffect
   categories: [HideSpawnMenu]
-  name: 富尔顿效应 | fulton effect
+  name: "fulton effect"
   components:
   - type: TimedDespawn
     lifetime: 60

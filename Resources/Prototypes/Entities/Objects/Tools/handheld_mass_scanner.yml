@@ -1,8 +1,8 @@
 - type: entity
-  name: 手持式质量扫描仪 | handheld mass scanner
+  name: "handheld mass scanner"
   parent: BaseHandheldComputer
   id: HandHeldMassScanner
-  description: 一个手持式质量扫描仪。 | A hand-held mass scanner.
+  description: "A hand-held mass scanner."
   components:
   - type: Item
     sprite: Objects/Tools/handheld_mass_scanner.rsi

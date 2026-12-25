@@ -4,7 +4,7 @@
 - type: npcFaction
   parent: THREAT
   id: CMUHostileWorkingJoe
-  name: Rogue Working Joes
+  name: 失控的 Working Joe
   hidden: true
   # Humans only. Xenos, neomorphs (RMCXeno) and other synthetics are left alone.
   hostile:
@@ -51,7 +51,7 @@
   parent: AU14MobWorkingJoe
   id: CMUMobWorkingJoeHostile
   name: Working Joe
-  description: A Seegson Working Joe carrying out Special Order 939. Somewhere above the colony administrator, the company decided the specimen was worth more than the people, and this unit has accepted the arithmetic. It walks, it does not run, and it does not stop.
+  description: 一名正在执行第 939 号特别命令的 Seegson Working Joe。在殖民地管理员之上的某个层级，公司认定该样本比人更有价值，而这台机体接受了这笔账。它只会行走，不会奔跑，也不会停下。
   suffix: CMU, Hostile NPC
   components:
   - type: CMUHostileWorkingJoe
@@ -199,8 +199,8 @@
 - type: entity
   parent: CMUMobWorkingJoeHostile
   id: CMUMobWorkingJoeHostileHazmat
-  name: Hazmat Working Joe
-  description: A Seegson Working Joe in a sealed hazard suit whose service directives have curdled. It walks, it does not run, and it does not stop.
+  name: 防化服 Working Joe
+  description: 一名身穿密封防护服的 Seegson Working Joe，其服务指令已经变质。它只会行走，不会奔跑，也不会停下。
   suffix: CMU, Hostile NPC, Hazmat
   components:
   - type: Loadout
@@ -302,7 +302,7 @@
 - type: entity
   id: CMUSpawnerHostileWorkingJoe
   parent: MarkerBase
-  name: Hostile Working Joe Spawner
+  name: 敌对 Working Joe 生成器
   suffix: CMU
   placement:
     mode: SnapgridCenter
@@ -320,7 +320,7 @@
 - type: entity
   id: CMUSpawnerHostileWorkingJoeHazmat
   parent: CMUSpawnerHostileWorkingJoe
-  name: Hostile Hazmat Working Joe Spawner
+  name: 敌对防化服 Working Joe 生成器
   components:
   - type: ConditionalSpawner
     prototypes:
@@ -331,8 +331,8 @@
 - type: entity
   parent: MarkerBase
   id: CMUSpawnerRandomHostileWorkingJoe
-  name: Hostile Working Joe Spawner
-  description: Spawns a hostile Working Joe NPC in Distress Signal rounds.
+  name: 敌对 Working Joe 生成器
+  description: 在求救信号回合中生成一名敌对 Working Joe NPC。
   suffix: CMU, Distress Signal, Guaranteed
   placement:
     mode: SnapgridCenter
@@ -377,8 +377,8 @@
 - type: entity
   parent: CMUSpawnerRandomHostileWorkingJoe
   id: CMUSpawnerRandomHostileWorkingJoeLasalle
-  name: Hostile Lasalle Working Joe Spawner
-  description: Spawns a hostile Lasalle Working Joe NPC in Distress Signal rounds.
+  name: 敌对 Lasalle Working Joe 生成器
+  description: 在求救信号回合中生成一个敌对的 Lasalle Working Joe NPC。
   suffix: CMU, Distress Signal, Lasalle, Guaranteed
   components:
   - type: ConditionalSpawner

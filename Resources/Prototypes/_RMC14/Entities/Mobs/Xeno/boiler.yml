@@ -8,8 +8,8 @@
   - RMCXenoCommendationReceiver
   - RMCXenoMobCollision
   id: CMXenoBoiler
-  name: 沸腾者 | Boiler
-  description: 一只巨大、怪诞的异形生物，全身覆盖着发光、渗出的酸性黏液。 | A huge, grotesque xenonid covered in glowing, oozing acid slime.
+  name: "Boiler"
+  description: "A huge, grotesque xenonid covered in glowing, oozing acid slime."
   components:
   - type: FiremanCarriable # CMU14: Yautja can aggressively grab, carry and throw this caste, matching
     canThrow: true           # CM-SS13's grab gate (mob_grab.dm:82-89: Yautja reach MOB_SIZE_XENO, 3).

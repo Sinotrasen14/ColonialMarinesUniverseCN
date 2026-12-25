@@ -3,8 +3,8 @@
 - type: entity
   parent: ExtinguisherCabinet
   id: RMCExtinguisherCabinet
-  name: 灭火器柜
-  description: 一种用于放置灭火器的小型壁挂式柜子。
+  name: "extinguisher cabinet"
+  description: "A small wall mounted cabinet designed to hold a fire extinguisher."
   suffix: RMC14
   components:
   - type: Sprite
@@ -50,8 +50,8 @@
 - type: entity
   parent: ExtinguisherCabinet
   id: RMCExtinguisherCabinetAlt
-  name: 灭火器柜
-  description: 一种小型壁挂式柜子，用于存放灭火器。
+  name: "extinguisher cabinet"
+  description: "A small wall mounted cabinet designed to hold a fire extinguisher."
   suffix: RMC14, Alt
   components:
   - type: Sprite

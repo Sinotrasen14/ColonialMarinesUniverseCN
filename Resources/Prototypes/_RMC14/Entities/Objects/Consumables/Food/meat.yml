@@ -1,8 +1,8 @@
 - type: entity
   parent: CMFoodBase
   id: RMCFoodMeatFish
-  name: 生鱼柳
-  description: 某种鱼，可能是从某处海洋里拖网捞上来的，或者是在大桶里养出来的。
+  name: "raw fish fillet"
+  description: "Some sort of fish, probably dredged from some ocean somewhere, or grown in a vat."
   components:
   - type: FlavorProfile
     flavors:
@@ -38,8 +38,8 @@
 - type: entity
   parent: CMFoodBase
   id: RMCFoodMeatFishGrilled
-  name: 烤鱼柳
-  description: 某种鱼，可能是从某处海洋里捞上来的，或者是在大桶里养出来的。
+  name: "grilled fish fillet"
+  description: "Some sort of fish, probably dredged from some ocean somewhere, or grown in a vat."
   components:
   - type: FlavorProfile
     flavors:
@@ -76,8 +76,8 @@
 - type: entity
   parent: CMFoodBase
   id: RMCFoodMeatFishAndChips
-  name: 炸鱼薯条
-  description: "三阳帝国的招牌菜，特色是一大块啤酒面糊炸鱼和炸薯条。"
+  name: "fish & chips"
+  description: "A Three-Sun Empire staple, featuring a slab of beer-battered fish and french fries."
   components:
   - type: FlavorProfile
     flavors:
@@ -114,8 +114,8 @@
 - type: entity
   parent: CMFoodBase
   id: RMCFoodMeatFishSushi
-  name: 鱼肉寿司卷
-  description: 一块种类不明的鱼肉，包在米饭中，再以海苔裹住。三阳帝国的经典菜肴。
+  name: "fish sushi roll"
+  description: "A piece of indeterminate fish, contained in rice and wrapped in seaweed. A classic dish in the Three-Sun Empire."
   components:
   - type: FlavorProfile
     flavors:

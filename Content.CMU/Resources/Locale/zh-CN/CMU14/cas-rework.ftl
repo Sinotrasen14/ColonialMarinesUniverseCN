@@ -1,0 +1,10 @@
+cmu-tile-torn-roof = 破损屋顶格栅
+cmu-cas-pass-limit = 每次最多选择两个挂载点，每个挂载点一个射击步骤。屋顶破障需要单独一次通场。
+cmu-cas-pass-cooling = 飞机正在盘旋，准备再次通场。
+cmu-cas-new-mark = 需要新的地面目标指示才能再次通场。
+cmu-cas-blocked-core = 近距空中支援（母巢核心防护）
+cmu-cas-blocked-pylon = 近距空中支援（虫巢塔防护）
+cmu-cas-blocked-cover = 近距空中支援（受遮蔽物保护）
+cmu-m90-flyby-manual = 飞越射击需要一名炮手。选择一个地面信号弹，并瞄准一次 Squall 连射。
+cmu-cas-weapon-preview = 投放：{ $rounds } 发 · 散布设置：{ $spread } 格 · 地面预警：{ $warning } 秒
+cmu-cas-roof-preview = 仅屋顶 · 最多 3 × 3 格 · 一层

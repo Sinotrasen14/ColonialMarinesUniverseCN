@@ -2,8 +2,8 @@
   abstract: true
   parent: MaterialBase
   id: ShardCrystalBase
-  name: 水晶碎片 | crystal shard
-  description: 一小块水晶。 | A small piece of crystal.
+  name: "crystal shard"
+  description: "A small piece of crystal."
   components:
   - type: Tool
     qualities:
@@ -36,8 +36,8 @@
 - type: entity
   parent: ShardCrystalBase
   id: ShardCrystalCyan
-  name: 青色水晶碎片 | cyan crystal shard
-  description: 一小块水晶碎片。 | A small piece of crystal.
+  name: "cyan crystal shard"
+  description: "A small piece of crystal."
   components:
   - type: Sprite
     color: "#47f8ff"
@@ -52,7 +52,7 @@
 
 - type: entity
   parent: ShardCrystalBase
-  name: 蓝色水晶碎片 | blue crystal shard
+  name: "blue crystal shard"
   id: ShardCrystalBlue
   components:
   - type: Sprite
@@ -68,7 +68,7 @@
 
 - type: entity
   parent: ShardCrystalBase
-  name: 黄色水晶碎片 | yellow crystal shard
+  name: "yellow crystal shard"
   id: ShardCrystalYellow
   components:
   - type: Sprite
@@ -85,7 +85,7 @@
 - type: entity
   parent: ShardCrystalBase
   id: ShardCrystalOrange
-  name: 橙色水晶碎片 | orange crystal shard
+  name: "orange crystal shard"
   components:
   - type: Sprite
     color: "#ff8227"
@@ -100,7 +100,7 @@
 
 - type: entity
   parent: ShardCrystalBase
-  name: 黑色水晶碎片 | black crystal shard
+  name: "black crystal shard"
   id: ShardCrystalBlack
   components:
   - type: Sprite
@@ -117,7 +117,7 @@
 - type: entity
   parent: ShardCrystalBase
   id: ShardCrystalPink
-  name: 粉色水晶碎片 | pink crystal shard
+  name: "pink crystal shard"
   components:
   - type: Sprite
     color: "#ff66cc"
@@ -133,7 +133,7 @@
 - type: entity
   parent: ShardCrystalBase
   id: ShardCrystalGreen
-  name: 绿色水晶碎片 | green crystal shard
+  name: "green crystal shard"
   components:
   - type: Sprite
     color: "#52ff39"
@@ -149,7 +149,7 @@
 - type: entity
   parent: ShardCrystalBase
   id: ShardCrystalRed
-  name: 红色水晶碎片 | red crystal shard
+  name: "red crystal shard"
   components:
   - type: Sprite
     color: "#fb4747"
@@ -165,7 +165,7 @@
 - type: entity
   parent: ShardCrystalBase
   id: ShardCrystalRandom
-  name: 随机水晶碎片 | random crystal shard
+  name: "random crystal shard"
   components:
   - type: EntityTableSpawner
     table: !type:GroupSelector

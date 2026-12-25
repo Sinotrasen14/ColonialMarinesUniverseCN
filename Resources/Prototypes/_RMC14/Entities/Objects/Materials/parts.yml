@@ -1,8 +1,8 @@
 - type: entity
   parent: PartRodMetal
   id: CMRodMetal
-  name: 金属棒
-  description: 一些金属棒。可用于建造，或者别的什么。
+  name: "metal rod"
+  description: "Some rods. Can be used for building, or something."
   suffix: Filled
   components:
   - type: Sprite
@@ -53,7 +53,7 @@
 - type: entity
   parent: CMRodMetal
   id: CMRodMetal10
-  name: 金属杆
+  name: "metal rod"
   suffix: "10"
   components:
   - type: Sprite
@@ -64,7 +64,7 @@
 - type: entity
   parent: CMRodMetal
   id: CMRodMetal1
-  name: 金属棒
+  name: "metal rod"
   suffix: Single
   components:
   - type: Sprite
@@ -75,8 +75,8 @@
 - type: entity
   parent: CMRodMetal
   id: CMRodPlasteel
-  name: 玻璃钢杆
-  description: 一些玻璃钢杆。可用于建造更坚固的结构和物品。
+  name: "plasteel rod"
+  description: "Some plasteel rods. Can be used for building sturdier structures and objects."
   suffix: Filled
   components:
   - type: PhysicalComposition
@@ -109,7 +109,7 @@
 - type: entity
   parent: CMRodPlasteel
   id: CMRodPlasteel10
-  name: 塑钢棒
+  name: "plasteel rod"
   suffix: "10"
   components:
   - type: Sprite
@@ -120,7 +120,7 @@
 - type: entity
   parent: CMRodPlasteel
   id: CMRodPlasteel1
-  name: 塑钢棒
+  name: "plasteel rod"
   suffix: Single
   components:
   - type: Sprite

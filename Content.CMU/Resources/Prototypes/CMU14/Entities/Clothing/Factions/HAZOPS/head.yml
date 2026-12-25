@@ -1,8 +1,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: AU14HAZOPShecuBeret
-  name: HAZOPS 贝雷帽
-  description: 一顶带有危险行动部队徽章的贝雷帽。我的。屁股。好。重！
+  name: "HAZOPS beret"
+  description: "A beret bearing the insignia of the Hazardous Operations Unit. My. Ass. Is. HEAVY!"
   components:
   - type: Sprite
     sprite:  CMU14/Clothing/HAZOPS/hazopsberet.rsi
@@ -12,8 +12,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: AU14HAZOPShelmet
-  name: MAR-PASGT头盔
-  description: 军队PASGT系统头盔的廉价版本。更紧凑轻便，非常适合HAZOPS团队。
+  name: "MAR-PASGT helmet"
+  description: "A much less expensive variant of the army's PASGT system helmet. More compact and lightweight, ideal for HAZOPS teams."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/HAZOPS/pagst.rsi
@@ -23,8 +23,8 @@
 - type: entity
   parent: RMCHelmetGarbToggleableBase
   id: CMUHelmetGarbPVS71NightVision
-  name: PVS-71 night vision goggles
-  description: HAZOPS-issue night vision goggles that clip into a helmet. Pull them down to see in the dark.
+  name: PVS-71 夜视镜
+  description: HAZOPS 配发的夜视镜，可夹装在头盔上。将其拉下即可在黑暗中视物。
   components:
   - type: CMUHelmetGarbNightVision
   - type: NightVisionItem

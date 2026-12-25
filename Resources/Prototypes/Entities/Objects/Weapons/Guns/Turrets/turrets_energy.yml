@@ -2,8 +2,8 @@
   abstract: true
   parent: [BaseWeaponEnergyTurretIndestructible, ConstructibleMachine, StructureHealthMachineStrong]
   id: WeaponEnergyTurretStationBase
-  name: 哨戒炮塔 | sentry turret
-  description: 一种高科技自主武器系统，旨在阻止未经授权人员进入敏感区域。 | A high-tech autonomous weapons system designed to keep unauthorized personnel out of sensitive areas.
+  name: "sentry turret"
+  description: "A high-tech autonomous weapons system designed to keep unauthorized personnel out of sensitive areas."
   components:
   - type: Anchorable
     flags:
@@ -63,8 +63,8 @@
           BulletEnergyTurretLaser: {state: lethal}
       enum.DeployableTurretVisuals.Broken:
         base:
-          true: {state: destroyed}
-          false: {state: base}
+          True: {state: destroyed}
+          False: {state: base}
   - type: HTN
     enabled: false
   - type: StationAiWhitelist

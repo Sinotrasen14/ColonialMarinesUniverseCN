@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseWeaponSMG
-  name: MP5冲锋枪
+  name: "MP5 submachinegun"
   id: WeaponSMGMP5
-  description: 这款德国设计的冲锋枪曾是世界上使用最广泛的冲锋枪之一。如今仍有可能在收藏家或枪械爱好者手中找到这种枪械。
+  description: "A German design, this was one of the most widely used submachine guns in the world. It's still possible to find this firearm in the hands of collectors or gun fanatics."
   suffix: Filled
   components:
   - type: Sprite
@@ -119,8 +119,8 @@
 - type: entity
   parent: CMMagazineRifleBase
   id: CMMagazineSMGMP5
-  name: "MP5弹匣（9毫米）"
-  description: "用于MP5的9毫米弹匣。"
+  name: "MP5 magazine (9mm)"
+  description: "A 9mm magazine for the MP5."
   components:
   - type: Tag
     tags:
@@ -153,8 +153,8 @@
 - type: entity
   parent: CMCartridge10x20mm
   id: CMCartridge9mmSMG
-  name: 弹药（9毫米冲锋枪）
-  description: 用于MP5冲锋枪的9毫米子弹。
+  name: "cartridge (9mm SMG)"
+  description: "A 9mm cartridge for the mp5 submachinegun."
   components:
   - type: Tag
     tags:

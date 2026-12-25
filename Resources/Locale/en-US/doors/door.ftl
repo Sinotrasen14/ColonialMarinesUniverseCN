@@ -1,1 +1,1 @@
-door-pry = 撬开门
+door-pry = Pry door

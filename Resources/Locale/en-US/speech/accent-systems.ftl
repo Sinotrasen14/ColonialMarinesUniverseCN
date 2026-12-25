@@ -1,1 +1,1 @@
-skeleton-suffix = 咔咔！
+skeleton-suffix = ACK ACK!

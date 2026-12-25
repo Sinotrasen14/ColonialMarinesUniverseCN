@@ -4,7 +4,7 @@
   - AppearanceCMUHuman
   - RMCBaseMobSpeciesOrganic
   id: CMMobHuman
-  name: 乌里斯特·C.M.·麦克汉兹 | Urist C.M. McHands
+  name: "Urist C.M. McHands"
   suffix: RMC14
   components:
   - type: FlareStomper
@@ -21,6 +21,7 @@
   - type: FixedIdentity
     name: cm-chatsan-replacement-human
   - type: CMUHumanMedical
+  - type: CMUHumanGrace # CMU14
   - type: YautjaTrophySource
   - type: HitLocation
   - type: PainShock

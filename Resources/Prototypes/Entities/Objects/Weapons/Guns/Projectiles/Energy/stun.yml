@@ -2,7 +2,7 @@
   parent: BaseBullet
   id: BulletTaser
   categories: [HideSpawnMenu]
-  name: 泰瑟枪弩箭 | taser bolt
+  name: "taser bolt"
   components:
   - type: FlyBySound
     sound:
@@ -52,8 +52,8 @@
   parent: BulletTaser
   id: BulletTaserSuper
   categories: [HideSpawnMenu]
-  name: 泰瑟电击弹 | taser bolt
-  description: 如果你能看到这个，你大概已经被电击套路了 | If you can see this, you've probably been stun-meta'd
+  name: "taser bolt"
+  description: "If you can see this, you've probably been stun-meta'd"
   components:
   - type: Sprite
     noRot: true
@@ -81,7 +81,7 @@
   parent: BaseBullet
   id: BulletDisabler
   categories: [HideSpawnMenu]
-  name: 禁用螺栓 | disabler bolt
+  name: "disabler bolt"
   components:
   - type: Reflective
     reflective:
@@ -123,7 +123,7 @@
   parent: BaseBullet
   id: BulletDisablerPractice
   categories: [HideSpawnMenu]
-  name: 禁用螺栓实践 | disabler bolt practice
+  name: "disabler bolt practice"
   components:
   - type: FlyBySound
     sound:
@@ -162,7 +162,7 @@
   parent: BaseBullet
   id: BulletDisablerSmg
   categories: [HideSpawnMenu]
-  name: 禁用者螺栓冲锋枪 | disabler bolt smg
+  name: "disabler bolt smg"
   components:
   - type: Reflective
     reflective:
@@ -204,7 +204,7 @@
   parent: BulletDisablerSmg
   id: BulletDisablerSmgSpread
   categories: [HideSpawnMenu]
-  name: 禁用激光弹幕 | disabling laser barrage
+  name: "disabling laser barrage"
   components:
   - type: ProjectileSpread
     proto: BulletDisablerSmg
@@ -216,8 +216,8 @@
   parent: [SolutionAmmo, BaseBullet]
   id: EnergyCrossbowBolt
   categories: [HideSpawnMenu]
-  name: 能量弹 | energy bolt
-  description: 这会很疼。 | This'll hurt.
+  name: "energy bolt"
+  description: "This'll hurt."
   components:
   - type: Reflective
     reflective:

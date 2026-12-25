@@ -14,6 +14,7 @@ namespace Content.Server.GameTicking.Commands
         [Dependency] private IPlayerLocator _locator = default!;
         [Dependency] private GameTicker _gameTicker = default!;
         [Dependency] private MindSystem _mind = default!;
+        [Dependency] private Content.Server.CMU14.ForceOnForce.ForceOnForceRespawnSystem _respawn = default!; // CMU14
 
         public override string Command => "respawn";
 
@@ -50,6 +51,7 @@ namespace Content.Server.GameTicking.Commands
                 userId = located.UserId;
             }
 
+            _respawn.ClearDeath(userId); // CMU14: an admin's respawn skips the wait
             if (!_player.TryGetSessionById(userId, out var targetPlayer))
             {
                 if (!_player.TryGetPlayerData(userId, out var data))

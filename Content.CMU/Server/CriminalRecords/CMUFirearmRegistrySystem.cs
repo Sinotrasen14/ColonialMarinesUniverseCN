@@ -2,7 +2,9 @@ using System.Linq;
 using Content.Server.CMU14.Requisitions;
 using Content.Server.GameTicking;
 using Content.Shared.Access.Systems;
+using Content.Shared._RMC14.Requisitions.Components;
 using Content.Shared.CMU14.CriminalRecords;
+using Content.Shared.CMU14.Requisitions.Airdrop;
 using Content.Shared.CMU14.Weapons.SerialNumber;
 using Content.Shared.CriminalRecords;
 using Content.Shared.CriminalRecords.Components;
@@ -58,7 +60,7 @@ public sealed partial class CMUFirearmRegistrySystem : EntitySystem
     private void OnOrderBought(ref CMURequisitionsOrderBoughtEvent args)
     {
         // Dropped for anything else, so a non-colony order can't take over the slot's old buyer either.
-        if (IsColony(args.ConsoleFaction) && IsColony(args.Elevator.Comp.Faction))
+        if (IsColony(args.ConsoleFaction) && IsColonyDelivery(args.Elevator))
             _buyers[(args.Elevator.Owner, args.Index)] = args.Buyer;
         else
             _buyers.Remove((args.Elevator.Owner, args.Index));
@@ -67,7 +69,7 @@ public sealed partial class CMUFirearmRegistrySystem : EntitySystem
     private void OnCrateDelivered(ref CMURequisitionsCrateDeliveredEvent args)
     {
         // Removed either way, so a free crate later in the same slot isn't put down to the last buyer.
-        if (!_buyers.Remove((args.Elevator.Owner, args.Index), out var buyer) || !IsColony(args.Elevator.Comp.Faction))
+        if (!_buyers.Remove((args.Elevator.Owner, args.Index), out var buyer) || !IsColonyDelivery(args.Elevator))
             return;
 
         var buyerName = Exists(buyer) ? Name(buyer) : Loc.GetString("cmu-firearm-registry-unknown-buyer");
@@ -183,6 +185,10 @@ public sealed partial class CMUFirearmRegistrySystem : EntitySystem
 
         return found;
     }
+
+    // An airdrop hold has no faction of its own; the console it was bought on decides.
+    private bool IsColonyDelivery(Entity<RequisitionsElevatorComponent> elevator)
+        => IsColony(elevator.Comp.Faction) || HasComp<CMUAirdropHoldComponent>(elevator);
 
     private static bool IsColony(string? faction)
     {

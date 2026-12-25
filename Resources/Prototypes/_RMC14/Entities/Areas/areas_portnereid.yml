@@ -3,7 +3,7 @@
 - type: entity
   parent: RMCAreaShuttleDrop1
   id: RMCAreaShuttleDrop1PortNereid
-  name: 涅瑞伊德港货运站 AC-170 - LZ1
+  name: "Port Nereid Cargo Depot AC-170 - LZ1"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_shiva.rsi
@@ -26,7 +26,7 @@
 - type: entity
   parent: RMCAreaShuttleDrop1PortNereid
   id: RMCAreaShuttleDrop2PortNereid
-  name: 涅瑞伊得港国际太空港 - LZ2
+  name: "Port Nereid International Spaceport - LZ2"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_shiva.rsi
@@ -39,7 +39,7 @@
 - type: entity
   parent: RMCAreaProtectionOne
   id: RMCAreaPortNereidCargo
-  name: 涅瑞伊得斯港 - AC-170货运站
+  name: "Port Nereid - AC-170 Cargo Depot"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -61,7 +61,7 @@
 - type: entity
   parent: RMCAreaPortNereidSecurity
   id: RMCAreaPortNereidMining
-  name: 涅瑞伊得港——TMCC采矿前哨站
+  name: "Port Nereid - TMCC Mining Outpost"
   components:
   - type: Sprite
     state: tunnels0
@@ -72,7 +72,7 @@
 - type: entity
   parent: RMCAreaProtectionFour
   id: RMCAreaPortNereidDeepsiteUAS1
-  name: 涅瑞伊得港－深部站点 UAS-1
+  name: "Port Nereid - Deepsite UAS-1"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_kutjevo.rsi
@@ -93,7 +93,7 @@
 - type: entity
   parent: RMCAreaProtectionTwo
   id: RMCAreaPortNereidSecurity
-  name: 涅瑞伊德港 - 安全总部
+  name: "Port Nereid - Security Headquarters"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -114,7 +114,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargo
   id: RMCAreaPortNereidEngineering
-  name: 涅瑞伊德港——工程舱
+  name: "Port Nereid - Engineering Bay"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -126,7 +126,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargo
   id: RMCAreaPortNereidSpaceport
-  name: 涅瑞伊得港——涅瑞伊得港国际太空港
+  name: "Port Nereid - Port Nereid International Spaceport"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -139,7 +139,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargo
   id: RMCAreaPortNereidHeavyHaulter
-  name: 涅瑞伊得港——WEYU 运输船           #cmu14
+  name: "Port Nereid - WEYU Hauler"           #cmu14
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -152,7 +152,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargo
   id: RMCAreaPortNereidShack
-  name: 涅瑞伊得港 - 湖畔小屋
+  name: "Port Nereid - Lakeside Shack"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -164,7 +164,7 @@
 - type: entity
   parent: RMCAreaProtectionThree
   id: RMCAreaPortNereidStorage
-  name: 涅瑞伊德港——仓储
+  name: "Port Nereid - Storage"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_kutjevo.rsi
@@ -185,7 +185,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaPortNereidCargoComms
-  name: 涅瑞伊得港 - 货运通讯
+  name: "Port Nereid - Cargo Comms"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -205,7 +205,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargoComms
   id: RMCAreaPortNereidSouthWestJungle
-  name: 涅瑞伊得港 - 西南丛林
+  name: "Port Nereid - South West Jungle"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -217,7 +217,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargoComms
   id: RMCAreaPortNereidSouthEastJungle
-  name: 涅瑞伊得港－东南丛林
+  name: "Port Nereid - South East Jungle"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -229,7 +229,7 @@
 - type: entity
   parent: RMCAreaPortNereidSecurity
   id: RMCAreaPortNereidWeymart
-  name: 涅瑞伊得港－韦马特
+  name: "Port Nereid - Weymart"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -241,7 +241,7 @@
 - type: entity
   parent: RMCAreaPortNereidSecurity
   id: RMCAreaPortNereidHabitationEast
-  name: 涅瑞伊得港 - 东部居住区
+  name: "Port Nereid - Eastern Habitation Complex"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -253,7 +253,7 @@
 - type: entity
   parent: RMCAreaPortNereidSecurity
   id: RMCAreaPortNereidHabitationWest
-  name: 涅瑞伊得港——西部居住区
+  name: "Port Nereid - Western Habitation Complex"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -265,7 +265,7 @@
 - type: entity
   parent: RMCAreaPortNereidSecurity
   id: RMCAreaPortNereidMedical
-  name: 涅瑞伊得港 - 医疗诊所
+  name: "Port Nereid - Medical Clinic"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -277,7 +277,7 @@
 - type: entity
   parent: RMCAreaPortNereidSecurity
   id: RMCAreaPortNereidBotany
-  name: 涅瑞伊得港－植物学湾
+  name: "Port Nereid - Botany Bay"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -289,7 +289,7 @@
 - type: entity
   parent: RMCAreaPortNereidSecurity
   id: RMCAreaPortNereidDisposals
-  name: 涅瑞伊得港 - 处置与废物处理
+  name: "Port Nereid - Disposals & Waste Processing"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -301,7 +301,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargo
   id: RMCAreaPortNereidDam
-  name: 涅瑞伊得港 - 河坝
+  name: "Port Nereid - River Dam"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -313,7 +313,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargoComms
   id: RMCAreaPortNereidNorthWestJungle
-  name: 涅瑞伊得港 - 西北丛林
+  name: "Port Nereid - North West Jungle"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -324,7 +324,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargoComms
   id: RMCAreaPortNereidNorthEastJungle
-  name: 涅瑞伊德港－东北丛林
+  name: "Port Nereid - North East Jungle"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -335,7 +335,7 @@
 - type: entity
   parent: RMCAreaReinforcedMetal
   id: RMCAreaPortNereidCentralAtmosphericProcessor
-  name: 涅瑞伊德港——中央 PAEK-500 重型大气处理器（双聚变大气处理引擎）
+  name: "Port Nereid - Central PAEK-500 Heavy Atmospheric Processor (Duel-Fusion Atmospheric Processing Engine)"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -356,7 +356,7 @@
 - type: entity
   parent: RMCAreaReinforcedMetal
   id: RMCAreaPortNereidWestAtmosphericProcessor
-  name: 涅瑞伊德港——西部 PAEK-500 重型大气处理器（反应堆冷却剂储备与控制）
+  name: "Port Nereid - West PAEK-500 Heavy Atmospheric Processor (Reactor Coolant Reserves & Control)"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -377,7 +377,7 @@
 - type: entity
   parent: RMCAreaReinforcedMetal
   id: RMCAreaPortNereidEastAtmosphericProcessor
-  name: 涅瑞伊得港 - 东部 PAEK-500 重型大气处理器（主发电机电网）
+  name: "Port Nereid - East PAEK-500 Heavy Atmospheric Processor (Primary Power Generator Grid)"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -398,7 +398,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargoComms
   id: RMCAreaPortNereidRoadSystem
-  name: 涅瑞伊得港－道路系统
+  name: "Port Nereid - Road System"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -410,7 +410,7 @@
 - type: entity
   parent: RMCAreaPortNereidCargoComms
   id: RMCAreaPortNereidPort
-  name: 涅瑞伊得港——海滨港口
+  name: "Port Nereid - Oceanside Port"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_varadero.rsi
@@ -422,7 +422,7 @@
 - type: entity
   parent: RMCAreaVaraderoInteriorOob
   id: RMCAreaPortNereidOob
-  name: 涅瑞伊德港 - 越界
+  name: "Port Nereid - Out Of Bounds"
   components:
   - type: Sprite
     state: oob

@@ -1,0 +1,1 @@
+ent-BedsheetSpawner = { "随机表格生成器 | Random Sheet Spawner" }

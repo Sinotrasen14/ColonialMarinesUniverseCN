@@ -1,8 +1,8 @@
 - type: entity
-  name: 灯 | lamp
+  name: "lamp"
   parent: [SolutionToolWelderIndsutrial, BaseItem]
   id: ArabianLamp
-  description: 这破玩意儿到底为什么打不开！？ | Why the heck won't this piece of junk open!?
+  description: "Why the heck won't this piece of junk open!?"
   components:
   - type: Appearance
   - type: AccessReader
@@ -77,8 +77,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: EntityStorageVisuals
     stateBaseClosed: lamp
     stateDoorOpen: lamp

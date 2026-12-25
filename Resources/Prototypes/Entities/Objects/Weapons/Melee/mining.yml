@@ -1,8 +1,8 @@
 - type: entity
-  name: 镐 | pickaxe
+  name: "pickaxe"
   parent: BaseItem
   id: Pickaxe
-  description: 完美开槽，便于插入岩石。 | Notched to perfection, for jamming it into rocks.
+  description: "Notched to perfection, for jamming it into rocks."
   components:
   - type: Tag
     tags:
@@ -41,10 +41,10 @@
       Wood: 100
 
 - type: entity
-  name: 采矿钻机 | mining drill
+  name: "mining drill"
   parent: BaseItem
   id: MiningDrill
-  description: 用于快速钻穿岩石的强大工具。 | Powerful tool used to quickly drill through rocks.
+  description: "Powerful tool used to quickly drill through rocks."
   components:
   - type: Item
     storedRotation: -90
@@ -67,10 +67,10 @@
         Structural: 6
 
 - type: entity
-  name: 钻石尖端采矿钻头 | diamond tipped mining drill
+  name: "diamond tipped mining drill"
   parent: MiningDrill
   id: MiningDrillDiamond
-  description: 一种效率显著提高的采矿钻头，尖端镶有钻石。 | A significantly more efficient mining drill tipped with diamond.
+  description: "A significantly more efficient mining drill tipped with diamond."
   components:
   - type: Sprite
     sprite: Objects/Tools/handdrilldiamond.rsi
@@ -85,8 +85,8 @@
   abstract: true
   parent: BaseItem
   id: BaseWeaponCrusher # Crusher? But I...
-  name: 粉碎者 | crusher
-  description: 原始动能加速器的早期设计。 | An early design of the proto-kinetic accelerator.
+  name: "crusher"
+  description: "An early design of the proto-kinetic accelerator."
   components:
   - type: Tool
     qualities:
@@ -168,8 +168,8 @@
 - type: entity
   parent: [BaseKnife, BaseWeaponCrusher, BaseSecurityCargoContraband]
   id: WeaponCrusherDagger
-  name: 粉碎匕首 | crusher dagger
-  description: 原型动能粉碎器的缩小版。利用动能使刀刃高速振动。 | A scaled down version of a proto-kinetic crusher. Uses kinetic energy to vibrate the blade at high speeds.
+  name: "crusher dagger"
+  description: "A scaled down version of a proto-kinetic crusher. Uses kinetic energy to vibrate the blade at high speeds."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/crusher_dagger.rsi
@@ -213,8 +213,8 @@
 - type: entity
   parent: [WeaponCrusher, BaseSecurityCargoContraband]
   id: WeaponCrusherGlaive
-  name: 粉碎长刃 | crusher glaive
-  description: 原始动能加速器的早期设计，以长刃形式呈现。提供更好的治疗，但代价是充能伤害较低。 | An early design of the proto-kinetic accelerator, in glaive form. Provides better healing in exchange for less charged damage.
+  name: "crusher glaive"
+  description: "An early design of the proto-kinetic accelerator, in glaive form. Provides better healing in exchange for less charged damage."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/crusher_glaive.rsi

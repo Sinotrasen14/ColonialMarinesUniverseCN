@@ -47,8 +47,8 @@
 - type: entity
   id: MachineElectrolysisUnit
   parent: BaseTabletopChemicalMachine
-  name: 电解装置 | electrolysis unit
-  description: 最先进的医疗电击技术。 | The latest in medicinal electrocution technology.
+  name: "electrolysis unit"
+  description: "The latest in medicinal electrocution technology."
   components:
   - type: SolutionContainerMixer
     mixDuration: 5
@@ -75,12 +75,12 @@
     visuals:
       enum.SolutionContainerMixerVisuals.Mixing:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: "spinning"}
-          false: {state: "unshaded"}
+          True: {state: "spinning"}
+          False: {state: "unshaded"}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Machine
     board: ElectrolysisUnitMachineCircuitboard
   - type: ApcPowerReceiver
@@ -93,8 +93,8 @@
 - type: entity
   id: MachineCentrifuge
   parent: BaseTabletopChemicalMachine
-  name: 台式离心机 | tabletop centrifuge
-  description: 一圈又一圈地转…… | Around and around it goes...
+  name: "tabletop centrifuge"
+  description: "Around and around it goes..."
   components:
   - type: SolutionContainerMixer
     mixDuration: 10
@@ -122,12 +122,12 @@
     visuals:
       enum.SolutionContainerMixerVisuals.Mixing:
         beyblade:
-          true: {state: "base-spinning"}
-          false: {state: "base"}
+          True: {state: "base-spinning"}
+          False: {state: "base"}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: ItemSlots
     slots:
       mixer:

@@ -2,7 +2,7 @@
   abstract: true
   parent: MaterialBase
   id: OreBase
-  description: 一块未精炼的矿石。 | A piece of unrefined ore.
+  description: "A piece of unrefined ore."
   components:
   - type: Sprite
     sprite: Objects/Materials/ore.rsi
@@ -27,7 +27,7 @@
 - type: entity
   parent: OreBase
   id: GoldOre
-  name: 金矿石 | gold ore
+  name: "gold ore"
   suffix: Full
   components:
   - type: Stack
@@ -55,7 +55,7 @@
 - type: entity
   parent: OreBase
   id: DiamondOre
-  name: 钻石矿石 | diamond ore
+  name: "diamond ore"
   suffix: Full
   components:
   - type: Stack
@@ -81,7 +81,7 @@
 - type: entity
   parent: OreBase
   id: SteelOre
-  name: 铁矿石 | iron ore
+  name: "iron ore"
   suffix: Full
   components:
   - type: Stack
@@ -109,7 +109,7 @@
 - type: entity
   parent: OreBase
   id: PlasmaOre
-  name: 等离子矿石 | plasma ore
+  name: "plasma ore"
   suffix: Full
   components:
   - type: Stack
@@ -142,7 +142,7 @@
 - type: entity
   parent: OreBase
   id: SilverOre
-  name: 银矿石 | silver ore
+  name: "silver ore"
   suffix: Full
   components:
   - type: Stack
@@ -170,7 +170,7 @@
 - type: entity
   parent: OreBase
   id: SpaceQuartz
-  name: 太空石英 | space quartz
+  name: "space quartz"
   suffix: Full
   components:
   - type: Stack
@@ -194,7 +194,7 @@
 - type: entity
   parent: OreBase
   id: UraniumOre
-  name: 铀矿石 | uranium ore
+  name: "uranium ore"
   suffix: Full
   components:
   - type: Stack
@@ -227,7 +227,7 @@
 - type: entity
   parent: OreBase
   id: BananiumOre
-  name: 香蕉矿 | bananium ore
+  name: "bananium ore"
   suffix: Full
   components:
   - type: Stack
@@ -260,7 +260,7 @@
 - type: entity
   parent: OreBase
   id: Coal
-  name: 煤 | coal
+  name: "coal"
   suffix: Full
   components:
   - type: Stack
@@ -321,7 +321,7 @@
 - type: entity
   parent: OreBase
   id: SaltOre
-  name: 盐 | salt
+  name: "salt"
   suffix: Full
   components:
   - type: Stack

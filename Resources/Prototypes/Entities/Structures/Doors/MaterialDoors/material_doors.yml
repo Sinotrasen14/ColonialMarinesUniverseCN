@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseStructure
   id: BaseMaterialDoor
-  name: 门 | door
-  description: 一扇门，它会通向何方？ | A door, where will it lead?
+  name: "door"
+  description: "A door, where will it lead?"
   components:
   - type: Anchorable
     flags:
@@ -68,7 +68,7 @@
 - type: entity
   parent: [BaseMaterialDoorNavMap, StructureHealthDoorWeak]
   id: PlasmaDoor
-  name: 等离子门 | plasma door
+  name: "plasma door"
   components:
   - type: Sprite
     sprite: Structures/Doors/MaterialDoors/plasma-door.rsi
@@ -94,7 +94,7 @@
 - type: entity
   parent: [BaseMaterialDoorNavMap, StructureHealthDoorWeak]
   id: GoldDoor
-  name: 金门 | gold door
+  name: "gold door"
   components:
   - type: Sprite
     sprite: Structures/Doors/MaterialDoors/gold-door.rsi
@@ -115,7 +115,7 @@
 - type: entity
   parent: [BaseMaterialDoorNavMap, StructureHealthDoorWeak]
   id: SilverDoor
-  name: 银门 | silver door
+  name: "silver door"
   components:
   - type: Sprite
     sprite: Structures/Doors/MaterialDoors/silver-door.rsi
@@ -145,7 +145,7 @@
 - type: entity
   parent: [BaseMaterialDoorNavMap, StructureHealthBarrierStrong]
   id: WoodDoor
-  name: 木门 | wooden door
+  name: "wooden door"
   components:
   - type: Sprite
     sprite: Structures/Doors/MaterialDoors/wood-door.rsi
@@ -180,7 +180,7 @@
 - type: entity
   parent: [BaseMaterialDoorNavMap, StructureHealthBarrierWeak]
   id: PaperDoor
-  name: 纸门 | paper door
+  name: "paper door"
   components:
   - type: Sprite
     sprite: Structures/Doors/MaterialDoors/paper-door.rsi
@@ -209,8 +209,8 @@
 - type: entity
   parent: [BaseMaterialDoorNavMap, StructureHealthBarrierWeak]
   id: WebDoor
-  name: 蛛网之门 | web door
-  description: 一扇门，通往蜘蛛的领地……或一个空旷的房间。 | A door, leading to the lands of the spiders... or a spaced room.
+  name: "web door"
+  description: "A door, leading to the lands of the spiders... or a spaced room."
   components:
   - type: Sprite
     sprite: Structures/Doors/MaterialDoors/web-door.rsi
@@ -239,7 +239,7 @@
 - type: entity
   parent: [BaseMaterialDoorNavMap, StructureHealthBarrierWeak]
   id: CardDoor
-  name: 纸板门 | cardboard door
+  name: "cardboard door"
   components:
   - type: Sprite
     sprite: Structures/Doors/MaterialDoors/card-door.rsi

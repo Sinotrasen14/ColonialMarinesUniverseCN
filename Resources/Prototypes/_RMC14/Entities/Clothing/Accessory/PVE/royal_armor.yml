@@ -1,48 +1,48 @@
 - type: entity
   parent: RMCPVEArmorPadsBase
   id: RMCPVEArmorPadsKestrel
-  name: 红隼肩甲
-  description: 用于L3“红隼”模块化背心的可附加补充护甲。可抵御来自上方的打击。
+  name: "Kestrel Pauldrons"
+  description: "Attachable supplementary armor for L3 Kestrel modular vests. Protects against overhead strikes."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/PVE/Royal/pads.rsi
 - type: entity
   parent: RMCPVEArmorBracersBase
   id: RMCPVEArmorBracersKestrel
-  name: 红隼护臂
-  description: 可附加于L3红隼模块化背心的补充护甲。可保护前臂免遭碎裂。
+  name: "Kestrel Vambraces"
+  description: "Attachable supplementary armor for L3 Kestrel modular vests. Protects against shattered forearms."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/PVE/Royal/bracer.rsi
 - type: entity
   parent: RMCPVEArmorNeckGuardBase
   id: RMCPVEArmorNeckGuardKestrel
-  name: 红隼护喉
-  description: 可附加在L3红隼模块化背心上的补充护甲。可防止割喉。
+  name: "Kestrel Gorget"
+  description: "Attachable supplementary armor for L3 Kestrel modular vests. Protects against slit throats."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/PVE/Royal/neckguard.rsi
 - type: entity
   parent: RMCPVEArmorGroinPlateBase
   id: RMCPVEArmorGroinPlateKestrel
-  name: 红隼护腿板
-  description: 可附着于L3红隼模块化背心的补充护甲。可抵御偷袭。
+  name: "Kestrel Lap Panel"
+  description: "Attachable supplementary armor for L3 Kestrel modular vests. Protects against sneak attacks."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/PVE/Royal/groinplate.rsi
 - type: entity
   parent: RMCPVEArmorShinGuardBase
   id: RMCPVEArmorShinGuardKestrel
-  name: 红隼护胫
-  description: L3红隼模块化背心的可附加补充护甲。可防止小腿瘀伤。
+  name: "Kestrel Greaves"
+  description: "Attachable supplementary armor for L3 Kestrel modular vests. Protects against bruised shins."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/PVE/Royal/shinguards.rsi
 - type: entity
   parent: RMCPVEArmorKneeGuardBase
   id: RMCPVEArmorKneeGuardKestrel
-  name: 红隼护膝
-  description: L3红隼模块化背心的可附加补充护甲。可防止膝盖擦伤。
+  name: "Kestrel Kneepads"
+  description: "Attachable supplementary armor for L3 Kestrel modular vests. Protects against grazed knees."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Accessory/PVE/Royal/thighguards.rsi

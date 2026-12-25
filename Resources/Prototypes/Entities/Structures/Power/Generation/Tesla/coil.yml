@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructureHealth
   id: TeslaCoil
-  name: 特斯拉线圈 | tesla coil
-  description: 一种将雷击转化为电流的机器。 | A machine that converts lightning strikes into an electric current.
+  name: "tesla coil"
+  description: "A machine that converts lightning strikes into an electric current."
   placement:
     mode: SnapgridCenter
   components:
@@ -35,12 +35,12 @@
     visuals:
       enum.TeslaCoilVisuals.Enabled:
         enabled:
-          true: {state: coil_open}
-          false: {state: coil}
+          True: {state: coil_open}
+          False: {state: coil}
       enum.TeslaCoilVisuals.Lightning:
         hit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: LightningSparking
   - type: AnimationPlayer
   - type: NodeContainer
@@ -110,8 +110,8 @@
 - type: entity
   parent: BaseStructureHealth
   id: TeslaGroundingRod
-  name: 接地棒 | grounding rod
-  description: 一台防止闪电击中过远地方的机器。 | A machine that keeps lightning from striking too far away.
+  name: "grounding rod"
+  description: "A machine that keeps lightning from striking too far away."
   placement:
     mode: SnapgridCenter
   components:
@@ -144,12 +144,12 @@
     visuals:
       enum.TeslaCoilVisuals.Lightning:
         hit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.TeslaCoilVisuals.Enabled:
         power:
-          true: {state: grounding_rod}
-          false: {state: grounding_rod_open}
+          True: {state: grounding_rod}
+          False: {state: grounding_rod_open}
   - type: LightningSparking
   - type: LightningTarget
     priority: 3

@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateMagazineSVAROG
-  name: SVAROG Magazine (x5)
+  name: SVAROG 弹匣（x5）
   components:
   - type: StorageFill
     contents:
@@ -11,7 +11,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateMagazineSVAROGIncen
-  name: SVAROG Magazine Incendiary (x5)
+  name: SVAROG 燃烧弹匣（x5）
   components:
   - type: StorageFill
     contents:
@@ -21,7 +21,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateMagazineSVAROGFlak
-  name: SVAROG Magazine Flak (x5)
+  name: SVAROG 高射弹匣（x5）
   components:
   - type: StorageFill
     contents:
@@ -31,7 +31,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateMagazineL64A3
-  name: L64A3 DMR Squash-Head Magazine Crate (x5)
+  name: "L64A3 DMR Squash-Head Magazine Crate (x5)"
   components:
   - type: StorageFill
     contents:
@@ -41,7 +41,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateMagazineL144SH
-  name: L144 LRR Squash-Head Magazine Crate (x5)
+  name: "L144 LRR Squash-Head Magazine Crate (x5)"
   components:
   - type: StorageFill
     contents:
@@ -51,7 +51,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateMagazineL144
-  name: L144 LRR Squash-Head Magazine Crate (x5)
+  name: "L144 LRR Squash-Head Magazine Crate (x5)"
   components:
   - type: StorageFill
     contents:
@@ -62,7 +62,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateMagazineType88
-  name: Type 88 DMR Magazine Crate (x5)
+  name: "Type 88 DMR Magazine Crate (x5)"
   components:
   - type: StorageFill
     contents:
@@ -72,7 +72,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateMagazineType23Mixed
-  name: Type 23 Mixed Ammo Crate (x2 Heavy Buckshot, x2 Heavy Flechette, x2 Heavy Slugs)
+  name: "Type 23 Mixed Ammo Crate (x2 Heavy Buckshot, x2 Heavy Flechette, x2 Heavy Slugs)"
   components:
   - type: StorageFill
     contents:

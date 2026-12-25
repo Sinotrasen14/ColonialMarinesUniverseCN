@@ -1,8 +1,8 @@
 - type: entity
   parent: [ RMCMarineHelmetBase, RMCMarineHelmetWithLightBase]
   id: AU14ProdigyBallisticHelmet
-  name: 防弹头盔
-  description: 神童公司使用的一种廉价生产的防弹头盔。
+  name: "ballistic helmet"
+  description: "A cheaply produced ballistic helmet used by the Prodigy Corporation."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/ProdigySecurityForces/helmet.rsi
@@ -15,8 +15,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: AU14ProdigyBallisticHelmetPART
-  name: PART 防弹头盔
-  description: PART特工使用的更坚固的防弹头盔。
+  name: "PART ballistic helmet"
+  description: "A more robust ballistic helmet used by PART operatives."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/ProdigySecurityForces/ArmedRepairTeam/parthelmet.rsi
@@ -26,8 +26,8 @@
 - type: entity
   parent: AU14WYPMCHelmetHeavy
   id: AU14PARTOperatorHelmetHeavy
-  name: 突击炮手防弹头盔
-  description: 一顶重型防弹头盔，配有面罩，供PART重机枪手使用，眼孔上的橙色色调可防止子弹闪光和阳光眩光，以便持续射击。
+  name: "PART Gunner Operator Ballistic Helmet"
+  description: "A heavy ballistic helmet with mask for PART Heavy gunners, the orange tint on the eye holes protect from bullet flashes and sun glare to allow continous firing."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/ProdigySecurityForces/ArmedRepairTeam/PARTArmors/partsgo.rsi
@@ -58,8 +58,8 @@
 - type: entity
   parent: CMUProdigyHelmetWithLightBase
   id: CMUProdigyHelmetStandard
-  name: Prodigy combat helmet
-  description: Standard-issue ballistic helmet used by Prodigy Security Forces infantry.
+  name: Prodigy 战斗头盔
+  description: Prodigy 安全部队步兵使用的标准配发防弹头盔。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/armor/helmet.rsi
@@ -69,8 +69,8 @@
 - type: entity
   parent: CMUProdigyHelmetWithLightBase
   id: CMUProdigyHelmetComms
-  name: Prodigy comms helmet
-  description: A Prodigy combat helmet outfitted with integrated tactical communications gear.
+  name: Prodigy 通讯头盔
+  description: 配备集成战术通讯装备的 Prodigy 战斗头盔。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/armor/commshelmet.rsi
@@ -80,8 +80,8 @@
 - type: entity
   parent: CMUProdigyHelmetWithLightBase
   id: CMUProdigyHelmetCT
-  name: Prodigy combat technician helmet
-  description: A reinforced Prodigy combat helmet marked for combat technicians and engineers.
+  name: Prodigy 战斗技术兵头盔
+  description: 带有战斗技术兵和工程师标识的加固型 Prodigy 战斗头盔。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/armor/CThelmet.rsi
@@ -91,8 +91,8 @@
 - type: entity
   parent: CMUProdigyHelmetWithLightBase
   id: CMUProdigyHelmetMedic
-  name: Prodigy medic helmet
-  description: A Prodigy combat helmet marked with medical insignia for field corpsmen.
+  name: Prodigy 医疗兵头盔
+  description: 带有医疗徽记、配发给战地卫生员的 Prodigy 战斗头盔。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/armor/medichelmet.rsi
@@ -102,8 +102,8 @@
 - type: entity
   parent: CMUProdigyHelmetWithLightBase
   id: CMUProdigyHelmetSL
-  name: Prodigy squad leader helmet
-  description: A Prodigy combat helmet issued to squad leaders, featuring command markings and reinforced optics mounts.
+  name: Prodigy 班长头盔
+  description: 配发给班长的 Prodigy 战斗头盔，带有指挥标识和加固型光学瞄具安装座。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/armor/SLhelmet.rsi
@@ -113,8 +113,8 @@
 - type: entity
   parent: CMUProdigyHelmetWithLightBase
   id: CMUProdigyHelmetFaceshield
-  name: Prodigy faceshield helmet
-  description: A heavy Prodigy combat helmet equipped with a ballistic faceshield for pointmen and breaching teams.
+  name: Prodigy 防弹面罩头盔
+  description: 一款重型 Prodigy 战斗头盔，配备防弹面罩，供尖兵和破门小队使用。
   components:
   - type: IdentityBlocker
   - type: ParasiteResistance
@@ -127,8 +127,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: CMUProdigyHelmetGhillie
-  name: Prodigy ghillie helmet
-  description: A lightweight Prodigy helmet covered with a ghillie coif for sniper and recon operations.
+  name: Prodigy 吉利服头盔
+  description: 一款轻量级 Prodigy 头盔，覆有吉利服头罩，用于狙击和侦察行动。
   components:
   - type: IdentityBlocker
   - type: Sprite
@@ -146,8 +146,8 @@
 - type: entity
   parent: CMUProdigyHelmetWithLightBase
   id: CMUProdigyHelmetMP
-  name: Prodigy military police helmet
-  description: A ballistic helmet issued to Prodigy Corporation Military Police.
+  name: Prodigy 宪兵头盔
+  description: 配发给 Prodigy 公司宪兵的防弹头盔。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/MPs/MPhelmet.rsi
@@ -157,8 +157,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: CMUProdigyHelmetPilotBlack
-  name: Prodigy black flight helmet
-  description: A black flight helmet issued to Prodigy Corporation pilots and aircrew.
+  name: Prodigy 黑色飞行头盔
+  description: 配发给 Prodigy 公司飞行员和机组人员的黑色飞行头盔。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/pilots/blackpilothelmet.rsi
@@ -168,8 +168,8 @@
 - type: entity
   parent: RMCMarineHelmetBase
   id: CMUProdigyHelmetPilotGreen
-  name: Prodigy green flight helmet
-  description: An olive-green flight helmet issued to Prodigy Corporation pilots and aircrew.
+  name: Prodigy 绿色飞行头盔
+  description: 配发给 Prodigy 公司飞行员和机组人员的橄榄绿色飞行头盔。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/pilots/greenpilothelmet.rsi

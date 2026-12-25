@@ -51,8 +51,8 @@
 - type: construction
   id: AU14BuildWallMetalRecipe
   robotFinishNode: wall
-  name: metal wall
-  description: A metal wall to separate rooms. Cheap, made from metal.
+  name: 金属墙
+  description: 用于分隔房间的金属墙。便宜，由金属制成。
   graph: AU14BuildWallMetalGraph
   startNode: start
   targetNode: built
@@ -106,8 +106,8 @@
 
 - type: construction
   id: AU14BuildWallWoodRecipe
-  name: wood wall
-  description: A wooden wall. The cheapest and weakest wall.
+  name: 木墙
+  description: 一面木墙。最便宜也最脆弱的墙。
   graph: AU14BuildWallWoodGraph
   startNode: start
   targetNode: built
@@ -165,8 +165,8 @@
 
 - type: construction
   id: AU14BuildTableRecipe
-  name: table
-  description: A metal table to put things on.
+  name: 桌子
+  description: 一张用来放东西的金属桌。
   graph: AU14BuildTableGraph
   startNode: start
   targetNode: built
@@ -219,8 +219,8 @@
 
 - type: construction
   id: AU14BuildTableWoodRecipe
-  name: wooden table
-  description: A wooden table to put things on.
+  name: 木桌
+  description: 一张用来放东西的木桌。
   graph: AU14BuildTableWoodGraph
   startNode: start
   targetNode: built
@@ -293,8 +293,8 @@
 
 - type: construction
   id: AU14BuildTableReinforcedRecipe
-  name: reinforced table
-  description: A reinforced desk built from plasteel and metal.
+  name: 加固桌
+  description: 一张由塑钢和金属制成的加固书桌。
   graph: AU14BuildTableReinforcedGraph
   startNode: start
   targetNode: built
@@ -347,8 +347,8 @@
 
 - type: construction
   id: AU14BuildRackRecipe
-  name: rack
-  description: A metal storage rack.
+  name: 架子
+  description: 一个金属储物架。
   graph: AU14BuildRackGraph
   startNode: start
   targetNode: built
@@ -392,8 +392,8 @@
 
 - type: construction
   id: AU14BuildLampRecipe
-  name: desk lamp
-  description: A desk lamp with an adjustable mount.
+  name: 台灯
+  description: 一盏带可调节支架的台灯。
   graph: AU14BuildLampGraph
   startNode: start
   targetNode: built
@@ -434,8 +434,8 @@
 
 - type: construction
   id: AU14BuildLampGreenRecipe
-  name: green desk lamp
-  description: A green desk lamp with an adjustable mount.
+  name: 绿色台灯
+  description: 一盏带可调节支架的绿色台灯。
   graph: AU14BuildLampGreenGraph
   startNode: start
   targetNode: built
@@ -488,8 +488,8 @@
 
 - type: construction
   id: AU14BuildBarrelRedRecipe
-  name: red barrel
-  description: A red storage barrel.
+  name: 红色桶
+  description: 一个红色储物桶。
   graph: AU14BuildBarrelRedGraph
   startNode: start
   targetNode: built
@@ -542,8 +542,8 @@
 
 - type: construction
   id: AU14BuildBarrelBlueRecipe
-  name: blue barrel
-  description: A blue storage barrel.
+  name: 蓝色桶
+  description: 一个蓝色储物桶。
   graph: AU14BuildBarrelBlueGraph
   startNode: start
   targetNode: built
@@ -596,8 +596,8 @@
 
 - type: construction
   id: AU14BuildBarrelGreenRecipe
-  name: green barrel
-  description: A green storage barrel.
+  name: 绿色桶
+  description: 一个绿色的储物桶。
   graph: AU14BuildBarrelGreenGraph
   startNode: start
   targetNode: built
@@ -650,8 +650,8 @@
 
 - type: construction
   id: AU14BuildBarrelYellowRecipe
-  name: yellow barrel
-  description: A yellow storage barrel.
+  name: 黄色桶
+  description: 一个黄色的储物桶。
   graph: AU14BuildBarrelYellowGraph
   startNode: start
   targetNode: built
@@ -704,8 +704,8 @@
 
 - type: construction
   id: AU14BuildBarrelWhiteRecipe
-  name: white barrel
-  description: A white storage barrel.
+  name: 白色桶
+  description: 一个白色的储物桶。
   graph: AU14BuildBarrelWhiteGraph
   startNode: start
   targetNode: built
@@ -758,8 +758,8 @@
 
 - type: construction
   id: AU14BuildPottedPlantRecipe
-  name: potted plant
-  description: A leafy potted plant. Decoration.
+  name: 盆栽植物
+  description: 一株枝叶茂盛的盆栽植物。装饰品。
   graph: AU14BuildPottedPlantGraph
   startNode: start
   targetNode: built
@@ -818,8 +818,8 @@
 
 - type: construction
   id: AU14BuildClosetRecipe
-  name: emergency closet
-  description: A metal storage closet.
+  name: 应急储物柜
+  description: 一个金属储物柜。
   graph: AU14BuildClosetGraph
   startNode: start
   targetNode: built

@@ -2,8 +2,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: RMCBarricadePlasteel
-  name: 玻璃钢路障
-  description: 一种由加固玻璃钢板制成的坚固且易于组装的路障，是防御工事的巅峰。使用喷灯进行修理。
+  name: "plasteel barricade"
+  description: "A sturdy and easily assembled barricade made of reinforced plasteel plates, the pinnacle of strongpoints. Use a blowtorch to repair."
   components:
   - type: VehicleSmashable
     minDestroyWeightClass: Light
@@ -30,11 +30,11 @@
           WiredClosed: {state: plasteel_wire, visible: true}
       enum.SprayAcidedVisuals.Acided:
         acided:
-          true:
+          True:
             sprite: _RMC14/Effects/xeno_spray_acid.rsi
             state: acid
             visible: true
-          false:
+          False:
             visible: false
   - type: InteractionPopup
     interactSuccessString: fence-rattle-success
@@ -199,8 +199,8 @@
 - type: entity
   parent: CMBarricadeMetalDoor
   id: CMBarricadePlasteelDoor
-  name: 折叠式玻璃钢路障
-  description: 一种坚固的折叠式玻璃钢路障，比金属路障更坚固。可以随时闭合和打开。用焊枪修理。
+  name: "folding plasteel barricade"
+  description: "A tough folding plasteel barricade stronger than its metal counterpart. Can be closed and opened at a moment's notice. Repair with a welder."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Walls/Barricades/barricade.rsi
@@ -303,11 +303,11 @@
           WiredOpen: {state: folding_plasteel_closed_wire, visible: true}
       enum.SprayAcidedVisuals.Acided:
         acided:
-          true:
+          True:
             sprite: _RMC14/Effects/xeno_spray_acid.rsi
             state: acid
             visible: true
-          false:
+          False:
             visible: false
       enum.DoorVisuals.State:
         enum.RMCDamageOverlayVisuals.DamageOverlay:

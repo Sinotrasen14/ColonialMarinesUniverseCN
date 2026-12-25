@@ -1,1 +1,1 @@
-chameleon-outfit-sus-name = 可疑
+chameleon-outfit-sus-name = Sus

@@ -303,7 +303,7 @@ public sealed partial class ManageHiveSystem : EntitySystem
         {
             var text = Loc.GetString("rmc-boon-name-cost",
                 ("boon", boon.Prototype.Name),
-                ("cost", boon.Component.Cost),
+                ("cost", HiveBoonSystem.CMUBoonCost(boon.Component)), // CMU14
                 ("pylons", boon.Component.Pylons)
             );
 

@@ -1,0 +1,153 @@
+# ASRS consoles that parachute orders onto a printed beacon instead of raising a cargo elevator.
+- type: entity
+  abstract: true
+  id: CMUAirdropConsoleBase
+  name: "ASRS airdrop console"
+  description: "An ASRS console wired to an orbital launcher instead of a cargo elevator. It prints landing beacons and drops orders onto them in a single crate."
+  components:
+  - type: CMUAirdropConsole
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#E07B2E"
+
+- type: entity
+  parent: [ CMUAirdropConsoleBase, CMASRSConsoleGovfor ]
+  id: CMUAirdropConsoleGovfor
+  suffix: Requisitions, Airdrop, Govfor
+
+- type: entity
+  parent: [ CMUAirdropConsoleBase, CMASRSConsoleOpfor ]
+  id: CMUAirdropConsoleOpfor
+  suffix: Requisitions, Airdrop, Opfor
+
+- type: entity
+  parent: [ CMUAirdropConsoleBase, CMASRSConsoleColony ]
+  id: CMUAirdropConsoleColony
+  suffix: Requisitions, Airdrop, Colony
+
+# Handheld version. It opens the same interface, keeps its own order queue and takes no cash.
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: CMUAirdropTabletBase
+  name: "ASRS airdrop tablet"
+  description: "A handheld ASRS terminal wired to an orbital launcher. It prints landing beacons and drops orders onto them in a single crate."
+  components:
+  - type: CMUAirdropConsole
+  - type: Sprite
+    sprite: _RMC14/Objects/Devices/command_tablet.rsi
+    state: cotablet
+  - type: Item
+    sprite: _RMC14/Objects/Devices/command_tablet.rsi
+    size: Normal
+  - type: ActivatableUI
+    key: enum.RequisitionsUIKey.Key
+    inHandsOnly: true
+  - type: ActivatableUIRequiresAccess
+  - type: UserInterface
+    interfaces:
+      enum.RequisitionsUIKey.Key:
+        type: RequisitionsBui
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: RMCKeyboardTyping
+      params:
+        volume: -1
+  - type: GuideHelp
+    guides:
+    - RMCRequisitions
+  - type: CargoSellBlacklist
+  - type: Corrodible
+    isCorrodible: false
+
+- type: entity
+  parent: [ CMUAirdropTabletBase, CMCargoCatalog, CMUASRSVehicleGoodies ]
+  id: CMUAirdropTabletGovfor
+  suffix: Requisitions, Airdrop, Govfor
+  components:
+  - type: AccessReader
+    access: [ [ "AU14AccessGovforCommand" ], [ "AU14AccessGovforReq" ] ]
+  - type: RequisitionsComputer
+    faction: govfor
+
+- type: entity
+  parent: [ CMUAirdropTabletBase, CMCargoCatalog, CMUASRSVehicleGoodies ]
+  id: CMUAirdropTabletOpfor
+  suffix: Requisitions, Airdrop, Opfor
+  components:
+  - type: AccessReader
+    access: [ [ "AU14AccessOpforCommand" ], [ "AU14AccessOpforReq" ] ]
+  - type: RequisitionsComputer
+    faction: opfor
+
+- type: entity
+  parent: [ CMUAirdropTabletBase, CMCargoCatalog, CMUASRSColonyJeepKits ]
+  id: CMUAirdropTabletColony
+  suffix: Requisitions, Airdrop, Colony
+  components:
+  - type: AccessReader
+    access: [ [ "CMAccessRequisitions" ], [ "CMAccessColonyCommand" ] ]
+  - type: RequisitionsComputer
+    faction: colony
+
+# Off-map queue that stands in for the elevator. Its faction must not match a real one.
+- type: entity
+  id: CMUAirdropHold
+  name: "ASRS airdrop hold"
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: CMUAirdropHold
+  - type: RequisitionsElevator
+    faction: airdrop
+
+- type: entity
+  parent: CMUASRSShipmentCrate
+  id: CMUAirdropCrate
+  name: "ASRS airdrop crate"
+  description: "A reinforced requisitions crate holding a whole airdropped shipment."
+  components:
+  - type: EntityStorage
+    capacity: 1000
+
+- type: entity
+  parent: BaseItem
+  id: CMUAirdropBeacon
+  name: "ASRS airdrop beacon"
+  description: "A reusable landing beacon. Switch it on, leave it on open ground, then pick it at an airdrop console or tablet. Stand clear: the crate crushes whatever is under it."
+  components:
+  - type: CMUAirdropBeacon
+  - type: Sprite
+    sprite: _RMC14/Objects/Devices/communication.rsi
+    layers:
+    - state: walkietalkie
+    - state: walkietalkie-on
+      visible: false
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Icon
+    sprite: _RMC14/Objects/Devices/communication.rsi
+    state: walkietalkie
+  - type: Item
+    sprite: _RMC14/Objects/Devices/communication.rsi
+    heldPrefix: walkietalkie
+  - type: UseDelay
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Machines/button.ogg
+    soundDeactivate:
+      path: /Audio/Machines/button.ogg
+    popupActivate: cmu-airdrop-beacon-on
+    popupDeactivate: cmu-airdrop-beacon-off
+  - type: ItemTogglePointLight
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: PointLight
+    enabled: false
+    color: "#FF8020"
+    radius: 2
+    energy: 2

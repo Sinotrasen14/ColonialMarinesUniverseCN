@@ -2,7 +2,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardCLFEngineer
-  name: INSFOR工程师ID卡
+  name: "CLF engineer ID card"
   components:
   - type: PresetIdCard
     job: CMUJobCLFEngineer
@@ -14,7 +14,7 @@
   parent: CMIDCardBase
   categories: [ HideSpawnMenu ]
   id: CMUIDCardCLFSpecialist
-  name: INSFOR专家ID卡
+  name: "CLF specialist ID card"
   components:
   - type: PresetIdCard
     job: CMUJobCLFSpecialist

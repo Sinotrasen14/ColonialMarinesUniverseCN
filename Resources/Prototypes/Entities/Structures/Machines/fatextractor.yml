@@ -1,8 +1,8 @@
 - type: entity
   id: FatExtractor
   parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
-  name: 脂质提取器 | lipid extractor
-  description: 安全有效地从对象中提取多余脂肪。 | Safely and efficiently extracts excess fat from a subject.
+  name: "lipid extractor"
+  description: "Safely and efficiently extracts excess fat from a subject."
   components:
   - type: FatExtractor
     minHungerThreshold: Peckish
@@ -41,31 +41,31 @@
     visuals:
       enum.StorageVisuals.Open:
         enum.StorageVisualLayers.Door:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
       enum.FatExtractorVisuals.Processing:
         enum.StorageVisualLayers.Door:
-          true: {state: fat_door_on}
-          false: {state: fat_door_off}
+          True: {state: fat_door_on}
+          False: {state: fat_door_off}
         enum.FatExtractorVisualLayers.Smoke:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         enum.FatExtractorVisualLayers.Stack:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         enum.FatExtractorVisualLayers.Light:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PowerDeviceVisuals.Powered:
         enum.FatExtractorVisualLayers.Light:
-          false: {visible: false}
+          False: {visible: false}
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.StorageVisuals.HasContents:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {state: fat_yellow}
-          false: {state: fat_red}
+          True: {state: fat_yellow}
+          False: {state: fat_red}
   - type: Construction
     containers:
     - machine_board

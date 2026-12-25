@@ -1,1 +1,1 @@
-powered-light-component-burn-hand = 你烫伤了手！
+powered-light-component-burn-hand = You burn your hand!

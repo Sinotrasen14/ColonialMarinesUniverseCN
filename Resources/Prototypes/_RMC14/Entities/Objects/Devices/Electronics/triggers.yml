@@ -1,8 +1,8 @@
 - type: entity
   parent: TimerTrigger
   id: RMCTimerTrigger
-  name: 计时器
-  description: 用于计时。非常适合需要倒计时的装置。滴答滴答。
+  name: "timer"
+  description: "Used to time things. Works well with contraptions which has to count down. Tick tock."
   suffix: RMC
   components:
   - type: Sprite

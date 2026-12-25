@@ -1,2 +1,2 @@
 # Button text in lobby/escape menu
-ui-vote-menu-button = 发起投票
+ui-vote-menu-button = Call vote

@@ -2,9 +2,9 @@
   save: false
   parent:
   - AppearanceVulpkanin
-  - RMCBaseMobSpeciesOrganic
+  - CMUBaseMobPlayableSpecies
   id: RMCMobVulpkanin
-  name: 乌里斯特·C.M·麦克沃尔普 | Urist C.M McVulp
+  name: "Urist C.M McVulp"
   suffix: RMC14
   components:
   - type: HumanoidProfile
@@ -21,16 +21,16 @@
       LegRight: OrganVulpkaninLegRight
       FootLeft: OrganVulpkaninFootLeft
       FootRight: OrganVulpkaninFootRight
-      Brain: OrganVulpkaninBrain
+      Brain: CMUOrganHumanBrain
       Eyes: OrganVulpkaninEyes
       Tongue: OrganVulpkaninTongue
       Appendix: OrganVulpkaninAppendix
       Ears: OrganVulpkaninEars
-      Lungs: OrganVulpkaninLungs
-      Heart: OrganVulpkaninHeart
-      Stomach: OrganVulpkaninStomach
-      Liver: OrganVulpkaninLiver
-      Kidneys: OrganVulpkaninKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: Icon
     sprite: _RMC14/Mobs/Vulpkanin/parts.rsi
     state: full
@@ -56,10 +56,10 @@
 
 - type: entity
   parent: AppearanceVulpkanin
-  name: 狐人占位角色 | Vulpkanin Dummy
+  name: "Vulpkanin Dummy"
   id: MobVulpkaninDummy
   categories: [HideSpawnMenu]
-  description: 用于角色设置界面的狐人占位角色。 | A dummy vulpkanin meant to be used in character setup.
+  description: "A dummy vulpkanin meant to be used in character setup."
   components:
   - type: HumanoidProfile
     species: Vulpkanin

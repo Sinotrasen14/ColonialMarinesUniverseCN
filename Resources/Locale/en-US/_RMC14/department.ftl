@@ -1,39 +1,39 @@
 # command
-department-CMCommand = 指挥部
-cm-department-Command-description = 指挥部是UNS阿尔梅耶的大脑，领导并协调各小队以及舰上其他支援人员，与异形作战并取胜。
+department-CMCommand = Command
+cm-department-Command-description = The Command Department is the brains of the UNS Almayer, leading and coordinating the squads and the other support staff of the ship to fight and win against the Aliens.
 
 # military police
-department-CMMilitaryPolice = 宪兵
-cm-department-MilitaryPolice-description = 执行陆战队法律。拘留罪犯。保障舰上人员安全。
+department-CMMilitaryPolice = Military Police
+cm-department-MilitaryPolice-description = Enforce Marine Law. Detain Criminals. Keep Shipside Personnel Safe.
 
 # requisitions
-department-CMRequisitions = 军需处
-cm-department-Requisitions-description = 向陆战队员分发补给。
+department-CMRequisitions = Requisitions
+cm-department-Requisitions-description = Dispense supplies to the marines.
 
 # marines
-department-CMSquad = 陆战队
-cm-department-Marine-description = 他们构成阿尔梅耶的主要战斗力量，被派往行星地表，在泽菲隆星区各处对抗各种危险。
+department-CMSquad = Marines
+cm-department-Marine-description = They form the main fighting body of the Almayer and are sent planetside to fight all kinds of dangers throughout the Zypheron Sector.
 
 # engineering
-department-CMEngineering = 工程部
-cm-department-Engineering-description = 你的工作是维护舰船的引擎并让一切正常运转。
+department-CMEngineering = Engineering
+cm-department-Engineering-description = Your job is to maintain the ship's engine and keep everything running.
 
 # medical
-department-CMMedbay = 医疗舱
-cm-department-Medical-description = 治疗所有来到医疗舱的患者。把受伤的陆战队员从机库转移到医疗舱。
+department-CMMedbay = Medbay
+cm-department-Medical-description = Treat all patients that come into medbay. Transfer injured marines from the hanger to medbay.
 
 # auxiliary support
-department-CMAuxiliarySupport = 辅助
-cm-department-AuxiliarySupport-description = 辅助支援人员的任务是通过火力或其他手段为陆战队员提供支援。
+department-CMAuxiliarySupport = Auxiliary
+cm-department-AuxiliarySupport-description = The Auxiliary support personnel are tasked with supporting the marines either by providing support through firepower or other means.
 
 # other
-department-CMOther = 其他
+department-CMOther = Other
 cm-department-Other-description = ""
 
 # survivor
-department-CMSurvivor = 幸存者
-cm-department-Survivor-description = 尽可能独自或与其他幸存者一起活下去。
+department-CMSurvivor = Survivor
+cm-department-Survivor-description = Survive whenever possible by yourself or with other survivors.
 
 # human
-department-CMHuman = 人类
-cm-department-Human-description = 所有人类角色。
+department-CMHuman = Human
+cm-department-Human-description = All human roles.

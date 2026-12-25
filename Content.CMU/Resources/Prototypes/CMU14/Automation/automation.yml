@@ -4,15 +4,15 @@
 
 - type: stack
   id: RUMCKitAutomation
-  name: automation kit
+  name: 自动化套件
   spawn: RUMCKitAutomationItem
   maxCount: 50
 
 - type: entity
   parent: BaseItem
   id: RUMCKitAutomationItem
-  name: automation kit
-  description: "A box of the drives, the little circuits and the wiring that make a belt, a sorter or a hand for the factory floor."
+  name: 自动化套件
+  description: "一箱驱动器、小电路和布线，用来为工厂车间造出传送带、分拣机或机械手。"
   components:
   - type: Stack
     stackType: RUMCKitAutomation
@@ -47,7 +47,7 @@
 
 - type: stack
   id: RUMCConveyorBelt
-  name: conveyor belt
+  name: 传送带
   icon: { sprite: CMU14/Objects/Automation/conveyor.rsi, state: icon_slow }
   spawn: RUMCConveyorBeltItem
   maxCount: 20
@@ -55,8 +55,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCConveyorBeltItem
-  name: conveyor belt
-  description: "A tile of belt. Click the floor to put one down; use it in the hand to turn the way it will carry."
+  name: 传送带
+  description: "一格传送带。点击地面放置一格；拿在手中使用可改变其运送方向。"
   components:
   - type: GuideHelp
     guides:
@@ -75,7 +75,7 @@
 
 - type: stack
   id: RUMCConveyorBeltFast
-  name: fast conveyor belt
+  name: 快速传送带
   icon: { sprite: CMU14/Objects/Automation/conveyor.rsi, state: icon_fast }
   spawn: RUMCConveyorBeltFastItem
   maxCount: 20
@@ -83,8 +83,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCConveyorBeltFastItem
-  name: fast conveyor belt
-  description: "A tile of the fast belt. Click the floor to put one down; use it in the hand to turn the way it will carry."
+  name: 快速传送带
+  description: "一格快速传送带。点击地面放置一格；拿在手中使用可改变其运送方向。"
   components:
   - type: GuideHelp
     guides:
@@ -105,8 +105,8 @@
 
 - type: entity
   id: RUMCConveyorBeltTile
-  name: conveyor belt
-  description: "Carries what lies on it the way it faces. Right-click it to turn it, or to take it up."
+  name: 传送带
+  description: "沿其朝向运送上面的物品。右键点击可转向或收起。"
   placement:
     mode: SnapgridCenter
   components:
@@ -163,8 +163,8 @@
 - type: entity
   parent: RUMCConveyorBeltTile
   id: RUMCConveyorBeltTileFast
-  name: fast conveyor belt
-  description: "Carries what lies on it the way it faces, twice as quick. Right-click it to turn it, or to take it up."
+  name: 快速传送带
+  description: "沿其朝向运送上面的物品，速度加倍。右键点击可转向或收起。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/Automation/conveyor.rsi
@@ -192,8 +192,8 @@
 - type: entity
   parent: AU14RoboticArmFlipped
   id: CMUInserterArm
-  name: inserter arm
-  description: Moves items from behind it into machines, containers or conveyor belts in front. Right-click to rotate, stop or pick it up. Examine it to check the transfer direction.
+  name: 机械臂
+  description: 将物品从其后方向前移入机器、容器或传送带。右键点击可旋转、停止或拾取。检查它以确认传送方向。
   placement:
     mode: SnapgridCenter
   components:
@@ -331,8 +331,8 @@
 - type: entity
   parent: CMUTrayArmBase
   id: CMUTrayArmHarvester
-  name: harvester arm
-  description: Faces left or right and works the 3x3 block of hydroponics trays on that side, up to three tiles away, one tray at a time. It harvests a ripe plant, clears away a dead one, and keeps the produce for an inserter to take. It leaves automatic trays alone. Needs power. Wrench it to anchor or move it; right-click to rotate it.
+  name: 采收臂
+  description: 朝左或朝右，作用于该侧 3x3 范围内的水培托盘，最远三格，每次处理一个托盘。它采收成熟的植物，清除枯死的植物，并保留产出供机械臂取走。它不处理自动托盘。需要电力。用扳手将其固定或移动；右键点击可旋转。
   components:
   - type: Machine # CMU14 (ARCH-01)
     board: CMUTrayArmHarvesterMachineCircuitboard
@@ -365,8 +365,8 @@
 - type: entity
   parent: CMUTrayArmBase
   id: CMUTrayArmPlanter
-  name: planter arm
-  description: Faces left or right and works the 3x3 block of hydroponics trays on that side, up to three tiles away, one tray at a time. It plants a seed packet from its seed slots in an empty tray. It leaves automatic trays alone. Load it by hand or with an inserter. Needs power. Wrench it to anchor or move it; right-click to rotate it.
+  name: 播种臂
+  description: 朝左或朝右，作用于该侧 3x3 范围内的水培托盘，最远三格，每次处理一个托盘。它将种子槽中的种子包种入空托盘。它不处理自动托盘。可手动或使用机械臂装填。需要电力。用扳手将其固定或移动；右键点击可旋转。
   components:
   - type: Machine # CMU14 (ARCH-01)
     board: CMUTrayArmPlanterMachineCircuitboard

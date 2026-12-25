@@ -1,9 +1,9 @@
 - type: entity
   parent:
   - AppearanceFeroxi
-  - RMCBaseMobSpeciesOrganic
+  - CMUBaseMobPlayableSpecies
   id: RMCMobFeroxi
-  name: 乌里斯特·C.M·麦克费罗克西 | Urist C.M McFeroxi
+  name: "Urist C.M McFeroxi"
   suffix: RMC14
   components:
   - type: HumanoidProfile
@@ -30,10 +30,10 @@
 
 - type: entity
   parent: AppearanceFeroxi
-  name: 费罗西假人 | Feroxi Dummy
+  name: "Feroxi Dummy"
   id: MobFeroxiDummy
   categories: [HideSpawnMenu]
-  description: 一个旨在用于角色设置的费罗西假人。 | A dummy feroxi meant to be used in character setup.
+  description: "A dummy feroxi meant to be used in character setup."
   components:
   - type: HumanoidProfile
     species: Feroxi

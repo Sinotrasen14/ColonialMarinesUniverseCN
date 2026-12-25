@@ -1595,7 +1595,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         {
             return record.Preset switch
             {
-                CMURoundStatisticsPreset.DistressSignal => record.Winner == CMURoundStatisticsWinner.Xeno,
+                CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar or CMURoundStatisticsPreset.Crash => record.Winner == CMURoundStatisticsWinner.Xeno, // CMU14
                 CMURoundStatisticsPreset.Insurgency => record.Winner == CMURoundStatisticsWinner.Govfor,
                 CMURoundStatisticsPreset.ColonyFall => record.Winner == CMURoundStatisticsWinner.Colonists,
                 CMURoundStatisticsPreset.ForceOnForce => record.Winner == CMURoundStatisticsWinner.Govfor, // CMU14
@@ -1607,7 +1607,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         {
             return record.Preset switch
             {
-                CMURoundStatisticsPreset.DistressSignal => record.Winner == CMURoundStatisticsWinner.Govfor,
+                CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar or CMURoundStatisticsPreset.Crash => record.Winner == CMURoundStatisticsWinner.Govfor, // CMU14
                 CMURoundStatisticsPreset.Insurgency => record.Winner == CMURoundStatisticsWinner.Clf,
                 CMURoundStatisticsPreset.ColonyFall => record.Winner == CMURoundStatisticsWinner.Threat,
                 CMURoundStatisticsPreset.ForceOnForce => record.Winner == CMURoundStatisticsWinner.Opfor, // CMU14
@@ -1789,11 +1789,15 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         public async IAsyncEnumerable<SharedAdminLog> GetAdminLogs(LogFilter? filter = null)
         {
-            await using var db = await GetDb();
+            // CMU14: Stop obsolete replay reads when an admin seeks to another page.
+            // await using var db = await GetDb();
+            var token = filter?.CancellationToken ?? default;
+            await using var db = await GetDb(token);
             var query = GetAdminLogsQuery(db.DbContext, filter);
             query = query.Include(log => log.Players);
 
-            await foreach (var log in query.AsAsyncEnumerable())
+            // CMU14: await foreach (var log in query.AsAsyncEnumerable())
+            await foreach (var log in query.AsAsyncEnumerable().WithCancellation(token))
             {
                 var players = new Guid[log.Players.Count];
                 for (var i = 0; i < log.Players.Count; i++)

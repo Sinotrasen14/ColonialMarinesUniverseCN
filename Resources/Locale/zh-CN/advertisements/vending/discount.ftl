@@ -1,0 +1,17 @@
+advertisement-discount-1 = 折扣丹，就是这个人！
+advertisement-discount-2 = 世上没有什么比咬一口神秘更棒的了。
+advertisement-discount-3 = 别听那些其他机器的话，买我的产品！
+advertisement-discount-4 = 数量胜过质量！
+advertisement-discount-5 = 别听CDC那些书呆子的，现在就买！
+advertisement-discount-6 = 折扣丹：我们对你很好！不，我没法板着脸说这话。
+advertisement-discount-7 = 折扣丹：只有最优质的产-*哔
+advertisement-discount-8 = 折扣丹（tm）不对因误用其产品造成的任何损害负责。
+advertisement-discount-9 = 我们提供各式各样的廉价零食！
+thankyou-discount-1 = 感谢使-*哔
+thankyou-discount-2 = 记住：概不退款！
+thankyou-discount-3 = 现在是你的问题了！
+thankyou-discount-4 = 我们有法律义务提醒你别吃那个。
+thankyou-discount-5 = 请不要起诉我们！
+thankyou-discount-6 = 我们发誓进货时它看起来就是那样！
+thankyou-discount-7 = 是啊，祝你好运。
+thankyou-discount-8 = 请享用你的，呃……“零食”。

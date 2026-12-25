@@ -4,8 +4,8 @@
   alias:
   - colonyfall
   name: cmu-gamemode-colonyfall-name
-  showInVote: true
-  maxPlayers: 90
+  showInVote: false
+  maxPlayers: 60
   description: cmu-gamemode-colonyfall-desc
   burrowedLarvaEnabled: false
   thirdPartyAutoSpawn: true
@@ -24,7 +24,7 @@
   alias:
   - distresssignal
   name: cmu-gamemode-distresssignal-name
-  showInVote: true
+  showInVote: false
   description: cmu-gamemode-distresssignal-desc
   requiresGovforVote: true
   strandedYautjaEnabled: true
@@ -65,7 +65,7 @@
   alias:
   - insurgency
   name: cmu-gamemode-insurgency-name
-  showInVote: true
+  showInVote: false
   description: cmu-gamemode-insurgency-desc
   minPlayers: 30
   burrowedLarvaEnabled: false
@@ -96,7 +96,7 @@
   name: cmu-gamemode-forceonforce-name
   showInVote: true
   description: cmu-gamemode-forceonforce-desc
-  minPlayers: 165
+  minPlayers: 110
   burrowedLarvaEnabled: false
   requiresOpforVote: true
   requiresGovforVote: true

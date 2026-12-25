@@ -1,7 +1,7 @@
-## Default
-teleportation-menu-default-window-title = 传送菜单
-teleportation-menu-destination-obstructed = 你感觉自己哪儿也没去……
+﻿## Default
+teleportation-menu-default-window-title = Teleportation Menu
+teleportation-menu-destination-obstructed = You don't feel like you went anywhere...
 
 ## Wizard
-teleportation-scroll-window-title = 传送卷轴
+teleportation-scroll-window-title = Teleportation Scroll
 teleportation-scroll-speech-wizard = EY TCHEL TORT TU {$location}

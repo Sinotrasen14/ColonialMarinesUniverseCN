@@ -1,0 +1,15 @@
+cmu-sd992-description = Sierra Delta小队是奉命清除研究设施内失控资产的善后人员。
+cmu-sd992-greeting = 你是维兰德-汤谷Sierra Delta小队队员，隶属USCSS Kagutsuchi号上的Omega Seven中队。你的命令是消灭所有失控资产，不留活口。
+cmu-sd992-description-leader = 维兰德-汤谷Sierra Delta小队指挥官。指挥队员，保护WY人员，确保Sierra Delta 992号命令得到不折不扣的执行。
+cmu-sd992-greeting-leader = 你指挥Kagutsuchi号上的维兰德-汤谷Sierra Delta小队。协调队员，遵从主管的任务优先级，消灭所有失控人员或资产。
+cmu-sd992-prefix-leader = SD队长
+cmu-sd992-supervisors-director = 主管
+cmu-sd992-description-director = 负责Sierra Delta小队行动的维兰德-汤谷主管。设定任务优先级，协调Sierra Delta小队队长和队员，保护公司人员与资产，并确保Sierra Delta 992号命令得到执行。
+cmu-sd992-greeting-director = 你是维兰德-汤谷主管，在USCSS Kagutsuchi号上指挥Sierra Delta 992号命令。指挥Sierra Delta小队队长和队员，保护公司人员与资产，并以维兰德-汤谷的权威执行任务。
+cmu-sd992-prefix-director = SD主管
+cmu-sd992-supervisors-directorate = 维兰德-汤谷董事会
+cmu-sd992-rules-director = 你是WY Sierra Delta小队“Omega Seven”的监视台军官。确保公司财产得到回收，并重新控制当地设施。
+cmu-sd992-description-medical-synthetic = 配属于Sierra Delta小队的维兰德-汤谷医疗专家合成人。保住小队的性命，提供手术和医疗支援，并听从主管和Delta小队队长的命令。
+cmu-sd992-greeting-medical-synthetic = 你是USCSS Kagutsuchi号上的维兰德-汤谷Sierra Delta小队医疗专家合成人。支援队员，保住公司人员的性命，遵从主管的任务优先级和Delta小队队长的战术命令。
+cmu-sd992-prefix-medical-synthetic = SD合成人
+cmu-sd992-rules-medical-synthetic = 你是维兰德-汤谷Sierra Delta小队的医疗专家合成人。优先确保小队和公司人员存活，提供医疗和手术救治，并听从主管和Delta小队队长。

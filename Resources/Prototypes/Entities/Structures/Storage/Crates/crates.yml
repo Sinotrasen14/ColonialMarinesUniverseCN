@@ -1,7 +1,7 @@
 - type: entity
   parent: CrateBaseWeldable
   id: CrateGenericSteel
-  name: 板条箱 | crate
+  name: "crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/generic.rsi
@@ -20,7 +20,7 @@
 - type: entity
   parent: CrateBaseWeldable
   id: CratePlastic
-  name: 塑料筐 | plastic crate
+  name: "plastic crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/plastic.rsi
@@ -39,7 +39,7 @@
 - type: entity
   parent: CratePlastic
   id: CrateFreezer
-  name: 冷冻室 | freezer
+  name: "freezer"
   components:
   - type: CMUBloodRefrigerator # CMU14: keeps blood and plasma fresh
   - type: Icon
@@ -60,7 +60,7 @@
 - type: entity
   parent: CratePlastic
   id: CrateHydroponics
-  name: 水培箱 | hydroponics crate
+  name: "hydroponics crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/hydroponics.rsi
@@ -70,7 +70,7 @@
 - type: entity
   parent: CratePlastic
   id: CrateMedical
-  name: 医疗箱 | medical crate
+  name: "medical crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/medical.rsi
@@ -80,8 +80,8 @@
 - type: entity
   parent: CrateGenericSteel
   id: CrateRadiation
-  name: 辐射装备箱 | radiation gear crate
-  description: 实际上并没有铅衬里。不要把你的钚存放在这里面。 | Is not actually lead lined. Do not store your plutonium in this.
+  name: "radiation gear crate"
+  description: "Is not actually lead lined. Do not store your plutonium in this."
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/radiation.rsi
@@ -91,7 +91,7 @@
 - type: entity
   parent: CratePlastic
   id: CrateInternals
-  name: 氧气箱 | oxygen crate
+  name: "oxygen crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/o2.rsi
@@ -101,7 +101,7 @@
 - type: entity
   parent: CrateGenericSteel
   id: CrateElectrical
-  name: 电气箱 | electrical crate
+  name: "electrical crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/electrical.rsi
@@ -111,7 +111,7 @@
 - type: entity
   parent: CrateGenericSteel
   id: CrateEngineering
-  name: 工程箱 | engineering crate
+  name: "engineering crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/engineering.rsi
@@ -121,7 +121,7 @@
 - type: entity
   parent: CrateGenericSteel
   id: CrateScience
-  name: 科学板条箱 | science crate
+  name: "science crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/science.rsi
@@ -131,7 +131,7 @@
 - type: entity
   parent: CrateGenericSteel
   id: CrateSurgery
-  name: 手术箱 | surgery crate
+  name: "surgery crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/surgery.rsi
@@ -141,7 +141,7 @@
 - type: entity
   parent: [BaseCrate, StructureHealthContainerFlimsy]
   id: CrateWeb
-  name: 网络板条箱 | web crate
+  name: "web crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/web.rsi
@@ -187,7 +187,7 @@
 - type: entity
   parent: [CrateBaseSecure, BaseSecurityContraband]
   id: CrateSecgear
-  name: secgear 箱子 | secgear crate
+  name: "secgear crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/sec_gear.rsi
@@ -200,7 +200,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateEngineeringSecure
-  name: 安全工程箱 | secure engineering crate
+  name: "secure engineering crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/engicrate_secure.rsi
@@ -212,7 +212,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateMedicalSecure
-  name: 安全医疗箱 | secure medical crate
+  name: "secure medical crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/medicalcrate_secure.rsi
@@ -224,7 +224,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateChemistrySecure
-  name: 安全化学箱 | secure chemistry crate
+  name: "secure chemistry crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/chemcrate_secure.rsi
@@ -236,7 +236,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CratePrivateSecure
-  name: 私有 crate | private crate
+  name: "private crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/privatecrate_secure.rsi
@@ -246,7 +246,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateScienceSecure
-  name: 安全科学箱 | secure science crate
+  name: "secure science crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/scicrate_secure.rsi
@@ -258,7 +258,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CratePlasma
-  name: 等离子箱 | plasma crate
+  name: "plasma crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/plasma.rsi
@@ -270,7 +270,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateSecure
-  name: 安全箱 | secure crate
+  name: "secure crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/secure.rsi
@@ -280,7 +280,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateHydroSecure
-  name: 安全水培箱 | secure hydroponics crate
+  name: "secure hydroponics crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/hydro_secure.rsi
@@ -292,7 +292,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateWeaponSecure
-  name: 安全武器箱 | secure weapon crate
+  name: "secure weapon crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/weapon.rsi
@@ -305,8 +305,8 @@
   parent: [CrateBaseSecure, BaseSecurityContraband]
   suffix: Armory, Secure
   id: CrateContrabandStorageSecure
-  name: 违禁品储存箱 | contraband storage crate
-  description: 一个军械库权限锁定的箱子，用于存放从嫌疑人或囚犯处没收的违禁品。 | An armory access locked crate for storing contraband confiscated from suspects or prisoners.
+  name: "contraband storage crate"
+  description: "An armory access locked crate for storing contraband confiscated from suspects or prisoners."
   components:
   - type: Sprite
     sprite: Structures/Storage/Crates/sec_gear.rsi
@@ -316,7 +316,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateCommandSecure
-  name: 命令箱 | command crate
+  name: "command crate"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/command.rsi
@@ -328,8 +328,8 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateSyndicateSecure
-  name: 安全辛迪加板条箱 | secure syndicate crate
-  description: 一个深色钢制板条箱，带有红色条带，正面压印着字母S。 | A dark steel crate with red bands and a letter S embossed on the front.
+  name: "secure syndicate crate"
+  description: "A dark steel crate with red bands and a letter S embossed on the front."
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/syndicate_secure.rsi
@@ -341,7 +341,7 @@
 - type: entity
   parent: [BaseCrate, StructureHealthContainerFlimsy]
   id: CrateLivestock
-  name: 牲畜板条箱 | livestock crate
+  name: "livestock crate"
   components:
   - type: EntityStorage
     airtight: false
@@ -396,7 +396,7 @@
 - type: entity
   parent: [BaseCrate, StructureHealthContainerFlimsy]
   id: CrateRodentCage
-  name: 仓鼠笼 | hamster cage
+  name: "hamster cage"
   components:
   - type: Sprite
     sprite: Structures/Storage/Crates/cage.rsi
@@ -449,8 +449,8 @@
 - type: entity
   id: CrateBaseLockBox
   parent: CrateBaseSecure
-  name: 锁箱 | lock box
-  description: "一个安全的锁箱。其出售所得资金将分配回部门。只需记住：货物运输总是要抽成的。 | A secure lock box. Funds from its sale will be distributed back to the department. Just remember: Cargo always takes a cut."
+  name: "lock box"
+  description: "A secure lock box. Funds from its sale will be distributed back to the department. Just remember: Cargo always takes a cut."
   abstract: true
   components:
   - type: Sprite
@@ -459,8 +459,8 @@
     visuals:
       enum.PaperLabelVisuals.HasLabel:
         enum.PaperLabelVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PaperLabelVisuals.LabelType:
         enum.PaperLabelVisuals.Layer:
           Paper: {state: paper}
@@ -469,8 +469,8 @@
           Invoice: {state: invoice}
       enum.StorageVisuals.Open:
         lid_overlay:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
   - type: OverrideSell
   - type: Fixtures
     fixtures:
@@ -488,7 +488,7 @@
 - type: entity
   id: CrateLockBoxEngineering
   parent: CrateBaseLockBox
-  name: 工程锁箱 | engineering lock box
+  name: "engineering lock box"
   components:
   - type: Sprite
     layers:
@@ -518,7 +518,7 @@
 - type: entity
   id: CrateLockBoxMedical
   parent: CrateBaseLockBox
-  name: 医疗锁箱 | medical lock box
+  name: "medical lock box"
   components:
   - type: Sprite
     layers:
@@ -548,7 +548,7 @@
 - type: entity
   id: CrateLockBoxScience
   parent: CrateBaseLockBox
-  name: 科学锁盒 | science lock box
+  name: "science lock box"
   components:
   - type: Sprite
     layers:
@@ -578,7 +578,7 @@
 - type: entity
   id: CrateLockBoxSecurity
   parent: CrateBaseLockBox
-  name: 保险锁箱 | security lock box
+  name: "security lock box"
   components:
   - type: Sprite
     layers:
@@ -608,7 +608,7 @@
 - type: entity
   id: CrateLockBoxService
   parent: CrateBaseLockBox
-  name: 服务锁箱 | service lock box
+  name: "service lock box"
   components:
   - type: Sprite
     layers:
@@ -638,8 +638,8 @@
 - type: entity
   parent: CrateGeneric
   id: CratePirate
-  name: 海盗宝箱 | pirate chest
-  description: 一个太空海盗宝箱，不是给空间站旱鸭子准备的。 | A space pirate chest, not for station lubbers.
+  name: "pirate chest"
+  description: "A space pirate chest, not for station lubbers."
   components:
   - type: Sprite
     sprite: Structures/Storage/Crates/piratechest.rsi
@@ -666,9 +666,9 @@
 - type: entity
   parent: CratePirate
   id: CrateToyBox
-  name: 玩具箱 | toy box
+  name: "toy box"
   suffix: Empty
-  description: 一个充满乐趣的盒子。 | A box overflowing with fun.
+  description: "A box overflowing with fun."
   components:
   - type: Sprite
     sprite: Structures/Storage/Crates/toybox.rsi
@@ -689,8 +689,8 @@
 - type: entity
   parent: [BaseCrate, StructureHealthContainerFlimsy]
   id: CrateCoffin
-  name: 棺材 | coffin
-  description: 一个舒适的棺材，是吸血鬼和尸体的绝佳去处。 | A comfy coffin, excellent place for the vampires and corpses.
+  name: "coffin"
+  description: "A comfy coffin, excellent place for the vampires and corpses."
   components:
   # cmu edit start
   - type: EntityStorage
@@ -731,9 +731,9 @@
 - type: entity
   parent: [BaseCrate, StructureHealthContainer]
   id: CrateWoodenGrave
-  name: 坟墓 | grave
+  name: "grave"
   suffix: wooden
-  description: 有人死在这里…… | Someone died here...
+  description: "Someone died here..."
   components:
   - type: Sprite
     sprite: Structures/Storage/Crates/wooden_grave.rsi
@@ -780,9 +780,9 @@
 - type: entity
   parent: CrateWoodenGrave
   id: CrateStoneGrave
-  name: 坟墓 | grave
+  name: "grave"
   suffix: stone
-  description: 有人死在这里…… | Someone died here...
+  description: "Someone died here..."
   components:
   - type: Sprite
     sprite: Structures/Storage/Crates/stone_grave.rsi
@@ -801,8 +801,8 @@
 - type: entity
   parent: CrateGenericSteel
   id: CrateSyndicate
-  name: 辛迪加板条箱 | syndicate crate
-  description: 一个深色钢制板条箱，带有红色条带，正面压印着字母S。 | A dark steel crate with red bands and a letter S embossed on the front.
+  name: "syndicate crate"
+  description: "A dark steel crate with red bands and a letter S embossed on the front."
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/syndicate.rsi
@@ -812,7 +812,7 @@
 - type: entity
   parent: [StructureWheeled, CrateBaseWeldable]
   id: CrateTrashCart
-  name: 垃圾车 | trash cart
+  name: "trash cart"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/trashcart.rsi
@@ -835,7 +835,7 @@
 - type: entity
   parent: CrateBaseSecure
   id: CrateTrashCartJani
-  name: 清洁垃圾车 | janitorial trash cart
+  name: "janitorial trash cart"
   components:
   - type: Icon
     sprite: Structures/Storage/Crates/trashcart_jani.rsi

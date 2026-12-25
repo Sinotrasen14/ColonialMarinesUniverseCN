@@ -2,8 +2,8 @@
   id: PlastitaniumWindowBase
   parent: BaseStructure
   abstract: true
-  name: 塑钛合金窗户 | plastitanium window
-  description: 别把下面的玻璃弄脏了。 | Don't smudge up the glass down there.
+  name: "plastitanium window"
+  description: "Don't smudge up the glass down there."
   placement:
     mode: SnapgridCenter
     snap:
@@ -54,7 +54,7 @@
 - type: entity
   id: PlastitaniumWindowSquareBase
   abstract: true
-  name: 塑钛合金窗户 | plastitanium window
+  name: "plastitanium window"
   parent: PlastitaniumWindowBase
   components:
   - type: Sprite
@@ -78,7 +78,7 @@
 
 - type: entity
   id: PlastitaniumWindowIndestructible
-  name: 塑钛合金窗户 | plastitanium window
+  name: "plastitanium window"
   parent: PlastitaniumWindowSquareBase
   suffix: indestructible
   components:
@@ -88,7 +88,7 @@
 - type: entity
   parent: [PlastitaniumWindowSquareBase, StructureHealthBarrierStrong]
   id: PlastitaniumWindow
-  name: 塑钛合金窗户 | plastitanium window
+  name: "plastitanium window"
   components:
   - type: Destructible
     thresholds:
@@ -121,7 +121,7 @@
 - type: entity
   id: PlastitaniumWindowDiagonalBase
   abstract: true
-  name: 塑钛合金窗户 | plastitanium window
+  name: "plastitanium window"
   parent: PlastitaniumWindowBase
   suffix: diagonal
   components:
@@ -161,7 +161,7 @@
 
 - type: entity
   id: PlastitaniumWindowDiagonalIndestructible
-  name: 塑钛合金窗户 | plastitanium window
+  name: "plastitanium window"
   parent: PlastitaniumWindowDiagonalBase
   suffix: diagonal, indestructible
   components:
@@ -170,7 +170,7 @@
 
 - type: entity
   id: PlastitaniumWindowDiagonal
-  name: 塑钛合金窗 | plastitanium window
+  name: "plastitanium window"
   parent: [PlastitaniumWindowDiagonalBase, StructureHealthBarrierStrong]
   suffix: diagonal
   components:

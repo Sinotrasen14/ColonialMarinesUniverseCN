@@ -2,8 +2,8 @@
   abstract: true
   parent: CMU14XenoPathogenMatureBase
   id: CMU14XenoBruteBase
-  name: 创伤
-  description: 一个步履蹒跚的活体气瓶。
+  name: "Brute"
+  description: "A lumbering tank on legs."
   components:
   - type: GhostRole
     name: cmu-job-name-pathogen-brute
@@ -165,7 +165,7 @@
 - type: entity
   parent: CMU14XenoBruteBase
   id: CMU14XenoBrute
-  name: 创伤
+  name: "Brute"
   components:
   - type: RMCGibOnDeath
     gibChance: 0.1

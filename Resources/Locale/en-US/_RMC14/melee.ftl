@@ -1,1 +1,1 @@
-cm-knife = 刀
+﻿cm-knife = Knife

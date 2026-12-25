@@ -1,7 +1,7 @@
 - type: entity
   id: RMCRotaryPhone
-  name: 转盘电话
-  description: 拨号盘有点发紧。
+  name: "rotary phone"
+  description: "The finger plate is a little stiff."
   components:
   - type: Physics
     bodyType: Static
@@ -54,8 +54,8 @@
 - type: entity
   parent: RMCRotaryPhone
   id: RMCRotaryPhoneWallmount
-  name: 壁挂式电话
-  description: "这是一部壁挂式电话。小字写着：请将您的钥匙卡插入下方插槽，以便将您的详细信息记录到主机中。遗憾的是，插槽卡住了。不过，您仍然可以使用这部电话。"
+  name: "wall-mounted phone"
+  description: "It is a wall mounted telephone. The fine text reads: To log your details with the mainframe please insert your keycard into the slot below. Unfortunately the slot is jammed. You can still use the phone, however."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/wallmount_phone.rsi
@@ -73,7 +73,7 @@
 - type: entity
   parent: BaseItem
   id: RMCTelephone
-  name: 电话
+  name: "telephone"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/phone.rsi
@@ -97,22 +97,22 @@
 - type: entity
   parent: RMCRotaryPhone
   id: RMCRotaryPhoneCommandTent
-  name: 指挥帐篷
+  name: "Command tent"
 
 - type: entity
   parent: RMCRotaryPhone
   id: RMCRotaryPhoneReqTent
-  name: 军需帐篷
+  name: "Requisitions Tent"
 
 - type: entity
   parent: RMCRotaryPhone
   id: RMCRotaryPhoneMessTent
-  name: 食堂帐篷
+  name: "Mess Tent"
 
 - type: entity
   parent: RMCRotaryPhone
   id: RMCRotaryPhoneMPTent
-  name: 宪兵帐篷
+  name: "Military Police Tent"
 
 # Admin
 - type: entity

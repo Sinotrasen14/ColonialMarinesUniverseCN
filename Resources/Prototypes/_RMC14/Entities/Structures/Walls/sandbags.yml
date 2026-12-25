@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: CMBarricadeSandbag
-  name: 沙袋路障
-  description: 用地面上的沙子搭成的简易路障。难以攻破，但容易刺穿。
+  name: "sandbag barricade"
+  description: "A makeshift barricade made out of the sand from the ground. Tough to beat but easy to pierce."
   components:
   - type: BarricadeSandbag
   - type: Climbable
@@ -26,11 +26,11 @@
           WiredClosed: {state: sandbag_wire, visible: true}
       enum.SprayAcidedVisuals.Acided:
         acided:
-          true:
+          True:
             sprite: _RMC14/Effects/xeno_spray_acid.rsi
             state: acid
             visible: true
-          false:
+          False:
             visible: false
   - type: Damageable
     damageModifierSet: CMSandbag
@@ -93,8 +93,8 @@
 - type: entity
   parent: CMBarricadeBase
   id: CMBarricadeHesco
-  name: HESCO防爆墙
-  description: 沙袋墙。比临时沙袋路障提供更好的防护，但需要专用设备来搭建。
+  name: "HESCO barricade"
+  description: "A sandbag wall. Provides better protection than a makeshift sandbag barricade, but requires specialized equipment to set up."
   components:
   # CMU14: match the all-angle cover of the kit-built AU14HescoShortComplete.
   - type: BarricadeBlock
@@ -120,11 +120,11 @@
       enum.BarbedWireVisualLayers.Wire:
       enum.SprayAcidedVisuals.Acided:
         acided:
-          true:
+          True:
             sprite: _RMC14/Effects/xeno_spray_acid.rsi
             state: acid
             visible: true
-          false:
+          False:
             visible: false
   - type: Damageable
     damageModifierSet: CMHescoBarricade
@@ -144,8 +144,8 @@
 - type: entity
   parent: BaseItem
   id: CMSandbagEmpty
-  name: 空沙袋
-  description: 一些空沙袋，想用的话最好先装满。
+  name: "empty sandbags"
+  description: "Some empty sandbags, best to fill them up if you want to use them."
   components:
   - type: Item
     sprite: _RMC14/Objects/Misc/sandbags.rsi
@@ -200,8 +200,8 @@
 - type: entity
   parent: BaseItem
   id: CMSandbagFull
-  name: 沙袋
-  description: 一些装满沙子的袋子。目前只是笨重累赘，但很快会被用于修筑防御工事。
+  name: "sandbags"
+  description: "Some bags filled with sand. For now, just cumbersome, but soon to be used for fortifications."
   components:
   - type: Item
     sprite: _RMC14/Objects/Misc/sandbags.rsi

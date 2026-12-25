@@ -1,1 +1,1 @@
-locking-whitelist-component-lock-toggle-deny = 你无法切换锁的状态。
+﻿locking-whitelist-component-lock-toggle-deny = You can't toggle the lock.

@@ -1,10 +1,10 @@
 command-description-bank-accounts =
-    返回空间站上的所有账户。
+    Returns all accounts on a station.
 command-description-bank-account =
-    返回空间站上指定的银行账户。
+    Returns a given bank account from a station.
 command-description-bank-adjust =
-    调整指定银行账户的金额。
+    Adjusts the money for the given bank account.
 command-description-bank-set =
-    设置指定银行账户的金额。
+    Sets the money for the given bank account.
 command-description-bank-amount =
-    返回指定银行账户的金额。
+    Returns the money for the given bank account.

@@ -30,7 +30,7 @@
 - type: entity
   parent: RMCWallPropBase
   id: RMCWallPropBloodWallFloor
-  name: 血液
+  name: "blood"
   suffix: Wall Blood, Floor Blood, RMC14
   components:
   - type: Sprite
@@ -39,7 +39,7 @@
 - type: entity
   parent: RMCWallPropBloodWallFloor
   id: RMCWallPropBloodWall
-  name: 血液
+  name: "blood"
   suffix: Wall Blood, RMC14
   components:
   - type: Sprite
@@ -48,7 +48,7 @@
 - type: entity
   parent: RMCWallPropBloodWallFloor
   id: RMCWallPropBloodWallAlt
-  name: 血液
+  name: "blood"
   suffix: Wall Blood, RMC14, Alt
   components:
   - type: Sprite
@@ -58,7 +58,7 @@
 - type: entity
   parent: RMCWallPropBase
   id: RMCWallPropGraffiti
-  name: 涂鸦
+  name: "graffiti"
   suffix: Wall Graffiti, RMC14, One
   components:
   - type: Sprite
@@ -116,8 +116,8 @@
 - type: entity
   parent: RMCWallPropBase
   id: RMCWallPropDeadPilot
-  name: 被斩首的维兰德-汤谷飞行员
-  description: 维兰德-汤谷飞行员的残骸。整个头部都不见了。它滚到哪儿去了呢？……
+  name: "decapitated Weyland-Yutani Pilot"
+  description: "What remains of a Weyland-Yutani Pilot. Their entire head is missing. Where'd it roll off to?..."
   suffix: RMC14
   components:
   - type: Sprite

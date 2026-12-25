@@ -46,7 +46,7 @@ public sealed partial class HardpointSystem
 
                 chunk = tank.CatastrophicHullFraction;
             }
-            else if (delivery == DamageImpactDelivery.Projectile &&
+            else if (delivery == DamageImpactDelivery.Projectile && !CMUImpactStopped(vehicle, tool) &&
                      TryComp(tool, out TankCookOffProjectileComponent? round) && round.HullFraction is > 0f)
             {
                 // FLOW-09: a dedicated anti-armour round takes its own chunk whatever the hit's size, once per tank.

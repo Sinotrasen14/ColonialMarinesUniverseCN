@@ -1,0 +1,11 @@
+cmu-trait-food-allergy-desc = 你对这种食物过敏。食用任何含有它的食物都会引发严重的过敏反应，直到使用肾上腺素治疗。你出生时携带一支肾上腺素注射器和一个注明你过敏情况的标签。
+cmu-trait-food-allergy-nuts-name = 食物过敏：坚果
+cmu-trait-food-allergy-fish-name = 食物过敏：鱼类
+cmu-trait-food-allergy-dairy-name = 食物过敏：乳制品
+cmu-trait-food-allergy-eggs-name = 食物过敏：蛋类
+cmu-trait-food-allergy-random-name = 食物过敏：随机
+cmu-trait-food-allergy-random-desc = 你对本节中的一种食物过敏，该食物是随机选取的。食用任何含有它的食物都会引发严重的过敏反应，直到使用肾上腺素治疗。你出生时携带一支肾上腺素注射器和一个注明你过敏情况的标签。
+cmu-food-allergen-nuts = 坚果
+cmu-food-allergen-fish = 鱼类
+cmu-food-allergen-dairy = 乳制品
+cmu-food-allergen-eggs = 蛋类

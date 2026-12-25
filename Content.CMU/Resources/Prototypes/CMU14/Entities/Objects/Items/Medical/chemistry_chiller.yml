@@ -4,8 +4,8 @@
 - type: entity
   parent: BaseHeaterMachine
   id: CMUChemistryChiller
-  name: chemistry chiller
-  description: A hotplate run backwards. Switch it on and set a target to chill beakers placed on it for reactions that only work in the cold, down to 250 kelvin at the lowest.
+  name: 化学冷却器
+  description: 反向运行的加热板。开启并设定目标温度，即可冷却放置其上的烧杯，用于只能在低温下进行的反应，最低可降至 250 开尔文。
   components:
   - type: Sprite
     sprite: Structures/Machines/hotplate.rsi
@@ -49,8 +49,8 @@
 - type: entity
   parent: BaseFlatpack
   id: CMUChemistryChillerFlatpack
-  name: chemistry chiller flatpack
-  description: Deploys a chiller for cooling beakers to make cold-sensitive chemicals.
+  name: 化学冷却器平板包
+  description: 部署一台冷却器，用于冷却烧杯以制作对低温敏感的化学品。
   components:
   - type: Flatpack
     entity: CMUChemistryChiller

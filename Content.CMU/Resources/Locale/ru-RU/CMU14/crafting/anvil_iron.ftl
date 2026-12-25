@@ -1,1 +1,1 @@
-au14-craft-recipe-anvil-iron = Наковальня (из железа)
+au14-craft-recipe-anvil-iron = 铁砧（铁制）

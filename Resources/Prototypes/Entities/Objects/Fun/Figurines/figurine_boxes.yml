@@ -1,8 +1,8 @@
 - type: entity
   id: MysteryFigureBoxTrash
   parent: BaseItem
-  name: 未折叠的纸板箱 | unfolded cardboard box
-  description: 一个小巧的、未折叠的纸板玩具箱。 | A small, unfolded cardboard toy box.
+  name: "unfolded cardboard box"
+  description: "A small, unfolded cardboard toy box."
   components:
   - type: PhysicalComposition
     materialComposition:
@@ -18,8 +18,8 @@
 - type: entity
   parent: BaseItem
   id: MysteryFigureBox
-  name: 神秘太空人迷你人仔盒 | mystery spacemen minifigure box
-  description: 一个装有神秘迷你人仔的盒子。盒子侧面描绘了几个被涂黑的“稀有”人仔，其中一个有着巨大的、非人形的轮廓。 | A box containing a mystery minifigure. The side of the box depicts a few blacked-out 'rare' figures, including one with a large, non-humanoid shilouette.
+  name: "mystery spacemen minifigure box"
+  description: "A box containing a mystery minifigure. The side of the box depicts a few blacked-out 'rare' figures, including one with a large, non-humanoid shilouette."
   components:
   - type: Sprite
     sprite: Objects/Fun/figurines.rsi
@@ -43,9 +43,9 @@
 - type: entity
   parent: BaseItem
   id: MysteryLighterBox
-  name: 新奇打火机盲盒 | Novelty lighter mystery box
+  name: "Novelty lighter mystery box"
   suffix: Filled
-  description: 一盒已停产的促销打火机，其中许多后来被宣布为“违禁品”。 | A box of discontinued promotional lighters, many of which have since been declared "contraband".
+  description: "A box of discontinued promotional lighters, many of which have since been declared \"contraband\"."
   components:
   - type: Sprite
     sprite: Objects/Fun/figurines.rsi

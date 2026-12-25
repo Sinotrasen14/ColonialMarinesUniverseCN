@@ -4,8 +4,8 @@
 - type: entity
   parent: CMUWendigoBase
   id: AU14Wendigo
-  name: 温迪戈
-  description: 一个高大、苍白、看起来诡异似人的生物。它的背上烙有“维兰德-汤谷”的印记。
+  name: "Wendigo"
+  description: "A tall, pale creature that looks uncannily human. Its back is branded \"Weyland-Yutani\"."
   components:
   - type: GhostRole
     name: 温迪戈
@@ -30,8 +30,8 @@
 - type: entity
   parent: ActionXenoDoom
   id: ActionWendigoDoom
-  name: 尖啸
-  description: 一声恐怖的尖啸，关闭灯光，并使附近的敌人减速和眩晕。
+  name: "Screech"
+  description: "A terrifying screech that turns off lights, slows and dazes nearby hostiles."
   components:
   - type: XenoActionPlasma
     cost: 0
@@ -57,7 +57,7 @@
 
 - type: entity
   id: ActionWendigoVoice
-  name: 声音模仿
+  name: "Voice Mimicry"
   parent: ActionXenoBase
   components:
   - type: Action

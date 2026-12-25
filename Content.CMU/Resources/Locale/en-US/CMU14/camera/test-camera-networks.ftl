@@ -1,2 +1,2 @@
-cmu-test-camera-network-a = CMU 测试摄像头网络 A
-cmu-test-camera-network-b = CMU 测试摄像头网络 B
+cmu-test-camera-network-a = CM14 test camera network A
+cmu-test-camera-network-b = CM14 test camera network B

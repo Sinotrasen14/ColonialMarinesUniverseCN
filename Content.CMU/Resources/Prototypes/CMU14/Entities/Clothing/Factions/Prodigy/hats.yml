@@ -1,8 +1,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: AU14ProdigyCap
-  name: 精英安保部队帽
-  description: 一顶简单的巡逻帽，正面印有Prodigy Corporation的标志。
+  name: "Prodigy Security Forces Cap"
+  description: "A simple patrol cap with the logo of the Prodigy Corporation on the front."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/ProdigySecurityForces/cap.rsi
@@ -12,8 +12,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: AU14ProdigyBeret
-  name: 精英安保部队贝雷帽
-  description: 神童公司指挥部成员使用的贝雷帽。
+  name: "Prodigy Security Forces Beret"
+  description: "A beret used by command members of the Prodigy Corporation."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/ProdigySecurityForces/beret.rsi
@@ -23,8 +23,8 @@
 - type: entity
   parent: AU14ProdigyBallisticHelmetPART
   id: AU14ProdigyBeretPART
-  name: 神童武装维修队指挥部贝雷帽
-  description: 神童武装维修队是神童安保公司的精锐部队，其指挥部成员所佩戴的贝雷帽。这顶贝雷帽是他们身份的象征，只授予那些在战斗和维修任务中证明过自己的人。贝雷帽上饰有神童标志，是佩戴者的骄傲之源。
+  name: "Prodigy Armed Repair Team Command Beret"
+  description: "A beret used by command members of the Prodigy Armed Repair Team, the elite forces of Prodigy Security Corp. The beret is a symbol of their status and is only given to those who have proven themselves in combat and repair situations. The beret is adorned with the Prodigy logo and is a source of pride for those who wear it."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/ProdigySecurityForces/beret.rsi
@@ -34,8 +34,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMU14ProdigyCapGrey
-  name: Prodigy 帽
-  description: 一顶灰色帽子，正面有Prodigy CORP标志。还有一些通风孔。
+  name: "prodigy cap"
+  description: "A grey cap with Prodigy CORP logo on its front. Has some ventilation holes as well."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Clothing/Prodigy/greycap.rsi
@@ -47,8 +47,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyBeanieBlack
-  name: Prodigy black beanie
-  description: A warm black knit beanie issued to Prodigy Corporation personnel.
+  name: Prodigy 黑色毛线帽
+  description: 一顶发给 Prodigy 公司人员的保暖黑色针织毛线帽。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/hats/blackbeanie.rsi
@@ -58,8 +58,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyBeanieGreen
-  name: Prodigy green beanie
-  description: A warm olive-green knit beanie issued to Prodigy Corporation personnel.
+  name: Prodigy 绿色毛线帽
+  description: 一顶发给 Prodigy 公司人员的保暖橄榄绿色针织毛线帽。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/hats/greenbeanie.rsi
@@ -69,8 +69,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyCapBlack
-  name: Prodigy black patrol cap
-  description: A black patrol cap with Prodigy Corporation insignia.
+  name: Prodigy 黑色巡逻帽
+  description: 一顶带有 Prodigy 公司徽章的黑色巡逻帽。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/hats/blackcap.rsi
@@ -80,8 +80,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyCapGreen
-  name: Prodigy green patrol cap
-  description: An olive-green patrol cap with Prodigy Corporation insignia.
+  name: Prodigy 绿色巡逻帽
+  description: 一顶带有 Prodigy 公司徽章的橄榄绿色巡逻帽。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/hats/greencap.rsi
@@ -91,8 +91,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyBeretMP
-  name: Prodigy military police beret
-  description: A beret worn by Prodigy Corporation Military Police personnel.
+  name: Prodigy 宪兵贝雷帽
+  description: 一顶由 Prodigy 公司宪兵人员佩戴的贝雷帽。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/MPs/MPberet.rsi
@@ -102,8 +102,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyBeretOfficer
-  name: Prodigy officer beret
-  description: A beret worn by Prodigy Corporation commissioned officers.
+  name: Prodigy 军官贝雷帽
+  description: 由 Prodigy 公司委任军官佩戴的贝雷帽。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/officers/officerberet.rsi
@@ -113,8 +113,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyCapEngineer
-  name: Prodigy engineering cap
-  description: A cap issued to Prodigy Corporation engineering and technical staff.
+  name: Prodigy 工程帽
+  description: 配发给 Prodigy 公司工程和技术人员的帽子。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/hats/engineercap.rsi
@@ -124,8 +124,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyHardhat
-  name: Prodigy hardhat
-  description: A protective hardhat issued to Prodigy Corporation engineering and construction personnel.
+  name: Prodigy 安全帽
+  description: 配发给 Prodigy 公司工程和施工人员的防护安全帽。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/hats/hardhat.rsi
@@ -135,8 +135,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUProdigyCapMedic
-  name: Prodigy medical cap
-  description: A cap issued to Prodigy Corporation medical staff.
+  name: Prodigy 医疗帽
+  description: 配发给 Prodigy 公司医务人员的帽子。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/support personal/hats/mediccap.rsi

@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RMCFuelCan
-  name: 燃料罐
-  description: 一个燃料罐。在太空中！又或者在一个殖民地。
+  name: "fuel can"
+  description: "A jerry can. In space! Or maybe a colony."
   components:
     - type: Sprite
       sprite: _RMC14/Objects/Misc/fuel_can.rsi

@@ -4,7 +4,7 @@
   abstract: true
   parent: [SolutionVeryTiny, FoodInjectableBase]
   id: FoodDonutBase
-  description: 与浓郁的咖啡搭配极佳。 | Goes great with robust coffee.
+  description: "Goes great with robust coffee."
   components:
   - type: Tag
     tags:
@@ -54,7 +54,7 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutPlain
-  name: 原味甜甜圈 | plain donut
+  name: "plain donut"
   components:
   - type: FlavorProfile
     flavors:
@@ -65,7 +65,7 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyPlain
-  name: 普通果冻甜甜圈 | plain jelly-donut
+  name: "plain jelly-donut"
   components:
   - type: FlavorProfile
     flavors:
@@ -78,7 +78,7 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutHomer
-  name: 甜甜圈 | donut
+  name: "donut"
   components:
   - type: FlavorProfile
     flavors:
@@ -91,8 +91,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutChaos
-  name: 混沌甜甜圈 | chaos donut
-  description: 就像生活，它的味道从不完全相同。 | Like life, it never quite tastes the same.
+  name: "chaos donut"
+  description: "Like life, it never quite tastes the same."
   components:
   - type: FlavorProfile
     flavors:
@@ -107,8 +107,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutMeat
-  name: 肉甜甜圈 | meat donut
-  description: 尝起来和看起来一样恶心。 | Tastes as gross as it looks.
+  name: "meat donut"
+  description: "Tastes as gross as it looks."
   components:
   - type: FlavorProfile
     flavors:
@@ -124,8 +124,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutPink
-  name: 粉色甜甜圈 | pink donut
-  description: 与豆奶拿铁搭配极佳。 | Goes great with a soy latte.
+  name: "pink donut"
+  description: "Goes great with a soy latte."
   components:
   - type: FlavorProfile
     flavors:
@@ -138,8 +138,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutSpaceman
-  name: 太空人的甜甜圈 | spaceman's donut
-  description: 搭配一杯冰凉的马克杯牛奶，味道绝佳。 | Goes great with a cold beaker of malk.
+  name: "spaceman's donut"
+  description: "Goes great with a cold beaker of malk."
   components:
   - type: Sprite
     state: purple
@@ -148,8 +148,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutApple
-  name: 苹果甜甜圈 | apple donut
-  description: 搭配一小杯肉桂利口酒再合适不过了。 | Goes great with a shot of cinnamon schnapps.
+  name: "apple donut"
+  description: "Goes great with a shot of cinnamon schnapps."
   components:
   - type: FlavorProfile
     flavors:
@@ -162,8 +162,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutCaramel
-  name: 焦糖甜甜圈 | caramel donut
-  description: 搭配一杯热可可再合适不过了。 | Goes great with a mug of hot coco.
+  name: "caramel donut"
+  description: "Goes great with a mug of hot coco."
   components:
   - type: Sprite
     state: beige
@@ -172,8 +172,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutChocolate
-  name: 巧克力甜甜圈 | chocolate donut
-  description: 搭配一杯温牛奶再合适不过了。 | Goes great with a glass of warm milk.
+  name: "chocolate donut"
+  description: "Goes great with a glass of warm milk."
   components:
   - type: FlavorProfile
     flavors:
@@ -194,8 +194,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutBluePumpkin
-  name: 蓝色南瓜甜甜圈 | blue pumpkin donut
-  description: 搭配一杯舒缓的醉蓝南瓜饮品再合适不过了。 | Goes great with a mug of soothing drunken blue pumpkin.
+  name: "blue pumpkin donut"
+  description: "Goes great with a mug of soothing drunken blue pumpkin."
   components:
   - type: FlavorProfile
     flavors:
@@ -208,8 +208,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutBungo
-  name: 邦戈甜甜圈 | bungo donut
-  description: 和一大罐嬉皮士的快乐搭配起来棒极了。 | Goes great with a mason jar of hippie's delight.
+  name: "bungo donut"
+  description: "Goes great with a mason jar of hippie's delight."
   components:
   - type: FlavorProfile
     flavors:
@@ -222,8 +222,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonut
-  name: 抹茶甜甜圈 | matcha donut
-  description: 这款甜甜圈中的L-茶氨酸令人放松，但不会让人过度兴奋。配上一杯茶再合适不过了。 | The L-theanine in this donut is relaxing, yet not euphoric. Goes great with a cup of tea.
+  name: "matcha donut"
+  description: "The L-theanine in this donut is relaxing, yet not euphoric. Goes great with a cup of tea."
   components:
   - type: FlavorProfile
     flavors:
@@ -235,8 +235,8 @@
 - type: entity
   parent: FoodDonutBase
   id: FoodDonutSweetpea
-  name: 甜豌豆甜甜圈 | sweet pea donut
-  description: 搭配一瓶堡垒波本威士忌，绝佳！ | Goes great with a bottle of Bastion Burbon!
+  name: "sweet pea donut"
+  description: "Goes great with a bottle of Bastion Burbon!"
   components:
   - type: Sprite
     state: laugh
@@ -247,8 +247,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyHomer
-  name: 果冻甜甜圈 | jelly-donut
-  description: 你果冻吗？ | You jelly?
+  name: "jelly-donut"
+  description: "You jelly?"
   components:
   - type: Sprite
     state: jelly-homer
@@ -258,8 +258,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyPink
-  name: 粉色果冻甜甜圈 | pink jelly-donut
-  description: 搭配豆奶拿铁再合适不过了。 | Goes great with a soy latte.
+  name: "pink jelly-donut"
+  description: "Goes great with a soy latte."
   components:
   - type: Sprite
     state: jelly-pink
@@ -269,8 +269,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellySpaceman
-  name: 太空人的果冻甜甜圈 | spaceman's jelly-donut
-  description: 配上一烧杯冰镇马尔克，味道好极了。 | Goes great with a cold beaker of malk.
+  name: "spaceman's jelly-donut"
+  description: "Goes great with a cold beaker of malk."
   components:
   - type: Sprite
     state: jelly-purple
@@ -279,8 +279,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyApple
-  name: 苹果果冻甜甜圈 | apple jelly-donut
-  description: 搭配一小杯肉桂烈酒再合适不过了。 | Goes great with a shot of cinnamon schnapps.
+  name: "apple jelly-donut"
+  description: "Goes great with a shot of cinnamon schnapps."
   components:
   - type: Sprite
     state: jelly-green
@@ -290,8 +290,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyCaramel
-  name: 焦糖果冻甜甜圈 | caramel jelly-donut
-  description: 搭配一杯热可可再合适不过了。 | Goes great with a mug of hot coco.
+  name: "caramel jelly-donut"
+  description: "Goes great with a mug of hot coco."
   components:
   - type: Sprite
     state: jelly-beige
@@ -300,8 +300,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyChocolate
-  name: 巧克力果冻甜甜圈 | chocolate jelly-donut
-  description: 搭配一杯温牛奶再合适不过了。 | Goes great with a glass of warm milk.
+  name: "chocolate jelly-donut"
+  description: "Goes great with a glass of warm milk."
   components:
   - type: Sprite
     state: jelly-choc
@@ -321,8 +321,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyBluePumpkin
-  name: 蓝色南瓜果冻甜甜圈 | blue pumpkin jelly-donut
-  description: 搭配一杯舒缓的醉人蓝色南瓜饮品再合适不过了。 | Goes great with a mug of soothing drunken blue pumpkin.
+  name: "blue pumpkin jelly-donut"
+  description: "Goes great with a mug of soothing drunken blue pumpkin."
   components:
   - type: FlavorProfile
     flavors:
@@ -335,8 +335,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyBungo
-  name: 邦戈果冻甜甜圈 | bungo jelly-donut
-  description: 配上一梅森罐嬉皮士之乐，绝妙无比。 | Goes great with a mason jar of hippie's delight.
+  name: "bungo jelly-donut"
+  description: "Goes great with a mason jar of hippie's delight."
   components:
   - type: Sprite
     state: jelly-yellow
@@ -345,8 +345,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJelly
-  name: 抹茶果冻甜甜圈 | matcha jelly-donut
-  description: 这款果冻甜甜圈中的L-茶氨酸令人放松，但不会让人兴奋。搭配一杯茶再合适不过了。 | The L-theanine in this jelly-donut is relaxing, yet not euphoric. Goes great with a cup of tea.
+  name: "matcha jelly-donut"
+  description: "The L-theanine in this jelly-donut is relaxing, yet not euphoric. Goes great with a cup of tea."
   components:
   - type: Sprite
     state: jelly-olive
@@ -355,8 +355,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellySweetpea
-  name: 甜豌豆果冻甜甜圈 | sweet pea jelly-donut
-  description: 搭配一瓶堡垒波本威士忌简直绝配！ | Goes great with a bottle of Bastion Burbon!
+  name: "sweet pea jelly-donut"
+  description: "Goes great with a bottle of Bastion Burbon!"
   components:
   - type: Sprite
     state: jelly-laugh
@@ -365,8 +365,8 @@
 - type: entity
   parent: FoodDonutFruitBase
   id: FoodDonutJellyScurret
-  name: scurret果冻甜甜圈 | scurret jelly-donut
-  description: 这个甜甜圈没有洞，以防出现一根可疑的杆子。 | No holes in this donut in case a suspicious looking pole shows up.
+  name: "scurret jelly-donut"
+  description: "No holes in this donut in case a suspicious looking pole shows up."
   components:
   - type: Sprite
     state: jelly-slug

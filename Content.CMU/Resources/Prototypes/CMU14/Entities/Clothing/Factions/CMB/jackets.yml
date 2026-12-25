@@ -2,8 +2,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CMBDeputyWindbreaker
-  name: CMB Deputy Windbreaker
-  description: A windbreaker made for CMB deputies. Kevlar padding sewn into the lining helps turn aside knife attacks.
+  name: "CMB Deputy Windbreaker"
+  description: "A windbreaker made for CMB deputies."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -49,8 +49,8 @@
 - type: entity
   parent: [RMCAllowSuitStorageClothingHazardVest, RMCBaseJacket]
   id: AU14CMBMarshalWindbreaker
-  name: CMB Marshal Windbreaker
-  description: A windbreaker made for CMB marshals.
+  name: "CMB Marshal Windbreaker"
+  description: "A windbreaker made for CMB marshals."
   components:
   - type: CMUConcealsHolsters
   - type: Sprite
@@ -88,8 +88,8 @@
 - type: entity
   parent: RMCCoatSnowSurvivorCMBDeputy
   id: CMUCoatCMBDeputyParka
-  name: CMB deputy parka
-  description: A snow suit tailored to the CMB's needs. It can protect the wearer from extreme cold. The back is enscribed with the powerful letters of 'DEPUTY' representing justice, authority, and protection in the outer rim. Its lining hides kevlar padding to turn aside knife attacks.
+  name: CMB副警长派克大衣
+  description: 为CMB需求定制的防寒服。它能保护穿着者抵御极度严寒。背部印有醒目的“DEPUTY”字样，在外环代表着正义、权威与保护。其内衬藏有凯夫拉衬垫，可挡开刀具攻击。
   components:
   - type: CMArmor # same protection as the CMB deputy windbreaker
     melee: 30

@@ -95,16 +95,16 @@
 - type: entity
   parent: [ReagentPacket, ItemHeftyBase]
   id: ReagentContainerFlour
-  name: 面粉袋 | flour bag
-  description: 一大袋面粉。很适合烘焙！ | A big bag of flour. Good for baking!
+  name: "flour bag"
+  description: "A big bag of flour. Good for baking!"
   components:
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "flour-big_open"} # open
-          false: {state: "flour-big"} # closed
+          True: {state: "flour-big_open"} # open
+          False: {state: "flour-big"} # closed
   - type: Sprite
     layers:
     - state: flour-big
@@ -118,8 +118,8 @@
 - type: entity
   parent: [ReagentPacketSmall, ItemHeftyBase]
   id: ReagentContainerFlourSmall
-  name: 面粉包 | flour pack
-  description: 一包面粉。适合烘焙！ | A pack of flour. Good for baking!
+  name: "flour pack"
+  description: "A pack of flour. Good for baking!"
   components:
   - type: Sprite
     state: flour-small
@@ -132,16 +132,16 @@
 - type: entity
   parent: [ReagentPacket, ItemHeftyBase]
   id: ReagentContainerCornmeal
-  name: 玉米粉袋 | cornmeal bag
-  description: 一大袋玉米粉。适合烹饪！ | A big bag of cornmeal. Good for cooking!
+  name: "cornmeal bag"
+  description: "A big bag of cornmeal. Good for cooking!"
   components:
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "cornmeal-big_open"} # open
-          false: {state: "cornmeal-big"} # closed
+          True: {state: "cornmeal-big_open"} # open
+          False: {state: "cornmeal-big"} # closed
   - type: Sprite
     layers:
     - state: cornmeal-big
@@ -155,8 +155,8 @@
 - type: entity
   parent: [ReagentPacketSmall, ItemHeftyBase]
   id: ReagentContainerCornmealSmall
-  name: 玉米粉包 | cornmeal pack
-  description: 一包玉米粉。适合烹饪！ | A pack of cornmeal. Good for cooking!
+  name: "cornmeal pack"
+  description: "A pack of cornmeal. Good for cooking!"
   components:
   - type: Sprite
     state: cornmeal
@@ -169,16 +169,16 @@
 - type: entity
   parent: [ReagentPacket, ItemHeftyBase]
   id: ReagentContainerRice
-  name: 米袋 | rice bag
-  description: 一大袋米。很适合做饭！ | A big bag of rice. Good for cooking!
+  name: "rice bag"
+  description: "A big bag of rice. Good for cooking!"
   components:
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "rice-big_open"} # open
-          false: {state: "rice-big"} # closed
+          True: {state: "rice-big_open"} # open
+          False: {state: "rice-big"} # closed
   - type: Sprite
     layers:
     - state: rice-big
@@ -192,8 +192,8 @@
 - type: entity
   parent: [ReagentPacketSmall, ItemHeftyBase]
   id: ReagentContainerRiceSmall
-  name: 大米包 | rice pack
-  description: 一包大米。适合烹饪！ | A pack of rice. Good for cooking!
+  name: "rice pack"
+  description: "A pack of rice. Good for cooking!"
   components:
   - type: Sprite
     state: rice-small
@@ -206,16 +206,16 @@
 - type: entity
   parent: [ReagentPacket, ItemHeftyBase]
   id: ReagentContainerSugar
-  name: 糖袋 | sugar bag
-  description: 一大袋美味又迷幻的糖。 | A big bag of tasty spacey sugar.
+  name: "sugar bag"
+  description: "A big bag of tasty spacey sugar."
   components:
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "sugar-big_open"} # open
-          false: {state: "sugar-big"} # closed
+          True: {state: "sugar-big_open"} # open
+          False: {state: "sugar-big"} # closed
   - type: Sprite
     layers:
     - state: sugar-big
@@ -229,8 +229,8 @@
 - type: entity
   parent: [ReagentPacketSmall, ItemHeftyBase]
   id: ReagentContainerSugarSmall
-  name: 糖包 | sugar pack
-  description: 一包美味的太空糖。 | A pack of tasty spacey sugar.
+  name: "sugar pack"
+  description: "A pack of tasty spacey sugar."
   components:
   - type: Sprite
     state: sugar-small
@@ -245,16 +245,16 @@
 - type: entity
   parent: ReagentPacketBase # TODO Move to condiments.yml and parent off of BaseFoodCondimentBottle
   id: ReagentContainerOliveoil
-  name: 橄榄油 | olive oil
-  description: 橄榄油。大概来自太空橄榄。 | Olive oil. From space olives presumably.
+  name: "olive oil"
+  description: "Olive oil. From space olives presumably."
   components:
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "oliveoil_open"} # open
-          false: {state: "oliveoil"} # closed
+          True: {state: "oliveoil_open"} # open
+          False: {state: "oliveoil"} # closed
   - type: Sprite
     layers:
     - state: oliveoil
@@ -271,16 +271,16 @@
 - type: entity
   parent: ReagentPacketBase # TODO Move to condiments.yml and parent off of BaseFoodCondimentBottle
   id: ReagentContainerMayo
-  name: 蛋黄酱 | mayonnaise
-  description: 一瓶蛋黄酱。 | Bottle of mayonnaise.
+  name: "mayonnaise"
+  description: "Bottle of mayonnaise."
   components:
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: "mayo_open"} # open
-          false: {state: "mayo"} # closed
+          True: {state: "mayo_open"} # open
+          False: {state: "mayo"} # closed
   - type: Sprite
     layers:
     - state: mayo
@@ -301,7 +301,7 @@
   abstract: true
   parent: FoodBaseTrash
   id: FoodBakingBase
-  description: 用于各种食谱。 | Used in various recipes.
+  description: "Used in various recipes."
   components:
   - type: Sprite
     sprite: Objects/Consumable/Food/ingredients.rsi
@@ -312,7 +312,7 @@
   abstract: true
   parent: FoodBakingBase
   id: FoodBakingMixableBase
-  description: 混入各种食谱中。 | Mixed into various recipes.
+  description: "Mixed into various recipes."
   components:
   - type: SolutionSpiker
     sourceSolution: food
@@ -372,8 +372,8 @@
 - type: entity
   parent: [FoodDoughBase, BaseSlicingRefinableFood]
   id: FoodDough
-  name: 面团 | dough
-  description: 一块面团。 | A piece of dough.
+  name: "dough"
+  description: "A piece of dough."
   components:
   - type: Sprite
     state: dough
@@ -388,8 +388,8 @@
 - type: entity
   parent: FoodDoughSliceBase
   id: FoodDoughSlice
-  name: 面团片 | dough slice
-  description: 一片面团。可以烹饪成包子。 | A slice of dough. Can be cooked into a bun.
+  name: "dough slice"
+  description: "A slice of dough. Can be cooked into a bun."
   components:
   - type: Sprite
     state: dough-slice
@@ -400,8 +400,8 @@
 - type: entity
   parent: FoodDoughRopeBase
   id: FoodDoughRope
-  name: 面团条 | dough rope
-  description: 一条细长的面团。可以煮成百吉饼。 | A thin noodle of dough. Can be cooked into a bagel.
+  name: "dough rope"
+  description: "A thin noodle of dough. Can be cooked into a bagel."
   components:
   - type: Sprite
     state: dough-rope
@@ -412,8 +412,8 @@
 - type: entity
   parent: [FoodDoughBase, BaseSlicingRefinableFood]
   id: FoodDoughCornmeal
-  name: 玉米面团 | cornmeal dough
-  description: 一块玉米面团。 | A piece of cornmeal dough.
+  name: "cornmeal dough"
+  description: "A piece of cornmeal dough."
   components:
   - type: Sprite
     state: cornmealdough
@@ -425,8 +425,8 @@
 - type: entity
   parent: FoodDoughSliceBase
   id: FoodDoughCornmealSlice
-  name: 玉米面团片 | cornmeal dough slice
-  description: 一片玉米面团。 | A slice of cornmeal dough.
+  name: "cornmeal dough slice"
+  description: "A slice of cornmeal dough."
   components:
   - type: Sprite
     state: cornmealdough-slice
@@ -434,8 +434,8 @@
 - type: entity
   parent: [FoodDoughBase, BaseSlicingRefinableFood]
   id: FoodDoughTortilla
-  name: 玉米饼面团 | tortilla dough
-  description: 一块玉米饼面团。 | A piece of tortilla dough.
+  name: "tortilla dough"
+  description: "A piece of tortilla dough."
   components:
   - type: Sprite
     state: tortilladough
@@ -447,8 +447,8 @@
 - type: entity
   parent: FoodDoughSliceBase
   id: FoodDoughTortillaSlice
-  name: 玉米饼面团片 | tortilla dough slice
-  description: 一片玉米饼面团。 | A slice of tortilla dough.
+  name: "tortilla dough slice"
+  description: "A slice of tortilla dough."
   components:
   - type: Sprite
     state: tortilladough-slice
@@ -459,8 +459,8 @@
 - type: entity
   parent: [SolutionVeryTiny, FoodDoughBase]
   id: FoodDoughTortillaFlat
-  name: 压平的玉米饼面团 | flattened tortilla dough
-  description: 一片压平的玉米饼面团，烹饪后可得到墨西哥卷饼壳。 | A flattened slice of tortilla dough, cook this to get a taco shell.
+  name: "flattened tortilla dough"
+  description: "A flattened slice of tortilla dough, cook this to get a taco shell."
   components:
   - type: Sprite
     state: tortilladough-flat
@@ -476,8 +476,8 @@
 - type: entity
   parent: [FoodDoughBase, BaseSlicingRefinableFood]
   id: FoodDoughCotton
-  name: 棉面团 | cotton dough
-  description: 一块棉面团。 | A piece of fabric dough.
+  name: "cotton dough"
+  description: "A piece of fabric dough."
   components:
   - type: FlavorProfile
     flavors:
@@ -506,8 +506,8 @@
 - type: entity
   parent: FoodDoughSliceBase
   id: FoodDoughCottonSlice
-  name: 棉团片 | cotton dough slice
-  description: 一片棉团。 | A slice of cotton dough.
+  name: "cotton dough slice"
+  description: "A slice of cotton dough."
   components:
   - type: FlavorProfile
     flavors:
@@ -533,8 +533,8 @@
 - type: entity
   parent: FoodDoughRopeBase
   id: FoodDoughCottonRope
-  name: 棉面团绳 | cotton dough rope
-  description: 一根细长的棉面团条。可以煮成棉贝果。 | A thin noodle of cotton dough. Can be cooked into a cotton bagel.
+  name: "cotton dough rope"
+  description: "A thin noodle of cotton dough. Can be cooked into a cotton bagel."
   components:
   - type: FlavorProfile
     flavors:
@@ -557,19 +557,19 @@
     - ClothMade
 
 - type: entity
-  name: 生糕点底 | raw pastry base
+  name: "raw pastry base"
   parent: FoodBakingBase
   id: FoodDoughPastryBaseRaw # Unused
-  description: 使用前必须煮熟。 | Must be cooked before use.
+  description: "Must be cooked before use."
   components:
   - type: Sprite
     state: dough-pastry
 
 - type: entity
-  name: 糕点底 | pastry base
+  name: "pastry base"
   parent: FoodBakingBase
   id: FoodDoughPastryBase # Unused
-  description: 任何有尊严的糕点的基础。 | A base for any self-respecting pastry.
+  description: "A base for any self-respecting pastry."
   components:
   - type: Sprite
     state: dough-pastry-baked
@@ -577,8 +577,8 @@
 - type: entity
   parent: FoodDoughBase
   id: FoodDoughPie
-  name: 派皮 | pie dough
-  description: 把它烹饪成派。 | Cook it to get a pie.
+  name: "pie dough"
+  description: "Cook it to get a pie."
   components:
   - type: Sprite
     state: dough-pie
@@ -586,8 +586,8 @@
 - type: entity
   parent: [FoodDough, BaseSlicingRefinableFood]
   id: FoodDoughFlat
-  name: 扁平面团 | flat dough
-  description: 一块扁平面团。 | A flattened dough.
+  name: "flat dough"
+  description: "A flattened dough."
   components:
   - type: Item
     shape:
@@ -605,8 +605,8 @@
 - type: entity
   parent: [FoodDoughCotton, BaseSlicingRefinableFood]
   id: FoodDoughCottonFlat
-  name: 扁平面团 | flat cotton dough
-  description: 一块压扁的棉絮面团。 | A flattened cotton dough.
+  name: "flat cotton dough"
+  description: "A flattened cotton dough."
   components:
   - type: Item
     shape:
@@ -624,8 +624,8 @@
 - type: entity
   parent: FoodDough
   id: FoodDoughPizzaBaked
-  name: 披萨面包 | pizza bread
-  description: 加入食材制作披萨。 | Add ingredients to make a pizza.
+  name: "pizza bread"
+  description: "Add ingredients to make a pizza."
   components:
   - type: FlavorProfile
     flavors:
@@ -640,8 +640,8 @@
 - type: entity
   parent: FoodDoughBase
   id: FoodCakeBatter
-  name: 蛋糕面糊 | cake batter
-  description: 把它烹饪一下就能得到蛋糕。 | Cook it to get a cake.
+  name: "cake batter"
+  description: "Cook it to get a cake."
   components:
   - type: FlavorProfile
     flavors:
@@ -652,8 +652,8 @@
 - type: entity
   parent: [SolutionSmall, FoodBakingMixableBase, BaseSlicingRefinableFood]
   id: FoodButter
-  name: 一块黄油 | stick of butter
-  description: 一块美味、金黄、油脂丰富的好东西。 | A stick of delicious, golden, fatty goodness.
+  name: "stick of butter"
+  description: "A stick of delicious, golden, fatty goodness."
   components:
   - type: Item
     shape:
@@ -694,8 +694,8 @@
 - type: entity
   parent: [SolutionVeryTiny, FoodBakingMixableBase]
   id: FoodButterSlice
-  name: 黄油片 | butter slice
-  description: 一片美味、金黄、富含脂肪的黄油。 | A pat of delicious, golden, fatty goodness.
+  name: "butter slice"
+  description: "A pat of delicious, golden, fatty goodness."
   components:
   - type: Item
     size: Tiny
@@ -712,10 +712,10 @@
     - Slice
 
 - type: entity
-  name: 大麻黄油棒 | stick of cannabis butter
+  name: "stick of cannabis butter"
   parent: FoodButter
   id: FoodCannabisButter
-  description: 把它加到你最喜欢的烘焙食品中，享受一段惬意的时光。 | Add this to your favorite baked goods for an irie time.
+  description: "Add this to your favorite baked goods for an irie time."
   components:
   - type: Sprite
     state: butter
@@ -731,10 +731,10 @@
     grindableSolutionName: food
 
 - type: entity
-  name: 奶酪轮 | cheese wheel
+  name: "cheese wheel"
   parent: [SolutionNormal, FoodBakingBase, BaseSlicingRefinableFood]
   id: FoodCheese
-  description: 一大轮美味的切达奶酪。 | A big wheel of delicious Cheddar.
+  description: "A big wheel of delicious Cheddar."
   components:
   - type: Item
     size: Normal
@@ -756,8 +756,8 @@
 - type: entity
   parent: [SolutionTiny, FoodBakingBase]
   id: FoodCheeseSlice
-  name: 奶酪楔 | cheese wedge
-  description: 一块美味的切达奶酪楔。它被切下来的那个奶酪轮肯定就在附近。 | A wedge of delicious Cheddar. The cheese wheel it was cut from can't have gone far.
+  name: "cheese wedge"
+  description: "A wedge of delicious Cheddar. The cheese wheel it was cut from can't have gone far."
   components:
   - type: FlavorProfile
     flavors:
@@ -788,8 +788,8 @@
 - type: entity
   parent: [SolutionSmall, FoodBakingBase, BaseSlicingRefinableFood]
   id: FoodChevre
-  name: 羊奶酪卷 | chèvre log
-  description: 一款柔软的奶油羊奶酪卷。 | A soft log of creamy Chèvre.
+  name: "chèvre log"
+  description: "A soft log of creamy Chèvre."
   components:
   - type: Item
     shape:
@@ -816,8 +816,8 @@
 - type: entity
   parent: [SolutionTiny, FoodBakingBase]
   id: FoodChevreSlice
-  name: 山羊奶酪圆盘 | chèvre disk
-  description: 一小盘奶油山羊奶酪。法式配菜的理想点缀。 | A small disk of creamy Chèvre. An ideal adornment for French side dishes.
+  name: "chèvre disk"
+  description: "A small disk of creamy Chèvre. An ideal adornment for French side dishes."
   components:
   - type: Item
     size: Tiny
@@ -842,8 +842,8 @@
 - type: entity
   parent: [SolutionNormal, FoodBakingBase, BaseSlicingRefinableFood]
   id: FoodTofu
-  name: 豆腐 | tofu
-  description: 结实的白色块状物，味道清淡。 | Solid white block with a subtle flavor.
+  name: "tofu"
+  description: "Solid white block with a subtle flavor."
   components:
   - type: Item
     size: Normal
@@ -867,8 +867,8 @@
 - type: entity
   parent: [SolutionTiny, FoodBakingBase]
   id: FoodTofuSlice
-  name: 豆腐片 | tofu slice
-  description: 一片豆腐。各种素食菜肴的配料。 | A slice of tofu. Ingredient of various vegetarian dishes.
+  name: "tofu slice"
+  description: "A slice of tofu. Ingredient of various vegetarian dishes."
   components:
   - type: Item
     size: Tiny
@@ -889,10 +889,10 @@
     - Slice
 
 - type: entity
-  name: 烧焦的一团 | burned mess
+  name: "burned mess"
   parent: [SolutionSmall, FoodBakingBase]
   id: FoodBadRecipe
-  description: 应该有人因为这个被从厨师降职。 | Someone should be demoted from cook for this.
+  description: "Someone should be demoted from cook for this."
   components:
   - type: FlavorProfile
     flavors:
@@ -913,10 +913,10 @@
     - Trash
 
 - type: entity
-  name: 可可豆 | cocoa beans
+  name: "cocoa beans"
   parent: FoodProduceBase
   id: FoodCocoaBeans
-  description: 巧克力永远不嫌多！ | You can never have too much chocolate!
+  description: "You can never have too much chocolate!"
   components:
   - type: Item
     size: Tiny
@@ -948,8 +948,8 @@
 - type: entity
   parent: [SolutionSmall, FoodBakingBase]
   id: FoodCroissantRaw
-  name: 生牛角包 | raw croissant
-  description: 黄油香浓、酥脆可口的幸福即将呈现。 | Buttery, flaky goodness waiting to happen.
+  name: "raw croissant"
+  description: "Buttery, flaky goodness waiting to happen."
   components:
   - type: Item
     shape:
@@ -970,8 +970,8 @@
 - type: entity
   parent: FoodCroissantRaw
   id: FoodCroissantRawCotton
-  name: 生棉羊角包 | raw cotton croissant
-  description: 黄油香浓、酥脆掉渣、纤维感十足的美味即将呈现。 | Buttery, flaky, fibery goodness waiting to happen.
+  name: "raw cotton croissant"
+  description: "Buttery, flaky, fibery goodness waiting to happen."
   components:
   - type: Item
     shape:

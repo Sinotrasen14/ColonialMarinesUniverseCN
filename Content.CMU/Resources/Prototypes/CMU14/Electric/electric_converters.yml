@@ -36,8 +36,8 @@
 - type: entity
   parent: RUMCTransformerBase
   id: RUMCMachineTransformerDown
-  name: step-down transformer
-  description: Takes the high voltage line and gives the medium voltage one, and after it come the panels and the APCs. Join the high voltage cable to one side and the medium to the other (under it or run by hand).
+  name: 降压变压器
+  description: 接入高压线路并输出中压线路，其后连接配电盘和APC。将高压电缆接到一侧，中压电缆接到另一侧（下方或手动布线）。
   components:
   - type: NodeContainer
     examinable: true
@@ -59,8 +59,8 @@
 - type: entity
   parent: RUMCTransformerBase
   id: RUMCMachineTransformerUp
-  name: step-up transformer
-  description: Takes the medium voltage line and gives the high voltage one, to carry the power far, or from a generator of the medium voltage to the grid. Join the medium voltage cable to one side and the high to the other (under it or run by hand).
+  name: 升压变压器
+  description: 接入中压线路并输出高压线路，用于远距离输电，或从中压发电机向电网送电。将中压电缆接到一侧，高压电缆接到另一侧（下方或手动布线）。
   components:
   - type: Sprite
     color: "#ffe9a8"
@@ -138,8 +138,8 @@
 - type: entity
   parent: BaseAPC
   id: RUMCMachineColonyApc
-  name: colony APC
-  description: A steel power cabinet with a door. Shut, it shows its screen; open, it shows the wiring. Feed it the medium voltage and it gives the low one to a cable run by hand and to every device in its reach.
+  name: 殖民地APC
+  description: 一个带门的钢制配电柜。关闭时显示屏幕；打开时显示接线。接入中压后，向手动布线的电缆及其覆盖范围内的每个设备提供低压。
   components:
   - type: GuideHelp
     guides:

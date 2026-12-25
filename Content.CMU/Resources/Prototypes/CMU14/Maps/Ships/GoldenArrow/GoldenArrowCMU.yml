@@ -1,0 +1,16 @@
+# A CMU copy of RMC's UNS Golden Arrow (PVE), being fitted out as a smaller govfor ship.
+- type: gameMap
+  id: CMUGoldenArrow
+  mapName: UNS Golden Arrow
+  allegiance: Neutral
+  mapPath: /Maps/CMU14/Ships/GoldenArrow/GoldenArrowCMU.yml
+  minPlayers: 0
+  maxPlayers: 75
+  maxRandomOffset: 0
+  randomRotation: false
+  stations:
+    CMUGoldenArrow:
+      stationProto: StandardUNMCWarship
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'UNS Golden Arrow'

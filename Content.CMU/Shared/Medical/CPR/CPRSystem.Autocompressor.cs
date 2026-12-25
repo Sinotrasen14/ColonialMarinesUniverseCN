@@ -4,6 +4,7 @@ using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Medical.Unrevivable;
 using Content.Shared._RMC14.Synth;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared.CMU14.Medical.Core;
 using Content.Shared.CMU14.Yautja;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -21,7 +22,9 @@ public sealed partial class CPRSystem
     {
         if (HasComp<CPRDummyComponent>(patient))
             return Transform(patient).Anchored;
-        if (!TryComp<HumanoidProfileComponent>(patient, out var profile) || profile.Species != "Human"
+        // The grace marker is on every playable species, which share the human organs.
+        if (!TryComp<HumanoidProfileComponent>(patient, out var profile)
+            || profile.Species != "Human" && !HasComp<CMUHumanGraceComponent>(patient)
             || !HasComp<MarineComponent>(patient) || !HasComp<RMCRevivableComponent>(patient)
             || HasComp<SynthComponent>(patient) || HasComp<XenoComponent>(patient) || HasComp<YautjaComponent>(patient)
             || _unrevivable.IsUnrevivable(patient))

@@ -1,4 +1,4 @@
 command-description-mind-get =
-    获取实体的意识（若有）。
+    Grabs the mind from the entity, if any.
 command-description-mind-control =
-    以指定玩家控制某个实体。
+    Assumes control of an entity with the given player.

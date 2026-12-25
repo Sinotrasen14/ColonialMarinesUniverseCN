@@ -1,8 +1,8 @@
 - type: entity
   parent: MarkerBase
   id: RMCDropshipDoorBlocker
-  name: 运输船舱门阻挡器
-  description: 阻止路障被拉入运输船。
+  name: "dropship door blocker"
+  description: "Blocks barricades from being pulled into the dropship."
   components:
   - type: Transform
     anchored: true
@@ -20,8 +20,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: RMCUtilityAttachmentPoint
-  name: 公用设施连接点
-  description: 公用设施系统的连接点
+  name: "utility attach point"
+  description: "An attachment point for utility systems"
   components:
   - type: GuideHelp
     guides:
@@ -52,8 +52,8 @@
 - type: entity
   parent: RMCUtilityAttachmentPoint
   id: CMUGunshipHardpointAttachmentPoint
-  name: 挂点连接点
-  description: 一种用于需多人操作的炮艇挂载点系统的受限连接点。
+  name: "hardpoint attachment point"
+  description: "A restricted attachment point for crew-served gunship hardpoint systems."
   components:
   - type: GunshipHardpointAttachmentPoint
   - type: Tag
@@ -79,8 +79,8 @@
 - type: entity
   parent: RMCUtilityAttachmentPoint
   id: CMUGunshipUtilityAttachmentPoint
-  name: 炮艇通用系统挂载点
-  description: 用于炮艇通用系统的受限挂载点。
+  name: "gunship utility attachment point"
+  description: "A restricted attachment point for gunship utility systems."
   components:
   - type: GunshipUtilityAttachmentPoint
   - type: Tag
@@ -90,8 +90,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: RMCEngineAttachmentPoint
-  name: 引擎系统安装点
-  description: 一个可以使用动力装载机安装重型设备的地方。
+  name: "engine system attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   components:
   - type: GuideHelp
     guides:
@@ -131,8 +131,8 @@
   parent: CMBaseStructureCorrodible
   id: RMCElectronicSystemAttachPoint
   categories: [HideSpawnMenu]
-  name: 电子系统挂载点
-  description: 可使用动力装载机安装重型设备的地点。
+  name: "electronic system attach point"
+  description: "A place where heavy equipment can be installed with a powerloader."
   components:
   - type: InteractionOutline
   - type: Clickable

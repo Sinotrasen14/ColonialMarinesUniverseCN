@@ -1,0 +1,151 @@
+anprc-window-title = AN/PRC-117G战术电台
+anprc-radio-off = 电台一片寂静。它没有开机。
+anprc-not-authorized = 电台咔嗒一声。你没有受过操作它的训练。
+anprc-no-active-slot = 没有启用的预设槽位。请先添加通信网。
+anprc-slot-empty = 预设 { $slot } 没有指定频道。
+anprc-no-tower = 只有静电噪声。{ $channel } 需要通信塔或合格的RTO中继。
+anprc-not-rto-warning = 你没有受过这部电台的训练。你背着它时不会中继通信网，也无法用它发射。
+anprc-verb-open = 打开电台面板
+anprc-out-of-range = 只有静电噪声。{ $channel } 范围内没有中继。
+anprc-frequency-invalid = 频率无效。请输入数字，例如 1606 或 1.606。
+anprc-frequency-out-of-band = 没有通信网能使用该频率。直接频率必须在 1.000-2.999 MHz 或 30.000-87.999 软波频段内。
+anprc-frequency-not-found = 在 { $freq } 未找到频道。
+anprc-frequency-set = [{ $slot }] 已调至 { $freq } MHz。
+anprc-frequency-set-net = [{ $slot }] 已调至 { $freq } MHz — { $channel } 网。
+anprc-frequency-set-unknown = [{ $slot }] 已调至 { $freq } MHz — 未识别的通信网。通信将被记录。
+anprc-frequency-set-dynamic = [{ $slot }] 已设为 { $freq } MHz（直接频率）— 未分配通信网。用 :r 发射。
+anprc-frequency-card-fallback =
+    {"["}head=2]通信操作指令[/head]
+    {"["}head=3]AN/PRC-117G通信网频率分配[/head]
+    {"["}bold]GOVFOR指挥网[/bold] - 2.592 MHz
+    {"["}bold]GOVFOR Alpha[/bold]   - 2.502 MHz
+    {"["}bold]GOVFOR Bravo[/bold]   - 1.606 MHz
+    {"["}bold]GOVFOR Charlie[/bold] - 1.607 MHz
+    {"["}bold]GOVFOR情报网[/bold]   - 1.605 MHz
+    {"["}bold]GOVFOR JTAC[/bold]    - 2.598 MHz
+    {"["}bold]GOVFOR宪兵网[/bold]    - 2.595 MHz
+    在电台面板的FREQ页中输入频率。小数点可省略，2592和2.592视为相同。匹配的通信网会分配到该预设槽位。
+    {"["}italic]通信保密须知：本卡为受控文件，被俘前须销毁。频率为全战区通用，应假定敌方知道他们自己的频率分配。[/italic]
+anprc-slot-max-reached = 已达到预设槽位上限（4个）。请先删除一个槽位。
+anprc-monitor-no-transmit = 监听已启用 - 电台仅可接收。关闭MON后才能发射。
+anprc-ct-mode-no-fill = CT模式 - 发射需要加密密钥。请先装入通信保密密钥。
+anprc-scan-switched = 扫描 - [{ $label }]（P{ $slot } · { $channel }）有通信。已切换当前通信网。
+anprc-squelch-suppressed = *静噪*
+anprc-crypto-not-equipped = 必须背着电台才能装入加密密钥。
+anprc-crypto-already-loaded = 已装入：{ $designation }。请先清零。
+anprc-crypto-loaded = 已装入 { $designation }。发射内容已加密。
+anprc-crypto-zeroized = { $designation } 已清零。发射内容不再保密。
+anprc-crypto-destroyed = { $designation } 已销毁。该密钥无法恢复。
+anprc-crypto-no-card = 未装入加密密钥。
+anprc-crypto-wrong-faction = 此密钥装置与这部电台不兼容。
+anprc-crypto-examine-empty = 未装入加密密钥。发射内容不保密。
+anprc-crypto-examine-loaded = 已装入 { $designation }（{ $faction }）。
+anprc-crypto-examine-stale = 已装入 { $designation }（{ $faction }）- 已作废，不再能保护通信。
+anprc-comsec-unsecured = 通信保密警告：正在 { $channel }（{ $faction }）上发射，但没有加密密钥。任何人都能读取通信内容。
+anprc-recrypto-no-card = 未装入有效密钥卡。请先插入你方现行的密钥卡。
+anprc-recrypto-stale-card = 此卡已经作废。下令更换密钥前，请先插入现行密钥卡。
+anprc-recrypto-foreign-card = 拒绝更换 - 已装入的密钥与这部电台的签发机构不符。
+anprc-recrypto-ordered = 已下令更换通信密钥：此命令前签发的所有 { $faction } 密钥卡现已作废。请通过正常补给申请新密钥。
+anprc-recrypto-not-authorized = 拒绝更换 - 更换密钥需要指挥级通信保密权限。
+anprc-recrypto-superseded-notice = 通信密钥更换 - 你装入的密钥已作废。请申请新密钥。
+anprc-battery-depleted = 电台没有电。请装入电池。
+anprc-battery-empty = AN/PRC-117G关机了。电池已耗尽。
+anprc-battery-insufficient = 电量不足，无法发射。
+anprc-unknown-station = 未知台站
+anprc-radio-check-call = 全体台站，这里是 { $station }，通信检查，完毕。
+anprc-radio-check-report = 通信检查应答 - 清晰响亮：{ $clear } | 微弱但可辨：{ $degraded }
+anprc-radio-check-nothing-heard = 无应答
+anprc-radio-check-interference = 通信网受到干扰 - 最强辐射源方位 { $bearing }。
+anprc-verb-plant = 架设转发台
+anprc-verb-packup = 收起电台
+anprc-retrans-planted = 电台已固定在地面，作为无人转发台上线。
+anprc-retrans-packed = 转发台已收回为背负式电台。
+anprc-retrans-pickup-blocked = 它已固定为转发台。请先收起它。
+anprc-verb-handset = 拿起话筒
+anprc-verb-handset-release = 挂回话筒
+anprc-handset-taken = 你从 { $radio } 上拿起有线话筒。
+anprc-handset-released = 你把话筒挂回 { $radio }。
+anprc-handset-in-use = 已经有人在用这个话筒。
+anprc-handset-hands-full = 你需要空出一只手才能拿话筒。
+anprc-handset-cord = 你走远时，话筒线把话筒从你手中拽走了。
+anprc-handset-radio-gone = 话筒里没声音了。
+anprc-handset-hint = 手持话筒时，正常说话会在电台的当前通信网上发射。低语则不会发射。
+anprc-sweep-started = 电台脱离通信网，开始搜索频段。停止之前，你在已装入的通信网上既听不到也无法发射。
+anprc-sweep-needs-online = 电台必须开机并背在身上才能搜索。
+anprc-sweep-aborted = 电台关机，搜索随之停止。
+anprc-sweep-aborted-power = 电池耗尽，搜索停止。
+anprc-sweep-tx-blocked = 电台正在搜索频段。请先停止搜索再发射。
+anprc-sweep-contact = 搜索范围缩小。有信号正在 { $freq } MHz 上发射。
+anprc-sweep-resolved = 已锁定：{ $freq } MHz - { $net }。该网上的背负电台通信现在会给出大致方位，每条通信都会在面板上积攒一次密钥试探。
+anprc-sweep-unknown-net = 未识别的通信网
+anprc-fixed-net-bearing = 测向 { $net }：发话者方位 { $bearing }，{ $band ->
+    [near] 就在附近。
+    [mid] 有一段距离。
+    *[far] 距离很远。
+    }
+anprc-chat-intercept-label = 截获
+anprc-chat-intercept-verb = 于
+anprc-chat-intercept-line = [color={ $color }]\[截获\] [bold]{ $sender }[/bold] 在 { $net } 上，{ chat-manager-speech-double-quote-begin }{ $message }{ chat-manager-speech-double-quote-end }[/color]
+anprc-key-untrained = 你不知道如何破解密钥。这需要受过无线电操作员训练。
+anprc-key-offline = 电台必须开机，且背在身上或已固定，才能破解密钥。
+anprc-key-no-fix = 请先锁定该阵营的一个通信网。你还没有可供分析的通信。
+anprc-key-bad-trial = 试探必须由 { $symbols } 中的 { $length } 个符号组成。
+anprc-key-no-depth = 没有积攒的试探次数。请等待你已锁定的通信网上出现通信。
+anprc-key-trial-result = 试探 { $trial }：{ $length } 位中有 { $hits } 位正确。
+anprc-key-broken = 密钥已破解。在 { $faction } 更换密钥前，这部电台可以读取他们的通信，但仍无法在他们的通信网上发射。
+anprc-log-print-empty = 日志中没有可打印的内容。
+anprc-log-printed = 你把 { $count } 条日志抄录到纸上。
+anprc-log-frequency-unknown = 频率未知
+anprc-language-no-radio = { $language } 无法通过无线电通信网传送。
+anprc-quick-setup-loaded = 已装入标准通信网：{ $nets }。
+anprc-quick-setup-nothing = 标准通信网已经装入。
+anprc-quick-setup-full = 没有空闲存储位可装入：{ $nets }。请先删除或清空一个存储位。
+anprc-call-says = { $name }说：“{ $message }”
+anprc-call-no-fill = 未装入通信保密密钥。电台没有可用于呼叫的阵营网络。
+anprc-call-no-link = 无链路。电台已关机、未背负、受到干扰、没电或正在搜索。
+anprc-call-no-link-target = 无链路。对方台站无法接通 - 你们之间没有中继路径或直接链路。
+anprc-call-incoming = 你的AN/PRC-117G响了：{ $caller }。拿起话筒接听。
+anprc-call-incoming-connected = { $caller } 来电 - 已通过你的话筒接通。
+anprc-call-ended = 你挂断了电话。
+anprc-call-far-end-hung-up = 线路断了。对方已挂断。
+anprc-call-link-lost = 通话中断。链路丢失。
+anprc-call-net-blocked = 话筒正在通话。请先挂断，再使用无线电通信网。
+anprc-verb-phone = 使用电话
+anprc-emcon-on = EMCON：电台静默。它不会发射、中继或响铃，耗电极低，但仍可接收通信。
+anprc-emcon-off = EMCON已解除。电台可以再次发射和中继。
+anprc-emcon-no-transmit = 电台处于EMCON状态，无法发射。请在面板的OPT页关闭EMCON。
+anprc-retrans-needs-staked = 只有电台固定在地面时才能转发。
+anprc-retrans-needs-nets = 请选择两个不同的存储位，且各自装有已命名的通信网。
+anprc-retrans-bridged = 转发已启用：{ $a } 上的通信会在 { $b } 上重复，反之亦然。
+anprc-return-to-auto-done = 电台已恢复自动。
+anprc-peak-needs-staked = 请先固定电台并开机，再校准天线。
+anprc-peak-already = 天线已经校准。
+anprc-peak-start = 你开始对准并调谐天线……
+anprc-peak-done = 天线已校准。在收起电台前，中继范围会增大。
+anprc-otar-needs-current-fill = 你需要先装入你方现行密钥，才能通过无线电发送。
+anprc-otar-cooldown = 电台仍在从上次密钥推送中恢复。
+anprc-otar-none = 可联络到的电台中没有密钥过期的。
+anprc-otar-sent = 密钥已通过无线电发送给 { $count } 部电台。
+anprc-otar-received = { $station } 通过无线电更新了你电台的通信保密密钥。
+anprc-dwell-needs-search = 请先开始频段搜索，再停驻搜索频点。
+anprc-dwell-on = 搜索频点已停驻在该目标上。松开之前会忽略频段的其余部分。
+anprc-dwell-lost = 该目标已消失，或已经解析完成。
+anprc-jammer-none = 没有干扰器影响这部电台。
+anprc-df-disabled = 本次行动中无法使用测向。
+anprc-jammer-bearing-first = 干扰器方位 { $bearing }。请移动至少 { $baseline } 格，再测一次方位以确定其位置。
+anprc-jammer-baseline-short = 干扰器方位 { $bearing }，但你离第一个测点只移动了 { $moved } 格，需要 { $baseline } 格。请走远一些再测第二次。
+anprc-jammer-fixed = 已锁定：方位线交汇于 { $bearing }，距离约 { $distance } 格。干扰器已在你方地图上标记 { $minutes } 分钟。
+anprc-antenna-none = 无
+anprc-log-report-title = 通信网日志
+anprc-log-report-title-intercepts = 截获日志
+anprc-log-report-station = 台站：
+anprc-log-report-entries = 条目：
+anprc-log-report-intercept = （截获）
+anprc-log-report-footer = 抄录自AN/PRC-117G通信网日志。时间为电台时钟，不是当地时间。
+anprc-bearing-ne = 东北
+anprc-bearing-se = 东南
+anprc-bearing-sw = 西南
+anprc-bearing-nw = 西北
+anprc-antenna-whip = 鞭状天线
+anprc-antenna-wire = 线状天线
+anprc-antenna-mast = 桅杆天线

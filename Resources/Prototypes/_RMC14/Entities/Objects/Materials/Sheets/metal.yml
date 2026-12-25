@@ -3,7 +3,7 @@
 - type: material
   id: CMSteel
   stackEntity: CMSheetMetal
-  name: 材料-金属
+  name: materials-metal
   icon: {sprite: _RMC14/Objects/Materials/Sheets/metal.rsi, state: metal}
   price: 0.00133
 
@@ -37,8 +37,8 @@
 - type: entity
   parent: CMSheetMetalBase
   id: CMSheetMetal
-  name: 金属板
-  description: 由金属制成的板。它们被称为“金属板”。
+  name: "metal sheets"
+  description: "Sheets made out of metal. They have been dubbed Metal Sheets."
   suffix: Filled
   components:
   - type: RMCConstructionItem
@@ -191,7 +191,7 @@
 - type: material
   id: CMPlasteel
   stackEntity: CMSheetPlasteel
-  name: 材料-塑钢
+  name: materials-plasteel
   icon: {sprite: _RMC14/Objects/Materials/Sheets/plasteel.rsi, state: plasteel}
   color: "#696969"
   price: 0.00746
@@ -206,8 +206,8 @@
 - type: entity
   parent: CMSheetMetalBase
   id: CMSheetPlasteel
-  name: 塑钢板
-  description: 塑钢板是一种昂贵、耐用的材料，由铂金、钢和先进聚合物结合制成，形成一种耐腐蚀、高度耐用且轻质的金属。它之所以没有被更频繁使用，唯一原因就是它实在贵得要命。
+  name: "plasteel sheet"
+  description: "Plasteel is an expensive, durable material made from combining platinum, steel, and advanced polymers to create a metal that is corrosion-resistant, highly durable, and lightweight. The only reason this isn't used more often is because of how damn costly it is."
   suffix: Filled
   components:
   - type: RMCConstructionItem
@@ -253,7 +253,7 @@
 - type: entity
   parent: CMSheetPlasteel
   id: CMSheetPlasteel10
-  name: 塑钢
+  name: "plasteel"
   suffix: "10"
   components:
   - type: Sprite
@@ -265,7 +265,7 @@
 - type: entity
   parent: CMSheetPlasteel
   id: CMSheetPlasteel15
-  name: 塑钢
+  name: "plasteel"
   suffix: "15"
   components:
   - type: Sprite
@@ -288,7 +288,7 @@
 - type: entity
   parent: CMSheetPlasteel
   id: CMSheetPlasteel30
-  name: 塑钢
+  name: "plasteel"
   suffix: "30"
   components:
   - type: Sprite
@@ -300,7 +300,7 @@
 - type: entity
   parent: CMSheetPlasteel
   id: CMSheetPlasteel40
-  name: 塑钢
+  name: "plasteel"
   suffix: "40"
   components:
   - type: Sprite
@@ -312,7 +312,7 @@
 - type: entity
   parent: CMSheetPlasteel
   id: CMSheetPlasteel50
-  name: 塑钢
+  name: "plasteel"
   suffix: "50"
   components:
   - type: Sprite
@@ -324,7 +324,7 @@
 - type: entity
   parent: CMSheetPlasteel
   id: CMSheetPlasteel1
-  name: 塑钢
+  name: "plasteel"
   suffix: Single
   components:
   - type: Sprite

@@ -1,8 +1,8 @@
 - type: entity
   categories: [HideSpawnMenu]
   id: CMIntercom
-  name: 对讲机
-  description: 一部对讲机。用于当海军陆战队员只需要知道某些事情的时候。
+  name: "intercom"
+  description: "An intercom. For when the marines just needs to know something."
   abstract: true
   components:
   - type: WallMount
@@ -98,20 +98,20 @@
     visuals:
       enum.WiresVisualLayers.MaintenancePanel:
         enum.WiresVisualLayers.MaintenancePanel:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.RadioDeviceVisuals.Broadcasting:
         enum.RadioDeviceVisualLayers.Broadcasting:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.RadioDeviceVisuals.Speaker:
         enum.RadioDeviceVisualLayers.Speaker:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   placement:
     mode: SnapgridCenter
     snap:

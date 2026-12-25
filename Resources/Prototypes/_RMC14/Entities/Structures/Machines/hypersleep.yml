@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseStructureCorrodible
   id: CMHyperSleepChamber
-  name: 超睡眠舱
-  description: 一个带有LED显示屏的大型自动化舱，旨在让任何进入其中的人进入“超睡眠”，并与下层的一个长期超睡眠舱相连；“超睡眠”是大多数飞船上使用的一种非低温休眠状态。
+  name: "hypersleep chamber"
+  description: "A large automated capsule with LED displays intended to put anyone inside into 'hypersleep', a form of non-cryogenic statis used on most ships, linked to a long-term hypersleep bay on a lower level."
   components:
   - type: Transform
     anchored: true
@@ -45,8 +45,8 @@
     visuals:
       enum.CryostorageVisuals.Full:
         enum.HyperSleepChamberLayers.Base:
-          true: {state: closed}
-          false: {state: open}
+          True: {state: closed}
+          False: {state: open}
   - type: InsertBlacklist
     blacklist:
       components:

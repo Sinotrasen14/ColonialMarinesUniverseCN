@@ -3,7 +3,7 @@
   categories: [HideSpawnMenu]
   id: BaseAPC
   name: APC
-  description: 该地区电力系统的控制终端。 | A control terminal for the area's electrical systems.
+  description: "A control terminal for the area's electrical systems."
   placement:
     mode: SnapgridCenter
   components:
@@ -135,8 +135,8 @@
   parent: [BaseWallmountMetallic, StructureHealthMachineFlimsy]
   categories: [HideSpawnMenu]
   id: APCFrame
-  name: APC框架 | APC frame
-  description: 该区域电气系统的控制终端，缺少电子设备。 | A control terminal for the area's electrical systems, lacking the electronics.
+  name: "APC frame"
+  description: "A control terminal for the area's electrical systems, lacking the electronics."
   placement:
     mode: SnapgridCenter
   components:

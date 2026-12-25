@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseItem, BaseItemDestructible]
   id: BaseHandheldStationMap
-  name: 车站地图 | station map
-  description: 显示当前车站的读数。 | Displays a readout of the current station.
+  name: "station map"
+  description: "Displays a readout of the current station."
   abstract: true
   components:
   - type: StationMap
@@ -57,9 +57,9 @@
 - type: entity
   parent: HandheldStationMap
   id: HandheldStationMapNukeops
-  name: 目标站点地图 | target station map
+  name: "target station map"
   suffix: Handheld, NukeOps
-  description: 显示目标站点的读数。 | Displays a readout of the target station.
+  description: "Displays a readout of the target station."
   components:
   - type: Sprite
     sprite: Objects/Devices/tablets.rsi

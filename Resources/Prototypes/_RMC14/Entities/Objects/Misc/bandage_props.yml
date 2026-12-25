@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RMCDirtBandageProp
-  name: 脏绷带
-  description: 一些用过的纱布。
+  name: "dirty bandages"
+  description: "Some used gauze."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Misc/bandage_props.rsi
@@ -60,5 +60,5 @@
 - type: entity
   parent: RMCDirtBandageProp5
   id: RMCPaperScrapProp
-  name: 废纸
+  name: "paper scrap"
   description: ""

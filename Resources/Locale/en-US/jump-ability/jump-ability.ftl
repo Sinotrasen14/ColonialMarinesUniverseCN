@@ -1,1 +1,1 @@
-jump-ability-failure = 你现在无法跳跃。
+jump-ability-failure = You cannot jump right now.

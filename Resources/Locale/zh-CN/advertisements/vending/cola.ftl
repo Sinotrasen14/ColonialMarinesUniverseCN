@@ -1,0 +1,12 @@
+advertisement-cola-1 = 清爽提神！
+advertisement-cola-2 = 希望你渴了！
+advertisement-cola-3 = 已售出超过100万瓶饮品！
+advertisement-cola-4 = 渴了？为什么不来点可乐？
+advertisement-cola-5 = 请喝一杯吧！
+advertisement-cola-6 = 干了！
+advertisement-cola-7 = 银河系最好的饮品！
+advertisement-cola-8 = 比吉布博士好多了！
+thankyou-cola-1 = 拉开罐子尽情享用吧！
+thankyou-cola-2 = 砰！接招吧，口渴！
+thankyou-cola-3 = 希望你喜欢这味道！
+thankyou-cola-4 = 请享用你的含糖饮品！

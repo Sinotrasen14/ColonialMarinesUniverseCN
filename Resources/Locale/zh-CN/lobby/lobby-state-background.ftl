@@ -1,0 +1,12 @@
+lobby-state-background-warden-title = 看守长
+lobby-state-background-invisiblewall-title = 隐形墙
+lobby-state-background-pharmacy-title = 药房
+lobby-state-background-susstation-title = 可疑空间站
+lobby-state-background-skellyvstherev-title = 骷髅大战牧师
+lobby-state-background-doomed-title = 在劫难逃
+lobby-state-background-blueprint-title = 蓝图
+lobby-state-background-behonker-title = 哔鸣者
+lobby-state-background-terminalstation-title = 终点站
+lobby-state-background-justaweekaway-title = 只剩一周
+lobby-state-background-janishootout-title = 清洁工枪战
+lobby-state-background-reclaimernuke-title = 回收者核弹

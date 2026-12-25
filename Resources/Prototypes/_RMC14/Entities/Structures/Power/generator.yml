@@ -1,6 +1,6 @@
 - type: entity
   id: RMCGeneratorFusionFake
-  name: 永久摧毁的 S-52 聚变反应堆
+  name: "permanently destroyed S-52 fusion reactor"
   suffix: RMC # CMU14
   placement:
     mode: SnapgridCenter
@@ -30,7 +30,7 @@
 - type: entity
   parent: RMCGeneratorFusionFake
   id: RMCGeneratorFusion
-  name: S-52聚变反应堆
+  name: "S-52 fusion reactor"
   suffix: RMC # CMU14
   placement:
     mode: SnapgridCenter
@@ -68,9 +68,9 @@
 - type: entity
   parent: RMCGeneratorFusion
   id: RMCGeneratorFusionColony
-  name: G-11地热发电机
+  name: "G-11 geothermal generator"
   suffix: RMC # CMU14
-  description: 一台安放在充满等离子体钻孔顶部的热电发电机。
+  description: "A thermoelectric generator sitting atop a plasma-filled borehole."
   components:
   - type: RMCFusionReactor
     watts: 100000
@@ -118,9 +118,9 @@
 - type: entity
   parent: BaseItem
   id: RMCGeneratorFusionCell
-  name: WL-6通用燃料电池
+  name: "WL-6 universal fuel cell"
   suffix: RMC # CMU14
-  description: 用于聚变反应堆的可充电燃料电池。                              # CMU14: cells no longer expire
+  description: "A rechargeable fuel cell for fusion reactors."                              # CMU14: cells no longer expire
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Power/fusion_fuel_cell.rsi
@@ -202,8 +202,8 @@
 - type: entity
   parent: RMCPortableGeneratorBase
   id: RMCPortableGenerator
-  name: "P.A.C.M.A.N.型便携式发电机"
-  description: 用于紧急备用电源的便携式发电机。
+  name: "P.A.C.M.A.N.-type Portable Generator"
+  description: "A portable generator for emergency backup power."
   suffix: RMC # CMU14
   components:
   - type: Sprite
@@ -223,8 +223,8 @@
 - type: entity
   parent: RMCPortableGeneratorBase
   id: RMCPortableGenerator2
-  name: "S.U.P.E.R.P.A.C.M.A.N.型便携式发电机"
-  description: 一种用于应急备用电源的便携式发电机。
+  name: "S.U.P.E.R.P.A.C.M.A.N.-type Portable Generator"
+  description: "A portable generator for emergency backup power."
   suffix: RMC # CMU14
   components:
   - type: Sprite

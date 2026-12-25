@@ -1,1 +1,1 @@
-human-inventory-window-title = 你的物品栏
+human-inventory-window-title = Your Inventory

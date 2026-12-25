@@ -1,7 +1,7 @@
 - type: entity
   id: RMCSurveillanceCameraAlmayer
-  name: 船用级摄像头
-  description: 它用于监控房间。
+  name: "ship-grade camera"
+  description: "It's used to monitor rooms."
   placement:
     mode: SnapgridCenter
     snap:
@@ -82,8 +82,8 @@
 - type: entity
   parent: CMBaseStructure
   id: RMCMonitorCameraAlmayer
-  name: 船载安全摄像头
-  description: 用于访问空间站上的各个摄像头。
+  name: "ship security cameras"
+  description: "Used to access the various cameras on the station."
   suffix: Almayer
   components:
   # cmu edit start: typing sound when opened, like the other consoles
@@ -120,7 +120,7 @@
 - type: entity
   parent: RMCSurveillanceCameraAlmayer
   id: RMCMonitorCameraAlamo
-  description: 它用于监控空投船。
+  description: "It's used to monitor the dropship."
   suffix: "Alamo"
   components:
   - type: ApcPowerReceiver
@@ -136,7 +136,7 @@
 - type: entity
   parent: RMCSurveillanceCameraAlmayer
   id: RMCMonitorCameraNormandy
-  description: 它用于监控空投。
+  description: "It's used to monitor the dropship."
   suffix: "Normandy"
   components:
   - type: ApcPowerReceiver
@@ -152,7 +152,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCMonitorCameraLandingZone
-  name: 着陆区摄像头
+  name: "landing zone camera"
   suffix: "LZ Detector"
   components:
   - type: Sprite

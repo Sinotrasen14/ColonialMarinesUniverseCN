@@ -1,8 +1,8 @@
 - type: entity
   id: HivePlasmaTreeXeno
   parent: BaseHiveStructure
-  name: 等离子树
-  description: 树形节点，其“浆果”内充满发光的蓝色液体，液体从中滴落。
+  name: "plasma tree"
+  description: "A tree-shaped node whose \"berries\" are filled with glowing blue liquid that drips from them."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/hive_structures.rsi
@@ -35,8 +35,8 @@
 - type: entity
   id: HivePlasmaTreeXenoConstructionNode
   parent: BaseHiveStructureNode
-  name: 等离子树
-  description: 结出发光的蓝色“浆果”，补充周围姐妹的等离子储备。
+  name: "plasma tree"
+  description: "Making glowing blue \"berries\", replenishing plasma reserves of the sisters around it."
   suffix: Construction
   components:
   - type: Sprite

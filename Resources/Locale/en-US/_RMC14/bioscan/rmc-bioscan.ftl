@@ -1,37 +1,45 @@
-rmc-bioscan-ares-announcement = [color=white][font size=16][bold]APOLLO MK.II - 生物扫描状态[/bold][/font][/color][color=red][font size=14][bold]
 # CMU14
+rmc-bioscan-ares-announcement = [color=#CECECE][font size=16][bold]APOLLO MK.II - Bioscan Status[/bold][/font][/color][color=#FFB454][font size=14][bold]
     {$message}[/bold][/font][/color]
 
-rmc-bioscan-ares = 生物扫描完成。
+rmc-bioscan-ares = Bioscan complete.
 
-  传感器显示舰上{ $shipUncontained ->
-    [0] 未检测到未知生命体信号
-    *[other] 存在 {$shipUncontained} 个未知生命体信号
-  }{ $shipLocation ->
+  Sensors indicate { $shipUncontained ->
+    [0] no
+    *[other] {$shipUncontained}
+  } unknown lifeform { $shipUncontained ->
+    [0] signatures
+    [1] signature
+    *[other] signatures
+  } present on the ship{ $shipLocation ->
     [none] {""}
-    *[other] ，其中一个位于{$shipLocation}
-  }；{ $onPlanet ->
-    [0] 其他区域未检测到信号
-    *[other] 其他区域检测到约 {$onPlanet} 个信号
-  }{ $planetLocation ->
-    [none] 。
-    *[other] ，其中一个位于{$planetLocation}。
+    *[other], including one in {$shipLocation},
+  } and { $onPlanet ->
+    [0] no
+    *[other] approximately {$onPlanet}
+  } { $onPlanet ->
+    [0] signatures
+    [1] signature
+    *[other] signatures
+  } located elsewhere{ $planetLocation ->
+    [none].
+    *[other], including one in {$planetLocation}
   }
 
-rmc-bioscan-xeno-announcement = [color=#318850][font size=14][bold]母后从遥远的世界伸入你的心灵。
+rmc-bioscan-xeno-announcement = [color=#318850][font size=14][bold]The Queen Mother reaches into your mind from worlds away.
    {$message}[/bold][/font][/color]
 
-rmc-bioscan-xeno = 致我的子嗣和它们的女王：我感知到金属蜂巢中{ $onShip ->
-    [0] 没有宿主
-    [1] 有 1 个宿主
-    *[other] 约有 {$onShip} 个宿主
-  }{ $shipLocation ->
+rmc-bioscan-xeno = To my children and their Queen: I sense { $onShip ->
+    [0] no hosts
+    [1] approximately 1 host
+    *[other] approximately {$onShip} hosts
+  } in the metal hive{ $shipLocation ->
     [none] {""}
-    *[other] ，其中一个位于{$shipLocation}
-  }；{ $onPlanet ->
-    [0] 其他地点无宿主
-    *[other] 其他地点散布着 {$onPlanet} 个宿主
-  }{ $planetLocation ->
-    [none] 。
-    *[other] ，其中一个位于{$planetLocation}。
+    *[other], including one in {$shipLocation},
+  } and {$onPlanet ->
+    [0] none
+    *[other] {$onPlanet}
+  } scattered elsewhere{$planetLocation ->
+    [none].
+    *[other], including one in {$planetLocation}
   }

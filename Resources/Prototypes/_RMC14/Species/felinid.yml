@@ -3,7 +3,7 @@
 - type: species
   id: Felinid
   name: species-name-felinid
-  roundStart: false
+  roundStart: true
   prototype: CMMobFelinid
   dollPrototype: AppearanceFelinid
   skinColoration: Hues
@@ -97,16 +97,16 @@
       LegRight: OrganFelinidLegRight
       FootLeft: OrganFelinidFootLeft
       FootRight: OrganFelinidFootRight
-      Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Brain: CMUOrganHumanBrain
+      Eyes: CMUOrganHumanEyes
       Tongue: OrganHumanTongue
       Appendix: OrganHumanAppendix
       Ears: OrganHumanEars
-      Lungs: OrganHumanLungs
-      Heart: OrganHumanHeart
-      Stomach: OrganHumanStomach
-      Liver: OrganHumanLiver
-      Kidneys: OrganHumanKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: HumanoidProfile
     species: Felinid
     voice: RMCMaleFelinid
@@ -137,7 +137,7 @@
     sprite: _RMC14/Mobs/Felinids/parts.rsi
 
 - type: entity
-  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorsoSexed, OrganBaseTorso, OrganFelinidExternal ]
   id: OrganFelinidTorso
   components:
   - type: VisualOrganMarkings
@@ -145,7 +145,7 @@
     - enum.HumanoidVisualLayers.UndergarmentTop
 
 - type: entity
-  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHeadSexed, OrganBaseHead, OrganFelinidExternal ]
   id: OrganFelinidHead
   components:
   - type: VisualOrganMarkings
@@ -154,33 +154,33 @@
     - enum.HumanoidVisualLayers.Hair
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganFelinidExternal ]
   id: OrganFelinidArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganFelinidExternal ]
   id: OrganFelinidArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganFelinidExternal ]
   id: OrganFelinidHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganFelinidExternal ]
   id: OrganFelinidHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganFelinidExternal ]
   id: OrganFelinidLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganFelinidExternal ]
   id: OrganFelinidLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganFelinidExternal ]
   id: OrganFelinidFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganFelinidExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganFelinidExternal ]
   id: OrganFelinidFootRight

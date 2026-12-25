@@ -795,6 +795,21 @@ namespace Content.Server.GameTicking
                 return;
             }
 
+            if (lateJoin && CurrentPreset?.ID == Content.Shared.CMU14.NuclearWar.NuclearRules.CrashPreset)
+            {
+                var respawn = EntityManager.System<Content.Server.CMU14.ForceOnForce.ForceOnForceRespawnSystem>();
+                if (respawn.BlockedReason(player.UserId) is { } blocked)
+                {
+                    _chatManager.DispatchServerMessage(player, blocked);
+                    return;
+                }
+                if (EntityManager.System<Content.Server.CMU14.NuclearWar.NuclearWarSystem>().CrashEvacuationStarted)
+                {
+                    _chatManager.DispatchServerMessage(player, Loc.GetString("cmu-crash-join-closed"));
+                    return;
+                }
+            }
+
             if (lateJoin && CurrentPreset?.ID.Equals("ForceOnForce", StringComparison.OrdinalIgnoreCase) == true)
             {
                 var respawn = EntityManager.System<Content.Server.CMU14.ForceOnForce.ForceOnForceRespawnSystem>();
@@ -804,11 +819,9 @@ namespace Content.Server.GameTicking
                     _chatManager.DispatchServerMessage(player, Loc.GetString("cmu-fof-respawn-side-locked"));
                     return;
                 }
-                var remaining = respawn.Remaining(player.UserId);
-                if (remaining > TimeSpan.Zero)
+                if (respawn.BlockedReason(player.UserId) is { } blocked)
                 {
-                    _chatManager.DispatchServerMessage(player,
-                        Loc.GetString("cmu-fof-respawn-wait", ("seconds", (int) Math.Ceiling(remaining.TotalSeconds))));
+                    _chatManager.DispatchServerMessage(player, blocked);
                     return;
                 }
                 if (!_stationJobs.CanJoinForceOnForceSide(jobId))

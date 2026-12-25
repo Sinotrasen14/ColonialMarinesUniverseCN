@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: VehicleBoxVanRoofBase
-  name: 厢式货车内部车顶
-  description: 用于厢式货车内部的可拆卸车顶部分。
+  name: "box van interior roof"
+  description: "A removable roof section for the box van interior."
   placement:
     mode: SnapgridCenter
   components:
@@ -109,8 +109,8 @@
 - type: entity
   abstract: true
   id: VehicleBoxVanInteriorBase
-  name: 厢式货车内饰件
-  description: 厢式货车的装饰性内饰件。
+  name: "box van interior piece"
+  description: "A decorative interior piece for the box van."
   placement:
     mode: SnapgridCenter
   components:

@@ -1,1 +1,1 @@
-make-sentient-verb-get-data-text = 赋予智慧
+make-sentient-verb-get-data-text = Make Sentient

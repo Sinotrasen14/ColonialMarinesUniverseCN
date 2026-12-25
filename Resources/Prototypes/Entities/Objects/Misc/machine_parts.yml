@@ -1,8 +1,8 @@
 - type: entity
   id: BaseStockPart
-  name: 库存零件 | stock part
+  name: "stock part"
   parent: BaseItem
-  description: 什么？ | What?
+  description: "What?"
   abstract: true
   components:
   - type: Sprite
@@ -17,9 +17,9 @@
 
 - type: entity
   id: MicroManipulatorStockPart
-  name: 模块化机器零件 | modular machine part
+  name: "modular machine part"
   parent: BaseStockPart
-  description: 一种用于构建各种设备的基础机器零件。 | A basic machine part used in the construction of a variety of devices.
+  description: "A basic machine part used in the construction of a variety of devices."
   suffix: Rating 1
   components:
   - type: Sprite

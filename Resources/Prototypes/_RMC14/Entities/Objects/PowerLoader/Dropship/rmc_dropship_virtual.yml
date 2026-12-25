@@ -1,6 +1,6 @@
 - type: entity
   id: RMCVirtualPowerLoaderRight
-  name: 动力装载机右侧液压爪
+  name: "power loader right hydraulic claw"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -10,7 +10,7 @@
 - type: entity
   parent: VirtualItem
   id: RMCVirtualPowerLoaderLeft
-  name: 动力装载机左侧液压爪
+  name: "power loader left hydraulic claw"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite

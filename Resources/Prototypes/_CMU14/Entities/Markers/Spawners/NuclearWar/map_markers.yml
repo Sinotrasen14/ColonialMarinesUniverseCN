@@ -1,0 +1,23 @@
+# External map editors index entities under this prototype subtree.
+- type: entity
+  parent: MarkerBase
+  id: CMUNuclearPrinterSpawnPoint
+  name: 核战磁盘打印机生成点
+  description: 在地表放置至少四个不同位置的标记，推荐洞穴两个、室外两个。核战开局随机选出三处生成红、绿、蓝磁盘打印机，再选一处作为核弹位置。
+  components:
+  - type: CMUNuclearPrinterSpawnPoint
+  - type: Sprite
+    sprite: _CMU14/Markers/nuclear_printer.rsi
+    state: spawn
+
+- type: entity
+  parent: MarkerBase
+  id: CMUNuclearDrillSpawnPoint
+  name: 核战钻井生成点
+  description: 放在地表任意位置，数量不限。核战和迫降开局时，每个标记都会生成一座损坏的钻井。遮挡等级 3、4（洞穴）为二级钻井，0、1、2 为普通钻井。
+  components:
+  - type: CMUNuclearDrillSpawnPoint
+  - type: Sprite
+    sprite: _CMU14/Markers/nuclear_drill.rsi
+    state: spawn
+    offset: 0, 0.25

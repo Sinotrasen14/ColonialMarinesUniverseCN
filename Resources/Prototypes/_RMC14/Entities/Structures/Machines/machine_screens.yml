@@ -1,6 +1,6 @@
 - type: entity
   id: RMCMachineScreenBase
-  name: 监视器
+  name: "monitor"
   description: ""
   abstract: true
   placement:
@@ -37,8 +37,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   parent: RMCMachineScreenBasePowered

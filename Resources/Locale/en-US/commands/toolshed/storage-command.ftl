@@ -1,6 +1,6 @@
 command-description-storage-fasttake =
-    从管道存储实体中取出最近放入的物品。
+    Takes the most recently placed item from the piped storage entity.
 command-description-storage-insert =
-    将管道实体插入指定的存储实体。
+    Inserts the piped entity into the given storage entity.
 command-description-storage-contents =
-    获取管道实体存储基座中的实体并传递下去。
+    Gets the entities in the storagebase of the piped entities and passes them along.

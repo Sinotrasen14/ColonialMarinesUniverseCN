@@ -1,7 +1,7 @@
 - type: entity
   abstract: true
-  name: 气体采集器 | gas miner
-  description: 从下方（上方？）气态巨行星采集的气体通过这个巨大的排放口流出。 | Gases mined from the gas giant below (above?) flow out through this massive vent.
+  name: "gas miner"
+  description: "Gases mined from the gas giant below (above?) flow out through this massive vent."
   id: GasMinerBase
   placement:
     mode: SnapgridCenter
@@ -37,7 +37,7 @@
     - GasMiningAndStorage
 
 - type: entity
-  name: 氧气矿工 | O2 gas miner
+  name: "O2 gas miner"
   parent: GasMinerBase
   id: GasMinerOxygen
   suffix: Shuttle, 300kPa
@@ -48,7 +48,7 @@
     spawnGas: Oxygen
 
 - type: entity
-  name: 氧气矿工 | O2 gas miner
+  name: "O2 gas miner"
   parent: GasMinerOxygen
   id: GasMinerOxygenStation
   suffix: Station, 1000kPa
@@ -57,7 +57,7 @@
     maxExternalPressure: 1000
 
 - type: entity
-  name: 氧气矿工 | O2 gas miner
+  name: "O2 gas miner"
   parent: GasMinerOxygen
   id: GasMinerOxygenStationLarge
   suffix: Large Station, 4500kPa
@@ -66,7 +66,7 @@
     maxExternalPressure: 4500
 
 - type: entity
-  name: 氮气矿工 | N2 gas miner
+  name: "N2 gas miner"
   parent: GasMinerBase
   id: GasMinerNitrogen
   suffix: Shuttle, 300kPa
@@ -75,7 +75,7 @@
     spawnGas: Nitrogen
 
 - type: entity
-  name: 氮气矿工 | N2 gas miner
+  name: "N2 gas miner"
   parent: GasMinerNitrogen
   id: GasMinerNitrogenStation
   suffix: Station, 1000kPa
@@ -84,7 +84,7 @@
     maxExternalPressure: 1000
 
 - type: entity
-  name: 氮气矿工 | N2 gas miner
+  name: "N2 gas miner"
   parent: GasMinerNitrogen
   id: GasMinerNitrogenStationLarge
   suffix: Large Station, 4500kPa
@@ -93,7 +93,7 @@
     maxExternalPressure: 4500
 
 - type: entity
-  name: 二氧化碳气体矿工 | CO2 gas miner
+  name: "CO2 gas miner"
   parent: GasMinerBase
   id: GasMinerCarbonDioxide
   components:
@@ -101,7 +101,7 @@
     spawnGas: CarbonDioxide
 
 - type: entity
-  name: 等离子气体矿工 | plasma gas miner
+  name: "plasma gas miner"
   parent: GasMinerBase
   id: GasMinerPlasma
   components:
@@ -109,7 +109,7 @@
     spawnGas: Plasma
 
 - type: entity
-  name: 氚气矿工 | tritium gas miner
+  name: "tritium gas miner"
   parent: GasMinerBase
   id: GasMinerTritium
   components:
@@ -117,7 +117,7 @@
     spawnGas: Tritium
 
 - type: entity
-  name: 氟利昂气体采矿机 | frezon gas miner
+  name: "frezon gas miner"
   parent: GasMinerBase
   id: GasMinerFrezon
   components:
@@ -125,7 +125,7 @@
     spawnGas: Frezon
 
 - type: entity
-  name: 水蒸气气体矿工 | water vapor gas miner
+  name: "water vapor gas miner"
   parent: GasMinerBase
   id: GasMinerWaterVapor
   components:
@@ -133,7 +133,7 @@
     spawnGas: WaterVapor
 
 - type: entity
-  name: 氨气矿工 | ammonia gas miner
+  name: "ammonia gas miner"
   parent: GasMinerBase
   id: GasMinerAmmonia
   components:
@@ -141,7 +141,7 @@
     spawnGas: Ammonia
 
 - type: entity
-  name: 一氧化二氮气体矿工 | nitrous oxide gas miner
+  name: "nitrous oxide gas miner"
   parent: GasMinerBase
   id: GasMinerNitrousOxide
   components:

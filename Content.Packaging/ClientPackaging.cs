@@ -105,6 +105,18 @@ public static class ClientPackaging
             new HashSet<string>(),
             cancel: cancel);
 
+        // CMU14: package the same resources that the development host mounts.
+        await RobustSharedPackaging.DoResourceCopy(
+            Path.Combine(contentDir, "Content.CMU", "NuclearWar", "Resources"),
+            inputPass,
+            new HashSet<string>(),
+            cancel: cancel);
+        await RobustSharedPackaging.DoResourceCopy(
+            Path.Combine(contentDir, "Content.CMU", "ArmoredWarfare", "Resources"),
+            inputPass,
+            new HashSet<string>(),
+            cancel: cancel);
+
         inputPass.InjectFinished();
     }
 }

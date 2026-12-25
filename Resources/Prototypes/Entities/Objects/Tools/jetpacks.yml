@@ -22,8 +22,8 @@
   parent: GasTankBase
   abstract: true
   id: BaseJetpack
-  name: 喷气背包 | jetpack
-  description: 这是一个喷气背包。它可以容纳5升气体。 | It's a jetpack. It can hold 5 L of gas.
+  name: "jetpack"
+  description: "It's a jetpack. It can hold 5 L of gas."
   components:
   - type: Sprite
     sprite: Objects/Tanks/Jetpacks/blue.rsi
@@ -58,16 +58,16 @@
     visuals:
       enum.JetpackVisuals.Enabled:
         enum.JetpackVisuals.Layer:
-          true: {state: icon-on}
-          false: {state: icon}
+          True: {state: icon-on}
+          False: {state: icon}
   - type: StaticPrice
     price: 100
 
 - type: entity
   parent: BaseAction
   id: ActionToggleJetpack
-  name: 切换喷气背包 | Toggle jetpack
-  description: 切换喷气背包，让你能在空间站外移动。 | Toggles the jetpack, giving you movement outside the station.
+  name: "Toggle jetpack"
+  description: "Toggles the jetpack, giving you movement outside the station."
   components:
   - type: Action
     useDelay: 1.0
@@ -86,7 +86,7 @@
 - type: entity
   id: JetpackBlue
   parent: BaseJetpack
-  name: 喷气背包 | jetpack
+  name: "jetpack"
   suffix: Empty
   components:
   - type: Sprite
@@ -100,7 +100,7 @@
 - type: entity
   id: JetpackBlueFilled
   parent: JetpackBlue
-  name: 喷气背包 | jetpack
+  name: "jetpack"
   suffix: Filled
   components:
   - type: GasTank
@@ -117,7 +117,7 @@
 - type: entity
   id: JetpackBlack
   parent: [BaseJetpack, BaseSyndicateContraband]
-  name: 喷气背包 | jetpack
+  name: "jetpack"
   suffix: Empty
   components:
   - type: Item
@@ -135,7 +135,7 @@
 - type: entity
   id: JetpackBlackFilled
   parent: JetpackBlack
-  name: 喷气背包 | jetpack
+  name: "jetpack"
   suffix: Filled
   components:
   - type: GasTank
@@ -152,7 +152,7 @@
 - type: entity
   id: JetpackCaptain
   parent: [BaseJetpack, BaseGrandTheftContraband]
-  name: 船长的喷气背包 | captain's jetpack
+  name: "captain's jetpack"
   suffix: Empty
   components:
   - type: Sprite
@@ -175,7 +175,7 @@
 - type: entity
   id: JetpackCaptainFilled
   parent: JetpackCaptain
-  name: 船长的喷气背包 | captain's jetpack
+  name: "captain's jetpack"
   suffix: Filled
   components:
   - type: GasTank
@@ -192,8 +192,8 @@
 - type: entity
   id: JetpackMini
   parent: BaseJetpack
-  name: 迷你喷气背包 | mini jetpack
-  description: 这是一个喷气背包。它可以容纳1.5升气体。 | It's a jetpack. It can hold 1.5 L of gas.
+  name: "mini jetpack"
+  description: "It's a jetpack. It can hold 1.5 L of gas."
   suffix: Empty
   components:
   - type: Item
@@ -216,7 +216,7 @@
 - type: entity
   id: JetpackMiniFilled
   parent: JetpackMini
-  name: 迷你喷气背包 | mini jetpack
+  name: "mini jetpack"
   suffix: Filled
   components:
   - type: GasTank
@@ -233,8 +233,8 @@
 - type: entity
   id: JetpackSecurity
   parent: [JetpackMini, BaseSecurityContraband]
-  name: 安保迷你喷气背包 | security mini jetpack
-  description: 空间站安保人员在站外巡逻时使用的小型喷气背包。它并非为长途旅行而设计，仅能容纳1.5升气体。 | A compact jetpack utilized by station security when patrolling the station's exterior. Not intended for long range travel, it holds only 1.5 L of gas.
+  name: "security mini jetpack"
+  description: "A compact jetpack utilized by station security when patrolling the station's exterior. Not intended for long range travel, it holds only 1.5 L of gas."
   suffix: Empty
   components:
   - type: Item
@@ -248,7 +248,7 @@
 - type: entity
   id: JetpackSecurityFilled
   parent: JetpackSecurity
-  name: 安全喷气背包 | security jetpack
+  name: "security jetpack"
   suffix: Filled
   components:
   - type: GasTank
@@ -265,7 +265,7 @@
 - type: entity
   id: JetpackVoid
   parent: BaseJetpack
-  name: 虚空喷气背包 | void jetpack
+  name: "void jetpack"
   suffix: Empty
   components:
   - type: Item
@@ -283,7 +283,7 @@
 - type: entity
   id: JetpackVoidFilled
   parent: JetpackVoid
-  name: 虚空喷气背包 | void jetpack
+  name: "void jetpack"
   suffix: Filled
   components:
   - type: GasTank
@@ -300,7 +300,7 @@
 - type: entity
   parent: [JetpackBlack, BaseXenoborgContraband]
   id: JetpackXenoborg
-  name: 异星生化喷气背包 | xenoborg jetpack
+  name: "xenoborg jetpack"
   suffix: Infinite
   components:
   - type: GasTank

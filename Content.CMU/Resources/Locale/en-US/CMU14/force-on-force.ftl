@@ -1,7 +1,8 @@
 cmu-fof-respawn-alive = You must die before returning to the lobby to respawn.
 cmu-fof-respawn-side-locked = You can only respawn on your original side for the rest of this round.
 cmu-fof-locked-side-full = Your original side currently has more players. Wait for the teams to balance before respawning.
-cmu-fof-respawn-wait = You can respawn in {$seconds} seconds. The wait is five minutes from death.
+cmu-respawn-wait = You can respawn in {$seconds} seconds. The wait is {$minutes} minutes from death.
+cmu-respawn-disabled = Respawning is currently disabled.
 cmu-fof-dropship-wrong-faction = This dropship is not cleared to land at the other faction's destination.
 cmu-dropship-navigation-access-denied = You are not authorized to use this dropship's navigation controls.
 cmu-fof-hijack-no-destination = No assault vectors are available on the enemy ship.

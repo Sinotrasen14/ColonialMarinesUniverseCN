@@ -1,2 +1,2 @@
-cm-access-dropship = 运输机
+﻿cm-access-dropship = Dropship
 

@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCColMarTechSurplusPMCPVE
-  name: PMC制服供应商
-  description: 一个与小型标准PMC制服储存库相连的自动化挂架。
+  name: "PMC Uniform Vendor"
+  description: "An automated rack hooked up to a small storage of standard PMC uniforms."
   suffix: PVE, PMC
   components:
   - type: Sprite
@@ -120,8 +120,8 @@
   parent: ColMarTechBase
   id: RMCColMarTechUtilitiesPMCPVE
   suffix: PVE, PMC
-  name: PMC自动化实用工具小队供应商
-  description: 一个自动化补给架，连接着一个存放各类用具和工具的小型储藏库。任何PMC操作员均可使用。
+  name: "PMC Automated Utilities Squad Vendor"
+  description: "An automated supply rack hooked up to a small storage of various utilities and tools. Can be accessed by any PMC Operator."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/prep.rsi

@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachinePowered, StructureHealthMachineWeak]
   id: FaxMachineBase
-  name: 长距离传真机 | long range fax machine
-  description: 蓝空间技术在官僚制度中的应用。 | Bluespace technologies on the application of bureaucracy.
+  name: "long range fax machine"
+  description: "Bluespace technologies on the application of bureaucracy."
   components:
   - type: Sprite
     sprite: Structures/Machines/fax_machine.rsi
@@ -68,8 +68,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         faxEyes:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.FaxMachineVisuals.VisualState:
         printing:
           Printing: {visible: true}
@@ -92,7 +92,7 @@
 - type: entity
   parent: FaxMachineBase
   id: FaxMachineCentcom
-  name: 中央指挥部远程传真机 | CentComm long range fax machine
+  name: "CentComm long range fax machine"
   suffix: CentCom
   components:
   - type: Sprite
@@ -113,7 +113,7 @@
 - type: entity
   parent: FaxMachineBase
   id: FaxMachineSyndie
-  name: 辛迪加远程传真机 | syndicate long range fax machine
+  name: "syndicate long range fax machine"
   suffix: Syndicate
   components:
   - type: Sprite
@@ -137,7 +137,7 @@
 - type: entity
   parent: FaxMachineBase
   id: FaxMachineCaptain
-  name: 船长远程传真机 | captain long range fax machine
+  name: "captain long range fax machine"
   suffix: NukeCodes
   components:
   - type: FaxMachine

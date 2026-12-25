@@ -33,7 +33,7 @@
 - type: entity
   parent: BaseFoam
   id: Smoke
-  name: 烟雾 | smoke
+  name: "smoke"
   categories: [HideSpawnMenu]
   components:
   - type: Occluder
@@ -49,7 +49,7 @@
 - type: entity
   parent: BaseFoam
   id: TearGasSmoke
-  name: 催泪瓦斯 | tear gas
+  name: "tear gas"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -72,7 +72,7 @@
 - type: entity
   parent: Smoke
   id: WizardSmoke
-  name: 烟雾 | smoke
+  name: "smoke"
   categories: [HideSpawnMenu]
   components:
   - type: Smoke
@@ -81,7 +81,7 @@
 - type: entity
   parent: BaseFoam
   id: Foam
-  name: 泡沫 | foam
+  name: "foam"
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -113,7 +113,7 @@
 
 - type: entity
   id: MetalFoam
-  name: 泡沫金属 | metal foam
+  name: "metal foam"
   categories: [HideSpawnMenu]
   parent: Foam
   components:
@@ -139,7 +139,7 @@
 
 - type: entity
   id: IronMetalFoam
-  name: 铁金属泡沫 | iron metal foam
+  name: "iron metal foam"
   categories: [HideSpawnMenu]
   parent: MetalFoam
   components:
@@ -148,7 +148,7 @@
 
 - type: entity
   id: AluminiumMetalFoam
-  name: 铝金属泡沫 | aluminium metal foam
+  name: "aluminium metal foam"
   categories: [HideSpawnMenu]
   parent: MetalFoam
   components:
@@ -159,7 +159,7 @@
   abstract: true
   parent: StructureHealthBarrierWeak
   id: BaseFoamedMetal
-  name: 基体泡沫金属 | base foamed metal
+  name: "base foamed metal"
   placement:
     mode: SnapgridCenter
     snap:
@@ -200,8 +200,8 @@
 
 - type: entity
   id: FoamedIronMetal
-  name: 泡沫铁金属 | foamed iron metal
-  description: "用于密封船体破口。 | For sealing hull breaches."
+  name: "foamed iron metal"
+  description: "For sealing hull breaches."
   parent: BaseFoamedMetal
   components:
   - type: Sprite
@@ -223,8 +223,8 @@
 - type: entity
   parent: BaseFoamedMetal
   id: FoamedAluminiumMetal
-  name: 泡沫铝金属 | foamed aluminium metal
-  description: "泡沫铝手榴弹残留的稀疏泡沫。易被摧毁。 | Leftover sparse foam from an aluminum foam grenade. Easily destroyed."
+  name: "foamed aluminium metal"
+  description: "Leftover sparse foam from an aluminum foam grenade. Easily destroyed."
   components:
   - type: Sprite
     drawdepth: Effects

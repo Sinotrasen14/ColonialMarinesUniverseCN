@@ -18,7 +18,7 @@ namespace Content.IntegrationTests.CMU14.Medical.Anatomy;
 public sealed class BaseSpeciesLungCompatibilityTest
 {
     [TestCase("CMMobSlimePerson")]
-    [TestCase("CMMobArachnid")]
+    [TestCase("CMMobMoth")]
     public async Task BaseSpeciesLungsBreatheAndOnlyTheirActualRemovalReducesCapacity(string prototype)
     {
         await using var pair = await PoolManager.GetServerClient();

@@ -4,8 +4,8 @@
 - type: entity
   parent: CMHealthAnalyzer
   id: CMUAutopsyScanner
-  name: Autopsy Scanner
-  description: Extracts information on wounds.
+  name: 尸检扫描仪
+  description: 提取伤口信息。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/colony_items.rsi
@@ -16,7 +16,7 @@
 # /obj/item/stack/nanopaste: repair nanites, 15 brute and 15 burn off a synthetic per use.
 - type: stack
   id: CMUNanopaste
-  name: Nanopaste
+  name: 纳米膏
   icon: { sprite: CMU14/Objects/CM13/colony_items.rsi, state: nanopaste }
   spawn: CMUNanopaste1
   maxCount: 10
@@ -24,8 +24,8 @@
 - type: entity
   parent: BaseItem
   id: CMUNanopaste
-  name: Nanopaste
-  description: A tube of paste containing swarms of repair nanites. Very effective in repairing robotic machinery.
+  name: 纳米膏
+  description: 一管含有大量修复纳米机器人的膏体。对修理机器人机械非常有效。
   suffix: Full
   components:
   - type: Sprite
@@ -55,8 +55,8 @@
 - type: entity
   parent: BaseItem
   id: CMUImplantCase
-  name: Glass Case
-  description: A case for holding an implant. This one is empty.
+  name: 玻璃盒
+  description: 用于存放植入物的盒子。这个是空的。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/colony_items.rsi
@@ -68,8 +68,8 @@
 - type: entity
   parent: BaseItem
   id: CMUListeningBugWeYu
-  name: Listening Device
-  description: A small, and disguisable, listening device. Switch it on and it relays everything said near it to a Weyland-Yutani frequency.
+  name: 窃听装置
+  description: 一个小巧且可伪装的窃听装置。打开后，它会将附近所说的一切转发到Weyland-Yutani频率。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/colony_items.rsi
@@ -86,8 +86,8 @@
 - type: entity
   parent: BaseItem
   id: CMUPropPortableGameKit
-  name: Portable Game Kit
-  description: A ThinkPad Systems Game-Bro Handheld (TSGBH, shortened). It can play chess, checkers, tri-d chess, and it also runs Byond! Except this one is out of batteries.
+  name: 便携游戏套件
+  description: 一台 ThinkPad Systems 游戏兄弟掌机（简称 TSGBH）。它可以下国际象棋、跳棋、三维国际象棋，还能运行 Byond！只不过这一台没电了。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/colony_items.rsi
@@ -100,8 +100,8 @@
 - type: entity
   parent: BaseItem
   id: CMUXenoParasiteCorpse
-  name: Facehugger
-  description: It has some sort of a tube at the end of its tail. It is not moving.
+  name: 抱脸虫
+  description: 它的尾巴末端有某种管子。它一动不动。
   suffix: Dead, Prop
   components:
   - type: Sprite
@@ -116,8 +116,8 @@
 - type: entity
   parent: OreBag
   id: CMUOreBagMiningSatchel
-  name: Mining Satchel
-  description: This little bugger can be used to store and transport ores. Magnetises any nearby ores when attached to a belt.
+  name: 采矿背包
+  description: 这个小东西可以用来储存和运输矿石。挂在腰带上时能吸附附近的矿石。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/ore_satchel.rsi
@@ -135,8 +135,8 @@
 - type: entity
   parent: BaseItem
   id: CMUKitchenTray
-  name: Tray
-  description: A metal tray to lay food on.
+  name: 托盘
+  description: 一个用来摆放食物的金属托盘。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUKitchenTray.rsi

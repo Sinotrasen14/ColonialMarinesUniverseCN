@@ -1,8 +1,8 @@
 - type: entity
-  name: 手电筒 | flashlight
+  name: "flashlight"
   parent: BaseItem
   id: FlashlightLantern
-  description: 它照亮通往自由的道路。 | It lights the way to freedom.
+  description: "It lights the way to freedom."
   components:
   - type: Tag
     tags:
@@ -76,10 +76,10 @@
     - Belt
 
 - type: entity
-  name: 安全手电 | seclite
+  name: "seclite"
   parent: [FlashlightLantern, BaseSecurityContraband]
   id: FlashlightSeclite
-  description: 保安使用的坚固手电筒。 | A robust flashlight used by security.
+  description: "A robust flashlight used by security."
   components:
   - type: Tag
     tags:

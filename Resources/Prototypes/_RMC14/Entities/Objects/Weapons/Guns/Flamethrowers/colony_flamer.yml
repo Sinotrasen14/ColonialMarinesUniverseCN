@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponGun, BaseItem, RMCBaseAttachableHolder]
   id: RMCWeaponFlamerColony
-  name: LC9焚化炉装置
-  description: LC9是一种大型、笨重的焚化炉，专为民用设计，底部有一个独特的火焰强度开关。低强度档可用作焊炬，高强度档用于处理有机物和清理垃圾。该开关卡在高强度档上。
+  name: "LC9 incinerator unit"
+  description: "The LC9 is a large, bulky incinerator designed for civilian use with a unique flame intensity switch on the bottom. The low-intensity setting serves as a welding torch, with the high-intensity setting used for organic matter disposal and waste clearing. The switch is jammed to the high-intensity setting."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Flamethrower/colony.rsi
@@ -81,12 +81,12 @@
     visuals:
       enum.RMCFlamerVisualLayers.Strip:
         enum.RMCFlamerVisualLayers.Strip:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.RMCIgniterVisuals.Ignited:
         enum.RMCIgniterVisuals.Ignited:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Tag
     tags:
     - RMCTankFlamerColony
@@ -99,8 +99,8 @@
 - type: entity
   parent: RMCBaseTankFlamer
   id: RMCTankFlamerColony
-  name: LC9 火焰喷射器燃料罐
-  description: 用于储存燃料的燃料罐，供 LC9 焚烧装置使用。小心搬运。
+  name: "LC9 flamer tank"
+  description: "A fuel tank used to store fuel for use in the LC9 incinerator unit. Handle with care."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/flamethrower.rsi

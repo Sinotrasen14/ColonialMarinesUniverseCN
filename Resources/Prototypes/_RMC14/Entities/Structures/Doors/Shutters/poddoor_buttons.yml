@@ -1,7 +1,7 @@
 - type: entity
   id: RMCPodDoorButton
-  name: 按钮
-  description: 用于门的遥控开关。
+  name: "button"
+  description: "A remote control-switch for a door."
   placement:
     mode: SnapgridCenter
     snap:
@@ -29,8 +29,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
   - type: ApcPowerReceiver
     powerLoad: 4 # CMU14
   - type: RMCPowerReceiver
@@ -44,14 +44,14 @@
 - type: entity
   parent: RMCPodDoorButton
   id: RMCPodDoorButtonShip
-  name: 按钮
-  description: 一个执行基本操作的基本按钮。
+  name: "button"
+  description: "A basic button that does basic things."
 
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonMP
-  name: 按钮
-  description: 一个仅限宪兵使用的按钮。
+  name: "button"
+  description: "A button locked to Military Police."
   suffix: Locked, Brig & Command
   components:
   - type: AccessReader
@@ -60,8 +60,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonCommand
-  name: 按钮
-  description: 一个锁定到 Command 键的基础按钮。
+  name: "button"
+  description: "A basic button locked to Command."
   suffix: Locked, Command
   components:
   - type: AccessReader
@@ -70,8 +70,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonSeniorCommand
-  name: 按钮
-  description: 一个基础按钮，仅限高级指挥部使用。
+  name: "button"
+  description: "A basic button locked to Senior Command."
   suffix: Locked, Senior Command
   components:
   - type: AccessReader
@@ -80,8 +80,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonPilot
-  name: 按钮
-  description: 一个仅限飞行员和机组负责人使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to pilots and crew chiefs."
   suffix: Locked, Dropship & Command
   components:
   - type: AccessReader
@@ -90,8 +90,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonRequisitions
-  name: 按钮
-  description: 一个仅供请购人员使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to requisitions staff."
   suffix: Locked, Requisitions & Command
   components:
   - type: AccessReader
@@ -100,8 +100,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonKitchen
-  name: 按钮
-  description: 仅限厨房员工使用的基本按钮。
+  name: "button"
+  description: "A basic button locked to kitchen staff."
   suffix: Locked, Kitchen & Command
   components:
   - type: AccessReader
@@ -110,8 +110,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonEngineering
-  name: 按钮
-  description: 一个仅限工程人员使用的基本按钮。
+  name: "button"
+  description: "A basic button locked to engineering staff."
   suffix: Locked, Engineering & Command
   components:
   - type: AccessReader
@@ -120,8 +120,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonVehicle
-  name: 按钮
-  description: 一个仅供载具乘员使用的基本按钮。
+  name: "button"
+  description: "A basic button locked to Vehicle Crewmen."
   suffix: Locked, Vehicle Crewmen & Command
   components:
   - type: AccessReader
@@ -130,8 +130,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonOrdnance
-  name: 按钮
-  description: 一个仅限军械技师使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to Ordnance Techs."
   suffix: Locked, Ordnance & Command
   components:
   - type: AccessReader
@@ -140,8 +140,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonMedical
-  name: 按钮
-  description: 一个仅限医务人员使用的基本按钮。
+  name: "button"
+  description: "A basic button locked to medical staff."
   suffix: Locked, Medical & Command
   components:
   - type: AccessReader
@@ -150,8 +150,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonMorgue
-  name: 按钮
-  description: 一个仅供医务人员使用的基本按钮。
+  name: "button"
+  description: "A basic button locked to medical staff."
   suffix: Locked, Morgue
   components:
   - type: AccessReader
@@ -160,8 +160,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonChemistry
-  name: 按钮
-  description: 一个锁定到化学的基础按钮。
+  name: "button"
+  description: "A basic button locked to chemistry."
   suffix: Locked, Chemistry & Command
   components:
   - type: AccessReader
@@ -170,8 +170,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonResearch
-  name: 按钮
-  description: 一个仅限研究人员使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to research staff."
   suffix: Locked, Research & Command
   components:
   - type: AccessReader
@@ -180,8 +180,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonSynth
-  name: 按钮
-  description: 一个锁定至 Synthetics 的基础按钮。
+  name: "button"
+  description: "A basic button locked to Synthetics."
   suffix: Locked, Synthetic
   components:
   - type: AccessReader
@@ -190,8 +190,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonCMO
-  name: 按钮
-  description: 一个仅限首席医疗官使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to the Chief Medical Officer."
   suffix: Locked, CMO
   components:
   - type: AccessReader
@@ -200,8 +200,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonCE
-  name: 按钮
-  description: 一个仅限总工程师使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to the Chief Engineer."
   suffix: Locked, CE
   components:
   - type: AccessReader
@@ -210,8 +210,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonCO
-  name: 按钮
-  description: 一个基础按钮，锁定于指挥官。
+  name: "button"
+  description: "A basic button locked to the Commanding Officer."
   suffix: Locked, CO
   components:
   - type: AccessReader
@@ -220,8 +220,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonSEA
-  name: 按钮
-  description: 一个仅限高级士兵顾问使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to Senior Enlisted Advisors."
   suffix: Locked, SEA
   components:
   - type: AccessReader
@@ -230,8 +230,8 @@
 - type: entity
   parent: RMCPodDoorButtonShip
   id: RMCPodDoorButtonArmory
-  name: 按钮
-  description: 一个锁定到 Armory 的基础按钮。
+  name: "button"
+  description: "A basic button locked to Armory."
   suffix: Locked, Armory
   components:
   - type: AccessReader
@@ -242,8 +242,8 @@
 - type: entity
   parent: RMCPodDoorButton
   id: RMCPodDoorButtonBigRed
-  name: 按钮
-  description: 一扇门的遥控开关。
+  name: "button"
+  description: "A remote control-switch for a door."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/door_button_br.rsi
@@ -256,14 +256,14 @@
 - type: entity
   parent: RMCPodDoorButtonBigRed
   id: RMCPodDoorButtonBigRedShip
-  name: 按钮
-  description: 一个执行基本功能的普通按钮。
+  name: "button"
+  description: "A basic button that does basic things."
 
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedMP
-  name: 按钮
-  description: 仅限宪兵使用的按钮。
+  name: "button"
+  description: "A button locked to Military Police."
   suffix: Locked, Brig & Command
   components:
   - type: AccessReader
@@ -272,8 +272,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedCommand
-  name: 按钮
-  description: 一个锁定到 Command 的基本按钮。
+  name: "button"
+  description: "A basic button locked to Command."
   suffix: Locked, Command
   components:
   - type: AccessReader
@@ -282,8 +282,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedSeniorCommand
-  name: 按钮
-  description: 一个锁定至高级指挥部的基础按钮。
+  name: "button"
+  description: "A basic button locked to Senior Command."
   suffix: Locked, Senior Command
   components:
   - type: AccessReader
@@ -292,8 +292,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedPilot
-  name: 按钮
-  description: 一个仅限飞行员和机务长使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to pilots and crew chiefs."
   suffix: Locked, Dropship & Command
   components:
   - type: AccessReader
@@ -302,8 +302,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedRequisitions
-  name: 按钮
-  description: 一个仅供请购人员使用的基本按钮。
+  name: "button"
+  description: "A basic button locked to requisitions staff."
   suffix: Locked, Requisitions & Command
   components:
   - type: AccessReader
@@ -312,8 +312,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedKitchen
-  name: 按钮
-  description: 一个仅供厨房员工使用的基本按钮。
+  name: "button"
+  description: "A basic button locked to kitchen staff."
   suffix: Locked, Kitchen & Command
   components:
   - type: AccessReader
@@ -322,8 +322,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedEngineering
-  name: 按钮
-  description: 一个仅限工程人员使用的基本按钮。
+  name: "button"
+  description: "A basic button locked to engineering staff."
   suffix: Locked, Engineering & Command
   components:
   - type: AccessReader
@@ -332,8 +332,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedVehicle
-  name: 按钮
-  description: 一个基础按钮，仅限载具乘员使用。
+  name: "button"
+  description: "A basic button locked to Vehicle Crewmen."
   suffix: Locked, Vehicle Crewmen & Command
   components:
   - type: AccessReader
@@ -342,8 +342,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedOrdnance
-  name: 按钮
-  description: 一个仅限军械技师使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to Ordnance Techs."
   suffix: Locked, Ordnance & Command
   components:
   - type: AccessReader
@@ -352,8 +352,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedMedical
-  name: 按钮
-  description: 仅供医务人员使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to medical staff."
   suffix: Locked, Medical & Command
   components:
   - type: AccessReader
@@ -362,8 +362,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedChemistry
-  name: 按钮
-  description: 一个锁定于化学的基础按钮。
+  name: "button"
+  description: "A basic button locked to chemistry."
   suffix: Locked, Chemistry & Command
   components:
   - type: AccessReader
@@ -372,8 +372,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedResearch
-  name: 按钮
-  description: 一个仅限研究人员使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to research staff."
   suffix: Locked, Research & Command
   components:
   - type: AccessReader
@@ -382,8 +382,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedSynth
-  name: 按钮
-  description: 一个锁定到 Synthetics 的基本按钮。
+  name: "button"
+  description: "A basic button locked to Synthetics."
   suffix: Locked, Synthetic
   components:
   - type: AccessReader
@@ -392,8 +392,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedCMO
-  name: 按钮
-  description: 一个仅限首席医疗官使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to the Chief Medical Officer."
   suffix: Locked, CMO
   components:
   - type: AccessReader
@@ -402,8 +402,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedCE
-  name: 按钮
-  description: 一个专属于首席工程师的基础按钮。
+  name: "button"
+  description: "A basic button locked to the Chief Engineer."
   suffix: Locked, CE
   components:
   - type: AccessReader
@@ -412,8 +412,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedCO
-  name: 按钮
-  description: 一个仅限指挥官使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to the Commanding Officer."
   suffix: Locked, CO
   components:
   - type: AccessReader
@@ -422,8 +422,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedSEA
-  name: 按钮
-  description: 一个仅限高级士兵顾问使用的基础按钮。
+  name: "button"
+  description: "A basic button locked to Senior Enlisted Advisors."
   suffix: Locked, SEA
   components:
   - type: AccessReader
@@ -432,8 +432,8 @@
 - type: entity
   parent: RMCPodDoorButtonBigRedShip
   id: RMCPodDoorButtonBigRedArmory
-  name: 按钮
-  description: 一个锁定至军械库的基础按钮。
+  name: "button"
+  description: "A basic button locked to Armory."
   suffix: Locked, Armory
   components:
   - type: AccessReader
@@ -452,7 +452,7 @@
 - type: entity
   parent: RMCPodDoorButtonWeYa
   id: RMCPodDoorButtonWeYaOfficeDoor
-  name: 办公室门百叶窗
+  name: "Office Door Shutter"
   components:
   - type: RMCDoorButton
     id: cl_office_door
@@ -460,7 +460,7 @@
 - type: entity
   parent: RMCPodDoorButtonWeYa
   id: RMCPodDoorButtonWeYaOfficeWindows
-  name: 办公室窗户百叶窗
+  name: "Office Windows Shutters"
   components:
   - type: RMCDoorButton
     id: cl_office_windows
@@ -468,7 +468,7 @@
 - type: entity
   parent: RMCPodDoorButtonWeYa
   id: RMCPodDoorButtonWeYaOfficeRoomDivider
-  name: 房间隔断
+  name: "Room Divider"
   components:
   - type: RMCDoorButton
     id: RoomDivider
@@ -476,7 +476,7 @@
 - type: entity
   parent: RMCPodDoorButtonWeYa
   id: RMCPodDoorButtonWeYaOfficeEvacPod
-  name: 撤离舱门控制
+  name: "Evac Pod Door Control"
   components:
   - type: RMCDoorButton
     id: cl_evac
@@ -484,7 +484,7 @@
 - type: entity
   parent: RMCPodDoorButtonWeYa
   id: RMCPodDoorButtonWeYaOfficeQuarterDoor
-  name: 四分之一门百叶窗
+  name: "Quarter Door Shutter"
   components:
   - type: RMCDoorButton
     id: cl_quarter_door
@@ -492,7 +492,7 @@
 - type: entity
   parent: RMCPodDoorButtonWeYa
   id: RMCPodDoorButtonWeYaOfficeMaintenanceDoor
-  name: 维护门卷帘
+  name: "Maintenance Door Shutter"
   components:
   - type: RMCDoorButton
     id: cl_quarter_maintenance
@@ -500,7 +500,7 @@
 - type: entity
   parent: RMCPodDoorButtonWeYa
   id: RMCPodDoorButtonWeYaOfficeQuarterWindows
-  name: 后三角窗百叶窗
+  name: "Quarter Windows Shutters"
   components:
   - type: RMCDoorButton
     id: cl_quarter_windows
@@ -516,7 +516,7 @@
 - type: entity
   parent: RMCPodDoorButton
   id: RMCPodDoorButtonHybrisaCavesLockdown
-  name: 洞穴封锁
+  name: "Caves Lockdown"
   suffix: Hybrisa
   components:
   - type: RMCDoorButton

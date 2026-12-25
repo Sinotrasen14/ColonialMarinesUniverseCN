@@ -1,7 +1,7 @@
 # Types
-satiation-type-hunger = 饥饿
-satiation-type-thirst = 口渴
-satiation-type-chemicals = 化学物质
+satiation-type-hunger = hunger
+satiation-type-thirst = thirst
+satiation-type-chemicals = chemicals
 
 # Other
-satiation-not-enough-hunger = 你太饿了！
+satiation-not-enough-hunger = You are too hungry!

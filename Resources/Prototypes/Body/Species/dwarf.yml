@@ -84,16 +84,16 @@
       LegRight: OrganDwarfLegRight
       FootLeft: OrganDwarfFootLeft
       FootRight: OrganDwarfFootRight
-      Brain: OrganHumanBrain
+      Brain: CMUOrganHumanBrain # CMU14
       Eyes: OrganDwarfEyes
       Tongue: OrganHumanTongue
       Appendix: OrganHumanAppendix
       Ears: OrganHumanEars
-      Lungs: OrganHumanLungs
-      Heart: OrganDwarfHeart
-      Stomach: OrganDwarfStomach
-      Liver: OrganDwarfLiver
-      Kidneys: OrganHumanKidneys
+      Lungs: CMUOrganHumanLungs # CMU14
+      Heart: CMUOrganHumanHeart # CMU14
+      Stomach: CMUOrganHumanStomach # CMU14
+      Liver: CMUOrganHumanLiver # CMU14
+      Kidneys: CMUOrganHumanKidneys # CMU14
   - type: Hands
     leftHandDisplacement:
       sizeMaps:
@@ -178,7 +178,7 @@
     metabolizerTypes: [ Dwarf ]
 
 - type: entity
-  parent: [ OrganHumanTorso, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesTorso, OrganHumanTorso, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfTorso
   components:
   - type: VisualOrganMarkings
@@ -220,7 +220,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanHead, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesHead, OrganHumanHead, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfHead
   components:
   - type: VisualOrganMarkings
@@ -262,7 +262,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanArmLeft, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesArm, OrganHumanArmLeft, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfArmLeft
   components:
   - type: VisualOrganMarkings
@@ -274,7 +274,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanArmRight, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesArm, OrganHumanArmRight, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfArmRight
   components:
   - type: VisualOrganMarkings
@@ -286,7 +286,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanHandRight, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesHand, OrganHumanHandRight, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfHandRight
   components:
   - type: VisualOrganMarkings
@@ -298,7 +298,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanHandLeft, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesHand, OrganHumanHandLeft, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfHandLeft
   components:
   - type: VisualOrganMarkings
@@ -310,7 +310,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanLegLeft, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesLeg, OrganHumanLegLeft, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfLegLeft
   components:
   - type: VisualOrganMarkings
@@ -322,7 +322,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanLegRight, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesLeg, OrganHumanLegRight, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfLegRight
   components:
   - type: VisualOrganMarkings
@@ -334,7 +334,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanFootLeft, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesFoot, OrganHumanFootLeft, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfFootLeft
   components:
   - type: VisualOrganMarkings
@@ -346,7 +346,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanFootRight, OrganDwarfAppearance ]
+  parent: [ CMUPartSpeciesFoot, OrganHumanFootRight, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfFootRight
   components:
   - type: VisualOrganMarkings
@@ -358,7 +358,7 @@
             state: dwarfism
 
 - type: entity
-  parent: [ OrganHumanEyes, OrganDwarfAppearance ]
+  parent: [ CMUOrganSpeciesEyes, OrganHumanEyes, OrganDwarfAppearance ] # CMU14
   id: OrganDwarfEyes
   components:
   - type: VisualOrgan

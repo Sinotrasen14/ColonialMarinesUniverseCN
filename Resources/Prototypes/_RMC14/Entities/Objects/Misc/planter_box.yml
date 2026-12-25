@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructure
   id: RMCPlanterBox
-  name: 种植箱
-  description: 根格半埋在种植箱内。
+  name: "grow box"
+  description: "A root lattice is half buried inside the grow box."
   placement:
     mode: SnapgridCenter
   components:
@@ -39,8 +39,8 @@
 - type: entity
   parent: RMCPlanterBox
   id: RMCSoilNet
-  name: 土壤网
-  description: 科学家利用这些悬挂网在一小片地面上叠加网格以进行研究。
+  name: "soil net"
+  description: "Scientists use these suspended nets to superimpose a grid over a patch of ground for study."
   components:
   - type: Sprite
     state: soil_grid

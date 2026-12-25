@@ -1,8 +1,8 @@
 - type: entity
-  name: 水培盘 | hydroponics tray
+  name: "hydroponics tray"
   parent: [BaseHydroponicsSoil, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible]
   id: hydroponicsTray
-  description: 星际级太空农场种植盘，可实现作物的快速生长与选择性育种。只是……要留意太空杂草。 | An interstellar-grade space farmplot allowing for rapid growth and selective breeding of crops. Just... keep in mind the space weeds.
+  description: "An interstellar-grade space farmplot allowing for rapid growth and selective breeding of crops. Just... keep in mind the space weeds."
   components:
   - type: Fixtures
     fixtures:
@@ -46,24 +46,24 @@
     visuals:
       enum.PlantTrayVisuals.HealthLight:
         health_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PlantTrayVisuals.WaterLight:
         water_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PlantTrayVisuals.NutritionLight:
         nutri_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PlantTrayVisuals.AlertLight:
         undefined_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PlantTrayVisuals.HarvestLight:
         harvest_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: PlantTray
     drawWarnings: true
     wateringSound:

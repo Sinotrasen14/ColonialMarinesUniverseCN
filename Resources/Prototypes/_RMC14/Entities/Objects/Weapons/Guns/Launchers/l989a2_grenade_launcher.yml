@@ -1,9 +1,9 @@
 - type: entity
-  name: L989A2 多发榴弹发射器
+  name: "L989A2 multiple grenade launcher"
   suffix: PVE
   parent: [RMCBaseWeaponGrenadeLauncher]
   id: RMCRoyalGrenadeLauncher
-  description: 皇家皇冠陆战队装备的一种轻型支援武器。使用小型20毫米榴弹，威力不及大口径榴弹发射器，但射速弥补了这一不足。
+  description: "A lightweight support weapon fielded by the Royal Crown Marines. Chambered in small 20mm grenades, it lacks the punch of larger bore grenade launchers, but makes up for that in rate of fire."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/GrenadeLaunchers/rcmgl.rsi

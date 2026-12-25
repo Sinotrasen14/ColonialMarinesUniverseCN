@@ -1,8 +1,8 @@
-cmu-insfor-ballot-title = Выбор фракции ячейки
-cmu-insfor-ballot-briefing = Сводка
-cmu-insfor-ballot-available = Доступны
-cmu-insfor-ballot-unavailable = Недоступны в раунде
-cmu-insfor-ballot-remaining = Осталось { $seconds } с
-cmu-insfor-ballot-no-briefing = Сводка отсутствует.
-cmu-insfor-ballot-vote = Голосовать
-cmu-insfor-ballot-exclude = Исключить фракцию
+cmu-insfor-ballot-title = 选择单元格派系
+cmu-insfor-ballot-briefing = 简报
+cmu-insfor-ballot-available = 可用
+cmu-insfor-ballot-unavailable = 本轮不可用
+cmu-insfor-ballot-remaining = 剩余 { $seconds } 秒
+cmu-insfor-ballot-no-briefing = 无简报。
+cmu-insfor-ballot-vote = 投票
+cmu-insfor-ballot-exclude = 排除派系

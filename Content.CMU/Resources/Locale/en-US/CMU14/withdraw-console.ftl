@@ -1,56 +1,56 @@
 # Popup messages
-withdraw-console-locked = 控制台已锁定。刷两张已授权的身份卡以解锁。
-withdraw-console-id-unbound = 此身份卡没有注册所有者。
-withdraw-console-id-wrong-faction = 访问被拒绝。此身份卡不属于已授权的阵营成员。
-withdraw-console-id-already-swiped = 此人的凭证已被接受。
-withdraw-console-id-accepted = 身份卡已接受（{ $count }/2）。再刷一张已授权的身份卡。
-withdraw-console-unlocked = 控制台已解锁。撤离协议现已可用。
-withdraw-console-dropdown-blocked = 撤离进行中：空投舱循环降落已锁定。你仍可返回飞船。
-withdraw-console-faction-not-allowed = 当前行动中，此阵营未被授权撤离。
-withdraw-console-gamemode-disabled = 在回应求救信号时无法撤回。
+withdraw-console-locked = Console locked. Swipe two authorized IDs to unlock.
+withdraw-console-id-unbound = This ID has no registered owner.
+withdraw-console-id-wrong-faction = Access denied. This ID does not belong to an authorized faction member.
+withdraw-console-id-already-swiped = This individual's credentials have already been accepted.
+withdraw-console-id-accepted = ID accepted ({ $count }/2). Swipe one more authorized ID.
+withdraw-console-unlocked = Console unlocked. Withdraw protocol is now available.
+withdraw-console-dropdown-blocked = Withdrawal in progress: dropship cycle-down is locked. You may still return to the ship.
+withdraw-console-faction-not-allowed = This faction cannot use the console during the current operation.
+withdraw-console-gamemode-disabled = This console is unavailable when responding to a distress signal.
 
 # Mid-withdrawal announcement (fires at half the total withdraw duration)
-withdraw-console-announcement = { $faction } 撤离通知：正式撤离已启动。撤离将在 { $minutes } 分钟后完成。所有人员应准备撤离。
+withdraw-console-announcement = { $faction } WITHDRAWAL NOTICE: Formal withdrawal has been initiated. Withdrawal will complete in { $minutes } minutes. All personnel should prepare for evacuation.
 
 # Hijack lock milestone (~1/3 time remaining)
-withdraw-console-announcement-hijack-lock = { $faction } 撤离：剩余 { $minutes } 分钟。
+withdraw-console-announcement-hijack-lock = { $faction } WITHDRAWAL: { $minutes } minutes remaining.
 
 # Dropdown lock milestone (~1/6 time remaining)
-withdraw-console-announcement-dropdown-lock = { $faction } 撤离：剩余 { $minutes } 分钟。所有前往地表的循环降落操作现已锁定。
+withdraw-console-announcement-dropdown-lock = { $faction } WITHDRAWAL: { $minutes } minutes remaining. All cycle-down operations to the surface are now locked.
 
 # UI labels
-withdraw-console-ui-status-locked = 控制台已锁定。刷两张已授权的身份卡。
-withdraw-console-ui-status-ready = 控制台已解锁。撤离协议可用。
-withdraw-console-ui-status-active = 撤离进行中
-withdraw-console-ui-round-ended = 行动已结束。
-withdraw-console-ui-unlocked = 控制台已解锁（已验证 2/2 张身份卡）
-withdraw-console-ui-swipe-count = 已验证 { $count }/2 张身份卡
-withdraw-console-ui-timer = 剩余 { $minutes }分 { $seconds }秒
-withdraw-console-ui-stalemate-toggle = 切换僵局
-withdraw-console-ui-stalemate-cancel = 取消僵局
-withdraw-console-ui-title = 撤离控制台
-withdraw-console-ui-initiate = 启动撤离
-withdraw-console-ui-cancel = 取消撤离
-withdraw-console-ui-confirm = 确认
-withdraw-console-ui-crt-heading = 撤离控制
-withdraw-console-ui-crt-heading-faction = 撤离控制 // { $faction }
-withdraw-console-ui-crt-subheading = 行动终止协议 // 双重授权
-withdraw-console-ui-crt-auth = 指挥授权
-withdraw-console-ui-crt-timer = 距撤离剩余时间
-withdraw-console-ui-crt-stalemate-proposed = 已提出僵局提议
-withdraw-console-ui-crt-status-locked = 已锁定
-withdraw-console-ui-crt-status-ready = 已就绪
-withdraw-console-ui-crt-status-active = 正在撤离
-withdraw-console-ui-crt-status-concluded = 已结束
+withdraw-console-ui-status-locked = Console locked. Swipe two authorized IDs.
+withdraw-console-ui-status-ready = Console unlocked. Withdraw protocol available.
+withdraw-console-ui-status-active = WITHDRAWAL IN PROGRESS
+withdraw-console-ui-round-ended = Operation concluded.
+withdraw-console-ui-unlocked = Console unlocked (2/2 IDs verified)
+withdraw-console-ui-swipe-count = { $count }/2 IDs verified
+withdraw-console-ui-timer = { $minutes }m { $seconds }s remaining
+withdraw-console-ui-stalemate-toggle = Toggle Stalemate
+withdraw-console-ui-stalemate-cancel = Cancel Stalemate
+withdraw-console-ui-title = Withdraw Console
+withdraw-console-ui-initiate = Initiate Withdraw
+withdraw-console-ui-cancel = Cancel Withdrawal
+withdraw-console-ui-confirm = CONFIRM
+withdraw-console-ui-crt-heading = WITHDRAWAL CONTROL
+withdraw-console-ui-crt-heading-faction = WITHDRAWAL CONTROL // { $faction }
+withdraw-console-ui-crt-subheading = OPERATION TERMINATION PROTOCOL // DUAL AUTHORIZATION
+withdraw-console-ui-crt-auth = COMMAND AUTHORIZATION
+withdraw-console-ui-crt-timer = TIME TO WITHDRAWAL
+withdraw-console-ui-crt-stalemate-proposed = STALEMATE PROPOSED
+withdraw-console-ui-crt-status-locked = LOCKED
+withdraw-console-ui-crt-status-ready = ARMED
+withdraw-console-ui-crt-status-active = WITHDRAWING
+withdraw-console-ui-crt-status-concluded = CONCLUDED
 
 # Round end messages
-withdraw-console-round-end-withdrawn = { $faction } 已正式退出行动。此次交战以 { $faction } 的轻微失败告终。
-withdraw-console-round-end-stalemate = 双方阵营已同意进入僵局。此次交战以平局告终。
+withdraw-console-round-end-withdrawn = { $faction } has formally withdrawn from the operation. The engagement ends as a minor loss for { $faction }.
+withdraw-console-round-end-stalemate = Both factions have agreed to a stalemate. The engagement ends in a draw.
 
 # Colony-specific
-withdraw-console-colony-evac-enabled = 殖民地撤离已确认。救生艇燃料系统现已激活。撤离已在 10 分钟标记处获得授权。
 cmu-command-console-unlocked = Console unlocked.
 cmu-colony-stalemate-locked = Console locked. Swipe a colony administrator keycard to unlock.
 cmu-colony-stalemate-title = Colony Stalemate Console
 cmu-colony-stalemate-help = The operation ends in a draw if every participating faction agrees.
 cmu-colony-stalemate-propose = Propose Stalemate
+

@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCAreaBase
   id: RMCAreaHF
-  name: 奥尔什方
+  name: "Haurchefant"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/hybrisareas.rsi
@@ -27,7 +27,7 @@
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFHypersleepStorageA
-  name: 超睡眠储藏库
+  name: "Hypersleep Storage"
   components:
   - type: Sprite
     state: medical
@@ -35,7 +35,7 @@
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFHypersleepGearLockers
-  name: 超睡眠装备储物柜
+  name: "Hypersleep Gear Lockers"
   components:
   - type: Sprite
     state: derelictship
@@ -43,37 +43,37 @@
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFMessHall
-  name: 食堂
+  name: "Mess Hall"
 
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFBathroom
-  name: 浴室
+  name: "Bathroom"
 
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFOffice
-  name: 办公室
+  name: "Office"
 
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFEngineering
-  name: 工程
+  name: "Engineering"
 
 - type: entity
   parent: RMCAreaHFEngineering
   id: RMCAreaHFSyntheticCloset
-  name: 合成衣柜
+  name: "Synthetic Closet"
 
 - type: entity
   parent: RMCAreaHFEngineering
   id: RMCAreaHFAICore
-  name: AI核心
+  name: "AI Core"
 
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFDisposals
-  name: 处置
+  name: "Disposals"
   components:
   - type: Sprite
     state: recycling
@@ -81,7 +81,7 @@
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFMedical
-  name: 医疗
+  name: "Medical"
   components:
   - type: Sprite
     state: medical
@@ -89,7 +89,7 @@
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFBriefRoom
-  name: 简报室
+  name: "Briefing Room"
   components:
   - type: Sprite
     state: caves_central
@@ -97,12 +97,12 @@
 - type: entity
   parent: RMCAreaHFBriefRoom
   id: RMCAreaHFCommandDeck
-  name: 原力指挥甲板
+  name: "Force Command Deck"
 
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFPrep
-  name: 部队准备
+  name: "Force Prep"
   components:
   - type: Sprite
     state: security_hub
@@ -110,12 +110,12 @@
 - type: entity
   parent: RMCAreaHFPrep
   id: RMCAreaHFArmoury
-  name: 部队军械库
+  name: "Force Armoury"
 
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFHangar
-  name: 机库
+  name: "Hangar"
   components:
   - type: Sprite
     state: lz
@@ -123,12 +123,12 @@
 - type: entity
   parent: RMCAreaHFHangar
   id: RMCAreaHFHangar2
-  name: 下层机库
+  name: "Lower Hangar"
 
 - type: entity
   parent: RMCAreaHF
   id: RMCAreaHFOOB
-  name: 越界
+  name: "Out Of Bounds"
   components:
   - type: Sprite
     state: oob

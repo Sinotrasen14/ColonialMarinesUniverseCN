@@ -114,11 +114,8 @@
         enabled: false
 
 - type: entity
-  name: P.A.C.M.A.N.型便携式发电机 | P.A.C.M.A.N.-type portable generator
-  description: |-
-    一种灵活的备用发电机，可为多种设备供电。
-    使用固体等离子体片运行，额定功率最高可达30 kW。 | A flexible backup generator for powering a variety of equipment.
-    Runs off solid plasma sheets and is rated for up to 30 kW.
+  name: "P.A.C.M.A.N.-type portable generator"
+  description: "A flexible backup generator for powering a variety of equipment.\nRuns off solid plasma sheets and is rated for up to 30 kW."
   parent: PortableGeneratorSwitchableBase
   id: PortableGeneratorPacman
   suffix: Plasma, 30 kW
@@ -135,11 +132,11 @@
     visuals:
       enum.GeneratorVisuals.Running:
         enum.GeneratorVisualLayers.Body:
-          true: {state: portgen0on}
-          false: {state: portgen0}
+          True: {state: portgen0on}
+          False: {state: portgen0}
         enum.GeneratorVisualLayers.Unlit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
   - type: Machine
     board: PortableGeneratorPacmanMachineCircuitboard
@@ -176,11 +173,8 @@
     supplyRampTolerance: 1500
 
 - type: entity
-  name: S.U.P.E.R.P.A.C.M.A.N.型便携式发电机 | S.U.P.E.R.P.A.C.M.A.N.-type portable generator
-  description: |-
-    一种为部门供电的先进发电机。
-    使用铀板运行，额定功率高达50千瓦。 | An advanced generator for powering departments.
-    Runs off uranium sheets and is rated for up to 50 kW.
+  name: "S.U.P.E.R.P.A.C.M.A.N.-type portable generator"
+  description: "An advanced generator for powering departments.\nRuns off uranium sheets and is rated for up to 50 kW."
   parent: PortableGeneratorSwitchableBase
   id: PortableGeneratorSuperPacman
   suffix: Uranium, 50 kW
@@ -197,11 +191,11 @@
     visuals:
       enum.GeneratorVisuals.Running:
         enum.GeneratorVisualLayers.Body:
-          true: {state: portgen1on}
-          false: {state: portgen1}
+          True: {state: portgen1on}
+          False: {state: portgen1}
         enum.GeneratorVisualLayers.Unlit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
   - type: Machine
     board: PortableGeneratorSuperPacmanMachineCircuitboard
@@ -235,13 +229,8 @@
 - type: entity
   parent: [SolutionTank, SolutionSmall, PortableGeneratorBase]
   id: PortableGeneratorJrPacman
-  name: J.R.P.A.C.M.A.N.型便携式发电机 | J.R.P.A.C.M.A.N.-type portable generator
-  description: |-
-    一台小型发电机，可在紧急情况下为单个房间供电。
-    使用焊接燃料运行，额定功率最高可达8千瓦。
-    适合3岁及以上人群使用。 | A small generator capable of powering individual rooms, in case of emergencies.
-    Runs off welding fuel and is rated for up to 8 kW.
-    Rated ages 3 and up.
+  name: "J.R.P.A.C.M.A.N.-type portable generator"
+  description: "A small generator capable of powering individual rooms, in case of emergencies.\nRuns off welding fuel and is rated for up to 8 kW.\nRated ages 3 and up."
   suffix: Welding Fuel, 8 kW
   components:
   - type: AmbientSound
@@ -271,11 +260,11 @@
     visuals:
       enum.GeneratorVisuals.Running:
         enum.GeneratorVisualLayers.Body:
-          true: {state: portgen3on}
-          false: {state: portgen3}
+          True: {state: portgen3on}
+          False: {state: portgen3}
         enum.GeneratorVisualLayers.Unlit:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
   - type: Machine
     board: PortableGeneratorJrPacmanMachineCircuitboard

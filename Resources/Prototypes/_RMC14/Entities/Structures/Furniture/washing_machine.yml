@@ -1,8 +1,8 @@
 - type: entity
   id: CMWashingMachine
   parent: BaseStructure
-  name: 洗衣机
-  description: WM-321 是一款坚固耐用的圆柱形强力设备，配备透明视窗。这一台无法运行。
+  name: "washing machine"
+  description: "The WM-321 is a rugged, cylindrical powerhouse, equipped with a transparent window. This one is not operational."
   placement:
     mode: SnapgridCenter
   components:
@@ -60,14 +60,14 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: washing_machine_open}
-          false: {state: washing_machine_closed}
+          True: {state: washing_machine_open}
+          False: {state: washing_machine_closed}
   - type: RMCMesonsNonviewable
 
 - type: entity
   parent: CMWashingMachine
   id: CMWashingMachineDouble
-  name: 洗衣机（双缸）
+  name: "washing machine (double)"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Furniture/washing_machine.rsi
@@ -80,5 +80,5 @@
     visuals:
       enum.OpenableVisuals.Opened:
         enum.OpenableVisuals.Layer:
-          true: {state: washing_machine_double_open}
-          false: {state: washing_machine_double_closed}
+          True: {state: washing_machine_double_open}
+          False: {state: washing_machine_double_closed}

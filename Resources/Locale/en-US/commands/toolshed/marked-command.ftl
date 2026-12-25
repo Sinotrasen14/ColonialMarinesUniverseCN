@@ -1,2 +1,2 @@
 command-description-marked =
-    以List<EntityUid>形式返回$marked的值。
+    Returns the value of $marked as a List<EntityUid>.

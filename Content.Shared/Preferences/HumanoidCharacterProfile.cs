@@ -379,7 +379,7 @@ namespace Content.Shared.Preferences
             {
                 "insurgency" => "Insurgency",
                 "colonyfall" => "ColonyFall",
-                "distresssignal" => "DistressSignal",
+                "distresssignal" or "nuclearwar" => "DistressSignal", // CMU14: share job and threat preferences.
                 // CMU14: Force on Force keeps its own preference store; military and colony
                 // role preferences are edited on the Force on Force tab directly.
                 "forceonforce" => "ForceOnForce",
@@ -595,6 +595,10 @@ namespace Content.Shared.Preferences
         {
             var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
             var random = IoCManager.Resolve<IRobustRandom>();
+
+            // CMU14: other species are a player's choice. New accounts, corpses and ghost roles stay human.
+            if (ignoredSpecies?.Contains(DefaultSpecies) != true)
+                return prototypeManager.Index(DefaultSpecies);
 
             var pool = prototypeManager.EnumeratePrototypes<SpeciesPrototype>()
                 .Where(x => ignoredSpecies == null ? x.RoundStart : x.RoundStart && !ignoredSpecies.Contains(x.ID))

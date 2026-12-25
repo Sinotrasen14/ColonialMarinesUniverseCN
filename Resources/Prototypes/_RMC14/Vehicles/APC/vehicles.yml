@@ -1,9 +1,10 @@
 - type: entity
   id: VehicleAPCBase # CMU14
   abstract: true
-  name: 装甲运兵车
-  description: 一辆坚固的装甲运兵车，装备用于战场支援。
+  name: "armored personnel carrier"
+  description: "A rugged armored personnel carrier outfitted for battlefield support."
   components:
+  - type: CMUVehicleHatches # CMU14
   - type: RMCNightVisionVisible # CMU14
     priority: -2
   - type: CMUVehicleBlastPenetration # CMU14: heavy ordnance replicates inside the cabin; grenades can't breach the armour.
@@ -263,8 +264,8 @@
 - type: entity
   parent: VehicleAPCBase
   id: VehicleAPCMed
-  name: 装甲运兵车（医疗）
-  description: 一辆配备检伤分类标记的医疗配置装甲运兵车。
+  name: "armored personnel carrier (medical)"
+  description: "A medical-configured APC outfitted with triage markings."
   components:
   - type: HardpointState
   - type: ContainerContainer
@@ -347,8 +348,8 @@
 - type: entity
   parent: VehicleAPCBase
   id: VehicleAPCCommand
-  name: 装甲运兵车（指挥型）
-  description: 一辆指挥型装甲运兵车，密布传感器和通信设备。
+  name: "armored personnel carrier (command)"
+  description: "A command-configured APC bristling with sensors and comms gear."
   components:
   - type: HardpointState
   - type: ContainerContainer
@@ -431,8 +432,8 @@
 - type: entity
   parent: VehicleAPCBase
   id: VehicleSPPAPC
-  name: UPP装甲运兵车
-  description: 为UPP部队配置的装甲运兵车。
+  name: "UPP armored personnel carrier"
+  description: "An armored personnel carrier configured for UPP forces."
   components:
   - type: HardpointState
   - type: ContainerContainer
@@ -590,8 +591,8 @@
 - type: entity
   parent: VehicleAPCBase
   id: VehicleAPCPMC
-  name: 维兰德-汤谷装甲运兵车
-  description: 由维兰德-汤谷的私人军事承包商运营的装甲运兵车。
+  name: "Weyland-Yutani armored personnel carrier"
+  description: "An armored personnel carrier operated by Weyland-Yutani's private military contractors."
   components:
   - type: HardpointState
   - type: ContainerContainer

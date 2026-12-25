@@ -1,8 +1,8 @@
 - type: entity
   id: HiveEggMorpherXeno
   parent: BaseHiveStructure
-  name: 卵变形者
-  description: 一个令人作呕的生物质发生器，散发着腐肉的恶臭。能够自行产生寄生虫。
+  name: "egg morpher"
+  description: "A disgusting biomass generator that reeks of rotting flesh. Capable of producing parasites on its own."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/hive_structures.rsi
@@ -75,8 +75,8 @@
 - type: entity
   id: HiveEggMorpherXenoConstructionNode
   parent: BaseHiveStructureNode
-  name: 卵变形器
-  description: 一个令人作呕的生物质发生器，散发着腐烂血肉的恶臭。看起来像是某种标记。
+  name: "Egg Morpher"
+  description: "A disgusting biomass generator that reeks of rotting flesh. Looks like a marker for something."
   suffix: Construction
   components:
   - type: Sprite

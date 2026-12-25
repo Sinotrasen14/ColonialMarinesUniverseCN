@@ -3,7 +3,7 @@
   - CMBaseDoor
   - CMBaseDoorConstructible
   id: CMAirlock
-  name: 气闸
+  name: "airlock"
   placement:
     mode: SnapgridCenter
   components:
@@ -36,7 +36,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockCommand
-  name: 指挥气闸
+  name: "command airlock"
   suffix: Command
   components:
   - type: Sprite
@@ -45,7 +45,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockEngineer
-  name: 工程气闸
+  name: "engineering airlock"
   suffix: Engineering
   components:
   - type: Sprite
@@ -54,7 +54,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockMedical
-  name: 医用气闸
+  name: "medical airlock"
   suffix: Medical
   components:
   - type: Sprite
@@ -63,7 +63,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockSecurity
-  name: 安全气闸
+  name: "security airlock"
   suffix: Security
   components:
   - type: Sprite
@@ -72,7 +72,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockMaint
-  name: 检修舱口
+  name: "maintenance hatch"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/maint_door.rsi
@@ -80,7 +80,7 @@
 - type: entity
   parent: CMAirlockMaint
   id: CMAirlockMaintReinforced
-  name: 加固维护舱口
+  name: "reinforced maintenance hatch"
   suffix: Reinforced
   components:
   - type: AirlockReceiverXenoClaws
@@ -96,7 +96,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockSecure
-  name: 安全气闸
+  name: "secure airlock"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/secure_door.rsi
@@ -104,7 +104,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockCell
-  name: 牢房门
+  name: "cell door"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/cell_door.rsi
@@ -112,7 +112,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockPrison
-  name: 检修舱口
+  name: "maintenance hatch"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/prison_door.rsi
@@ -120,7 +120,7 @@
 - type: entity
   parent: CMAirlock
   id: RMCAirlockHybrisa
-  name: 气闸
+  name: "airlock"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/hybrisa_door.rsi
@@ -128,7 +128,7 @@
 - type: entity
   parent: CMAirlock
   id: RMCAirlockHybrisaPersonal
-  name: 气闸
+  name: "airlock"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/hybrisa_personal_door.rsi
@@ -136,7 +136,7 @@
 - type: entity
   parent: CMAirlock
   id: RMCAirlockRusted
-  name: 气闸
+  name: "airlock"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/rusted_door.rsi
@@ -144,7 +144,7 @@
 - type: entity
   parent: CMAirlock
   id: RMCAirlockRustedWhite
-  name: 气闸
+  name: "airlock"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/rusted_white_door.rsi
@@ -153,7 +153,7 @@
 - type: entity
   parent: CMAirlock
   id: CMAirlockGlass
-  name: 玻璃气闸
+  name: "glass airlock"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/personal_door_glass.rsi
@@ -184,7 +184,7 @@
 - type: entity
   parent: CMAirlockGlass
   id: CMAirlockGlassEngineer
-  name: 工程气闸
+  name: "engineering airlock"
   suffix: Engineer
   components:
   - type: Sprite
@@ -193,7 +193,7 @@
 - type: entity
   parent: CMAirlockGlass
   id: CMAirlockGlassMedical
-  name: 医用气闸
+  name: "medical airlock"
   suffix: Medical
   components:
   - type: Sprite
@@ -202,7 +202,7 @@
 - type: entity
   parent: CMAirlockGlass
   id: CMAirlockGlassSecurity
-  name: 安全气闸
+  name: "security airlock"
   suffix: Security
   components:
   - type: Sprite
@@ -226,7 +226,7 @@
 - type: entity
   parent: CMAirlockGlass
   id: CMAirlockPrep
-  name: 准备气闸
+  name: "preparations airlock"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/prep_door.rsi
@@ -234,7 +234,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepAlpha
-  name: 阿尔法小队准备工作
+  name: "alpha squad preparations"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/prep_door_alpha.rsi
@@ -242,7 +242,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepBravo
-  name: 布拉沃小队准备工作
+  name: "bravo squad preparations"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/prep_door_bravo.rsi
@@ -250,7 +250,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepCharlie
-  name: 查理小队准备工作
+  name: "charlie squad preparations"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/prep_door_charlie.rsi
@@ -258,7 +258,7 @@
 - type: entity
   parent: CMAirlockPrep
   id: CMAirlockPrepDelta
-  name: 德尔塔小队准备工作
+  name: "delta squad preparations"
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Doors/Airlocks/prep_door_delta.rsi
@@ -273,7 +273,7 @@
 - type: entity
   parent: CMAirlock
   id: CMUAirlockUPPMaints
-  name: 维护舱口
+  name: "maintenance hatch"
   components:
   - type: Sprite
     sprite: CMU14/Structures/Walls/upp_door_maints.rsi
@@ -281,7 +281,7 @@
 - type: entity
   parent: CMAirlock
   id: CMUAirlockUPPGrey
-  name: 气闸
+  name: "airlock"
   components:
   - type: Sprite
     sprite: CMU14/Structures/Walls/upp_door_grey.rsi
@@ -289,7 +289,7 @@
 - type: entity
   parent: CMAirlock
   id: CMUAirlockUPPGreen
-  name: 气闸
+  name: "airlock"
   suffix: UPP
   components:
   - type: Sprite
@@ -298,7 +298,7 @@
 - type: entity
   parent: CMAirlockGlass
   id: CMUAirlockGlassGreenUPP
-  name: 玻璃气闸
+  name: "glass airlock"
   components:
   - type: Sprite
     sprite: CMU14/Structures/Walls/upp_door_greenglass.rsi
@@ -306,7 +306,7 @@
 - type: entity
   parent: CMAirlockGlass
   id: CMUAirlockGlassGreyUPP
-  name: 玻璃气闸
+  name: "glass airlock"
   components:
   - type: Sprite
     sprite: CMU14/Structures/Walls/upp_door_greyglass.rsi

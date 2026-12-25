@@ -1,0 +1,11 @@
+hand-labeler-ui-header = 手持标签机
+hand-labeler-current-text-label = 标签：
+hand-labeler-ui-reset-label-text = 重置
+hand-labeler-ui-clear-label-text = 清除
+hand-labeler-successfully-applied = 标签已成功贴上
+hand-labeler-successfully-removed = 标签已成功取下
+hand-labeler-has-label = 此物体上贴着一张标签，上面写着“{$label}”
+hand-labeler-remove-label-text = 取下标签
+hand-labeler-add-label-text = 贴上标签
+hand-labeler-examine-blank = 标签文字是空白的。
+hand-labeler-examine-label-text = 标签文字是“{$label-text}”。

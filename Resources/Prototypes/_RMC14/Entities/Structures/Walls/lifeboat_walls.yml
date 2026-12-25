@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCBaseWallInvincibleNoIcon
   id: RMCWallLifeboat00
-  name: 墙
-  description: 将你与必死之局隔开。
+  name: "wall"
+  description: "Separates you from certain death."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Lifeboat/lifeboat_walls.rsi

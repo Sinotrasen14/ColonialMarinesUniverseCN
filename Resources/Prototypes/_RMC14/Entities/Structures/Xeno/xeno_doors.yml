@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBaseXenoStructure
   id: DoorXenoResin
-  name: 树脂门
-  description: 那是一扇树脂门。
+  name: "resin door"
+  description: "That's a resin door."
   placement:
     mode: SnapgridCenter
   components:
@@ -115,8 +115,8 @@
 - type: entity
   parent: DoorXenoResin
   id: DoorXenoResinThick
-  name: 厚树脂门
-  description: 厚树脂门，更耐用。
+  name: "thick resin door"
+  description: "A thick resin door, which is more durable."
   components:
   - type: CMUVehicleStickyResin # CMU14
     chance: 0.6
@@ -174,8 +174,8 @@
 - type: entity
   parent: DoorXenoResin
   id: DoorXenoResinWeedbound
-  name: 菌毯缠绕的树脂门
-  description: 那是一扇被菌毯缠绕的树脂门。
+  name: "weedbound resin door"
+  description: "That's a resin door, bound to weeds."
   components:
   - type: GuideHelp
     guides:
@@ -202,8 +202,8 @@
 - type: entity
   parent: DoorXenoResinThick
   id: DoorXenoResinThickWeedbound
-  name: 厚实的菌毯缠绕的树脂门
-  description: 一扇厚实的树脂门，被菌毯缠绕。
+  name: "thick weedbound resin door"
+  description: "A thick resin door, bound to weeds."
   components:
   - type: GuideHelp
     guides:

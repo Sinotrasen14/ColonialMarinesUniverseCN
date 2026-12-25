@@ -4,8 +4,8 @@
 - type: entity
   parent: FoodMeatXeno
   id: CMUFoodMeatXenoProcessed
-  name: Processed Xeno Meat
-  description: Must be extra healthy. The acid has been processed out of it.
+  name: 加工过的异种肉
+  description: 必须格外健康。其中的酸已被处理掉。
   components:
   - type: FlavorProfile
     flavors:
@@ -26,8 +26,8 @@
 - type: entity
   parent: FoodMeatFish
   id: CMUFoodMeatFishProcessed
-  name: Processed Carp Fillet
-  description: A fillet of fish with the carpotoxin processed out of it.
+  name: 加工过的鲤鱼片
+  description: 一片已去除鲤鱼毒素的鱼肉。
   components:
   - type: Solution
     solution:
@@ -46,8 +46,8 @@
 - type: entity
   parent: FoodBaseTrash
   id: CMUFoodRawSticks
-  name: Raw Potato Sticks
-  description: Raw fries, not very tasty.
+  name: 生土豆条
+  description: 生薯条，不太好吃。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/food_processed.rsi
@@ -67,8 +67,8 @@
 - type: entity
   parent: FoodBaseTrash
   id: CMUFoodSoydope
-  name: Soy Dope
-  description: Dope from a soy.
+  name: 大豆糊
+  description: 由大豆制成的糊。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/food_processed.rsi
@@ -90,8 +90,8 @@
 - type: entity
   parent: FoodBaseTrash
   id: CMUFoodSpaghettiRaw
-  name: Spaghetti
-  description: A bundle of raw spaghetti.
+  name: 意大利面
+  description: 一捆生意大利面。
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/food_processed.rsi

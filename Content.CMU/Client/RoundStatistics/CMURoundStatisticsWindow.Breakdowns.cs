@@ -142,7 +142,7 @@ public sealed partial class CMURoundStatisticsWindow
             return;
         }
         // Rows are the recorded govfor platoon. In Distress Signal that faction is side B.
-        var useSideB = mode.Preset == CMURoundStatisticsPreset.DistressSignal;
+        var useSideB = mode.Preset is CMURoundStatisticsPreset.DistressSignal or CMURoundStatisticsPreset.NuclearWar or CMURoundStatisticsPreset.Crash;
         _body.AddChild(WrappedCell(Loc.GetString("cmu-round-stats-matrix-caption", ("side", useSideB ? mode.SideB : mode.SideA)), color: Muted));
         var platoons = pairs.Select(pair => pair.PlatoonId).Distinct().OrderBy(PlatoonName).ToList();
         var opponents = pairs.Select(pair => pair.OpponentId).Distinct()

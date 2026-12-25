@@ -1,8 +1,8 @@
 - type: entity
   id: Memorial
   parent: BaseStructure
-  name: 纪念 | memorial
-  description: 纪念某事。 | Commemorating something.
+  name: "memorial"
+  description: "Commemorating something."
   components:
   - type: Sprite
     sprite: Structures/Furniture/Memorials/generic_memorial.rsi
@@ -31,13 +31,8 @@
 - type: entity
   id: SS13Memorial
   parent: BaseStructure
-  name: 无名员工之墓 | tomb of the unknown employee
-  description: |
-    这里安息着一位无名员工
-    姓名与职级皆不为人知
-    其事迹却不会被遗忘 | Here rests an unknown employee
-    Unknown by name or rank
-    Whose acts will not be forgotten
+  name: "tomb of the unknown employee"
+  description: "Here rests an unknown employee\nUnknown by name or rank\nWhose acts will not be forgotten\n"
   components:
   - type: Sprite
     sprite: Structures/Furniture/Memorials/ss13_memorial.rsi
@@ -49,11 +44,8 @@
 - type: entity
   parent: Memorial
   id: Monolith
-  name: 巨石 | monolith
-  description: |
-    天哪，现代艺术。
-    我敢打赌它值一大笔钱。 | Holy shit modern art.
-    I bet it's worth a fortune.
+  name: "monolith"
+  description: "Holy shit modern art.\nI bet it's worth a fortune.\n"
   components:
   - type: Sprite
     color: "#1a1a22" #yes, I bothered to get the actual color from 2001 a space odyssey

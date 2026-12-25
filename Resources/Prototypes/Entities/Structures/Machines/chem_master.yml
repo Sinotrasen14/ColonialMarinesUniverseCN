@@ -2,7 +2,7 @@
   id: ChemMaster
   parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
   name: ChemMaster 4000
-  description: 工业级化学操作器，包含药丸和瓶子生产功能。 | An industrial grade chemical manipulator with pill and bottle production included.
+  description: "An industrial grade chemical manipulator with pill and bottle production included."
   placement:
     mode: SnapgridCenter
   components:
@@ -60,8 +60,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   # Machine / Construction stuff
   - type: WiresPanel
   - type: Machine

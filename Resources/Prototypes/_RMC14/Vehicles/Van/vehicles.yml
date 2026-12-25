@@ -1,8 +1,8 @@
 - type: entity
   id: VehicleVanBase
   abstract: true
-  name: 厢式货车
-  description: 一辆坚固的运输厢式货车。
+  name: "van"
+  description: "A rugged transport van."
   components:
   - type: CMUVBIEDRiggable # CMU14: civilian vehicles can be rigged as car bombs
   - type: CMUVehicleBlastPenetration # CMU14: soft-skinned cabin, even grenades blast through into the interior.
@@ -205,8 +205,8 @@
 - type: entity
   parent: VehicleVanBase
   id: VehicleCLFVan
-  name: INSFOR 运输车
-  description: 一辆涂有 INSFOR 配色的坚固运输车。
+  name: "CLF van"
+  description: "A rugged transport van painted in CLF colors."
   components:
   - type: Damageable
     damageModifierSet: VehicleFrameCLFVan
@@ -232,8 +232,8 @@
 - type: entity
   id: VehicleBoxVanBase
   abstract: true
-  name: 厢式货车
-  description: 一种坚固的运输货车，配有厢式车身。
+  name: "box van"
+  description: "A rugged transport van fitted with a box body."
   components:
   - type: CMUVBIEDRiggable # CMU14: civilian vehicles can be rigged as car bombs
   - type: CMUVehicleBlastPenetration # CMU14: soft-skinned cabin, even grenades blast through into the interior.
@@ -432,8 +432,8 @@
 - type: entity
   parent: VehicleBoxVanBase
   id: VehiclePizzaVan
-  name: 披萨送货车
-  description: 一辆被改装用于披萨配送的厢式货车，依然足够坚固，可用于运输。
+  name: "pizza van"
+  description: "A van repurposed for pizza delivery, still sturdy enough for transport."
   components:
   - type: PointLight
     radius: 6
@@ -470,8 +470,8 @@
 - type: entity
   parent: VehicleVanBase
   id: VehicleSPPVan
-  name: 怯薛-1 LMP
-  description: 一种由 UPP 用于地面行动的防雷多用途载具。
+  name: "Kheshig-1 LMP"
+  description: "A mine-resistant, multi-purpose vehicle utilized by the UPP for groundside operations."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Vehicles/sppvan.rsi
@@ -513,8 +513,8 @@
 - type: entity
   parent: VehicleSPPVan
   id: VehicleSPPVanArmed
-  name: 怯薛-1 LMP（武装型）
-  description: UPP用于地面作战的防雷多用途车辆。
+  name: "Kheshig-1 LMP (armed)"
+  description: "A mine-resistant, multi-purpose vehicle utilized by the UPP for groundside operations."
   components:
   - type: ContainerContainer
     containers:
@@ -587,8 +587,8 @@
 - type: entity
   parent: VehicleSPPVan
   id: VehicleSPPVanMedical
-  name: Kheshig-1 LMP（医疗型）
-  description: 一种由UPP用于地面行动的防雷多用途车辆。
+  name: "Kheshig-1 LMP (medical)"
+  description: "A mine-resistant, multi-purpose vehicle utilized by the UPP for groundside operations."
   components:
   - type: Sprite
     layers:
@@ -619,8 +619,8 @@
 - type: entity
   parent: VehicleSPPVan
   id: VehicleSPPVanPrisoner
-  name: Kheshig-1 LMP（囚犯运输型）
-  description: UPP用于地面行动的一种防雷多用途载具。
+  name: "Kheshig-1 LMP (prisoner transport)"
+  description: "A mine-resistant, multi-purpose vehicle utilized by the UPP for groundside operations."
   components:
   - type: Sprite
     layers:
@@ -657,8 +657,8 @@
 - type: entity
   parent: VehicleBoxVanBase
   id: VehicleSPPVanLogistics
-  name: 怯薛-1 LMP（后勤）
-  description: 一种由UPP用于地面行动的防雷多用途载具。
+  name: "Kheshig-1 LMP (logistics)"
+  description: "A mine-resistant, multi-purpose vehicle utilized by the UPP for groundside operations."
   components:
   - type: PointLight
     radius: 6

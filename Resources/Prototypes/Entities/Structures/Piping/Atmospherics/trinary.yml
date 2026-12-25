@@ -55,8 +55,8 @@
     visuals:
       enum.FilterVisuals.Enabled:
         enabled:
-          true: {state: gasFilterOn}
-          false: {state: gasFilter}
+          True: {state: gasFilterOn}
+          False: {state: gasFilter}
   - type: PipeColorVisuals
   - type: ActivatableUI
     key: enum.GasFilterUiKey.Key
@@ -120,8 +120,8 @@
     visuals:
       enum.FilterVisuals.Enabled:
         enabled:
-          true: {state: gasFilterFOn}
-          false: {state: gasFilterF}
+          True: {state: gasFilterFOn}
+          False: {state: gasFilterF}
   - type: Construction
     node: filterflipped
   - type: PipeColorVisuals
@@ -168,8 +168,8 @@
     visuals:
       enum.FilterVisuals.Enabled:
         enabled:
-          true: {state: gasMixerOn}
-          false: {state: gasMixer}
+          True: {state: gasMixerOn}
+          False: {state: gasMixer}
   - type: PipeColorVisuals
   - type: ActivatableUI
     key: enum.GasMixerUiKey.Key
@@ -228,8 +228,8 @@
     visuals:
       enum.FilterVisuals.Enabled:
         enabled:
-          true: {state: gasMixerFOn}
-          false: {state: gasMixerF}
+          True: {state: gasMixerFOn}
+          False: {state: gasMixerF}
   - type: PipeColorVisuals
   - type: Flippable
     mirrorEntity: GasMixer
@@ -295,8 +295,8 @@
     visuals:
       enum.FilterVisuals.Enabled:
         enabled:
-          true: {state: on}
-          false: {state: off}
+          True: {state: on}
+          False: {state: off}
   - type: PipeColorVisuals
   - type: PressureControlledValve
   - type: AmbientSound

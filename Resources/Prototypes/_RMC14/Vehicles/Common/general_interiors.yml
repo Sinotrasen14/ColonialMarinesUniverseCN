@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: VehicleInteriorGeneralBase
-  name: 车辆内饰件
-  description: 一种装饰性车辆内饰固定装置。
+  name: "vehicle interior piece"
+  description: "A decorative vehicle interior fixture."
   placement:
     mode: SnapgridCenter
   components:
@@ -20,8 +20,8 @@
   abstract: true
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorWallMountedBase
-  name: 车辆内饰壁挂件
-  description: 一种壁挂式车辆内饰固定装置。
+  name: "vehicle interior wall mount"
+  description: "A wall-mounted vehicle interior fixture."
   placement:
     mode: PlaceFree
   components:
@@ -32,8 +32,8 @@
   abstract: true
   parent: CMClosetBase
   id: VehicleInteriorLockerBase
-  name: 车内储物柜
-  description: 用于车辆内部的储物柜。
+  name: "vehicle interior locker"
+  description: "A storage locker for vehicle interiors."
   placement:
     mode: PlaceFree
   components:
@@ -60,8 +60,8 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleAmmoLoader
-  name: 载具弹药装填器
-  description: 一种用于载具挂载点弹药的装填器。
+  name: "vehicle ammo loader"
+  description: "A loader for vehicle hardpoint ammunition."
   components:
   - type: Sprite
     state: weapons_loader
@@ -80,7 +80,7 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorArmorChairOld
-  name: 盔甲椅（旧）
+  name: "armor chair (old)"
   components:
   - type: Sprite
     state: armor_chair_old
@@ -95,7 +95,7 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorArmorChairUnfold
-  name: 装甲椅（展开）
+  name: "armor chair (unfolded)"
   components:
   - type: Sprite
     state: armor_chair_unfold
@@ -110,7 +110,7 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorArmorChair
-  name: 盔甲椅
+  name: "armor chair"
   components:
   - type: Sprite
     state: armor_chair
@@ -125,7 +125,7 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorArmorChairBuckled
-  name: 护甲椅（带扣）
+  name: "armor chair (buckled)"
   components:
   - type: Sprite
     state: armor_chair_buckled
@@ -140,7 +140,7 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorVehicleSeat
-  name: 车辆座椅
+  name: "vehicle seat"
   components:
   - type: Sprite
     state: vehicle_seat
@@ -148,7 +148,7 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorVehicleSeatBuckled
-  name: 车辆座椅（已系安全带）
+  name: "vehicle seat (buckled)"
   components:
   - type: Sprite
     state: vehicle_seat_buckled
@@ -156,7 +156,7 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorVehicleBars
-  name: 车辆杆件
+  name: "vehicle bars"
   components:
   - type: Sprite
     state: vehicle_bars
@@ -164,7 +164,7 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInteriorVehicleSeatDestroyed
-  name: 车辆座椅（已摧毁）
+  name: "vehicle seat (destroyed)"
   components:
   - type: Sprite
     state: vehicle_seat_destroyed
@@ -172,7 +172,7 @@
 - type: entity
   parent: VehicleInteriorLockerBase
   id: VehicleInteriorLockerOpen
-  name: 内部储物柜（打开）
+  name: "interior locker (open)"
   components:
   - type: EntityStorageVisuals
     stateBaseClosed: locker_open
@@ -181,12 +181,12 @@
 - type: entity
   parent: VehicleInteriorLockerBase
   id: VehicleInteriorLocker
-  name: 内部储物柜
+  name: "interior locker"
 
 - type: entity
   parent: VehicleInteriorLockerBase
   id: VehicleInteriorLockerMedical
-  name: 内部储物柜（医疗）
+  name: "interior locker (medical)"
   components:
   - type: Sprite
     layers:
@@ -202,8 +202,8 @@
   abstract: true
   parent: RMCExtinguisherCabinet
   id: VehicleInteriorExtinguisherCabinetBase
-  name: 车内灭火器柜
-  description: 壁挂式车内灭火器柜
+  name: "interior extinguisher cabinet"
+  description: "A wall-mounted fire extinguisher cabinet for vehicle interiors."
   placement:
     mode: PlaceFree
   components:
@@ -223,17 +223,17 @@
     visuals:
       enum.ItemCabinetVisuals.ContainsItem:
         enum.ItemCabinetVisuals.Layer:
-          true: {state: extinguisher_full}
-          false: {state: extinguisher_empty}
+          True: {state: extinguisher_full}
+          False: {state: extinguisher_empty}
       enum.OpenableVisuals.Opened:
         enum.ItemCabinetVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   parent: VehicleInteriorExtinguisherCabinetBase
   id: VehicleInteriorExtinguisher
-  name: 室内灭火器
+  name: "interior extinguisher"
   components:
   - type: ContainerFill
     containers:
@@ -243,7 +243,7 @@
 - type: entity
   parent: VehicleInteriorExtinguisherCabinetBase
   id: VehicleInteriorExtinguisherClosed
-  name: 内部灭火器（关闭）
+  name: "interior extinguisher (closed)"
   components:
   - type: ContainerFill
     containers:
@@ -253,7 +253,7 @@
 - type: entity
   parent: VehicleInteriorExtinguisherCabinetBase
   id: VehicleInteriorExtinguisherFull
-  name: 内部灭火器（满）
+  name: "interior extinguisher (full)"
   components:
   - type: Openable
     opened: true
@@ -265,7 +265,7 @@
 - type: entity
   parent: VehicleInteriorExtinguisherCabinetBase
   id: VehicleInteriorExtinguisherMini
-  name: 内部灭火器（迷你）
+  name: "interior extinguisher (mini)"
   components:
   - type: Openable
     opened: true
@@ -283,17 +283,17 @@
     visuals:
       enum.ItemCabinetVisuals.ContainsItem:
         enum.ItemCabinetVisuals.Layer:
-          true: {state: extinguisher_mini}
-          false: {state: extinguisher_empty}
+          True: {state: extinguisher_mini}
+          False: {state: extinguisher_empty}
       enum.OpenableVisuals.Opened:
         enum.ItemCabinetVisuals.Layer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   parent: VehicleInteriorExtinguisherCabinetBase
   id: VehicleInteriorExtinguisherEmpty
-  name: 内置灭火器（空）
+  name: "interior extinguisher (empty)"
   components:
   - type: Openable
     opened: true
@@ -301,7 +301,7 @@
 - type: entity
   parent: RMCNanoMed
   id: VehicleInteriorNanomed
-  name: 纳米医学
+  name: "nanomed"
   placement:
     mode: PlaceFree
   components:
@@ -325,18 +325,18 @@
 - type: entity
   parent: VehicleInteriorNanomed
   id: VehicleInteriorNanomedVend
-  name: 纳米医学（供应商）
+  name: "nanomed (vend)"
 
 - type: entity
   parent: VehicleInteriorNanomed
   id: VehicleInteriorNanomedDeny
-  name: 纳米医学（拒绝）
+  name: "nanomed (deny)"
 
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorMedVendor
-  name: 医疗用品售货机
-  description: 医疗药品售货机。由维兰德-汤谷公司制药部门提供。
+  name: "medical vendor"
+  description: "Medical pharmaceutical dispenser. Provided by Weyland-Yutani's Pharmaceuticals Division."
   components:
   - type: Sprite
     state: med
@@ -433,7 +433,7 @@
 - type: entity
   parent: VehicleInteriorMedVendor
   id: VehicleInteriorMedVendorVend
-  name: 医疗供应商（vend）
+  name: "medical vendor (vend)"
   components:
   - type: Sprite
     state: med_vend
@@ -441,7 +441,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorMedVendorDeny
-  name: 医疗供应商（拒绝）
+  name: "medical vendor (deny)"
   components:
   - type: Sprite
     state: med_deny
@@ -449,7 +449,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorMedVendorOff
-  name: 医疗供应商（关闭）
+  name: "medical vendor (off)"
   components:
   - type: Sprite
     state: med_off
@@ -457,7 +457,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorMedVendorBroken
-  name: 医疗供应商（已损坏）
+  name: "medical vendor (broken)"
   components:
   - type: Sprite
     state: med_broken
@@ -465,7 +465,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorMedVendorPanel
-  name: 医疗供应商（小组）
+  name: "medical vendor (panel)"
   components:
   - type: Sprite
     state: med_panel
@@ -473,8 +473,8 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorBloodVendor
-  name: 血液供应商
-  description: Avant Biomedical 血包发放机是首屈一指、顶级的血液分配器！今天就获取您的吧！由 Avant Biomedical 制造。
+  name: "blood vendor"
+  description: "The Avant Biomedical Blood Pack Dispensary is the premier, top-of-the-line blood dispenser! Get yours today! Made by Avant Biomedical."
   components:
   - type: Sprite
     state: blood
@@ -508,7 +508,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorBloodVendorVend
-  name: 血液商人（vend）
+  name: "blood vendor (vend)"
   components:
   - type: Sprite
     state: blood_vend
@@ -516,7 +516,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorBloodVendorDeny
-  name: 血液供应商（拒绝）
+  name: "blood vendor (deny)"
   components:
   - type: Sprite
     state: blood_deny
@@ -524,7 +524,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorBloodVendorOff
-  name: 血液商人（关闭）
+  name: "blood vendor (off)"
   components:
   - type: Sprite
     state: blood_off
@@ -532,7 +532,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorBloodVendorBroken
-  name: 血液商人（损坏）
+  name: "blood vendor (broken)"
   components:
   - type: Sprite
     state: blood_broken
@@ -540,7 +540,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorBloodVendorPanel
-  name: 血液商贩（面板）
+  name: "blood vendor (panel)"
   components:
   - type: Sprite
     state: blood_panel
@@ -548,7 +548,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorSupplyVendor
-  name: 供应商
+  name: "supply vendor"
   components:
   - type: Sprite
     state: supply
@@ -556,7 +556,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorSupplyVendorOff
-  name: 供货厂商（关）
+  name: "supply vendor (off)"
   components:
   - type: Sprite
     state: supply_off
@@ -564,7 +564,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorSupplyVendorBroken
-  name: 供应商（已损坏）
+  name: "supply vendor (broken)"
   components:
   - type: Sprite
     state: supply_broken
@@ -572,7 +572,7 @@
 - type: entity
   parent: VehicleInteriorWallMountedBase
   id: VehicleInteriorSupplyVendorPanel
-  name: 供应厂商（面板）
+  name: "supply vendor (panel)"
   components:
   - type: Sprite
     state: supply_panel
@@ -580,7 +580,7 @@
 - type: entity
   parent: RMCRotaryPhoneWallmount
   id: VehicleInteriorWallPhone
-  name: 壁挂电话
+  name: "wall phone"
   placement:
     mode: PlaceFree
   components:
@@ -601,17 +601,17 @@
 - type: entity
   parent: VehicleInteriorWallPhone
   id: VehicleInteriorWallPhoneRing
-  name: 壁挂电话（正在响铃）
+  name: "wall phone (ringing)"
 
 - type: entity
   parent: VehicleInteriorWallPhone
   id: VehicleInteriorWallPhoneEar
-  name: 壁挂式电话（摘机）
+  name: "wall phone (off hook)"
 
 - type: entity
   parent: RMCSurveillanceCameraAlmayer
   id: VehicleInteriorCamera
-  name: 车载摄像头
+  name: "vehicle camera"
   placement:
     mode: PlaceFree
   components:
@@ -636,7 +636,7 @@
 - type: entity
   parent: VehicleInteriorCamera
   id: VehicleInteriorCameraEMP
-  name: 车载摄像头（EMP）
+  name: "vehicle camera (EMP)"
   components:
   - type: SurveillanceCameraVisuals
     sprites:
@@ -648,8 +648,8 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInvisibleWall
-  name: 隐形墙（阻挡视线）
-  description: 用于车辆内部的隐形阻挡墙。
+  name: "invisible wall (blocks vision)"
+  description: "An invisible blocking wall for vehicle interiors."
   placement:
     mode: PlaceFree
   components:
@@ -680,8 +680,8 @@
 - type: entity
   parent: VehicleInteriorGeneralBase
   id: VehicleInvisibleWallNoVision
-  name: 隐形墙（不阻挡视野）
-  description: 用于车辆内部的隐形阻挡墙，不会阻挡视野或光线。
+  name: "invisible wall (no vision block)"
+  description: "An invisible blocking wall for vehicle interiors that does not block vision or light."
   placement:
     mode: PlaceFree
   components:

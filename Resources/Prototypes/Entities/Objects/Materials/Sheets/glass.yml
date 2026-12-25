@@ -2,8 +2,8 @@
   abstract: true
   parent: BaseSheet
   id: SheetGlassBase
-  name: 玻璃 | glass
-  description: 一块玻璃，常用于空间站的各种应用中。 | A sheet of glass, used often on the station in various applications.
+  name: "glass"
+  description: "A sheet of glass, used often on the station in various applications."
   components:
   - type: Sprite
     sprite: Objects/Materials/Sheets/glass.rsi
@@ -86,8 +86,8 @@
 - type: entity
   parent: SheetGlassBase
   id: SheetRGlass
-  name: 强化玻璃 | reinforced glass
-  description: 一块强化玻璃板。 | A reinforced sheet of glass.
+  name: "reinforced glass"
+  description: "A reinforced sheet of glass."
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -142,7 +142,7 @@
 - type: entity
   parent: SheetRGlass
   id: SheetRGlass1
-  name: 强化玻璃 | reinforced glass
+  name: "reinforced glass"
   suffix: Single
   components:
   - type: Sprite
@@ -154,8 +154,8 @@
 - type: entity
   parent: SheetGlassBase
   id: SheetPGlass
-  name: 等离子玻璃 | plasma glass
-  description: 一片半透明等离子体。 | A sheet of translucent plasma.
+  name: "plasma glass"
+  description: "A sheet of translucent plasma."
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -205,7 +205,7 @@
 - type: entity
   parent: SheetPGlass
   id: SheetPGlass1
-  name: 等离子玻璃 | plasma glass
+  name: "plasma glass"
   suffix: Single
   components:
   - type: Sprite
@@ -217,8 +217,8 @@
 - type: entity
   parent: SheetPGlass
   id: SheetRPGlass
-  name: 强化等离子玻璃 | reinforced plasma glass
-  description: 一块强化后的半透明等离子板。 | A reinforced sheet of translucent plasma.
+  name: "reinforced plasma glass"
+  description: "A reinforced sheet of translucent plasma."
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -257,7 +257,7 @@
 - type: entity
   parent: SheetRPGlass
   id: SheetRPGlass1
-  name: 强化等离子玻璃 | reinforced plasma glass
+  name: "reinforced plasma glass"
   suffix: Single
   components:
   - type: Sprite
@@ -269,8 +269,8 @@
 - type: entity
   parent: SheetGlassBase
   id: SheetUGlass
-  name: 铀玻璃 | uranium glass
-  description: 一片铀玻璃。 | A sheet of uranium glass.
+  name: "uranium glass"
+  description: "A sheet of uranium glass."
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -320,7 +320,7 @@
 - type: entity
   parent: SheetUGlass
   id: SheetUGlass1
-  name: 铀玻璃 | uranium glass
+  name: "uranium glass"
   suffix: Single
   components:
   - type: Sprite
@@ -332,8 +332,8 @@
 - type: entity
   parent: SheetUGlass
   id: SheetRUGlass
-  name: 强化铀玻璃 | reinforced uranium glass
-  description: 一块强化铀板。 | A reinforced sheet of uranium.
+  name: "reinforced uranium glass"
+  description: "A reinforced sheet of uranium."
   components:
   - type: PhysicalComposition
     materialComposition:
@@ -371,7 +371,7 @@
 - type: entity
   parent: SheetRUGlass
   id: SheetRUGlass1
-  name: 强化铀玻璃 | reinforced uranium glass
+  name: "reinforced uranium glass"
   suffix: Single
   components:
   - type: Sprite
@@ -383,8 +383,8 @@
 - type: entity
   parent: SheetGlassBase
   id: SheetClockworkGlass
-  name: 发条玻璃 | clockwork glass
-  description: 一块黄铜硬化玻璃板，主要由发条爱好者和拉特瓦尔教派残余分子使用。 | A sheet of brass-hardened glass, primarily used by clockwork enthusiasts and remnants of Ratvarian cults.
+  name: "clockwork glass"
+  description: "A sheet of brass-hardened glass, primarily used by clockwork enthusiasts and remnants of Ratvarian cults."
   suffix: Full
   components:
   - type: PhysicalComposition
@@ -434,7 +434,7 @@
 - type: entity
   parent: SheetClockworkGlass
   id: SheetClockworkGlass1
-  name: 发条玻璃 | clockwork glass
+  name: "clockwork glass"
   suffix: Single
   components:
   - type: Sprite

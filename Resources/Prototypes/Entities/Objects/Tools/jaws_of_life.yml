@@ -1,8 +1,8 @@
 - type: entity
-  name: 生命之钳 | jaws of life
+  name: "jaws of life"
   parent: BaseItem
   id: JawsOfLife
-  description: 一套生命之钳，通过科学魔法压缩而成。 | A set of jaws of life, compressed through the magic of science.
+  description: "A set of jaws of life, compressed through the magic of science."
   components:
   - type: Tag
     tags:
@@ -69,10 +69,10 @@
       collection: MetalThud
 
 - type: entity
-  name: 辛迪加死亡之颚 | syndicate jaws of death
+  name: "syndicate jaws of death"
   parent: [JawsOfLife, BaseSyndicateContraband]
   id: SyndicateJawsOfLife
-  description: 用于闯入安全区域和其他非法活动。 | Useful for breaking into secure areas and other nefarious activities.
+  description: "Useful for breaking into secure areas and other nefarious activities."
   components:
   - type: Sprite
     sprite: Objects/Tools/jaws_of_life.rsi
@@ -121,10 +121,10 @@
     price: 1000
 
 - type: entity
-  name: 异形机械死亡之颚 | xenoborg jaws of death
+  name: "xenoborg jaws of death"
   parent: [JawsOfLife, BaseXenoborgContraband]
   id: XenoborgJawsOfLife
-  description: 用于撬开有机体藏身的螺栓门。 | Useful for prying open bolted doors where organics are hiding.
+  description: "Useful for prying open bolted doors where organics are hiding."
   components:
   - type: Sprite
     sprite: Objects/Tools/jaws_of_life.rsi

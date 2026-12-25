@@ -1,9 +1,9 @@
 - type: entity
   parent: BaseLightHousingDestructible
   id: AlwaysPoweredStrobeLight
-  name: 频闪 | strobe
+  name: "strobe"
   suffix: Always powered
-  description: "呃？！抱歉，我只听到呜-哦-呜-哦！ | UH?! Sorry, all I can hear is WEE-OOO-WEE-OOO!"
+  description: "UH?! Sorry, all I can hear is WEE-OOO-WEE-OOO!"
   placement:
     mode: SnapgridCenter
     snap:
@@ -68,8 +68,8 @@
             max: 1
 
 - type: entity
-  name: 频闪 | strobe
-  description: "呃？！抱歉，我只能听到呜—哦—呜—哦的声音！ | UH?! Sorry, all I can hear is WEE-OOO-WEE-OOO!"
+  name: "strobe"
+  description: "UH?! Sorry, all I can hear is WEE-OOO-WEE-OOO!"
   id: PoweredStrobeLightEmpty
   suffix: Empty
   parent: AlwaysPoweredStrobeLight

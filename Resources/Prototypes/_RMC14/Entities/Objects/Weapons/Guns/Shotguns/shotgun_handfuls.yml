@@ -1,7 +1,7 @@
 - type: entity
   parent: CMShellShotgunBase
   id: CMShellShotgunBuckshot
-  name: 一把鹿弹
+  name: "handful of buckshot shells"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Handfuls/shotgun_handfuls.rsi
@@ -43,7 +43,7 @@
 - type: entity
   parent: CMShellShotgunBase
   id: RMCShellShotgunBreaching
-  name: 一把破门弹
+  name: "handful of breaching shells"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Handfuls/shotgun_handfuls.rsi
@@ -88,7 +88,7 @@
 - type: entity
   parent: CMShellShotgunBase
   id: CMShellShotgunSlugs
-  name: 一把霰弹枪独头弹
+  name: "handful of shotgun slugs"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Handfuls/shotgun_handfuls.rsi
@@ -125,7 +125,7 @@
 - type: entity
   parent: CMShellShotgunBase
   id: CMShellShotgunIncendiary
-  name: 一把燃烧弹头
+  name: "handful of incendiary slugs"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Handfuls/shotgun_handfuls.rsi
@@ -162,7 +162,7 @@
 - type: entity
   parent: CMShellShotgunBase
   id: CMShellShotgunBeanbag
-  name: 一把豆袋蛞蝓
+  name: "handful of beanbag slugs"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Handfuls/shotgun_handfuls.rsi
@@ -199,7 +199,7 @@
 - type: entity
   parent: CMShellShotgunBase
   id: CMShellShotgunFlechette
-  name: 一把箭形弹
+  name: "handful of flechette shells"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Handfuls/shotgun_handfuls.rsi
@@ -236,7 +236,7 @@
 - type: entity
   parent: CMShellShotgunBuckshot
   id: CMShellShotgunIncendiaryBuckshot
-  name: 一把燃烧鹿弹弹壳
+  name: "handful of incendiary buckshot shells"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Handfuls/shotgun_handfuls.rsi
@@ -274,8 +274,8 @@
   parent: CMShellShotgunBase
   id: RMCShellShotgunL49B
   suffix: PVE, RCM
-  name: 一把L49B霰弹
-  description: 少量破门弹，适用于L49突击霰弹枪。
+  name: "handful of L49B shells"
+  description: "A handful of breaching shells, compatible with the L49 assault shotgun."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Ammunition/Handfuls/shotgun_handfuls.rsi

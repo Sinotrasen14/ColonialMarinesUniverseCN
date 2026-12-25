@@ -1,5 +1,5 @@
-container-verb-text-enter = 进入
-container-verb-text-empty = 清空
+container-verb-text-enter = Enter
+container-verb-text-empty = Empty
 
 ## missed
-container-thrown-missed = 未命中！
+container-thrown-missed = Missed!

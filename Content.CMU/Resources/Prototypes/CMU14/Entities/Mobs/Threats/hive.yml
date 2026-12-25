@@ -1,6 +1,6 @@
 - type: entity
   id: CMUCorruptedHive
-  name: 腐化巢穴
+  name: "Corrupted Hive"
   categories: [ HideSpawnMenu ]
   components:
   - type: Hive
@@ -24,7 +24,7 @@
 
 - type: entity
   id: CMUAlphaHive
-  name: 阿尔法蜂巢
+  name: "Alpha Hive"
   categories: [ HideSpawnMenu ]
   components:
   - type: Hive
@@ -47,7 +47,7 @@
 
 - type: entity
   id: CMUHunterShipAlphaHive
-  name: 猎手舰阿尔法巢穴
+  name: "Hunter Ship Alpha Hive"
   categories: [ HideSpawnMenu ]
   components:
   - type: Hive
@@ -58,7 +58,7 @@
 
 - type: entity
   id: CMUHunterShipForsakenHive
-  name: 被遗弃的虫巢猎手舰
+  name: "Hunter Ship Forsaken Hive"
   categories: [ HideSpawnMenu ]
   components:
   - type: Hive
@@ -69,7 +69,7 @@
 
 - type: entity
   id: CMUBravoHive
-  name: 布拉沃蜂巢
+  name: "Bravo Hive"
   categories: [ HideSpawnMenu ]
   components:
   - type: Hive
@@ -92,7 +92,7 @@
 
 - type: entity
   id: CMUCharlieHive
-  name: 查理蜂巢
+  name: "Charlie Hive"
   categories: [ HideSpawnMenu ]
   components:
   - type: Hive
@@ -115,7 +115,7 @@
 
 - type: entity
   id: CMUDeltaHive
-  name: 德尔塔巢穴
+  name: "Delta Hive"
   categories: [ HideSpawnMenu ]
   components:
   - type: Hive
@@ -139,7 +139,7 @@
 # serpents on the yautja preserve, kept out of the prime hive's slots and larva queue
 - type: entity
   id: CMUYautjaPreserveHive
-  name: Preserve Hive
+  name: 保存蜂巢
   categories: [ HideSpawnMenu ]
   components:
   - type: Hive

@@ -1,8 +1,8 @@
 - type: entity
   parent: AU14EncryptionKey
   id: AU14EncryptionKeyCLF
-  name: 修改后的殖民地加密密钥
-  description: 一种用于在殖民地与INSFOR无线电频道上通信的加密密钥。
+  name: "modified colony encryption key"
+  description: "An encryption key used to communicate on colony and CLF radio channels."
   components:
   - type: EncryptionKey
     channels:
@@ -13,8 +13,8 @@
 - type: entity
   parent: RMCBaseUniformAccessory
   id: AU14CLFHeadset
-  name: INSFOR 耳塞
-  description: INSFOR特工使用的小型隐蔽耳塞。佩戴时几乎隐形，可隐蔽地夹在制服上。
+  name: "CLF earpiece"
+  description: "A small, concealable earpiece used by CLF operatives. Virtually invisible when worn, it clips discreetly onto a uniform."
   suffix: INSFOR, Colony
   components:
   - type: Sprite

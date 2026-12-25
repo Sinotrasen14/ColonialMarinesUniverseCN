@@ -1,0 +1,9 @@
+apc-menu-breaker-label = 主断路器
+apc-menu-power-label = 负载
+apc-menu-external-label = 外部电力
+apc-menu-charge-label = 已充电{$percent}
+apc-menu-power-state-good = 良好
+apc-menu-power-state-low = 低
+apc-menu-power-state-none = 无
+apc-menu-power-state-label-tripped = 过载
+apc-menu-flavor-left = 如需帮助请联系工程师。

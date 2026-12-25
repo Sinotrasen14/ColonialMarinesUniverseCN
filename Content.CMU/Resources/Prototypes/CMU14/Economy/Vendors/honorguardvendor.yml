@@ -6,18 +6,18 @@
 - type: entity
   parent: ColMarTechBase
   id: CMUHonorGuardVendor
-  name: Honor Guard Vendor
+  name: 荣誉卫队商人
   description: >-
-    An automated dispenser stocked with the Military Police honor guard kit. Whoever takes a kit is registered as an Honor Guard.
+    一台自动售货机，备有宪兵仪仗队套装。任何取走套装的人都会被登记为仪仗队成员。
 
-    Only use your current faction.
+    仅限使用你当前的阵营。
   components:
   - type: AccessReader
     access:
-    - [ "AU14AccessGovforSecurity" ]
-    - [ "AU14AccessOpforSecurity" ]
-    - [ "AU14AccessGovforCommand" ]
-    - [ "AU14AccessOpforCommand" ]
+    - ["AU14AccessGovforSecurity"]
+    - ["AU14AccessOpforSecurity"]
+    - ["AU14AccessGovforCommand"]
+    - ["AU14AccessOpforCommand"]
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/dress.rsi
   - type: CMAutomatedVendor
@@ -31,8 +31,8 @@
     - AU14JobGOVFOROfficerMPUPP
     - AU14JobGOVFOROfficerMPWYPMC
     sections:
-    - name: Honor Guard
-      choices: { CMUHonorGuardKit: 1 }
+    - name: 荣誉卫队
+      choices: {CMUHonorGuardKit: 1}
       entries:
       - id: RMCKitHonorGuard
         recommended: true

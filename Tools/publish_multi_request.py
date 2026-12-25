@@ -46,7 +46,9 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 # CONFIGURATION PARAMETERS
 # Forks should change these to publish to their own infrastructure.
 #
-ROBUST_CDN_URL = "https://cmu-cdn.cm-ss13.com/"
+# CMU14: a fork sets the repository variable ROBUST_CDN_URL to publish to its own Robust.Cdn; left unset, it is
+# CMU's.
+ROBUST_CDN_URL = (os.environ.get("ROBUST_CDN_URL") or "https://cmu-cdn.cm-ss13.com/").rstrip("/") + "/"
 FORK_ID = "cmu"
 
 

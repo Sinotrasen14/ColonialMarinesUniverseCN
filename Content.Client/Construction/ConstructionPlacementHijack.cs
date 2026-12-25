@@ -50,8 +50,7 @@ public sealed partial class ConstructionPlacementHijack : PlacementHijack
     }
 
     /// <inheritdoc />
-    // CMU14: public override void StartHijack(PlacementManager manager)
-    public override void StartHijack(PlacementSystem manager)
+    public override void StartHijack(PlacementManager manager)
     {
         base.StartHijack(manager);
 

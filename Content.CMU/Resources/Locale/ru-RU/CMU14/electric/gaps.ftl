@@ -1,4 +1,4 @@
-au14-craft-recipe-buildgrinder = Дробилка
-au14-craft-recipe-buildelectricdrill = Электрический бур
-au14-craft-recipe-buildelectricsmelter = Электрическая плавильня
-au14-craft-recipe-buildcondenser = Конденсатор
+au14-craft-recipe-buildgrinder = 粉碎机
+au14-craft-recipe-buildelectricdrill = 电钻
+au14-craft-recipe-buildelectricsmelter = 电熔炉
+au14-craft-recipe-buildcondenser = 冷凝器

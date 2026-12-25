@@ -1,8 +1,8 @@
 - type: entity
   parent: Clothing
   id: AU14IDCardBaseCivilianNoIFF
-  name: 身份全息徽章
-  description: 一片编码压缩玻璃纤维。用于身份识别和门禁控制。
+  name: "identification holo-badge"
+  description: "A slice of encoded compressed fiber glass. Used for identification and access control."
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -34,7 +34,7 @@
   abstract: true
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardSilverCivilianNoIFF
-  description: A silver plated slice of encoded compressed fiber glass. Used for identification and access control of important colonists.
+  description: 一片镀银的编码压缩玻璃纤维片。用于重要殖民者的身份识别和门禁控制。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/CMIDs/silver_id.rsi
@@ -48,7 +48,7 @@
   abstract: true
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardGoldCivilianNoIFF
-  description: A gold plated slice of encoded compressed fiber glass. Used for identification and access control of colony administrators.
+  description: 一片镀金的编码压缩玻璃纤维片。用于殖民地管理人员的身份识别和门禁控制。
   components:
   - type: Sprite
     sprite: _RMC14/Objects/CMIDs/gold_id.rsi
@@ -63,7 +63,7 @@
 - type: entity
   parent: CMIDCardBase
   id: AU14IDCardCLFCellLeader
-  name: INSFOR小组组长ID卡
+  name: "CLF cell leader ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCLFCellLeader
@@ -80,7 +80,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardCLFCivilian
-  name: INSFOR游击队ID卡
+  name: "CLF guerilla ID card"
   components:
   - type: Access
     groups:
@@ -95,7 +95,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardCLFPhysician
-  name: INSFOR医师ID卡
+  name: "CLF physician ID card"
   components:
   - type: Access
     groups:
@@ -111,7 +111,7 @@
 - type: entity
   parent: AU14IDCardCLFPhysician
   id: AU14IDCardCLFGeneralPractitioner
-  name: INSFOR全科医生ID卡
+  name: "CLF general practitioner ID card"
   components:
   - type: IdCard
     jobTitle: au14-job-name-civiliangeneralpractitioner
@@ -119,7 +119,7 @@
 - type: entity
   parent: AU14IDCardCLFPhysician
   id: AU14IDCardCLFPharmacist
-  name: INSFOR药剂师ID卡
+  name: "CLF pharmacist ID card"
   components:
   - type: IdCard
     jobTitle: au14-job-name-civilianpharmacist
@@ -127,7 +127,7 @@
 - type: entity
   parent: AU14IDCardCLFPhysician
   id: AU14IDCardCLFSurgeon
-  name: INSFOR外科医生ID卡
+  name: "CLF surgeon ID card"
   components:
   - type: IdCard
     jobTitle: au14-job-name-civiliansurgeon
@@ -160,8 +160,8 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardCorporateSpy
-  name: 拉萨尔生物国家ID卡
-  description: 一张带有拉萨尔生物国家公司标识的企业身份卡。可进入韦兰-尤坦尼设施。
+  name: "Lasalle Bionational ID card"
+  description: "A corporate identification badge with Lasalle Bionational branding. Grants access to Weyland-Yutani facilities."
   components:
   - type: IdCard
     nameLocId: cm-access-id-card-component-owner-name-job-title-text
@@ -174,7 +174,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardCivilianScientist
-  name: 科学家ID卡
+  name: "scientist ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianScientist
@@ -186,7 +186,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyWorkingJoe
-  name: Working Joe ID卡
+  name: "Working Joe ID card"
   components:
   - type: PresetIdCard
     job: AU14JobColonyWorkingJoe
@@ -199,7 +199,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonySynthetic
-  name: 殖民地运营合成人ID卡
+  name: "colony operations synthetic ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianColonySynthetic
@@ -211,7 +211,7 @@
 - type: entity
   parent: AU14IDCardColonySynthetic
   id: AU14IDCardColonySyntheticEngineering
-  name: 工程部聚居地合成ID卡
+  name: "engineering colony synthetic ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Engineering Colony Synthetic
@@ -219,7 +219,7 @@
 - type: entity
   parent: AU14IDCardColonySynthetic
   id: AU14IDCardColonySyntheticMedical
-  name: 医疗聚落合成ID卡
+  name: "medical colony synthetic ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Medical Colony Synthetic
@@ -227,7 +227,7 @@
 - type: entity
   parent: AU14IDCardColonySynthetic
   id: AU14IDCardColonySyntheticCommand
-  name: 殖民地行政顾问合成ID卡
+  name: "colony administration advisor synthetic ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Colony Administration Advisor Synthetic
@@ -235,7 +235,7 @@
 - type: entity
   parent: AU14IDCardColonySynthetic
   id: AU14IDCardColonySyntheticResearch
-  name: 殖民地科研部合成ID卡
+  name: "colony research synthetic ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Colony Research Synthetic
@@ -244,7 +244,7 @@
 - type: entity
   parent: CMUIDCardGoldCivilianNoIFF
   id: AU14IDCardColonyAdministrator
-  name: 殖民地管理员ID卡
+  name: "colony administrator ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianColonyAdministrator
@@ -256,7 +256,7 @@
 - type: entity
   parent: CMUIDCardSilverCivilianNoIFF
   id: CMUIDCardDeputyAdministrator
-  name: deputy administrator ID card
+  name: 副管理员身份证
   components:
   - type: PresetIdCard
     job: AU14JobCivilianColonyAdminAssistant
@@ -268,7 +268,7 @@
 - type: entity
   parent: CMUIDCardSilverCivilianNoIFF
   id: AU14IDCardColonyCorporateLiaison
-  name: 公司联络员ID卡
+  name: "corporate liaison ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianCorporateLiaison
@@ -279,7 +279,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardWYGuard
-  name: WY企业安保ID卡
+  name: "WY corporate security ID card"
   components:
   - type: PresetIdCard
     job: AU14JobWYGuard
@@ -290,7 +290,7 @@
 - type: entity
   parent: CMUIDCardSilverCivilianNoIFF
   id: CMU14IDCardColonyProdigyLiaison
-  name: 天才联络员ID卡
+  name: "prodigy liaison ID card"
   components:
   - type: PresetIdCard
     job: CMU14JobCivilianProdigyLiaison
@@ -301,7 +301,7 @@
 - type: entity
   parent: CMUIDCardSilverCivilianNoIFF
   id: AU14IDCardColonyForeman
-  name: 工头ID卡
+  name: "foreman ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianForeman
@@ -313,7 +313,7 @@
 - type: entity
   parent: CMUIDCardSilverCivilianNoIFF
   id: AU14IDCardColonyHeadOfEngineering
-  name: 工程部长ID卡
+  name: "head of engineering ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianHeadOfEngineering
@@ -322,7 +322,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyFreightSystemsSpecialist
-  name: 物流专员ID卡
+  name: "logistics specialist ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianFreightSystemsSpecialist
@@ -330,7 +330,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyEngineer
-  name: 工程师ID卡
+  name: "engineer ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianEngineer
@@ -338,7 +338,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardCivilianAtmosian
-  name: 大气技术员ID卡
+  name: "atmospheric technician ID card"
   components:
   - type: PresetIdCard
     job: CMUJobCivilianAtmosian
@@ -346,7 +346,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyWasteManagementSpecialist
-  name: 废物管理ID卡
+  name: "waste management ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianWasteManagementSpecialist
@@ -354,7 +354,7 @@
 - type: entity
   parent: CMUIDCardSilverCivilianNoIFF
   id: AU14IDCardColonyHeadOfService
-  name: 服务部主管ID卡
+  name: "head of service ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianHeadOfService
@@ -362,7 +362,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyPhysician
-  name: 医师ID卡
+  name: "physician ID card"
   components:
   - type: Access
     groups:
@@ -375,7 +375,7 @@
 - type: entity
   parent: AU14IDCardColonyPhysician
   id: AU14IDCardColonySurgeon
-  name: 外科医生ID卡
+  name: "surgeon ID card"
   components:
   - type: IdCard
     jobTitle: au14-job-name-civiliansurgeon
@@ -383,7 +383,7 @@
 - type: entity
   parent: AU14IDCardColonyPhysician
   id: AU14IDCardColonyGeneralPractitioner
-  name: 全科医生ID卡
+  name: "general practitioner ID card"
   components:
   - type: IdCard
     jobTitle: au14-job-name-civiliangeneralpractitioner
@@ -391,7 +391,7 @@
 - type: entity
   parent: AU14IDCardColonyPhysician
   id: AU14IDCardColonyPharmacist
-  name: 药剂师ID卡
+  name: "pharmacist ID card"
   components:
   - type: IdCard
     jobTitle: au14-job-name-civilianpharmacist
@@ -399,7 +399,7 @@
 - type: entity
   parent: CMUIDCardSilverCivilianNoIFF
   id: AU14IDCardColonyHeadPhysician
-  name: 主任医师ID卡
+  name: "head physician ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianHeadPhysician
@@ -407,7 +407,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyNurse
-  name: 护士ID卡
+  name: "nurse ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianNurse
@@ -415,7 +415,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyEthicsAndWellnessAdvisor
-  name: 心理学家ID卡
+  name: "psychologist ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianEthicsAndWellnessAdvisor
@@ -423,7 +423,7 @@
 - type: entity
   parent: AU14IDCardColonyEthicsAndWellnessAdvisor
   id: CMUIDCardColonyTherapist
-  name: 治疗师ID卡
+  name: "therapist ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Therapist
@@ -431,7 +431,7 @@
 - type: entity
   parent: AU14IDCardColonyEthicsAndWellnessAdvisor
   id: CMUIDCardColonyPsychiatrist
-  name: 精神科医生ID卡
+  name: "psychiatrist ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Psychiatrist
@@ -439,7 +439,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyEmergencyResponseOfficer
-  name: 急救员ID卡
+  name: "paramedic ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianEmergencyResponseOfficer
@@ -447,7 +447,7 @@
 - type: entity
   parent: AU14IDCardColonyEmergencyResponseOfficer
   id: AU14IDCardColonyEmergencyResponseOfficerFirefighter
-  name: 消防员ID卡
+  name: "firefighter ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Firefighter
@@ -456,7 +456,7 @@
 - type: entity
   parent: CMIDCardBase
   id: AU14IDCardColonyColonist
-  name: 殖民者ID卡
+  name: "colonist ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianColonist
@@ -466,8 +466,8 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyPrisoner
-  name: prisoner ID card
-  description: A prison-issued identification badge. It opens nothing.
+  name: 囚犯身份证
+  description: 监狱签发的身份识别徽章。它打不开任何东西。
   components:
   - type: PresetIdCard
     job: AU14JobCivilianPrisoner
@@ -475,7 +475,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardFoodServiceWorker
-  name: 食品服务部工作人员ID卡
+  name: "food service worker ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianFoodServiceWorker
@@ -483,7 +483,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyShopkeep
-  name: 店主ID卡
+  name: "shopkeep ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianShopkeep
@@ -491,7 +491,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyJournalist
-  name: 记者ID卡
+  name: "journalist ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianJournalist
@@ -499,7 +499,7 @@
 - type: entity
   parent: AU14IDCardColonyJournalist
   id: AU14IDCardColonyJournalistIndependent
-  name: 独立记者ID卡
+  name: "independent journalist ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Independent Journalist
@@ -507,7 +507,7 @@
 - type: entity
   parent: AU14IDCardColonyJournalist
   id: AU14IDCardColonyJournalistFreePress
-  name: 自由新闻记者ID卡
+  name: "free press journalist ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Free Press Journalist
@@ -515,7 +515,7 @@
 - type: entity
   parent: AU14IDCardColonyJournalist
   id: AU14IDCardColonyJournalistPhotojournalist
-  name: 摄影记者ID卡
+  name: "photojournalist ID card"
   components:
   - type: JobTitleChanger
     jobTitle: Photo Journalist
@@ -523,7 +523,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyUSASFRecruiter
-  name: USASF招募官ID卡
+  name: "USASF Recruiter ID card"
   components:
   - type: JobTitleChanger
     jobTitle: USASF Recruiter
@@ -533,7 +533,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyUSASFRecruiterMarines
-  name: USCM征兵官ID卡
+  name: "USCM Recruiter ID card"
   components:
   - type: JobTitleChanger
     jobTitle: USMC Recruiter
@@ -541,7 +541,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyUSASFRecruiterUSArmy
-  name: 美国陆军征兵官ID卡
+  name: "US Army Recruiter ID card"
   components:
   - type: JobTitleChanger
     jobTitle: US Army Recruiter
@@ -549,7 +549,7 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: AU14IDCardColonyUSASFRecruiterCCAF
-  name: CCAF招募员ID卡
+  name: "CCAF Recruiter ID card"
   components:
   - type: JobTitleChanger
     jobTitle: CCAF Recruiter
@@ -594,7 +594,7 @@
 - type: entity
   parent: AU14IDCardColonyLEOLeader
   id: AU14IDCardColonyCMBMarshal
-  name: CMB执法官ID卡
+  name: "CMB marshal ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianCMBMarshal
@@ -602,7 +602,7 @@
 - type: entity
   parent: AU14IDCardColonyLEO
   id: AU14IDCardColonyCMBDeputy
-  name: CMB副主任ID卡
+  name: "CMB deputy ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianCMBDeputy
@@ -610,7 +610,7 @@
 - type: entity
   parent: AU14IDCardColonyLEO
   id: AU14IDCardColonyCMBDetective
-  name: CMB detective ID card
+  name: CMB侦探身份证
   components:
   - type: PresetIdCard
     job: AU14JobCivilianCMBDetective
@@ -618,7 +618,7 @@
 - type: entity
   parent: AU14IDCardColonyLEO
   id: AU14IDCardcivilianCWPSranger
-  name: CWPS 游骑兵 ID卡
+  name: "CWPS ranger ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianCWPSRanger
@@ -626,7 +626,7 @@
 - type: entity
   parent: AU14IDCardColonyLEOLeader
   id: AU14IDCardColonyCWPSMarshal
-  name: CWPS chief ranger ID card
+  name: CWPS首席巡警身份证
   components:
   - type: PresetIdCard
     job: AU14JobCivilianCWPSMarshal
@@ -634,7 +634,7 @@
 - type: entity
   parent: AU14IDCardColonyLEOLeader
   id: AU14IDCardColonyNSPAInspector
-  name: NSPA检查员ID卡
+  name: "NSPA inspector ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianNSPAInspector
@@ -642,7 +642,7 @@
 - type: entity
   parent: AU14IDCardColonyLEO
   id: AU14IDCardCivilianNSPAConstable
-  name: NSPA警员ID卡
+  name: "NSPA constable ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianNSPAConstable
@@ -650,7 +650,7 @@
 - type: entity
   parent: AU14IDCardColonyLEO
   id: AU14IDCardcivilianPaPOfficer
-  name: PAP警官ID卡
+  name: "PAP officer ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianPaPOfficer
@@ -658,7 +658,7 @@
 - type: entity
   parent: AU14IDCardColonyLEO
   id: AU14IDCardCivilianKellandWarden
-  name: 典狱长ID卡
+  name: "Warden ID card"
   components:
   - type: PresetIdCard
     job: AU14JobCivilianKellandWarden
@@ -667,8 +667,8 @@
 - type: entity
   parent: AU14IDCardBaseCivilianNoIFF
   id: CMUIDCardWYAgent
-  name: 韦兰-尤塔尼ID卡
-  description: 一张带有韦兰-尤坦尼品牌标识的公司身份徽章。可进入公司设施。
+  name: "Weyland-Yutani ID card"
+  description: "A corporate identification badge with Weyland-Yutani branding. Grants access to company facilities."
   components:
   - type: IdCard
     nameLocId: cm-access-id-card-component-owner-name-job-title-text

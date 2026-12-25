@@ -1,1 +1,1 @@
-ghostrole-spawner-select = 已选择：{$mode}
+ghostrole-spawner-select = Selected: {$mode}

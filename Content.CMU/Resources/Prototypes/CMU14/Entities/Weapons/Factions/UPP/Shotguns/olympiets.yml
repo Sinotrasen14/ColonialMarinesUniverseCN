@@ -1,8 +1,8 @@
 - type: entity
   parent: [ RMCBaseBreechloader, RMCBaseAttachableHolder ]
-  name: 奥林匹亚式折管霰弹枪
+  name: "Olympiets break action shotgun"
   id: CMUWeaponShotgunOlympiets
-  description: MOU53的限量生产版，这款可以安全发射鹿弹。
+  description: "A limited production copy of the MOU53, this one can safely fire buckshot shells."
   components:
   - type: Sprite
     sprite: CMU14/Weapons/Guns/UPP/olympiets.rsi
@@ -18,6 +18,7 @@
     shotsPerBurst: 1
   - type: Appearance
   - type: ShootUseDelay
+  - type: CMUMouFumble
   - type: RMCSelectiveFire
     baseFireModes:
     - SemiAuto
@@ -90,9 +91,9 @@
 
 - type: entity
   parent: [ RMCBaseBreechloader, RMCBaseAttachableHolder ]
-  name: 奥林匹茨折管式霰弹枪
+  name: "Olympiets break action shotgun"
   id: CMUWeaponShotgunOlympietsTactical
-  description: MOU53的限量生产版本，这一款可以安全发射鹿弹。
+  description: "A limited production copy of the MOU53, this one can safely fire buckshot shells."
   components:
   - type: Sprite
     sprite: CMU14/Weapons/Guns/UPP/olympiets.rsi
@@ -108,6 +109,7 @@
     shotsPerBurst: 1
   - type: Appearance
   - type: ShootUseDelay
+  - type: CMUMouFumble
   - type: RMCSelectiveFire
     baseFireModes:
     - SemiAuto

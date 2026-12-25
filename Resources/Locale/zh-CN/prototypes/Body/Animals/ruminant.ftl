@@ -1,0 +1,1 @@
+ent-OrganRuminantStomach = { "胃" }

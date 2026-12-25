@@ -572,6 +572,16 @@ public sealed partial class HardpointSlotSystem : EntitySystem
             return;
         }
 
+        // CMU14: a scrapped module can't be repaired, so it has to come out to be replaced.
+        if (location.Definition.BuiltIn && !IsScrapped(installed) && !IsScrapped(location.Owner))
+        {
+            var error = Loc.GetString("cmu-hardpoint-built-in", ("item", installed));
+            _popup.PopupEntity(error, user, user);
+            SetError(error);
+            RefreshUi();
+            return;
+        }
+
         if (TryComp(installed, out HardpointSlotsComponent? attachedSlots) &&
             TryComp(installed, out ItemSlotsComponent? attachedItemSlots) &&
             _hardpoints.HasAttachedHardpoints(installed, attachedSlots, attachedItemSlots))
@@ -678,6 +688,12 @@ public sealed partial class HardpointSlotSystem : EntitySystem
 
         uiOwnerState.LastUiError = null;
         RefreshUi();
+    }
+
+    // CMU14
+    private bool IsScrapped(EntityUid module)
+    {
+        return TryComp(module, out HardpointIntegrityComponent? integrity) && integrity.Integrity <= 0f;
     }
 
     private bool HasHardpointRemovalQuality(EntityUid used, HardpointSlotsComponent slots)

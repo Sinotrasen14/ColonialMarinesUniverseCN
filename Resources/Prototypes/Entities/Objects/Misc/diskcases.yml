@@ -1,8 +1,8 @@
 - type: entity
-  name: 磁盘盒 | diskcase
+  name: "diskcase"
   parent: BaseStorageItem
   id: DiskCase
-  description: 用于存放坐标磁盘的盒子。 | Case for storing a coordinates disk.
+  description: "Case for storing a coordinates disk."
   components:
   - type: Sprite
     sprite: Objects/Misc/diskcases.rsi

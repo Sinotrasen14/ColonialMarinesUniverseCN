@@ -1,5 +1,5 @@
 - type: entity
-  name: 闪电 | lightning
+  name: "lightning"
   id: BaseLightning
   abstract: true
   components:
@@ -30,10 +30,12 @@
   # At least one fixture is needed for the CanCollide field of the PhysicsComponent to not always be false.
   - type: Fixtures
     fixtures:
-      fix1: {}
+      # CMU14: fix1: {}
+      fix1:
+        shape: !type:PhysShapeAabb {}
 
 - type: entity
-  name: 闪电 | lightning
+  name: "lightning"
   id: Lightning
   parent: BaseLightning
   categories: [HideSpawnMenu]
@@ -42,7 +44,7 @@
     canArc: true
 
 - type: entity
-  name: 诡异闪电 | spooky lightning
+  name: "spooky lightning"
   id: LightningRevenant
   parent: BaseLightning
   categories: [HideSpawnMenu]
@@ -66,7 +68,7 @@
     shockDamage: 30
 
 - type: entity
-  name: 充能闪电 | charged lightning
+  name: "charged lightning"
   id: ChargedLightning
   parent: BaseLightning
   categories: [HideSpawnMenu]
@@ -85,7 +87,7 @@
     lightningPrototype: ChargedLightning
 
 - type: entity
-  name: 闪电 | lightning
+  name: "lightning"
   id: Spark
   parent: BaseLightning
   categories: [HideSpawnMenu]
@@ -112,7 +114,7 @@
     - HideContextMenu
 
 - type: entity
-  name: 超充能闪电 | supercharged lightning
+  name: "supercharged lightning"
   id: SuperchargedLightning
   parent: ChargedLightning
   categories: [HideSpawnMenu]
@@ -138,7 +140,7 @@
     castShadows: false
 
 - type: entity
-  name: 超充能闪电 | hypercharged lightning
+  name: "hypercharged lightning"
   id: HyperchargedLightning
   parent: ChargedLightning
   categories: [HideSpawnMenu]

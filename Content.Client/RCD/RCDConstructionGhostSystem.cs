@@ -16,9 +16,7 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
     private const string PlacementMode = nameof(AlignRCDConstruction);
 
     [Dependency] private IPlayerManager _playerManager = default!;
-    // CMU14
-    // [Dependency] private IPlacementManager _placementManager = default!;
-    [Dependency] private PlacementSystem _placementManager = default!;
+    [Dependency] private IPlacementManager _placementManager = default!;
     [Dependency] private HandsSystem _hands = default!;
 
     private Direction _placementDirection = default;

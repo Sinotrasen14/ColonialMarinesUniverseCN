@@ -41,8 +41,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowHybrisa
-  name: 窗户
-  description: 墙框内的一扇玻璃窗。
+  name: "window"
+  description: "A glass window inside a wall frame."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/hybrisa_window.rsi
@@ -93,8 +93,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowHybrisaReinforced
-  name: 加固窗
-  description: 一扇玻璃窗。透过它看时，光线会发生错误的折射。它看起来相当坚固。可能需要几次重击才能将其打碎。
+  name: "reinforced window"
+  description: "A glass window. Light refracts incorrectly when looking through. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -149,8 +149,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: RMCWindowHybrisaHull
-  name: 船体窗
-  description: 一扇玻璃窗。透过它看时，光线折射异常。它看起来相当坚固。无法从这里通过。
+  name: "hull window"
+  description: "A glass window. Light refracts incorrectly when looking through. It looks rather strong. No way to get through here."
   components:
   - type: Corrodible
     isCorrodible: false

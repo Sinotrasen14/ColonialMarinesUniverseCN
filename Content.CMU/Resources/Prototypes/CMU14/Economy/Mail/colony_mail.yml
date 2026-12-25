@@ -5,8 +5,8 @@
 - type: entity
   parent: RMCCrateBase
   id: CMUColonyMailCrate
-  name: colony mail crate
-  description: Letters and parcels for the colony, each with a delivery receipt. Hand them to whoever they're addressed to, get the receipts signed and send them back down the ASRS.
+  name: 殖民地邮件箱
+  description: 寄给殖民地的信件和包裹，每件都附有投递回执。将它们交给收件人，让收件人签收回执，然后把回执通过 ASRS 送回下方。
   components:
   - type: CMUColonyMailCrate
     contents:
@@ -34,8 +34,8 @@
 - type: entity
   parent: CMBasePaper
   id: CMUColonyMailReceipt
-  name: delivery receipt
-  description: A receipt for a piece of colony mail. The colonist it's addressed to signs it when they get their mail; send the signed receipt down the ASRS for the delivery fee.
+  name: 投递回执
+  description: 一件殖民地邮件的回执。收件殖民者在收到邮件时签字；将签好的回执通过 ASRS 送回下方以领取投递费。
   components:
   - type: Sprite
     layers:

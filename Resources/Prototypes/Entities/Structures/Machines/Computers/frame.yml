@@ -48,8 +48,8 @@
 - type: entity
   id: ComputerFrame
   parent: BaseStructureComputer
-  name: 电脑框架 | computer frame
-  description: 正在建造中的电脑。 | A computer under construction.
+  name: "computer frame"
+  description: "A computer under construction."
   components:
   - type: Sprite
     sprite: Structures/Machines/parts.rsi
@@ -70,8 +70,8 @@
 - type: entity
   parent: [BaseStructureComputerIndestructible, StructureHealthMachineFlimsy]
   id: ComputerBroken
-  name: 坏掉的电脑 | broken computer
-  description: 这台电脑已经风光不再了。 | This computer has seen better days.
+  name: "broken computer"
+  description: "This computer has seen better days."
   components:
   - type: Construction
     graph: Computer

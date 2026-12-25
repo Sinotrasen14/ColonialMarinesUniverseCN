@@ -1,0 +1,151 @@
+# Armored Warfare rule set. A host mode mounts it by adding CMUArmoredWarfareRule to its preset's rules;
+# admins can also start it mid-round with `addgamerule CMUArmoredWarfareRule`.
+- type: entity
+  id: CMUArmoredWarfareRule
+  parent: BaseGameRule
+  components:
+  - type: CMUArmoredWarfareRule
+    ricochetMaxChance: 0.60
+    ricochetChances:
+      CMUProjectileLTBCannonHEAT: 0.80
+      RMCProjectileLTBCannon: 0.80
+      CMUProjectileLTBCannonHE: 0.90
+    hullDamageFractions:
+      CMUProjectileLTBCannonAPFSDS: 0.20
+      CMUProjectileLTBCannonHEAT: 0.20
+    marginalPenetrationThreshold: 1.2
+    marginalPenetrationDamage: 0.7
+    nonPenetrationArmorDamageFraction: 0.10
+    # Reference armor by height band: turret (upper), hull (middle) and lower hull/running gear (lower).
+    # Curved turret faces use fixed slope approximations. Tanks not listed use the rule's default.
+    hulls:
+      # M60A1 reference for the M34A2 Longstreet.
+      VehicleTank:
+        upper:
+          front: { thickness: 250, slope: 30 }
+          side: { thickness: 75, slope: 15 }
+          rear: { thickness: 50, slope: 15 }
+        middle:
+          front: { thickness: 110, slope: 65 }
+          side: { thickness: 75 }
+          rear: { thickness: 35, slope: 15 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 50 }
+          rear: { thickness: 35, slope: 15 }
+      VehicleTankPMC:
+        upper:
+          front: { thickness: 250, slope: 30 }
+          side: { thickness: 75, slope: 15 }
+          rear: { thickness: 50, slope: 15 }
+        middle:
+          front: { thickness: 110, slope: 65 }
+          side: { thickness: 75 }
+          rear: { thickness: 35, slope: 15 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 50 }
+          rear: { thickness: 35, slope: 15 }
+      # T-55 reference for the Cheetah 2A.
+      VehicleSPPTank:
+        upper:
+          front: { thickness: 200, slope: 30 }
+          side: { thickness: 135, slope: 15 }
+          rear: { thickness: 65, slope: 15 }
+        middle:
+          front: { thickness: 100, slope: 60 }
+          side: { thickness: 80 }
+          rear: { thickness: 45, slope: 8.5 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 20 }
+          rear: { thickness: 45, slope: 8.5 }
+      VehicleSPPTankCommand:
+        upper:
+          front: { thickness: 200, slope: 30 }
+          side: { thickness: 135, slope: 15 }
+          rear: { thickness: 65, slope: 15 }
+        middle:
+          front: { thickness: 100, slope: 60 }
+          side: { thickness: 80 }
+          rear: { thickness: 45, slope: 8.5 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 20 }
+          rear: { thickness: 45, slope: 8.5 }
+      # CMU14: the BMPT is the Cheetah 2A reskinned, with its armour.
+      CMUVehicleBMPT:
+        upper:
+          front: { thickness: 200, slope: 30 }
+          side: { thickness: 135, slope: 15 }
+          rear: { thickness: 65, slope: 15 }
+        middle:
+          front: { thickness: 100, slope: 60 }
+          side: { thickness: 80 }
+          rear: { thickness: 45, slope: 8.5 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 20 }
+          rear: { thickness: 45, slope: 8.5 }
+      CMUVehicleBMPTCMUPaint:
+        upper:
+          front: { thickness: 200, slope: 30 }
+          side: { thickness: 135, slope: 15 }
+          rear: { thickness: 65, slope: 15 }
+        middle:
+          front: { thickness: 100, slope: 60 }
+          side: { thickness: 80 }
+          rear: { thickness: 45, slope: 8.5 }
+        lower:
+          front: { thickness: 100, slope: 55 }
+          side: { thickness: 20 }
+          rear: { thickness: 45, slope: 8.5 }
+      # Leopard 1 reference for the FV150 Hobelar.
+      VehicleTankTWE:
+        upper:
+          front: { thickness: 55, slope: 30 }
+          side: { thickness: 60, slope: 15 }
+          rear: { thickness: 60, slope: 15 }
+        middle:
+          front: { thickness: 70, slope: 60 }
+          side: { thickness: 35, slope: 50 }
+          rear: { thickness: 25, slope: 10 }
+        lower:
+          front: { thickness: 70, slope: 55 }
+          side: { thickness: 25 }
+          rear: { thickness: 25, slope: 10 }
+
+# The deflected path of a shell that glanced off armor: shown, never colliding.
+- type: entity
+  id: CMUArmoredRicochetTracer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Weapons/Guns/Projectiles/projectiles.rsi
+    scale: "1.2, 1.2"
+    drawdepth: Effects
+    layers:
+    - state: ltb
+      shader: unshaded
+  - type: Physics
+    bodyType: Dynamic
+    canCollide: false # no fixtures: the engine turns collision off on spawn anyway
+    linearDamping: 0
+    angularDamping: 0
+  - type: TileFrictionModifier
+    modifier: 0
+  - type: PointLight
+    radius: 1.5
+    energy: 1.5
+    color: "#FFC24D"
+  - type: TimedDespawn
+    lifetime: 0.35
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+# A tank crew post's sector and clear range: see ArmoredSightOverlay.
+- type: shader
+  id: CMUArmoredSight
+  kind: source
+  path: "/Textures/CMU14/ArmoredWarfare/armored_sight.swsl"

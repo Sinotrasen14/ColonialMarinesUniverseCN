@@ -111,8 +111,10 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 
     private void OnRotateEvent(VehicleTurretRotateEvent args, EntitySessionEventArgs session)
     {
-        if (_net.IsClient && !_timing.IsFirstTimePredicted)
-            return;
+        // CMU14: replay the aim on every re-prediction too, or each server state snaps the turret back to an
+        // older target until the server catches up.
+        // if (_net.IsClient && !_timing.IsFirstTimePredicted)
+        //     return;
 
         if (_net.IsClient && _timing.ApplyingState)
             return;

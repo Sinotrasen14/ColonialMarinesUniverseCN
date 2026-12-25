@@ -1,7 +1,7 @@
 - type: entity
   id: TegCenter
-  name: 热电发电机 | thermo-electric generator
-  description: 一种利用冷热气体之间的能量传递来发电的高效发电机。 | A high efficiency generator that uses energy transfer between hot and cold gases to produce electricity.
+  name: "thermo-electric generator"
+  description: "A high efficiency generator that uses energy transfer between hot and cold gases to produce electricity."
   parent: [BaseMachinePowered, BaseMachineDestructible]
   placement:
     mode: SnapgridCenter
@@ -23,8 +23,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.TegVisuals.PowerOutput:
         enum.TegVisualLayers.PowerOutput:
           0: {visible: false}
@@ -105,8 +105,8 @@
 
 - type: entity
   id: TegCirculator
-  name: 循环器 | circulator
-  description: 使气体通过热电发生器以进行热交换。具有入口和出口端口。 | Passes gas through the thermo-electric generator to exchange heat. Has an inlet and outlet port.
+  name: "circulator"
+  description: "Passes gas through the thermo-electric generator to exchange heat. Has an inlet and outlet port."
   parent: [BaseMachine, BaseMachineDestructible]
   placement:
     mode: SnapgridCenter
@@ -128,8 +128,8 @@
     visuals:
       enum.TegVisuals.CirculatorPower:
         enum.TegVisualLayers.CirculatorLight:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.TegVisuals.CirculatorSpeed:
         enum.TegVisualLayers.CirculatorBase:
           SpeedStill: {state: circ-0}

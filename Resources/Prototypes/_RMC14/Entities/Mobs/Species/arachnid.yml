@@ -1,9 +1,9 @@
 - type: entity
   save: false
-  name: 乌里斯特·C.M·麦克韦布 | Urist C.M McWeb
+  name: "Urist C.M McWeb"
   parent:
   - AppearanceArachnid
-  - RMCBaseMobSpeciesOrganic
+  - CMUBaseMobPlayableSpecies
   id: CMMobArachnid
   suffix: RMC14
   components:
@@ -21,16 +21,16 @@
       LegRight: OrganArachnidLegRight
       FootLeft: OrganArachnidFootLeft
       FootRight: OrganArachnidFootRight
-      Brain: OrganArachnidBrain
+      Brain: CMUOrganHumanBrain
       Eyes: OrganArachnidEyes
       Tongue: OrganArachnidTongue
       Appendix: OrganArachnidAppendix
       Ears: OrganArachnidEars
-      Lungs: OrganArachnidLungs
-      Heart: OrganArachnidHeart
-      Stomach: OrganArachnidStomach
-      Liver: OrganArachnidLiver
-      Kidneys: OrganArachnidKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:

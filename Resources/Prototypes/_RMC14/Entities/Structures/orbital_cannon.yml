@@ -1,8 +1,8 @@
 - type: entity
   id: RMCOrbitalCannonDerelict
-  name: 轨道加农炮
+  name: "orbital cannon"
   suffix: RMC
-  description: "USCMC轨道加农炮系统。用于打击其环绕行星上的大型目标。它使用固体燃料加速载荷，撞击时造成毁灭性效果。"
+  description: "The USCMC Orbital Cannon System. Used for shooting large targets on the planet that is orbited. It accelerates its payload with solid fuel for devastating results upon impact."
   placement:
     mode: SnapgridCenter
   components:
@@ -36,9 +36,9 @@
 - type: entity
   parent: RMCOrbitalCannonDerelict
   id: RMCOrbitalCannon
-  name: 轨道加农炮
+  name: "orbital cannon"
   suffix: Derelict
-  description: "UNMC轨道加农炮系统。用于射击其环绕行星上的大型目标。它使用固体燃料加速载荷，在撞击时造成毁灭性效果。"
+  description: "The UNMC Orbital Cannon System. Used for shooting large targets on the planet that is orbited. It accelerates its payload with solid fuel for devastating results upon impact."
   components:
   - type: OrbitalCannon
     warheadTypes:
@@ -66,7 +66,7 @@
 
 - type: entity
   id: RMCOrbitalCannonFuel
-  name: 固体燃料
+  name: "solid fuel"
   placement:
     mode: SnapgridCenter
   components:
@@ -90,7 +90,7 @@
 - type: entity
   abstract: true
   id: RMCOrbitalCannonWarheadBase
-  name: 轨道弹头
+  name: "orbital warhead"
   placement:
     mode: SnapgridCenter
   components:
@@ -115,8 +115,8 @@
 - type: entity
   parent: RMCOrbitalCannonWarheadBase
   id: RMCOrbitalCannonWarheadExplosive
-  description: "一种轨道弹头，设计为在装入足够的固体燃料后由UNMC轨道炮系统发射。此型号专用于重兵设防区域，若能成功抵达地面，将造成大范围圆形爆炸。"
-  name: 高爆轨道弹头
+  description: "An orbital warhead designed to be fired from the UNMC Orbital Cannon system, after sufficient solid fuel has been inserted. This particular model is designed for use in heavily-fortified areas, and causes a large circular explosion if it manages to reach the ground."
+  name: "HE orbital warhead"
   components:
   - type: Sprite
     state: ob_warhead_1
@@ -126,8 +126,8 @@
 - type: entity
   parent: RMCOrbitalCannonWarheadBase
   id: RMCOrbitalCannonWarheadIncendiary
-  description: "一种轨道弹头，设计为在装入足量固体燃料后由UNMC轨道加农炮系统发射。此型号专用于切断敌军，并会形成一大片菱形超高温蓝色火焰。"
-  name: 燃烧轨道弹头
+  description: "An orbital warhead designed to be fired from the UNMC Orbital Cannon system, after sufficient solid fuel has been inserted. This particular model is designed for cutting off enemy forces, and creates a large diamond of ultra-hot blue fire."
+  name: "incendiary orbital warhead"
   components:
   - type: Sprite
     state: ob_warhead_2
@@ -137,8 +137,8 @@
 - type: entity
   parent: RMCOrbitalCannonWarheadBase
   id: RMCOrbitalCannonWarheadCluster
-  description: "一种轨道弹头，设计为在装入足量固体燃料后从UNMC轨道炮系统发射。该特定型号专为在狭窄且防御严密的区域使用而设计，会造成多次爆炸，爆炸范围大致呈矩形。"
-  name: 集束轨道弹头
+  description: "An orbital warhead designed to be fired from the UNMC Orbital Cannon system, after sufficient solid fuel has been inserted. This particular model is designed for use in cramped heavily-fortified areas, and causes multiple explosions in a vaguely rectangular shape."
+  name: "cluster orbital warhead"
   components:
   - type: Sprite
     state: ob_warhead_3
@@ -148,7 +148,7 @@
 - type: entity
   parent: RMCOrbitalCannonWarheadBase
   id: RMCOrbitalCannonWarheadAegis
-  description: "AEG-328-KRA，又称“KRAKEN”，是一种实验性phoron基轨道弹头，直接出自AEGIS研发部。其设计用于对付单枚轨道弹头根本不够的目标。"
+  description: "AEG-328-KRA, or KRAKEN, an experimental phoron-based orbital warhead, straight from the R&D Division of AEGIS. Designed to be used against targets where a single orbital warhead is simply not enough."
   name: AEG-328-KRA
   suffix: RMC
   components:
@@ -176,8 +176,8 @@
 
 - type: entity
   id: RMCOrbitalCannonWarheadSpawner
-  name: 随机轨道弹头
-  description: "这是一个随机轨道弹头。"
+  name: "random orbital warhead"
+  description: "This is a random orbital warhead."
   placement:
     mode: SnapgridCenter
   components:
@@ -194,7 +194,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCOrbitalCannonExplosionExplosive
-  name: 爆炸性OB爆炸
+  name: "explosive OB explosion"
   suffix: FIRES AN OB!!!
   placement:
     mode: SnapgridCenter
@@ -225,7 +225,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCOrbitalCannonExplosionAegis
-  name: 爆裂神盾OB爆炸
+  name: "explosive Aegis OB explosion"
   suffix: RMC, FIRES AN OB!!!
   placement:
     mode: SnapgridCenter
@@ -257,7 +257,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCOrbitalCannonExplosionIncendiary
-  name: 燃烧性轨道轰炸爆炸
+  name: "incendiary OB explosion"
   suffix: FIRES AN OB!!!
   placement:
     mode: SnapgridCenter
@@ -279,7 +279,7 @@
 - type: entity
   parent: MarkerBase
   id: RMCOrbitalCannonExplosionCluster
-  name: OB 集群爆炸
+  name: "cluster OB explosion"
   suffix: FIRES AN OB!!!
   placement:
     mode: SnapgridCenter
@@ -304,8 +304,8 @@
 
 - type: entity
   id: RMCOrbitalCannonComputer
-  name: 轨道炮控制台
-  description: "控制轨道炮装载系统的控制台。"
+  name: "orbital cannon console"
+  description: "The console controlling the orbital cannon loading systems."
   placement:
     mode: SnapgridCenter
   components:
@@ -332,8 +332,8 @@
 - type: entity
   parent: CMSeatBase
   id: RMCOrbitalCannonChair
-  name: 座椅
-  description: "舒适的座椅。"
+  name: "seat"
+  description: "A comfortable seat."
   placement:
     mode: SnapgridCenter
   components:
@@ -349,8 +349,8 @@
 
 - type: entity
   id: RMCOrbitalCannonCableConnector
-  name: 大炮电缆连接器
-  description: "用于大炮电缆的连接器。"
+  name: "cannon cable connector"
+  description: "A connector for the large cannon cables."
   placement:
     mode: SnapgridCenter
   components:
@@ -374,8 +374,8 @@
 
 - type: entity
   id: RMCOrbitalCannonCable
-  name: 加农炮电缆
-  description: "一些大型电缆。"
+  name: "cannon cables"
+  description: "Some large cables."
   placement:
     mode: SnapgridCenter
   components:
@@ -413,8 +413,8 @@
 # Tray
 - type: entity
   id: RMCOrbitalCannonTray
-  name: 装填托盘
-  description: "轨道炮的装填托盘。"
+  name: "loading tray"
+  description: "The orbital cannon's loading tray."
   suffix: Cannon spawns with one that's linked to it.
   placement:
     mode: SnapgridCenter

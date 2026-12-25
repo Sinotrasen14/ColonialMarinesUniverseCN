@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: VehicleVanRoofBase
-  name: 厢式车内部车顶
-  description: 厢式车内部的可拆卸车顶部分。
+  name: "van interior roof"
+  description: "A removable roof section for the van interior."
   placement:
     mode: SnapgridCenter
   components:
@@ -32,7 +32,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanRoof1
-  name: 厢式车车顶 1
+  name: "van roof 1"
   components:
   - type: Sprite
     layers:
@@ -42,7 +42,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanRoof2
-  name: 厢式车车顶 2
+  name: "van roof 2"
   components:
   - type: Sprite
     layers:
@@ -52,7 +52,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanRoof3
-  name: 厢式货车车顶3
+  name: "van roof 3"
   components:
   - type: Sprite
     layers:
@@ -62,7 +62,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanFrontRoof1
-  name: 厢式车前排车顶1
+  name: "van front roof 1"
   components:
   - type: Sprite
     layers:
@@ -79,7 +79,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanFrontRoof2
-  name: 厢式车前车顶 2
+  name: "van front roof 2"
   components:
   - type: Sprite
     layers:
@@ -96,8 +96,8 @@
 - type: entity
   abstract: true
   id: VehicleVanInteriorBase
-  name: 面包车内饰件
-  description: 用于面包车的装饰性内饰件。
+  name: "van interior piece"
+  description: "A decorative interior piece for the van."
   placement:
     mode: SnapgridCenter
   components:
@@ -148,7 +148,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanFront1
-  name: 厢式货车前部 1
+  name: "van front 1"
   components:
   - type: Sprite
     state: front_1
@@ -156,7 +156,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanFront2
-  name: 厢式车前部2
+  name: "van front 2"
   components:
   - type: Sprite
     state: front_2
@@ -164,7 +164,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanFront3
-  name: 厢式货车前部 3
+  name: "van front 3"
   components:
   - type: Sprite
     state: front_3
@@ -172,7 +172,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanBack1
-  name: 厢式货车后部 1
+  name: "van back 1"
   components:
   - type: Sprite
     state: back_1
@@ -182,7 +182,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanBack2
-  name: 厢式货车后部 2
+  name: "van back 2"
   components:
   - type: Sprite
     state: back_2
@@ -192,7 +192,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanBack3
-  name: 厢式货车后部 3
+  name: "van back 3"
   components:
   - type: Sprite
     state: back_3
@@ -200,7 +200,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanLeft1
-  name: 左侧面包车1
+  name: "van left 1"
   components:
   - type: Sprite
     state: van_left_1
@@ -208,7 +208,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanLeft2
-  name: 面包车左侧 2
+  name: "van left 2"
   components:
   - type: Sprite
     state: van_left_2
@@ -216,7 +216,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanLeft3
-  name: 货车左3
+  name: "van left 3"
   components:
   - type: Sprite
     state: van_left_3
@@ -224,7 +224,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanRight1
-  name: 厢式货车右1
+  name: "van right 1"
   components:
   - type: Sprite
     state: van_right_1
@@ -232,7 +232,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanRight2
-  name: 厢式车右侧2
+  name: "van right 2"
   components:
   - type: Sprite
     state: van_right_2
@@ -240,7 +240,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanRight3
-  name: 范赖特3
+  name: "van right 3"
   components:
   - type: Sprite
     state: van_right_3
@@ -248,7 +248,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanFrontLeft1
-  name: 厢式货车左前1
+  name: "van front left 1"
   components:
   - type: Sprite
     state: van_front_1
@@ -256,7 +256,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanFrontLeft2
-  name: 厢式货车左前2
+  name: "van front left 2"
   components:
   - type: Sprite
     state: van_front_2
@@ -264,7 +264,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanFrontRight1
-  name: 厢式货车右前1
+  name: "van front right 1"
   components:
   - type: Sprite
     state: van_back_1
@@ -272,7 +272,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanFrontRight2
-  name: 厢式货车右前 2
+  name: "van front right 2"
   components:
   - type: Sprite
     state: van_back_2
@@ -280,7 +280,7 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleVanExterior1
-  name: 厢式车外观1
+  name: "van exterior 1"
   components:
   - type: Sprite
     state: exterior_1
@@ -293,7 +293,7 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleVanExterior2
-  name: 厢式车外观2
+  name: "van exterior 2"
   components:
   - type: Sprite
     state: exterior_2
@@ -306,7 +306,7 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleVanExterior3
-  name: 厢式车外观 3
+  name: "van exterior 3"
   components:
   - type: Sprite
     state: exterior_3
@@ -319,7 +319,7 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleVanExterior1Old
-  name: 厢式车外观旧1
+  name: "van exterior old 1"
   components:
   - type: Sprite
     state: exterior_1_old
@@ -332,7 +332,7 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleVanExterior2Old
-  name: 面包车外部旧款2
+  name: "van exterior old 2"
   components:
   - type: Sprite
     state: exterior_2_old
@@ -345,7 +345,7 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleVanExterior3Old
-  name: 面包车外观旧3
+  name: "van exterior old 3"
   components:
   - type: Sprite
     state: exterior_3_old
@@ -358,7 +358,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanBackground1
-  name: 货车背景 1
+  name: "van background 1"
   components:
   - type: Sprite
     layers:
@@ -373,7 +373,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanBackground2
-  name: 厢式货车背景 2
+  name: "van background 2"
   components:
   - type: Sprite
     drawdepth: Walls
@@ -382,7 +382,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanBackground3
-  name: 厢式货车背景 3
+  name: "van background 3"
   components:
   - type: Sprite
     layers:
@@ -393,7 +393,7 @@
 - type: entity
   parent: VehicleVanWallBase
   id: VehicleVanInteriorDoor
-  name: 厢式车内门
+  name: "van interior door"
   components:
   - type: Sprite
     state: interior_door
@@ -407,7 +407,7 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleVanExteriorDoor
-  name: 厢式车外门
+  name: "van exterior door"
   components:
   - type: Sprite
     state: exterior_door
@@ -425,7 +425,7 @@
 - type: entity
   parent: VehicleVanInteriorBase
   id: VehicleVanExteriorDoorUnique
-  name: 独特的厢式货车外门
+  name: "van exterior door unique"
   components:
   - type: Sprite
     state: exterior_door_unique
@@ -443,7 +443,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanWindshieldTop
-  name: 面包车挡风玻璃顶部
+  name: "van windshield top"
   components:
   - type: Sprite
     layers:
@@ -457,7 +457,7 @@
 - type: entity
   parent: VehicleVanRoofBase
   id: VehicleVanWindshieldBottom
-  name: 厢式货车挡风玻璃底部
+  name: "van windshield bottom"
   components:
   - type: Sprite
     layers:

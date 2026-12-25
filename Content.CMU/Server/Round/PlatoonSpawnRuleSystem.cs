@@ -246,7 +246,8 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
             }
         }
 
-        HandlePlatoonShuttleSpawns(planetComp, govPlatoon, opPlatoon);
+        if (_auRoundSystem.SelectedPreset?.ID != AuRoundSystem.CrashPreset)
+            HandlePlatoonShuttleSpawns(planetComp, govPlatoon, opPlatoon);
     }
 
     private void HandlePlatoonShuttleSpawns(

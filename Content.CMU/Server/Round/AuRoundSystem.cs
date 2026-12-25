@@ -37,6 +37,9 @@ namespace Content.Server.CMU14.Round
     public sealed partial class AuRoundSystem : EntitySystem
     {
         internal const string DistressSignalPresetId = "DistressSignal";
+        internal const string NuclearPreset = Content.Shared.CMU14.NuclearWar.NuclearRules.Preset;
+        internal const string CrashPreset = Content.Shared.CMU14.NuclearWar.NuclearRules.CrashPreset;
+        private bool UsesDistressRoster => _selectedPreset?.ID is DistressSignalPresetId or NuclearPreset;
 
         /// <summary>Distress Signal only schedules more than one survivor group above this many players.</summary>
         internal const int DistressSignalMultipleSurvivorGroupsMinPlayers = 100;
@@ -56,6 +59,8 @@ namespace Content.Server.CMU14.Round
         private static readonly HashSet<string> PostRoundstartThreatVotePresets = new(StringComparer.OrdinalIgnoreCase)
         {
             "DistressSignal",
+            NuclearPreset,
+            CrashPreset,
             "ColonyFall",
         };
 
@@ -348,7 +353,8 @@ namespace Content.Server.CMU14.Round
                 var planets = planetProtos
                     .Select(planet => planet.Planet)
                     .ToList();
-                var vote = BuildPlanetVoteOptions(preset.ID, planets, TimeSpan.FromSeconds(30));
+                var vote = BuildPlanetVoteOptions(preset.ID, planets,
+                    TimeSpan.FromSeconds(_cfg.GetCVar(CCVars.CMUPlanetVoteDuration)));
                 vote.SetInitiatorOrServer(null);
                 var planetByMapId = planetProtos
                     .GroupBy(planet => planet.Planet.MapId, StringComparer.OrdinalIgnoreCase)
@@ -465,9 +471,10 @@ namespace Content.Server.CMU14.Round
         private void PreselectThirdParties()
         {
             if (_state.DistressSignalThirdPartiesLocked &&
-                _selectedPreset?.ID.Equals(DistressSignalPresetId, StringComparison.OrdinalIgnoreCase) == true)
+                UsesDistressRoster)
             {
-                FillLockedDistressSignalThirdPartiesForSelectedThreat();
+                if (_selectedPreset?.ID != NuclearPreset)
+                    FillLockedDistressSignalThirdPartiesForSelectedThreat();
                 _sawmill.Debug(
                     $"[AuRoundSystem] Keeping pre-round Distress Signal third-party selection: selected={
                         _selectedThirdParties.Count}, survivors={_state.DistressSignalSurvivorCount}, fillCompleted={
@@ -476,6 +483,8 @@ namespace Content.Server.CMU14.Round
             }
 
             _selectedThirdParties.Clear();
+            if (_selectedPreset?.ID == CrashPreset)
+                return;
             Logger.GetSawmill("content").Debug(
                 $"[AuRoundSystem] PreselectThirdParties start: preset={_selectedPreset?.ID ?? "null"}, planet={_selectedPlanet?.MapId ?? "null"}, threat={SelectedThreat?.ID ?? "null"}.");
             if (_selectedPreset == null || _selectedPlanet == null)
@@ -799,7 +808,7 @@ namespace Content.Server.CMU14.Round
             if (_state.DistressSignalThirdPartiesLocked && (!revalidate || _state.LockedSurvivorSlots.Count > 0))
                 return true;
 
-            if (_selectedPreset?.ID.Equals(DistressSignalPresetId, StringComparison.OrdinalIgnoreCase) != true ||
+            if (!UsesDistressRoster ||
                 _selectedPlanet == null)
             {
                 return false;
@@ -815,6 +824,8 @@ namespace Content.Server.CMU14.Round
 
             foreach (var threatId in _selectedPlanet.AllowedThreats)
             {
+                if (_selectedPreset?.ID == NuclearPreset && threatId.Id != "XenoThreat")
+                    continue;
                 if (!_prototypeManager.TryIndex(threatId, out ThreatPrototype? threat) ||
                     !ThreatVoteSelection.IsThreatAllowed(
                         threat,
@@ -895,7 +906,10 @@ namespace Content.Server.CMU14.Round
                 out var additionalBodyCount,
                 DistressSignalRandomThirdPartyShare));
 
-            RollRareThirdPartyArrivals(candidates, selected);
+            if (_selectedPreset?.ID != NuclearPreset)
+                RollRareThirdPartyArrivals(candidates, selected);
+            else
+                selected.RemoveAll(party => !party.RoundStart || !party.AnnounceAsSurvivors);
 
             SetSelectedThirdPartiesInSpawnOrder(selected);
             // Lock zero as well: a later ready-up must not turn an announced empty roster into a deployment.
@@ -1169,7 +1183,9 @@ namespace Content.Server.CMU14.Round
                         }
 
                         // Only start ship vote if planet allows govfor in ship
-                        if (planetProto.GovforInShip)
+                        if (presetProto.ID == CrashPreset)
+                            SetGovforShip(Content.Shared.CMU14.NuclearWar.NuclearRules.CrashShipMap);
+                        else if (planetProto.GovforInShip)
                         {
                             Timer.Spawn(TimeSpan.FromMilliseconds(100),
                                 () =>
@@ -1261,6 +1277,8 @@ namespace Content.Server.CMU14.Round
         /// </summary>
         public string? ResolveGovforShip(GamePresetPrototype? preset)
         {
+            if ((preset ?? _selectedPreset)?.ID == CrashPreset)
+                return Content.Shared.CMU14.NuclearWar.NuclearRules.CrashShipMap;
             if (!string.IsNullOrEmpty(_selectedGovforShip))
                 return _selectedGovforShip;
 
@@ -1278,6 +1296,8 @@ namespace Content.Server.CMU14.Round
         /// <summary>The ship OPFOR spawns on this round, falling back the same way as <see cref="ResolveGovforShip"/>.</summary>
         public string? ResolveOpforShip(GamePresetPrototype? preset)
         {
+            if ((preset ?? _selectedPreset)?.ID == CrashPreset)
+                return null;
             if (!string.IsNullOrEmpty(_selectedOpforShip))
                 return _selectedOpforShip;
 
@@ -1565,7 +1585,8 @@ namespace Content.Server.CMU14.Round
 
         public void StartThreatWinConditions(ThreatPrototype threat)
         {
-            StartThreatWinConditions(threat.WinConditions, $"threat '{threat.ID}'");
+            if (_selectedPreset?.ID is not (NuclearPreset or CrashPreset))
+                StartThreatWinConditions(threat.WinConditions, $"threat '{threat.ID}'");
         }
 
         public void StartThreatWinConditions(IReadOnlyList<string> winConditions, string source)

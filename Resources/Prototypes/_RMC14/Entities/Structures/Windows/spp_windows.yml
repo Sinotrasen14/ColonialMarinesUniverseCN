@@ -45,8 +45,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowSPPReinforced
-  name: 军用级窗户
-  description: 一扇玻璃窗。透过它看去，光线会不正常地折射。它看起来相当坚固。可能需要几次有力的击打才能将其打碎。
+  name: "military grade window"
+  description: "A glass window. Light refracts incorrectly when looking through. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -185,8 +185,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: RMCWindowSPPHull
-  name: 船体窗
-  description: 一扇玻璃窗。直觉告诉你，这一扇不知为何坚不可摧。
+  name: "hull window"
+  description: "A glass window. Something tells you this one is somehow indestructible."
   components:
   - type: Corrodible
     isCorrodible: false

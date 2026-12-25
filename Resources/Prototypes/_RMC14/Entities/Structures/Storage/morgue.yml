@@ -31,8 +31,8 @@
 - type: entity
   parent: RMCMorgueBase
   id: CMMorgue
-  name: 太平间
-  description: 用来存放尸体，直到有人来认领。
+  name: "morgue"
+  description: "Used to store bodies until someone fetches them."
   components:
   - type: Pullable
   - type: Clickable
@@ -67,12 +67,12 @@
       enum.StorageVisuals.Open:
         # basic open.close layer:
         enum.MorgueVisualLayers.Base:
-          true: {state: morgue_open}
-          false: {state: morgue_closed}
+          True: {state: morgue_open}
+          False: {state: morgue_closed}
         # show/hide morgue tray:
         enum.StorageVisualLayers.Door:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.MorgueVisuals.Contents:
         # toggle contents light indicator:
         enum.MorgueVisualLayers.Light:
@@ -102,8 +102,8 @@
 - type: entity
   parent: [Crematorium, RMCMorgueBase]
   id: CMCrematorium
-  name: 火葬场
-  description: 人体焚化炉。在烧烤之夜很好用。
+  name: "crematorium"
+  description: "A human incinerator. Works well on barbecue nights."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Storage/morgue.rsi
@@ -128,9 +128,9 @@
     visuals:
       enum.CrematoriumVisuals.Burning:
         enum.CrematoriumVisualLayers.LightBurning:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.StorageVisuals.HasContents:
         enum.CrematoriumVisualLayers.LightContent:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}

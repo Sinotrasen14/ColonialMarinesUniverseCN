@@ -757,7 +757,10 @@ public abstract partial class SharedGunSystem : EntitySystem
             PlayCMUTransientSound(cartridge.EjectSound, entity, audioParams);
         }
 
-        if (TryComp<CartridgeAmmoComponent>(entity, out var spent) && spent.Spent) // CMU14
+        // CMU14: Only the server may strip a spent casing's stack. Prediction rollback
+        // re-adds a blank StackComponent before its state, which lacks the prototype's stack type.
+        // if (TryComp<CartridgeAmmoComponent>(entity, out var spent) && spent.Spent)
+        if (_netManager.IsServer && TryComp<CartridgeAmmoComponent>(entity, out var spent) && spent.Spent)
         {
             EnsureComp<CMUSpentCasingComponent>(entity).EjectedAt = Timing.CurTime;
             // CMU14: spent casings must not stack with or split into live cartridges (infinite ammo laundering)

@@ -1,0 +1,88 @@
+cmu-medical-eschar-name = 焦痂
+cmu-medical-eschar-debride-success = 焦痂已被清创。
+cmu-medical-tourniquet-applying = 正在绑扎止血带……
+cmu-medical-tourniquet-removing = 正在解除止血带……
+cmu-medical-bandage-no-wounds = 没有可包扎的未处理伤口。
+cmu-medical-bandage-no-wounds-on-body-part = 所选身体部位上没有可包扎的未处理伤口。
+cmu-medical-bandage-synth-requires-repair-tools = 合成体需要焊枪来修复创伤伤害，需要电缆线圈来修复烧伤。
+cmu-medical-tourniquet-applied = 止血带已绑扎。
+cmu-medical-tourniquet-applied-stump = 止血带已夹紧在残肢上。
+cmu-medical-tourniquet-removed = 止血带已解除。
+cmu-medical-tourniquet-already-on = 该肢体已经绑有止血带。
+cmu-medical-tourniquet-no-selected-limb = 你瞄准的地方没有手臂或腿可以绑止血带。
+cmu-medical-tourniquet-no-target = 没有可绑扎止血带的肢体。
+cmu-medical-tourniquet-verb-remove = 解除止血带
+cmu-medical-tourniquet-verb-remove-stump = 解除残肢上的止血带
+cmu-medical-tourniquet-necrosis = 该肢体已经坏死。
+cmu-medical-cast-needed = 打上石膏，以免骨骼错位愈合。
+cmu-medical-cast-verb-remove = 拆除石膏
+cmu-medical-cast-removing = 正在拆除石膏……
+cmu-medical-cast-removed = 石膏已拆除。
+cmu-medical-cast-removed-early = 石膏在骨头还没完全愈合之前就脱落了。
+cmu-medical-cast-ready-remove = 石膏已可以拆除。
+cmu-medical-cast-broke = 骨骼再次断裂，石膏随之裂开。
+cmu-medical-cast-malunion = 骨骼已错位愈合。
+cmu-medical-splint-verb-remove = 拆除夹板
+cmu-medical-splint-removing = 正在拆除夹板……
+cmu-medical-splint-removed = 夹板已拆除。
+cmu-medical-body-part-picker-header = 选择要包扎的部位
+cmu-medical-body-part-picker-empty = 没有可包扎的伤口。
+cmu-medical-body-part-picker-entry = { $part } — { $count } { $count ->
+    [one] 处伤口
+   *[other] 处伤口
+}
+cmu-medical-body-part-sided = { $side }{ $type }
+cmu-medical-body-part-side-left = 左
+cmu-medical-body-part-side-right = 右
+cmu-medical-body-part-type-other = 其他
+cmu-medical-body-part-type-torso = 躯干
+cmu-medical-body-part-type-head = 头部
+cmu-medical-body-part-type-arm = 手臂
+cmu-medical-body-part-type-hand = 手部
+cmu-medical-body-part-type-leg = 腿部
+cmu-medical-body-part-type-foot = 足部
+cmu-medical-body-part-type-tail = 尾部
+cmu-robotic-limb-repair-brute-start-self = 你开始修复你{ $limb }上的凹陷。
+cmu-robotic-limb-repair-brute-start-user = 你开始修复{ THE($target) }的{ $limb }上的凹陷。
+cmu-robotic-limb-repair-brute-start-others = { THE($user) }开始修复{ THE($target) }的{ $limb }上的凹陷。
+cmu-robotic-limb-repair-burn-start-self = 你开始修复你{ $limb }上烧焦的线路。
+cmu-robotic-limb-repair-burn-start-user = 你开始修复{ THE($target) }的{ $limb }上烧焦的线路。
+cmu-robotic-limb-repair-burn-start-others = { THE($user) }开始修复{ THE($target) }的{ $limb }上烧焦的线路。
+cmu-robotic-limb-repair-brute-finish-self = 你用{ THE($tool) }修复了你{ $limb }上的凹陷。
+cmu-robotic-limb-repair-brute-finish-user = 你用{ THE($tool) }修复了{ THE($target) }的{ $limb }上的凹陷。
+cmu-robotic-limb-repair-brute-finish-others = { THE($user) }用{ THE($tool) }修复了{ THE($target) }的{ $limb }上的凹陷。
+cmu-robotic-limb-repair-burn-finish-self = 你用{ THE($tool) }修复了你{ $limb }上烧焦的线路。
+cmu-robotic-limb-repair-burn-finish-user = 你用{ THE($tool) }修复了{ THE($target) }的{ $limb }上烧焦的线路。
+cmu-robotic-limb-repair-burn-finish-others = { THE($user) }用{ THE($tool) }修复了{ THE($target) }的{ $limb }上烧焦的线路。
+cmu-robotic-limb-side-left = 左
+cmu-robotic-limb-side-right = 右
+cmu-robotic-limb-type-arm = 手臂
+cmu-robotic-limb-type-hand = 手部
+cmu-robotic-limb-type-leg = 腿部
+cmu-robotic-limb-type-foot = 足部
+cmu-robotic-limb-type-limb = 肢体
+cmu-wound-arterial-spray = 血从你的{$part}喷出来，热血喷涌！
+cmu-wound-arterial-spray-stump = 血从你原本的{ $limb }断肢处喷出！
+cmu-wound-stump-limb = { $symmetry ->
+    [left] 左{" "}
+    [right] 右{" "}
+   *[other] {""}
+}{ $type ->
+    [arm] 手臂
+    [hand] 手
+    [leg] 腿
+    [foot] 脚
+   *[other] 肢体
+}
+cmu-internal-bleed-pain = 你感到{$part}传来一阵刺痛！
+cmu-internal-bleed-cough = *你咳出了一些血*
+cmu-shrapnel-move-pain = 你移动时感到弹片在{$part}里钻动。
+cmu-body-part-name = { $side ->
+        [left] 左{ $type }
+        [right] 右{ $type }
+       *[none] { $type ->
+            [torso] 胸部
+           *[other] { $type }
+        }
+    }
+cmu-body-part-picker-title = 包扎

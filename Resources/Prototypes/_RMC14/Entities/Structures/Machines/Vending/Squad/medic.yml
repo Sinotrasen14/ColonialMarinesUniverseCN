@@ -3,8 +3,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechMedicalGear
-  name: ColMarTech 小队医疗装备架
-  description: 用于海军医务兵的自动化装备架。
+  name: "ColMarTech squad medical gear rack"
+  description: "An automated gear rack for hospital corpsmen."
   components:
   - type: AccessReader
     access:
@@ -217,8 +217,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechMedicalEquipment
-  name: ColMarTech小队医疗设备架
-  description: 一个自动化设备架，连接着一个庞大的海军医务兵制式装备储备。
+  name: "ColMarTech squad medical equipment rack"
+  description: "An automated rack hooked up to a colossal storage of hospital corpsman standard-issue equipment."
   components:
   - type: AccessReader
     access:
@@ -336,8 +336,8 @@
 - type: entity
   parent: ColMarTechBase
   id: RMCColMarTechMedicalEquipmentPVE
-  name: ColMarTech班用医疗设备架
-  description: 一个自动化设备架，连接着一座存放医护兵标准配发装备的巨大储存库。
+  name: "ColMarTech squad medical equipment rack"
+  description: "An automated rack hooked up to a colossal storage of hospital corpsman standard-issue equipment."
   suffix: PVE
   components:
   - type: AccessReader
@@ -415,8 +415,8 @@
 - type: entity
   parent: RMCColMarTechMedicalEquipmentPVE
   id: RMCPMCMedicalEquipmentPVE
-  name: We-Yu小队医疗设备架
-  description: 一个自动化设备架，连接着庞大的企业医疗兵标准配发装备储备库。
+  name: "We-Yu squad medical equipment rack"
+  description: "An automated rack hooked up to a colossal storage of corporate medic standard-issue equipment."
   suffix: PVE, PMC
   components:
   - type: CMAutomatedVendor
@@ -472,8 +472,8 @@
 - type: entity
   parent: RMCColMarTechMedicalEquipmentPVE
   id: RMCSPPMedicalEquipmentPVE
-  name: H-Tech小队医疗设备架
-  description: 一个自动化设备架，接入了一个储存着海量UPP医护兵标准配发装备的庞大储备库。
+  name: "H-Tech squad medical equipment rack"
+  description: "An automated rack hooked up to a colossal storage of UPP corpsman standard-issue equipment."
   suffix: PVE, SPP
   components:
   - type: CMAutomatedVendor
@@ -534,8 +534,8 @@
   parent: RMCColMarTechMedicalEquipmentPVE
   id: ColMarTechMedicalChemicalPVE
   suffix: PVE
-  name: ColMarTech小队医疗化学药品架
-  description: 供医务兵使用的专用化学品自动装备架。
+  name: "ColMarTech squad medical chemical rack"
+  description: "An automated gear rack for specialized chemicals for the hospital corpsman."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/medical_chemical.rsi
@@ -581,8 +581,8 @@
   parent: ColMarTechMedicalChemicalPVE
   id: RMCRCMMedicalChemicalPVE
   suffix: PVE, RCM
-  name: 维-汤 医用化学试剂架
-  description: 供医疗助理使用的专用化学品自动化试剂架。
+  name: "We-Yu section medical chemical rack"
+  description: "An automated gear rack for specialized chemicals for the medical assistants."
   components:
   - type: CMAutomatedVendor
     jobs:

@@ -1,8 +1,8 @@
 - type: entity
   parent: ColMarTechSurplus
   id: RMCCLFSurplusPVE
-  name: CLF衣物架
-  description: 一个坚固的金属架，由前线当地的朋友制作，里面塞满了反抗军想要的所有负重装备和衣物，巧合的是这些也由前线当地的朋友制作。
+  name: "CLF Clothing Rack"
+  description: "A sturdy metal rack made by local friends of the front, filled to the brim with all the load-bearing gear and clothing a rebel could want, coincidentally also made by local friends of the front."
   suffix: PVE, CLF
   components:
   - type: Sprite
@@ -142,8 +142,8 @@
 - type: entity
   parent: ColMarTechUtilities
   id: RMCCLFUtilitiesPVE
-  name: CLF 工具架
-  description: 从缴获的联合国军用物资中取出的坚固金属架，上面装满了叛军梦寐以求的各种装备。
+  name: "CLF Utilities Rack"
+  description: "A sturdy metal rack taken from a captured UN military shipment loaded with all the gear a rebel could ever want."
   suffix: PVE, CLF
   components:
   - type: Sprite

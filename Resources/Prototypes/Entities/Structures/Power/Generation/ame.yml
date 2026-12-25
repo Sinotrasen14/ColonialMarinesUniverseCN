@@ -1,8 +1,8 @@
 - type: entity
   parent: StructureHealthMachineStrong
   id: AmeController
-  name: 反物质引擎控制器 | AME controller
-  description: 这是反物质引擎的控制器。 | It's a controller for the antimatter engine.
+  name: "AME controller"
+  description: "It's a controller for the antimatter engine."
   placement:
     mode: SnapgridCenter
   components:
@@ -118,8 +118,8 @@
 - type: entity
   parent: StructureHealthMachineStrong
   id: AmeShielding
-  name: 反物质引擎屏蔽 | AME shielding
-  description: 将反物质留在里面，把物质挡在外面。 | Keeps the antimatter in and the matter out.
+  name: "AME shielding"
+  description: "Keeps the antimatter in and the matter out."
   placement:
     mode: SnapgridCenter
   components:
@@ -182,8 +182,8 @@
     visuals:
       enum.AmeShieldVisuals.Core:
         core:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.AmeShieldVisuals.CoreState:
         core_glow:
           Off: {visible: false}

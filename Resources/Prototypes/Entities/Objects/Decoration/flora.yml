@@ -4,8 +4,8 @@
 - type: entity
   abstract: true
   id: BaseRock
-  name: 巨石 | boulder
-  description: 重得像一块非常重的巨石。 | Heavy as a really heavy thing.
+  name: "boulder"
+  description: "Heavy as a really heavy thing."
   components:
   - type: Clickable
   - type: Sprite
@@ -28,7 +28,7 @@
   abstract: true
   parent: StructureHealthFurnitureStrong
   id: BaseTree
-  description: 是的，这是一棵树。 | Yep, it's a tree.
+  description: "Yep, it's a tree."
   components:
   - type: SpriteFade
   - type: Clickable
@@ -161,8 +161,8 @@
 - type: entity
   parent: [BaseRock, StructureHealthFurnitureWeak]
   id: FloraStalagmite
-  name: 石笋 | stalagmite
-  description: 天然石刺。 | Natural stone spikes.
+  name: "stalagmite"
+  description: "Natural stone spikes."
   components:
   - type: Damageable
     damageModifierSet: RockMod
@@ -214,7 +214,7 @@
 - type: entity
   parent: BaseTree
   id: FloraTree
-  name: 树 | tree
+  name: "tree"
   components:
   - type: Sprite
     layers:
@@ -233,7 +233,7 @@
 - type: entity
   parent: BaseTreeSnow
   id: FloraTreeSnow
-  name: 雪树 | snowy tree
+  name: "snowy tree"
   components:
   - type: Sprite
     layers:
@@ -252,7 +252,7 @@
 - type: entity
   parent: BaseTreeSnow
   id: FloraTreeStump
-  name: 树桩 | tree stump
+  name: "tree stump"
   components:
   - type: Sprite
     state: treestump
@@ -260,7 +260,7 @@
 - type: entity
   parent: BaseTreeLarge
   id: FloraTreeLarge
-  name: 大树 | large tree
+  name: "large tree"
   components:
   - type: Sprite
     layers:
@@ -279,7 +279,7 @@
 - type: entity
   parent: BaseTreeConifer
   id: FloraTreeConifer
-  name: 雪中针叶树 | snowy conifer
+  name: "snowy conifer"
   components:
   - type: Sprite
     layers:
@@ -295,7 +295,7 @@
 - type: entity
   parent: BaseTreeConifer
   id: FloraTreeChristmas01
-  name: 圣诞树 | christmas tree
+  name: "christmas tree"
   components:
   - type: Sprite
     state: treechristmas01
@@ -304,7 +304,7 @@
   parent: BaseTreeConifer
   id: FloraTreeChristmas02
   suffix: Safe Presents
-  name: 圣诞树 | christmas tree
+  name: "christmas tree"
   components:
   - type: Sprite
     state: treechristmas02
@@ -334,7 +334,7 @@
   parent: FloraTreeChristmas02
   id: FloraTreeChristmas03
   suffix: Insane Presents
-  name: 圣诞树 | christmas tree
+  name: "christmas tree"
   components:
   - type: LimitedItemGiver
     spawnEntries:
@@ -350,7 +350,7 @@
 - type: entity
   parent: BaseTreeConifer
   id: FloraTreeStumpConifer
-  name: 树桩 | tree stump
+  name: "tree stump"
   components:
   - type: Sprite
     state: treestumpconifer
@@ -358,8 +358,8 @@
 - type: entity
   parent: FloraTree
   id: ShadowTree
-  name: 暗木 | dark wood
-  description: 树叶在低声议论你。 | The leaves are whispering about you.
+  name: "dark wood"
+  description: "The leaves are whispering about you."
   components:
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_shadow_trees.rsi
@@ -367,8 +367,8 @@
 - type: entity
   parent: BaseTree
   id: LightTree
-  name: 发光的树 | glowing tree
-  description: 一棵充满奇异能量的奇妙树木。 | A marvelous tree filled with strange energy.
+  name: "glowing tree"
+  description: "A marvelous tree filled with strange energy."
   components:
   - type: PointLight
     radius: 2.0

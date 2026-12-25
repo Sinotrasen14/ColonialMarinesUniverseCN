@@ -1,0 +1,9 @@
+comp-climbable-verb-climb = 翻越
+comp-climbable-user-climbs = 你跳上了{ THE($climbable) }！
+comp-climbable-user-climbs-other  = { CAPITALIZE(THE($user)) }跳上了{ THE($climbable) }！
+comp-climbable-user-climbs-force = 你把{ THE($moved-user) }推上了{ THE($climbable) }！
+comp-climbable-user-climbs-force-other = { CAPITALIZE(THE($user)) }把{ THE($moved-user) }推上了{ THE($climbable) }！
+comp-climbable-cant-reach = 你够不到那里！
+comp-climbable-cant-interact = 你不能那么做！
+comp-climbable-cant-climb = 你没有攀爬的能力！
+comp-climbable-target-cant-climb = { CAPITALIZE(THE($moved-user)) }去不了那里！

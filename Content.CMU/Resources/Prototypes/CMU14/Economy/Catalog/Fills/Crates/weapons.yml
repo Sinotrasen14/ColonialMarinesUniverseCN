@@ -3,7 +3,7 @@
 - type: entity
   id: AU14CrateL165A1
   parent: RMCCrateWeapons
-  name: L165A1 Hand Cannon Crate (x2)
+  name: "L165A1 Hand Cannon Crate (x2)"
   components:
   - type: StorageFill
     contents:
@@ -15,7 +15,7 @@
 - type: entity
   id: AU14CrateFlamerSpec
   parent: RMCCrateWeapons
-  name: M240-T Incinerator Crate (1x M240-T Incinerator, 1x Broiler-T, 1x Fuel Tank Pouch, 1x Large Incinerator Tank, 1x Large Custom Incinerator Tanks)
+  name: "M240-T Incinerator Crate (1x M240-T Incinerator, 1x Broiler-T, 1x Fuel Tank Pouch, 1x Large Incinerator Tank, 1x Large Custom Incinerator Tanks)"
   components:
   - type: StorageFill
     contents:
@@ -35,8 +35,8 @@
 - type: entity
   id: CMUCrateL90A3B
   parent: RMCCrateWeapons
-  name: L90A3/B Corporate Patrol Rifle crate
-  description: A crate containing one L90A3/B Corporate Patrol Rifle.
+  name: L90A3/B 企业巡逻步枪箱
+  description: 一个装有 L90A3/B 企业巡逻步枪的箱子。
   components:
   - type: StorageFill
     contents:
@@ -46,8 +46,8 @@
 - type: entity
   id: CMUCrateNSG23
   parent: RMCCrateWeapons
-  name: NSG-23 rifle crate
-  description: A crate containing one NSG-23 rifle.
+  name: NSG-23 步枪箱
+  description: 一个装有 NSG-23 步枪的箱子。
   components:
   - type: StorageFill
     contents:
@@ -57,8 +57,8 @@
 - type: entity
   id: CMUCrateNSG23Magazine
   parent: RMCCrateAmmo
-  name: NSG-23 magazine crate
-  description: A crate containing one standard NSG-23 magazine.
+  name: NSG-23 弹匣箱
+  description: 一个装有标准 NSG-23 弹匣的箱子。
   components:
   - type: StorageFill
     contents:
@@ -68,8 +68,8 @@
 - type: entity
   id: CMUCrateP90
   parent: RMCCrateWeapons
-  name: FN P90 rifle crate
-  description: A crate containing one FN P90 personal defense weapon and two FMJ magazines.
+  name: "FN P90 rifle crate"
+  description: "A crate containing one FN P90 personal defense weapon and two FMJ magazines."
   components:
   - type: StorageFill
     contents:
@@ -81,8 +81,8 @@
 - type: entity
   id: CMUCrateP90Mags
   parent: RMCCrateWeapons
-  name: FN P90 magazine crate
-  description: A crate containing three FN P90 personal defense weapon magazines filled with FMJ ammunition.
+  name: "FN P90 magazine crate"
+  description: "A crate containing three FN P90 personal defense weapon magazines filled with FMJ ammunition."
   components:
   - type: StorageFill
     contents:
@@ -92,8 +92,8 @@
 - type: entity
   id: CMUCrateP90APMags
   parent: RMCCrateWeapons
-  name: FN P90 AP magazine crate
-  description: A crate containing three FN P90 personal defense weapon magazines filled with AP ammunition.
+  name: "FN P90 AP magazine crate"
+  description: "A crate containing three FN P90 personal defense weapon magazines filled with AP ammunition."
   components:
   - type: StorageFill
     contents:
@@ -103,8 +103,8 @@
 - type: entity
   id: CMUCrateWYSentry
   parent: RMCCrateWeapons
-  name: 512-M mini sentry crate
-  description: A crate containing a 512-M mini sentry, a single ammunition drum, and a sentry laptop.
+  name: "512-M mini sentry crate"
+  description: "A crate containing a 512-M mini sentry, a single ammunition drum, and a sentry laptop."
   components:
   - type: StorageFill
     contents:
@@ -118,7 +118,7 @@
 - type: entity
   id: CMUCrateFlamerColony
   parent: RMCCrateWeapons
-  name: LC9 Incinerator Crate (1x LC9, 2x LC9 Fuel Tank)
+  name: "LC9 Incinerator Crate (1x LC9, 2x LC9 Fuel Tank)"
   components:
   - type: StorageFill
     contents:
@@ -130,8 +130,8 @@
 - type: entity
   id: CMUCrateWYSentryAmmo
   parent: RMCCrateWeapons
-  name: M30 ammo drum crate
-  description: A crate containing a single M30 ammunition drum.
+  name: "M30 ammo drum crate"
+  description: "A crate containing a single M30 ammunition drum."
   components:
   - type: StorageFill
     contents:
@@ -141,7 +141,7 @@
 - type: entity
   id: CMUCrateMAR50
   parent: RMCCrateWeapons
-  name: MAR50 Rifle Crate (x2 mar50, x4 magazines)
+  name: MAR50 步枪箱（x2 mar50，x4 弹匣）
   components:
   - type: StorageFill
     contents:
@@ -153,7 +153,7 @@
 - type: entity
   id: CMUCrateM60
   parent: RMCCrateWeapons
-  name: M60 Rifle Crate (x1 m60, x4 magazines)
+  name: M60步枪箱（x1 m60，x4弹匣）
   components:
   - type: StorageFill
     contents:

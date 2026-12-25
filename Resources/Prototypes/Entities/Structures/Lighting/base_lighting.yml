@@ -74,9 +74,9 @@
 - type: entity
   parent: [BaseWallLight, BaseLightHousingDestructible]
   id: AlwaysPoweredWallLight
-  name: 灯 | light
+  name: "light"
   suffix: Always powered
-  description: "一盏常亮的灯。 | An always powered light."
+  description: "An always powered light."
   components:
   - type: Construction
     graph: LightFixture
@@ -102,9 +102,9 @@
 - type: entity
   parent: AlwaysPoweredWallLight
   id: PoweredlightEmpty
-  name: 灯 | light
+  name: "light"
   suffix: Empty
-  description: "一个灯具。装备灯管后消耗电力并产生光照。 | A light fixture. Draws power and produces light when equipped with a light tube."
+  description: "A light fixture. Draws power and produces light when equipped with a light tube."
   components:
   - type: Sprite
     sprite: Structures/Wallmounts/Lighting/light-tube.rsi
@@ -253,9 +253,9 @@
 - type: entity
   parent: [BaseWallLight, BaseLightHousingDestructible]
   id: SmallLight
-  name: 小灯 | small light
+  name: "small light"
   suffix: Always Powered
-  description: "一个常亮的灯。 | An always powered light."
+  description: "An always powered light."
   components:
   - type: AmbientSound
     volume: -15
@@ -297,9 +297,9 @@
 - type: entity
   parent: SmallLight
   id: PoweredSmallLightEmpty
-  name: 小灯 | small light
+  name: "small light"
   suffix: Empty
-  description: "一个灯具。装上灯泡后就会消耗电力并产生光亮。 | A light fixture. Draws power and produces light when equipped with a light bulb."
+  description: "A light fixture. Draws power and produces light when equipped with a light bulb."
   components:
   - type: Sprite
     sprite: Structures/Wallmounts/Lighting/light-small.rsi
@@ -414,8 +414,8 @@
 - type: entity
   parent: [BaseWallLight, BaseLightHousingDestructible]
   id: EmergencyLight
-  name: 应急灯 | emergency light
-  description: 一种内置电池的小型灯具，一旦停止接收电力就会立即亮起。纳米传思技术使其能够调整颜色，以向船员警示空间站的状态。 | A small light with an internal battery that turns on as soon as it stops receiving any power. Nanotrasen technology allows it to adapt its color to alert crew to the conditions of the station.
+  name: "emergency light"
+  description: "A small light with an internal battery that turns on as soon as it stops receiving any power. Nanotrasen technology allows it to adapt its color to alert crew to the conditions of the station."
   components:
   - type: PointLight
     enabled: false

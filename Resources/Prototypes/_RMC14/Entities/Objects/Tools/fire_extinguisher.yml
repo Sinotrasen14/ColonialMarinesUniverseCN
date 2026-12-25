@@ -4,8 +4,8 @@
 - type: entity
   parent: FireExtinguisher
   id: CMFireExtinguisher
-  name: 灭火器
-  description: 传统的红色灭火器。
+  name: "fire extinguisher"
+  description: "A traditional red fire extinguisher."
   components:
   - type: Item
     sprite: _RMC14/Objects/fire_extinguisher.rsi
@@ -32,8 +32,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: fire_extinguisher1}   # TODO RMC14
-          false: {state: fire_extinguisher0}
+          True: {state: fire_extinguisher1}   # TODO RMC14
+          False: {state: fire_extinguisher0}
   - type: InteractedBlacklist
     blacklist:
       components:
@@ -50,8 +50,8 @@
 - type: entity
   parent: CMFireExtinguisher
   id: CMFireExtinguisherPortable
-  name: 便携式灭火器
-  description: 一款轻便紧凑、采用玻璃纤维框架的模型灭火器。
+  name: "portable fire extinguisher"
+  description: "A light and compact fibreglass-framed model fire extinguisher."
   components:
   - type: Item
     sprite: _RMC14/Objects/fire_extinguisher_mini.rsi
@@ -72,8 +72,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: minife1}   # TODO RMC14
-          false: {state: minife0}
+          True: {state: minife1}   # TODO RMC14
+          False: {state: minife0}
   - type: Tag
     tags:
     - CMFireExtinguisherPortable

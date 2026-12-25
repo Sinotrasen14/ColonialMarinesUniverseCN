@@ -1,8 +1,8 @@
 - type: entity
   id: CargoMailTeleporter
   parent: [BaseMachinePowered, ConstructibleMachine, StructureHealthMachineStrong]
-  name: 邮件传送器 | mail teleporter
-  description: 定期传送邮件到空间站各处进行投递。 | Periodically teleports in mail to deliver across the station.
+  name: "mail teleporter"
+  description: "Periodically teleports in mail to deliver across the station."
   components:
   - type: Fixtures
     fixtures:
@@ -45,12 +45,12 @@
     visuals:
       enum.DeliverySpawnerVisuals.Contents:
         enum.DeliverySpawnerVisualLayers.Contents:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: Machine
     board: MailTeleporterMachineCircuitboard
   - type: PowerSwitch

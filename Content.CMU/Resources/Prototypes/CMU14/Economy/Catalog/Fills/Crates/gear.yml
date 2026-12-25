@@ -1,7 +1,7 @@
 - type: entity
   parent: RMCCrateAmmo
   id: AU14CrateGearPackFlareRMC
-  name: flare packs crate (x20)
+  name: "flare packs crate (x20)"
   suffix: RM
   components:
   - type: StorageFill
@@ -12,8 +12,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateGasMaskFilter
-  name: gas mask filter crate
-  description: A crate that contains 7 standard gas mask filters
+  name: "gas mask filter crate"
+  description: "A crate that contains 7 standard gas mask filters"
   components:
   - type: StorageFill
     contents:
@@ -23,8 +23,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateGasMaskFilterHAZOPS
-  name: CBRN gas mask filter crate
-  description: A crate that contains 7 CBRN rated gas mask filters
+  name: "CBRN gas mask filter crate"
+  description: "A crate that contains 7 CBRN rated gas mask filters"
   components:
   - type: StorageFill
     contents:
@@ -34,8 +34,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateGasMaskFilterUPP
-  name: ShMB/4 gas mask filter crate
-  description: A crate that contains 7 ShMB/4 gas mask filters
+  name: "ShMB/4 gas mask filter crate"
+  description: "A crate that contains 7 ShMB/4 gas mask filters"
   components:
   - type: StorageFill
     contents:
@@ -45,8 +45,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateGasMaskFilterWY
-  name: X-16 gas mask filter crate
-  description: A crate that contains 7 Weyland-Yutani brand X-16 gas mask filters
+  name: "X-16 gas mask filter crate"
+  description: "A crate that contains 7 Weyland-Yutani brand X-16 gas mask filters"
   components:
   - type: StorageFill
     contents:
@@ -56,8 +56,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitGeneral
-  name: standard biosuit crate
-  description: A crate that contains a standard biosuit and a pair of latex gloves.
+  name: "standard biosuit crate"
+  description: "A crate that contains a standard biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -71,8 +71,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitMedical
-  name: medical biosuit crate
-  description: A crate that contains a medical biosuit and a pair of latex gloves.
+  name: "medical biosuit crate"
+  description: "A crate that contains a medical biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -86,8 +86,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitScientist
-  name: science biosuit crate
-  description: A crate that contains a science biosuit and a pair of latex gloves.
+  name: "science biosuit crate"
+  description: "A crate that contains a science biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -101,8 +101,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitSecurity
-  name: security biosuit crate
-  description: A crate that contains a security biosuit and a pair of latex gloves.
+  name: "security biosuit crate"
+  description: "A crate that contains a security biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -118,8 +118,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitVirology
-  name: virology biosuit crate
-  description: A crate that contains a virology biosuit and a pair of latex gloves.
+  name: "virology biosuit crate"
+  description: "A crate that contains a virology biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -133,8 +133,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitWYTSS
-  name: WY-TSS MK I biosuit crate
-  description: A crate that contains a Weyland-Yutani TSS MK I biosuit and a pair of latex gloves.
+  name: "WY-TSS MK I biosuit crate"
+  description: "A crate that contains a Weyland-Yutani TSS MK I biosuit and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -148,8 +148,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateBiosuitWYTSSArmor
-  name: armored WY-TSS MK I biosuit crate
-  description: A crate that contains a Weyland-Yutani TSS MK I biosuit fitted with an armored vest, and a pair of latex gloves.
+  name: "armored WY-TSS MK I biosuit crate"
+  description: "A crate that contains a Weyland-Yutani TSS MK I biosuit fitted with an armored vest, and a pair of latex gloves."
   components:
   - type: StorageFill
     contents:
@@ -163,8 +163,8 @@
 - type: entity
   parent: RMCCrateBase
   id: CMUCrateM2CorporateSecurityVest
-  name: M2 Corporate Security vest crate
-  description: A crate containing one M2 Corporate Security vest.
+  name: M2 企业安保背心箱
+  description: 一个装有一件 M2 企业安保背心的箱子。
   components:
   - type: StorageFill
     contents:
@@ -174,8 +174,8 @@
 - type: entity
   parent: RMCCrateBase
   id: CMUCrateM2A1BCorporateSecurityVest
-  name: M2A1-B Corporate Security vest crate
-  description: A crate containing one M2A1-B Corporate Security vest.
+  name: M2A1-B 企业安保背心箱
+  description: 一个装有一件 M2A1-B 企业安保背心的箱子。
   components:
   - type: StorageFill
     contents:
@@ -185,8 +185,8 @@
 - type: entity
   parent: RMCCrateBase
   id: CMUCrateM2CRH
-  name: M2 CRH crate
-  description: A crate containing one M2 CRH.
+  name: M2 CRH 箱
+  description: 一个装有一件 M2 CRH 的箱子。
   components:
   - type: StorageFill
     contents:
@@ -196,8 +196,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateRadsuit
-  name: radiation suit crate
-  description: A crate that contains a "Salamander" RS-2 radiation suit and its RH-2 hood. Rated for fire and radiation, though only with the hood worn.
+  name: "radiation suit crate"
+  description: "A crate that contains a \"Salamander\" RS-2 radiation suit and its RH-2 hood. Rated for fire and radiation, though only with the hood worn."
   components:
   - type: StorageFill
     contents:
@@ -209,8 +209,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateEVA
-  name: EVA suit crate
-  description: A crate that contains two pressure suits with their helmets. For work on the wrong side of a hull breach, or under it.
+  name: "EVA suit crate"
+  description: "A crate that contains two pressure suits with their helmets. For work on the wrong side of a hull breach, or under it."
   components:
   - type: StorageFill
     contents:
@@ -220,8 +220,8 @@
 - type: entity
   parent: RMCCrateScience
   id: CMUCrateTychoRadsuit
-  name: Tycho 4000 radiation suit crate
-  description: A crate that contains a full Tycho 4000 radiation protection suit.
+  name: "Tycho 4000 radiation suit crate"
+  description: "A crate that contains a full Tycho 4000 radiation protection suit."
   components:
   - type: StorageFill
     contents:
@@ -237,8 +237,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateAtmosSupplies
-  name: atmospherics supplies crate
-  description: A crate that contains 2 gas analyzers, portable scrubber & space heater and 2 air (oxygen mix) canisters with some paint spray refills.
+  name: "atmospherics supplies crate"
+  description: "A crate that contains 2 gas analyzers, portable scrubber & space heater and 2 air (oxygen mix) canisters with some paint spray refills."
   components:
   - type: StorageFill
     contents:
@@ -256,8 +256,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateSCBA
-  name: breathing gear crate
-  description: A crate that contains 4 gas masks with filters and 4 filled oxygen tanks.
+  name: "breathing gear crate"
+  description: "A crate that contains 4 gas masks with filters and 4 filled oxygen tanks."
   components:
   - type: StorageFill
     contents:
@@ -271,8 +271,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateHazardGear
-  name: hazard gear crate
-  description: A crate that contains two firesuits, a UPP fire response coat, a pressure suit and inflatable doors for burning or spaced work sites.
+  name: "hazard gear crate"
+  description: "A crate that contains two firesuits, a UPP fire response coat, a pressure suit and inflatable doors for burning or spaced work sites."
   components:
   - type: StorageFill
     contents:
@@ -288,7 +288,7 @@
 - type: entity
   parent: CMUCrateHazardGear
   id: CMUCrateHazardGearMilitary
-  description: A crate that contains two firesuits, a pressure suit and four inflatable doors.
+  description: 一个装有两条消防服、一套压力服和四扇充气门的箱子。
   components:
   - type: StorageFill
     contents:
@@ -302,8 +302,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateFirefightingArmor
-  name: firefighting armor crate
-  description: A crate that contains two PyroTex LT firesuit armors and two fire helmets. The helmets are not optional; the armor only holds up with a fire-rated head.
+  name: "firefighting armor crate"
+  description: "A crate that contains two PyroTex LT firesuit armors and two fire helmets. The helmets are not optional; the armor only holds up with a fire-rated head."
   components:
   - type: StorageFill
     contents:
@@ -315,8 +315,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateAtmosFireResponse
-  name: atmos fire response crate
-  description: A crate of twelve "Salamander" FS-4 fire suppression grenades and twelve air grenades. For when the phoron you ordered decides to burn instead.
+  name: "atmos fire response crate"
+  description: "A crate of twelve \"Salamander\" FS-4 fire suppression grenades and twelve air grenades. For when the phoron you ordered decides to burn instead."
   components:
   - type: StorageFill
     contents:
@@ -328,8 +328,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: CMUCrateEngineeringWiring
-  name: power and alarm wiring crate
-  description: A crate that contains thin HV, MV and APC cable coils, power control modules and alarm, firelock and atmos computer electronics.
+  name: "power and alarm wiring crate"
+  description: "A crate that contains HV, MV and APC cable coils, two colony-spec cable coils, power control modules and alarm, firelock and atmos computer electronics."
   components:
   - type: StorageFill
     contents:
@@ -361,8 +361,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: CMUCrateAtmosPhoronKit
-  name: phoron refinery starter kit
-  description: A crate that contains everything to start refining phoron. Plasma and nitrogen canisters, heater and freezer thermomachines and a gas crystallizer. Knowledge of temperatures sold separately.
+  name: "phoron refinery starter kit"
+  description: "A crate that contains everything to start refining phoron. Plasma and nitrogen canisters, heater and freezer thermomachines and a gas crystallizer. Knowledge of temperatures sold separately."
   components:
   - type: StorageFill
     contents:
@@ -380,8 +380,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: CMUCratePowerStarterKit
-  name: outpost power kit
-  description: A crate that contains everything to bring a small outpost online. A DR-30 portable generator, a stack of solid phoron sheets, low-voltage cable and a power control module.
+  name: "outpost power kit"
+  description: "A crate that contains everything to bring a small outpost online. A DR-30 portable generator, a stack of solid phoron sheets, low-voltage cable and a power control module."
   components:
   - type: StorageFill
     contents:
@@ -397,8 +397,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: CMUCratePhoronSheets
-  name: phoron sheets crate
-  description: A crate containing 50 solid phoron sheets. Burns in P.A.C.M.A.N.-type generators and nothing else should ever burn this hot.
+  name: "phoron sheets crate"
+  description: "A crate containing 50 solid phoron sheets. Burns in P.A.C.M.A.N.-type generators and nothing else should ever burn this hot."
   components:
   - type: StorageFill
     contents:
@@ -408,8 +408,8 @@
 - type: entity
   parent: RMCCrateAmmo
   id: CMUCrateElectronicHearingProtection
-  name: electronic hearing protection crate
-  description: A crate that contains 10 sets of electronic hearing protection.
+  name: "electronic hearing protection crate"
+  description: "A crate that contains 10 sets of electronic hearing protection."
   components:
   - type: StorageFill
     contents:
@@ -419,7 +419,7 @@
 - type: entity
   parent: RMCCrateSupply
   id: CMUCrateSupplyFieldOxygen
-  name: high-capacity oxygen tanks crate (x5)
+  name: 大容量氧气罐箱（x5）
   components:
   - type: StorageFill
     contents:

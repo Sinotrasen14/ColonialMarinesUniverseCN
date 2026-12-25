@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: CMApcBase
-  name: 区域电力控制器
-  description: 区域电力系统的控制终端。
+  name: "area power controller"
+  description: "A control terminal for the area electrical systems."
   categories: [HideSpawnMenu]
   components:
   - type: GuideHelp

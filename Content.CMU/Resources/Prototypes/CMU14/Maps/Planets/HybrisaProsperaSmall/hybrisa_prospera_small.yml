@@ -1,0 +1,114 @@
+# A cut-down Hybrisa Prospera: the southern districts are sealed off. Only Nuclear War offers it.
+- type: entity
+  id: CMUPlanetHybrisaProsperaSmall
+  name: LV-759 Hybrisa Prospera (Small)
+  components:
+  - type: CMUColonyLanguage
+    defaultLanguage: English
+  - type: RMCPlanetMapPrototype
+    roundstartthirdpartiesonground: true # round-start survivors start at the map's third-party markers
+    votename: "Hybrisa Prospera (Small)"
+    mapId: HybrisaProsperaSmall
+    lorePrimer: CMUPrimerHybrisaProspera
+    allegiance: TWE
+    camouflage: Urban
+    announcement: "The colony of Hybrisa Prospera on LV-759 has gone silent. A response force has been dispatched to investigate."
+    platoonsGovfor:
+    - RMC
+    - LACN
+    - USCM
+    - ProdigySF
+    platoonsOpfor:
+    - VAIPO
+    - WEYU
+    - UPP
+    defaultgovfor: RMC
+    defaultopfor: VAIPO
+    govforinship: true
+    opforinship: true
+    daycycleenabled: false
+    thirdparties:
+    - IASFSurvLarge
+    - IASFSurvMedium
+    - IASFSurvSmall
+    - WEYUSurvLarge
+    - WEYUSurvMedium
+    - WEYUSurvSmall
+    threats:
+    - XenoThreat
+    joboverrides:
+      AU14JobLEOLeaderBase: AU14JobCivilianNSPAInspector
+      AU14JobLEOBase: AU14JobCivilianNSPAConstable
+    jobScalingFof: DefaultGovforOpforScale
+    jobScalingIns: DefaultInsurgencyScale
+
+- type: gameMap
+  id: HybrisaProsperaSmall
+  mapName: LV-759 Hybrisa Prospera (Small)
+  allegiance: TWE
+  mapPath: /Maps/CMU14/Planets/HybrisaProsperaSmall/HybrisaProsperaSmallMultiZ0.yml
+  mapsBelow:
+  - /Maps/CMU14/Planets/HybrisaProsperaSmall/HybrisaProsperaSmallMultiZ-1.yml
+  mapsAbove:
+  - /Maps/CMU14/Planets/HybrisaProsperaSmall/HybrisaProsperaSmallMultiZ1.yml
+  - /Maps/CMU14/Planets/HybrisaProsperaSmall/HybrisaProsperaSmallMultiZ2.yml
+  - /Maps/CMU14/Planets/HybrisaProsperaSmall/HybrisaProsperaSmallMultiZ3.yml
+  - /Maps/CMU14/Planets/HybrisaProsperaSmall/HybrisaProsperaSmallMultiZ4.yml
+  minPlayers: 0
+  maxPlayers: 200
+  maxRandomOffset: 0
+  randomRotation: false
+  stations:
+    Hybrisa:
+      stationProto: StandardUNMCWarship
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Hybrisa Prospera LV-759'
+        - type: StationJobs
+          availableJobs:
+            AU14JobCivilianColonist: [-1, -1]
+            AU14JobCivilianJournalist: [2, 2]
+
+            AU14JobCivilianHeadOfService: [1, 1]
+            AU14JobCivilianFoodServiceWorker: [4, 4]
+            AU14JobCivilianShopkeep: [4, 4]
+            AU14JobCivilianWasteManagementSpecialist: [3, 3]
+
+            AU14JobCivilianColonySynthetic: [4, 4]
+            AU14JobColonyWorkingJoe: [4, 4]
+
+            AU14JobCivilianColonyAdministrator: [1, 1]
+            AU14JobCivilianColonyAdminAssistant: [1, 1]
+
+            AU14JobCivilianAmbassadorUA: [1, 1]
+            AU14JobCivilianAmbassadorTWE: [1, 1]
+            AU14JobCivilianAmbassadorICSC: [1, 1]
+            AU14JobCivilianAmbassadorCCA: [1, 1]
+            AU14JobCivilianAmbassadorUPP: [1, 1]
+
+            AU14JobCivilianCorporateLiaison: [1, 1]
+            AU14JobCivilianCorporateAssistant: [1, 1]
+
+            AU14JobCivilianScientist: [6, 6]
+            AU14JobWYGuard: [5, 5]
+
+            AU14JobCivilianNSPAInspector: [1, 1]
+            AU14JobCivilianNSPAConstable: [5, 5]
+
+            AU14JobCivilianForeman: [1, 1]
+            AU14JobCivilianMiner: [8, 8]
+            AU14JobCivilianFreightSystemsSpecialist: [3, 3]
+
+            AU14JobCivilianHeadOfEngineering: [1, 1]
+            AU14JobCivilianEngineer: [4, 4]
+
+            AU14JobCivilianHeadPhysician: [1, 1]
+            AU14JobCivilianPhysician: [3, 3]
+            AU14JobCivilianNurse: [3, 3]
+            AU14JobCivilianEthicsAndWellnessAdvisor: [1, 1]
+            AU14JobCivilianEmergencyResponseOfficer: [4, 4]
+
+            AU14JobCivilianOrbitalArbiter: [1, 1]
+            AU14JobCivilianOrbitalLawyer: [2, 3]
+
+            AU14JobCivilianPrisoner: [7, 7]

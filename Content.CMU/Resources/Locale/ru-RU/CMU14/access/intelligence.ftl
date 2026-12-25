@@ -1,1 +1,1 @@
-cmu-access-govfor-intel-room = Разведывательный отдел GOVFOR
+cmu-access-govfor-intel-room = GOVFOR 情报部门

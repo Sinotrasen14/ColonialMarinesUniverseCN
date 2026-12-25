@@ -39,8 +39,8 @@
 - type: entity
   parent: Solution
   id: SolutionCube # This will be deleted at a later date. Using solutions for this is really dumb.
-  name: 立方体 | cube
-  description: 如果你正在读这段话，呃呃！提交一个错误报告吧。 | if you're reading this, nuh uh! file a bug report.
+  name: "cube"
+  description: "if you're reading this, nuh uh! file a bug report."
   categories: [HideSpawnMenu]
   components:
   - type: Solution
@@ -52,7 +52,7 @@
   abstract: true
   parent: [SolutionTiny, SolutionFood, RehydratableItem]
   id: RehydratableAnimalCube
-  description: 只需加水！ | Just add water!
+  description: "Just add water!"
   components:
   - type: Sprite
     sprite: Objects/Misc/monkeycube.rsi
@@ -79,7 +79,7 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: MonkeyCube
-  name: 猴子方块 | monkey cube
+  name: "monkey cube"
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -92,7 +92,7 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: KoboldCube
-  name: 狗头人立方 | kobold cube
+  name: "kobold cube"
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -101,7 +101,7 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: CowCube
-  name: 牛方块 | cow cube
+  name: "cow cube"
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -110,7 +110,7 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: GoatCube
-  name: 山羊方块 | goat cube
+  name: "goat cube"
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -119,7 +119,7 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: MothroachCube
-  name: 飞蛾蟑螂方块 | mothroach cube
+  name: "mothroach cube"
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -128,7 +128,7 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: MoproachCube
-  name: moproach立方体 | moproach cube
+  name: "moproach cube"
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -137,7 +137,7 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: MouseCube
-  name: 鼠标方块 | mouse cube
+  name: "mouse cube"
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -146,8 +146,8 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: CockroachCube
-  name: 蟑螂方块 | cockroach cube
-  description: 只要加入水——天啊！ | Just add wa- OH GOD!
+  name: "cockroach cube"
+  description: "Just add wa- OH GOD!"
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -156,8 +156,8 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: SpaceCarpCube
-  name: 鲤鱼方块 | carp cube
-  description: 只需加水！风险自负。 | Just add water! At your own risk.
+  name: "carp cube"
+  description: "Just add water! At your own risk."
   components:
   - type: Solution
     solution:
@@ -175,8 +175,8 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: SpaceTickCube
-  name: 滴答方块 | tick cube
-  description: 只需加水！风险自负。 | Just add water! At your own risk.
+  name: "tick cube"
+  description: "Just add water! At your own risk."
   components:
   - type: Rehydratable
     possibleSpawns:
@@ -185,8 +185,8 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: AbominationCube
-  name: 憎恶方块 | abomination cube
-  description: 只需加入血液！ | Just add blood!
+  name: "abomination cube"
+  description: "Just add blood!"
   components:
   - type: Reactive
     reactions:
@@ -206,8 +206,8 @@
 - type: entity
   parent: [PlushieCarp, RehydratableItem, BaseSyndicateContraband]
   id: DehydratedSpaceCarp
-  name: 脱水太空鲤鱼 | dehydrated space carp
-  description: 看起来像个毛绒玩具鲤鱼，但只要加水，它就会变成一条真实的太空鲤鱼！ | Looks like a plush toy carp, but just add water and it becomes a real-life space carp!
+  name: "dehydrated space carp"
+  description: "Looks like a plush toy carp, but just add water and it becomes a real-life space carp!"
   components:
   - type: Fixtures # BaseItem from PlushieCarp overrides fixtures, making carp not react to extinguishers
     fixtures:
@@ -257,8 +257,8 @@
 - type: entity
   parent: RehydratableItem
   id: MopBucketCube
-  name: 拖把桶方块 | mop bucket cube
-  description: 只需加水！然后再加更多的水！ | Just add water! And then more water!
+  name: "mop bucket cube"
+  description: "Just add water! And then more water!"
   components:
   - type: Sprite
     sprite: Objects/Specific/Janitorial/janitorial.rsi

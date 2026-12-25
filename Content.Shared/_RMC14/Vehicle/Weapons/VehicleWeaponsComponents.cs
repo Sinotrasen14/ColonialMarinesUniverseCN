@@ -146,15 +146,15 @@ public sealed partial class VehicleTurretComponent : Component
     [NonSerialized]
     public EntityUid? VisualEntity;
 
-    [NonSerialized]
+    [AutoNetworkedField] // CMU14: networked so a reset to server state keeps the predicted turn consistent.
     public Angle? PendingTargetRotation;
 
-    [NonSerialized]
+    [AutoNetworkedField] // CMU14: networked so a reset to server state keeps the predicted turn consistent.
     public TimeSpan PendingTargetApplyAt = TimeSpan.Zero;
 
-    [NonSerialized]
+    [AutoNetworkedField] // CMU14: networked so a reset to server state keeps the predicted turn consistent.
     public int PendingDirectionSign = 0;
 
-    [NonSerialized]
+    [AutoNetworkedField] // CMU14: networked so a reset to server state keeps the predicted turn consistent.
     public int LastAppliedDirectionSign = 0;
 }

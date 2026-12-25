@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCPortableVendor
   id: CMU14PortableVendorProdigy
-  name: Prodigy自动存储公文包
-  description: 一个手提箱大小的自动化存取系统。设计用于高效存储并选择性地分发小件物品。这一台的侧面印有Prodigy标志。
+  name: "Prodigy automated storage briefcase"
+  description: "A suitcase-sized automated storage and retrieval system. Designed to efficiently store and selectively dispense small items. This one has the Prodigy logo stamped on its side."
   components:
   - type: CMAutomatedVendor
     jobs:

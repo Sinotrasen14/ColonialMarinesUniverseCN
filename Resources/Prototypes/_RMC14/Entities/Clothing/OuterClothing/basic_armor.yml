@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCBaseArmor
   id: CMArmorRiot
-  name: M5防暴装甲
-  description: 一套经过重度改装的M2宪兵装甲，用于镇压桶头陆战队员发动的暴乱。会让你行动迟缓很多。
+  name: "M5 riot control armor"
+  description: "A heavily modified suit of M2 MP Armor used to suppress riots from buckethead marines. Slows you down a lot."
   suffix: Marine
   components:
   - type: Sprite
@@ -26,8 +26,8 @@
 - type: entity
   parent: CMArmorRiot
   id: RMCArmorRiotCivilian
-  name: 防暴服
-  description: 一套带有厚重衬垫的装甲，用于抵御近战攻击。看起来可能会影响行动。
+  name: "riot suit"
+  description: "A suit of armor with heavy padding to protect against melee attacks. Looks like it might impair movement."
   suffix: Civilian
   components:
   - type: ClothingSpeedModifier
@@ -40,7 +40,7 @@
 - type: entity
   parent: CMArmorRiot
   id: CMArmorRiotOld
-  description: 除了几块颜色稍有偏差的护板外，它保存得相当完好。
+  description: "Barring the slightly off-color plates, it's preserved quite well."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/Armor/old_riot.rsi

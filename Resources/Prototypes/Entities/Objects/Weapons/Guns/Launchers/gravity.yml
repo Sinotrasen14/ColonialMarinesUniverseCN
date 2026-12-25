@@ -22,14 +22,14 @@
     visuals:
       enum.TetherVisualsStatus.Key:
         unshaded:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
 
 - type: entity
   parent: [BaseWeaponGravityGun, PowerCellSlotMediumItem]
   id: WeaponTetherGun
-  name: 牵引枪 | tether gun
-  description: 操纵物体周围的引力，将其以高速抛射出去。 | Manipulates gravity around objects to fling them at high velocities.
+  name: "tether gun"
+  description: "Manipulates gravity around objects to fling them at high velocities."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/tether_gun.rsi
@@ -58,8 +58,8 @@
 - type: entity
   parent: [BaseWeaponGravityGun, PowerCellSlotMediumItem]
   id: WeaponForceGun
-  name: 重力枪 | force gun
-  description: 操控物体周围的重力，将其高速抛掷。 | Manipulates gravity around objects to fling them at high velocities.
+  name: "force gun"
+  description: "Manipulates gravity around objects to fling them at high velocities."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Launchers/force_gun.rsi
@@ -95,8 +95,8 @@
 - type: entity
   parent: WeaponTetherGun
   id: WeaponTetherGunAdmin
-  name: 牵引枪 | tether gun
-  description: 操纵物体周围的引力，将其高速抛射出去。 | Manipulates gravity around objects to fling them at high velocities.
+  name: "tether gun"
+  description: "Manipulates gravity around objects to fling them at high velocities."
   suffix: Admeme
   components:
   - type: TetherGun
@@ -110,8 +110,8 @@
 - type: entity
   parent: WeaponForceGun
   id: WeaponForceGunAdmin
-  name: 重力枪 | force gun
-  description: 操纵物体周围的重力，将其高速抛射出去。 | Manipulates gravity around objects to fling them at high velocities.
+  name: "force gun"
+  description: "Manipulates gravity around objects to fling them at high velocities."
   suffix: Admeme
   components:
   - type: ForceGun

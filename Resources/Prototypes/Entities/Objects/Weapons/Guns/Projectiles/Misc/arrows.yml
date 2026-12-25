@@ -57,8 +57,8 @@
 - type: entity
   parent: BaseArrow
   id: ArrowRegular
-  name: 箭 | arrow
-  description: 你能感受到体内草原的力量。 | You can feel the power of the steppe within you.
+  name: "arrow"
+  description: "You can feel the power of the steppe within you."
   components:
   - type: Sprite
     layers:
@@ -78,8 +78,8 @@
 - type: entity
   parent: BaseArrow
   id: ArrowImprovised
-  name: 玻璃碎片箭 | glass shard arrow
-  description: 灰衫军偏爱的投射物。 | The greyshirt's preferred projectile.
+  name: "glass shard arrow"
+  description: "The greyshirt's preferred projectile."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/arrows.rsi
@@ -104,8 +104,8 @@
 - type: entity
   parent: BaseArrow
   id: ArrowImprovisedPlasma
-  name: 等离子玻璃碎片箭 | plasma glass shard arrow
-  description: 灰衫军的首选投射物。现在更具致命性！ | The greyshirt's preferred projectile. Now with extra lethality!
+  name: "plasma glass shard arrow"
+  description: "The greyshirt's preferred projectile. Now with extra lethality!"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/arrows.rsi
@@ -130,8 +130,8 @@
 - type: entity
   parent: BaseArrow
   id: ArrowImprovisedUranium
-  name: 铀玻璃碎片箭 | uranium glass shard arrow
-  description: 灰衫军偏爱的投射物。现在添加了辐射！ | The greyshirt's preferred projectile. Now with added radiation!
+  name: "uranium glass shard arrow"
+  description: "The greyshirt's preferred projectile. Now with added radiation!"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/arrows.rsi
@@ -157,8 +157,8 @@
 - type: entity
   parent: BaseArrow
   id: ArrowImprovisedCarp
-  name: 鲤鱼牙箭 | carp tooth arrow
-  description: 打捞者偏爱的箭。用敌人亲族的牙齿杀死他们。 | The salvager's preferred arrow. Kill your enemies with the teeth of their families.
+  name: "carp tooth arrow"
+  description: "The salvager's preferred arrow. Kill your enemies with the teeth of their families."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/arrows.rsi
@@ -183,8 +183,8 @@
 - type: entity
   parent: BaseArrow
   id: ArrowCard
-  name: 纸板箭 | cardboard arrow
-  description: 小心，会戳到眼睛的！ | Careful, you'll poke an eye out!
+  name: "cardboard arrow"
+  description: "Careful, you'll poke an eye out!"
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/arrows.rsi

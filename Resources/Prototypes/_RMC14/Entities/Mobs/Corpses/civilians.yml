@@ -390,7 +390,7 @@
 - type: entity
   id: RMCGuidebookCorpseColonistBurst
   parent: MobHuman
-  name: 死去的殖民者 | Dead Colonist
+  name: "Dead Colonist"
   categories: [DoNotMap, HideSpawnMenu]
   components:
   - type: VictimBurst
@@ -408,7 +408,7 @@
 - type: entity
   id: RMCGuidebookCorpseMarine
   parent: MobHuman
-  name: 死去的海军陆战队员 | Dead Marine
+  name: "Dead Marine"
   categories: [DoNotMap, HideSpawnMenu]
   components:
   - type: Loadout

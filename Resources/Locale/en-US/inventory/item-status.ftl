@@ -1,1 +1,1 @@
-item-status-not-held = 未持有物品
+﻿item-status-not-held = No held item

@@ -21,8 +21,8 @@
 - type: entity
   parent: RMCFoodDonut
   id: RMCFoodDonutJellyFrosted
-  name: 糖霜果酱甜甜圈
-  description: 你嫉妒吗？
+  name: "frosted jelly donut"
+  description: "You jelly?"
   components:
   - type: Edible
     transferAmount: 2 # 3 bites
@@ -48,8 +48,8 @@
 - type: entity
   parent: RMCFoodDonut
   id: RMCFoodDonutJelly
-  name: 果酱甜甜圈
-  description: 你嫉妒吗？
+  name: "jelly donut"
+  description: "You jelly?"
   components:
   - type: Edible
     transferAmount: 2 # 3 bites
@@ -71,10 +71,10 @@
     - sweet
 
 - type: entity
-  name: 花生酱曲奇
+  name: "peanut butter cookie"
   parent: CMFoodBase
   id: RMCFoodCookiePeanutButter
-  description: 柔软、有嚼劲，绝对美味！
+  description: "Soft, chewy, and absolutely delicious!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -96,10 +96,10 @@
     - nutty
 
 - type: entity
-  name: 花生酱果酱三明治
+  name: "peanut butter and jelly sandwich"
   parent: CMFoodBase
   id: RMCFoodPBJSandwich
-  description: 一款深受成年人和海军陆战队员喜爱的甜咸口味三明治！
+  description: "A sweet and savory sandwich loved by adults and marines alike!"
   components:
   - type: Edible
     transferAmount: 4
@@ -124,10 +124,10 @@
     - nutty
 
 - type: entity
-  name: 饭团
+  name: "onigiri"
   parent: CMFoodBase
   id: RMCFoodOnigiri
-  description: 这些饭团太棒了！有馅的饭团是我的最爱！没有什么比有馅的饭团更棒了！
+  description: "These donuts are great! Jelly-filled are my favorite! Nothing beats a jelly-filled donut!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -150,10 +150,10 @@
     - salty
 
 - type: entity
-  name: 培根蛋酱意大利面
+  name: "carbonara"
   parent: FoodNoodlesBase
   id: RMCFoodCarbonara
-  description: 培根配意大利面？当然要！
+  description: "Bacon with pasta? YES PLEASE!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -173,10 +173,10 @@
     - bacon
 
 - type: entity
-  name: 芒果糯米饭
+  name: "sticky mango rice"
   parent: FoodBowlBase
   id: FoodRiceMango
-  description: 这是一种隆重的姿态，却丝毫谈不上隆重。
+  description: "It's a grand gesture that isn't the least bit grand."
   components:
   - type: FlavorProfile
     flavors:
@@ -189,10 +189,10 @@
     - state: mango-rice
 
 - type: entity
-  name: 越南三明治
+  name: "banh mi"
   parent: [CMFoodBase, BaseSlicingRefinableFood]
   id: FoodBanhMi
-  description: 越南三明治，为你而做
+  description: "Banh Mi, for Banh You"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -217,10 +217,10 @@
       amount: 2
 
 - type: entity
-  name: 半份越南法棍三明治
+  name: "banh mi half"
   parent: CMFoodBase
   id: FoodBanhMiHalf
-  description: 这简直是三明治里的交响乐！
+  description: "That's a symphony in a sandwich!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -241,10 +241,10 @@
         Quantity: 15
 
 - type: entity
-  name: 帕尔马鸡肉潜艇三明治
+  name: "chicken parm hero"
   parent: [CMFoodBase, BaseSlicingRefinableFood]
   id: FoodChickenParmHero
-  description: 这才叫三明治，没得说！
+  description: "Now thats a sandwich, fuggedaboutit!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -272,10 +272,10 @@
       amount: 2
 
 - type: entity
-  name: 半份帕尔马干酪鸡肉
+  name: "chicken parm half"
   parent: CMFoodBase
   id: FoodChickenParmHalf
-  description: 比在暖气片上吃烤奶酪三明治还要好。
+  description: "Better than eating a grilled cheese off the radiator."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -299,10 +299,10 @@
         Quantity: 5
 
 - type: entity
-  name: 肉丸潜艇三明治
+  name: "meatball sub"
   parent: [CMFoodBase, BaseSlicingRefinableFood]
   id: FoodMeatballSub
-  description: 用死亡拳道的秘密制作而成！
+  description: "Made with the secrets of Death Kwon Do!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -330,10 +330,10 @@
       amount: 2
 
 - type: entity
-  name: 半个肉丸潜艇三明治
+  name: "meatball sub half"
   parent: CMFoodBase
   id: FoodMeatballSubHalf
-  description: 这足以让一名成年海军陆战队员落泪。
+  description: "It's enough to make a grown marine cry."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -357,10 +357,10 @@
         Quantity: 5
 
 - type: entity
-  name: 加巴古尔三明治
+  name: "gabagool sandwich"
   parent: [CMFoodBase, BaseSlicingRefinableFood]
   id: FoodGabagool
-  description: 今天早上醒来，给自己弄了个三明治。
+  description: "Woke up this morning, got yourself a sandwich."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -386,10 +386,10 @@
       amount: 2
 
 - type: entity
-  name: 半份加巴古尔三明治
+  name: "gabagool sandwich half"
   parent: CMFoodBase
   id: FoodGabagoolHalf
-  description: 加巴古尔？这边！！
+  description: "Gabagool? Over here!!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -411,10 +411,10 @@
         Quantity: 15
 
 - type: entity
-  name: 芝士牛排三明治
+  name: "cheesesteak"
   parent: [CMFoodBase, BaseSlicingRefinableFood]
   id: FoodCheesesteak
-  description: 如果你的手拿着它时不沾油，那它还算得上是芝士牛排三明治吗？
+  description: "If your hands aren't greasy holding it, is it really a cheesesteak?"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -441,10 +441,10 @@
       amount: 2
 
 - type: entity
-  name: 半份芝士牛肉三明治
+  name: "cheesesteak half"
   parent: CMFoodBase
   id: FoodCheesesteakHalf
-  description: 不含洋葱。
+  description: "Served wit-out onions."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/sandwiches.rsi
@@ -467,10 +467,10 @@
         Quantity: 5
 
 - type: entity
-  name: 约克郡布丁
+  name: "yorkshire pudding"
   parent: CMFoodBase
   id: FoodYorkshirePudding
-  description: 多么美味的糕点啊！
+  description: "What a delightful pastry!"
   components:
   - type: Tag
     tags:
@@ -497,10 +497,10 @@
     transferAmount: 5
 
 - type: entity
-  name: 黑森林蛋糕
+  name: "black forest cake"
   parent: [CMFoodBase, BaseSlicingRefinableFood]
   id: FoodCakeBlackForest
-  description: 蛋糕不再是谎言！
+  description: "The cake is a lie no more!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -525,10 +525,10 @@
       amount: 6
 
 - type: entity
-  name: 黑森林蛋糕切片
+  name: "black forest cake slice"
   parent: CMFoodBase
   id: FoodBlackForestSlice
-  description: 现在不含鱼形乙苯！
+  description: "Now without fish-shaped ethyl benzene!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -551,10 +551,10 @@
         Quantity: 6
 
 - type: entity
-  name: 生香肠
+  name: "uncooked sausage"
   parent: CMFoodBase
   id: FoodMeatSausage
-  description: 一块混合的长条肉。
+  description: "A piece of mixed, long meat."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/meat.rsi
@@ -576,10 +576,10 @@
     node: start
 
 - type: entity
-  name: 熟香肠
+  name: "cooked sausage"
   parent: CMFoodBase
   id: FoodMeatSausageCooked
-  description: 这根熟香肠看起来就像刚从烧烤架上取下来的一样！
+  description: "This snagger looks like it just came off the barbie!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/meat.rsi
@@ -600,10 +600,10 @@
         Quantity: 4
 
 - type: entity
-  name: 热狗
+  name: "hot dog"
   parent: CMFoodBase
   id: FoodHotDog
-  description: 生活尝起来相当不错！哦耶！
+  description: "Life is tasting pretty good! Oh yes!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -625,10 +625,10 @@
         Quantity: 4
 
 - type: entity
-  name: 塔普西洛格
+  name: "tapsilog"
   parent: CMFoodBase
   id: FoodTapsilog
-  description: 就像牛排配鸡蛋，但更胜一筹！
+  description: "It's like steak and eggs, but better!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -652,10 +652,10 @@
         Quantity: 8
 
 - type: entity
-  name: 鲤鱼蛋炒饭
+  name: "carpsilog"
   parent: CMFoodBase
   id: FoodCarpsilog
-  description: 浸在足量的醋里，让你忘掉那鲤鱼毒素！
+  description: "Drenched in enough vinegar to make you forget about that carpotoxin!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -680,10 +680,10 @@
         Quantity: 8
 
 - type: entity
-  name: 鸡肉蒜香炒饭配煎蛋
+  name: "chicksilog"
   parent: CMFoodBase
   id: FoodChicksilog
-  description: 我知道你点的是炸猪排，但今天我们只有这个了。
+  description: "Now I know you asked for tonkatsu, but this is all we got today."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -707,10 +707,10 @@
         Quantity: 8
 
 - type: entity
-  name: 托西洛格
+  name: "tocilog"
   parent: CMFoodBase
   id: FoodTocilog
-  description: 看起来一点也不像培根，但同样很棒！
+  description: "Looks nothing like bacon, but just as great!"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -734,10 +734,10 @@
         Quantity: 8
 
 - type: entity
-  name: 香肠和土豆泥
+  name: "bangers and mash"
   parent: CMFoodBase
   id: FoodBangersMash
-  description: 搭配起来就像炸鱼和薯条、豆子和……算了。
+  description: "Goes together like fish and chips, beans and.... nevermind."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi
@@ -759,10 +759,10 @@
         Quantity: 4
 
 - type: entity
-  name: 馅饼和土豆泥
+  name: "pie and mash"
   parent: CMFoodBase
   id: FoodPieMash
-  description: 搭配起来就像炸鱼和薯条、豆子和……算了。
+  description: "Goes together like fish and chips, beans and.... nevermind."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Food/misc.rsi

@@ -1,8 +1,8 @@
 - type: entity
   parent: [TimerGrenadeBase, BaseMinorContraband]
   id: PipeBomb
-  name: 管道炸弹 | pipe bomb
-  description: 用管道和导线制成的简易爆炸物。 | An improvised explosive made from pipes and wire.
+  name: "pipe bomb"
+  description: "An improvised explosive made from pipes and wire."
   components:
   - type: Sprite
     sprite: Objects/Weapons/Bombs/pipebomb.rsi
@@ -37,8 +37,8 @@
 - type: entity
   parent: [BaseItem, BaseMinorContraband]
   id: PipeBombGunpowder
-  name: 管道炸弹 | pipe bomb
-  description: 一个用管道制成的简易爆炸物。这个没有火药。 | An improvised explosive made from a pipe. This one has no gunpowder.
+  name: "pipe bomb"
+  description: "An improvised explosive made from a pipe. This one has no gunpowder."
   suffix: Gunpowder
   components:
   - type: Sprite
@@ -52,8 +52,8 @@
 - type: entity
   parent: [BaseItem, BaseMinorContraband]
   id: PipeBombCable
-  name: 管道炸弹 | pipe bomb
-  description: 一个用管道制成的简易爆炸物。这个没有线缆。 | An improvised explosive made from a pipe. This one has no cable.
+  name: "pipe bomb"
+  description: "An improvised explosive made from a pipe. This one has no cable."
   suffix: Cable
   components:
   - type: Sprite

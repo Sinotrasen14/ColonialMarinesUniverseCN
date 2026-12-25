@@ -1,0 +1,15 @@
+advertisement-cigs-1 = 太空香烟的味道正如香烟应有的那样好。
+advertisement-cigs-2 = 我宁愿拿工具箱也不愿换牌子。
+advertisement-cigs-3 = 抽烟！
+advertisement-cigs-4 = 别信那些报告——今天就来抽！
+advertisement-cigs-5 = 大概对你没坏处！
+advertisement-cigs-6 = 别信科学家！
+advertisement-cigs-7 = 这对你有好处！
+advertisement-cigs-8 = 别戒，多买点！
+advertisement-cigs-9 = 尼古丁天堂。
+advertisement-cigs-10 = 2150年以来最好的香烟。
+advertisement-cigs-11 = 获奖香烟。
+advertisement-cigs-12 = 帮你缓解工作压力！
+thankyou-cigs-1 = 买到手了，就抽起来吧！
+thankyou-cigs-2 = 你大概不会后悔！
+thankyou-cigs-3 = 你很快就会上瘾！

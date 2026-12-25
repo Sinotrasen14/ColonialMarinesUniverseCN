@@ -1,8 +1,8 @@
 # Shown when greeted with the Suspicion role
-suspicion-role-greeting = 你是一名{$roleName}！
+suspicion-role-greeting = You're a {$roleName}!
 
 # Shown when greeted with the Suspicion role
-suspicion-objective = 目标：{$objectiveText}
+suspicion-objective = Objective: {$objectiveText}
 
 # Shown when greeted with the Suspicion role
 suspicion-partners-in-crime = {$partnersCount ->

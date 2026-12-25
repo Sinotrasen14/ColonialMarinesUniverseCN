@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseItem
   id: RMCPortableVendor
-  name: 自动化存储公文包
-  description: 一个手提箱大小的自动化存储与检索系统。旨在高效存储并选择性地分发小件物品。
+  name: "automated storage briefcase"
+  description: "A suitcase-sized automated storage and retrieval system. Designed to efficiently store and selectively dispense small items."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/Briefcases/secure.rsi
@@ -24,8 +24,8 @@
 - type: entity
   parent: RMCPortableVendor
   id: RMCPortableVendorCorporate
-  name: 维兰德-汤谷自动存储公文包
-  description: 一个手提箱大小的自动存储与检索系统。设计用于高效存放并选择性分发小件物品。这一套的侧面印有维兰德-汤谷的标志。
+  name: "Weyland-Yutani automated storage briefcase"
+  description: "A suitcase-sized automated storage and retrieval system. Designed to efficiently store and selectively dispense small items. This one has the Weyland-Yutani logo stamped on its side."
   components:
   - type: CMAutomatedVendor
     jobs:

@@ -4,8 +4,8 @@
 - type: entity
   parent: CMWebbingBlack
   id: CMUWebbingWaistcoat
-  name: "Tactical Waistcoat"
-  description: "A stylish black waistcoat with plenty of discreet pouches, to be both utilitarian and fashionable without compromising looks."
+  name: "战术背心"
+  description: "一件时尚的黑色背心，配有大量隐蔽口袋，既实用又时尚，且不牺牲外观。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUWebbingWaistcoat.rsi
@@ -15,8 +15,8 @@
 - type: entity
   parent: RMCCBRNSuit
   id: CMUCBRNSuitAdvanced
-  name: "M3 MOPP Suit"
-  description: "M3 MOPP suits are specially designed and engineered to protect the wearer from unshielded exposure to any Chemical, Biological, Radiological, or Nuclear (CBRN) threats in the field. The suit has a recommended lifespan of twenty-four hours once contact with a toxic environment is made, but depending on the severity this can be shortened to eight hours or less."
+  name: "M3 MOPP 防护服"
+  description: "M3 MOPP 防护服经过专门设计与工程制造，用于保护穿戴者在外勤环境中免受任何化学、生物、放射或核（CBRN）威胁的无防护暴露。该防护服在接触有毒环境后的建议使用寿命为二十四小时，但根据严重程度，这一时间可缩短至八小时或更短。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUCBRNSuitAdvanced.rsi
@@ -24,8 +24,8 @@
 - type: entity
   parent: AU14JoeHazmat
   id: CMUJoeHazmatFire
-  name: "Working Joe Hazardous Uniform"
-  description: "A reinforced uniform used for Synthetic labor in hazardous areas. Tomorrow, Together."
+  name: "工作乔危险环境制服"
+  description: "一种用于合成人在危险区域劳动时穿着的加固制服。明天，携手共进。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/WorkingJoe/CMUJoeHazmatFire.rsi
@@ -62,8 +62,8 @@
 - type: entity
   parent: AU14JoeHazmat
   id: CMUJoeHazmatFireOveralls
-  name: "Working Joe Hazardous Uniform"
-  description: "A reinforced uniform used for Synthetic labor in hazardous areas. Comes with an additional layer for liquid hazards. Tomorrow, Together."
+  name: "工作乔危险环境制服"
+  description: "一种用于合成人在危险区域劳动时穿着的加固制服。附带额外一层以应对液体危险。明天，携手共进。"
   suffix: "Overalls"
   components:
   - type: Sprite
@@ -100,8 +100,8 @@
 - type: entity
   parent: RMCCoatBureauTrenchCoatGrey
   id: CMUCoatTrenchBlue
-  name: "Blue Trench Coat"
-  description: "A worn, blue, old style trench-coat. When a bum sees a dick coming, he don't stick around."
+  name: "蓝色风衣"
+  description: "一件破旧的蓝色老式风衣。流浪汉看到警察过来，可不会留在原地。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUCoatTrenchBlue.rsi
@@ -111,8 +111,8 @@
 - type: entity
   parent: RMCCoatBureauTrenchCoatGrey
   id: CMUCoatTrenchWhite
-  name: "White Trench Coat"
-  description: "A worn, white, old style trench-coat. When a bum sees a dick coming, he don't stick around."
+  name: "白色风衣"
+  description: "一件破旧的白色老式风衣。流浪汉看到警察过来，可不会留在原地。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUCoatTrenchWhite.rsi
@@ -122,8 +122,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUHatScienceCoif
-  name: "Sterile Coif"
-  description: "A close-fitting sterile head covering, protecting the wearer from hazardous materials, intended for laboratory and cleanroom environments."
+  name: "无菌头套"
+  description: "一种贴合的灭菌头部防护罩，保护佩戴者免受危险物质侵害，适用于实验室和洁净室环境。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUHatScienceCoif.rsi
@@ -134,8 +134,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUHatScienceCoifBlue
-  name: "Sterile Coif"
-  description: "A close-fitting sterile head covering, protecting the wearer from hazardous materials, intended for laboratory and cleanroom environments."
+  name: "无菌头套"
+  description: "一种贴合的灭菌头部防护罩，保护佩戴者免受危险物质侵害，适用于实验室和洁净室环境。"
   suffix: "Blue"
   components:
   - type: Sprite
@@ -147,8 +147,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUHatScienceCoifGreen
-  name: "Sterile Coif"
-  description: "A close-fitting sterile head covering, protecting the wearer from hazardous materials, intended for laboratory and cleanroom environments."
+  name: "无菌头套"
+  description: "一种贴合的灭菌头部防护罩，保护佩戴者免受危险物质侵害，适用于实验室和洁净室环境。"
   suffix: "Green"
   components:
   - type: Sprite
@@ -160,8 +160,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: CMUHatScienceCoifPurple
-  name: "Sterile Coif"
-  description: "A close-fitting sterile head covering, protecting the wearer from hazardous materials, intended for laboratory and cleanroom environments."
+  name: "无菌头套"
+  description: "一种贴合的灭菌头部防护罩，保护佩戴者免受危险物质侵害，适用于实验室和洁净室环境。"
   suffix: "Purple"
   components:
   - type: Sprite
@@ -173,8 +173,8 @@
 - type: entity
   parent: CMHandsLatex
   id: CMUGlovesChemical
-  name: "Chemical Handling Gloves"
-  description: "A pair of thick protective gloves intended for handling hazardous materials, volatile compounds, and biological contaminants."
+  name: "化学品处理手套"
+  description: "一双厚实的防护手套，用于处理危险材料、挥发性化合物和生物污染物。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUGlovesChemical.rsi
@@ -189,8 +189,8 @@
 - type: entity
   parent: CMHandsLatex
   id: CMUGlovesChemicalYellow
-  name: "Chemical Handling Gloves"
-  description: "A pair of thick protective gloves intended for handling hazardous materials, volatile compounds, and biological contaminants."
+  name: "化学品处理手套"
+  description: "一双厚实的防护手套，用于处理危险材料、挥发性化合物和生物污染物。"
   suffix: "Yellow"
   components:
   - type: Sprite
@@ -206,8 +206,8 @@
 - type: entity
   parent: RMCShoesWhite
   id: CMUShoesSterile
-  name: "Sterile Work Shoes"
-  description: "A pair of silver-white industrial work shoes designed for laboratory and cleanroom use."
+  name: "无菌工作鞋"
+  description: "一双银白色工业工作鞋，专为实验室和洁净室使用而设计。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUShoesSterile.rsi
@@ -217,8 +217,8 @@
 - type: entity
   parent: RMCGlassesReagentHUDGlasses
   id: CMUGlassesReagentHUDBlue
-  name: "Reagent Scanner HUD Goggles"
-  description: "These goggles are probably of use to someone who isn't holding a rifle and actively seeking to lower their combat life expectancy."
+  name: "试剂扫描仪HUD护目镜"
+  description: "这副护目镜大概对不持步枪、也不主动寻求降低自己战斗预期寿命的人有用。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUGlassesReagentHUDBlue.rsi
@@ -235,8 +235,8 @@
 - type: entity
   parent: RMCSunglassesBig
   id: CMUSunglassesChrome
-  name: "BiMex Chromeline Shades"
-  description: "Large stylish chrome-framed shades favored by corporate personnel for their sharp appearance and practical eye protection."
+  name: "BiMex铬线墨镜"
+  description: "大号时尚铬框墨镜，因其利落外观和实用护眼功能而受企业人员青睐。"
   components:
   - type: Sprite
     sprite: CMU14/Clothing/CM13/CMUSunglassesChrome.rsi

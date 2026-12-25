@@ -11,8 +11,8 @@
 - type: entity
   parent: RMCDropshipAttachmentUtility
   id: CMUDropshipAttachmentJDAMBombClamp
-  name: JDAM Bomb Clamp
-  description: A JDAM bomb clamp, holds one JDAM family bomb. Fits on the crew compartment attach points of dropships.
+  name: JDAM炸弹挂架
+  description: JDAM炸弹挂架，可挂载一枚JDAM系列炸弹。可安装在运输机的乘员舱挂点上。
   components:
   - type: Sprite
     layers:
@@ -55,8 +55,8 @@
 - type: entity
   parent: CMUDropshipAmmoJDAMBase
   id: CMUDropshipAmmoJDAMHE
-  name: GBU-89B JDAM (HE)
-  description: The GBU-89B Joint Direct Attack Munition is an old but reliable large guided munition. It has an excessively long travel time, but can level entire buildings. Loaded into the JDAM Bomb Clamp.
+  name: GBU-89B JDAM（高爆）
+  description: GBU-89B联合直接攻击弹药是一种老旧但可靠的大型制导武器。其飞行时间过长，但能够夷平整栋建筑。装填于JDAM炸弹挂架。
   components:
   #cmu start
   - type: Sprite
@@ -94,8 +94,8 @@
 - type: entity
   parent: CMUDropshipAmmoJDAMBase
   id: CMUDropshipAmmoJDAMIncendiary
-  name: GBU-89C/N JDAM-I (Incendiary)
-  description: The GBU-89C/N Joint Direct Attack Munition is an old but reliable large guided munition fitted with a napalm payload. It can level and set alight entire buildings. Loaded into the JDAM Bomb Clamp.
+  name: GBU-89C/N JDAM-I（燃烧）
+  description: GBU-89C/N联合直接攻击弹药是一种老旧但可靠的大型制导武器，配备凝固汽油弹头。它能够夷平并点燃整栋建筑。装填于JDAM炸弹挂架。
   components:
   #cmu start
   - type: Sprite
@@ -139,7 +139,7 @@
   parent: CMUDropshipAmmoJDAMBase
   id: CMUDropshipAmmoJDAMAP
   name: GBU-89D/AP JDAM-AP
-  description: The GBU-89D/AP Joint Direct Attack Munition opens one local section of destructible roof and expends its payload on contact. Loaded into the JDAM Bomb Clamp.
+  description: GBU-89D/AP联合直接攻击弹药会炸开可破坏屋顶的一个局部区域，并在接触时释放其弹头。装填于JDAM炸弹挂架。
   components:
   #cmu start
   - type: Sprite
@@ -173,7 +173,7 @@
   parent: CMUDropshipAmmoJDAMBase
   id: CMUDropshipAmmoJDAMCluster
   name: GBU-89E/CL JDAM-CLUSTER
-  description: The GBU-89E/CL Joint Direct Attack Munition separates into a spread of low-yield bomblets over a wide area. Loaded into the JDAM Bomb Clamp.
+  description: GBU-89E/CL联合直接攻击弹药会在广阔区域内分散成一片低当量子炸弹。装填于JDAM炸弹挂架。
   components:
   #cmu start
   - type: Sprite
@@ -209,8 +209,8 @@
 - type: entity
   parent: CMUDropshipAmmoJDAMBase
   id: CMUDropshipAmmoJDAMNapalm
-  name: GBU-89F/N JDAM-NAPALM
-  description: The GBU-89F/N Joint Direct Attack Munition blankets the target area in a persistent napalm firestorm. Loaded into the JDAM Bomb Clamp.
+  name: GBU-89F/N JDAM-凝固汽油弹
+  description: GBU-89F/N联合直接攻击弹药以持续燃烧的凝固汽油火暴覆盖目标区域。装载于JDAM炸弹挂架。
   components:
   #cmu start
   - type: Sprite

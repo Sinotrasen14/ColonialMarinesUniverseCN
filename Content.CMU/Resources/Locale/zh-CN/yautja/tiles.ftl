@@ -1,0 +1,13 @@
+tiles-cmu-yautja-floor-hunter-tile-2-south = yautja 地板猎手地块 2 南
+tiles-cmu-yautja-floor-hunter-tile-2-north = yautja 地板猎手地块 2 北
+tiles-cmu-yautja-floor-hunter-tile-2-east = yautja 地板猎手地块 2 东
+tiles-cmu-yautja-floor-hunter-tile-2-west = yautja 地板猎手地块 2 西
+tiles-cmu-yautja-floor-17-15-south = yautja 地板 17,15 南
+tiles-cmu-yautja-floor-17-15-north = yautja 地板 17,15 北
+tiles-cmu-yautja-floor-17-15-east = yautja 地板 17,15 东
+tiles-cmu-yautja-floor-17-15-west = yautja 地板 17,15 西
+tiles-cmu-yautja-floor-6-6-south = yautja 地板 6,6 南
+tiles-cmu-yautja-floor-6-6-north = yautja 地板 6,6 北
+tiles-cmu-yautja-floor-6-6-east = yautja 地板 6,6 东
+tiles-cmu-yautja-floor-6-6-west = yautja 地板 6,6 西
+cmu-tile-hybrisa-carpet-colorable = 可着色地毯

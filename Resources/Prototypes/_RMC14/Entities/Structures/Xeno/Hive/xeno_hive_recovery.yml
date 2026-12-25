@@ -1,8 +1,8 @@
 - type: entity
   id: HiveRecoveryNodeXeno
   parent: BaseHiveStructure
-  name: 恢复节点
-  description: 一个温暖而令人舒缓的光源，伴随着微弱的嗡嗡声脉动。
+  name: "recovery node"
+  description: "A warm, soothing light source that pulsates with a faint hum."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Xenos/hive_structures.rsi
@@ -35,8 +35,8 @@
 - type: entity
   id: HiveRecoveryNodeXenoConstructionNode
   parent: BaseHiveStructureNode
-  name: 恢复节点
-  description: 一种温暖、舒缓的光源，伴随着微弱的嗡鸣声脉动。看起来像是某种事物的标记。
+  name: "recovery node"
+  description: "A warm, soothing light source that pulsates with a faint hum. Looks like a marker for something."
   suffix: Construction
   components:
   - type: Sprite

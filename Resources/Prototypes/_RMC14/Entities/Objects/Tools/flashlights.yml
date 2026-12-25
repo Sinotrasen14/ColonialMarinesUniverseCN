@@ -64,8 +64,8 @@
 - type: entity
   parent: RMCBoxMagazineSupplyBase
   id: RMCBoxFlashlightsEmpty
-  name: 一盒手电筒（x8）
-  description: 一盒手电筒，点亮你的一天！
+  name: "box of flashlights (x8)"
+  description: "A box of flashlights to brighten your day!"
   components:
   - type: Construction
     graph: RMCBoxMagazine
@@ -104,8 +104,8 @@
 - type: entity
   parent: RMCFlashlightBase
   id: RMCFlashlight
-  name: 手电筒
-  description: 一种手持式应急灯。
+  name: "flashlight"
+  description: "A hand-held emergency light."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/Light/flashlight.rsi
@@ -123,8 +123,8 @@
 - type: entity
   parent: RMCFlashlightBase
   id: RMCFlashlightPen
-  name: 笔灯
-  description: 一种笔式大小的灯，供医务人员使用。
+  name: "penlight"
+  description: "A pen-sized light, used by medical staff."
   components:
   - type: HandheldLight
     addPrefix: false
@@ -157,8 +157,8 @@
 - type: entity
   parent: RMCFlashlightBase
   id: RMCLamp
-  name: 台灯
-  description: 一盏带有可调节支架的台灯。
+  name: "desk lamp"
+  description: "A desk lamp with an adjustable mount."
   components:
   - type: HandheldLight
     addPrefix: false
@@ -175,7 +175,7 @@
 - type: entity
   parent: RMCLamp
   id: RMCLampGreen
-  description: 一盏经典的绿色灯罩台灯。
+  description: "A classic green-shaded desk lamp."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/Light/green_lamp.rsi
@@ -188,8 +188,8 @@
 - type: entity
   parent: RMCLamp
   id: RMCLampMenorah
-  name: 光明节灯台
-  description: 用于庆祝光明节。
+  name: "Menorah"
+  description: "For celebrating Chanukah."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/Light/menorah.rsi
@@ -202,8 +202,8 @@
 - type: entity
   parent: RMCLamp
   id: RMCLampCandelabra
-  name: 枝形烛台
-  description: 一种火灾隐患，可以用来毫无顾忌地敲打东西。
+  name: "candelabra"
+  description: "A fire hazard that can be used to thwack things with impunity."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/Light/candelabra.rsi
@@ -216,8 +216,8 @@
 - type: entity
   parent: RMCLamp
   id: RMCLampTripod
-  name: 三脚架灯
-  description: 安装在三脚架上的应急灯管。它似乎能永远亮下去。
+  name: "tripod lamp"
+  description: "An emergency light tube mounted onto a tripod. It seemingly lasts forever."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/Light/tripod_lamp.rsi
@@ -246,8 +246,8 @@
 - type: entity
   parent: RMCFlashlightBase
   id: RMCFlashlightLantern
-  name: 矿灯
-  description: 一盏矿灯。
+  name: "lantern"
+  description: "A mining lantern."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tools/Light/lantern.rsi

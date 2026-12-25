@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachinePowered, ConstructibleMachine]
   id: RMCSmartFridge
-  name: 智能化学品储存
-  description: 用于药品和化学品储存的冷藏储存单元。
+  name: "smart chemical storage"
+  description: "A refrigerated storage unit for medicine and chemical storage."
   placement:
     mode: SnapgridCenter
   components:

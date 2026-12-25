@@ -1,4 +1,6 @@
-﻿namespace Content.Server.Silicons.Laws;
+﻿using System.Globalization;
+
+namespace Content.Server.Silicons.Laws;
 
 public sealed partial class IonLawLocalizationSystem : EntitySystem
 {
@@ -16,6 +18,16 @@ public sealed partial class IonLawLocalizationSystem : EntitySystem
             return;
         }
 
+        AddFunctions(culture);
+
+        // CMU14: ion laws without a translation come from the English fallback, which resolves its own functions.
+        var english = CultureInfo.GetCultureInfo("en-US");
+        if (!culture.Equals(english) && Loc.HasCulture(english))
+            AddFunctions(english);
+    }
+
+    private void AddFunctions(CultureInfo culture)
+    {
         Loc.AddFunction(culture, "ION-NUMBER-BASE", _ => GetIonLawValue("ION-NUMBER-BASE"));
         Loc.AddFunction(culture, "ION-NUMBER-MOD", _ => GetIonLawValue("ION-NUMBER-MOD"));
         Loc.AddFunction(culture, "ION-ADJECTIVE", _ => GetIonLawValue("ION-ADJECTIVE"));

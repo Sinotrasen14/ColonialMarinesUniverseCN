@@ -38,8 +38,8 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          false: {state: blank}
-          true: {state: lights}
+          False: {state: blank}
+          True: {state: lights}
   - type: AtmosMonitor
     monitorsPipeNet: true
   - type: GasPipeSensor

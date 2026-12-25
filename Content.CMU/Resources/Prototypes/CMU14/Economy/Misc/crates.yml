@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCCrateBase
   id: AU14CrateCivilianClothingRandom
-  name: surplus civilian clothing (x15)
-  description: Contains a random assortment of civilian clothing items, where did they come from?
+  name: "surplus civilian clothing (x15)"
+  description: "Contains a random assortment of civilian clothing items, where did they come from?"
   components:
   - type: EntityTableContainerFill
     containers:
@@ -102,8 +102,8 @@
 - type: entity
   parent: RMCCrateBase
   id: AU14CrateWorkTools
-  name: Crate of Work Tools
-  description: Contains several fire axes and pickaxes for heavy-duty work.
+  name: "Crate of Work Tools"
+  description: "Contains several fire axes and pickaxes for heavy-duty work."
   components:
   - type: Sprite
     state: crate
@@ -117,8 +117,8 @@
 - type: entity
   id: CMUCrateLivestockWeYu
   parent: CrateLivestock
-  name: experiment subject crate
-  description: A crate containing an experiment subject.
+  name: "experiment subject crate"
+  description: "A crate containing an experiment subject."
   components:
   - type: EntityTableContainerFill
     containers:

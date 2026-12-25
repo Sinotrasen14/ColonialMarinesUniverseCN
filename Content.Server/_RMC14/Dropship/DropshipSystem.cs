@@ -7,6 +7,7 @@ using Content.Shared.CMU14.Dropship.Exchange; // CMU14
 using Content.Shared.CMU14.Dropship.GunshipControls; // CMU14
 using Content.Shared.CMU14.Dropship.MultiDeck; // CMU14
 using Content.Shared.CMU14.Dropship.Integrity;
+using Content.Shared.CMU14.Dropship;
 using Content.Server._RMC14.GameStates;
 using Content.Server._RMC14.Marines;
 using Content.Server.CMU14.Round;
@@ -154,6 +155,10 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 subs.Event<DropshipLaunchAlarmToggleMsg>(OnDropshipLaunchAlarmToggleMsg);
                 subs.Event<DropshipMasterAlarmToggleMsg>(OnDropshipMasterAlarmToggleMsg); // CMU14
                 subs.Event<DropshipWithdrawReturnMsg>(OnDropshipWithdrawReturn);
+                subs.Event<CrashEvacuateMsg>(OnCrashEvacuate);
+                subs.Event<CrashReduceArrivalMsg>(OnCrashReduceArrival);
+                subs.Event<OmahaAutoShuttleToggleMsg>(OnOmahaAutoShuttleToggle);
+                subs.Event<OmahaAutoShuttleDelayMsg>(OnOmahaAutoShuttleDelay);
             });
 
         SubscribeLocalEvent<WithdrawFactionHijackLockEvent>(OnWithdrawHijackLock);
@@ -169,6 +174,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     // CMU14 method: use this ship's flight state and linked ground level.
     private void OnFTLStarted(Entity<DropshipComponent> ent, ref FTLStartedEvent args)
     {
+        OnOmahaAutoShuttleDeparted(ent);
         OnRefreshUI(ent, ref args);
 
         var map = args.FromMapUid;
@@ -240,6 +246,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         if (ent.Comp.RechargeTime is { } rechargeTime && TryComp(ent, out FTLComponent? ftl))
             ftl.StateTime = StartEndTime.FromCurTime(_timing, rechargeTime);
 
+        OnCrashFlightCompleted(ent);
+        OnOmahaAutoShuttleLanded(ent);
         OnRefreshUI(ent, ref args);
 
         // var map = args.MapUid;
@@ -260,6 +268,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 // Xeno hijack: dropship crash-landed on the victim's ship.
                 // The arrival map IS the ship map — no need for IsShipMap check.
                 Log.Info($"Raising DropshipHijackLandedEvent for xeno hijack on map {map}");
+                CMUApplyCrash(ent.Owner, map); // CMU14
                 var ev = new DropshipHijackLandedEvent(map, ent.Comp.HijackerFaction, ent.Comp.VictimFaction, false);
                 RaiseLocalEvent(ref ev);
             }
@@ -294,10 +303,14 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     {
         if (TryComp(ent, out FTLComponent? ftl))
         {
+            if (TryComp<CrashOmahaComponent>(ent, out var crash) && crash.ArrivalAccelerated)
+                ApplyCrashArrivalDeadline(ent, crash, ftl);
+
             ent.Comp.State = ftl.State;
             Dirty(ent);
 
-            if (ftl.State == FTLState.Starting && ent.Comp.LaunchAlarmEntity != null)
+            if (ftl.State == FTLState.Starting && ent.Comp.LaunchAlarmEntity != null &&
+                !(TryComp<OmahaAutoShuttleComponent>(ent, out var cycle) && cycle.Committed))
                 TryStopLaunchAlarm(ent);
         }
 
@@ -404,17 +417,25 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
         }
         else
         {
-            var sound = Audio.PlayPvs(dropship.Comp.LaunchAlarmSound, dropship);
-            if (sound == null)
-                return;
-
-            _rmcPvs.AddGlobalOverride(sound.Value.Entity);
-            dropship.Comp.LaunchAlarmEntity = sound.Value.Entity;
-            ent.Comp.LaunchAlarmStatus = true;
-            Dirty(ent);
+            StartLaunchAlarm(dropship, ent);
         }
 
         RefreshUI();
+    }
+
+    private void StartLaunchAlarm(Entity<DropshipComponent> dropship, Entity<DropshipNavigationComputerComponent> console)
+    {
+        if (dropship.Comp.LaunchAlarmEntity != null)
+            return;
+
+        var sound = Audio.PlayPvs(dropship.Comp.LaunchAlarmSound, dropship);
+        if (sound == null)
+            return;
+
+        _rmcPvs.AddGlobalOverride(sound.Value.Entity);
+        dropship.Comp.LaunchAlarmEntity = sound.Value.Entity;
+        console.Comp.LaunchAlarmStatus = true;
+        Dirty(console);
     }
 
     // CMU14 method: gunship pilot firearm fire-control toggle
@@ -585,6 +606,10 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     // CMU14: public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false)
     public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false, bool fleetTransfer = false)
     {
+        if (Transform(computer).GridUid is { } crashShip && HasComp<CrashOmahaComponent>(crashShip) &&
+            (!fleetTransfer || user != null))
+            return false;
+
         // CMU14: Force on Force roles, hijacking, announcements and identification.
         if (!hijack && user is { } actor && !CanUseNavigation(computer, actor))
         {
@@ -862,6 +887,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             EnsureComp<DropshipInFlyByComponent>(dropshipId.Value);
         dropship.RechargeTime = rechargeTime;
         Dirty(dropshipId.Value, dropship);
+        if (user != null && TryComp<OmahaAutoShuttleComponent>(dropshipId, out var autoShuttle) && autoShuttle.Enabled)
+            DisableOmahaAutoShuttle((dropshipId.Value, dropship), autoShuttle);
 
         if (TryComp(dropshipId, out PhysicsComponent? physics))
             _physics.SetLocalCenter(dropshipId.Value, physics, Vector2.Zero);
@@ -933,6 +960,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
 
                 dropship.VictimFaction = victimFaction;
 
+                // CMU14: Select once after the flight is accepted, before any alarm.
+                var variant = CMUChooseCrash(dropshipId.Value, user.Value, isHumanHijacker || forceOnForce);
                 // CMU14: Force on Force roles, hijacking, announcements and identification.
                 if (isHumanHijacker || forceOnForce)
                 {
@@ -946,11 +975,14 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                     // Xeno hijack announcements
                     var xenoText = Loc.GetString("rmc-announcement-dropship-hijack-hive");
                     _xenoAnnounce.AnnounceSameHive(user.Value, xenoText);
-                    Audio.PlayPvs(dropship.LocalHijackSound, dropshipId.Value);
+                    if (variant != CMUCrashVariant.Silent) // CMU14
+                    {
+                        Audio.PlayPvs(dropship.LocalHijackSound, dropshipId.Value);
 
-                    var marineText = Loc.GetString("rmc-announcement-dropship-hijack");
-                    _marineAnnounce.AnnounceARESStaging(dropshipId.Value, marineText, dropship.MarineHijackSound, new LocId("rmc-announcement-dropship-message"), victimFaction,
-                        overlay: new CMUAnnouncementOverlay(_alertLevelSystem.GetOverlay(RMCAlertLevels.Red), marineText)); // RMC14
+                        var marineText = Loc.GetString("rmc-announcement-dropship-hijack");
+                        _marineAnnounce.AnnounceARESStaging(dropshipId.Value, marineText, dropship.MarineHijackSound, new LocId("rmc-announcement-dropship-message"), victimFaction,
+                            overlay: new CMUAnnouncementOverlay(_alertLevelSystem.GetOverlay(RMCAlertLevels.Red), marineText)); // RMC14
+                    } // CMU14
                 }
 
                 var generalQuartersText = Loc.GetString("rmc-announcement-general-quarters");
@@ -960,6 +992,9 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 {
                     // CMU14: timers outlive the round, a restart inside these 10s leaves a deleted ship and map here
                     if (TerminatingOrDeleted(dropshipId.Value) || gqMap is { } gq && TerminatingOrDeleted(gq))
+                        return;
+
+                    if (variant == CMUCrashVariant.Silent) // CMU14
                         return;
 
                     _alertLevelSystem.Set(RMCAlertLevels.Red, dropshipId.Value, false, false, gqMap); // CMU14
@@ -998,10 +1033,13 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             Dirty(computer);
         }
 
-        if (_tacticalLand.TryRefreshActiveSessionUi(computer))
+        if (Transform(computer).GridUid is not { } grid)
             return;
 
-        if (Transform(computer).GridUid is not { } grid)
+        if (RefreshCrashFlightUI(computer, grid))
+            return;
+
+        if (_tacticalLand.TryRefreshActiveSessionUi(computer))
             return;
 
         var doorLockStatus = GetDoorLockStatus(grid);
@@ -1110,6 +1148,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             // CMU14: the exchange is only offered while parked on the round-start pad
             var canExchangeMohawk = mohawkExchange is { Parked: true, Departing: false } && !tacticalHoverActive;
             var state = new DropshipNavigationDestinationsBuiState(flyBy, destinations, doorLockStatus, computer.Comp.RemoteControl, canTacticalLand, computer.Comp.LaunchAlarmStatus, canWithdrawReturn, tacticalHoverActive, gunshipControls != null, gunshipControls?.Armed ?? false, shipIntegrity != null, shipIntegrity?.MasterAlarmSilenced ?? false, canExchangeMohawk, mohawkExchange?.Pending ?? false); // CMU14: firearm + alarm + exchange state
+            state.OmahaAutoShuttle = GetOmahaAutoShuttleState(computer);
             _ui.SetUiState(computer.Owner, DropshipNavigationUiKey.Key, state);
             return;
         }
@@ -1129,6 +1168,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
 
         var travelState = new DropshipNavigationTravellingBuiState(ftl.State, ftl.StateTime, destinationName, departureName, doorLockStatus, computer.Comp.RemoteControl, computer.Comp.LaunchAlarmStatus, shipIntegrity != null, shipIntegrity?.MasterAlarmSilenced ?? false); // CMU14: alarm state
         travelState.CanCancelFlyby = dropship != null && CanCancelFlyby(dropship, ftl); // CMU14
+        travelState.OmahaAutoShuttle = GetOmahaAutoShuttleState(computer);
         _ui.SetUiState(computer.Owner, DropshipNavigationUiKey.Key, travelState);
     }
 
@@ -1615,6 +1655,7 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
 
         var time = _timing.CurTime;
         UpdateThirdPartyAutoReturn(time);
+        UpdateOmahaAutoShuttles(time);
 
         var dropships = EntityQueryEnumerator<DropshipComponent, FTLComponent>();
         while (dropships.MoveNext(out var uid, out var dropship, out var ftl))
@@ -1654,7 +1695,12 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             var destinationEntityCoords = _transform.GetMoverCoordinates(destination, destinationTransform);
             var destinationFilter = Filter.BroadcastMap(destinationCoords.MapId);
 
-            if (dropship.HijackLandAt - dropship.AnnounceCrashTime <= time && !dropship.AnnouncedCrash)
+            // CMU14: Silent gives a single warning two minutes before touchdown.
+            // if (dropship.HijackLandAt - dropship.AnnounceCrashTime <= time && !dropship.AnnouncedCrash)
+            var silent = CMUVariant(uid) == CMUCrashVariant.Silent;
+            if (!dropship.AnnouncedCrash && (silent
+                    ? SilentWarningDue(ftl, time, _shuttle.DefaultArrivalTime)
+                    : dropship.HijackLandAt - dropship.AnnounceCrashTime <= time))
             {
                 dropship.AnnouncedCrash = true;
                 Dirty(uid, dropship);
@@ -1673,7 +1719,11 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                     }
                 }
 
-                var crashAnnouncement = Loc.GetString("rmc-announcement-emergency-dropship-crash");
+                // CMU14: use the recorded victim if the navigation console is gone.
+                // var crashAnnouncement = Loc.GetString("rmc-announcement-emergency-dropship-crash");
+                if (silent)
+                    crashFaction ??= dropship.VictimFaction;
+                var crashAnnouncement = Loc.GetString(silent ? "cmu-crash-silent-warning" : "rmc-announcement-emergency-dropship-crash");
                 _marineAnnounce.AnnounceToMarines(crashAnnouncement, dropship.CrashWarningSound, faction: crashFaction,
                     overlay: new CMUAnnouncementOverlay(_alertLevelSystem.GetOverlay(RMCAlertLevels.Delta), crashAnnouncement)); // RMC14
                 continue;
@@ -1684,7 +1734,8 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 dropship.DidIncomingSound = true;
                 Dirty(uid, dropship);
 
-                Audio.PlayGlobal(dropship.IncomingSound, destinationFilter, true);
+                if (CMUVariant(uid) != CMUCrashVariant.Silent) // CMU14
+                    Audio.PlayGlobal(dropship.IncomingSound, destinationFilter, true);
                 continue;
             }
 
@@ -1694,6 +1745,9 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
                 Dirty(uid, dropship);
 
                 Audio.PlayGlobal(dropship.CrashSound, destinationFilter, true);
+                if (CMUVariant(uid) == CMUCrashVariant.Sealed) // CMU14
+                    continue;
+
                 _rmcFlammable.SpawnFireDiamond(
                     dropship.FireId,
                     destinationEntityCoords,

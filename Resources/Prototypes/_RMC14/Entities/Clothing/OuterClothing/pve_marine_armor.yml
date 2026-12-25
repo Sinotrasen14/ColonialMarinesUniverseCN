@@ -4,8 +4,8 @@
   - RMCBaseUniformAccessoryItemArmorPVE
   id: RMCArmorM3PVE
   suffix: PVE, Standard
-  name: M3型海军陆战队装甲
-  description: 标准UNMC配发M3型个人装甲。复合弹道装甲、集成生物监测系统，以及用于IMP系统和TNR肩灯的支架。
+  name: "M3 pattern marine armor"
+  description: "Standard UNMC issue M3 Pattern Personal Armor. Composite ballistic armor, integral biomonitoring system, and brackets for the IMP system as well as the TNR Shoulder Lamp."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/PVE/Marines/standard/jungle.rsi
@@ -69,8 +69,8 @@
   parent: RMCArmorM3PVE
   id: RMCArmorB12PVE
   suffix: PVE, B12
-  name: B12型海军陆战队装甲
-  description: 半实验性装甲系统，类似于M3，主要采用碳纤维而非碳化硼。
+  name: "B12 pattern marine armor"
+  description: "Semi-experimental body armor system similar to M3, incorporating primarily carbon fiber instead of boron carbide."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/PVE/Marines/b12/jungle.rsi
@@ -93,8 +93,8 @@
   parent: RMCArmorM3PVE
   id: RMCArmorM3PVESGO
   suffix: PVE, Smart Gun harness
-  name: ML66A 作战背具
-  description: 轻量化作战背具由防弹微网和陶瓷复合胸甲组成，可提供实用防护，并包含操作 ML66A 智能枪本身所需的计算机、束带和机械臂架。
+  name: "ML66A combat harness"
+  description: "Lightweight vest composed of ballistic micromesh and a ceramic composite chestplate for practical protection, as well as the computers, straps, and armature required for operating the ML66A Smart Gun itself."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/OuterClothing/PVE/Marines/sg/jungle.rsi
@@ -110,8 +110,8 @@
 - type: entity
   parent: RMCBasePVEEquipmentCase
   id: RMCPVEArmorCaseBase
-  name: 基础护甲箱
-  description: 一个护甲套装箱。
+  name: "base armor case"
+  description: "An armor set case."
   components:
   - type: Icon
     sprite: _RMC14/Objects/Storage/PVE_Cases/Armor/marine.rsi
@@ -131,9 +131,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed
   - type: Storage
     maxItemSize: Ginormous
@@ -178,8 +178,8 @@
 - type: entity
   parent: RMCPVEArmorCaseBase
   id: RMCPVEArmorCaseM3
-  name: 标准 M3 型陆战队装甲套装
-  description: 一个装有标准 M3 型陆战队装甲、M10 头盔和可附加装甲部件的箱子。
+  name: "standard M3 pattern marine armor set"
+  description: "A case containing standard M3 pattern marine armor, an M10 helmet, and attachable armor pieces."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/PVE_Cases/Armor/marine.rsi
@@ -196,9 +196,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_standard
   - type: StorageFill
     contents:
@@ -213,8 +213,8 @@
 - type: entity
   parent: RMCPVEArmorCaseBase
   id: RMCPVEArmorCaseM3Smooth
-  name: 光滑M3型海军陆战队装甲套装
-  description: 一个装有光滑M3型海军陆战队装甲、M10头盔和可附加装甲部件的箱子。
+  name: "smooth M3 pattern marine armor set"
+  description: "A case containing smooth M3 pattern marine armor, an M10 helmet, and attachable armor pieces."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/PVE_Cases/Armor/marine.rsi
@@ -231,9 +231,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_smooth
   - type: StorageFill
     contents:
@@ -248,8 +248,8 @@
 - type: entity
   parent: RMCPVEArmorCaseBase
   id: RMCPVEArmorCaseM3Ridged
-  name: 带脊纹的M3型陆战队装甲套装
-  description: 一个装有带脊纹M3型陆战队装甲、M10头盔和可附加装甲部件的箱子。
+  name: "ridged M3 pattern marine armor set"
+  description: "A case containing ridged M3 pattern marine armor, an M10 helmet, and attachable armor pieces."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/PVE_Cases/Armor/marine.rsi
@@ -266,9 +266,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_ridged
   - type: StorageFill
     contents:
@@ -283,8 +283,8 @@
 - type: entity
   parent: RMCPVEArmorCaseBase
   id: RMCPVEArmorCaseB12
-  name: B12型海军陆战队装甲套装
-  description: 一个装有B12型海军陆战队装甲、M10头盔和可附加装甲部件的箱子。
+  name: "B12 pattern marine armor set"
+  description: "A case containing B12 pattern marine armor, an M10 helmet, and attachable armor pieces."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/PVE_Cases/Armor/marine.rsi
@@ -301,9 +301,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_b12
   - type: StorageFill
     contents:
@@ -318,8 +318,8 @@
 - type: entity
   parent: RMCPVEArmorCaseBase
   id: RMCPVEArmorCaseM3SGO
-  name: ML66A 战斗背带套装
-  description: 一个装有ML66A战斗背带、M10头盔和可附加装甲部件的箱子。
+  name: "ML66A combat harness set"
+  description: "A case containing an ML66A combat harness, an M10 helmet, and attachable armor pieces."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Storage/PVE_Cases/Armor/marine.rsi
@@ -336,9 +336,9 @@
     visuals:
       enum.StorageVisuals.Open:
         lid:
-          true:
+          True:
             state: lid_open
-          false:
+          False:
             state: lid_closed_sg
   - type: StorageFill
     contents:

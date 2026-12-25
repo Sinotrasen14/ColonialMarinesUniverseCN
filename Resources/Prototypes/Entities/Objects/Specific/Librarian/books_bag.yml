@@ -1,8 +1,8 @@
 - type: entity
-  name: 书袋 | books bag
+  name: "books bag"
   id: BooksBag
   parent: BaseStorageItem
-  description: 一个精致的书袋，用来携带你自己的藏书。 | A refined bag to carry your own library.
+  description: "A refined bag to carry your own library."
   components:
   - type: Sprite
     sprite: Objects/Specific/Library/Equipment/books_bag.rsi

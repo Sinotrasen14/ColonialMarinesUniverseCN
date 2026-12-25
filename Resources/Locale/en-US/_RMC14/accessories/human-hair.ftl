@@ -1,327 +1,327 @@
-marking-HumanHairShorterLongBedhead = 更短的凌乱长发
+marking-HumanHairShorterLongBedhead = Shorter Long Bedhead
 
-marking-RMCHumanHairCrew = 寸头
+marking-RMCHumanHairCrew = Crewcut
 
-marking-RMCHumanHairShort = 短发
+marking-RMCHumanHairShort = Short Hair
 
-marking-RMCHumanHairCut = 精剪短发
+marking-RMCHumanHairCut = Cut Hair
 
-marking-RMCHumanHairFlair = 侧分飞扬发
+marking-RMCHumanHairFlair = Flaired Hair
 
-marking-RMCHumanHairLong = 及肩长发
+marking-RMCHumanHairLong = Shoulder-length Hair
 
-marking-RMCHumanHairLongAlt = 及肩长发（另款）
+marking-RMCHumanHairLongAlt = Shoulder-length Hair Alt
 
-marking-RMCHumanHairLonger = 长发
+marking-RMCHumanHairLonger = Long Hair
 
-marking-RMCHumanHairLongerAlt = 长发（另款）
+marking-RMCHumanHairLongerAlt = Long Hair Alt
 
-marking-RMCHumanHairLongest = 极长发
+marking-RMCHumanHairLongest = Very Long Hair
 
-marking-RMCHumanHairLongFringe = 长刘海
+marking-RMCHumanHairLongFringe = Long Fringe
 
-marking-RMCHumanHairLongestAlt = 更长刘海
+marking-RMCHumanHairLongestAlt = Longer Fringe
 
-marking-RMCHumanHairHalfbang = 半齐刘海
+marking-RMCHumanHairHalfbang = Half-banged Hair
 
-marking-RMCHumanHairHalfbangAlt = 半齐刘海（另款）
+marking-RMCHumanHairHalfbangAlt = Half-banged Hair Alt
 
-marking-RMCHumanHairPonytail1 = 马尾辫1
+marking-RMCHumanHairPonytail1 = Ponytail 1
 
-marking-RMCHumanHairPonytail2 = 马尾辫2
+marking-RMCHumanHairPonytail2 = Ponytail 2
 
-marking-RMCHumanHairPonytail3 = 马尾辫3
+marking-RMCHumanHairPonytail3 = Ponytail 3
 
-marking-RMCHumanHairPonytail4 = 马尾辫4
+marking-RMCHumanHairPonytail4 = Ponytail 4
 
-marking-RMCHumanHairPonytailRough = 马尾辫，凌乱
+marking-RMCHumanHairPonytailRough = Ponytail, Rough
 
-marking-RMCHumanHairSidePonytail = 侧马尾
+marking-RMCHumanHairSidePonytail = Side Ponytail
 
-marking-RMCHumanHairParted = 中分
+marking-RMCHumanHairParted = Parted
 
-marking-RMCHumanHairPompadour = 飞机头
+marking-RMCHumanHairPompadour = Pompadour
 
-marking-RMCHumanHairCleancut = 绅士短发
+marking-RMCHumanHairCleancut = Gentleman's Cut
 
-marking-RMCHumanHairQuiff = 前翘短发
+marking-RMCHumanHairQuiff = Quiff
 
-marking-RMCHumanHairBedhead = 睡醒头
+marking-RMCHumanHairBedhead = Bedhead
 
-marking-RMCHumanHairBedhead2 = 睡醒头2
+marking-RMCHumanHairBedhead2 = Bedhead 2
 
-marking-RMCHumanHairBedhead3 = 睡醒头3
+marking-RMCHumanHairBedhead3 = Bedhead 3
 
-marking-RMCHumanHairBeehive = 蜂窝头
+marking-RMCHumanHairBeehive = Beehive
 
-marking-RMCHumanHairBeehive2 = 蜂窝头2
+marking-RMCHumanHairBeehive2 = Beehive 2
 
-marking-RMCHumanHairBobcurl = 卷曲波波头
+marking-RMCHumanHairBobcurl = Bobcurl
 
-marking-RMCHumanHairBob = 波波头
+marking-RMCHumanHairBob = Bob
 
-marking-RMCHumanHairBowl = 锅盖头
+marking-RMCHumanHairBowl = Bowl
 
-marking-RMCHumanHairBuzz = 板寸
+marking-RMCHumanHairBuzz = Buzzcut
 
-marking-RMCHumanHairTall = 高板寸
+marking-RMCHumanHairTall = Buzzcut Tall
 
-marking-RMCHumanHairCombover = 侧梳秃顶
+marking-RMCHumanHairCombover = Combover
 
-marking-RMCHumanHairCombover2 = 侧梳秃顶2
+marking-RMCHumanHairCombover2 = Combover 2
 
-marking-RMCHumanHairFather = 老爹头
+marking-RMCHumanHairFather = Father
 
-marking-RMCHumanHairReverseMohawk = 反向莫霍克
+marking-RMCHumanHairReverseMohawk = Reverse Mohawk
 
-marking-RMCHumanHairDevillock = 恶魔翘
+marking-RMCHumanHairDevillock = Devil Lock
 
-marking-RMCHumanHairDreadlocks = 脏辫
+marking-RMCHumanHairDreadlocks = Dreadlocks
 
-marking-RMCHumanHairCurls = 卷发
+marking-RMCHumanHairCurls = Curls
 
-marking-RMCHumanHairAfro = 爆炸头
+marking-RMCHumanHairAfro = Afro
 
-marking-RMCHumanHairAfro2 = 爆炸头2
+marking-RMCHumanHairAfro2 = Afro 2
 
-marking-RMCHumanHairAfroLarge = 大爆炸头
+marking-RMCHumanHairAfroLarge = Big Afro
 
-marking-RMCHumanHairSargeant = 平头
+marking-RMCHumanHairSargeant = Flat Top
 
-marking-RMCHumanHairEmo = 情绪发型
+marking-RMCHumanHairEmo = Emo
 
-marking-RMCHumanHairLongEmo = 长情绪发型
+marking-RMCHumanHairLongEmo = Long Emo
 
-marking-RMCHumanHairShortOvereye = 遮眼短发
+marking-RMCHumanHairShortOvereye = Overeye Short
 
-marking-RMCHumanHairLongOvereye = 遮眼长发
+marking-RMCHumanHairLongOvereye = Overeye Long
 
-marking-RMCHumanHairFlowingHair = 飘逸长发
+marking-RMCHumanHairFlowingHair = Flow Hair
 
-marking-RMCHumanHairFeather = 羽毛剪
+marking-RMCHumanHairFeather = Feather
 
-marking-RMCHumanHairHitop = 高顶头
+marking-RMCHumanHairHitop = Hitop
 
-marking-RMCHumanHairMohawk = 莫霍克
+marking-RMCHumanHairMohawk = Mohawk
 
-marking-RMCHumanHairJensen = 亚当·詹森发型
+marking-RMCHumanHairJensen = Adam Jensen Hair
 
-marking-RMCHumanHairGelled = 背头
+marking-RMCHumanHairGelled = Gelled Back
 
-marking-RMCHumanHairGentle = 温和发型
+marking-RMCHumanHairGentle = Gentle
 
-marking-RMCHumanHairSpiky = 尖刺头
+marking-RMCHumanHairSpiky = Spiky
 
-marking-RMCHumanHairKusangi = 草薙发型
+marking-RMCHumanHairKusangi = Kusanagi Hair
 
-marking-RMCHumanHairKagami = 双马尾
+marking-RMCHumanHairKagami = Pigtails
 
-marking-RMCHumanHairHimecut = 姬发式
+marking-RMCHumanHairHimecut = Hime Cut
 
-marking-RMCHumanHairBraid = 及地长辫
+marking-RMCHumanHairBraid = Floorlength Braid
 
-marking-RMCHumanHairMediumBraid = 中长辫
+marking-RMCHumanHairMediumBraid = Medium Braid
 
-marking-RMCHumanHairBraid2 = 长辫
+marking-RMCHumanHairBraid2 = Long Braid
 
-marking-RMCHumanHairOdango = 团子头
+marking-RMCHumanHairOdango = Odango
 
-marking-RMCHumanHairOmbre = 渐变发
+marking-RMCHumanHairOmbre = Ombre
 
-marking-RMCHumanHairUpdo = 盘发
+marking-RMCHumanHairUpdo = Updo
 
-marking-RMCHumanHairSkinhead = 光头
+marking-RMCHumanHairSkinhead = Skinhead
 
-marking-RMCHumanHairBalding = 秃顶
+marking-RMCHumanHairBalding = Balding Hair
 
-marking-RMCHumanHairFamilyman = 顾家男人
+marking-RMCHumanHairFamilyman = The Family Man
 
-marking-RMCHumanHairMahdrills = 钻头卷
+marking-RMCHumanHairMahdrills = Drillruru
 
-marking-RMCHumanHairDandypomp = 纨绔飞机头
+marking-RMCHumanHairDandypomp = Dandy Pompadour
 
-marking-RMCHumanHairPoofy = 蓬蓬头
+marking-RMCHumanHairPoofy = Poofy
 
-marking-RMCHumanHairCrono = 克罗诺发型
+marking-RMCHumanHairCrono = Chrono
 
-marking-RMCHumanHairVegeta = 贝吉塔发型
+marking-RMCHumanHairVegeta = Vegeta
 
-marking-RMCHumanHairCIA = CIA发型
+marking-RMCHumanHairCIA = CIA
 
-marking-RMCHumanHairMulder = 莫德发型
+marking-RMCHumanHairMulder = Mulder
 
-marking-RMCHumanHairScully = 史卡利发型
+marking-RMCHumanHairScully = Scully
 
-marking-RMCHumanHairNitori = 荷取发型
+marking-RMCHumanHairNitori = Nitori
 
-marking-RMCHumanHairJoestar = 乔斯达发型
+marking-RMCHumanHairJoestar = Joestar
 
-marking-RMCHumanHairFlatTopFade = 平头渐变
+marking-RMCHumanHairFlatTopFade = Flat Top Fade
 
-marking-RMCHumanHairHighAndTight = 高而紧的板寸
+marking-RMCHumanHairHighAndTight = High and Tight
 
-marking-RMCHumanHairIceman = 冰人发型
+marking-RMCHumanHairIceman = Iceman
 
-marking-RMCHumanHairPvtJoker = 列兵小丑发型
+marking-RMCHumanHairPvtJoker = Pvt. Joker
 
-marking-RMCHumanHairLtRasczak = 拉斯查克中尉发型
+marking-RMCHumanHairLtRasczak = Lt. Rasczak
 
-marking-RMCHumanHairMarineFade = 陆战队渐变
+marking-RMCHumanHairMarineFade = Marine Fade
 
-marking-RMCHumanHairMarineMohawk = 陆战队莫霍克
+marking-RMCHumanHairMarineMohawk = Marine Mohawk
 
-marking-RMCHumanHairMullet = 鲻鱼头
+marking-RMCHumanHairMullet = Mullet
 
-marking-RMCHumanHairShavedBalding = 剃光秃顶
+marking-RMCHumanHairShavedBalding = Shaved Balding
 
-marking-RMCHumanHairWardaddy = 战爹发型
+marking-RMCHumanHairWardaddy = Wardaddy
 
-marking-RMCHumanHairMarineFlatTop = 陆战队平头
+marking-RMCHumanHairMarineFlatTop = Marine Flat Top
 
-marking-RMCHumanHairShavedHead = 剃光头
+marking-RMCHumanHairShavedHead = Shaved Head
 
-marking-RMCHumanHairHeadStubble = 头皮发茬
+marking-RMCHumanHairHeadStubble = Head Stubble
 
-marking-RMCHumanHairCornRows = 玉米辫
+marking-RMCHumanHairCornRows = Corn Rows
 
-marking-RMCHumanHairCurlyHair = 卷发
+marking-RMCHumanHairCurlyHair = Curly Hair
 
-marking-RMCHumanHairPixieCutLeft = 精灵短发（左）
+marking-RMCHumanHairPixieCutLeft = Pixie Cut Left
 
-marking-RMCHumanHairPixieCutRight = 精灵短发（右）
+marking-RMCHumanHairPixieCutRight = Pixie Cut Right
 
-marking-RMCHumanHairPvtRedding = 列兵雷丁发型
+marking-RMCHumanHairPvtRedding = Pvt. Redding
 
-marking-RMCHumanHairPvtClarison = 列兵克拉里森发型
+marking-RMCHumanHairPvtClarison = Pvt. Clarison
 
-marking-RMCHumanHairCplDietrich = 下士迪特里希发型
+marking-RMCHumanHairCplDietrich = Cpl. Dietrich
 
-marking-RMCHumanHairPvtVasquez = 列兵瓦斯克斯发型
+marking-RMCHumanHairPvtVasquez = Pvt. Vasquez
 
-marking-RMCHumanHairMarineBun = 陆战队发髻
+marking-RMCHumanHairMarineBun = Marine Bun
 
-marking-RMCHumanHairMarineBun2 = 陆战队发髻2
+marking-RMCHumanHairMarineBun2 = Marine Bun 2
 
-marking-RMCHumanHairPonytail6 = 马尾辫6
+marking-RMCHumanHairPonytail6 = Ponytail 6
 
-marking-RMCHumanHairPonytail7 = 马尾辫7
+marking-RMCHumanHairPonytail7 = Ponytail 7
 
-marking-RMCHumanHairShorthair3 = 短发3
+marking-RMCHumanHairShorthair3 = Short Hair 3
 
-marking-RMCHumanHairBun = 发髻
+marking-RMCHumanHairBun = Bun
 
-marking-RMCHumanHairBun2 = 发髻2
+marking-RMCHumanHairBun2 = Bun 2
 
-marking-RMCHumanHairShortbangs = 短刘海
+marking-RMCHumanHairShortbangs = Short Bangs
 
-marking-RMCHumanHairShavedbun = 剃边发髻
+marking-RMCHumanHairShavedbun = Shaved Bun
 
-marking-RMCHumanHairBunTopknot = 发髻，顶髻
+marking-RMCHumanHairBunTopknot = Bun, Topknot
 
-marking-RMCHumanHairBunMan = 男士发髻
+marking-RMCHumanHairBunMan = Man Bun
 
-marking-RMCHumanHairHalfshaved = 半剃头
+marking-RMCHumanHairHalfshaved = Half Shaved
 
-marking-RMCHumanHairSleeze = 邋遢头
+marking-RMCHumanHairSleeze = Sleeze
 
-marking-RMCHumanHairRows1 = 玉米辫2
+marking-RMCHumanHairRows1 = Corn Rows 2
 
-marking-RMCHumanHairRows2 = 玉米辫3
+marking-RMCHumanHairRows2 = Corn Rows 3
 
-marking-RMCHumanHairLowfade = 低渐变
+marking-RMCHumanHairLowfade = Low Fade
 
-marking-RMCHumanHairMedfade = 中渐变
+marking-RMCHumanHairMedfade = Medium Fade
 
-marking-RMCHumanHairHighfade = 高渐变
+marking-RMCHumanHairHighfade = High Fade
 
-marking-RMCHumanHairNofade = 无渐变
+marking-RMCHumanHairNofade = No Fade
 
-marking-RMCHumanHairCoffeehouse = 咖啡馆剪
+marking-RMCHumanHairCoffeehouse = Coffee House Cut
 
-marking-RMCHumanHairShavedpart = 部分剃光
+marking-RMCHumanHairShavedpart = Partly Shaved
 
-marking-RMCHumanHairUndercut = 侧剃短发
+marking-RMCHumanHairUndercut = Undercut
 
-marking-RMCHumanHairUndercutTop = 侧剃短发，顶部
+marking-RMCHumanHairUndercutTop = Undercut, Top
 
-marking-RMCHumanHairHighlight = 挑染
+marking-RMCHumanHairHighlight = Hightight
 
-marking-RMCHumanHairFringetail = 刘海尾
+marking-RMCHumanHairFringetail = Fringe Tail
 
-marking-RMCHumanHairRowbun = 发辫髻
+marking-RMCHumanHairRowbun = Row Bun
 
-marking-RMCHumanHairRowDualTail = 发辫双尾
+marking-RMCHumanHairRowDualTail = Row Tailed
 
-marking-RMCHumanHairBowlcut2 = 锅盖头2
+marking-RMCHumanHairBowlcut2 = Bowl Cut 2
 
-marking-RMCHumanHairThinning = 稀疏
+marking-RMCHumanHairThinning = Thinning
 
-marking-RMCHumanHairThinningrear = 后部稀疏
+marking-RMCHumanHairThinningrear = Thinning Back
 
-marking-RMCHumanHairThinningfront = 前部稀疏
+marking-RMCHumanHairThinningfront = Thinning Front
 
-marking-RMCHumanHairAverageJoe = 普通人发型
+marking-RMCHumanHairAverageJoe = Average Joe
 
-marking-RMCHumanHairSideswept = 侧分
+marking-RMCHumanHairSideswept = Sideswept
 
-marking-RMCHumanHairMohawkShaved = 剃边莫霍克
+marking-RMCHumanHairMohawkShaved = Shaved Mohawk
 
-marking-RMCHumanHairMohawkShaved2 = 剃边莫霍克2
+marking-RMCHumanHairMohawkShaved2 = Shaved Mohawk 2
 
-marking-RMCHumanHairMohawkShaved3 = 剃边莫霍克3
+marking-RMCHumanHairMohawkShaved3 = Shaved Mohawk 3
 
-marking-RMCHumanHairSideUndercut = 侧剃底切
+marking-RMCHumanHairSideUndercut = Side Undercut
 
-marking-RMCHumanHairSideUndercutHang = 侧垂底切
+marking-RMCHumanHairSideUndercutHang = Side Hang Undercut
 
-marking-RMCHumanHairSideUndercutReverse = 侧垂底切（反向）
+marking-RMCHumanHairSideUndercutReverse = Side Hang Undercut (Reverse)
 
-marking-RMCHumanHairGentle2 = 温和发型2
+marking-RMCHumanHairGentle2 = Gentle 2
 
-marking-RMCHumanHairFlair2 = 侧分飞扬发2
+marking-RMCHumanHairFlair2 = Flaired Hair 2
 
-marking-RMCHumanHairScully2 = 史卡利发型2
+marking-RMCHumanHairScully2 = Scully 2
 
-marking-RMCHumanHairScully2Alt = 史卡利发型2（另款）
+marking-RMCHumanHairScully2Alt = Scully 2 Alt
 
-marking-RMCHumanHairPonytail8 = 马尾辫8
+marking-RMCHumanHairPonytail8 = Ponytail 8
 
-marking-RMCHumanHairChelsea = 朋克剃发，切尔西
+marking-RMCHumanHairChelsea = Punk Shave, Chelsea
 
-marking-RMCHumanHairChelseaSmallHawk = 朋克剃发，切尔西小莫霍克
+marking-RMCHumanHairChelseaSmallHawk = Punk Shave, Chelsea Small Hawk
 
-marking-RMCHumanHairChelseaPonytail = 朋克剃发，切尔西马尾
+marking-RMCHumanHairChelseaPonytail = Punk Shave, Chelsea Ponytail
 
-marking-RMCHumanHairChelseaFringe = 朋克剃发，切尔西（刘海）
+marking-RMCHumanHairChelseaFringe = Punk Shave, Chelsea (Fringe)
 
-marking-RMCHumanHairChelseaSmallHawkFringe = 朋克剃发，切尔西小莫霍克（刘海）
+marking-RMCHumanHairChelseaSmallHawkFringe = Punk Shave, Chelsea Small Hawk (Fringe)
 
-marking-RMCHumanHairChelseaBigHawkFringe = 朋克剃发，切尔西大莫霍克（刘海）
+marking-RMCHumanHairChelseaBigHawkFringe = Punk Shave, Chelsea Big Hawk (Fringe)
 
-marking-RMCHumanHairChelseaPonytailFringe = 朋克剃发，切尔西马尾（刘海）
+marking-RMCHumanHairChelseaPonytailFringe = Punk Shave, Chelsea Ponytail (Fringe)
 
-marking-RMCHumanHairOxton = 奥克斯顿发型
+marking-RMCHumanHairOxton = Oxton
 
-marking-RMCHumanHairRowBraid = 发辫
+marking-RMCHumanHairRowBraid = Row Braid
 
-marking-RMCHumanHairCroft = 克劳馥发型
+marking-RMCHumanHairCroft = Croft
 
-marking-RMCHumanHairAviator = 飞行员发型
+marking-RMCHumanHairAviator = Aviator
 
-marking-RMCHumanHairGantlePonytail = 温和马尾
+marking-RMCHumanHairGantlePonytail = Gentle Ponytail
 
-marking-RMCHumanHairEdgar = 埃德加发型
+marking-RMCHumanHairEdgar = Edgar
 
-marking-RMCHumanHairEmobun = 情绪小发髻
+marking-RMCHumanHairEmobun = Emo Little Bun
 
-marking-RMCHumanHairTaper = 锥形渐变
+marking-RMCHumanHairTaper = Taper
 
-marking-RMCHumanHairGentlebraid = 温和发辫
+marking-RMCHumanHairGentlebraid = Gentle Braid
 
-marking-RMCHumanHairLongMessy = 凌乱长发
+marking-RMCHumanHairLongMessy = Long Messy
 
-marking-RMCHumanHairPulatoLong = 普拉托长发
+marking-RMCHumanHairPulatoLong = PulatoLong
 
-marking-RMCHumanHairPulatoLong2 = 普拉托长发2
+marking-RMCHumanHairPulatoLong2 = PulatoLong 2
 
-marking-RMCHumanHairPonytail9 = 马尾辫9
+marking-RMCHumanHairPonytail9 = Ponytail 9

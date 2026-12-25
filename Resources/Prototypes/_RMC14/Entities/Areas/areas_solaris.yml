@@ -11,7 +11,7 @@
 - type: entity
   parent: RMCAreaBigred
   id: RMCAreaBigredGround
-  name: 地面
+  name: "ground"
   components:
   - type: Sprite
     state: blue
@@ -19,7 +19,7 @@
 - type: entity
   parent: RMCAreaBigred
   id: RMCAreaBigredUground
-  name: 地下
+  name: "uground"
   components:
   - type: Sprite
     state: blue
@@ -27,7 +27,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundGarageWorkshop
-  name: 车库工作坊
+  name: "Garage Workshop"
   components:
   - type: Sprite
     state: green
@@ -47,7 +47,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundShip
-  name: 坠毁的飞船
+  name: "Crashed Vessel"
   components:
   - type: Sprite
     state: syndie-ship
@@ -55,7 +55,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundNexus
-  name: 中央枢纽
+  name: "Central Nexus"
   components:
   - type: Sprite
     state: hallc1
@@ -70,7 +70,7 @@
 - type: entity
   parent: RMCAreaBigredGroundEngineering
   id: RMCAreaBigredGroundEngineeringEngineeringHall
-  name: 工程走廊
+  name: "Engineering Hallway"
   components:
   - type: Sprite
     state: engine_hallway
@@ -78,7 +78,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundCentralHall
-  name: 中央走廊
+  name: "Central Hallway"
   components:
   - type: Sprite
     state: hallc2
@@ -86,7 +86,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundCanteen
-  name: 自助餐厅
+  name: "Cafeteria"
   components:
   - type: Sprite
     state: cafeteria
@@ -94,7 +94,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundKitchen
-  name: 厨房
+  name: "Kitchen"
   components:
   - type: Sprite
     state: kitchen
@@ -102,7 +102,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundSecurity
-  name: 安全模块
+  name: "Security Module"
   components:
   - type: Sprite
     state: security
@@ -110,7 +110,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundBridge
-  name: 指挥室
+  name: "Command Room"
   components:
   - type: Sprite
     state: bridge
@@ -118,7 +118,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundMedbay
-  name: 医疗舱
+  name: "Medical Bay"
   components:
   - type: Sprite
     state: medbay
@@ -130,7 +130,7 @@
 - type: entity
   parent: RMCAreaBigredGroundMedical
   id: RMCAreaBigredGroundMedicalLobby
-  name: 医疗游说团体
+  name: "Medical Lobby"
   components:
   - type: Sprite
     state: medbay2
@@ -138,7 +138,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundCentralHall3
-  name: 中央走廊
+  name: "Central Hallway"
   components:
   - type: Sprite
     state: hallc3
@@ -146,7 +146,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundGarden
-  name: 花园
+  name: "Garden"
   components:
   - type: Sprite
     state: garden
@@ -154,7 +154,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundCryogenics
-  name: 低温保险库
+  name: "Cryogenic Vault"
   components:
   - type: Sprite
     state: auxstorage
@@ -162,7 +162,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundLaundry
-  name: 自助洗衣店
+  name: "Laundrette"
   components:
   - type: Sprite
     state: green
@@ -170,7 +170,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundHanger
-  name: 衣架
+  name: "Hanger"
   components:
   - type: Sprite
     state: storage
@@ -178,7 +178,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundCrewQuarters
-  name: 船员宿舍
+  name: "Crew Dormitories"
   components:
   - type: Sprite
     state: crew_quarters
@@ -186,7 +186,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundForehall
-  name: 前厅走廊
+  name: "Fore Hallway"
   components:
   - type: Sprite
     state: hallf
@@ -194,7 +194,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundChapel
-  name: 礼拜堂
+  name: "Chapel"
   components:
   - type: Sprite
     state: chapel
@@ -202,7 +202,7 @@
 - type: entity
   parent: RMCAreaBigredGroundEngineering
   id: RMCAreaBigredGroundEngineeringSmesRoom
-  name: 电力存储
+  name: "Power Storage"
   components:
   - type: Sprite
     state: engine_storage
@@ -210,7 +210,7 @@
 - type: entity
   parent: RMCAreaBigredGroundEngineering
   id: RMCAreaBigredGroundEngineeringEngineControl
-  name: 核心控制
+  name: "Core Control"
   components:
   - type: Sprite
     state: engine_control
@@ -218,7 +218,7 @@
 - type: entity
   parent: RMCAreaBigredGroundEngineering
   id: RMCAreaBigredGroundEngineeringEngine
-  name: 引擎室
+  name: "Engine Room"
   components:
   - type: Sprite
     state: engine
@@ -226,7 +226,7 @@
 - type: entity
   parent: RMCAreaBigredGroundEngineering
   id: RMCAreaBigredGroundEngineeringCustodial
-  name: 托管存储
+  name: "Custodial Storage"
   components:
   - type: Sprite
     state: janitor
@@ -234,7 +234,7 @@
 - type: entity
   parent: RMCAreaBigredGroundEngineering
   id: RMCAreaBigredGroundEngineeringAtmospherics
-  name: 氛围
+  name: "Atmospherics"
   components:
   - type: Sprite
     state: atmos
@@ -242,7 +242,7 @@
 - type: entity
   parent: RMCAreaBigredGroundEngineeringAtmospherics
   id: RMCAreaBigredGroundEngineeringAtmosphericsGenerator
-  name: 地形改造处理器
+  name: "Terraforming Processor"
   components:
   - type: Sprite
     state: atmos
@@ -255,7 +255,7 @@
 - type: entity
   parent: RMCAreaBigredGroundScience
   id: RMCAreaBigredGroundScienceDecon
-  name: 去污
+  name: "Decontamination"
   components:
   - type: Sprite
     state: decontamination
@@ -263,7 +263,7 @@
 - type: entity
   parent: RMCAreaBigredGroundScience
   id: RMCAreaBigredGroundScienceHall
-  name: 科学走廊
+  name: "Science Hallway"
   components:
   - type: Sprite
     state: blue-red2
@@ -271,7 +271,7 @@
 - type: entity
   parent: RMCAreaBigredGroundScience
   id: RMCAreaBigredGroundScienceRobotics
-  name: 机器人实验室
+  name: "Robotics Laboratory"
   components:
   - type: Sprite
     state: mechbay
@@ -279,7 +279,7 @@
 - type: entity
   parent: RMCAreaBigredGroundScience
   id: RMCAreaBigredGroundScienceAssembly
-  name: 会议室
+  name: "Assembly room"
   components:
   - type: Sprite
     state: mechbay
@@ -287,7 +287,7 @@
 - type: entity
   parent: RMCAreaBigredGroundScience
   id: RMCAreaBigredGroundScienceOffice
-  name: 行政管理
+  name: "Administration"
   components:
   - type: Sprite
     state: mechbay
@@ -295,7 +295,7 @@
 - type: entity
   parent: RMCAreaBigredGroundScience
   id: RMCAreaBigredGroundScienceResearch
-  name: 研究实验室
+  name: "Research Lab"
   components:
   - type: Sprite
     state: research
@@ -303,7 +303,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundToilet
-  name: 卫生间
+  name: "Toilets"
   components:
   - type: Sprite
     state: yellow
@@ -311,7 +311,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundHr
-  name: 人力资源办公室
+  name: "Human Resources Office"
   components:
   - type: Sprite
     state: head_quarters
@@ -324,7 +324,7 @@
 - type: entity
   parent: RMCAreaBigredGroundMaint
   id: RMCAreaBigredGroundMaintCentral
-  name: 中央维护竖井
+  name: "Central Maintenance Shaft"
   components:
   - type: Sprite
     state: maintcentral
@@ -332,7 +332,7 @@
 - type: entity
   parent: RMCAreaBigredGroundMaint
   id: RMCAreaBigredGroundMaintScience
-  name: 科学维护
+  name: "Science Maintenance"
   components:
   - type: Sprite
     state: maint_research_starboard
@@ -340,7 +340,7 @@
 - type: entity
   parent: RMCAreaBigredGroundMaint
   id: RMCAreaBigredGroundMaintCommand
-  name: 命令维护
+  name: "Command Maintenance"
   components:
   - type: Sprite
     state: maintcentral
@@ -348,7 +348,7 @@
 - type: entity
   parent: RMCAreaBigredGroundMaint
   id: RMCAreaBigredGroundMaintEngineering
-  name: 工程维护
+  name: "Engineering Maintenance"
   components:
   - type: Sprite
     state: maint_engine
@@ -356,7 +356,7 @@
 - type: entity
   parent: RMCAreaBigredGroundMaint
   id: RMCAreaBigredGroundMaintAtmos
-  name: 大气系统维护
+  name: "Atmospherics Maintenance"
   components:
   - type: Sprite
     state: asmaint
@@ -364,7 +364,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundExterior
-  name: 地下
+  name: "Underground"
   components:
   - type: Sprite
     state: blue-red
@@ -372,7 +372,7 @@
 - type: entity
   parent: RMCAreaBigredGroundExterior
   id: RMCAreaBigredGroundExteriorNorth
-  name: 北部设施外部
+  name: "Northern Facility Exterior"
   components:
   - type: Sprite
     state: north
@@ -380,7 +380,7 @@
 - type: entity
   parent: RMCAreaBigredGroundExterior
   id: RMCAreaBigredGroundExteriorSouth
-  name: 南部设施外部
+  name: "Southern Facility Exterior"
   components:
   - type: Sprite
     state: south
@@ -388,7 +388,7 @@
 - type: entity
   parent: RMCAreaBigredGroundExterior
   id: RMCAreaBigredGroundExteriorWest
-  name: 西部设施外部
+  name: "Western Facility Exterior"
   components:
   - type: Sprite
     state: west
@@ -396,7 +396,7 @@
 - type: entity
   parent: RMCAreaBigredGroundExterior
   id: RMCAreaBigredGroundExteriorEast
-  name: 东部设施外部
+  name: "Eastern Facility Exterior"
   components:
   - type: Sprite
     state: east
@@ -404,7 +404,7 @@
 - type: entity
   parent: RMCAreaBigredGround
   id: RMCAreaBigredGroundCargo
-  name: 货舱
+  name: "Cargo Bay"
   components:
   - type: Sprite
     state: primarystorage
@@ -412,7 +412,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundLobby
-  name: 研究大厅
+  name: "Research Lobby"
   components:
   - type: Sprite
     state: research
@@ -420,7 +420,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundHallway
-  name: 研究走廊
+  name: "Research Hallway"
   components:
   - type: Sprite
     state: research
@@ -428,7 +428,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundXeno
-  name: 异种生物学实验室
+  name: "Xenobiology Lab"
   components:
   - type: Sprite
     state: xeno_lab
@@ -436,7 +436,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundXenoFlora
-  name: 异星植物实验室
+  name: "Xeno-Flora Lab"
   components:
   - type: Sprite
     state: xeno_f_lab
@@ -444,7 +444,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundChemistry
-  name: 化学实验室
+  name: "Chemistry Lab"
   components:
   - type: Sprite
     state: chem
@@ -452,7 +452,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundDisection
-  name: 解剖实验室
+  name: "Dissection Lab"
   components:
   - type: Sprite
     state: observatory
@@ -460,7 +460,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundMiscLab
-  name: 杂项实验室
+  name: "Miscellaneous Lab"
   components:
   - type: Sprite
     state: toxmisc
@@ -468,7 +468,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundAnomalyLab
-  name: 异常材料实验室
+  name: "Anomalous Materials Lab"
   components:
   - type: Sprite
     state: blueold
@@ -476,7 +476,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundTeleporter
-  name: 传送实验室
+  name: "Teleportation Lab"
   components:
   - type: Sprite
     state: teleporter
@@ -484,7 +484,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundVirology
-  name: 病毒学实验室
+  name: "Virology Laboratory"
   components:
   - type: Sprite
     state: blue2
@@ -492,7 +492,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundQuarantine
-  name: 隔离区
+  name: "Quarantine Zone"
   components:
   - type: Sprite
     state: red2
@@ -500,7 +500,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundCargoElevator
-  name: 载货电梯
+  name: "Cargo Elevator"
   components:
   - type: Sprite
     state: primarystorage
@@ -508,7 +508,7 @@
 - type: entity
   parent: RMCAreaBigredUground
   id: RMCAreaBigredUgroundSafeRoom
-  name: 企业安全室
+  name: "Corporate Saferoom"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas.rsi
@@ -534,7 +534,7 @@
 - type: entity
   parent: RMCAreaBigredv2CavesLambda
   id: RMCAreaBigredv2CavesLambdaVirology
-  name: 拉姆达病毒学
+  name: "Lambda Virology"
   components:
   - type: Sprite
     state: lam_virology
@@ -542,7 +542,7 @@
 - type: entity
   parent: RMCAreaBigredv2CavesLambda
   id: RMCAreaBigredv2CavesLambdaResearch
-  name: 拉姆达研究
+  name: "Lambda Research"
   components:
   - type: Sprite
     state: lam_research
@@ -550,7 +550,7 @@
 - type: entity
   parent: RMCAreaBigredv2CavesLambda
   id: RMCAreaBigredv2CavesLambdaBreakroom
-  name: Lambda 休息室
+  name: "Lambda Breakroom"
   components:
   - type: Sprite
     state: lam_break
@@ -558,7 +558,7 @@
 - type: entity
   parent: RMCAreaBigredv2CavesLambda
   id: RMCAreaBigredv2CavesLambdaXenobiology
-  name: 拉姆达异源生物学
+  name: "Lambda Xenobiology"
   components:
   - type: Sprite
     state: lam_xeno
@@ -566,7 +566,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2LambdaCaves
-  name: 拉姆达实验室洞穴
+  name: "Lambda Lab Caves"
   components:
   - type: Sprite
     state: caves_lambda
@@ -585,7 +585,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideLambdaCaveCas
-  name: Lambda封锁洞穴入口
+  name: "Lambda Lockdown Caves Entrance"
   components:
   - type: Sprite
     state: decontamination
@@ -613,7 +613,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2Oob
-  name: 大红出界
+  name: "Big Red Out of Bounds"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas_kutjevo.rsi
@@ -639,7 +639,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2Outside
-  name: 殖民地场地
+  name: "Colony Grounds"
   components:
   - type: Sprite
     state: red
@@ -657,7 +657,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideNe
-  name: 东北殖民地场地
+  name: "Northeast Colony Grounds"
   components:
   - type: Sprite
     state: northeast
@@ -665,7 +665,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideNw
-  name: 西北殖民地场地
+  name: "Northwest Colony Grounds"
   components:
   - type: Sprite
     state: northwest
@@ -691,7 +691,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideC
-  name: 中央殖民地场地
+  name: "Central Colony Grounds"
   components:
   - type: Sprite
     state: purple
@@ -699,7 +699,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideN
-  name: 北部殖民地场地
+  name: "Northern Colony Grounds"
   components:
   - type: Sprite
     state: north
@@ -707,7 +707,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideW
-  name: 西部殖民地场地
+  name: "Western Colony Grounds"
   components:
   - type: Sprite
     state: west
@@ -717,7 +717,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideE
-  name: 东部殖民地场地
+  name: "Eastern Colony Grounds"
   components:
   - type: Sprite
     state: east
@@ -725,7 +725,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideSe
-  name: 东南殖民地场地
+  name: "Southeast Colony Grounds"
   components:
   - type: Sprite
     state: southeast
@@ -733,7 +733,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideS
-  name: 南部殖民地场地
+  name: "Southern Colony Grounds"
   components:
   - type: Sprite
     state: south
@@ -741,7 +741,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideSw
-  name: 西南殖民地场地
+  name: "Southwest Colony Grounds"
   components:
   - type: Sprite
     state: southwest
@@ -751,7 +751,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2Caves
-  name: 未知区域
+  name: "Unknown Area"
   components:
   - type: Sprite
     state: bluenew
@@ -771,7 +771,7 @@
 - type: entity
   parent: RMCAreaBigredv2Caves
   id: RMCAreaBigredv2CavesMining
-  name: 西南废弃矿洞
+  name: "Southwest Abandoned Mining Caves"
   components:
   - type: Sprite
     state: bluenew
@@ -794,7 +794,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideEta
-  name: Eta 实验室园区
+  name: "Eta Labs Compound"
   components:
   - type: Sprite
     state: yellow
@@ -812,7 +812,7 @@
 - type: entity
   parent: RMCAreaBigredv2CavesEta
   id: RMCAreaBigredv2CavesEtaLiving
-  name: 伊塔生活区
+  name: "Eta Living Quarters"
   components:
   - type: Sprite
     state: eta_living
@@ -820,7 +820,7 @@
 - type: entity
   parent: RMCAreaBigredv2CavesEta
   id: RMCAreaBigredv2CavesEtaXenobiology
-  name: 伊塔异种生物学
+  name: "Eta Xenobiology"
   components:
   - type: Sprite
     state: eta_xeno
@@ -828,7 +828,7 @@
 - type: entity
   parent: RMCAreaBigredv2CavesEta
   id: RMCAreaBigredv2CavesEtaStorage
-  name: Eta 存储
+  name: "Eta Storage"
   components:
   - type: Sprite
     state: eta_storage
@@ -836,7 +836,7 @@
 - type: entity
   parent: RMCAreaBigredv2CavesEta
   id: RMCAreaBigredv2CavesEtaResearch
-  name: 伊塔研究
+  name: "Eta Research"
   components:
   - type: Sprite
     state: eta_research
@@ -844,7 +844,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideCargo
-  name: 货物
+  name: "Cargo"
   components:
   - type: Sprite
     state: storage
@@ -864,7 +864,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideGeneralStore
-  name: 杂货店
+  name: "General Store"
   components:
   - type: Sprite
     state: blueold
@@ -884,7 +884,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideMarshalOffice
-  name: 法警办公室
+  name: "Marshal Offices"
   components:
   - type: Sprite
     state: brig
@@ -905,7 +905,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideMedical
-  name: 医院
+  name: "Hospital"
   components:
   - type: Sprite
     state: cmo
@@ -926,7 +926,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideAdminBuilding
-  name: 管理
+  name: "Administration"
   components:
   - type: Sprite
     state: bridge
@@ -946,7 +946,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideFiltrationPlant
-  name: 过滤装置
+  name: "Filtration Plant"
   components:
   - type: Sprite
     state: atmos
@@ -966,7 +966,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideVirology
-  name: 病毒学实验室
+  name: "Virology Lab"
   components:
   - type: Sprite
     state: lp
@@ -987,7 +987,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideDorms
-  name: 宿舍
+  name: "Dormitories"
   components:
   - type: Sprite
     state: fitness
@@ -1006,7 +1006,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideBar
-  name: 酒吧
+  name: "Bar"
   components:
   - type: Sprite
     state: bar
@@ -1025,7 +1025,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideChapel
-  name: 查佩尔
+  name: "Chapel"
   components:
   - type: Sprite
     state: courtroom
@@ -1044,7 +1044,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideHydroponics
-  name: 水培
+  name: "Hydroponics"
   components:
   - type: Sprite
     state: garden
@@ -1063,7 +1063,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideLibrary
-  name: 图书馆
+  name: "Library"
   components:
   - type: Sprite
     state: library
@@ -1082,7 +1082,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideOfficeComplex
-  name: 办公综合体
+  name: "Office Complex"
   components:
   - type: Sprite
     state: explored
@@ -1101,7 +1101,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideSpacePort
-  name: 太空港
+  name: "Space Port"
   components:
   - type: Sprite
     state: green
@@ -1122,7 +1122,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideSpacePortLz2
-  name: 货物着陆平台
+  name: "Cargo Landing Pad"
   components:
   - type: Sprite
     state: green
@@ -1143,7 +1143,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideTelecomm
-  name: LZ1 通信中继
+  name: "LZ1 Communications Relay"
   components:
   - type: Sprite
     sprite: _RMC14/Areas/areas.rsi
@@ -1165,7 +1165,7 @@
 - type: entity
   parent: RMCAreaBigredv2OutsideTelecomm
   id: RMCAreaBigredv2OutsideTelecommLz2Cave
-  name: 中央庭院通信中继站
+  name: "Central Grounds Communications Relay"
   components:
   - type: Area
     landingZone: false
@@ -1174,7 +1174,7 @@
 - type: entity
   parent: RMCAreaBigredv2OutsideTelecomm
   id: RMCAreaBigredv2OutsideTelecommNCave
-  name: 北洞通信中继站
+  name: "North Cave Communications Relay"
   components:
   - type: Area
     landingZone: false
@@ -1183,7 +1183,7 @@
 - type: entity
   parent: RMCAreaBigredv2OutsideTelecomm
   id: RMCAreaBigredv2OutsideTelecommWarehouse
-  name: 仓库通讯中继器
+  name: "Warehouse Communications Relay"
   components:
   - type: Area
     landingZone: false
@@ -1191,7 +1191,7 @@
 - type: entity
   parent: RMCAreaBigredv2OutsideTelecomm
   id: RMCAreaBigredv2OutsideTelecommSecurity
-  name: 安全通信中继
+  name: "Security Communications Relay"
   components:
   - type: Area
     landingZone: false
@@ -1199,7 +1199,7 @@
 - type: entity
   parent: RMCAreaBigredv2OutsideTelecomm
   id: RMCAreaBigredv2OutsideTelecommStore
-  name: 杂货店通信中继站
+  name: "General Store Communications Relay"
   components:
   - type: Area
     landingZone: false
@@ -1207,7 +1207,7 @@
 - type: entity
   parent: RMCAreaBigredv2OutsideTelecomm
   id: RMCAreaBigredv2OutsideTelecommAdmin
-  name: 行政通信中继
+  name: "Administrative Communications Relay"
   components:
   - type: Area
     landingZone: false
@@ -1215,7 +1215,7 @@
 - type: entity
   parent: RMCAreaBigredv2OutsideTelecomm
   id: RMCAreaBigredv2OutsideTelecommEngi
-  name: 工程通信中继
+  name: "Engineering Communications Relay"
   components:
   - type: Area
     landingZone: false
@@ -1223,7 +1223,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideEngineering
-  name: 工程综合体
+  name: "Engineering Complex"
   components:
   - type: Sprite
     state: engine
@@ -1243,7 +1243,7 @@
 - type: entity
   parent: RMCAreaBigredv2OutsideEngineering
   id: RMCAreaBigredv2OutsideEngineeringReactor
-  name: 主反应器
+  name: "Main Reactor"
   components:
   - type: Area
     linkedLz:
@@ -1251,7 +1251,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideStorage
-  name: 存储
+  name: "Storage"
   components:
   - type: Sprite
     state: storage
@@ -1270,7 +1270,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideSolarPlant
-  name: 太阳能发电厂
+  name: "Solar Power Plant"
   components:
   - type: Sprite
     state: substation
@@ -1289,7 +1289,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideAtmos
-  name: 大气稳定器
+  name: "Atmospheric Stabilizer"
   components:
   - type: Sprite
     state: party
@@ -1308,7 +1308,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideGeneralOffices
-  name: 总办公室
+  name: "General Offices"
   components:
   - type: Sprite
     state: storage
@@ -1327,7 +1327,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2CavesVirology
-  name: 病毒学洞穴
+  name: "Virology Caves"
   components:
   - type: Sprite
     state: caves_virology
@@ -1346,7 +1346,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2CavesSw
-  name: 西南洞穴
+  name: "Southwestern Caves"
   components:
   - type: Sprite
     state: caves_sw
@@ -1365,7 +1365,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2CavesResearch
-  name: We-Yu研究实验室洞穴
+  name: "We-Yu Research Lab Caves"
   components:
   - type: Sprite
     state: caves_research
@@ -1385,7 +1385,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2CavesSe
-  name: 东南洞穴
+  name: "Southeastern Caves"
   components:
   - type: Sprite
     state: caves_se
@@ -1404,7 +1404,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2CavesEast
-  name: 东部洞穴
+  name: "Eastern Caves"
   components:
   - type: Sprite
     state: caves_east
@@ -1423,7 +1423,7 @@
 - type: entity
   parent: RMCAreaBigredv2
   id: RMCAreaBigredv2CavesNorth
-  name: 北部洞穴
+  name: "Northern Caves"
   components:
   - type: Sprite
     state: caves_north
@@ -1452,7 +1452,7 @@
 - type: entity
   parent: RMCAreaBigredv2Landing
   id: RMCAreaBigredv2LandingConsole
-  name: LZ1 ‘电信’
+  name: "LZ1 'Telecomms'"
   components:
   - type: Area
     weatherEnabled: false
@@ -1460,7 +1460,7 @@
 - type: entity
   parent: RMCAreaBigredv2Landing
   id: RMCAreaBigredv2LandingConsole2
-  name: LZ2 ‘货物’
+  name: "LZ2 'Cargo'"
   components:
   - type: Area
     weatherEnabled: false
@@ -1468,7 +1468,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideLz1NorthCas
-  name: 北部洞穴入口
+  name: "Northern Caves Entrance"
   components:
   - type: Sprite
     state: garden
@@ -1488,7 +1488,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideLz1TelecommCas
-  name: 病毒学洞穴入口
+  name: "Virology Caves Entrance"
   components:
   - type: Sprite
     state: garden
@@ -1508,7 +1508,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideLz2WestCas
-  name: 西南洞穴入口
+  name: "Southwestern Caves Entrance"
   components:
   - type: Sprite
     state: garden
@@ -1528,7 +1528,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideLz2SouthCas
-  name: ETA封锁洞穴入口
+  name: "ETA Lockdown Caves Entrance"
   components:
   - type: Sprite
     state: garden
@@ -1548,7 +1548,7 @@
 - type: entity
   parent: RMCAreaBigredv2Outside
   id: RMCAreaBigredv2OutsideFiltrationCaveCas
-  name: 过滤封锁洞穴入口
+  name: "Filtration Lockdown Caves Entrance"
   components:
   - type: Sprite
     state: garden

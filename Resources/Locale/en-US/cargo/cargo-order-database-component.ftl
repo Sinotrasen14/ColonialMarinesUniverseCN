@@ -1,3 +1,3 @@
 ## Cargo order database
 
-cargo-order-database-order-overflow-message = {$placeholder}（超出容量）
+cargo-order-database-order-overflow-message = {$placeholder} (Overflow)

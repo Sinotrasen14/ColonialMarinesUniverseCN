@@ -21,8 +21,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowPrison
-  name: 窗户
-  description: 一扇玻璃窗。它看起来又薄又脆弱。用任何东西敲几下就能把它打碎。
+  name: "window"
+  description: "A glass window. It looks thin and flimsy. A few knocks with anything should shatter it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/prison_window.rsi
@@ -74,8 +74,8 @@
 - type: entity
   parent: RMCWindowPrison
   id: RMCWindowPrisonCell
-  name: 牢房窗
-  description: 一扇玻璃窗，墙框内带有特殊的杆状矩阵。
+  name: "cell window"
+  description: "A glass window with a special rod matrix inside a wall frame."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/prison_cellwindow.rsi
@@ -93,8 +93,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowPrisonReinforced
-  name: 加固窗
-  description: 一扇墙框内带有特殊杆状矩阵的玻璃窗。它看起来相当坚固。可能需要重重击打几下才能打碎它。
+  name: "reinforced window"
+  description: "A glass window with a special rod matrix inside a wall frame. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -149,8 +149,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: RMCWindowPrisonHull
-  name: 船体窗
-  description: 一扇在壁框内带有特殊杆矩阵的玻璃窗。这一扇配有自动遮板系统，以防止任何大气泄漏。
+  name: "hull window"
+  description: "A glass window with a special rod matrix inside a wall frame. This one has an automatic shutter system to prevent any atmospheric breach."
   components:
   - type: Corrodible
     isCorrodible: false

@@ -2,7 +2,7 @@
 
 - type: stack
   id: CMUPyrotrinium
-  name: "Pyrotrinium Sheet"
+  name: "火钛合金板"
   icon: { sprite: CMU14/Objects/CharonsCrucible/pyrotrinium.rsi, state: icon }
   spawn: CMUSheetPyrotrinium
   maxCount: 50
@@ -10,8 +10,8 @@
 - type: entity
   parent: SheetMetalBase
   id: CMUSheetPyrotrinium
-  name: "Pyrotrinium"
-  description: "Refined from heat-resistant crystalline deposits, pyrotrinium is a dull red alloy prized for its exceptional thermal stability and conductivity. It is commonly used in reactor housings, power systems, and high-stress industrial equipment where conventional metals would fail."
+  name: "火钛合金"
+  description: "火钛合金由耐热晶体沉积物精炼而成，是一种暗红色合金，因其卓越的热稳定性和导电性而备受青睐。它常用于反应堆外壳、电力系统以及传统金属会失效的高应力工业设备中。"
   suffix: "Single"
   components:
   - type: Sprite

@@ -1,0 +1,1 @@
+ent-GrassPlants = { "草" }

@@ -2,8 +2,8 @@
 - type: entity
   parent: BaseItem
   id: RMCTentUNMCStandardFolded
-  name: 折叠式野战帐篷
-  description: 标准野战帐篷。这一款只是通用版本。在合适的位置展开，营造微型前沿作战基地的氛围。入口朝南。
+  name: "folded field tent"
+  description: "A standard Field Tent. This one is just a general purpose version. Unfold in a suitable location for micro-FOB vibes. ENTRANCE TO THE SOUTH."
   components:
   - type: Item
     size: Huge
@@ -31,8 +31,8 @@
 - type: entity
   parent: RMCTentUNMCStandardFolded
   id: RMCTentUNMCBigFolded
-  name: 折叠的大帐篷
-  description: 标准野战帐篷。这只是通用的大型版本。在合适的地点展开，营造微型前沿作战基地的氛围。入口朝南。
+  name: "folded big tent"
+  description: "A standard Field Tent. This one is just a general purpose, large version. Unfold in a suitable location for micro-FOB vibes. ENTRANCE TO THE SOUTH."
   components:
   - type: RMCDeployable
     deployTime: 10
@@ -53,8 +53,8 @@
 - type: entity
   parent: RMCTentUNMCStandardFolded
   id: AU14TentBigFoldedSurgical
-  name: 折叠手术帐篷
-  description: 一座大型野战手术帐篷。这一顶配备了先进的野战手术设施。入口朝南。
+  name: "folded surgical tent"
+  description: "A large surgical field tent. This one comes equipped with advanced field surgery facilities. ENTRANCE TO THE SOUTH."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Tents/folded_tents.rsi
@@ -102,8 +102,8 @@
 - type: entity
   parent: BaseItem
   id: RMCTentUNMCStandardCommandFolded
-  name: 折叠的指挥帐篷
-  description: 一顶标准指挥帐篷。这顶配备了自供电的监视控制台和一部电话。在合适的位置展开以发挥最大作用。不包含参谋军官。入口朝南。
+  name: "folded command tent"
+  description: "A standard Command Tent. This one comes equipped with a self-powered Overwatch Console and a Telephone. Unfold in a suitable location to maximize usefulness. Staff Officer not included. ENTRANCE TO THE SOUTH."
   components:
   - type: Item
     size: Huge
@@ -168,8 +168,8 @@
 - type: entity
   parent: BaseItem
   id: RMCTentUNMCStandardMedicalFolded # TODO RMC14: Bonus to speed up operations and reduce pain
-  name: 折叠医疗帐篷
-  description: 标准医疗帐篷。在合适的位置展开以最大化生命值收益。入口朝南。
+  name: "folded medical tent"
+  description: "A standard medical tent. Unfold in a suitable location to maximize health gains. ENTRANCE TO THE SOUTH."
   components:
   - type: Item
     size: Huge
@@ -212,8 +212,8 @@
 - type: entity
   parent: BaseItem
   id: RMCTentUNMCExtendedFolded
-  name: 折叠式扩展野战帐篷
-  description: 标准野战帐篷。这一款只是扩展的通用版本。在合适的位置展开，营造大型前进作战基地的氛围。入口朝南。
+  name: "folded extended field tent"
+  description: "A standard field Tent. This one is just an extended general purpose version. Unfold in a suitable location for mega FOB vibes. ENTRANCE TO THE SOUTH."
   components:
   - type: Item
     size: Huge
@@ -241,8 +241,8 @@
 - type: entity
   parent: BaseItem
   id: RMCTentUNMCExtendedReqFolded
-  name: 折叠的UNMC军需帐篷
-  description: 标准UNMC军需帐篷。现在，无论走到哪里，你都能享受军需补给线！在合适的位置展开，以最大化资源分配。不包含ASRS。入口朝南。
+  name: "folded UNMC Requisitions Tent"
+  description: "A standard UNMC Requisitions Tent. Now, you can enjoy req line anywhere you go! Unfold in a suitable location to maximize resource distribution. ASRS not included. ENTRANCE TO THE SOUTH."
   components:
   - type: Item
     size: Huge
@@ -283,8 +283,8 @@
 - type: entity
   parent: BaseItem
   id: RMCTentUNMCExtendedMessFolded
-  name: 折叠的食堂帐篷
-  description: 标准食堂帐篷。这款配备了厨房和用餐设施。在合适的位置展开，以最大化餐食发放。入口朝南。
+  name: "folded mess tent"
+  description: "A standard Mess Tent. This one comes equipped with a kitchen and dining utilities. Unfold in a suitable location to maximize meal handouts. ENTRANCE TO THE SOUTH."
   components:
   - type: Item
     size: Huge
@@ -337,8 +337,8 @@
 - type: entity
   parent: BaseItem
   id: RMCTentUNMCExtendedMPFolded
-  name: 折叠的UNMC宪兵帐篷
-  description: 一座标准的UNMC宪兵帐篷。这一顶配备一间单独的拘留室和在押人员处置设备。请在合适的位置展开，以最大限度地维持秩序。入口朝南。
+  name: "folded UNMC Military Police Tent"
+  description: "A standard UNMC Military Police Tent. This one comes equipped with a single detention cell and detainee handling equipment. Unfold in a suitable location to maximize order enforcement. ENTRANCE TO THE SOUTH."
   components:
   - type: Item
     size: Huge

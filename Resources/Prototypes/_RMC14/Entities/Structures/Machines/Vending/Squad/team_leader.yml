@@ -3,8 +3,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechFLGear
-  name: ColMarTech 火力小组组长装备架
-  description: 火力小组组长的自动化装备架。
+  name: "ColMarTech fireteam leader gear rack"
+  description: "An automated gear rack for fireteam leaders."
   components:
   - type: AccessReader
     access:
@@ -164,8 +164,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechFLEquipment
-  name: ColMarTech 火力小组组长装备架
-  description: 连接到火力小组组长标准配发装备海量储备库的自动化装备架。
+  name: "ColMarTech fireteam leader equipment rack"
+  description: "An automated rack hooked up to a colossal storage of fireteam leader standard-issue equipment."
   components:
   - type: AccessReader
     access:
@@ -261,8 +261,8 @@
 - type: entity
   parent: CMVendorBundleRiflemanApparel
   id: RMCVendorBundleCrewFireteamLeader
-  name: 火力小组组长必备装备
-  description: 包含一个激光指示器，以及两包信号弹。
+  name: "essential fireteam leader utilities"
+  description: "Contains a laser designator, and two packs of signal flares."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Devices/binoculars.rsi

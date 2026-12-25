@@ -1,8 +1,8 @@
 - type: entity
   parent: CMUBeltCombatSidearmRig
   id: CMULACNBeltStandard
-  name: LACN标准载荷装置
-  description: LACN登陆部队的标准承重腰带。它有一个手枪枪套，以及两个手枪弹匣和三个步枪弹匣的弹药袋。
+  name: "LACN standard load rig"
+  description: "The standard load-bearing belt of the LACN landing forces. It has a holster for a sidearm and pouches for two pistol magazines and three rifle magazines."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNstandardbelt.rsi
@@ -14,8 +14,8 @@
 - type: entity
   parent: CMBeltMarine
   id: CMULACNBeltMagazine
-  name: LACN弹匣挂具
-  description: 一个LACN承重腰带，仅配有用于装步枪弹匣的袋囊。
+  name: "LACN magazine rig"
+  description: "An LACN load-bearing belt fitted with pouches for rifle magazines only."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNmagazinebelt.rsi
@@ -35,8 +35,8 @@
 - type: entity
   parent: RMCBeltUtilityGeneral
   id: CMULACNBeltUtility
-  name: LACN 通用钻机
-  description: 一个带有用于存放一般补给品小袋的LACN承重腰带。
+  name: "LACN utility rig"
+  description: "An LACN load-bearing belt with pouches for tools and general supplies."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNutilitybelt.rsi
@@ -74,9 +74,9 @@
 - type: entity
   parent: CMBeltMedical
   id: CMUBeltMedicalLACN
-  name: LACN medical storage rig
+  name: LACN医疗储物挂具
   suffix: CM14
-  description: The LACN medical storage rig is the standard load-bearing equipment for many LACN corpsmen. It consists of a modular belt with various clips. This version is a less common configuration, designed to transport medical supplies. \nRight click its sprite and click \"toggle belt mode\" to take pills out of bottles by simply clicking them.
+  description: LACN医疗储物挂具是许多LACN医护兵的标准负重装备。它由一条带有各种卡扣的模块化腰带组成。此版本是一种较少见的配置，专为运送医疗用品而设计。\n右键点击其图标并点击“切换腰带模式”，即可通过直接点击药瓶来取出药片。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNmedbelt.rsi
@@ -88,8 +88,8 @@
 - type: entity
   parent: RMCBeltGrenade
   id: CMULACNBeltGrenade
-  name: LACN手榴弹挂具
-  description: 一条用于携带手榴弹的LACN承重腰带。
+  name: "LACN grenade rig"
+  description: "An LACN load-bearing belt made to carry grenades."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNgrenadebelt.rsi
@@ -101,8 +101,8 @@
 - type: entity
   parent: RMCBeltBaseStorageNoVisuals
   id: CMULACNBeltShotgun
-  name: LACN霰弹枪弹带
-  description: 一条用于携带霰弹枪弹药的LACN承重腰带。
+  name: "LACN shotgun shell rig"
+  description: "An LACN load-bearing belt made to carry shotgun shells."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNshotgunbelt.rsi
@@ -130,8 +130,8 @@
 - type: entity
   parent: RMCBeltHolsterPistol
   id: CMULACNBeltHolsterPistol
-  name: LACN手枪枪套装置
-  description: 带枪套的LACN承重腰带，可适配大多数常见手枪，并配有手枪弹匣侧袋。
+  name: "LACN handgun holster rig"
+  description: "An LACN load-bearing belt with a holster for most common pistols and side pouches for pistol magazines."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNhandgunbelt.rsi
@@ -195,8 +195,8 @@
 - type: entity
   parent: RMCBeltHolsterRevolver
   id: CMULACNBeltHolsterRevolver
-  name: LACN左轮手枪枪套装备
-  description: 一条LACN承重腰带，配有专为金牛座左轮手枪设计的枪套，不过也适用于大多数其他型号，以及六个可装快速装弹器或霰弹枪弹壳的弹药袋。
+  name: "LACN revolver holster rig"
+  description: "An LACN load-bearing belt with a holster made for Taurus revolvers, though it fits most others, and six pouches for speedloaders or shotgun shells."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNtaurusbelt.rsi
@@ -244,8 +244,8 @@
 - type: entity
   parent: AU14BeltUtilityCombatFilled
   id: CMULACNBeltUtilityCombatFilled
-  name: LACN utility tools rig
-  description: An LACN load-bearing belt fitted with clips and pouches for engineering tools, along with a holster for a sidearm. Due to the bulk of the sidearm, it is unable to hold as many tools as the toolbelt rig.
+  name: LACN实用工具挂具
+  description: 一条配有卡扣和工具袋的LACN负重腰带，用于装载工程工具，并附带一个副武器枪套。由于副武器体积较大，它所能容纳的工具数量不如工具腰带挂具。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNutilitybelt.rsi
@@ -268,8 +268,8 @@
 - type: entity
   parent: RMCBeltConstruction
   id: CMULACNBeltConstruction
-  name: LACN construction rig
-  description: An LACN load-bearing belt used to carry materials and other supplies. This version sacrifices storage space for specialized material loading clips.
+  name: LACN建筑挂具
+  description: 一条用于携带材料和其他物资的LACN负重腰带。此版本牺牲了存储空间，以换取专用的材料装载卡扣。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Universal/Belts/LACNutilitybelt.rsi

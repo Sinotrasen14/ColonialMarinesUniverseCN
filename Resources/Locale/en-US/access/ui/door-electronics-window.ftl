@@ -1,1 +1,1 @@
-door-electronics-configuration-title = 配置访问权限
+door-electronics-configuration-title = Configure Access

@@ -1,1 +1,1 @@
-cmu-yautja-clan-admin-open = Кланы яутжа
+cmu-yautja-clan-admin-open = 亚乌贾氏族

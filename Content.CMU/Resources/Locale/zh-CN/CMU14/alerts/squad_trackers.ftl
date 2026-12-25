@@ -1,0 +1,13 @@
+cmu-alert-tracker-usarmy-desc = 追踪美国陆军班长。
+cmu-alert-tracker-32nd-arm-desc = 追踪美国陆军班长。
+cmu-alert-tracker-grom-desc = 追踪GROM班长。
+cmu-alert-tracker-rrt-name = 皇家小队追踪器
+cmu-alert-tracker-rrt-desc = 追踪部队指挥官
+cmu-alert-tracker-first-recon-desc = 追踪第一侦察班长。
+cmu-alert-tracker-colonial-guard-desc = 追踪殖民地警卫班长。
+cmu-alert-tracker-territorial-defense-desc = 追踪领土防御班长。
+cmu-alert-tracker-lacn-commando-desc = 追踪LACN突击队班长。
+cmu-alert-tracker-vaipo-desc = 追踪VAIPO班长。
+cmu-alert-tracker-vaiso-desc = 追踪VAISO班长。
+cmu-alert-tracker-vaisp-desc = 追踪VAISP班长。
+cmu-alert-tracker-msg-desc = 追踪海军陆战队警卫班长。

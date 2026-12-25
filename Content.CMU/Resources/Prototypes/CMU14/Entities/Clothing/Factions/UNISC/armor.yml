@@ -1,8 +1,8 @@
 - type: entity
   parent: CMArmorM3VLBallistics
   id: AU14ArmorM3UNISCHeavy
-  name: 重型UNISC装甲
-  description: 护甲。
+  name: "heavy UNISC armor"
+  description: "Armor."
   components:
   - type: OuterClothingAccessoryHolder
   - type: Sprite
@@ -11,8 +11,8 @@
 - type: entity
   parent: CMArmorM3VLBallistics
   id: AU14ArmorM3UNISCMedium
-  name: 中型UNISC装甲
-  description: 护甲。
+  name: "medium UNISC armor"
+  description: "Armor."
   components:
   - type: OuterClothingAccessoryHolder
   - type: Sprite
@@ -21,8 +21,8 @@
 - type: entity
   parent: CMArmorM3VLBallistics
   id: AU14ArmorM3UNISC
-  name: 轻型UNISC装甲
-  description: 护甲。
+  name: "light UNISC armor"
+  description: "Armor."
   components:
   - type: OuterClothingAccessoryHolder
   - type: Sprite
@@ -31,8 +31,8 @@
 - type: entity
   parent: [ RMCAllowSuitStorageClothingSmartgunner, CMArmorM3VLBallistics ]
   id: AU14ArmorSmartGunUNISCCombatHarness
-  name: M56 UNISC战斗背带
-  description: 一件专为智能枪手特制的M56战斗背带。
+  name: "M56 UNISC Combat Harness"
+  description: "An M56 Combat Harness specially made for Smartgunners."
   components:
   - type: OuterClothingAccessoryHolder
   - type: Sprite

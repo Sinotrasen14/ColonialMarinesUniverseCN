@@ -1,8 +1,8 @@
 - type: entity
   id: LockerBooze
   parent: LockerBase
-  name: 酒类储藏处 | booze storage
-  description: 这是酒保存放酒的地方。 | This is where the bartender keeps the booze.
+  name: "booze storage"
+  description: "This is where the bartender keeps the booze."
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -24,7 +24,7 @@
 - type: entity
   id: LockerSteel
   parent: LockerBase
-  name: 安全衣柜 | secure closet
+  name: "secure closet"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -36,7 +36,7 @@
 - type: entity
   id: LockerQuarterMaster
   parent: LockerBase
-  name: 军需官的储物柜 | quartermaster's locker
+  name: "quartermaster's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -49,8 +49,8 @@
 - type: entity
   id: LockerSalvageSpecialist
   parent: LockerBase
-  name: 打捞专家的装备 | salvage specialist's equipment
-  description: 别管鹤嘴锄了。 | Nevermind the pickaxe.
+  name: "salvage specialist's equipment"
+  description: "Nevermind the pickaxe."
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -64,7 +64,7 @@
 - type: entity
   id: LockerCaptain
   parent: LockerBase
-  name: 船长储物柜 | captain's locker
+  name: "captain's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -77,7 +77,7 @@
 - type: entity
   id: LockerHeadOfPersonnel
   parent: LockerBase
-  name: 人事主管的储物柜 | head of personnel's locker
+  name: "head of personnel's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -91,7 +91,7 @@
 - type: entity
   id: LockerChiefEngineer
   parent: LockerBase
-  name: 总工程师储物柜 | chief engineer's locker
+  name: "chief engineer's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -105,7 +105,7 @@
 - type: entity
   id: LockerElectricalSupplies
   parent: LockerBase
-  name: 电气用品柜 | electrical supplies locker
+  name: "electrical supplies locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -119,7 +119,7 @@
 - type: entity
   id: LockerWeldingSupplies
   parent: LockerBase
-  name: 焊接用品柜 | welding supplies locker
+  name: "welding supplies locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -133,7 +133,7 @@
 - type: entity
   id: LockerAtmospherics
   parent: LockerBase
-  name: 大气技术员的储物柜 | atmospheric technician's locker
+  name: "atmospheric technician's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -147,7 +147,7 @@
 - type: entity
   id: LockerEngineer
   parent: LockerBase
-  name: 工程师的储物柜 | engineer's locker
+  name: "engineer's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -161,8 +161,8 @@
 - type: entity
   parent: LockerBase
   id: LockerEvacRepair
-  name: 紧急穿梭舱 应急储物柜 | emergency shuttle emergency locker
-  description: 紧急情况一路向下。 | It's emergencies all the way down.
+  name: "emergency shuttle emergency locker"
+  description: "It's emergencies all the way down."
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -176,7 +176,7 @@
 - type: entity
   id: LockerFreezerBase
   parent: LockerBase
-  name: 冷冻室 | freezer
+  name: "freezer"
   suffix: No Access
   components:
   - type: Appearance
@@ -198,7 +198,7 @@
 - type: entity
   id: LockerFreezer
   parent: LockerFreezerBase
-  name: 冷冻柜 | freezer
+  name: "freezer"
   suffix: Kitchen, Locked
   components:
   - type: AccessReader
@@ -208,7 +208,7 @@
 - type: entity
   id: LockerBotanist
   parent: LockerBase
-  name: 植物学家的储物柜 | botanist's locker
+  name: "botanist's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -222,8 +222,8 @@
 - type: entity
   id: LockerMedicine
   parent: LockerBase
-  name: 药品柜 | medicine locker
-  description: 塞满了医疗废品。 | Filled to the brim with medical junk.
+  name: "medicine locker"
+  description: "Filled to the brim with medical junk."
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -237,7 +237,7 @@
 - type: entity
   id: LockerMedical
   parent: LockerBase
-  name: 医生的储物柜 | medical doctor's locker
+  name: "medical doctor's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -251,7 +251,7 @@
 - type: entity
   id: LockerParamedic
   parent: LockerBase
-  name: 急救员的储物柜 | paramedic's locker
+  name: "paramedic's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -266,7 +266,7 @@
 - type: entity
   id: LockerChemistry
   parent: LockerBase
-  name: 化学品柜 | chemical locker
+  name: "chemical locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -280,7 +280,7 @@
 - type: entity
   id: LockerChiefMedicalOfficer
   parent: LockerBase
-  name: 首席医疗官的储物柜 | chief medical officer's locker
+  name: "chief medical officer's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -294,7 +294,7 @@
 - type: entity
   id: LockerResearchDirector
   parent: LockerBase
-  name: 研究主任的储物柜 | research director's locker
+  name: "research director's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -307,7 +307,7 @@
 - type: entity
   id: LockerScientist
   parent: LockerBase
-  name: 科学家的储物柜 | scientist's locker
+  name: "scientist's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -321,7 +321,7 @@
 - type: entity
   id: LockerHeadOfSecurity
   parent: LockerBase
-  name: 保安主管的储物柜 | head of security's locker
+  name: "head of security's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -335,7 +335,7 @@
 - type: entity
   id: LockerWarden
   parent: LockerBase
-  name: 典狱长的储物柜 | warden's locker
+  name: "warden's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -349,7 +349,7 @@
 - type: entity
   id: LockerBrigmedic
   parent: LockerBase
-  name: brigmedic 储物柜 | brigmedic locker
+  name: "brigmedic locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -363,7 +363,7 @@
 - type: entity
   id: LockerSecurity
   parent: LockerBase
-  name: 保安储物柜 | security officer's locker
+  name: "security officer's locker"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -376,7 +376,7 @@
 - type: entity
   id: GunSafe
   parent: LockerBase
-  name: 枪械保险柜 | gun safe
+  name: "gun safe"
   components:
   - type: Appearance
   - type: EntityStorageVisuals
@@ -429,8 +429,8 @@
 - type: entity
   parent: [GenpopBase, LockerBase]
   id: LockerPrisoner
-  name: 囚犯储物柜 | prisoner closet
-  description: 这是一个安全的储物柜，用于在囚犯服刑期间存放其个人物品。 | It's a secure locker for an inmate's personal belongings during their time in prison.
+  name: "prisoner closet"
+  description: "It's a secure locker for an inmate's personal belongings during their time in prison."
   suffix: 1
   components:
   - type: Fixtures
@@ -516,8 +516,8 @@
 - type: entity
   id: LockerDetective
   parent: LockerBooze
-  name: 侦探的柜子 | detective's cabinet
-  description: 通常又冷又空……就像你的心。 | Usually cold and empty... like your heart.
+  name: "detective's cabinet"
+  description: "Usually cold and empty... like your heart."
   components:
   - type: AccessReader
     access: [["Detective"]]
@@ -525,8 +525,8 @@
 - type: entity
   id: LockerEvidence
   parent: LockerSecurity
-  name: 证物柜 | evidence locker
-  description: 用于存放弹壳袋和被拘留者物品。 | To store bags of bullet casings and detainee belongings.
+  name: "evidence locker"
+  description: "To store bags of bullet casings and detainee belongings."
   components:
   - type: AccessReader
     access: [["Security"]]
@@ -534,9 +534,9 @@
 # Syndicate
 - type: entity
   id: LockerSyndicatePersonal
-  name: 血红色储物柜 | blood-red locker
+  name: "blood-red locker"
   parent: LockerBase
-  description: 这是一个带有血红色设计的个人储物柜。 | It's a personal storage unit with a blood-red design.
+  description: "It's a personal storage unit with a blood-red design."
   suffix: "Locked"
   components:
   - type: Appearance
@@ -551,8 +551,8 @@
 - type: entity
   parent: LockerBase
   id: LockerBluespaceStation
-  name: 蓝空间储物柜 | bluespace locker
-  description: 先进的储物柜技术。 | Advanced locker technology.
+  name: "bluespace locker"
+  description: "Advanced locker technology."
   suffix: once to station
   components:
   - type: Appearance
@@ -582,7 +582,7 @@
 # Clown
 - type: entity
   id: LockerClown
-  name: 小丑储物柜 | clown locker
+  name: "clown locker"
   parent: LockerBase
   components:
   - type: Appearance
@@ -596,7 +596,7 @@
 # Mime
 - type: entity
   id: LockerMime
-  name: MIME 储物柜 | mime locker
+  name: "mime locker"
   parent: LockerBase
   components:
   - type: Appearance
@@ -610,7 +610,7 @@
 # Representative
 - type: entity
   id: LockerRepresentative
-  name: 代表储物柜 | representative locker
+  name: "representative locker"
   parent: LockerBase
   components:
   - type: Appearance

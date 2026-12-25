@@ -2,8 +2,8 @@
   abstract: true
   parent: [BaseStructureDynamic, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible]
   id: SurveillanceWirelessCameraBase
-  name: 无线摄像头 | wireless camera
-  description: 一个摄像头。它在看着你。算是吧。 | A camera. It's watching you. Kinda.
+  name: "wireless camera"
+  description: "A camera. It's watching you. Kinda."
   placement:
     mode: SnapgridCenter
   components:

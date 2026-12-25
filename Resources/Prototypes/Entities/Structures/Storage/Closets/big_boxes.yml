@@ -2,8 +2,8 @@
   abstract: true
   parent: StructureHealthContainerFlimsy
   id: BaseBigBox
-  name: 纸板箱 | cardboard box #it's still just a box
-  description: 咦？只是一个纸板箱…… | Huh? Just a box...
+  name: "cardboard box" #it's still just a box
+  description: "Huh? Just a box..."
   components:
   - type: Transform
     noRot: true
@@ -82,7 +82,7 @@
   id: StealthBox
   suffix: stealth
   parent: BaseBigBox
-  description: 让你久等了，嗯？ | Kept ya waiting, huh?
+  description: "Kept ya waiting, huh?"
   components:
   - type: Damageable
     damageModifierSet: WoodMod   #Syndicate boxes should have a bit of protection
@@ -106,8 +106,8 @@
   id: GhostBox
   parent: StealthBox
   suffix: ""
-  name: 幽灵盒子 | ghost box
-  description: 小心！ | Beware!
+  name: "ghost box"
+  description: "Beware!"
   components:
   - type: Fixtures
     fixtures:

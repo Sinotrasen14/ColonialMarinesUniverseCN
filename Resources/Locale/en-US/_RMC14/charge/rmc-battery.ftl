@@ -1,1 +1,1 @@
-rmc-low-power = 电量低
+﻿rmc-low-power = low power

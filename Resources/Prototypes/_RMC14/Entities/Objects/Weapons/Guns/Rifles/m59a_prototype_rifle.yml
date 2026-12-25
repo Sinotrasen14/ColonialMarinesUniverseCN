@@ -1,8 +1,8 @@
 - type: entity
   parent: [CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals]
-  name: M46A原型步枪
+  name: "M46A prototype rifle"
   id: RMCWeaponRifleM59A
-  description: M46A原型步枪，一种旨在超越标准M41A的实验性步枪平台。仅限过刊。使用标准MK1和MK2步枪弹匣。
+  description: "A prototype M46A, an experimental rifle platform built to outperform the standard M41A. Back issue only. Uses standard MK1 & MK2 rifle magazines."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Weapons/Guns/Rifles/m59a/desert.rsi #TODO RMC: Change when new sprites

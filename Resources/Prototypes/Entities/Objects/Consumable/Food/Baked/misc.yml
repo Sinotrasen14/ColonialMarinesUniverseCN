@@ -19,10 +19,10 @@
 # Muffins
 
 - type: entity
-  name: 麦芬 | muffin
+  name: "muffin"
   parent: FoodInjectableBase
   id: FoodBakedMuffin
-  description: 一个美味松软的小蛋糕。 | A delicious and spongy little cake.
+  description: "A delicious and spongy little cake."
   components:
   - type: Edible
     trash:
@@ -37,10 +37,10 @@
     size: Tiny
 
 - type: entity
-  name: 浆果松饼 | berry muffin
+  name: "berry muffin"
   parent: FoodBakedMuffin
   id: FoodBakedMuffinBerry
-  description: 一个美味松软的小蛋糕，配有浆果。 | A delicious and spongy little cake, with berries.
+  description: "A delicious and spongy little cake, with berries."
   components:
   - type: Sprite
     state: muffin-berry
@@ -58,10 +58,10 @@
     - Fruit
 
 - type: entity
-  name: 樱桃松饼 | cherry muffin
+  name: "cherry muffin"
   parent: FoodBakedMuffin
   id: FoodBakedMuffinCherry
-  description: 一款带有樱桃果粒的香甜松饼。 | A sweet muffin with cherry bits.
+  description: "A sweet muffin with cherry bits."
   components:
   - type: Sprite
     state: muffin-cherry
@@ -79,10 +79,10 @@
     - Fruit
 
 - type: entity
-  name: 蓝莓樱桃松饼 | bluecherry muffin
+  name: "bluecherry muffin"
   parent: FoodBakedMuffin
   id: FoodBakedMuffinBluecherry
-  description: 蓝莓樱桃夹心美味松饼。 | Blue cherries inside a delicious muffin.
+  description: "Blue cherries inside a delicious muffin."
   components:
   - type: Sprite
     state: muffin-bluecherry
@@ -91,10 +91,10 @@
     - Fruit
 
 - type: entity
-  name: 巧克力松饼 | chocolate muffin
+  name: "chocolate muffin"
   parent: FoodBakedMuffin
   id: FoodBakedMuffinChocolate
-  description: 美味松软、令人垂涎的巧克力松饼。 | A delicious and spongy chocolate muffin.
+  description: "A delicious and spongy chocolate muffin."
   components:
   - type: Sprite
     state: muffin-chocolate
@@ -109,10 +109,10 @@
         Quantity: 1
 
 - type: entity
-  name: 香蕉松饼 | banana muffin
+  name: "banana muffin"
   parent: FoodBakedMuffin
   id: FoodBakedMuffinBanana
-  description: 一款美味松软的香蕉松饼。 | A delicious and spongy banana muffin.
+  description: "A delicious and spongy banana muffin."
   components:
   - type: Sprite
     state: muffin-banana
@@ -132,10 +132,10 @@
 # Buns
 
 - type: entity
-  name: 蜂蜜小圆面包 | honey bun #TODO honey
+  name: "honey bun" #TODO honey
   parent: FoodBakedBase
   id: FoodBakedBunHoney
-  description: 一个涂有蜂蜜的黏甜糕点小圆面包。 | A sticky pastry bun glazed with honey.
+  description: "A sticky pastry bun glazed with honey."
   components:
   - type: Sprite
     state: bun-honey
@@ -145,19 +145,19 @@
     - bun
 
 - type: entity
-  name: 十字餐包 | hotcross bun
+  name: "hotcross bun"
   parent: FoodBakedBase
   id: FoodBakedBunHotX
-  description: 一个黏黏的甜面包，表面有一道独特的白色十字糖霜。 | A sticky pastry bun glazed with a distinct white cross.
+  description: "A sticky pastry bun glazed with a distinct white cross."
   components:
   - type: Sprite
     state: bun-hotcross
 
 - type: entity
-  name: 肉包 | meat bun
+  name: "meat bun"
   parent: FoodBakedBase
   id: FoodBakedBunMeat
-  description: 有可能不是狗。 | Has the potential to not be dog.
+  description: "Has the potential to not be dog."
   components:
   - type: Sprite
     state: bun-meat
@@ -165,28 +165,28 @@
 # Cookies
 
 - type: entity
-  name: 饼干 | cookie
+  name: "cookie"
   parent: FoodBakedBase
   id: FoodBakedCookie
-  description: 饼干！！！ | COOKIE!!!
+  description: "COOKIE!!!"
   components:
   - type: Sprite
     state: COOKIE!!!
 
 - type: entity
-  name: 燕麦饼干 | oatmeal cookie
+  name: "oatmeal cookie"
   parent: FoodBakedBase
   id: FoodBakedCookieOatmeal
-  description: 饼干与燕麦的完美结合。 | The best of both cookie and oat.
+  description: "The best of both cookie and oat."
   components:
   - type: Sprite
     state: cookie-oatmeal
 
 - type: entity
-  name: 葡萄干曲奇 | raisin cookie
+  name: "raisin cookie"
   parent: FoodBakedBase
   id: FoodBakedCookieRaisin
-  description: 为什么要把葡萄干放进曲奇里？ | Why would you put raisins in a cookie?
+  description: "Why would you put raisins in a cookie?"
   components:
   - type: Sprite
     state: cookie-raisin
@@ -195,10 +195,10 @@
     - Fruit
 
 - type: entity
-  name: 糖饼干 | sugar cookie
+  name: "sugar cookie"
   parent: FoodBakedBase
   id: FoodBakedCookieSugar
-  description: 就像你妈妈以前做的那样。 | Just like your mom used to make.
+  description: "Just like your mom used to make."
   components:
   - type: Sprite
     state: cookie-sugar
@@ -206,10 +206,10 @@
 # Nuggets
 
 - type: entity
-  name: 鸡块 | chicken nugget
+  name: "chicken nugget"
   parent: FoodBakedBase
   id: FoodBakedNugget
-  description: 一块“鸡”块，隐约被塑造成某个物体的形状。 | A "chicken" nugget vaguely shaped into an object. # Should change depending on name.
+  description: "A \"chicken\" nugget vaguely shaped into an object." # Should change depending on name.
   components:
   - type: Tag
     tags:
@@ -233,10 +233,10 @@
 # Once StackVisuals is updated you should be able to mix/match stacks of pancakes.
 
 - type: entity
-  name: 煎饼 | pancake
+  name: "pancake"
   parent: FoodBakedBase
   id: FoodBakedPancake
-  description: 一个松软的煎饼。华夫饼更柔软、更优越的亲戚。 | A fluffy pancake. The softer, superior relative of the waffle.
+  description: "A fluffy pancake. The softer, superior relative of the waffle."
   components:
   - type: Stack
     stackType: Pancake
@@ -288,10 +288,10 @@
     - Pancake
 
 - type: entity
-  name: 蓝莓煎饼 | blueberry pancake
+  name: "blueberry pancake"
   parent: FoodBakedPancake
   id: FoodBakedPancakeBb
-  description: 蓬松美味的蓝莓煎饼。 | A fluffy and delicious blueberry pancake.
+  description: "A fluffy and delicious blueberry pancake."
   components:
   - type: Stack
     stackType: PancakeBb
@@ -341,10 +341,10 @@
     - Fruit
 
 - type: entity
-  name: 巧克力豆煎饼 | chocolate chip pancake
+  name: "chocolate chip pancake"
   parent: FoodBakedPancake
   id: FoodBakedPancakeCc
-  description: 蓬松美味的巧克力豆煎饼。 | A fluffy and delicious chocolate chip pancake.
+  description: "A fluffy and delicious chocolate chip pancake."
   components:
   - type: Stack
     stackType: PancakeCc
@@ -397,10 +397,10 @@
         Quantity: 1
 
 - type: entity
-  name: 华夫饼 | waffles
+  name: "waffles"
   parent: FoodBakedBase
   id: FoodBakedWaffle
-  description: 嗯，华夫饼。 | Mmm, waffles.
+  description: "Mmm, waffles."
   components:
   - type: Sprite
     layers:
@@ -408,10 +408,10 @@
     - state: waffles
 
 - type: entity
-  name: 大豆华夫饼 | soy waffles
+  name: "soy waffles"
   parent: FoodBakedWaffle
   id: FoodBakedWaffleSoy
-  description: 你感觉更健康，而且——更有女人味？ | You feel healthier and - more feminine?
+  description: "You feel healthier and - more feminine?"
   components:
   - type: Sprite
     layers:
@@ -419,10 +419,10 @@
     - state: waffles-soy
 
 - type: entity
-  name: 人造华夫饼 | soylent waffles
+  name: "soylent waffles"
   parent: FoodBakedWaffle
   id: FoodBakedWaffleSoylent
-  description: 不是用人做的。真的。 | Not made of people. Honest. # Definitely people
+  description: "Not made of people. Honest." # Definitely people
   components:
   - type: Sprite
     layers:
@@ -430,10 +430,10 @@
     - state: waffles-soylent
 
 - type: entity
-  name: 罗弗尔华夫饼 | roffle waffles
+  name: "roffle waffles"
   parent: FoodBakedWaffle
   id: FoodBakedWaffleRoffle
-  description: 来自罗弗尔公司的华夫饼。 | Waffles from Roffle. Co.
+  description: "Waffles from Roffle. Co."
   components:
   - type: Sprite
     layers:
@@ -443,19 +443,19 @@
 # Misc
 
 - type: entity
-  name: 罂粟花椒盐卷饼 | poppy pretzel
+  name: "poppy pretzel"
   parent: FoodBakedBase
   id: FoodBakedPretzel
-  description: 它全都扭成一团了！ | It's all twisted up!
+  description: "It's all twisted up!"
   components:
   - type: Sprite
     state: pretzel
 
 - type: entity
-  name: 卡诺里卷 | cannoli
+  name: "cannoli"
   parent: FoodBakedBase
   id: FoodBakedCannoli
-  description: 一种西西里美食，让你变成聪明人。 | A Sicilian treat that makes you into a wise guy.
+  description: "A Sicilian treat that makes you into a wise guy."
   components:
   - type: Sprite
     state: cannoli
@@ -465,10 +465,10 @@
     - creamy
 
 - type: entity
-  name: 饺子 | dumplings
+  name: "dumplings"
   parent: FoodBakedBase
   id: FoodBakedDumplings
-  description: 面团中肉类的普通食谱。 | Average recipe for meat in doughs.
+  description: "Average recipe for meat in doughs."
   components:
   - type: Sprite
     state: dumplings
@@ -488,10 +488,10 @@
     - Meat
 
 - type: entity
-  name: 热山羊奶酪 | chèvre chaud
+  name: "chèvre chaud"
   parent: FoodBakedBase
   id: FoodBakedChevreChaud
-  description: 一片微微融化的山羊奶酪放在烤面包片上，四周烤至金黄。 | A disk of slightly melted chèvre flopped on top of a crostini, and toasted all-round.
+  description: "A disk of slightly melted chèvre flopped on top of a crostini, and toasted all-round."
   components:
   - type: FlavorProfile
     flavors:
@@ -514,10 +514,10 @@
         Quantity: 0.05
 
 - type: entity
-  name: 棉花热羊奶酪 | cotton chèvre chaud
+  name: "cotton chèvre chaud"
   parent: FoodBakedChevreChaud
   id: FoodBakedChevreChaudCotton
-  description: 一片微微融化的羊奶酪软软地铺在……棉花面包片上，四面烤至金黄。 | A disk of slightly melted chèvre flopped on top of a... cotton crostini, and toasted all-round.
+  description: "A disk of slightly melted chèvre flopped on top of a... cotton crostini, and toasted all-round."
   components:
   - type: FlavorProfile
     flavors:
@@ -548,8 +548,8 @@
 - type: entity
   parent: [SolutionNormal, FoodBakedBase, BaseSlicingRefinableFood]
   id: FoodBakedBrownieBatch
-  name: 布朗尼蛋糕 | brownies
-  description: 一烤盘布朗尼蛋糕。 | A pan of brownies.
+  name: "brownies"
+  description: "A pan of brownies."
   components:
   - type: Item
     size: Normal
@@ -576,11 +576,11 @@
       amount: 8
 
 - type: entity
-  name: 布朗尼 | brownie
+  name: "brownie"
   parent: FoodBakedBase
   id: FoodBakedBrownie
   suffix: Fresh
-  description: 新鲜出炉的布朗尼。 | A fresh baked brownie.
+  description: "A fresh baked brownie."
   components:
   - type: FlavorProfile
     flavors:
@@ -605,8 +605,8 @@
 - type: entity
   parent: [SolutionNormal, FoodBakedBase, BaseSlicingRefinableFood]
   id: FoodBakedCannabisBrownieBatch
-  name: 特制布朗尼 | special brownies
-  description: 一烤盘“特制”布朗尼。 | A pan of "special" brownies.
+  name: "special brownies"
+  description: "A pan of \"special\" brownies."
   components:
   - type: Item
     size: Normal
@@ -638,8 +638,8 @@
 - type: entity
   parent: FoodBakedBase
   id: FoodBakedCannabisBrownie
-  name: 特制布朗尼 | special brownie
-  description: 一份“特制”布朗尼。 | A "special" brownie.
+  name: "special brownie"
+  description: "A \"special\" brownie."
   components:
   - type: FlavorProfile
     flavors:
@@ -665,10 +665,10 @@
     - Slice
 
 - type: entity
-  name: 洋葱圈 | onion rings
+  name: "onion rings"
   parent: FoodBakedBase
   id: FoodOnionRings
-  description: 你可以吃掉它，也可以向心爱的人求婚。 | You can eat it or propose to your loved ones.
+  description: "You can eat it or propose to your loved ones."
   components:
   - type: FlavorProfile
     flavors:
@@ -689,8 +689,8 @@
 - type: entity
   parent: [SolutionSmall, FoodBakedBase]
   id: FoodBakedCroissant
-  name: 牛角包 | croissant
-  description: 黄油香浓，酥脆可口。 | Buttery, flaky goodness.
+  name: "croissant"
+  description: "Buttery, flaky goodness."
   components:
   - type: Item
     size: Small
@@ -715,8 +715,8 @@
 - type: entity
   parent: FoodBakedCroissant
   id: FoodBakedCroissantCotton
-  name: 棉质羊角包 | cotton croissant
-  description: 黄油香浓、酥脆掉渣、纤维满满的绝妙美味。 | Buttery, flaky, fibery goodness.
+  name: "cotton croissant"
+  description: "Buttery, flaky, fibery goodness."
   components:
   - type: Item
     size: Small
@@ -746,8 +746,8 @@
 - type: entity
   parent: [SolutionSmall, FoodBakedBase]
   id: FoodBakedGrilledCheeseSandwich
-  name: 烤奶酪三明治 | grilled cheese sandwich
-  description: 面包和奶酪加黄油烤制而成，非常适合在太空中的寒冷日子。 | Bread and cheese toasted with butter, perfect for a chilly day in space.
+  name: "grilled cheese sandwich"
+  description: "Bread and cheese toasted with butter, perfect for a chilly day in space."
   components:
   - type: Item
     size: Small
@@ -771,8 +771,8 @@
 - type: entity
   parent: FoodBakedGrilledCheeseSandwich
   id: FoodBakedGrilledCheeseSandwichCotton
-  name: 棉花烤奶酪三明治 | cotton grilled cheese sandwich
-  description: 棉花面包在黄油中微微烤焦，夹着融化的奶酪。飞蛾难以抗拒这种组合。 | Cotton bread slightly burnt in butter, with melted cheese. Moths find it difficult to resist this combination.
+  name: "cotton grilled cheese sandwich"
+  description: "Cotton bread slightly burnt in butter, with melted cheese. Moths find it difficult to resist this combination."
   components:
   - type: FlavorProfile
     flavors:

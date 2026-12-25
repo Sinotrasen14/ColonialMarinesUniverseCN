@@ -1,8 +1,8 @@
 - type: entity
   parent: AU14WebbingUtility
   id: CMUProdigyWebbingGeneralPouch
-  name: Prodigy general uniform pouch
-  description: A modular utility pouch that attaches to Prodigy Security Forces uniforms.
+  name: Prodigy 通用制服包
+  description: 一款模块化多功能包，可连接到 Prodigy 安全部队制服上。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/generaluniformpouch.rsi
@@ -15,8 +15,8 @@
 - type: entity
   parent: RMCWebbingDropPouch
   id: CMUProdigyWebbingDropPouchBlack
-  name: Prodigy black drop pouch
-  description: A black drop pouch that attaches to Prodigy Security Forces uniforms to carry loose items.
+  name: Prodigy 黑色杂物袋
+  description: 一款黑色杂物袋，可连接到 Prodigy 安全部队制服上，用于携带零散物品。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/uniform attachments/blackdroppouch.rsi
@@ -29,8 +29,8 @@
 - type: entity
   parent: RMCWebbingDropPouch
   id: CMUProdigyWebbingDropPouchGreen
-  name: Prodigy green drop pouch
-  description: An olive-green drop pouch that attaches to Prodigy Security Forces uniforms to carry loose items.
+  name: Prodigy 绿色杂物袋
+  description: 一款橄榄绿色杂物袋，可连接到 Prodigy 安全部队制服上，用于携带零散物品。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/uniform attachments/greendroppouch.rsi
@@ -43,8 +43,8 @@
 - type: entity
   parent: AU14WebbingMagazine
   id: CMUProdigyWebbingMagazineLegPouchBlack
-  name: Prodigy black magazine leg pouch
-  description: A black leg-mounted magazine pouch that attaches to Prodigy Security Forces uniforms.
+  name: Prodigy 黑色腿部弹匣包
+  description: 一款黑色腿部弹匣包，可连接到 Prodigy 安全部队制服上。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/uniform attachments/blackmagazinelegpouch.rsi
@@ -57,8 +57,8 @@
 - type: entity
   parent: AU14WebbingMagazine
   id: CMUProdigyWebbingMagazineLegPouchGreen
-  name: Prodigy green magazine leg pouch
-  description: An olive-green leg-mounted magazine pouch that attaches to Prodigy Security Forces uniforms.
+  name: Prodigy 绿色腿部弹匣包
+  description: 一款橄榄绿色腿部弹匣包，可连接到 Prodigy 安全部队制服上。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/uniform attachments/greenmagazinelegpouch.rsi
@@ -71,8 +71,8 @@
 - type: entity
   parent: CMWebbingHolster
   id: CMUProdigyWebbingSidearmLegPouchBlack
-  name: Prodigy black sidearm leg pouch
-  description: A black leg-mounted sidearm holster and pouch that attaches to Prodigy Security Forces uniforms.
+  name: Prodigy 黑色侧臂腿包
+  description: 一款黑色腿部挂载式侧臂枪套与腿包，可装配于 Prodigy 安保部队制服。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/uniform attachments/blacksidearmlegpouch.rsi
@@ -85,8 +85,8 @@
 - type: entity
   parent: CMWebbingHolster
   id: CMUProdigyWebbingSidearmLegPouchGreen
-  name: Prodigy green sidearm leg pouch
-  description: An olive-green leg-mounted sidearm holster and pouch that attaches to Prodigy Security Forces uniforms.
+  name: Prodigy 绿色侧臂腿包
+  description: 一款橄榄绿色腿部挂载式侧臂枪套与腿包，可装配于 Prodigy 安保部队制服。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/infantry/NONCAMO/uniform attachments/greensidearmlegpouch.rsi

@@ -2,8 +2,8 @@
   abstract: true
   parent: [BaseItem, BaseBagOpenClose]
   id: RMCBeerCoolerBase
-  name: 冷冻箱
-  description: 为你的啤酒和其他饮料准备的舒适冷藏箱。
+  name: "freezer crate"
+  description: "A cozy cooler for your beer and other beverages."
   suffix: Empty
   components:
   - type: Storage

@@ -1,7 +1,7 @@
 - type: entity
   id: MedalCase
-  name: 奖牌盒 | medal case
-  description: 装有奖牌的盒子。 | Case with medals.
+  name: "medal case"
+  description: "Case with medals."
   parent: [BaseStorageItem, BaseBagOpenClose, BaseCommandContraband]
   components:
   - type: Sprite

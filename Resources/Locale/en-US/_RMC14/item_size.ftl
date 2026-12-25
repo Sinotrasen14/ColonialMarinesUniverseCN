@@ -1,1 +1,1 @@
-item-component-size-Invalid = 无效
+﻿item-component-size-Invalid = invalid

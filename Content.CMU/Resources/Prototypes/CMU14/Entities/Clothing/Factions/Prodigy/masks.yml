@@ -1,8 +1,8 @@
 - type: entity
   parent: CMMaskCoif
   id: CMUProdigyMaskBalaclava
-  name: Prodigy balaclava
-  description: A tactical balaclava issued to Prodigy Security Forces personnel. Can be folded down around the neck.
+  name: Prodigy 巴拉克拉法帽
+  description: 配发给 Prodigy 安全部队人员的战术巴拉克拉法帽。可向下折叠围在颈部。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/masks/balaclava.rsi
@@ -30,8 +30,8 @@
 - type: entity
   parent: [CMBaseMask, CMUBaseGasMaskFilterSlot]
   id: CMUProdigyMaskGas
-  name: Prodigy gas mask
-  description: A standard-issue Prodigy Corporation tactical gas mask.
+  name: Prodigy 防毒面具
+  description: Prodigy 公司标准配发的战术防毒面具。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/masks/gasmask.rsi
@@ -53,8 +53,8 @@
 - type: entity
   parent: CMUProdigyMaskGas
   id: CMUProdigyMaskGasPrescription
-  name: prescription Prodigy gas mask
-  description: A standard-issue Prodigy Corporation tactical gas mask. Contains prescription lenses.
+  name: 处方 Prodigy 防毒面具
+  description: Prodigy 公司标准配发的战术防毒面具。内含处方镜片。
   components:
   - type: VisionCorrection
     visionBonus: -4

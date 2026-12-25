@@ -21,8 +21,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowCorsatReinforced
-  name: 加固窗户
-  description: 一扇玻璃窗，墙框内嵌有特殊的杆状矩阵。它看起来相当坚固。可能需要重重击打几下才能将其打碎。
+  name: "reinforced window"
+  description: "A glass window with a special rod matrix inside a wall frame. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -77,7 +77,7 @@
 - type: entity
   parent: RMCWindowCorsatReinforced
   id: RMCWindowCorsatReinforcedSecurity
-  description: 一扇红色调的玻璃窗，墙框内带有特殊的杆状矩阵。它看起来非常坚固。
+  description: "A red tinted glass window with a special rod matrix inside a wall frame. It looks very strong."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/corsat_rwindow_sec.rsi
@@ -95,7 +95,7 @@
 - type: entity
   parent: RMCWindowCorsatReinforced
   id: RMCWindowCorsatReinforcedResearch
-  description: 一面带有紫色调的玻璃窗，墙框内部有特殊的杆状矩阵。它看起来相当坚固。可能需要用力击打几次才能将其打碎。
+  description: "A purple tinted glass window with a special rod matrix inside a wall frame. It looks quite strong. Might take some good hits to shatter it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/corsat_rwindow_sci.rsi
@@ -113,8 +113,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowCorsatHull
-  name: 船体窗
-  description: 一扇玻璃窗，墙框内带有特殊的杆状矩阵。这一扇配有自动遮板系统，以防止任何大气泄漏。
+  name: "hull window"
+  description: "A glass window with a special rod matrix inside a wall frame. This one has an automatic shutter system to prevent any atmospheric breach."
   components:
   - type: Corrodible
     isCorrodible: false

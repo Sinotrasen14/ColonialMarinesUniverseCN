@@ -21,8 +21,8 @@
   parent: CMBaseHealingItem
   abstract: true
   id: CMOintment
-  name: 药膏
-  description: 用于治疗那些讨厌的烧伤。对腐蚀性烧伤效果较差。
+  name: "ointment"
+  description: "Used to treat those nasty burns. Less effective on caustic burns."
   suffix: Ten
   components:
   - type: Tag
@@ -102,8 +102,8 @@
   parent: CMBaseHealingItem
   abstract: true
   id: CMGauze
-  name: 医用纱布
-  description: 一些用于包扎流血残肢和撕裂伤的无菌纱布。
+  name: "medical gauze"
+  description: "Some sterile gauze to wrap around bloody stumps and lacerations."
   suffix: Ten
   components:
   - type: Tag
@@ -178,8 +178,8 @@
 - type: entity
   parent: CMBaseHealingItem
   id: CMSurgicalLine
-  name: 外科缝合线
-  description: 一卷军用级外科缝合线，能够无缝缝合任何伤口。在海上部署时也可用作结实的钓鱼线。
+  name: "surgical line"
+  description: "A roll of military-grade surgical line, able to seamlessly sew up any wound. Also works as a robust fishing line for maritime deployments."
   components:
   - type: Tag
     tags:
@@ -234,8 +234,8 @@
 - type: entity
   parent: CMBaseHealingItem
   id: CMSynthGraft
-  name: 合成移植物
-  description: 一种用于硅胶皮肤战地移植的涂抹器。这东西臭气熏天，奇痒难忍，抹上去还疼，颜色是完美平均出的多种族色调，跟任何人的肤色都不搭。但至少你不用待在医疗舱里。
+  name: "synth graft"
+  description: "An applicator for silicon skin field grafts. The stuff reeks, itches like the dickens, hurts going on, and the color is a perfectly averaged multiethnic tone that doesn't blend with anyone's complexion. But at least you don't have to stay in sickbay."
   components:
   - type: Tag
     tags:
@@ -282,8 +282,8 @@
   parent: CMBaseHealingItem
   abstract: true
   id: CMBurnKit
-  name: 烧伤急救包
-  description: 用于严重烧伤的治疗包。
+  name: "burn kit"
+  description: "A treatment kit for severe burns."
   suffix: Ten
   components:
   - type: Stack
@@ -363,8 +363,8 @@
   parent: CMBaseHealingItem
   abstract: true
   id: CMTraumaKit
-  name: 创伤急救包
-  description: 用于严重创伤的急救包。
+  name: "trauma kit"
+  description: "A trauma kit for severe injuries."
   suffix: Ten
   components:
   - type: Stack
@@ -442,8 +442,8 @@
   parent: CMBaseHealingItem
   abstract: true
   id: CMUFieldIngredientBase
-  name: 医疗成分
-  description: 一个经过计量的现场医疗成分筒。
+  name: "medical ingredient"
+  description: "A measured field-treatment ingredient cartridge."
   suffix: Fifty
   components:
   - type: Sprite
@@ -460,8 +460,8 @@
 - type: entity
   parent: CMUFieldIngredientBase
   id: CMUCoagulantPowder
-  name: 凝血粉
-  description: 一种用于混合止血伤口敷料的凝血化合物。
+  name: "coagulant powder"
+  description: "A clotting compound used to mix hemostatic wound dressings."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -492,8 +492,8 @@
 - type: entity
   parent: CMUFieldIngredientBase
   id: CMUAntiseptic
-  name: 消毒剂
-  description: 一种用于清洁受污染伤口敷料的杀菌化合物。
+  name: "antiseptic"
+  description: "A sterilizing compound used to clean contaminated wound dressings."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -524,8 +524,8 @@
 - type: entity
   parent: CMUFieldIngredientBase
   id: CMUBurnGel
-  name: 烧伤凝胶
-  description: 一种用于混合烧伤创面敷料的清凉凝胶。
+  name: "burn gel"
+  description: "A cooling gel used to mix burn wound dressings."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -556,8 +556,8 @@
 - type: entity
   parent: CMUFieldIngredientBase
   id: CMUTissueSealant
-  name: 组织密封剂
-  description: 一种用于混合以闭合为重点的伤口敷料的密封剂。
+  name: "tissue sealant"
+  description: "A sealing compound used to mix closure-focused wound dressings."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -588,8 +588,8 @@
 - type: entity
   parent: CMUFieldIngredientBase
   id: CMUTraumaFoam
-  name: 创伤泡沫
-  description: 一种用于混合加压伤口敷料的膨胀泡沫。
+  name: "trauma foam"
+  description: "An expanding foam used to mix compression wound dressings."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -621,8 +621,8 @@
   parent: CMBaseHealingItem
   abstract: true
   id: CMUPlainGauze
-  name: 填塞纱布
-  description: 无菌填塞纱布，用于控制非动脉出血或现场混合。
+  name: "packed gauze"
+  description: "Sterile packed gauze used for non-arterial bleed control or field mixing."
   suffix: Fifty
   components:
   - type: Sprite
@@ -671,8 +671,8 @@
   parent: CMBaseHealingItem
   abstract: true
   id: CMUPlainTraumaDressing
-  name: 压缩创伤包
-  description: 用于止血、动脉出血控制或现场混合的压缩创伤包。
+  name: "packed trauma kit"
+  description: "A packed trauma kit used for bleed control, arterial bleed control, or field mixing."
   suffix: Fifty
   components:
   - type: Sprite
@@ -723,8 +723,8 @@
   parent: CMBaseHealingItem
   abstract: true
   id: CMUPreparedGauzeBase
-  name: 精制纱布
-  description: 一种现场混合纱布敷料。
+  name: "prepared gauze"
+  description: "A field-mixed gauze dressing."
   suffix: One
   components:
   - type: Sprite
@@ -765,8 +765,8 @@
 - type: entity
   parent: CMUPreparedGauzeBase
   id: CMUHemostaticGauze1
-  name: 止血纱布
-  description: 混有凝血粉的纱布，用于弹道伤和锐器伤。
+  name: "hemostatic gauze"
+  description: "Gauze mixed with coagulant powder for ballistic and sharp wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -795,8 +795,8 @@
 - type: entity
   parent: CMUPreparedGauzeBase
   id: CMUAntisepticGauze1
-  name: 消毒纱布
-  description: 混有抗菌剂、用于污染伤口的纱布。
+  name: "antiseptic gauze"
+  description: "Gauze mixed with antiseptic for contaminated wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -825,8 +825,8 @@
 - type: entity
   parent: CMUPreparedGauzeBase
   id: CMUBurnGelGauze1
-  name: 烧伤凝胶纱布
-  description: 用于热创伤的混合烧伤凝胶纱布。
+  name: "burn gel gauze"
+  description: "Gauze mixed with burn gel for thermal wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -857,8 +857,8 @@
 - type: entity
   parent: CMUPreparedGauzeBase
   id: CMUSealingGauze1
-  name: 封闭纱布
-  description: 用于切割伤和手术伤口的组织封闭剂混合纱布。
+  name: "sealing gauze"
+  description: "Gauze mixed with tissue sealant for cut and surgical wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -887,8 +887,8 @@
 - type: entity
   parent: CMUPreparedGauzeBase
   id: CMUCompressionGauze1
-  name: 加压纱布
-  description: 混合创伤泡沫的纱布，用于挤压伤和爆炸伤。
+  name: "compression gauze"
+  description: "Gauze mixed with trauma foam for crush and blast wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -918,8 +918,8 @@
   parent: CMUPreparedGauzeBase
   abstract: true
   id: CMUPreparedTraumaDressingBase
-  name: 预制创伤敷料
-  description: 一种现场混合的创伤敷料。
+  name: "prepared trauma dressing"
+  description: "A field-mixed trauma dressing."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -941,8 +941,8 @@
 - type: entity
   parent: CMUPreparedTraumaDressingBase
   id: CMUHemostaticTraumaDressing1
-  name: 止血创伤敷料
-  description: 一种用于弹道伤和锐器伤的强效凝血敷料。
+  name: "hemostatic trauma dressing"
+  description: "A heavy coagulant dressing for ballistic and sharp wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -971,8 +971,8 @@
 - type: entity
   parent: CMUPreparedTraumaDressingBase
   id: CMUAntisepticTraumaDressing1
-  name: 抗菌创伤敷料
-  description: 用于污染伤口的厚实抗菌敷料。
+  name: "antiseptic trauma dressing"
+  description: "A heavy antiseptic dressing for contaminated wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -1001,8 +1001,8 @@
 - type: entity
   parent: CMUPreparedTraumaDressingBase
   id: CMUBurnTraumaDressing1
-  name: 烧伤创伤敷料
-  description: 用于热力伤的重型烧伤凝胶敷料。
+  name: "burn trauma dressing"
+  description: "A heavy burn gel dressing for thermal wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -1033,8 +1033,8 @@
 - type: entity
   parent: CMUPreparedTraumaDressingBase
   id: CMUSealingTraumaDressing1
-  name: 创伤密封敷料
-  description: 一种用于切割伤和手术伤口的重型组织密封敷料。
+  name: "sealing trauma dressing"
+  description: "A heavy tissue-sealant dressing for cut and surgical wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -1063,8 +1063,8 @@
 - type: entity
   parent: CMUPreparedTraumaDressingBase
   id: CMUCompressionTraumaDressing1
-  name: 加压创伤敷料
-  description: 一种用于挤压伤和爆炸伤的重型创伤泡沫敷料。
+  name: "compression trauma dressing"
+  description: "A heavy trauma-foam dressing for crush and blast wounds."
   components:
   - type: Sprite
     sprite: CMU14/Objects/Medical/field_treatments.rsi
@@ -1094,8 +1094,8 @@
   parent: CMBurnKit
   abstract: true
   id: CMUpgradedBurnKit
-  name: 升级版烧伤治疗包
-  description: 升级版烧伤治疗包。效果是标准配发的三倍，且无法补充。请节约使用，仅用于最严重的烧伤。
+  name: "upgraded burn kit"
+  description: "An upgraded burn treatment kit. Three times as effective as standard-issue, and non-replenishable. Use sparingly on only the most critical burns."
   components:
   - type: Sprite
     state: burnkit_upgraded
@@ -1152,8 +1152,8 @@
 - type: entity
   parent: CMTraumaKit
   id: CMUpgradedTraumaKit
-  name: 升级版创伤急救包
-  description: 升级版创伤急救包。效果是标准配发的三倍，且无法补充。请节约使用，仅用于最危急的伤口。
+  name: "upgraded trauma kit"
+  description: "An upgraded trauma treatment kit. Three times as effective as standard-issue, and non-replenishable. Use sparingly on only the most critical wounds."
   components:
   - type: Sprite
     state: traumakit_upgraded

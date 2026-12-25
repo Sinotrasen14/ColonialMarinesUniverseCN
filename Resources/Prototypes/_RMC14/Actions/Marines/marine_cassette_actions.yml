@@ -9,8 +9,8 @@
 - type: entity
   parent: RMCActionCassetteBase
   id: RMCActionCassettePlayPause
-  name: 播放/暂停
-  description: 开始或停止播放音乐。
+  name: "Play/Pause"
+  description: "Starts or stops playing music."
   components:
   - type: Action
   - type: Sprite
@@ -24,8 +24,8 @@
 - type: entity
   parent: RMCActionCassetteBase
   id: RMCActionCassetteNext
-  name: 下一首歌曲
-  description: 移动到下一首歌曲。
+  name: "Next song"
+  description: "Moves to the next track."
   components:
   - type: Action
   - type: Sprite
@@ -39,8 +39,8 @@
 - type: entity
   parent: RMCActionCassetteBase
   id: RMCActionCassetteRestart
-  name: 重新播放歌曲
-  description: 重新开始播放当前曲目。
+  name: "Restart song"
+  description: "Restarts the current track."
   components:
   - type: Action
   - type: Sprite

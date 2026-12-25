@@ -1,7 +1,7 @@
 - type: entity
   id: RMCStatusDisplay
-  name: 状态显示
-  description: 显示飞船当前状态的监视器。它时不时会闪烁。
+  name: "status display"
+  description: "A monitor depicting the ship's current status. It flickers every so often."
   placement:
     mode: SnapgridCenter
   components:
@@ -66,8 +66,8 @@
 
 - type: entity
   id: RMCStatusDisplayProp
-  name: 状态显示器
-  description: 显示飞船当前状态的显示器。它时不时闪烁。
+  name: "status display"
+  description: "A monitor depicting the ship's current status. It flickers every so often."
   suffix: Prop
   placement:
     mode: SnapgridCenter
@@ -84,8 +84,8 @@
 
 - type: entity
   id: RMCStatusDisplayLarge
-  name: 大型状态显示屏
-  description: 一个大型壁挂式显示器。它似乎无法正常工作。
+  name: "large status display"
+  description: "A large wall mounted monitor. It doesnt seem to work properly."
   placement:
     mode: SnapgridCenter
   components:

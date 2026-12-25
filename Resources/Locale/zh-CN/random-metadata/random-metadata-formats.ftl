@@ -1,0 +1,13 @@
+name-format-revenant = {$part0}之{$part1}·{$part2}
+name-format-nukie-agent = 卫生员{$part0}
+name-format-nukie-commander = 指挥官{$part0}
+name-format-nukie-operator = 特工{$part0}
+name-format-ert-leader = 中士{$part0}
+name-format-ert-specialist = 专业兵{$part0}
+name-format-ert-pointman = 尖兵{$part0}
+name-format-ert-officer = 军官{$part0}
+name-format-ert-rifle = 步枪兵{$part0}
+name-format-ert-grenade = 掷弹兵{$part0}
+name-format-ert-vanguard = 先锋{$part0}
+name-format-ert-doctor = 医生{$part0}
+name-format-ert-corpsman = 卫生员{$part0}

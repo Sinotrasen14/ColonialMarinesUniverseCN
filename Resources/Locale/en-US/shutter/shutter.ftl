@@ -1,1 +1,1 @@
-shutter-rattle = *哗啦哗啦*
+shutter-rattle = *rattle rattle*

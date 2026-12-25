@@ -1,0 +1,3 @@
+teleportation-menu-default-window-title = 传送菜单
+teleportation-menu-destination-obstructed = 你感觉自己哪儿也没去……
+teleportation-scroll-window-title = 传送卷轴

@@ -1,8 +1,8 @@
 - type: entity
   parent: CMBackpack
   id: CMUProdigyBackpack
-  name: Prodigy combat backpack
-  description: Standard-issue combat backpack for Prodigy Security Forces personnel.
+  name: Prodigy 战斗背包
+  description: 配发给 Prodigy 安保部队人员的标准战斗背包。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/backpacks/backpack.rsi
@@ -16,8 +16,8 @@
 - type: entity
   parent: CMBackpackWelder
   id: CMUProdigyBackpackCT
-  name: Prodigy combat technician welderpack
-  description: A ruggedized Prodigy Corporation backpack with an integrated fuel tank for refilling welders in the field.
+  name: Prodigy 战斗技术员焊工背包
+  description: 一款坚固耐用的 Prodigy 公司背包，内置燃料罐，可在野外为焊机补充燃料。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/backpacks/CTbackpack.rsi
@@ -30,8 +30,8 @@
 - type: entity
   parent: CMSatchelMarine
   id: CMUProdigySatchelMedical
-  name: Prodigy medical satchel
-  description: A sterile medical satchel issued to Prodigy Corporation corpsmen and medics.
+  name: Prodigy 医疗挎包
+  description: 配发给 Prodigy 公司医护兵和医务人员的无菌医疗挎包。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/backpacks/medicalsatchel.rsi
@@ -41,8 +41,8 @@
 - type: entity
   parent: RMCSatchelDemoSpec
   id: CMUProdigyBackpackRocket
-  name: Prodigy rocket backpack
-  description: A specialized Prodigy Corporation backpack with reinforced tubes for carrying rockets and launcher munitions.
+  name: Prodigy 火箭背包
+  description: 一款专用的 Prodigy 公司背包，配有加固管，用于携带火箭弹和发射器弹药。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/backpacks/rocketbackpack.rsi
@@ -52,8 +52,8 @@
 - type: entity
   parent: CMSatchelMarine
   id: CMUProdigySatchel
-  name: Prodigy tactical satchel
-  description: A lightweight tactical satchel issued to Prodigy Security Forces personnel.
+  name: Prodigy 战术挎包
+  description: 配发给 Prodigy 安保部队人员的轻量战术挎包。
   components:
   - type: Sprite
     sprite: CMU14/Clothing/PRODIGY_REDUX/FORALL/backpacks/satchel.rsi

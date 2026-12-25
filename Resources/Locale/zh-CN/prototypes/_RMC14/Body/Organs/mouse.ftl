@@ -1,0 +1,1 @@
+ent-OrganMouseStomach = { "胃" }

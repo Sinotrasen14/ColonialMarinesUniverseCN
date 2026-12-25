@@ -159,8 +159,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineWiremill
-  name: wiremill
-  description: "Draws ingots into fine wire, twice as much as hands could."
+  name: 线材轧机
+  description: "将锭料拉制成细线材，产量是手工的两倍。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/wiremill.rsi
@@ -183,8 +183,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineBender
-  name: bending machine
-  description: "Presses ingots into sheets. On circuit 2 it presses steel into floor tiles."
+  name: 弯板机
+  description: "将锭料压制成板材。在电路 2 下可将钢压制成地砖。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/bender.rsi
@@ -207,8 +207,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineLathe
-  name: lathe
-  description: "Turns a sheet of steel into rods (circuit 1), straight into fasteners (circuit 2), into metal rods for building (circuit 3)."
+  name: 车床
+  description: "将钢板加工成棒材（电路 1）、直接加工成紧固件（电路 2）、加工成建筑用金属棒（电路 3）。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/lathe.rsi
@@ -231,8 +231,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineCutter
-  name: cutting machine
-  description: "Cuts rods into fasteners and silicon into wafers. Select the glass output with the circuit setting: 0 for small beakers, 1 for large beakers, or 2 for electronics kits."
+  name: 切割机
+  description: "将棒材切割成紧固件，将硅切割成晶圆。通过电路设置选择玻璃产出：0 为小烧杯，1 为大烧杯，2 为电子套件。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/cutter.rsi
@@ -256,8 +256,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachinePolarizer
-  name: polarizer
-  description: "Magnetizes steel rods."
+  name: 极化器
+  description: "使钢棒磁化。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/polarizer.rsi
@@ -280,8 +280,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineExtractor
-  name: extractor
-  description: "Presses resin out of wood and turns resin into raw rubber."
+  name: 提取器
+  description: "从木材中压出树脂，并将树脂转化为生橡胶。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/extractor.rsi
@@ -304,8 +304,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineMixer
-  name: mixer
-  description: "Mixes metals into alloys and solder, raw rubber with cinnabar into rubber sheets, and flares out of saltpeter, sulfur and paper."
+  name: 混合器
+  description: "将金属混合成合金和焊料，将生橡胶与朱砂混合成橡胶板，并用硝石、硫磺和纸制成照明弹。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/mixer.rsi
@@ -328,8 +328,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineChemicalReactor
-  name: chemical reactor
-  description: "Boils glue out of resin, vulcanizes rubber better than the mixer does, and cooks gunpowder."
+  name: 化学反应器
+  description: "从树脂中熬出胶水，硫化橡胶的效果比混合器更好，还能熬制火药。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/reactor.rsi
@@ -374,8 +374,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineElectricAssembler
-  name: assembler
-  description: "Assembles motors, boards, circuits and every other part of the electric age out of smaller ones, and radios, multitools, flashlights, defibrillators and reinforced glass for the colony."
+  name: 组装机
+  description: "用较小的零件组装电动机、电路板、电路以及电气时代的其他所有部件，并为殖民地组装收音机、多功能工具、手电筒、除颤器和强化玻璃。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/assembler.rsi
@@ -420,8 +420,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineElectricBlastFurnace
-  name: electric blast furnace
-  description: "A furnace of heating coils: it smelts silicon out of quartz or sand and coke."
+  name: 电高炉
+  description: "一座装有加热线圈的炉子：它从石英或沙子与焦炭中冶炼出硅。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/blastfurnace.rsi
@@ -444,8 +444,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineOreWasher
-  name: ore washer
-  description: "Washes ore in water: the stone is carried off and more of the ore comes out as powder than the grinder gets."
+  name: 洗矿机
+  description: "在水中洗矿石：石头被冲走，更多的矿石以粉末形式产出，比研磨机得到的更多。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/washer.rsi
@@ -468,8 +468,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineThermalCentrifuge
-  name: thermal centrifuge
-  description: "Spins hot metal powder apart and sorts out the other metal that was in the ore. It eats a lot of power."
+  name: 热力离心机
+  description: "将热金属粉末旋转分离，并分选出矿石中含有的其他金属。它消耗大量电力。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/thermalcentrifuge.rsi
@@ -492,8 +492,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineMagneticSeparator
-  name: electromagnetic separator
-  description: "Picks the metal that is left in the stone dust out of it."
+  name: 电磁分离器
+  description: "从石粉中挑出残留的金属。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/separator.rsi
@@ -516,8 +516,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineSifter
-  name: sifter
-  description: "Sorts a crystal into the gem in it without crushing it, and a little powder and stone dust come with it."
+  name: 筛分机
+  description: "将晶体分选出其中的宝石而不将其压碎，同时会带出少量粉末和石粉。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/sifter.rsi
@@ -540,8 +540,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineAutoclave
-  name: autoclave
-  description: "Grows a gem back out of its powder in water, slowly. It is what to do with the powder of a crystal that was crushed."
+  name: 高压釜
+  description: "在水中从其粉末中缓慢地重新培育出宝石。这就是处理被压碎的晶体粉末的方法。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/autoclave.rsi
@@ -564,8 +564,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachinePyrolysisOven
-  name: pyrolysis oven
-  description: "Cooks wood, branches and coal without air into coke, and the tar that comes off it is resin."
+  name: 热解炉
+  description: "在无空气条件下将木材、树枝和煤干馏成焦炭，产生的焦油即为树脂。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/pyrolysis.rsi
@@ -588,8 +588,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineGalvanicBath
-  name: galvanic bath
-  description: "Coats a steel sheet with zinc or chrome out of its powder in water, with current."
+  name: 电镀槽
+  description: "通电将水中的锌粉或铬粉镀到钢板上。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/galvanic.rsi
@@ -612,8 +612,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineRecycler
-  name: recycler
-  description: "Takes parts and finished things apart and gives back half of the material they were made of. It takes any item."
+  name: 回收机
+  description: "将零件和成品拆解，返还其制造材料的一半。可接受任何物品。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/recycler.rsi
@@ -646,8 +646,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineFertilizerMixer
-  name: fertilizer mixer
-  description: "Dissolves saltpeter and phosphorus in water into a fertilizer that plants take up. Pipe it to an automatic tray."
+  name: 肥料混合器
+  description: "将硝石和磷溶解于水中制成植物可吸收的肥料。用管道输送到自动托盘。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/fertilizer.rsi
@@ -670,8 +670,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineCannery
-  name: cannery
-  description: "Rolls cans out of galvanized steel and fills them with nutrient paste or protein, then seals them."
+  name: 罐头厂
+  description: "用镀锌钢卷制罐头，装入营养膏或蛋白质，然后密封。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/cannery.rsi
@@ -710,8 +710,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineJewelersBench
-  name: jeweler's machine
-  description: "Casts gold and silver into rings and sets gems in them."
+  name: 珠宝加工机
+  description: "将金和银铸成戒指，并在其中镶嵌宝石。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/jeweler.rsi
@@ -734,8 +734,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineLaserEngraver
-  name: laser engraver
-  description: "Burns the pattern of a chip into a silicon wafer. The lens in the slot decides which: ruby, alexandrite, emerald or diamond. The lens is not used up."
+  name: 激光雕刻机
+  description: "将芯片的图案烧蚀到硅晶圆上。槽中的透镜决定使用哪种：红宝石、变石、祖母绿或钻石。透镜不会消耗。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/engraver.rsi
@@ -758,8 +758,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineElectrolyzer
-  name: electrolyzer
-  description: "Splits water into hydrogen and oxygen with current, and cinnabar into sulfur and mercury."
+  name: 电解槽
+  description: "用电流将水分解为氢和氧，将朱砂分解为硫和汞。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/electrolyzer.rsi
@@ -812,8 +812,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineArcFurnace
-  name: arc furnace
-  description: "Smelts glass out of sand and quartz with an arc and a breath of oxygen, and alloys brass, steel of iron sheets and coke, plasteel of steel and coke, and the alloys of the steel family and the heat-resistant one."
+  name: 电弧炉
+  description: "用电弧和一股氧气将沙子和石英熔炼成玻璃，并将黄铜、由铁板和焦炭炼成的钢、由钢和焦炭炼成的塑钢，以及钢系合金和耐热合金进行合金化。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/arcfurnace.rsi
@@ -836,8 +836,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineChemicalBath
-  name: chemical bath
-  description: "Soaks wood into paper (or, on circuit 1, into cardboard), and etches circuit boards with acid."
+  name: 化学浴槽
+  description: "将木材浸泡成纸张（或在电路 1 上浸泡成纸板），并用酸蚀刻电路板。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/chembath.rsi
@@ -879,8 +879,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineCentrifuge
-  name: centrifuge
-  description: "Spins mixtures apart: slag into powder, resin into rubber and glue, cinnabar into sulfur."
+  name: 离心机
+  description: "将混合物旋转分离：矿渣变成粉末，树脂变成橡胶和胶水，朱砂变成硫磺。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/centrifuge.rsi
@@ -916,8 +916,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineCompressor
-  name: compressor
-  description: "Presses powder back into stone, and branches into planks."
+  name: 压缩机
+  description: "将粉末压回石头，并将树枝压成木板。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/compressor.rsi
@@ -940,8 +940,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineFluidSolidifier
-  name: fluid solidifier
-  description: "Lets a molten metal or glass set into ingots and sheets, without a mold."
+  name: 流体固化机
+  description: "让熔融金属或玻璃无需模具即可凝固成锭和板材。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/solidifier.rsi
@@ -980,8 +980,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineExtruder
-  name: extruder
-  description: "Presses a sheet of steel into rods (circuit 1) or into a box of fasteners (circuit 2)."
+  name: 挤出机
+  description: "将钢板压成棒材（电路 1）或压成一盒紧固件（电路 2）。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/extruder.rsi
@@ -1004,8 +1004,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachinePharma
-  name: pharmaceutical machine
-  description: "Makes the field-medicine ingredients out of the chemistry (antiseptic, coagulant, burn gel, tissue sealant, trauma foam), plain gauze and dressings out of cloth, and mixes them into the prepared ones."
+  name: 制药机
+  description: "用化学品（消毒剂、凝血剂、烧伤凝胶、组织密封剂、创伤泡沫）制成战地医疗原料，用布料制成普通纱布和敷料，并将它们混合成成品。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/pharma.rsi
@@ -1047,8 +1047,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineConcreteMixer
-  name: concrete mixer
-  description: "Mixes stone dust and sand with water into bags of concrete, and casts reinforced ones around metal rods. Build walls of the bags."
+  name: 混凝土搅拌机
+  description: "将石粉和沙子与水混合装入混凝土袋中，并在金属杆周围浇筑钢筋混凝土。用这些袋子建造墙壁。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/concrete.rsi
@@ -1071,8 +1071,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineSewing
-  name: sewing machine
-  description: "Makes cloth out of cotton, and sews bags, belts, pouches, clothes and sandbags out of cloth, for less cloth than the tailor's table takes."
+  name: 缝纫机
+  description: "用棉花制作布料，并用布料缝制袋子、腰带、小袋、衣服和沙袋，比裁缝台消耗的布料更少。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/sewing.rsi
@@ -1095,8 +1095,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineTannery
-  name: tannery
-  description: "Tans hides from butchered cows in water with chrome powder into leather, and cuts leather into boots and gloves."
+  name: 制革厂
+  description: "用铬粉在水中将屠宰牛获得的生皮鞣制成皮革，并将皮革裁切成靴子和手套。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/tannery.rsi
@@ -1129,8 +1129,8 @@
 - type: entity
   parent: [ RUMCFabricatorBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineFabricator
-  name: complex assembly bench
-  description: "A bench with eighteen slots for materials and one for the finished thing: it assembles the complex hand things out of many parts at once, the electric tools above all."
+  name: 复杂装配台
+  description: "一个拥有十八个材料槽位和一个成品槽位的台子：它能同时用许多零件组装复杂的手工制品，尤其是电动工具。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/fabricator.rsi
@@ -1155,8 +1155,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, BaseMachinePowered, BaseMachineDestructible ]
   id: RUMCMachineCircuitAssembler
-  name: circuit assembler
-  description: "The machine that makes circuits properly: cheaper sets of simple circuits and the good circuits."
+  name: 电路组装机
+  description: "能正确制造电路的机器：更便宜的简单电路套件和优质电路。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/circuitassembler.rsi
@@ -1179,8 +1179,8 @@
 - type: entity
   parent: [ RUMCRecipeMachineBase, RUMCFluidMachineBase, RUMCSteamMachineBase ]
   id: RUMCMachineSteamExtractor
-  name: steam extractor
-  description: "An extractor driven by steam. It presses resin out of wood and turns resin into raw rubber, which is how rubber is had before the grid. Join a gas pipe with steam to it."
+  name: 蒸汽提取机
+  description: "一种由蒸汽驱动的提取机。它将树脂从木材中压出，并将树脂转化为生橡胶，这就是在电网出现之前获取橡胶的方式。将一根通有蒸汽的燃气管道连接到它上面。"
   components:
   - type: Sprite
     sprite: CMU14/Production/Electric/steamextractor.rsi
@@ -1206,8 +1206,8 @@
 - type: entity
   parent: RMCCrateConstruction
   id: RUMCCrateConcreteMixer
-  name: concrete mixer crate
-  description: A concrete mixer for the builders of the colony. It wants power and a pipe with water.
+  name: 混凝土搅拌机箱
+  description: 为殖民地建设者准备的混凝土搅拌机。它需要电力和一根通水的管道。
   components:
   - type: GuideHelp
     guides:

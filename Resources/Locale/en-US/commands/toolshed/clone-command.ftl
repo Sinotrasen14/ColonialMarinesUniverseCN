@@ -1,10 +1,10 @@
 command-description-clone-humanoidappearance =
-    将提供实体的人形外观克隆到所有输入实体。
+    Clones the humanoid appearance of provided entity to all input entities.
 command-description-clone-comps =
-    将提供实体的所有组件克隆到所有输入实体。仅适用于受支持的组件。
+    Clones all components from the provided entity to all input entities. Only works for supported components.
 command-description-clone-equipment =
-    将提供实体的装备克隆到所有输入实体。使用基础原型，因此对装备的更改不会保留到克隆版本上。
+    Clones the equipment from the provided entity to all input entities. Uses base prototypes, meaning changes to equipment won't persist to the cloned versions.
 command-description-clone-implants =
-    将提供实体的植入物克隆到所有输入实体。使用基础原型，因此对植入物的更改不会保留到克隆版本上。
+    Clones the implants from the provided entity to all input entities. Uses base prototypes, meaning changes to implants won't persist to the cloned versions.
 command-description-clone-storage =
-    将提供实体的储物克隆到所有输入实体。使用基础原型，因此对内容物的更改不会保留到克隆版本上。
+    Clones the storage from the provided entity to all input entities. Uses base prototypes, meaning changes to contents won't persist to the cloned versions.

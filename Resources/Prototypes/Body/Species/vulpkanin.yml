@@ -247,11 +247,11 @@
     sprite: Mobs/Species/Vulpkanin/parts.rsi
 
 - type: entity
-  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorsoSexed, OrganBaseTorso, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninTorso
 
 - type: entity
-  parent: [ OrganBaseHead, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHead, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninHead
   components:
   - type: VisualOrganMarkings
@@ -272,35 +272,35 @@
             state: hair
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganVulpkaninExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganVulpkaninExternal ] # CMU14
   id: OrganVulpkaninFootRight
 
 - type: entity
@@ -308,7 +308,7 @@
   id: OrganVulpkaninBrain
 
 - type: entity
-  parent: [ OrganVulpkaninVisual, OrganBaseEyes, OrganVulpkaninInternal ]
+  parent: [ CMUOrganSpeciesEyes, OrganVulpkaninVisual, OrganBaseEyes, OrganVulpkaninInternal ] # CMU14
   id: OrganVulpkaninEyes
 
 - type: entity

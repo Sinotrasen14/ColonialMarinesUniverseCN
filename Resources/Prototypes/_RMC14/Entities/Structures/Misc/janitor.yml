@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructureDynamic, StructureWheeled]
   id: CMJanitorialCart
-  name: 保洁推车
-  description: 保洁推车的终极之选！可放置水、拖把、标志牌、垃圾袋等更多物品！
+  name: "janitorial cart"
+  description: "The ultimate in janitorial carts! Has space for water, mops, signs, trash bags, and more!"
   components:
   - type: Sprite
     noRot: true
@@ -165,8 +165,8 @@
 - type: entity
   parent: [BaseStructureDynamic, StructureWheeled]
   id: RMCJanitorialCartWreck
-  name: 旧清洁车
-  description: 看起来它再也做不了多少清洁工作了。
+  name: "old janicart"
+  description: "Doesn't look like it'll do much cleaning any more."
   components:
   - type: Sprite
     noRot: true

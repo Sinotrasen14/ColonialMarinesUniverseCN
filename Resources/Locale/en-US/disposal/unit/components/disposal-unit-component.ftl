@@ -2,27 +2,27 @@
 
 ui-disposal-unit-title = {CAPITALIZE($name)}
 
-ui-disposal-unit-label-state = 状态：
-ui-disposal-unit-label-pressure = 压力：
-ui-disposal-unit-label-status = 就绪
+ui-disposal-unit-label-state = State:
+ui-disposal-unit-label-pressure = Pressure:
+ui-disposal-unit-label-status = Ready
 
-ui-disposal-unit-button-flush = 冲水
-ui-disposal-unit-button-eject = 弹出内容物
-ui-disposal-unit-button-power = 电源
+ui-disposal-unit-button-flush = Flush
+ui-disposal-unit-button-eject = Eject Contents
+ui-disposal-unit-button-power = Power
 
 ## Verbs
-disposal-flush-verb-get-data-text = 冲水
-disposal-eject-verb-get-data-text = 弹出内容物
+disposal-flush-verb-get-data-text = Flush
+disposal-eject-verb-get-data-text = Eject contents
 
 ## Errors
-disposal-unit-no-hands = 你没有手！
-disposal-unit-is-full = 里面没有更多空间了。
+disposal-unit-no-hands = You don't have hands!
+disposal-unit-is-full = There's no more room inside.
 
 # state
-disposal-unit-state-Ready = 就绪
+disposal-unit-state-Ready = Ready
 # Yes I want it to always say Pressurizing
-disposal-unit-state-Flushed = 加压中
-disposal-unit-state-Pressurizing = 加压中
+disposal-unit-state-Flushed = Pressurizing
+disposal-unit-state-Pressurizing = Pressurizing
 
 # putting people in
-disposal-unit-being-inserted = {CAPITALIZE($user)}正试图把你塞进垃圾管道！
+disposal-unit-being-inserted = {CAPITALIZE($user)} is trying to force you into a disposal chute!

@@ -158,9 +158,9 @@
   - type: DnaSubstanceTrace
 
 - type: entity
-  name: 烧杯 | beaker
+  name: "beaker"
   parent: BaseBeaker
-  description: 用于盛放适量化学品和溶液。 | Used to contain a moderate amount of chemicals and solutions.
+  description: "Used to contain a moderate amount of chemicals and solutions."
   id: Beaker
   components:
   - type: Spillable
@@ -268,9 +268,9 @@
         Quantity: 60
 
 - type: entity
-  name: 大烧杯 | large beaker
+  name: "large beaker"
   parent: [SolutionNormal, BaseBeaker]
-  description: 用于盛放大量化学品或溶液。 | Used to contain a large amount of chemicals or solutions.
+  description: "Used to contain a large amount of chemicals or solutions."
   id: LargeBeaker
   components:
   - type: Spillable
@@ -298,9 +298,9 @@
     price: 20
 
 - type: entity
-  name: 冷冻保藏烧杯 | cryostasis beaker
+  name: "cryostasis beaker"
   parent: [SolutionCryo, BaseBeakerMetallic]
-  description: 用于盛装化学品或溶液，不会发生反应。 | Used to contain chemicals or solutions without reactions.
+  description: "Used to contain chemicals or solutions without reactions."
   id: CryostasisBeaker
   components:
   - type: Spillable
@@ -313,9 +313,9 @@
     maxFillLevels: 0
 
 - type: entity
-  name: 蓝空间烧杯 | bluespace beaker
+  name: "bluespace beaker"
   parent: [SolutionGinormous, BaseBeakerMetallic] # Bluespace items hold 8x the solution of regular items (240u a tile)
-  description: 由实验性蓝空间技术驱动。 | Powered by experimental bluespace technology.
+  description: "Powered by experimental bluespace technology."
   id: BluespaceBeaker
   components:
   - type: Spillable
@@ -330,9 +330,9 @@
     size: Normal
 
 - type: entity
-  name: 滴管 | dropper
+  name: "dropper"
   parent: [SolutionInjector, SolutionToolTiny, BaseItem]
-  description: 用于在容器之间转移少量化学溶液。 | Used to transfer small amounts of chemical solution between containers.
+  description: "Used to transfer small amounts of chemical solution between containers."
   id: Dropper
   components:
   - type: Sprite
@@ -378,8 +378,8 @@
 - type: entity
   parent: Dropper
   id: BorgDropper
-  name: 液压移液管 | hydraulic pipette
-  description: 为赛博格打造的最先进液压滴管。 | State-of-the-art hydraulic dropper built for cyborgs.
+  name: "hydraulic pipette"
+  description: "State-of-the-art hydraulic dropper built for cyborgs."
   components:
   - type: Sprite
     sprite: Objects/Specific/Chemistry/dropper.rsi
@@ -392,9 +392,9 @@
     sprite: Objects/Specific/Chemistry/dropper.rsi
 
 - type: entity
-  name: 注射器 | syringe
+  name: "syringe"
   parent: [SolutionInjector, SolutionToolTiny, BaseItem]
-  description: 用于从生物身上抽取血液样本，或向其注射试剂。 | Used to draw blood samples from mobs, or to inject them with reagents.
+  description: "Used to draw blood samples from mobs, or to inject them with reagents."
   id: BaseSyringe
   abstract: true
   components:
@@ -444,9 +444,9 @@
     - Trash
 
 - type: entity
-  name: 迷你注射器 | mini syringe
+  name: "mini syringe"
   parent: [SolutionToolVeryTiny, Syringe]
-  description: 一把普通注射器，经过改造以适配枪械内部。 | A regular syringe, reshaped to fit inside of a gun.
+  description: "A regular syringe, reshaped to fit inside of a gun."
   id: MiniSyringe
   components:
   - type: Sprite
@@ -513,8 +513,8 @@
 - type: entity
   id: SyringeBluespace
   parent: [SolutionToolLarge, BaseSyringe]
-  name: 蓝空间注射器 | bluespace syringe
-  description: 使用先进蓝空间技术进行注射。 | Injecting with advanced bluespace technology.
+  name: "bluespace syringe"
+  description: "Injecting with advanced bluespace technology."
   components:
   - type: Sprite
     layers:
@@ -542,8 +542,8 @@
 - type: entity
   id: SyringeCryostasis
   parent: [SolutionCryo, BaseSyringe]
-  name: 低温休眠注射器 | cryostasis syringe
-  description: 用于盛装化学物质或溶液而不发生反应的注射器。 | A syringe used to contain chemicals or solutions without reactions.
+  name: "cryostasis syringe"
+  description: "A syringe used to contain chemicals or solutions without reactions."
   components:
   - type: Sprite
     layers:
@@ -561,10 +561,10 @@
     - Trash
 
 - type: entity
-  name: 药丸 | pill
+  name: "pill"
   parent: [SolutionPill, BaseItem]
   id: Pill
-  description: 这不是栓剂。 | It's not a suppository.
+  description: "It's not a suppository."
   components:
   - type: Sprite
     sprite: Objects/Specific/Chemistry/pills.rsi
@@ -616,10 +616,10 @@
       maxVol: 20
 
 - type: entity
-  name: 药丸罐 | pill canister
+  name: "pill canister"
   id: PillCanister
   parent: BaseStorageItem
-  description: 最多可容纳10粒药丸。 | Holds up to 10 pills.
+  description: "Holds up to 10 pills."
   components:
   - type: Item
     size: Tiny

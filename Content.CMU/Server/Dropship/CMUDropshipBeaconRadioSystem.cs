@@ -117,7 +117,7 @@ public sealed partial class CMUDropshipBeaconRadioSystem : EntitySystem
     /// Sends an automated call that no tower, range, jamming or garbling can stop, in the primary language of the
     /// faction's platoon.
     /// </summary>
-    private void SendClear(EntityUid source, string message, ProtoId<RadioChannelPrototype> channel, string faction)
+    internal void SendClear(EntityUid source, string message, ProtoId<RadioChannelPrototype> channel, string faction)
     {
         var added = !HasComp<CMUClearRadioTransmissionComponent>(source);
         EnsureComp<CMUClearRadioTransmissionComponent>(source);

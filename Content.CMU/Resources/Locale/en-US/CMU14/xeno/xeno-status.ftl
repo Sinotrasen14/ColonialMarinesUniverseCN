@@ -1,4 +1,4 @@
-cmu-damageevasion-energy = 我们感到身体涌动着能量！
+cmu-damageevasion-energy = We feel our body surge with energy!
 
 cmu-neurotoxin-withstands = {$target} withstands the neurotoxin!
 cmu-neurotoxin-shrugs-off = {$target} shrugs off the neurotoxin!

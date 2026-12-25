@@ -1,0 +1,3 @@
+cmu-ui-options-jukebox-volume = 点唱机音量：
+cmu-jukebox-search = 搜索歌曲…
+cmu-jukebox-no-matches = 没有匹配的歌曲。

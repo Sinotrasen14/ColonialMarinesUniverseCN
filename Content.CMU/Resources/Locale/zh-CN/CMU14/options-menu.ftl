@@ -1,0 +1,4 @@
+ui-options-general-area-echo = 区域回声
+ui-options-area-echo-enabled = 对开阔空间中的音频应用回声
+ui-options-area-echo-highres = 若启用，使用改进但较慢的回声计算
+cmu-ui-options-ordnance-camera-zlevel-blur = CAS/迫击炮镜头 Z 层模糊：

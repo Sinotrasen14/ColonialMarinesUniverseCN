@@ -1,7 +1,7 @@
 - type: species
   id: Rodentia
   name: species-name-rodentia
-  roundStart: false
+  roundStart: true
   prototype: CMMobRodentia
   defaultSkinTone: "#747474"
   dollPrototype: AppearanceRodentia
@@ -96,16 +96,16 @@
       LegRight: OrganRodentiaLegRight
       FootLeft: OrganRodentiaFootLeft
       FootRight: OrganRodentiaFootRight
-      Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Brain: CMUOrganHumanBrain
+      Eyes: CMUOrganHumanEyes
       Tongue: OrganHumanTongue
       Appendix: OrganHumanAppendix
       Ears: OrganHumanEars
-      Lungs: OrganHumanLungs
-      Heart: OrganHumanHeart
-      Stomach: OrganHumanStomach
-      Liver: OrganHumanLiver
-      Kidneys: OrganHumanKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: HumanoidProfile
     species: Rodentia
     voice: RMCMaleRodentia
@@ -138,7 +138,7 @@
     sprite: _RMC14/Mobs/Rodentia/parts.rsi
 
 - type: entity
-  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorsoSexed, OrganBaseTorso, OrganRodentiaExternal ]
   id: OrganRodentiaTorso
   components:
   - type: VisualOrganMarkings
@@ -146,7 +146,7 @@
     - enum.HumanoidVisualLayers.UndergarmentTop
 
 - type: entity
-  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHeadSexed, OrganBaseHead, OrganRodentiaExternal ]
   id: OrganRodentiaHead
   components:
   - type: VisualOrganMarkings
@@ -157,33 +157,33 @@
     - enum.HumanoidVisualLayers.Hair
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganRodentiaExternal ]
   id: OrganRodentiaArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganRodentiaExternal ]
   id: OrganRodentiaArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganRodentiaExternal ]
   id: OrganRodentiaHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganRodentiaExternal ]
   id: OrganRodentiaHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganRodentiaExternal ]
   id: OrganRodentiaLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganRodentiaExternal ]
   id: OrganRodentiaLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganRodentiaExternal ]
   id: OrganRodentiaFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganRodentiaExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganRodentiaExternal ]
   id: OrganRodentiaFootRight

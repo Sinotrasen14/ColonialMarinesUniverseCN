@@ -1,1 +1,1 @@
-anchored-already-present = 这里已经有东西被固定了！
+anchored-already-present = There's already something anchored here!

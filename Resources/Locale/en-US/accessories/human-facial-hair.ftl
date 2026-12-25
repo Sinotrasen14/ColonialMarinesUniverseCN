@@ -1,106 +1,106 @@
-marking-FacialHairShaved = 已剃净
+marking-FacialHairShaved = Shaved
 
-marking-HumanFacialHairAbe = 胡须（亚伯拉罕·林肯）
-marking-HumanFacialHairAbe-abe = 胡须（亚伯拉罕·林肯）
+marking-HumanFacialHairAbe = Beard (Abraham Lincoln)
+marking-HumanFacialHairAbe-abe = Beard (Abraham Lincoln)
 
-marking-HumanFacialHairBrokenman = 胡须（破碎之人）
-marking-HumanFacialHairBrokenman-brokenman = 胡须（破碎之人）
+marking-HumanFacialHairBrokenman = Beard (Broken Man)
+marking-HumanFacialHairBrokenman-brokenman = Beard (Broken Man)
 
-marking-HumanFacialHairChin = 胡须（下巴带）
-marking-HumanFacialHairChin-chin = 胡须（下巴带）
+marking-HumanFacialHairChin = Beard (Chinstrap)
+marking-HumanFacialHairChin-chin = Beard (Chinstrap)
 
-marking-HumanFacialHairDwarf = 胡须（矮人）
-marking-HumanFacialHairDwarf-dwarf = 胡须（矮人）
+marking-HumanFacialHairDwarf = Beard (Dwarf)
+marking-HumanFacialHairDwarf-dwarf = Beard (Dwarf)
 
-marking-HumanFacialHairFullbeard = 胡须（浓密）
-marking-HumanFacialHairFullbeard-fullbeard = 胡须（浓密）
+marking-HumanFacialHairFullbeard = Beard (Full)
+marking-HumanFacialHairFullbeard-fullbeard = Beard (Full)
 
-marking-HumanFacialHairCroppedfullbeard = 胡须（修剪浓密）
-marking-HumanFacialHairCroppedfullbeard-croppedfullbeard = 胡须（修剪浓密）
+marking-HumanFacialHairCroppedfullbeard = Beard (Cropped Fullbeard)
+marking-HumanFacialHairCroppedfullbeard-croppedfullbeard = Beard (Cropped Fullbeard)
 
-marking-HumanFacialHairGt = 胡须（山羊胡）
-marking-HumanFacialHairGt-gt = 胡须（山羊胡）
+marking-HumanFacialHairGt = Beard (Goatee)
+marking-HumanFacialHairGt-gt = Beard (Goatee)
 
-marking-HumanFacialHairHip = 胡须（潮人）
-marking-HumanFacialHairHip-hip = 胡须（潮人）
+marking-HumanFacialHairHip = Beard (Hipster)
+marking-HumanFacialHairHip-hip = Beard (Hipster)
 
-marking-HumanFacialHairJensen = 胡须（詹森）
-marking-HumanFacialHairJensen-jensen = 胡须（詹森）
+marking-HumanFacialHairJensen = Beard (Jensen)
+marking-HumanFacialHairJensen-jensen = Beard (Jensen)
 
-marking-HumanFacialHairNeckbeard = 胡须（颈须）
-marking-HumanFacialHairNeckbeard-neckbeard = 胡须（颈须）
+marking-HumanFacialHairNeckbeard = Beard (Neckbeard)
+marking-HumanFacialHairNeckbeard-neckbeard = Beard (Neckbeard)
 
-marking-HumanFacialHairWise = 胡须（极长）
-marking-HumanFacialHairWise-wise = 胡须（极长）
+marking-HumanFacialHairWise = Beard (Very Long)
+marking-HumanFacialHairWise-wise = Beard (Very Long)
 
-marking-HumanFacialHairMuttonmus = 胡须（羊排胡）
-marking-HumanFacialHairMuttonmus-muttonmus = 胡须（羊排胡）
+marking-HumanFacialHairMuttonmus = Beard (Muttonmus)
+marking-HumanFacialHairMuttonmus-muttonmus = Beard (Muttonmus)
 
-marking-HumanFacialHairMartialartist = 胡须（武术家）
-marking-HumanFacialHairMartialartist-martialartist = 胡须（武术家）
+marking-HumanFacialHairMartialartist = Beard (Martial Artist)
+marking-HumanFacialHairMartialartist-martialartist = Beard (Martial Artist)
 
-marking-HumanFacialHairChinlessbeard = 胡须（无下巴须）
-marking-HumanFacialHairChinlessbeard-chinlessbeard = 胡须（无下巴须）
+marking-HumanFacialHairChinlessbeard = Beard (Chinless Beard)
+marking-HumanFacialHairChinlessbeard-chinlessbeard = Beard (Chinless Beard)
 
-marking-HumanFacialHairMoonshiner = 胡须（私酒贩）
-marking-HumanFacialHairMoonshiner-moonshiner = 胡须（私酒贩）
+marking-HumanFacialHairMoonshiner = Beard (Moonshiner)
+marking-HumanFacialHairMoonshiner-moonshiner = Beard (Moonshiner)
 
-marking-HumanFacialHairLongbeard = 胡须（长）
-marking-HumanFacialHairLongbeard-longbeard = 胡须（长）
+marking-HumanFacialHairLongbeard = Beard (Long)
+marking-HumanFacialHairLongbeard-longbeard = Beard (Long)
 
-marking-HumanFacialHairVolaju = 胡须（沃拉朱）
-marking-HumanFacialHairVolaju-volaju = 胡须（沃拉朱）
+marking-HumanFacialHairVolaju = Beard (Volaju)
+marking-HumanFacialHairVolaju-volaju = Beard (Volaju)
 
-marking-HumanFacialHair3oclock = 胡须（三点胡茬）
-marking-HumanFacialHair3oclock-3oclock = 胡须（三点胡茬）
+marking-HumanFacialHair3oclock = Beard (Three o Clock Shadow)
+marking-HumanFacialHair3oclock-3oclock = Beard (Three o Clock Shadow)
 
-marking-HumanFacialHairFiveoclock = 胡须（五点胡茬）
-marking-HumanFacialHairFiveoclock-fiveoclock = 胡须（五点胡茬）
+marking-HumanFacialHairFiveoclock = Beard (Five o Clock Shadow)
+marking-HumanFacialHairFiveoclock-fiveoclock = Beard (Five o Clock Shadow)
 
-marking-HumanFacialHair5oclockmoustache = 胡须（五点小胡子）
-marking-HumanFacialHair5oclockmoustache-5oclockmoustache = 胡须（五点小胡子）
+marking-HumanFacialHair5oclockmoustache = Beard (Five o Clock Moustache)
+marking-HumanFacialHair5oclockmoustache-5oclockmoustache = Beard (Five o Clock Moustache)
 
-marking-HumanFacialHair7oclock = 胡须（七点胡茬）
-marking-HumanFacialHair7oclock-7oclock = 胡须（七点胡茬）
+marking-HumanFacialHair7oclock = Beard (Seven o Clock Shadow)
+marking-HumanFacialHair7oclock-7oclock = Beard (Seven o Clock Shadow)
 
-marking-HumanFacialHair7oclockmoustache = 胡须（七点小胡子）
-marking-HumanFacialHair7oclockmoustache-7oclockmoustache = 胡须（七点小胡子）
+marking-HumanFacialHair7oclockmoustache = Beard (Seven o Clock Moustache)
+marking-HumanFacialHair7oclockmoustache-7oclockmoustache = Beard (Seven o Clock Moustache)
 
-marking-HumanFacialHairMoustache = 小胡子
-marking-HumanFacialHairMoustache-moustache = 小胡子
+marking-HumanFacialHairMoustache = Moustache
+marking-HumanFacialHairMoustache-moustache = Moustache
 
-marking-HumanFacialHairPencilstache = 小胡子（铅笔胡）
-marking-HumanFacialHairPencilstache-pencilstache = 小胡子（铅笔胡）
+marking-HumanFacialHairPencilstache = Moustache (Pencilstache)
+marking-HumanFacialHairPencilstache-pencilstache = Moustache (Pencilstache)
 
-marking-HumanFacialHairSmallstache = 小胡子（细胡）
-marking-HumanFacialHairSmallstache-smallstache = 小胡子（细胡）
+marking-HumanFacialHairSmallstache = Moustache (Smallstache)
+marking-HumanFacialHairSmallstache-smallstache = Moustache (Smallstache)
 
-marking-HumanFacialHairWalrus = 小胡子（海象胡）
-marking-HumanFacialHairWalrus-walrus = 小胡子（海象胡）
+marking-HumanFacialHairWalrus = Moustache (Walrus)
+marking-HumanFacialHairWalrus-walrus = Moustache (Walrus)
 
-marking-HumanFacialHairFumanchu = 小胡子（傅满洲）
-marking-HumanFacialHairFumanchu-fumanchu = 小胡子（傅满洲）
+marking-HumanFacialHairFumanchu = Moustache (Fu Manchu)
+marking-HumanFacialHairFumanchu-fumanchu = Moustache (Fu Manchu)
 
-marking-HumanFacialHairHogan = 小胡子（胡克·霍根）
-marking-HumanFacialHairHogan-hogan = 小胡子（胡克·霍根）
+marking-HumanFacialHairHogan = Moustache (Hulk Hogan)
+marking-HumanFacialHairHogan-hogan = Moustache (Hulk Hogan)
 
-marking-HumanFacialHairSelleck = 小胡子（塞莱克）
-marking-HumanFacialHairSelleck-selleck = 小胡子（塞莱克）
+marking-HumanFacialHairSelleck = Moustache (Selleck)
+marking-HumanFacialHairSelleck-selleck = Moustache (Selleck)
 
-marking-HumanFacialHairChaplin = 小胡子（方块胡）
-marking-HumanFacialHairChaplin-chaplin = 小胡子（方块胡）
+marking-HumanFacialHairChaplin = Moustache (Square)
+marking-HumanFacialHairChaplin-chaplin = Moustache (Square)
 
-marking-HumanFacialHairVandyke = 小胡子（凡戴克）
-marking-HumanFacialHairVandyke-vandyke = 小胡子（凡戴克）
+marking-HumanFacialHairVandyke = Moustache (Van Dyke)
+marking-HumanFacialHairVandyke-vandyke = Moustache (Van Dyke)
 
-marking-HumanFacialHairWatson = 小胡子（华生）
-marking-HumanFacialHairWatson-watson = 小胡子（华生）
+marking-HumanFacialHairWatson = Moustache (Watson)
+marking-HumanFacialHairWatson-watson = Moustache (Watson)
 
-marking-HumanFacialHairElvis = 鬓角胡（猫王）
-marking-HumanFacialHairElvis-elvis = 鬓角胡（猫王）
+marking-HumanFacialHairElvis = Sideburns (Elvis)
+marking-HumanFacialHairElvis-elvis = Sideburns (Elvis)
 
-marking-HumanFacialHairMutton = 鬓角胡（羊排胡）
-marking-HumanFacialHairMutton-mutton = 鬓角胡（羊排胡）
+marking-HumanFacialHairMutton = Sideburns (Mutton Chops)
+marking-HumanFacialHairMutton-mutton = Sideburns (Mutton Chops)
 
-marking-HumanFacialHairSideburn = 鬓角胡
-marking-HumanFacialHairSideburn-sideburn = 鬓角胡
+marking-HumanFacialHairSideburn = Sideburns
+marking-HumanFacialHairSideburn-sideburn = Sideburns

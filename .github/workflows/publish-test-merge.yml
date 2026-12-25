@@ -296,6 +296,7 @@ jobs:
         run: python3 Tools/publish_multi_request.py --upload-workers 1 # CMU14
         env:
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          ROBUST_CDN_URL: ${{ vars.ROBUST_CDN_URL }} # CMU14: a fork's own Robust.Cdn, when set
           PUBLISH_VERSION: ${{ needs.prepare.outputs.merge_sha }}
           GITHUB_REPOSITORY: ${{ github.repository }}
 

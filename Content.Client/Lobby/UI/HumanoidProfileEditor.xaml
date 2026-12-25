@@ -134,9 +134,7 @@
                                 </BoxContainer>
                                 <cc:HSeparator Color="#16823E" Margin="0 5" />
                                 <!-- Species -->
-                                <!-- cmu edit start -->
-                                <BoxContainer HorizontalExpand="True" Visible="False">
-                                <!-- cmu edit end -->
+                                <BoxContainer HorizontalExpand="True">
                                     <Label Text="{Loc 'humanoid-profile-editor-species-label'}" />
                                     <Control HorizontalExpand="True"/>
                                     <TextureButton Name="SpeciesInfoButton" Scale="0.3 0.3"

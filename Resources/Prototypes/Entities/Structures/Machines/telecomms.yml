@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible]
   id: TelecomServer
-  name: 电信服务器 | telecommunication server
-  description: 通电并填入加密密钥后，它可实现无线电耳机通信。 | When powered and filled with encryption keys it allows radio headset communication.
+  name: "telecommunication server"
+  description: "When powered and filled with encryption keys it allows radio headset communication."
   components:
   - type: Sprite
     sprite: Structures/Machines/telecomms.rsi
@@ -99,41 +99,41 @@
     visuals:
       enum.PowerDeviceVisuals.Powered:
         telecom-on:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         variant-common:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-cargo:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-engineering:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-medical:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-science:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-sec:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-service:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-command:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-default:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-multiple:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
         variant-nokey:
-          true: {shader: unshaded}
-          false: {shader: shaded}
+          True: {shader: unshaded}
+          False: {shader: shaded}
   - type: Appearance
   - type: AmbientOnPowered
   - type: AmbientSound

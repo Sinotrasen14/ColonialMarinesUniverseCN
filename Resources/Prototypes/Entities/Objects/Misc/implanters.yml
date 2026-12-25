@@ -1,7 +1,7 @@
 # Implanters
 
 - type: entity
-  name: 植入器 | implanter
+  name: "implanter"
   id: BaseImplanter
   parent: BaseItem
   abstract: true
@@ -71,12 +71,12 @@
     visuals:
       enum.ImplanterVisuals.Full:
         implantFull:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          true: {state: broken}
-          false: {state: implanter0}
+          True: {state: broken}
+          False: {state: implanter0}
   - type: UserInterface
     interfaces:
       enum.DeimplantUiKey.Key:
@@ -85,8 +85,8 @@
 - type: entity
   id: Implanter
   parent: BaseImplanter
-  name: 植入物提取器 | implant extractor
-  description: "一种双用途注射器，专为取出特定皮下植入物而设计。植入物一旦被取出，便会储存在其中并可重新注入。\n警告：操作失误，例如选择不存在的植入物类型，会对操作者造成严重的基因创伤。 | A dual-purpose syringe designed for the removal of specific subdermal implants. Once an implant is extracted, it is stored within and can be re-administered.\nWARNING: Operator error, such as selecting a non-present implant type, causes severe genetic trauma to the operator."
+  name: "implant extractor"
+  description: "A dual-purpose syringe designed for the removal of specific subdermal implants. Once an implant is extracted, it is stored within and can be re-administered.\nWARNING: Operator error, such as selecting a non-present implant type, causes severe genetic trauma to the operator."
   components:
   - type: Tag
     tags:
@@ -107,7 +107,7 @@
 - type: entity
   id: BaseImplantOnlyImplanter
   parent: Implanter
-  description: 一次性注射器，专为皮下植入物注射而设计。 | A disposable syringe exclusively designed for the injection of subdermal implants.
+  description: "A disposable syringe exclusively designed for the injection of subdermal implants."
   abstract: true
   components:
   - type: Sprite
@@ -126,8 +126,8 @@
 - type: entity
   id: BaseImplantOnlyImplanterSyndi
   parent: [BaseImplantOnlyImplanter, BaseSyndicateContraband]
-  name: 辛迪加植入器 | syndicate implanter
-  description: 一种专为皮下植入物注射而设计的紧凑型一次性注射器。使用后请务必用肥皂擦洗，以去除残留的DNA！ | A compact disposable syringe exclusively designed for the injection of subdermal implants. Make sure to scrub it with soap to remove residual DNA after use!
+  name: "syndicate implanter"
+  description: "A compact disposable syringe exclusively designed for the injection of subdermal implants. Make sure to scrub it with soap to remove residual DNA after use!"
   abstract: true
   components:
   - type: Item
@@ -146,12 +146,12 @@
     visuals:
       enum.ImplanterVisuals.Full:
         implantFull:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.ImplanterImplantOnlyVisuals.ImplantOnly:
         implantOnly:
-          true: {state: broken}
-          false: {state: implanter1}
+          True: {state: broken}
+          False: {state: implanter1}
   - type: Tag
     tags: []
 
@@ -159,7 +159,7 @@
 
 - type: entity
   id: SadTromboneImplanter
-  name: 悲伤长号植入器 | sad trombone implanter
+  name: "sad trombone implanter"
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter
@@ -167,7 +167,7 @@
 
 - type: entity
   id: LightImplanter
-  name: 光注入机 | light implanter
+  name: "light implanter"
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter
@@ -175,7 +175,7 @@
 
 - type: entity
   id: BikeHornImplanter
-  name: 自行车喇叭植入器 | bike horn implanter
+  name: "bike horn implanter"
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter
@@ -185,7 +185,7 @@
 
 - type: entity
   id: TrackingImplanter
-  name: 追踪植入器 | tracking implanter
+  name: "tracking implanter"
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter
@@ -195,7 +195,7 @@
 
 - type: entity
   id: StorageImplanter
-  name: 存储植入器 | storage implanter
+  name: "storage implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -203,7 +203,7 @@
 
 - type: entity
   id: FreedomImplanter
-  name: 自由植入器 | freedom implanter
+  name: "freedom implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -211,7 +211,7 @@
 
 - type: entity
   id: RadioImplanter
-  name: 辛迪加无线电植入器 | syndicate radio implanter
+  name: "syndicate radio implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -219,7 +219,7 @@
 
 - type: entity
   id: UplinkImplanter
-  name: 上行植入器 | uplink implanter
+  name: "uplink implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -227,7 +227,7 @@
 
 - type: entity
   id: EmpImplanter
-  name: EMP注入机 | EMP implanter
+  name: "EMP implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -235,7 +235,7 @@
 
 - type: entity
   id: ScramImplanter
-  name: 干扰植入器 | scram implanter
+  name: "scram implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -243,7 +243,7 @@
 
 - type: entity
   id: DnaScramblerImplanter
-  name: DNA干扰器植入器 | DNA scrambler implanter
+  name: "DNA scrambler implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -251,7 +251,7 @@
 
 - type: entity
   id: ChameleonControllerImplanter
-  name: 变色龙控制器植入器 | chameleon controller implanter
+  name: "chameleon controller implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -259,7 +259,7 @@
 
 - type: entity
   id: VoiceMaskImplanter
-  name: 身份面具植入器 | identity mask implanter
+  name: "identity mask implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -269,7 +269,7 @@
 
 - type: entity
   id: MicroBombImplanter
-  name: 微型炸弹植入器 | micro-bomb implanter
+  name: "micro-bomb implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -277,7 +277,7 @@
 
 - type: entity
   id: MacroBombImplanter
-  name: 宏炸弹植入器 | macro-bomb implanter
+  name: "macro-bomb implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -285,7 +285,7 @@
 
 - type: entity
   id: DeathRattleImplanter
-  name: 死亡低语植入器 | death rattle implanter
+  name: "death rattle implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -293,7 +293,7 @@
 
 - type: entity
   id: DeathAcidifierImplanter
-  name: 死亡酸化植入器 | death acidifier implanter
+  name: "death acidifier implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -301,7 +301,7 @@
 
 - type: entity
   id: FakeMindShieldImplanter
-  name: 假心灵护盾植入器 | fake mindshield implanter
+  name: "fake mindshield implanter"
   parent: BaseImplantOnlyImplanterSyndi
   components:
   - type: Implanter
@@ -311,7 +311,7 @@
 
 - type: entity
   id: MindShieldImplanter
-  name: 思维护盾植入器 | mindshield implanter
+  name: "mindshield implanter"
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter
@@ -321,7 +321,7 @@
 
 - type: entity
   id: RadioImplanterCentcomm
-  name: 中央通信无线电植入器 | centcomm radio implanter
+  name: "centcomm radio implanter"
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter
@@ -329,7 +329,7 @@
 
 - type: entity
   id: DeathRattleImplanterCentcomm
-  name: 中央指挥部死亡遗言植入器 | centcomm death rattle implanter
+  name: "centcomm death rattle implanter"
   parent: BaseImplantOnlyImplanter
   components:
   - type: Implanter

@@ -1,6 +1,6 @@
 # GENERAL
-rmc-food-sequence-content-mango = 芒果
+rmc-food-sequence-content-mango = mango
 
 # BURGERS
 
-rmc-food-sequence-burger-content-mango = 芒果
+rmc-food-sequence-burger-content-mango = mango

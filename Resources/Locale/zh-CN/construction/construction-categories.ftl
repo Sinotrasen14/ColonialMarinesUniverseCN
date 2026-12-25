@@ -1,0 +1,16 @@
+construction-category-all = 全部
+construction-category-atmospherics = 大气
+construction-category-furniture = 家具
+construction-category-storage = 储物
+construction-category-tools = 工具
+construction-category-materials = 材料
+construction-category-structures = 结构
+construction-category-machines = 机器
+construction-category-weapons = 武器
+construction-category-tiles = 地块
+construction-category-utilities = 设施
+construction-category-misc = 杂项
+construction-category-clothing = 服装
+construction-category-favorites = 收藏
+construction-add-favorite-button = 加入收藏
+construction-remove-from-favorite-button = 移出收藏

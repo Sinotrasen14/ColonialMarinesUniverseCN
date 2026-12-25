@@ -1,1 +1,1 @@
-cmu-role-timer-law-enforcement-leader-roles = любые роли руководителей правоохранительных органов
+cmu-role-timer-law-enforcement-leader-roles = 任何执法机构负责人角色

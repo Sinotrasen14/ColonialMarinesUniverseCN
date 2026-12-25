@@ -3,8 +3,8 @@
 - type: entity
   parent: CMGrenadeBase
   id: CMUGrenadeElectroshock
-  name: G2电击手雷
-  description: 这是一枚G2电击手雷。由Armat战场系统公司生产，有时也被称为声波电球破坏者，因为曾发生一连串事件，其强烈的1.2 gV声波载荷导致了……破裂。这种武器还有一种弹跳地雷模式，布设时会启动一个小钻头自行埋入地下。只需把它放在脚边，然后走开即可。
+  name: "G2 Electroshock grenade"
+  description: "This is a G2 Electroshock Grenade. Produced by Armat Battlefield Systems, it's sometimes referred to as the Sonic Electric Ball Breaker, after a rash of incidents where the intense 1.2 gV sonic payload caused... rupturing. A bounding landmine mode is available for this weapon which activates a small drill to self-bury itself when planted. Simply plant it at your feet and walk away."
   components:
   - type: CMUSmartGrenade
   - type: Sprite
@@ -56,8 +56,8 @@
 - type: entity
   parent: BaseItem
   id: CMUGrenadeElectroshockPlanted
-  name: G2电击手雷
-  description: 一枚被布设成地雷的G2电击手雷。
+  name: "G2 Electroshock grenade"
+  description: "A G2 electroshock grenade planted as a landmine."
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -133,8 +133,8 @@
 - type: entity
   parent: CMPacketBase
   id: CMUPacketGrenadeElectroshock
-  name: G2电击手雷包
-  description: 它包含三枚G2电击手雷。
+  name: "G2 electroshock grenade packet"
+  description: "It contains three G2 electroshock grenades."
   components:
   - type: Sprite
     layers:
@@ -156,7 +156,7 @@
 - type: entity
   parent: RMCCrateExplosives
   id: CMUCrateGrenadesElectroshock
-  name: G2电击手雷板条箱（x6）
+  name: "G2 electroshock grenades crate (x6)"
   components:
   - type: StorageFill
     contents:

@@ -1,8 +1,8 @@
 - type: entity
   parent: BaseStructureDynamic
   id: RMCCanisterBase
-  name: 气罐
-  description: 一个气罐。
+  name: "canister"
+  description: "A gas canister."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/atmos.rsi
@@ -43,8 +43,8 @@
 - type: entity
   parent: RMCCanisterBase
   id: RMCCanisterGrey
-  name: 气罐（空气）
-  description: 一个气罐。
+  name: "canister (Air)"
+  description: "A gas canister."
   components:
   - type: Sprite
     state: grey
@@ -52,8 +52,8 @@
 - type: entity
   parent: RMCCanisterBase
   id: RMCCanisterBlack
-  name: 二氧化碳罐
-  description: 一个气罐。
+  name: "canister (CO2)"
+  description: "A gas canister."
   components:
   - type: Sprite
     state: black
@@ -61,8 +61,8 @@
 - type: entity
   parent: RMCCanisterBase
   id: RMCCanisterBlue
-  name: 氧气罐（O2）
-  description: 一个气罐。
+  name: "canister (O2)"
+  description: "A gas canister."
   components:
   - type: Sprite
     state: blue
@@ -70,8 +70,8 @@
 - type: entity
   parent: RMCCanisterBase
   id: RMCCanisterRed
-  name: 氮气罐（N2）
-  description: 一个气罐。
+  name: "canister (N2)"
+  description: "A gas canister."
   components:
   - type: Sprite
     state: red
@@ -79,8 +79,8 @@
 - type: entity
   parent: RMCCanisterBase
   id: RMCCanisterOrange
-  name: 福隆气罐
-  description: 一个气罐。
+  name: "canister (Phoron)"
+  description: "A gas canister."
   components:
   - type: Sprite
     state: orange
@@ -88,8 +88,8 @@
 - type: entity
   parent: RMCCanisterBase
   id: RMCCanisterRedWhite
-  name: 气罐（N2O）
-  description: 一个气罐。
+  name: "canister (N2O)"
+  description: "A gas canister."
   components:
   - type: Sprite
     state: redws
@@ -98,8 +98,8 @@
 - type: entity
   parent: RMCCanisterBase
   id: RMCCanisterBrokenBase
-  name: 破损的气罐
-  description: 一个破损的气罐。完全没用。
+  name: "broken canister"
+  description: "A broken gas canister. Completely useless."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/atmos.rsi

@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseStructure, StructureHealthBarrierStrong]
   id: DeployableBarrier
-  name: 可部署屏障 | deployable barrier
-  description: 一个可部署屏障。刷身份证即可锁定或解锁。 | A deployable barrier. Swipe your ID card to lock/unlock it.
+  name: "deployable barrier"
+  description: "A deployable barrier. Swipe your ID card to lock/unlock it."
   components:
   - type: Transform
     anchored: false

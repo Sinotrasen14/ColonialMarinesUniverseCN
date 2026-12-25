@@ -1,0 +1,15 @@
+buzzochloricbees-effect-oh-god-bees = 你被许许多多蜜蜂包围了。
+buzzochloricbees-effect-its-the-bees = 是蜜蜂，天哪，是蜜蜂。
+buzzochloricbees-effect-why-am-i-covered-in-bees = 你身上爬满了愤怒的蜜蜂。
+buzzochloricbees-effect-one-with-the-bees = 你与蜜蜂融为一体。
+buzzochloricbees-effect-squeaky-clean = 蜜蜂们想赶走你，你感觉自己干净极了。
+buzzochloricbees-effect-histamine-bee-allergy = 显然，你对蜜蜂高度过敏。
+buzzochloricbees-effect-histamine-swells = 在蜜蜂面前你像气球一样肿了起来。
+buzzochloricbees-effect-histamine-numb-to-the-bees = 你对蜜蜂已经麻木了。
+buzzochloricbees-effect-histamine-cannot-be-one-with-the-bees = 你没有与蜜蜂融为一体。
+buzzochloricbees-effect-licoxide-electrifying = 蜜蜂们在放电。
+buzzochloricbees-effect-licoxide-shocked-by-bee-facts = 你被这五条蜜蜂冷知识震惊了。
+buzzochloricbees-effect-licoxide-buzzed = 你感到微醺。
+buzzochloricbees-effect-licoxide-buzzes = 你和蜜蜂一起嗡嗡作响。
+buzzochloricbees-effect-fiber-hairy = 你感觉毛茸茸的，像只蜜蜂。
+buzzochloricbees-effect-fiber-soft = 你摸到了一些异常柔软的蜜蜂。

@@ -1,9 +1,10 @@
 - type: entity
   id: VehicleTankBase # CMU14
   abstract: true
-  name: M34A2 朗斯特里特
-  description: "一种较老旧的轻型坦克，为美洲合众国的所有地面部队制造。尽管因美国陆军和CCAF认为其过时而正在逐步淘汰，朗斯特里特仍继续在殖民地星区的USCM和LACN分遣队中服役。"
+  name: "M34A2 Longstreet"
+  description: "An older light tank made for all ground forces of the United Americas, although being phased out due to being outdated by the American Army and the CCAF, the longstreet still remains in service with USCM and LACN detachments in colonial sectors."
   components:
+  - type: CMUVehicleHatches # CMU14
   - type: TankCookOff # CMU14
   - type: CMUVehicleBlastPenetration # CMU14: AP ordnance replicates inside the crew cabin; grenades and plain mortars can't breach tank armour.
     extraIntensities:
@@ -336,8 +337,8 @@
 - type: entity
   parent: VehicleTankBase
   id: VehicleTankPMC
-  name: M34A2 朗斯特里特 ‘汤谷’
-  description: 一种由汤谷公司用于安保和军事行动的轻型坦克，常出现在汤谷公司有势力存在的殖民地星区。
+  name: "M34A2 Longstreet 'Yutani'"
+  description: "A light tank used by the Yutani Corporation for security and military operations, often seen in colonial sectors where Yutani has a presence."
   components:
   - type: CMUTankBlastProfile # CMU14: FLOW-09 per-explosion tank blast damage.
   - type: TankCookOff # CMU14
@@ -436,8 +437,8 @@
 - type: entity
   parent: VehicleTankBase
   id: VehicleAev # CMU14
-  name: M34E1 装甲工程车
-  description: 一种基于朗斯特里特坦克底盘制造的无武装工程车，配备加固犁铲，用于运送人员/货物以及清除敌方防御设施，且不会中断战斗进程。
+  name: "M34E1 Armored Engineering Vehicle"
+  description: "An unarmed engineering vehicle built on the chassis of a Longstreet Tank, fitted with a reinforced plow, built for hauling personnel/cargo and clearing enemy defenses without interrupting the flow of combat."
   components:
   - type: TankCookOff # CMU14
     enabled: false
@@ -566,8 +567,8 @@
 - type: entity
   parent: VehicleTankBase
   id: VehicleSPPTank
-  name: 猎豹 2A 轻型坦克
-  description: 一种为UPP所有地面部队制造的轻型坦克。
+  name: "Cheetah 2A Light Tank"
+  description: "A light-weight tank made for all ground forces of the UPP."
   components:
   - type: CMUTankBlastProfile # CMU14: FLOW-09 per-explosion tank blast damage.
   - type: TankCookOff # CMU14
@@ -709,8 +710,8 @@
 - type: entity
   parent: VehicleSPPTank
   id: VehicleSPPTankCommand
-  name: 猎豹2A轻型指挥坦克
-  description: 为UPP所有地面部队制造的轻型指挥坦克。
+  name: "Cheetah 2A Light Command Tank"
+  description: "A light-weight command tank made for all ground forces of the UPP."
   components:
   - type: HardpointState
   - type: ContainerContainer
@@ -766,8 +767,8 @@
 - type: entity
   parent: VehicleTankBase
   id: VehicleTankTWE
-  name: FV150“霍贝拉”轻型骑兵坦克
-  description: FV150“霍贝拉”轻型骑兵坦克是RMC的支援车辆，长6米、宽6米、高8米。它最初作为空降坦克为特种空勤团的行动采购，由于标志和技术设计的改变，该型号已成为皇家海军陆战队的支援车辆。后部入口。
+  name: "FV150 Hobelar LCT"
+  description: "The FV150 ‘Hobelar’ Light Cavalry Tank is a 6m long, 6m wide, 8m tall support vehicle for the RMC. Originally procured for the Special Air Service operations as an Airborne tank, this model has been made into a support vehicle for the Royal Marines thanks to a change of symbol and technological design. Entrance at the back."
   components:
   - type: CMUTankBlastProfile # CMU14: FLOW-09 per-explosion tank blast damage.
   - type: TankCookOff # CMU14

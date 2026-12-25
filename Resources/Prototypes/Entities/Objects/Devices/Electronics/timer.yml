@@ -1,8 +1,8 @@
 - type: entity
   id: SignalTimerElectronics
   parent: BaseElectronics
-  name: 信号定时器电子设备 | signal timer electronics
-  description: 一种用于定时器电路的电子板。看起来你可以用螺丝刀来更换板子类型。 | An electronics board used in timer circuitry. Looks like you could use a screwdriver to change the board type.
+  name: "signal timer electronics"
+  description: "An electronics board used in timer circuitry. Looks like you could use a screwdriver to change the board type."
   components:
   - type: Sprite
     sprite: Objects/Misc/module.rsi
@@ -20,7 +20,7 @@
 - type: entity
   id: ScreenTimerElectronics
   parent: SignalTimerElectronics
-  name: 屏幕计时器电子产品 | screen timer electronics
+  name: "screen timer electronics"
   components:
   - type: Construction
     deconstructionTarget:
@@ -33,7 +33,7 @@
 - type: entity
   id: BrigTimerElectronics
   parent: SignalTimerElectronics
-  name: 布里格计时器电子公司 | brig timer electronics
+  name: "brig timer electronics"
   components:
   - type: Construction
     deconstructionTarget:

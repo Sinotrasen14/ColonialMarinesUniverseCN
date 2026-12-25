@@ -1,12 +1,12 @@
 command-description-tag-list =
-    列出指定实体上的标签。
+    Lists tags on the given entities.
 command-description-tag-with =
-    从管道实体列表中仅返回带有指定标签的实体。
+    Returns only the entities with the given tag from the piped list of entities.
 command-description-tag-add =
-    为指定实体添加标签。
+    Adds a tag to the given entities.
 command-description-tag-rm =
-    从指定实体移除标签。
+    Removes a tag from the given entities.
 command-description-tag-addmany =
-    为指定实体添加一组标签。
+    Adds a list of tags to the given entities.
 command-description-tag-rmmany =
-    从指定实体移除一组标签。
+    Removes a list of tags from the given entities.

@@ -1,12 +1,12 @@
 command-description-jobs-jobs =
-    返回空间站上的所有职位。
+    Returns all jobs on a station.
 command-description-jobs-job =
-    返回空间站上指定的职位。
+    Returns a given job on a station.
 command-description-jobs-isinfinite =
-    如果输入的职位是无限的则返回true，否则返回false。
+    Returns true if the input job is infinite, otherwise false.
 command-description-jobs-adjust =
-    调整指定职位的名额数量。
+    Adjusts the number of slots for the given job.
 command-description-jobs-set =
-    设置指定职位的名额数量。
+    Sets the number of slots for the given job.
 command-description-jobs-amount =
-    返回指定职位的名额数量。
+    Returns the number of slots for the given job.

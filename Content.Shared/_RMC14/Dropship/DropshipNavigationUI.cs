@@ -1,5 +1,6 @@
 ﻿using Content.Shared.Doors.Components;
 using Content.Shared.Shuttles.Systems;
+using Content.Shared.CMU14.Dropship;
 using Content.Shared.Timing;
 using Robust.Shared.Serialization;
 
@@ -25,12 +26,14 @@ public sealed class DropshipNavigationDestinationsBuiState(NetEntity? flyBy, Lis
     // CMU14: trade the parked dynamic gunship for the platoon's standard Mohawk
     public readonly bool CanExchangeMohawk = canExchangeMohawk;
     public readonly bool ExchangeMohawkPending = exchangeMohawkPending;
+    public OmahaAutoShuttleUiState? OmahaAutoShuttle;
 }
 
 [Serializable, NetSerializable]
 public sealed class DropshipNavigationTravellingBuiState(FTLState state, StartEndTime time, string destination, string departureLocation, Dictionary<DoorLocation, bool> doorLockStatus, bool remoteControlStatus, bool launchAlarmStatus, bool hasMasterAlarm = false, bool masterAlarmSilenced = false) : BoundUserInterfaceState // CMU14: master alarm params
 {
     public bool CanCancelFlyby; // CMU14: the server resolves pad identity and the opening hold.
+    public OmahaAutoShuttleUiState? OmahaAutoShuttle;
     public readonly FTLState State = state;
     public readonly StartEndTime Time = time;
     public readonly string Destination = destination;

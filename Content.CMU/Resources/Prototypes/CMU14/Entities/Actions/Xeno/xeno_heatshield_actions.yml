@@ -1,8 +1,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionXenoAbsorb
-  name: Absorb Heat
-  description: Lower your crest to absorb heat from nearby fires and burning hivemates, then use it to fuel your abilities.
+  name: 吸收热量
+  description: 低下你的冠以吸收附近火焰和燃烧中的巢友的热量，然后用它来为你的能力提供能量。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -19,8 +19,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionXenoFuelJump
-  name: Fuel Jump (300 Heat)
-  description: Charge briefly, then dash forward, leaving a short-lived trail of fire. Costs 300 heat.
+  name: 燃料跳跃（300 热量）
+  description: 短暂蓄力，然后向前冲刺，留下一道短暂的火焰轨迹。消耗 300 热量。
   components:
   - type: Action
     itemIconStyle: NoItem
@@ -40,8 +40,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionXenoFireSweep
-  name: Fire Sweep (150 Heat)
-  description: Spend all of your heat to ignite a C-shaped area in front of you. Requires at least 150 heat.
+  name: 火焰横扫（150 热量）
+  description: 消耗你所有的热量，点燃你前方的一片 C 形区域。至少需要 150 热量。
   components:
   - type: Action
     itemIconStyle: NoItem

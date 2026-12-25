@@ -1,6 +1,6 @@
-# Refill Messages
-comp-entity-provider-cannot-receive = {CAPITALIZE(THE($refillTarget))}无法被补充！
-comp-entity-provider-cannot-transfer = {CAPITALIZE(THE($provider))}无法用于补充！
+﻿# Refill Messages
+comp-entity-provider-cannot-receive = {CAPITALIZE(THE($refillTarget))} cannot be refilled!
+comp-entity-provider-cannot-transfer = {CAPITALIZE(THE($provider))} cannot be used to refill!
 
 # Ejection Messages
-comp-entity-provider-no-ejected = 没有可弹出的东西！
+comp-entity-provider-no-ejected = There's nothing to eject!

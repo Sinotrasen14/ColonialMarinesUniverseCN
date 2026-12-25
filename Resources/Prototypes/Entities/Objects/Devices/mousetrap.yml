@@ -1,8 +1,8 @@
 - type: entity
-  name: 捕鼠夹 | mousetrap
+  name: "mousetrap"
   parent: BaseItem
   id: Mousetrap
-  description: 用来捕捉溜进厨房的啮齿动物。 | Useful for catching rodents sneaking into your kitchen.
+  description: "Useful for catching rodents sneaking into your kitchen."
   components:
   - type: Sprite
     sprite: Objects/Devices/mousetrap.rsi
@@ -41,8 +41,8 @@
     visuals:
       enum.ToggleableVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          true: {state: mousetraparmed}
-          false: {state: mousetrap}
+          True: {state: mousetraparmed}
+          False: {state: mousetrap}
   - type: Physics
     bodyType: Dynamic
   - type: CollisionWake
@@ -63,11 +63,11 @@
         - ItemMask
 
 - type: entity
-  name: 捕鼠夹 | mousetrap
+  name: "mousetrap"
   suffix: Armed
   parent: Mousetrap
   id: MousetrapArmed
-  description: 用来捕捉潜入厨房的啮齿动物。 | Useful for catching rodents sneaking into your kitchen.
+  description: "Useful for catching rodents sneaking into your kitchen."
   components:
   - type: Sprite
     layers:

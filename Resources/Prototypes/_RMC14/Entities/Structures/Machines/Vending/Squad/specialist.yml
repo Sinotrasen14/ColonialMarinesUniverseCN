@@ -157,8 +157,8 @@
 - type: entity
   parent: [ColMarTechBase, RMCVendorWeaponsSpecialistGearBase]
   id: ColMarTechSWSGear
-  name: ColMarTech 班组武器专家装备架
-  description: 班组武器专家的自动化装备架。
+  name: "ColMarTech squad weapons specialist gear rack"
+  description: "An automated gear rack for Squad Weapons Specialists."
   components:
   - type: RMCVendorSpecialist
   - type: AccessReader
@@ -170,8 +170,8 @@
 - type: entity
   parent: [BaseItem, RMCVendorWeaponsSpecialistGearBase]
   id: RMCKitWeaponsSpecialist
-  name: 专家套装
-  description: 一个纸盒。打开它即可获得专家套装。
+  name: "specialist kit"
+  description: "A paper box. Open it and get a specialist kit."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/loadout_kits.rsi
@@ -195,8 +195,8 @@
 - type: entity
   parent: ColMarTechBase
   id: ColMarTechSWSEquipment
-  name: ColMarTech 小队武器专家装备架
-  description: 一个自动化装备架，连接着一个巨大的存储库，里面存放着小队武器专家的标准配发装备。
+  name: "ColMarTech squad weapons specialist equipment rack"
+  description: "An automated rack hooked up to a colossal storage of Squad Weapons Specialist standard-issue equipment."
   components:
   - type: AccessReader
     access:

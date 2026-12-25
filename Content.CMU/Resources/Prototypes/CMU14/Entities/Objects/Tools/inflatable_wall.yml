@@ -3,8 +3,8 @@
 - type: entity
   parent: BaseItem
   id: CMUInflatableWallFolded
-  name: 充气墙
-  description: 一种折叠膜，激活后会迅速膨胀成大型立方体形状。
+  name: "inflatable wall"
+  description: "A folded membrane which rapidly expands into a large cubical shape on activation."
   suffix: Full
   components:
   - type: Stack
@@ -45,8 +45,8 @@
 - type: entity
   parent: BaseItem
   id: CMUInflatableDoorFolded
-  name: 充气门
-  description: 一个折叠的膜，激活后迅速膨胀成一扇简单的门。
+  name: "inflatable door"
+  description: "A folded membrane which rapidly expands into a simple door on activation."
   suffix: Full
   components:
   - type: Stack

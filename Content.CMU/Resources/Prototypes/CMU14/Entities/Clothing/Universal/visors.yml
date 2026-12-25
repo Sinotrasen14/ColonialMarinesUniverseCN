@@ -2,8 +2,8 @@
 - type: entity
   parent: RMCVisorMedicalAdvanced
   id: CMUVisorMedicalSquad
-  name: medical squad optic
-  description: An insertable visor HUD for a standard helmet, issued to corpsmen. It combines the advanced medical optic's health readouts with the squad optic's squad display, trackers, grenade warnings and squad motion tracker link.
+  name: 医疗小队光学仪
+  description: 一种可插入标准头盔的面罩式HUD，配发给医护兵。它结合了高级医疗光学仪的生命体征读数与小队光学仪的小队显示、追踪器、手雷警告以及小队运动追踪器链接。
   components:
   - type: ToggleVisor
     ignoreRedundancy: true

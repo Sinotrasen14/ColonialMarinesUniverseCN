@@ -1,2 +1,2 @@
 # ToggleFlashlightVerb
-toggle-flashlight-verb-get-data-text = 切换手电筒
+toggle-flashlight-verb-get-data-text = Toggle flashlight

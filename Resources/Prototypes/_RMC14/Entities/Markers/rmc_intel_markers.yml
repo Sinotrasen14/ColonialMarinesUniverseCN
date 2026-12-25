@@ -2,7 +2,7 @@
   abstract: true
   parent: MarkerBase
   id: RMCSpawnerIntelBase
-  name: 情报生成器 | intel spawner
+  name: "intel spawner"
   components:
   - type: Sprite
     sprite: _RMC14/Markers/landmarks.rsi
@@ -10,7 +10,7 @@
 - type: entity
   parent: RMCSpawnerIntelBase
   id: RMCSpawnerIntelClose
-  name: 目标地标关闭 | objective landmark close
+  name: "objective landmark close"
   components:
   - type: Sprite
     state: intel_close
@@ -20,7 +20,7 @@
 - type: entity
   parent: RMCSpawnerIntelBase
   id: RMCSpawnerIntelMedium
-  name: 目标地标媒介 | objective landmark medium
+  name: "objective landmark medium"
   components:
   - type: Sprite
     state: intel_medium
@@ -30,7 +30,7 @@
 - type: entity
   parent: RMCSpawnerIntelBase
   id: RMCSpawnerIntelFar
-  name: 远距离目标地标 | objective landmark far
+  name: "objective landmark far"
   components:
   - type: Sprite
     state: intel_far
@@ -40,7 +40,7 @@
 - type: entity
   parent: RMCSpawnerIntelBase
   id: RMCSpawnerIntelScience
-  name: 客观标志性科学 | objective landmark science
+  name: "objective landmark science"
   components:
   - type: Sprite
     state: intel_sci

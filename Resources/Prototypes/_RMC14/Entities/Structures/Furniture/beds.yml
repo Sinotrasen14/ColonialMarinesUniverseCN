@@ -1,9 +1,9 @@
 - type: entity
   parent: Bed
   id: CMBed
-  name: 床
+  name: "bed"
   suffix: RMC
-  description: 一个放置在矩形金属框架上的床垫。它用于以舒适的方式支撑躺卧的人，尤其是用于日常睡眠。古老的技术，但依然实用。
+  description: "A mattress seated on a rectangular metallic frame. This is used to support a lying person in a comfortable manner, notably for regular sleep. Ancient technology, but still useful."
   components:
   - type: CMUReconFurniture
     material: Bed
@@ -89,7 +89,7 @@
 - type: entity
   parent: CMBed
   id: RMCBedAlien
-  name: 外星人床
+  name: "alien bed"
   suffix: RMC|Alien
   components:
   - type: Sprite
@@ -100,7 +100,7 @@
 - type: entity
   parent: CMBed
   id: RMCBedBunk
-  name: 黑色双层床
+  name: "black bunk-bed"
   components:
   - type: CMUReconFurniture
     material: BunkBed
@@ -112,7 +112,7 @@
 - type: entity
   parent: CMBed
   id: RMCBedBunkBlue
-  name: 蓝色双层床
+  name: "blue bunk-bed"
   components:
   - type: CMUReconFurniture
     material: BunkBed
@@ -124,7 +124,7 @@
 - type: entity
   parent: CMBed
   id: RMCBedBunkGreen
-  name: 绿色双层床
+  name: "green bunk-bed"
   components:
   - type: CMUReconFurniture
     material: BunkBed
@@ -146,7 +146,7 @@
 - type: entity
   parent: CMBed
   id: RMCBedBunkRed
-  name: 红色双层床
+  name: "red bunk-bed"
   components:
   - type: CMUReconFurniture
     material: BunkBed
@@ -160,9 +160,9 @@
 - type: entity
   parent: [BaseItem, BaseFoldable]
   id: Bedroll
-  name: 睡袋
+  name: "bedroll"
   suffix: RMC
-  description: 一个可折叠的睡袋，差不多是野外唯一能带来舒适的东西。通常你应该在睡觉前把它展开，但谁需要规则呢？
+  description: "A foldable bedroll, just about the only thing of comfort in the field. You're generally supposed to unroll it before sleeping, but who needs rules?"
   components:
   - type: Transform
     noRot: true
@@ -214,15 +214,15 @@
     visuals:
       enum.StrapVisuals.State:
         buckledLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.FoldedVisuals.State: # Copypasta from BaseFoldable b/c collections don't merge when overriding component prototypes.
         foldedLayer:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
         unfoldedLayer:
-          true: {visible: false}
-          false: {visible: true}
+          True: {visible: false}
+          False: {visible: true}
 
 - type: entity
   parent: Bedroll

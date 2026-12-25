@@ -1,8 +1,8 @@
 - type: entity
   parent: RMCDropshipAttachmentWeapon
   id: CMUDropshipAttachmentBOFORS
-  name: L/60 40mm BOFORS Autocannon
-  description: A 40mm BOFORS autocannon capable of sustained fire on a position. It is fed from 20-round trays loaded by hand. Fits on both the external weapon and crew compartment attach points of dropships.
+  name: L/60 40mm BOFORS 自动炮
+  description: 一门40mm BOFORS自动炮，能够对阵地进行持续射击。由手动装填的20发弹盘供弹。可安装在运输船的外部武器和乘员舱挂载点上。
   components:
   - type: Sprite
     layers:
@@ -41,8 +41,8 @@
 - type: entity
   parent: RMCDropshipAttachmentWeapon
   id: CMUDropshipAttachmentHowitzer
-  name: M137 105mm Howitzer
-  description: A 105mm Howitzer, capable of wiping out reinforced positions. Holds one round and can be reloaded by hand while landed. Fits on external weapon, dedicated interior weapon, and crew compartment attach points of dropships.
+  name: M137 105mm 榴弹炮
+  description: 一门105mm榴弹炮，能够摧毁加固阵地。容纳一发炮弹，着陆时可手动重新装填。可安装在运输船的外部武器、专用内部武器和乘员舱挂载点上。
   components:
   - type: Sprite
     layers:

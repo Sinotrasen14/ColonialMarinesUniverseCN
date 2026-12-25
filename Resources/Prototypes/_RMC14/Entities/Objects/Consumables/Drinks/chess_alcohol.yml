@@ -1,13 +1,13 @@
 - type: entity
   parent: RMCDrinkAlcoholVodka
   id: RMCDrinkAlcoholVodkaChess
-  name: 红星伏特加
-  description: 一款以国际象棋为主题的促销版红星伏特加酒瓶。
+  name: "red star vodka"
+  description: "A promotional chess themed bottle of Red Star Vodka."
 
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessBlackBishop
-  name: 黑主教瓶
+  name: "black bishop bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/black_bishop_vodka.rsi
@@ -15,7 +15,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessBlackKing
-  name: 黑王瓶
+  name: "black king bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/black_king_vodka.rsi
@@ -23,7 +23,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessBlackKnight
-  name: 黑骑士瓶
+  name: "black knight bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/black_knight_vodka.rsi
@@ -31,7 +31,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessBlackPawn
-  name: 黑色兵瓶
+  name: "black pawn bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/black_pawn_vodka.rsi
@@ -39,7 +39,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessBlackQueen
-  name: 黑皇后瓶
+  name: "black queen bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/black_queen_vodka.rsi
@@ -47,7 +47,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessBlackRook
-  name: 黑鸦瓶
+  name: "black rook bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/black_rook_vodka.rsi
@@ -55,7 +55,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessWhiteKing
-  name: 白王瓶
+  name: "white king bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/white_king_vodka.rsi
@@ -63,7 +63,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessWhiteKnight
-  name: 白骑士瓶
+  name: "white knight bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/white_knight_vodka.rsi
@@ -71,7 +71,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessWhitePawn
-  name: 白兵瓶
+  name: "white pawn bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/white_pawn_vodka.rsi
@@ -79,7 +79,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessWhiteBishop
-  name: 白色主教瓶
+  name: "white bishop bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/white_bishop_vodka.rsi
@@ -87,7 +87,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessWhiteQueen
-  name: 白皇后瓶
+  name: "white queen bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/white_queen_vodka.rsi
@@ -95,7 +95,7 @@
 - type: entity
   parent: RMCDrinkAlcoholVodkaChess
   id: RMCDrinkAlcoholVodkaChessWhiteRook
-  name: 白车瓶
+  name: "white rook bottle"
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Consumable/Drinks/white_rook_vodka.rsi

@@ -335,6 +335,48 @@
       - VehicleUPPTankOverdriveEnhancer
       - VehicleUPPTankArtilleryModule
 
+    # CMU14: the BMPT, the Cheetah 2A reskinned (Content.CMU/Resources/Prototypes/CMU14/Vehicles/BMPT).
+    - name: BMPT "Terminator" (UPP)
+      vehicle: CMUVehicleBMPT
+      factoryModules: # CMU14: depot issue
+      - VehicleUPPTankReactiveArmor
+      - VehicleUPPTankWarningArray
+      group: vehicle-tank
+      hardpoints:
+      - CMUVehicleBMPTTurret
+      - VehicleTankTreads
+      - VehicleTankReinforcedTreads
+      - CMUVehicleBMPTCannon
+      - CMUVehicleBMPTHJ35TLauncher
+      - CMUVehicleBMPTCupola
+      - VehicleUPPTankReactiveArmor
+      - VehicleUPPTankRocketLauncher
+      - VehicleUPPTankFlareModule
+      - VehicleUPPTankWarningArray
+      - VehicleUPPTankOverdriveEnhancer
+      - VehicleUPPTankArtilleryModule
+
+    # CMU14: the BMPT, the Cheetah 2A reskinned (Content.CMU/Resources/Prototypes/CMU14/Vehicles/BMPT).
+    - name: BMPT "Terminator", CMU paint (UPP)
+      vehicle: CMUVehicleBMPTCMUPaint
+      factoryModules: # CMU14: depot issue
+      - VehicleUPPTankReactiveArmor
+      - VehicleUPPTankWarningArray
+      group: vehicle-tank
+      hardpoints:
+      - CMUVehicleBMPTTurretCMUPaint
+      - VehicleTankTreads
+      - VehicleTankReinforcedTreads
+      - CMUVehicleBMPTCannon
+      - CMUVehicleBMPTHJ35TLauncher
+      - CMUVehicleBMPTCupola
+      - VehicleUPPTankReactiveArmor
+      - VehicleUPPTankRocketLauncher
+      - VehicleUPPTankFlareModule
+      - VehicleUPPTankWarningArray
+      - VehicleUPPTankOverdriveEnhancer
+      - VehicleUPPTankArtilleryModule
+
     - name: FV150 Hobelar LCT (TWE)
       vehicle: VehicleTankTWE
       factoryModules: # CMU14: depot issue

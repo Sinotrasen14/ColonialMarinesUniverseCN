@@ -20,8 +20,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleAmbulance
-  name: 救护车
-  description: 它锁上了，似乎也坏了，别想开这个了。
+  name: "ambulance"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: ambulance
@@ -29,8 +29,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleAmbulanceF
-  name: 救护车
-  description: 它被锁住了，似乎已经坏了，别想着开它了。
+  name: "ambulance"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -41,8 +41,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckBlue
-  name: 重型装载卡车
-  description: 它锁上了，似乎已经坏了，别想开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: armored_truck_blue
@@ -50,8 +50,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckBlueF
-  name: 重型载重卡车
-  description: 它锁住了，似乎也坏了，别想开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -60,8 +60,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckBlueFilled
-  name: 重型载重卡车
-  description: 它锁着，而且似乎抛锚了，别想开这辆了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded
   components:
   - type: Sprite
@@ -70,8 +70,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckBlueFilledF
-  name: 重型载重卡车
-  description: 它锁着，似乎也坏掉了，别想着开它了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded, Flipped
   components:
   - type: Sprite
@@ -80,8 +80,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckTeal
-  name: 重型载重卡车
-  description: 它锁着，而且似乎已经坏了，别想开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: armored_truck_teal
@@ -89,8 +89,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckTealF
-  name: 重型装载卡车
-  description: 它锁上了，似乎也坏了，别想开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -99,8 +99,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckTealFilled
-  name: 重型载重卡车
-  description: 它锁住了，似乎也坏了，别指望开它了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded
   components:
   - type: Sprite
@@ -109,8 +109,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckTealFilledF
-  name: 重型载重卡车
-  description: 它锁住了，似乎也坏掉了，别想开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded, Flipped
   components:
   - type: Sprite
@@ -119,8 +119,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckWhite
-  name: 重型载重卡车
-  description: 它被锁住了，似乎也坏掉了，别想开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: armored_truck_white
@@ -128,8 +128,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckWhiteF
-  name: 重型装载卡车
-  description: 它被锁住了，似乎也坏了，别想着开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -138,8 +138,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckWhiteFilled
-  name: 重型载重卡车
-  description: 它锁住了，似乎也抛锚了，别想开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded
   components:
   - type: Sprite
@@ -148,8 +148,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckWhiteFilledF
-  name: 重型载重卡车
-  description: 它锁着，而且似乎已经坏了，别想开这辆车了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded, Flipped
   components:
   - type: Sprite
@@ -158,8 +158,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckBlack
-  name: 维兰德-汤谷安保卡车
-  description: 它已上锁，而且似乎坏掉了，别想开它了。
+  name: "Weyland-Yutani security truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: armored_truck_wy_black
@@ -167,8 +167,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckBlackF
-  name: 维兰德-汤谷安保卡车
-  description: 它锁着，而且似乎抛锚了，别想开这辆车了。
+  name: "Weyland-Yutani security truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -177,8 +177,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckBlackFilled
-  name: 维兰德-汤谷安保卡车
-  description: 它锁住了，似乎也抛锚了，别想开它了。
+  name: "Weyland-Yutani security truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded
   components:
   - type: Sprite
@@ -187,8 +187,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckBlackFilledF
-  name: 维兰德-汤谷安保卡车
-  description: 它被锁住了，而且似乎已经坏掉了，别想开这个了。
+  name: "Weyland-Yutani security truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded, Flipped
   components:
   - type: Sprite
@@ -197,8 +197,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckWhiteWeYa
-  name: 重型装载卡车
-  description: 它被锁住了，似乎还坏了，别想开这辆了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: armored_truck_wy_white
@@ -206,8 +206,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckWhiteWeYaF
-  name: 重型载重卡车
-  description: 它被锁住了，而且似乎已经坏掉了，别想开这个了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -216,8 +216,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckWhiteWeYaFilled
-  name: 重型载重卡车
-  description: 它锁着，而且似乎已经坏了，别想开这辆了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded
   components:
   - type: Sprite
@@ -226,8 +226,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLoaderTruckWhiteWeYaFilledF
-  name: 重型载重卡车
-  description: 它锁着，似乎也坏了，别想开这辆了。
+  name: "heavy-loader truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded, Flipped
   components:
   - type: Sprite
@@ -238,8 +238,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanBlueGrey
-  name: 厢式货车
-  description: 它锁住了，似乎也坏掉了，别想开它了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: box_van_bluegrey
@@ -247,8 +247,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanBlueGreyF
-  name: 厢式货车
-  description: 它锁着，似乎也坏了，别想着开这个了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -257,8 +257,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanMaintGrey
-  name: 厢式货车
-  description: 它锁着，似乎已经坏了，别想开这个了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: box_van_maintenanceblue
@@ -266,8 +266,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanMaintGreyF
-  name: 厢式货车
-  description: 它被锁住了，而且似乎已经坏了，别想开这辆了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -276,8 +276,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanMaintWhite
-  name: 厢式货车
-  description: 它锁着，似乎抛锚了，别想开它了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: box_van_maintenancewhite
@@ -285,8 +285,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanMaintWhiteF
-  name: 厢式货车
-  description: 它锁着，似乎已经坏了，别想开这个了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -295,8 +295,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanMining
-  name: 厢式货车
-  description: 它锁着，似乎已经坏了，别想开这辆了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: box_van_mining
@@ -304,8 +304,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanMiningF
-  name: 厢式货车
-  description: 它锁着，而且似乎已经坏掉了，别想开这个了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -314,8 +314,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanPizza
-  name: 厢式货车
-  description: 它锁着，似乎还坏了，别想开这个了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: box_van_pizza
@@ -323,8 +323,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanPizzaF
-  name: 厢式货车
-  description: 它锁着，似乎坏了，别想开这辆了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -333,8 +333,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanRed
-  name: 厢式货车
-  description: 它锁着，而且似乎坏了，别想开它了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: box_van_red
@@ -342,8 +342,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanRedF
-  name: 厢式货车
-  description: 它锁上了，而且似乎坏了，别想开这辆车了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -352,8 +352,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanWhite
-  name: 厢式货车
-  description: 它锁着，而且似乎坏了，别想开这个了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: box_van_white
@@ -361,8 +361,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleBoxVanWhiteF
-  name: 厢式货车
-  description: 它锁着，似乎也坏了，别想开这个了。
+  name: "box van"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -373,8 +373,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleLongTruckBlue
-  name: 长途货运卡车
-  description: 它锁着，而且似乎坏了，别想开这个了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: longtruck_blue
@@ -390,8 +390,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckBlueF
-  name: 长途货车
-  description: 它锁着，似乎已经坏了，别想开这个了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -400,8 +400,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckBrown
-  name: 长途卡车
-  description: 它锁着，似乎已经坏了，别想开这个了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: longtruck_brown
@@ -409,8 +409,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckBrownF
-  name: 长途货运卡车
-  description: 它被锁住了，而且似乎已经坏了，别想开这个了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -419,8 +419,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckDonk
-  name: 长途货运卡车
-  description: 它被锁住了，而且似乎已经坏掉了，别想开它了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: longtruck_donk
@@ -428,8 +428,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckDonkF
-  name: 长途货运卡车
-  description: 它锁上了，而且似乎坏了，别想开这个了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -438,8 +438,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckMining
-  name: 长途货车
-  description: 它锁住了，而且似乎已经坏了，别想开这辆车了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: longtruck_mining
@@ -447,8 +447,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckMiningF
-  name: 长途货车
-  description: 它锁着，似乎也坏掉了，别想开这辆了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -457,8 +457,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckRed
-  name: 长途货车
-  description: 它锁住了，而且好像坏了，别想开这辆了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: longtruck_red
@@ -466,8 +466,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckRedF
-  name: 长途运输卡车
-  description: 它锁着，似乎也坏了，别想开它了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -476,8 +476,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckWeYaBlue
-  name: 长途货车
-  description: 它锁上了，似乎也抛锚了，别想开这个了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: longtruck_wy_blue
@@ -485,8 +485,8 @@
 - type: entity
   parent: RMCPropVehicleLongTruckBlue
   id: RMCPropVehicleLongTruckWeYaBlueF
-  name: 长途货运卡车
-  description: 它锁住了，似乎已经坏掉了，别想开这个了。
+  name: "long-hauler truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -497,8 +497,8 @@
 - type: entity
   parent: RMCPropVehicleLargeBase
   id: RMCPropVehicleSmallTruckBlue
-  name: 小卡车
-  description: 它被锁住了，似乎出了故障，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: small_truck_blue
@@ -514,8 +514,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBlueF
-  name: 小型卡车
-  description: 它锁着，似乎出故障了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -524,8 +524,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBlueCargo
-  name: 小型卡车
-  description: 它锁住了，似乎已经坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded
   components:
   - type: Sprite
@@ -534,8 +534,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBlueCargoF
-  name: 小卡车
-  description: 它锁着，似乎也坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded, Flipped
   components:
   - type: Sprite
@@ -544,8 +544,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBrown
-  name: 小型卡车
-  description: 它锁住了，似乎也坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: small_truck_brown
@@ -553,8 +553,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBrownF
-  name: 小型卡车
-  description: 它被锁上了，似乎已经抛锚了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -563,8 +563,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBrownCargo
-  name: 小型卡车
-  description: 它锁着，似乎坏掉了，别想开它了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded
   components:
   - type: Sprite
@@ -573,8 +573,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBrownCargoF
-  name: 小卡车
-  description: 它锁住了，而且似乎已经坏了，别想开它了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded, Flipped
   components:
   - type: Sprite
@@ -583,8 +583,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBrownCargoAlt
-  name: 小型卡车
-  description: 它锁着，而且似乎已经坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded Alt
   components:
   - type: Sprite
@@ -593,8 +593,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckBrownCargoAltF
-  name: 小卡车
-  description: 它锁上了，似乎也坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Loaded Alt, Flipped
   components:
   - type: Sprite
@@ -603,8 +603,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckGarbage
-  name: 小卡车
-  description: 它锁着，看起来已经坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: small_truck_garbage
@@ -612,8 +612,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckGarbageF
-  name: 小型卡车
-  description: 它锁着，似乎也坏了，别想开它了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -622,8 +622,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckGreen
-  name: 小卡车
-  description: 它锁住了，似乎已经坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: small_truck_green
@@ -631,8 +631,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckGreenF
-  name: 小型卡车
-  description: 它锁着，而且似乎坏了，别想着开它了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -641,8 +641,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckMedical
-  name: 小卡车
-  description: 它锁上了，似乎也坏了，别想开这辆了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: small_truck_medical
@@ -650,8 +650,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckMedicalF
-  name: 小卡车
-  description: 它被锁住了，似乎已经坏了，别想着开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -660,8 +660,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckMining
-  name: 小型卡车
-  description: 它锁着，看起来也坏掉了，别想开它了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: small_truck_mining
@@ -669,8 +669,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckMiningF
-  name: 小型卡车
-  description: 它被锁住了，而且似乎已经坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite
@@ -679,8 +679,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckRed
-  name: 小型卡车
-  description: 它锁上了，而且似乎坏了，别想开这个了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   components:
   - type: Sprite
     state: small_truck_red
@@ -688,8 +688,8 @@
 - type: entity
   parent: RMCPropVehicleSmallTruckBlue
   id: RMCPropVehicleSmallTruckRedF
-  name: 小卡车
-  description: 它锁着，似乎坏了，别想开它了。
+  name: "small truck"
+  description: "It's locked and seems to be broken down, forget driving this."
   suffix: Flipped
   components:
   - type: Sprite

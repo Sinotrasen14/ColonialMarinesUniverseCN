@@ -1,1 +1,1 @@
-attach-to-grid-verb-get-data-text = 固定到网格
+attach-to-grid-verb-get-data-text = Attach to grid

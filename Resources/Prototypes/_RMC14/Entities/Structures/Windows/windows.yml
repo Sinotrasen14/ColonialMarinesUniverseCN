@@ -82,8 +82,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: CMWindowReinforcedAlmayerHull
-  name: 船体窗
-  description: 一扇墙框内带有特殊杆状矩阵的玻璃窗。这一扇由异域材料制成，用以防止船体破损。无法从这里穿过。
+  name: "hull window"
+  description: "A glass window with a special rod matrix inside a wall frame. This one was made out of exotic materials to prevent hull breaches. No way to get through here."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
 #cmu edit start: breakable once a hijacked dropship crashes into the ship
@@ -107,8 +107,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: RMCWindowReinforcedAIHull
-  name: 船体窗
-  description: 一扇玻璃窗，墙框内嵌有特殊的杆状矩阵。这一扇由奇异材料制成，用于防止船体破损。这里无法通过。
+  name: "hull window"
+  description: "A glass window with a special rod matrix inside a wall frame. This one was made out of exotic materials to prevent hull breaches. No way to get through here."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
 #cmu edit start: breakable once a hijacked dropship crashes into the ship
@@ -130,8 +130,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: RMCWindowReinforcedAIHullBlack
-  name: 船体窗
-  description: 一扇玻璃窗，壁框内嵌有特殊的杆状矩阵。这一扇由奇异材料制成，用于防止船体破损。无法从这里通过。
+  name: "hull window"
+  description: "A glass window with a special rod matrix inside a wall frame. This one was made out of exotic materials to prevent hull breaches. No way to get through here."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
 #cmu edit start: breakable once a hijacked dropship crashes into the ship
@@ -158,8 +158,8 @@
 - type: entity
   parent: CMBaseWindow
   id: CMWindowReinforcedAlmayer
-  name: 加固窗
-  description: 一扇玻璃窗，墙框内部嵌有特殊的杆状矩阵。它看起来相当坚固。可能需要用力敲几下才能打碎。
+  name: "reinforced window"
+  description: "A glass window with a special rod matrix inside a wall frame. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/almayer_window.rsi
@@ -222,8 +222,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: CMWindowReinforcedWhiteHull
-  name: 船体窗
-  description: 一扇超强化窗户，旨在确保研究区域安全。这一扇由异星材料制成，以防止船体破裂。无法从这里通过。
+  name: "hull window"
+  description: "An ultra-reinforced window designed to keep research a secure area. This one was made out of exotic materials to prevent hull breaches. No way to get through here."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Corrodible
@@ -244,8 +244,8 @@
 - type: entity
   parent: CMBaseWindow
   id: CMWindowReinforcedWhite
-  name: 加固窗
-  description: 一扇玻璃窗，墙框内带有特殊的杆状矩阵。它看起来相当坚固。可能需要几次重击才能将其打碎。
+  name: "reinforced window"
+  description: "A glass window with a special rod matrix inside a wall frame. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -308,8 +308,8 @@
 - type: entity
   parent: CMBaseWindow
   id: CMWindowWhiteColony
-  name: 窗户
-  description: 一扇玻璃窗。它看起来又薄又脆弱。随便用什么东西敲几下就能把它打碎。
+  name: "window"
+  description: "A glass window. It looks thin and flimsy. A few knocks with anything should shatter it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/colony_window.rsi
@@ -360,8 +360,8 @@
 - type: entity
   parent: CMBaseWindow
   id: CMWindowWhiteColonyReinforced
-  name: 强化窗
-  description: 一扇墙框内带有特殊杆状矩阵的玻璃窗。它看起来相当坚固。可能需要几下重击才能将其打碎。
+  name: "reinforced window"
+  description: "A glass window with a special rod matrix inside a wall frame. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -416,8 +416,8 @@
 - type: entity
   parent: CMBaseWindowIndestructible
   id: CMWindowWhiteColonyHull
-  name: 船体窗
-  description: 一扇玻璃窗。透过它看时，光线折射异常。它看起来相当坚固。这里无法通过。
+  name: "hull window"
+  description: "A glass window. Light refracts incorrectly when looking through. It looks rather strong. No way to get through here."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/colony_rwindow.rsi
@@ -436,8 +436,8 @@
   parent: CMBaseWindow
   id: RMCHunterReinforcedWindow
   suffix: hunter
-  name: 强化窗
-  description: 一扇嵌在墙框里的玻璃窗，内部带有特殊的杆状矩阵。它看起来相当坚固。可能需要重击几下才能打碎。
+  name: "reinforced window"
+  description: "A glass window with a special rod matrix inside a wall frame. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -493,8 +493,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowWood
-  name: 窗户
-  description: 一扇玻璃窗。它看起来又薄又脆弱。随便用什么东西敲几下就能把它打碎。
+  name: "window"
+  description: "A glass window. It looks thin and flimsy. A few knocks with anything should shatter it."
   components:
   - type: Sprite
     sprite: _RMC14/Structures/Windows/wood_window.rsi
@@ -545,8 +545,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowWoodReinforced
-  name: 加固窗
-  description: 一扇墙框内嵌有特殊杆状矩阵的玻璃窗。它看起来相当坚固。可能要重重击打几下才能将它打碎。
+  name: "reinforced window"
+  description: "A glass window with a special rod matrix inside a wall frame. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite
@@ -601,8 +601,8 @@
 - type: entity
   parent: CMBaseWindow
   id: RMCWindowAIReinforced
-  name: 加固窗
-  description: 一扇嵌在墙框里的玻璃窗，内部有特殊的杆状阵列。它看起来相当坚固。可能要重重击打几下才能打碎。
+  name: "reinforced window"
+  description: "A glass window with a special rod matrix inside a wall frame. It looks rather strong. Might take a few good hits to shatter it."
   components:
   - type: ImmuneToUnarmed # CMU14: no punching through reinforced glass
   - type: Sprite

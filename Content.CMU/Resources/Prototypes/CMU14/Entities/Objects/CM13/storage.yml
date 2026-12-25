@@ -4,8 +4,8 @@
 - type: entity
   parent: CMSatchel
   id: CMUSatchelHydroponics
-  name: "Hydroponics Satchel"
-  description: "A green satchel for plant-related work."
+  name: "水培挎包"
+  description: "用于植物相关工作的绿色挎包。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUSatchelHydroponics.rsi
@@ -27,8 +27,8 @@
 - type: entity
   parent: RMCBoxSyringe
   id: CMUBoxAutoinjectors
-  name: "Box of Autoinjectors"
-  description: "It's just an ordinary box."
+  name: "一盒自动注射器"
+  description: "这只是一个普通的盒子。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUBoxAutoinjectors.rsi
@@ -43,8 +43,8 @@
 - type: entity
   parent: RMCPacketGrenadeSmoke
   id: CMUPacketGrenadeEMP
-  name: "Box of EMP Grenades"
-  description: "A box with 5 emp grenades."
+  name: "一盒EMP手雷"
+  description: "一盒装有5枚EMP手雷。"
   components:
   # CM13 /obj/item/storage/box/emps. The packet visualizer needs its closed/open/empty layers mapped.
   - type: Sprite
@@ -73,8 +73,8 @@
 - type: entity
   parent: RMCBoxCardboard
   id: CMUBoxLightsticks
-  name: "Box of Lightsticks"
-  description: "Contains blue lightsticks."
+  name: "一盒荧光棒"
+  description: "内含蓝色荧光棒。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUBoxLightsticks.rsi
@@ -89,8 +89,8 @@
 - type: entity
   parent: RMCBoxCardboard
   id: CMUBoxLightsticksRed
-  name: "Box of Lightsticks"
-  description: "Contains red lightsticks."
+  name: "一盒荧光棒"
+  description: "内含红色荧光棒。"
   suffix: "Red"
   components:
   - type: Sprite
@@ -108,8 +108,8 @@
 - type: entity
   parent: CMSatchel
   id: CMUSatchelLeatherWhite
-  name: "Leather Satchel"
-  description: "A very fancy satchel made of fine leather. Looks pretty pricey."
+  name: "皮革挎包"
+  description: "一个非常精致的挎包，由优质皮革制成。看起来相当昂贵。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUSatchelLeatherWhite.rsi
@@ -117,8 +117,8 @@
 - type: entity
   parent: CMSatchelSecure
   id: CMUSatchelLeatherWhiteSecure
-  name: "Secure Leather Satchel"
-  description: "A very fancy satchel made of fine leather. Looks pretty pricey."
+  name: "安全皮革挎包"
+  description: "一个非常精致的挎包，由优质皮革制成。看起来相当昂贵。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUSatchelLeatherWhiteSecure.rsi
@@ -126,8 +126,8 @@
 - type: entity
   parent: CMBeltMarine
   id: CMUBeltMarineTM401
-  name: "TM401 Pattern Ammo Load Rig"
-  description: "A slightly outdated rig, by modern standards - The TM401 is the standard load-bearing equipment of various corporate & military forces. It consists of a modular belt with various clips. This is the standard variant, designed for bulk ammunition-carrying operations."
+  name: "TM401 模式弹药装载装备"
+  description: "以现代标准来看略显过时的装备——TM401 是多家企业和军事部队的标准负重装备。它由一条带有各种卡扣的模块化腰带组成。这是标准型号，专为大批量弹药携带作业而设计。"
   components:
   - type: Sprite
     sprite: CMU14/Objects/CM13/CMUBeltMarineTM401.rsi
@@ -137,8 +137,8 @@
 - type: entity
   parent: RMCPouchFirstAidERT
   id: CMUPouchFirstAidWeYu
-  name: "First-Aid Pouch"
-  description: "It can contain autoinjectors, ointments, and bandages. This one has some extra stuff."
+  name: "急救包"
+  description: "它可以容纳自动注射器、药膏和绷带。这个里面还有一些额外的东西。"
   suffix: "Near Empty"
   components:
   - type: Sprite

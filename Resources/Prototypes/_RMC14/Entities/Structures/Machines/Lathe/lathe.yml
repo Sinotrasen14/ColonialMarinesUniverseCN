@@ -1,8 +1,8 @@
 - type: entity
   parent: [BaseMachinePowered, RMCConstructibleMachine]
   id: CMAutolathe
-  name: 自动车床
-  description: 它使用金属和玻璃生产物品。
+  name: "autolathe"
+  description: "It produces items using metal and glass."
   components:
   - type: ApcPowerReceiver
     powerLoad: 0

@@ -1,0 +1,14 @@
+cmu-build-menu-title = 建造指令
+cmu-build-menu-heading = 建造指令
+cmu-build-menu-subheading = 向你的阵营展示要建造什么
+cmu-build-menu-tag = 就绪
+cmu-build-menu-hint = 选择要建造的内容，然后使用“标记建造点”并点击其位置。你的整个阵营都会在那里看到蓝图，直到建造完成。
+cmu-build-menu-clear = 撤销所有蓝图
+cmu-build-menu-footer = 蓝图在建造完成后或十五分钟后消失。
+cmu-build-order-selected = 下一个建造指令：{ $name }。
+cmu-build-order-cleared = 你撤销了所有蓝图。
+cmu-build-order-nothing-selected = 请先在建造指令菜单中选择一项。
+cmu-build-order-too-far = 距离太远，无法标记。
+cmu-build-order-notice = 建造指令：{ $name }。请寻找蓝图。
+cmu-mark-notice = 指挥官已标记 { $name }。
+cmu-push-notice = 推进 { $direction }。跟随箭头。

@@ -11,8 +11,8 @@
   - RMCVeteranUniformBase
   - RMCAlternateFoldableUniformBase
   id: RMCJumpsuitVeteranPMCNoWebbing
-  name: 私人军事承包商作训服
-  description: 一套专为私人安保人员设计的白色作训服。作训服上印有维兰德-汤谷公司的标志。
+  name: "PMC fatigues"
+  description: "A white set of fatigues, designed for private security operators. The symbol of the Weyland-Yutani corporation is emblazed on the suit."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/PMC/standard.rsi
@@ -67,8 +67,8 @@
 - type: entity
   parent: RMCVeteranUniformBase
   id: RMCJumpsuitVeteranPMCEngineerNoWebbing
-  name: PMC工程师制服
-  description: 一套黑色作训服，专为私人安保工程师设计。制服上印有维兰德-汤谷公司的标志。
+  name: "PMC engineer fatigues"
+  description: "A black set of fatigues, designed for private security engineers. The symbol of the Weyland-Yutani corporation is emblazed on the suit."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/PMC/engineer.rsi
@@ -88,8 +88,8 @@
 - type: entity
   parent: RMCVeteranUniformBase
   id: RMCJumpsuitVeteranPMCLeaderNoWebbing
-  name: PMC指挥作训服
-  description: 一套为私人安保操作员设计的白色作训服，上面印有维兰德-汤谷公司的标志。这套作训服看起来属于一名高级军官。
+  name: "PMC command fatigues"
+  description: "A white set of fatigues, designed for private security operators. The symbol of the Weyland-Yutani corporation is emblazed on the suit. This particular suit looks like it belongs to a high-ranking officer."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/PMC/officer.rsi
@@ -113,8 +113,8 @@
 - type: entity
   parent: RMCJumpsuitVeteranPMCLeaderNoWebbing
   id: RMCJumpsuitVeteranPMCLeader
-  name: 私营军事公司
-  description: 一套为私营安保人员设计的白色
+  name: "PMC command fatigues"
+  description: "A white set of fatigues, designed for private security operators. The symbol of the Weyland-Yutani corporation is emblazed on the suit. This particular suit looks like it belongs to a high-ranking officer."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/PMC/officer.rsi
@@ -123,8 +123,8 @@
 - type: entity
   parent: RMCJumpsuitVeteranPMCLeaderNoWebbing
   id: RMCJumpsuitVeteranPMCCommandoSurvivor
-  name: We-Ya突击队作战服
-  description: We-Ya精英突击队所穿着的装甲制服。它在保持轻便舒适的同时具备良好的防护能力。
+  name: "We-Ya Commando fatigues"
+  description: "An armored uniform worn by We-Ya elite commandos. It is well protected while remaining light and comfortable."
   components:
   - type: UniformAccessoryHolder
     startingAccessories:
@@ -132,8 +132,8 @@
 - type: entity
   parent: RMCJumpsuitVeteranPMCLeader
   id: RMCJumpsuitVeteranPMCCommando
-  name: PMC突击队制服
-  description: 维-汤精英突击队员穿着的装甲制服。它防护周全，同时保持轻便舒适。
+  name: "PMC commando uniform"
+  description: "An armored uniform worn by We-Yu elite commandos. It is well protected while remaining light and comfortable."
   components:
   - type: WebbingClothing
     startingWebbing: RMCWebbingPMCWhiteout
@@ -142,8 +142,8 @@
   - RMCVeteranUniformBase
   - RMCFoldableUniformBase
   id: RMCJumpsuitVeteranPMCCorporate
-  name: 维-汤 公司安保制服
-  description: 由 维-汤 公司安保成员穿着的装甲制服。这种款式通常由被称为“打手”的人穿着。
+  name: "We-Yu corporate security uniform"
+  description: "An armored uniform worn by We-Yu corporate security members. This variant is commonly worn by what are known as 'goons'."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/PMC/corporate.rsi
@@ -155,8 +155,8 @@
   - RMCVeteranUniformBase
   - RMCFoldableUniformBase
   id: RMCJumpsuitVeteranPMCCorporateLead
-  name: 维-汤 企业安保制服
-  description: 一件由 维-汤 企业安保人员穿着的装甲制服。这种款式通常由俗称“打手小队”的队长穿着。
+  name: "We-Yu corporate security uniform"
+  description: "An armored uniform worn by We-Yu corporate security members. This variant is commonly worn by the lead of the 'goonsquad', as they are colloquially known."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/PMC/corporate_lead.rsi
@@ -166,14 +166,14 @@
 - type: entity
   parent: RMCJumpsuitVeteranPMCCorporate
   id: RMCJumpsuitVeteranPMCKutjevo
-  description: 维-汤公司安保人员穿着的装甲制服。这种款式更透气，适合在炎热干燥的环境中使用。
+  description: "An armored uniform worn by We-Yu corporate security members. This variant is more breathable for use in hot, dry environments."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/PMC/kutjevo.rsi
 - type: entity
   parent: RMCJumpsuitVeteranPMCCorporateLead
   id: RMCJumpsuitVeteranPMCKutjevoLead
-  description: 维-汤公司安保人员穿着的装甲制服。此款式在炎热干燥环境中穿着更为透气，并带有金色臂章以标示队长身份。
+  description: "An armored uniform worn by We-Yu corporate security members. This variant is more breathable for use in hot, dry environments and has gold armbands denoting the team leader"
   suffix: Kutjevo
   components:
   - type: Sprite
@@ -195,8 +195,8 @@
 - type: entity
   parent: RMCMarineUniformBase
   id: RMCJumpsuitVeteranPMCDirector
-  name: 董事的西装
-  description: 这是一套散发着权威气息的西装。属于一位非常重要的人物。
+  name: "director's suit"
+  description: "It's a suit that oozes with authority. Belongs to someone very important."
   components:
   - type: Sprite
     sprite: _RMC14/Objects/Clothing/Uniforms/PMC/director.rsi

@@ -10,10 +10,10 @@
     size: Small
 
 - type: entity
-  name: 火柴 | match stick
+  name: "match stick"
   parent: BaseItem
   id: Matchstick
-  description: 一根简单的火柴，用于点燃上好的烟草。 | A simple match stick, used for lighting fine smokables.
+  description: "A simple match stick, used for lighting fine smokables."
   components:
   - type: Tag
     tags:
@@ -60,10 +60,10 @@
     state: Burnt
 
 - type: entity
-  name: 火柴盒 | match box
+  name: "match box"
   parent: [SmallboxItem, BaseBagOpenClose]
   id: Matchbox
-  description: 一小盒“近乎但并非完全等离子”高级火柴。 | A small box of Almost But Not Quite Plasma Premium Matches.
+  description: "A small box of Almost But Not Quite Plasma Premium Matches."
   components:
   - type: EmitSoundOnDrop
     sound:
@@ -120,8 +120,8 @@
 - type: entity
   parent: [Matchbox, BaseSyndicateContraband]
   id: GorlexMatchbox
-  name: 戈雷克斯火柴盒 | Gorlex match box
-  description: "一种气动火柴盒，仿照戈雷克斯掠夺者的装备风格设计。内含24根火柴。 | A pneumatic match box styled after the Gorlex Marauders' equipment. Contains 24 matches."
+  name: "Gorlex match box"
+  description: "A pneumatic match box styled after the Gorlex Marauders' equipment. Contains 24 matches."
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/gorlex.rsi
@@ -138,10 +138,10 @@
   - type: Matchbox
 
 - type: entity
-  name: 火柴 | match stick
+  name: "match stick"
   parent: [Matchstick, BaseSyndicateContraband]
   id: GorlexMatchstick
-  description: 军用级火柴，可用于点燃优质烟草和平民。 | A military grade match stick, used for lighting fine smokables and noncombatants alike.
+  description: "A military grade match stick, used for lighting fine smokables and noncombatants alike."
   components:
   - type: Sprite
     sprite: Objects/Tools/Lighters/gorlexmatch.rsi

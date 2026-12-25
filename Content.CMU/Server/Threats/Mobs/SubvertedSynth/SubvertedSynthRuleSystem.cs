@@ -51,12 +51,33 @@ public sealed partial class SubvertedSynthRuleSystem : GameRuleSystem<SubvertedS
     {
         base.Initialize();
 
+        SubscribeLocalEvent<SynthRepairerComponent, CMULiveSynthResetEvent>(OnLiveReset);
         SubscribeLocalEvent<SynthSubverterComponent, RMCDefibrillatorRevivedEvent>(OnSynthRevive);
         SubscribeLocalEvent<SynthSubverterComponent, RMCDefibrillatorDamageModifyEvent>(OnValidateSubversion,
             after: [typeof(RMCDefibrillatorSystem)]);
         SubscribeLocalEvent<SynthRepairerComponent, RMCDefibrillatorRevivedEvent>(OnSynthRepair);
         SubscribeLocalEvent<SynthRepairerComponent, RMCDefibrillatorDamageModifyEvent>(OnSynthRepairHeal,
             after: [typeof(RMCDefibrillatorSystem)]);
+    }
+
+    private void OnLiveReset(Entity<SynthRepairerComponent> ent, ref CMULiveSynthResetEvent args)
+    {
+        if (_changingSubversion.Contains(args.Target))
+            return;
+
+        var reset = new RMCDefibrillatorRevivedEvent(args.Target);
+        if (TryComp(ent, out SynthSubverterComponent? key))
+        {
+            if (_joeConversion.IsProtected(args.Target) || !IsSubversionRole(key.Role))
+                return;
+            OnSynthRevive(ent, key, ref reset);
+            args.Success = HasComp<SubvertedSynthComponent>(args.Target);
+        }
+        else
+        {
+            OnSynthRepair(ent, ent.Comp, ref reset);
+            args.Success = !HasComp<SubvertedSynthComponent>(args.Target);
+        }
     }
 
     private void OnValidateSubversion(EntityUid uid, SynthSubverterComponent comp,

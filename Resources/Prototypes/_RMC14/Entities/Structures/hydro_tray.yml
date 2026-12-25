@@ -1,8 +1,8 @@
 - type: entity
   parent: hydroponicsSoil
-  name: 水培托盘
+  name: "hydroponics tray"
   id: CMHydroponicsTray
-  description: 用于种植植物。
+  description: "Used for growing plants."
   components:
   - type: VehicleSmashable
     minDestroyWeightClass: Light
@@ -53,24 +53,24 @@
     visuals:
       enum.PlantTrayVisuals.HealthLight:
         health_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PlantTrayVisuals.WaterLight:
         water_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PlantTrayVisuals.NutritionLight:
         nutri_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PlantTrayVisuals.AlertLight:
         undefined_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PlantTrayVisuals.HarvestLight:
         harvest_alert:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
   - type: PlantTray
     drawWarnings: true
   - type: AmbientSound

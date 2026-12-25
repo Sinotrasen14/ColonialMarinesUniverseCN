@@ -1,0 +1,9 @@
+tiles-cmu-multiz-destroyable-roof = MultiZ 可破坏屋顶
+tiles-cmu-multiz-destroyable-roof-south = MultiZ 可破坏屋顶 南
+tiles-cmu-multiz-destroyable-roof-north = MultiZ 可破坏屋顶 北
+tiles-cmu-multiz-destroyable-roof-east = MultiZ 可破坏屋顶 东
+tiles-cmu-multiz-destroyable-roof-west = MultiZ 可破坏屋顶 西
+tiles-cmu-multiz-destroyable-roof-southeast = MultiZ 可破坏屋顶 东南
+tiles-cmu-multiz-destroyable-roof-southwest = MultiZ 可破坏屋顶 西南
+tiles-cmu-multiz-destroyable-roof-northeast = MultiZ 可破坏屋顶 东北
+tiles-cmu-multiz-destroyable-roof-northwest = MultiZ 可破坏屋顶 西北

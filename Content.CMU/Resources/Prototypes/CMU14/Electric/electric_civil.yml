@@ -13,8 +13,8 @@
 - type: entity
   parent: BaseItem
   id: AU14ReinforcedConcreteBag
-  name: reinforced concrete bag
-  description: A heavy bag of concrete mix with steel rods in it. A wall of these withstands a lot more than a plain concrete one. Hold it and pick what to build.
+  name: 钢筋混凝土袋
+  description: 一袋沉重的混凝土混合物，里面装有钢棒。用这些袋子砌成的墙比普通混凝土墙坚固得多。拿起来并选择要建造什么。
   components:
   - type: Sprite
     sprite: CMU14/Items/reinforced_cement.rsi
@@ -47,7 +47,7 @@
 
 - type: rmcConstruction
   id: RUMCConcreteWallBuild
-  name: concrete wall
+  name: 混凝土墙
   prototype: RUMCConcreteWall
   noRotate: true
   doAfterTime: 5
@@ -57,7 +57,7 @@
 
 - type: rmcConstruction
   id: RUMCReinforcedConcreteWallBuild
-  name: reinforced concrete wall
+  name: 钢筋混凝土墙
   prototype: RUMCReinforcedConcreteWall
   noRotate: true
   doAfterTime: 7
@@ -100,8 +100,8 @@
 
 - type: construction
   id: RUMCConcreteWallRecipe
-  name: concrete wall
-  description: A wall of cast concrete, built of four concrete bags.
+  name: 混凝土墙
+  description: 一堵浇筑混凝土墙，由四袋混凝土砌成。
   graph: RUMCConcreteWallGraph
   startNode: start
   targetNode: wall
@@ -119,8 +119,8 @@
 
 - type: construction
   id: RUMCReinforcedConcreteWallRecipe
-  name: reinforced concrete wall
-  description: A wall of concrete cast around steel rods, built of four reinforced concrete bags. The claws of the xenos do nothing to it, and the acid does not eat it.
+  name: 钢筋混凝土墙
+  description: 一堵在钢棒周围浇筑混凝土的墙，由四袋钢筋混凝土砌成。异形的爪子对它无可奈何，酸液也无法腐蚀它。
   graph: RUMCReinforcedConcreteWallGraph
   startNode: start
   targetNode: wall
@@ -185,8 +185,8 @@
 - type: entity
   parent: RUMCConcreteWallBase
   id: RUMCConcreteWall
-  name: concrete wall
-  description: A wall of cast concrete.
+  name: 混凝土墙
+  description: 一堵浇筑混凝土墙。
   components:
   - type: Construction
     graph: RUMCConcreteWallGraph
@@ -218,8 +218,8 @@
 - type: entity
   parent: RUMCConcreteWallBase
   id: RUMCReinforcedConcreteWall
-  name: reinforced concrete wall
-  description: A wall of concrete cast around steel rods. The claws of the xenos do nothing to it, and the acid does not eat it.
+  name: 钢筋混凝土墙
+  description: 一堵在钢筋周围浇筑混凝土而成的墙。异形的利爪对它无可奈何，酸液也无法腐蚀它。
   components:
   - type: Construction
     graph: RUMCReinforcedConcreteWallGraph
@@ -254,8 +254,8 @@
 - type: entity
   parent: [ SolarPanelBasePhysSprite, StructureHealthMachineWeak ]
   id: RUMCMachineSolarPanel
-  name: solar panel
-  description: A frame of glass over silicon cells that makes current out of the sun. Face it toward the sun and keep it clear of shade.
+  name: 太阳能板
+  description: 一个覆盖在硅电池上的玻璃框架，利用阳光产生电流。让它朝向太阳，并避免被遮挡。
   components:
   - type: GuideHelp
     guides:
@@ -280,8 +280,8 @@
 - type: entity
   parent: RUMCMachineSolarPanel
   id: RUMCMachineSolarPanelSilver
-  name: silver solar panel
-  description: A panel of silicon cells with silver contacts and a better glass. It makes twice as much as the plain one.
+  name: 银质太阳能板
+  description: 一块带有银触点和更好玻璃的硅电池板。它的发电量是普通太阳能板的两倍。
   components:
   - type: SolarPanel
     maxSupply: 1200
@@ -330,8 +330,8 @@
 - type: entity
   parent: CrateLivestock
   id: CMUCrateLivestockCow
-  name: cow crate
-  description: A live cow for milk, meat and hides.
+  name: 牛箱
+  description: 一头活牛，可提供牛奶、肉和皮革。
   components:
   - type: EntityTableContainerFill
     containers:
@@ -341,8 +341,8 @@
 - type: entity
   parent: BaseItem
   id: CMUCowHide
-  name: cow hide
-  description: An untanned cow hide. Process it in a tannery with water and chrome powder to make leather.
+  name: 牛皮
+  description: 一张未鞣制的牛皮。在制革厂用水和铬粉加工，制成皮革。
   components:
   - type: Sprite
     sprite: Objects/Materials/materials.rsi
@@ -354,7 +354,7 @@
 
 - type: stack
   id: RUMCLeather
-  name: leather
+  name: 皮革
   icon: { sprite: Objects/Materials/materials.rsi, state: cloth }
   spawn: RUMCLeatherItem
   maxCount: 30
@@ -362,8 +362,8 @@
 - type: entity
   parent: BaseItem
   id: RUMCLeatherItem
-  name: leather
-  description: A piece of tanned leather, soft and strong, ready to be cut into boots and gloves.
+  name: 皮革
+  description: 一块鞣制好的皮革，柔软而坚韧，可以用来裁制靴子和手套。
   components:
   - type: Sprite
     sprite: Objects/Materials/materials.rsi

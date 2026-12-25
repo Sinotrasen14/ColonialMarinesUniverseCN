@@ -1,0 +1,15 @@
+cmu-stimmaster-injectors = [bold]已存储的自动注射器[/bold]
+cmu-stimmaster-none = 未制造任何自动注射器。
+cmu-stimmaster-create = 制造注射器
+cmu-stimmaster-fill = 填充选中的注射器
+cmu-stimmaster-fill-injector = 填充
+cmu-stimmaster-fabrication-title = 自动注射器制造
+cmu-stimmaster-fabrication-header = 选择注射器类型和数量。每个注射器消耗 0.2 金属和 0.2 玻璃。
+cmu-stimmaster-fabrication-option = {$name} — {$capacity}u 容量
+cmu-stimmaster-fabrication-amount = 数量：
+cmu-stimmaster-fabrication-confirm = 制造选中的注射器
+cmu-stimmaster-no-selection-or-chemicals = 至少选择一个已存储的注射器并向缓冲区添加化学物质。
+cmu-stimmaster-not-enough-chemicals-for-injector = 没有足够的化学物质完全填充下一个选中的注射器。
+cmu-stimmaster-not-enough-materials = Stimmaster 每制造一个注射器需要 0.2 金属和 0.2 玻璃。
+cmu-stimmaster-storage-full = Stimmaster 没有足够的空间容纳那么多注射器。
+cmu-stimmaster-eject-material = {$material}（{$sheets} 张）

@@ -1,2 +1,2 @@
-screens-text = 文本
-screens-color = 颜色
+screens-text = text
+screens-color = color

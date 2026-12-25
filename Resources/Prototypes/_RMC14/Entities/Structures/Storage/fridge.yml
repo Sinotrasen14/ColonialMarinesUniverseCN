@@ -1,7 +1,7 @@
 - type: entity
   parent: CMLockerBase
   id: CMLockerFridge
-  name: 冰箱
+  name: "fridge"
   placement:
     mode: SnapgridCenter
   components:
@@ -19,7 +19,7 @@
 - type: entity
   parent: CMLockerFridge
   id: RMCLockerFridgeGroceries
-  name: 食品杂货
+  name: "groceries"
   components:
   - type: StorageFill
     contents:
@@ -33,7 +33,7 @@
 - type: entity
   parent: CMLockerFridge
   id: RMCLockerFridgeOrganic
-  name: 有机
+  name: "organic"
   components:
   - type: StorageFill
     contents:
@@ -69,7 +69,7 @@
 - type: entity
   parent: CMLockerFridge
   id: RMCLockerFridgeDry
-  name: 干燥
+  name: "dry"
   components:
   - type: StorageFill
     contents:
@@ -81,7 +81,7 @@
 - type: entity
   parent: CMLockerFridge
   id: RMCLockerFridgeMeat
-  name: 肉
+  name: "meat"
   components:
   - type: StorageFill
     contents:
@@ -91,7 +91,7 @@
 - type: entity
   parent: CMLockerFridge
   id: RMCLockerFridgeFish
-  name: 鱼
+  name: "fish"
   components:
   - type: StorageFill
     contents:

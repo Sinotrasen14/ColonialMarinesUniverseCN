@@ -1,8 +1,8 @@
 - type: entity
   parent: StructureHealthMachine
   id: WeaponEnergyTurretControlPanelFrame
-  name: 哨戒炮控制面板组件 | sentry turret control panel assembly
-  description: 一个不完整的壁挂式哨戒炮控制面板组件。 | An incomplete wall-mounted assembly for a sentry turret control panel.
+  name: "sentry turret control panel assembly"
+  description: "An incomplete wall-mounted assembly for a sentry turret control panel."
   categories: [HideSpawnMenu]
   placement:
     mode: SnapgridCenter
@@ -45,8 +45,8 @@
   abstract: true
   parent: WeaponEnergyTurretControlPanelFrame
   id: WeaponEnergyTurretStationControlPanelBase
-  name: 哨戒炮控制面板 | sentry turret control panel
-  description: 用于远程配置已连接哨戒炮运行参数的壁挂式界面。 | A wall-mounted interface for remotely configuring the operational parameters of linked sentry turrets.
+  name: "sentry turret control panel"
+  description: "A wall-mounted interface for remotely configuring the operational parameters of linked sentry turrets."
   components:
   - type: Appearance
   - type: Sprite
@@ -65,12 +65,12 @@
     visuals:
       enum.WiresVisualLayers.MaintenancePanel:
         enum.WiresVisualLayers.MaintenancePanel:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
-          true: {visible: true}
-          false: {visible: false}
+          True: {visible: true}
+          False: {visible: false}
       enum.TurretControllerVisuals.ControlPanel:
         enum.PowerDeviceVisualLayers.Powered:
           -1: {state: safe}

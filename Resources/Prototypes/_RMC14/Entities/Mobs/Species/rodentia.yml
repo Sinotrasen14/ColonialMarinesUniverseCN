@@ -1,9 +1,9 @@
 - type: entity
   save: false
-  name: 乌里斯特·麦克拉特 | Urist McRat
+  name: "Urist McRat"
   parent:
   - AppearanceRodentia
-  - RMCBaseMobSpeciesOrganic
+  - CMUBaseMobPlayableSpecies
   id: CMMobRodentia
   suffix: RMC14
   components:
@@ -28,11 +28,11 @@
 
 - type: entity
   save: false
-  name: 啮齿类假人 | Rodentia Dummy
+  name: "Rodentia Dummy"
   parent: AppearanceRodentia
   id: MobRodentiaDummy
   categories: [HideSpawnMenu]
-  description: 一个用于角色设置的啮齿类假人。 | A dummy rodentia meant to be used in character setup.
+  description: "A dummy rodentia meant to be used in character setup."
   components:
   - type: HumanoidProfile
     species: Rodentia

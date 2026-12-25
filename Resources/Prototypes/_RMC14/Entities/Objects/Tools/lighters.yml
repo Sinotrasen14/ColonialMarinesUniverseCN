@@ -33,8 +33,8 @@
   - type: ItemTogglePointLight
 
 - type: entity
-  name: Zippo打火机
-  description: 一款精致的钢制Zippo打火机。以时尚的方式点燃。
+  name: "zippo lighter"
+  description: "A fancy steel Zippo lighter. Ignite in style."
   parent: RMCLighterBase
   id: RMCZippo
   components:
@@ -76,8 +76,8 @@
         shader: unshaded
 
 - type: entity
-  name: We-Yu 行政版 Zippo 打火机
-  description: 一款以公司黑金配色点缀的卓越 Zippo 打火机。
+  name: "We-Yu executive zippo lighter"
+  description: "A remarkable Zippo lighter embellished in the Company's black and gold shade."
   parent: RMCZippo
   id: RMCZippoExec
   components:
@@ -89,8 +89,8 @@
       state: helmet
 
 - type: entity
-  name: 金色芝宝打火机
-  description: 一款金色阳极氧化处理的芝宝打火机。有些浮夸，但确实很显眼。
+  name: "golden zippo lighter"
+  description: "A gold-anodized Zippo lighter. Ostentatious, but it certainly stands out."
   parent: RMCZippo
   id: RMCZippoGold
   components:
@@ -102,8 +102,8 @@
       state: helmet
 
 - type: entity
-  name: 廉价打火机
-  description: 一个廉价得如同免费的打火机。
+  name: "cheap lighter"
+  description: "A cheap-as-free lighter."
   parent: RMCLighterCheapBase
   id: RMCLighter
   components:

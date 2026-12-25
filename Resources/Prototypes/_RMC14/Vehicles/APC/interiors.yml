@@ -1,8 +1,8 @@
 - type: entity
   abstract: true
   id: VehicleAPCInteriorBase
-  name: APC内部装饰件
-  description: APC内部装饰件。
+  name: "APC interior piece"
+  description: "A decorative interior piece for the APC."
   placement:
     mode: SnapgridCenter
   components:
@@ -19,8 +19,8 @@
 - type: entity
   abstract: true
   id: VehicleAPCRoofBase
-  name: APC内部车顶
-  description: APC内部的可拆卸车顶部分。
+  name: "APC interior roof"
+  description: "A removable roof section for the APC interior."
   placement:
     mode: SnapgridCenter
   components:

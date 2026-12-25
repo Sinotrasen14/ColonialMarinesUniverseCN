@@ -1,9 +1,9 @@
-
+﻿
 ### Announcement
 
-earlyleave-cryo-job-unknown = 未知
+earlyleave-cryo-job-unknown = Unknown
 # {$entity} available for GENDER function purposes
-earlyleave-cryo-announcement = {$character}（{$job}）已进入低温存储舱！
-earlyleave-cryo-sender = 空间站
+earlyleave-cryo-announcement = {$character} ({$job}) has entered cryogenic storage!
+earlyleave-cryo-sender = Station
 
-cryostorage-paused-map-name = 低温睡眠者身体存储地图
+cryostorage-paused-map-name = Cryosleeper body storage map

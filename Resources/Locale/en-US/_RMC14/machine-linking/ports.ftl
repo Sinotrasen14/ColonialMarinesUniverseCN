@@ -1,1 +1,1 @@
-port-sentry-control = 哨戒炮控制
+port-sentry-control = Sentry Control

@@ -1,1 +1,1 @@
-cmu-lobby-join-hunt-desc = Присоединиться к охоте в роли яутжа.
+cmu-lobby-join-hunt-desc = 以亚乌查身份加入狩猎。

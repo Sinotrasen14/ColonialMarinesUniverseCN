@@ -1,0 +1,16 @@
+cmu-crash-title = 迫降 · Crash
+cmu-crash-description = 搭乘 Omaha 降落，取得核弹授权磁盘，引爆核弹并撤离。
+cmu-crash-route-error = 坠落行动未能找到 Omaha 或有效的降落点。
+cmu-crash-ship-lost = Omaha 已失去，异形胜利。
+cmu-crash-xeno-major = 异形大胜，陆战队已全灭。
+cmu-crash-xeno-minor = 异形小胜，陆战队未引爆核弹便撤离。
+cmu-crash-marine-major = 陆战队大胜，核弹已引爆，Omaha 已撤离。
+cmu-crash-marine-minor = 陆战队小胜，核弹已引爆，Omaha 未能撤离。
+cmu-crash-wrong-nuke = 异形大胜，核弹在目标星球以外引爆。
+cmu-crash-hijack-blocked = 坠落行动中无法劫持 Omaha。
+cmu-crash-arrival = 距离抵达 {$time}
+cmu-crash-admin-reduce-arrival = 到达时间 -1 分钟
+cmu-crash-landed = 已抵达
+cmu-crash-evacuate = 撤离
+cmu-crash-evacuating = 正在撤离
+cmu-crash-join-closed = Omaha 正在撤离，已停止接收增援。

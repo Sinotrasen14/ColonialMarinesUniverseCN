@@ -1,16 +1,16 @@
 command-description-dynamicrule-list =
-    列出当前所有活动的动态规则，通常只有一个。
+    Lists all currently active dynamic rules, usually this is just one.
 command-description-dynamicrule-get =
-    获取当前活动的动态规则。
+    Gets the currently active dynamic rule.
 command-description-dynamicrule-budget =
-    获取管道动态规则的当前预算。
+    Gets the current budget of the piped dynamic rule(s).
 command-description-dynamicrule-adjust =
-    按指定数额调整管道动态规则的预算。
+    Adjusts the budget of the piped dynamic rule(s) by the specified amount.
 command-description-dynamicrule-set =
-    将管道动态规则的预算设为指定数额。
+    Sets the budget of the piped dynamic rule(s) to the specified amount.
 command-description-dynamicrule-dryrun =
-    返回在此时此刻以当前上下文运行该规则时可能被激活的规则列表。这不是所有可能运行规则的完整列表，只是当前有效规则的一个样本。
+    Returns a list of rules that could be activated if the rule ran at this moment with all current context. This is not a complete list of every single rule that could be run, just a sample of the current valid ones.
 command-description-dynamicrule-executenow =
-    执行管道动态规则，就像它已到达常规更新时间一样。
+    Executes the piped dynamic rule as if it had reached its regular update time.
 command-description-dynamicrule-rules =
-    获取由管道动态规则生成的所有规则列表。
+    Gets a list of all the rules spawned by the piped dynamic rule.

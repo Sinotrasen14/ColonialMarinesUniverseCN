@@ -144,7 +144,7 @@ The markers do not require marine HUD gear. Normal role and squad identifiers re
 
 Dead bodies display neither marker nor marine identification icons. Revived enemies are evaluated normally again.
 
-FoF respawning waits five minutes from death, tracked by account through ghosting and reconnecting. An account's first GOVFOR or OPFOR spawn locks every subsequent life to that side for the rest of the round, including after changing character. The job list, assignment roll and final spawn check enforce the lock. Revival cancels that death's eligibility; a subsequent death starts a new five-minute wait. The round reset clears the timer and side lock. Existing population balance limits still apply; a returning player waits if their original side is larger.
+Respawning waits ten minutes from death in every mode (`cmu.respawn_minutes`, `cmu.respawn_enabled`, both in the F7 Dynamic Balance window), tracked by account through ghosting and reconnecting. An account's first GOVFOR or OPFOR spawn locks every subsequent life to that side for the rest of the round, including after changing character. The job list, assignment roll and final spawn check enforce the lock. Revival cancels that death's eligibility; a subsequent death starts a new five-minute wait. The round reset clears the timer and side lock. Existing population balance limits still apply; a returning player waits if their original side is larger.
 
 ## Fighter crashes
 

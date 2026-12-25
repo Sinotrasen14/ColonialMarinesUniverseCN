@@ -28,7 +28,7 @@
 - type: entity
   parent: RMCOreBase
   id: RMCCoal
-  name: 碳质岩Coal
+  name: "carbonaceous rock"
   suffix: Full
   components:
   - type: Stack
@@ -64,7 +64,7 @@
 - type: entity
   parent: RMCOreBase
   id: RMCDiamondOre
-  name: 钻石
+  name: "diamonds"
   suffix: Full
   components:
   - type: Stack
@@ -84,7 +84,7 @@
 - type: entity
   parent: RMCOreBase
   id: RMCGoldOre
-  name: 自然金矿石
+  name: "native gold ore"
   suffix: Full
   components:
   - type: Stack
@@ -120,7 +120,7 @@
 - type: entity
   parent: RMCOreBase
   id: RMCIronOre
-  name: 赤铁矿
+  name: "hematite"
   suffix: Full
   components:
   - type: Stack
@@ -148,7 +148,7 @@
 - type: entity
   parent: RMCOreBase
   id: RMCPlasmaOre
-  name: 等离子矿
+  name: "phoron crystals"
   suffix: Full
   components:
   - type: Stack
@@ -181,7 +181,7 @@
 - type: entity
   parent: RMCOreBase
   id: RMCPlatinumOre
-  name: 粗铂
+  name: "raw platinum"
   suffix: Full
   components:
   - type: Stack
@@ -209,7 +209,7 @@
 - type: entity
   parent: RMCOreBase
   id: RMCSilverOre
-  name: 自然银矿石
+  name: "native silver ore"
   suffix: Full
   components:
   - type: Stack
@@ -237,8 +237,8 @@
 - type: entity
   parent: RMCOreBase
   id: RMCUraniumOre
-  name: 沥青铀矿
-  description: 一种含铀的矿石。光是看着它就会让你的脑袋变得晕乎乎的……它微微发光。
+  name: "pitchblende"
+  description: "An ore containing Uranium. Just looking at it makes your head feel fuzzy... it's slightly luminescent."
   suffix: Full
   components:
   - type: Stack

@@ -1,86 +1,86 @@
-marking-VoxHairAfro = Vox爆炸头
-marking-VoxHairAfro-afro_s = Vox爆炸头
+marking-VoxHairAfro = Vox Afro
+marking-VoxHairAfro-afro_s = Vox Afro
 
-marking-VoxHairBraids = Vox辫子
-marking-VoxHairBraids-braid_s = Vox辫子
+marking-VoxHairBraids = Vox Braids
+marking-VoxHairBraids-braid_s = Vox Braids
 
-marking-VoxHairCrestedQuills = Vox冠羽
-marking-VoxHairCrestedQuills-crestedquills_s = Vox冠羽
+marking-VoxHairCrestedQuills = Vox Crested Quills
+marking-VoxHairCrestedQuills-crestedquills_s = Vox Crested Quills
 
-marking-VoxHairEmperorQuills = Vox帝王羽
-marking-VoxHairEmperorQuills-emperorquills_s = Vox帝王羽
+marking-VoxHairEmperorQuills = Vox Emperor Quills
+marking-VoxHairEmperorQuills-emperorquills_s = Vox Emperor Quills
 
-marking-VoxHairFlowing = Vox飘逸羽
-marking-VoxHairFlowing-flowing_s = Vox飘逸羽
+marking-VoxHairFlowing = Vox Flowing
+marking-VoxHairFlowing-flowing_s = Vox Flowing
 
-marking-VoxHairHawk = Vox鹰式羽
-marking-VoxHairHawk-hawk_s = Vox鹰式羽
+marking-VoxHairHawk = Vox Hawk
+marking-VoxHairHawk-hawk_s = Vox Hawk
 
-marking-VoxHairHorns = Vox角
-marking-VoxHairHorns-horns_s = Vox角
+marking-VoxHairHorns = Vox Horns
+marking-VoxHairHorns-horns_s = Vox Horns
 
-marking-VoxHairKeelQuills = Vox龙骨羽
-marking-VoxHairKeelQuills-keelquills_s = Vox龙骨羽
+marking-VoxHairKeelQuills = Vox Keel Quills
+marking-VoxHairKeelQuills-keelquills_s = Vox Keel Quills
 
-marking-VoxHairKeetQuills = Vox小雀羽
-marking-VoxHairKeetQuills-keetquills_s = Vox小雀羽
+marking-VoxHairKeetQuills = Vox Keet Quills
+marking-VoxHairKeetQuills-keetquills_s = Vox Keet Quills
 
-marking-VoxHairKingly = Vox王者羽
-marking-VoxHairKingly-kingly_s = Vox王者羽
+marking-VoxHairKingly = Vox Kingly
+marking-VoxHairKingly-kingly_s = Vox Kingly
 
-marking-VoxHairLongBraid = Vox长辫
-marking-VoxHairLongBraid-long_braid_s = Vox长辫
+marking-VoxHairLongBraid = Vox Long Braid
+marking-VoxHairLongBraid-long_braid_s = Vox Long Braid
 
-marking-VoxHairMange = Vox疥癣羽
-marking-VoxHairMange-mange_s = Vox疥癣羽
+marking-VoxHairMange = Vox Mange
+marking-VoxHairMange-mange_s = Vox Mange
 
-marking-VoxHairMohawk = Vox莫霍克
-marking-VoxHairMohawk-mohawk_s = Vox莫霍克
+marking-VoxHairMohawk = Vox Mohawk
+marking-VoxHairMohawk-mohawk_s = Vox Mohawk
 
-marking-VoxHairNights = Vox夜羽
-marking-VoxHairNights-nights_s = Vox夜羽
+marking-VoxHairNights = Vox Nights
+marking-VoxHairNights-nights_s = Vox Nights
 
-marking-VoxHairPony = Vox马尾
-marking-VoxHairPony-ponytail_s = Vox马尾
+marking-VoxHairPony = Vox Pony
+marking-VoxHairPony-ponytail_s = Vox Pony
 
-marking-VoxHairRazorClipped = Vox剃刀（修剪）
-marking-VoxHairRazorClipped-razor_clipped_s = Vox剃刀（修剪）
+marking-VoxHairRazorClipped = Vox Razor (Clipped)
+marking-VoxHairRazorClipped-razor_clipped_s = Vox Razor (Clipped)
 
-marking-VoxHairRazor = Vox剃刀
-marking-VoxHairRazor-razor_s = Vox剃刀
+marking-VoxHairRazor = Vox Razor
+marking-VoxHairRazor-razor_s = Vox Razor
 
-marking-VoxHairSortBraid = Vox短辫
-marking-VoxHairSortBraid-short_braid_s = Vox短辫
+marking-VoxHairSortBraid = Vox Short Braid
+marking-VoxHairSortBraid-short_braid_s = Vox Short Braid
 
-marking-VoxHairShortQuills = Vox短羽
-marking-VoxHairShortQuills-shortquills_s = Vox短羽
+marking-VoxHairShortQuills = Vox Short Quills
+marking-VoxHairShortQuills-shortquills_s = Vox Short Quills
 
-marking-VoxHairSurf = Vox冲浪羽
-marking-VoxHairSurf-surf_s = Vox冲浪羽
+marking-VoxHairSurf = Vox Surf
+marking-VoxHairSurf-surf_s = Vox Surf
 
-marking-VoxHairTielQuills = Vox田鸫羽
-marking-VoxHairTielQuills-tielquills_s = Vox田鸫羽
+marking-VoxHairTielQuills = Vox Tiel Quills
+marking-VoxHairTielQuills-tielquills_s = Vox Tiel Quills
 
-marking-VoxHairYasu = Vox安广
-marking-VoxHairYasu-yasu_s = Vox安广
+marking-VoxHairYasu = Vox Yasuhiro
+marking-VoxHairYasu-yasu_s = Vox Yasuhiro
 
-marking-VoxHairWiseBraid = Vox智者辫
-marking-VoxHairWiseBraid-wise_braid_s = Vox智者辫
+marking-VoxHairWiseBraid = Vox Wise Braids
+marking-VoxHairWiseBraid-wise_braid_s = Vox Wise Braids
 
-marking-VoxHairSpotty = Vox斑点羽
-marking-VoxHairSpotty-spotty_s = Vox斑点羽
+marking-VoxHairSpotty = Vox Spotty Quills
+marking-VoxHairSpotty-spotty_s = Vox Spotty Quills
 
-marking-VoxHairMadScientist = Vox疯狂科学家
-marking-VoxHairMadScientist-mad_scientist_s = Vox疯狂科学家
+marking-VoxHairMadScientist = Vox Mad Scientist
+marking-VoxHairMadScientist-mad_scientist_s = Vox Mad Scientist
 
-marking-VoxHairHedgehog = Vox刺猬
-marking-VoxHairHedgehog-hedgehog_s = Vox刺猬
+marking-VoxHairHedgehog = Vox Hedgehog
+marking-VoxHairHedgehog-hedgehog_s = Vox Hedgehog
 
-marking-VoxHairBushy = Vox浓密羽
-marking-VoxHairBushy-bushy_s = Vox浓密羽
+marking-VoxHairBushy = Vox Bushy Quills
+marking-VoxHairBushy-bushy_s = Vox Bushy Quills
 
-marking-VoxHairSlick = Vox光滑羽
-marking-VoxHairSlick-slick_s = Vox光滑羽
+marking-VoxHairSlick = Vox Slick Quills
+marking-VoxHairSlick-slick_s = Vox Slick Quills
 
-marking-VoxHairCatfish = Vox鲶鱼
-marking-VoxHairCatfish-catfish_s = Vox鲶鱼
+marking-VoxHairCatfish = Vox Catfish
+marking-VoxHairCatfish-catfish_s = Vox Catfish

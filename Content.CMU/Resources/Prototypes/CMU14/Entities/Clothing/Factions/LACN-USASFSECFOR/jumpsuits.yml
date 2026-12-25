@@ -1,8 +1,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: AU14LACNUniform
-  name: LACN 工装
-  description: 标准配发的LACN登陆部队作训服。它们带有轻型凯夫拉碎片，有助于抵御刺击武器和子弹。
+  name: "LACN Fatigues"
+  description: "Standard-issue LACN landing forces fatigues. They have shards of light Kevlar to help protect against stabbing weapons and bullets."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Infantry/Jungle/LACNstandarduniform.rsi
@@ -18,8 +18,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: AU14LACNUniformCoat
-  name: 寒冷天气LACN作训服
-  description: LACN登陆部队标准配发制服，配有保暖大衣。他们装备有轻型凯夫拉碎片，可帮助抵御刺击武器和子弹。
+  name: "Cold Weather LACN Fatigues"
+  description: "Standard-issue LACN landing forces fatigues with a warm overcoat. They have shards of light Kevlar to help protect against stabbing weapons and bullets."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/Uniforms/lacnuniformcoat.rsi
@@ -27,8 +27,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: AU14USASFSecForUniform
-  name: 美国安保部队迷彩服
-  description: 美国陆军特种部队安全部队标准配发作战服。配有轻型凯夫拉碎片，有助于防御刺击武器和子弹。
+  name: "USASF Security Forces Fatigues"
+  description: "Standard-issue USASF SECFOR fatigues. They have shards of light Kevlar to help protect against stabbing weapons and bullets."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/USASFSecurityForces/uniform.rsi
@@ -36,8 +36,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: AU14LACNPilotJumpsuit
-  name: LACN 机组连身衣
-  description: 一件标准的LACN空勤连身衣。它带有轻型凯夫拉碎片，有助于防御弹片。
+  name: "LACN Aircrew Jumpsuit"
+  description: "A standard LACN Aircrew Jumpsuit. It has shards of light Kevlar to help protect against shrapnel."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Flightcrew/LACNshipjumpsuit.rsi
@@ -45,8 +45,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMULACNCommandoUniform
-  name: LACN突击队迷彩服
-  description: LACN海军突击队穿着的混合图案迷彩服。它们带有轻型凯夫拉碎片，有助于抵御刺击武器和子弹。
+  name: "LACN commando fatigues"
+  description: "Mixed-pattern fatigues worn by the Naval Commandos of the LACN. They have shards of light Kevlar to help protect against stabbing weapons and bullets."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Commandos/LACNmixedjungleuniform.rsi
@@ -62,8 +62,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMULACNEngineerFieldUniform
-  name: LACN工程部外勤制服
-  description: LACN舰载工程部人员穿着的战地制服。
+  name: "LACN engineering field uniform"
+  description: "A field uniform worn by LACN shipboard engineering personnel."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Engineering/LACNengifieldjacket.rsi
@@ -71,8 +71,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMULACNEngineerJumpsuit
-  name: LACN工程部连体工作服
-  description: LACN舰载工程部人员穿的工作连体服。
+  name: "LACN engineering coveralls"
+  description: "Work coveralls worn by LACN shipboard engineering personnel."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Engineering/LACNengijumpsuit.rsi
@@ -80,8 +80,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMULACNMedicalFieldUniform
-  name: LACN医疗现场制服
-  description: LACN舰载医务人员穿着的战地制服。
+  name: "LACN medical field uniform"
+  description: "A field uniform worn by LACN shipboard medical personnel."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Medical/LACNmedfieldjacket.rsi
@@ -89,8 +89,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMULACNRequisitionsFieldUniform
-  name: LACN 征用野战制服
-  description: LACN征用与后勤人员穿着的野战制服。
+  name: "LACN requisitions field uniform"
+  description: "A field uniform worn by LACN requisitions and logistics personnel."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Requisitions/LACNreqfieldjacket.rsi
@@ -98,8 +98,8 @@
 - type: entity
   parent: [RMCMarineUniformBase, RMCAlternateFoldableUniformBase]
   id: CMULACNMPUniform
-  name: 拉美和加勒比国家共同体军事警察制服
-  description: 拉肯舰载宪兵所穿的制服。
+  name: "LACN military police uniform"
+  description: "A uniform worn by the LACN shipboard military police."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/MilitaryPolice/LACNMPuniform.rsi
@@ -107,8 +107,8 @@
 - type: entity
   parent: RMCMarineUniformBase
   id: CMULACNServiceUniform
-  name: LACN服务部制服
-  description: 拉丁美洲殖民海军委任军官所穿的礼服。
+  name: "LACN service uniform"
+  description: "A service uniform worn by commissioned officers of the Latin American Colonial Navy."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Officers/LACNserviceuniform.rsi
@@ -116,8 +116,8 @@
 - type: entity
   parent: RMCMarineUniformBase
   id: CMULACNMedicalScrubs
-  name: LACN医用洗手服
-  description: LACN舰载医务人员穿的手术服。它们由一种特殊纤维制成，能提供针对生物危害的轻微防护。
+  name: "LACN medical scrubs"
+  description: "Scrubs worn by LACN shipboard medical personnel. They're made of a special fiber that provides minor protection against biohazards."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Medical/LACNmedscrubs.rsi
@@ -125,8 +125,8 @@
 - type: entity
   parent: RMCMarineUniformBase
   id: CMULACNSurgicalScrubs
-  name: LACN手术服
-  description: LACN舰载医务人员穿的手术服。它们由一种特殊纤维制成，可提供对生物危害的轻微防护。
+  name: "LACN surgical scrubs"
+  description: "Surgical scrubs worn by LACN shipboard medical personnel. They're made of a special fiber that provides minor protection against biohazards."
   components:
   - type: Sprite
     sprite: CMU14/Clothing/LACN/LACNRedux/Shipside/Medical/LACNmedscrubs2.rsi
