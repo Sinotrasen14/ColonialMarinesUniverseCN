@@ -67,7 +67,7 @@ public sealed partial class NuclearWarSystem
         }
 
         // Older Solaris maps do not have markers; nothing else has a known layout to fall back to.
-        if (_surfaceMap != "SolarisRidge")
+        if (_surfaceMap != "SolarisRidgeNuclear")
             return null;
 
         var legacyBomb = new EntityCoordinates(grid, 52.5f, -110.5f);
