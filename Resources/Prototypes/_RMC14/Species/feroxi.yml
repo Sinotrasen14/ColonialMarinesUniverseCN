@@ -3,7 +3,7 @@
 - type: species
   id: Feroxi
   name: species-name-feroxi
-  roundStart: false
+  roundStart: true
   prototype: RMCMobFeroxi
   defaultSkinTone: "#985629"
   dollPrototype: AppearanceFeroxi
@@ -92,16 +92,16 @@
       LegRight: OrganFeroxiLegRight
       FootLeft: OrganFeroxiFootLeft
       FootRight: OrganFeroxiFootRight
-      Brain: OrganHumanBrain
-      Eyes: OrganHumanEyes
+      Brain: CMUOrganHumanBrain
+      Eyes: CMUOrganHumanEyes
       Tongue: OrganHumanTongue
       Appendix: OrganHumanAppendix
       Ears: OrganHumanEars
-      Lungs: OrganHumanLungs
-      Heart: OrganHumanHeart
-      Stomach: OrganHumanStomach
-      Liver: OrganHumanLiver
-      Kidneys: OrganHumanKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: HumanoidProfile
     species: Feroxi
     voice: RMCMaleFeroxi
@@ -134,7 +134,7 @@
     sprite: _RMC14/Mobs/Feroxi/parts.rsi
 
 - type: entity
-  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorsoSexed, OrganBaseTorso, OrganFeroxiExternal ]
   id: OrganFeroxiTorso
   components:
   - type: VisualOrganMarkings
@@ -142,7 +142,7 @@
     - enum.HumanoidVisualLayers.UndergarmentTop
 
 - type: entity
-  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHeadSexed, OrganBaseHead, OrganFeroxiExternal ]
   id: OrganFeroxiHead
   components:
   - type: VisualOrganMarkings
@@ -152,33 +152,33 @@
     - enum.HumanoidVisualLayers.HeadSide
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganFeroxiExternal ]
   id: OrganFeroxiArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganFeroxiExternal ]
   id: OrganFeroxiArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganFeroxiExternal ]
   id: OrganFeroxiHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganFeroxiExternal ]
   id: OrganFeroxiHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganFeroxiExternal ]
   id: OrganFeroxiLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganFeroxiExternal ]
   id: OrganFeroxiLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganFeroxiExternal ]
   id: OrganFeroxiFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganFeroxiExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganFeroxiExternal ]
   id: OrganFeroxiFootRight

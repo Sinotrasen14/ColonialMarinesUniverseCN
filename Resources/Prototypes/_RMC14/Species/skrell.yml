@@ -3,7 +3,7 @@
 - type: species
   id: Skrell
   name: species-name-skrell
-  roundStart: false
+  roundStart: true
   prototype: RMCMobSkrell
   defaultSkinTone: "#8cd7a3"
   dollPrototype: AppearanceSkrell
@@ -96,16 +96,16 @@
       LegRight: OrganSkrellLegRight
       FootLeft: OrganSkrellFootLeft
       FootRight: OrganSkrellFootRight
-      Brain: OrganHumanBrain
+      Brain: CMUOrganHumanBrain
       Eyes: OrganSkrellEyes
       Tongue: OrganHumanTongue
       Appendix: OrganHumanAppendix
       Ears: OrganHumanEars
-      Lungs: OrganHumanLungs
-      Heart: OrganHumanHeart
-      Stomach: OrganHumanStomach
-      Liver: OrganHumanLiver
-      Kidneys: OrganHumanKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: HumanoidProfile
     species: Skrell
     voice: RMCMaleSkrell
@@ -136,7 +136,7 @@
     sprite: _RMC14/Mobs/Skrells/parts.rsi
 
 - type: entity
-  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorsoSexed, OrganBaseTorso, OrganSkrellExternal ]
   id: OrganSkrellTorso
   components:
   - type: VisualOrganMarkings
@@ -144,7 +144,7 @@
     - enum.HumanoidVisualLayers.UndergarmentTop
 
 - type: entity
-  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHeadSexed, OrganBaseHead, OrganSkrellExternal ]
   id: OrganSkrellHead
   components:
   - type: VisualOrganMarkings
@@ -152,37 +152,37 @@
     - enum.HumanoidVisualLayers.Hair
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganSkrellExternal ]
   id: OrganSkrellArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganSkrellExternal ]
   id: OrganSkrellArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganSkrellExternal ]
   id: OrganSkrellHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganSkrellExternal ]
   id: OrganSkrellHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganSkrellExternal ]
   id: OrganSkrellLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganSkrellExternal ]
   id: OrganSkrellLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganSkrellExternal ]
   id: OrganSkrellFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganSkrellExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganSkrellExternal ]
   id: OrganSkrellFootRight
 
 - type: entity
-  parent: [ OrganSkrellVisual, OrganBaseEyes, OrganHumanInternal ]
+  parent: [ CMUOrganSpeciesEyes, OrganSkrellVisual, OrganBaseEyes, OrganHumanInternal ]
   id: OrganSkrellEyes

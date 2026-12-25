@@ -596,6 +596,10 @@ namespace Content.Shared.Preferences
             var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
             var random = IoCManager.Resolve<IRobustRandom>();
 
+            // CMU14: other species are a player's choice. New accounts, corpses and ghost roles stay human.
+            if (ignoredSpecies?.Contains(DefaultSpecies) != true)
+                return prototypeManager.Index(DefaultSpecies);
+
             var pool = prototypeManager.EnumeratePrototypes<SpeciesPrototype>()
                 .Where(x => ignoredSpecies == null ? x.RoundStart : x.RoundStart && !ignoredSpecies.Contains(x.ID))
                 .ToArray();

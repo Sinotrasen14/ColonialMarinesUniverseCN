@@ -2,7 +2,7 @@
   save: false
   parent:
   - AppearanceVulpkanin
-  - RMCBaseMobSpeciesOrganic
+  - CMUBaseMobPlayableSpecies
   id: RMCMobVulpkanin
   name: "Urist C.M McVulp"
   suffix: RMC14
@@ -21,16 +21,16 @@
       LegRight: OrganVulpkaninLegRight
       FootLeft: OrganVulpkaninFootLeft
       FootRight: OrganVulpkaninFootRight
-      Brain: OrganVulpkaninBrain
+      Brain: CMUOrganHumanBrain
       Eyes: OrganVulpkaninEyes
       Tongue: OrganVulpkaninTongue
       Appendix: OrganVulpkaninAppendix
       Ears: OrganVulpkaninEars
-      Lungs: OrganVulpkaninLungs
-      Heart: OrganVulpkaninHeart
-      Stomach: OrganVulpkaninStomach
-      Liver: OrganVulpkaninLiver
-      Kidneys: OrganVulpkaninKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: Icon
     sprite: _RMC14/Mobs/Vulpkanin/parts.rsi
     state: full

@@ -3,7 +3,7 @@
 - type: species
   id: Avali
   name: species-name-avali
-  roundStart: false
+  roundStart: true
   prototype: CMMobAvali
   dollPrototype: AppearanceAvali
   skinColoration: Hues
@@ -98,16 +98,16 @@
       LegRight: OrganAvaliLegRight
       FootLeft: OrganAvaliFootLeft
       FootRight: OrganAvaliFootRight
-      Brain: OrganHumanBrain
+      Brain: CMUOrganHumanBrain
       Eyes: OrganAvaliEyes
       Tongue: OrganHumanTongue
       Appendix: OrganHumanAppendix
       Ears: OrganHumanEars
-      Lungs: OrganHumanLungs
-      Heart: OrganHumanHeart
-      Stomach: OrganHumanStomach
-      Liver: OrganHumanLiver
-      Kidneys: OrganHumanKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: HumanoidProfile
     species: Avali
     voice: RMCMaleAvali
@@ -140,7 +140,7 @@
     sprite: _RMC14/Mobs/Avali/parts.rsi
 
 - type: entity
-  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorsoSexed, OrganBaseTorso, OrganAvaliExternal ]
   id: OrganAvaliTorso
   components:
   - type: VisualOrganMarkings
@@ -148,7 +148,7 @@
     - enum.HumanoidVisualLayers.UndergarmentTop
 
 - type: entity
-  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHeadSexed, OrganBaseHead, OrganAvaliExternal ]
   id: OrganAvaliHead
   components:
   - type: VisualOrganMarkings
@@ -157,37 +157,37 @@
     - enum.HumanoidVisualLayers.HeadSide
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganAvaliExternal ]
   id: OrganAvaliArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganAvaliExternal ]
   id: OrganAvaliArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganAvaliExternal ]
   id: OrganAvaliHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganAvaliExternal ]
   id: OrganAvaliHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganAvaliExternal ]
   id: OrganAvaliLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganAvaliExternal ]
   id: OrganAvaliLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganAvaliExternal ]
   id: OrganAvaliFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganAvaliExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganAvaliExternal ]
   id: OrganAvaliFootRight
 
 - type: entity
-  parent: [ OrganAvaliVisual, OrganBaseEyes, OrganHumanInternal ]
+  parent: [ CMUOrganSpeciesEyes, OrganAvaliVisual, OrganBaseEyes, OrganHumanInternal ]
   id: OrganAvaliEyes

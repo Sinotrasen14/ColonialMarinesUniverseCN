@@ -1,3 +1,4 @@
+species-name-feroxi = 费罗西
 marking-FeroxiEars = 耳朵
 marking-FeroxiEars-feroxi-ears = 基础耳朵
 marking-FeroxiEars-feroxi-ears-inner = 内耳
