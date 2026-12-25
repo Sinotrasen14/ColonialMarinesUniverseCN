@@ -90,38 +90,7 @@ public abstract partial class SharedFlashSystem : EntitySystem
         args.Handled = true;
         foreach (var target in args.HitEntities)
         {
-            // A single melee flash blinds but does not stun; a second hit within
-            // the window stuns the target.
-            var now = _timing.CurTime;
-            var stun = false;
-            if (TryComp<FlashHitCounterComponent>(target, out var counter) && counter.ExpiresAt > now)
-            {
-                counter.Count++;
-                if (counter.Count >= 2)
-                {
-                    stun = true;
-                    counter.Count = 0;
-                }
-                Dirty(target, counter);
-            }
-            else
-            {
-                if (counter != null)
-                {
-                    counter.Count = 1;
-                    counter.ExpiresAt = now + ent.Comp.MeleeDuration;
-                    Dirty(target, counter);
-                }
-                else
-                {
-                    var newCounter = AddComp<FlashHitCounterComponent>(target);
-                    newCounter.Count = 1;
-                    newCounter.ExpiresAt = now + ent.Comp.MeleeDuration;
-                    Dirty(target, newCounter);
-                }
-            }
-
-            Flash(target, args.User, ent.Owner, ent.Comp.MeleeDuration, ent.Comp.SlowTo, melee: true, stunDuration: stun ? ent.Comp.MeleeStunDuration : null);
+            Flash(target, args.User, ent.Owner, ent.Comp.MeleeDuration, ent.Comp.SlowTo, melee: true, stunDuration: ent.Comp.MeleeStunDuration);
         }
 
         EntityUid? firstTarget = args.HitEntities.Count > 0 ? args.HitEntities[0] : null; // Just pick the first hit entity.
