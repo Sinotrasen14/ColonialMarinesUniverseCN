@@ -101,25 +101,10 @@ public sealed class NuclearWarTest
         Assert.That(rule.Deadline, Is.EqualTo(TimeSpan.FromSeconds(1200)));
     }
 
-    private static CMUNuclearPrinterComponent RepairedPrinter()
-    {
-        var printer = new CMUNuclearPrinterComponent();
-        foreach (var quality in new[] { "Welding", "Screwing", "Anchoring" })
-        {
-            Assert.That(printer.Broken, Is.True);
-            Assert.That(printer.RequiredTool.Id, Is.EqualTo(quality));
-            var revision = printer.Revision;
-            Assert.That(printer.CompleteRepairStep(revision), Is.True);
-            Assert.That(printer.CompleteRepairStep(revision), Is.False);
-        }
-        Assert.That(printer.Broken, Is.False);
-        return printer;
-    }
-
     [Test]
     public void StagesRequireSeparateStartsAndCannotCompleteTwice()
     {
-        var printer = RepairedPrinter();
+        var printer = new CMUNuclearPrinterComponent();
         var now = TimeSpan.Zero;
         for (var stage = 1; stage <= NuclearRules.Stages; stage++)
         {
@@ -137,15 +122,14 @@ public sealed class NuclearWarTest
     [Test]
     public void InterruptionPreservesCheckpointsAndInvalidatesPendingInteractions()
     {
-        var printer = RepairedPrinter();
+        var printer = new CMUNuclearPrinterComponent();
         printer.Completed = 3;
         printer.StageEnd = TimeSpan.FromSeconds(90);
         var revision = printer.Revision;
         Assert.That(printer.Progress(TimeSpan.FromSeconds(45)), Is.EqualTo(0.7f).Within(0.001f));
-        printer.Interrupt();
+        Assert.That(printer.AbortStage(), Is.True);
         Assert.That(printer.Progress(TimeSpan.FromSeconds(45)), Is.EqualTo(0.6f).Within(0.001f));
-        Assert.That(printer.Broken, Is.True);
-        Assert.That(printer.RequiredTool.Id, Is.EqualTo("Welding"));
+        Assert.That(printer.CanRun, Is.True);
         Assert.That(printer.Revision, Is.Not.EqualTo(revision));
         Assert.That(printer.CompleteStageAndGetReward(TimeSpan.FromSeconds(100)), Is.Zero);
         Assert.That(printer.Completed, Is.EqualTo(3));
@@ -158,7 +142,7 @@ public sealed class NuclearWarTest
         var total = 0;
         for (var i = 0; i < 3; i++)
         {
-            var printer = RepairedPrinter();
+            var printer = new CMUNuclearPrinterComponent();
             for (var stage = 1; stage <= NuclearRules.Stages; stage++)
             {
                 var end = TimeSpan.FromSeconds(stage * NuclearRules.StageSeconds);
@@ -176,7 +160,7 @@ public sealed class NuclearWarTest
     [Test]
     public void CompletedPrinterCanReprintWithExistingOrSubmittedDisks()
     {
-        var printer = RepairedPrinter();
+        var printer = new CMUNuclearPrinterComponent();
         printer.Completed = printer.Total;
         printer.Printed = true;
         printer.Disks.Add(new EntityUid(1));
@@ -185,15 +169,12 @@ public sealed class NuclearWarTest
 
         printer.Submitted = true;
         Assert.That(printer.CanRun, Is.True);
-
-        printer.Interrupt();
-        Assert.That(printer.CanRun, Is.False);
     }
 
     [Test]
     public void PowerLossDropsOnlyTheRunningSegment()
     {
-        var printer = RepairedPrinter();
+        var printer = new CMUNuclearPrinterComponent();
         printer.StageEnd = TimeSpan.FromSeconds(NuclearRules.StageSeconds);
         printer.CompleteStageAndGetReward(TimeSpan.FromSeconds(NuclearRules.StageSeconds));
         printer.StageEnd = TimeSpan.FromSeconds(NuclearRules.StageSeconds * 2);
@@ -202,7 +183,7 @@ public sealed class NuclearWarTest
         Assert.That(printer.AbortStage(), Is.True);
         Assert.That(printer.StageEnd, Is.Null);
         Assert.That(printer.Completed, Is.EqualTo(1));
-        Assert.That(printer.Broken, Is.False);
+        Assert.That(printer.CanRun, Is.True);
         Assert.That(printer.Revision, Is.EqualTo(revision + 1));
         Assert.That(printer.AbortStage(), Is.False);
     }

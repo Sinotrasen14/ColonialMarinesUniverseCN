@@ -63,7 +63,6 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             RestoreTowerTakeover();
         });
         SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractHandEvent>(OnPrinter);
-        SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractUsingEvent>(OnRepair);
         SubscribeLocalEvent<CMUNuclearPrinterComponent, NuclearWorkEvent>(OnWork);
         SubscribeLocalEvent<CMUNuclearTargetComponent, InteractUsingEvent>(OnInsert);
         SubscribeLocalEvent<CMUNuclearTargetComponent, InteractHandEvent>(OnActivate);
@@ -139,26 +138,6 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         !HasComp<XenoComponent>(uid) && TryComp(uid, out NpcFactionMemberComponent? faction) &&
         ThreatRuleHelper.HasFaction(faction, "govfor");
 
-    private void OnRepair(Entity<CMUNuclearPrinterComponent> ent, ref InteractUsingEvent args)
-    {
-        var printer = ent.Comp;
-        if (args.Handled || !printer.Broken || Objective() is not { Deadline: null } rule ||
-            !rule.Printers.Contains(ent.Owner))
-            return;
-
-        args.Handled = true;
-        var quality = printer.RequiredTool;
-        if (!_tools.HasQuality(args.Used, quality))
-        {
-            _popup.PopupEntity(Loc.GetString(printer.RepairHint), ent, args.User);
-            return;
-        }
-
-        _tools.UseTool(args.Used, args.User, ent.Owner, 10f, quality,
-            new NuclearWorkEvent { Revision = printer.Revision },
-            fuel: quality.Id == "Welding" ? 1f : 0f, duplicateCondition: DuplicateConditions.All);
-    }
-
     private void OnPrinter(Entity<CMUNuclearPrinterComponent> ent, ref InteractHandEvent args)
     {
         if (args.Handled || Objective() is not { Deadline: null } rule || !rule.Printers.Contains(ent.Owner))
@@ -173,7 +152,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             return;
         }
 
-        if (printer.Broken || printer.StageEnd == null)
+        if (printer.StageEnd == null)
             return;
 
         StartPrinterWork(ent, args.User, 8);
@@ -201,22 +180,9 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             Objective() is not { Deadline: null } rule || !rule.Printers.Contains(ent.Owner))
             return;
 
-        if (args.Used is { } tool)
-        {
-            if (!printer.Broken || !_tools.HasQuality(tool, printer.RequiredTool) ||
-                !printer.CompleteRepairStep(args.Revision))
-                return;
-
-            args.Handled = true;
-            var hint = printer.Broken ? printer.RepairHint : "cmu-nw-repaired";
-            _popup.PopupEntity(Loc.GetString(hint), ent, args.User);
-            UpdatePrinterUi(ent, rule);
-            return;
-        }
-
         if (HasComp<XenoComponent>(args.User) && printer.StageEnd != null)
         {
-            printer.Interrupt();
+            printer.AbortStage();
             args.Handled = true;
             _popup.PopupEntity(Status(printer), ent, ProgressViewers(ent.Owner), true);
             UpdatePrinterUi(ent, rule);
@@ -312,7 +278,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             printer.Completed < printer.Total ? "ready" : printer.Printed ? "replace" : "print";
         var state = printer.StageEnd is { } end
             ? (end - Timing.CurTime).ToString(@"mm\:ss")
-            : Loc.GetString(printer.Broken ? printer.RepairHint : "cmu-nw-" + key);
+            : Loc.GetString("cmu-nw-" + key);
         return Loc.GetString("cmu-nw-row", ("color", Loc.GetString("cmu-nw-" + printer.Channel)),
             ("done", printer.Completed), ("total", printer.Total), ("state", state));
     }

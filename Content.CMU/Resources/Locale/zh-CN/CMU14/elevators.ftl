@@ -1,5 +1,5 @@
 cmu-elevator-title = 电梯控制
-cmu-elevator-floor = 地板 {$floor}
+cmu-elevator-floor = {$floor} 楼
 cmu-elevator-select-floor = 您现在在{$floor}层。请选择目的楼层。
 cmu-elevator-disabled = 电梯无法使用。
 cmu-elevator-invalid-rail-outline = 电梯需要在控制装置周围有轨道、墙壁或门的轮廓，最多只能开一侧。

@@ -71,7 +71,7 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     public bool Finished;
 }
 
-/// <summary>The welder, screwdriver and wrench steps that bring a broken printer or drill back up.</summary>
+/// <summary>The welder, screwdriver and wrench steps that bring a broken drill back up.</summary>
 public sealed class NuclearRepair
 {
     private static readonly (ProtoId<ToolQualityPrototype> Quality, string Hint)[] Repairs =
@@ -94,21 +94,6 @@ public sealed class NuclearRepair
 public sealed partial class CMUNuclearPrinterComponent : Component
 {
     [DataField(required: true)] public string Channel = default!;
-    private readonly NuclearRepair _repair = new();
-    public bool Broken => _repair.Broken;
-    public ProtoId<ToolQualityPrototype> RequiredTool => _repair.RequiredTool;
-    public string RepairHint => _repair.Hint;
-
-    public bool CompleteRepairStep(int revision)
-    {
-        if (!Broken || revision != Revision)
-            return false;
-
-        _repair.Advance();
-        Revision++;
-        return true;
-    }
-
     public int Completed;
     /// <summary>Stages needed before the disk can print. Admins can change it; a stage's length stays the same.</summary>
     public int Total = NuclearRules.Stages;
@@ -117,7 +102,7 @@ public sealed partial class CMUNuclearPrinterComponent : Component
     public readonly List<EntityUid> Disks = new();
     public bool Submitted;
     public bool Printed;
-    public bool CanRun => !Broken && StageEnd == null && (!Submitted || Completed >= Total);
+    public bool CanRun => StageEnd == null && (!Submitted || Completed >= Total);
 
     public float Progress(TimeSpan now)
     {
@@ -155,7 +140,7 @@ public sealed partial class CMUNuclearPrinterComponent : Component
         Revision++;
     }
 
-    /// <summary>Power loss drops the running segment but, unlike a xeno, leaves the repairs intact.</summary>
+    /// <summary>Power loss or a xeno drops the running segment. Finished ones stay, and it can be run again at once.</summary>
     public bool AbortStage()
     {
         if (StageEnd == null)
@@ -164,13 +149,6 @@ public sealed partial class CMUNuclearPrinterComponent : Component
         StageEnd = null;
         Revision++;
         return true;
-    }
-
-    public void Interrupt()
-    {
-        StageEnd = null;
-        _repair.Reset();
-        Revision++;
     }
 }
 
