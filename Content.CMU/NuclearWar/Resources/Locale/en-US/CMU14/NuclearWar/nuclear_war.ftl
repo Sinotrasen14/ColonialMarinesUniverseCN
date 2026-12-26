@@ -131,10 +131,14 @@ cmu-nw-income-funds = [color=#CECECE][font size=16][bold]APOLLO MK.II - 后勤�
     过去 { $minutes } 分钟，我部后勤账户共入账 ${ $total }。款项来源如下：
     { $lines }
 
+    个人账户：每人入账 ${ $personal }。
+
     各单位继续执行任务。[/font][/color]
 cmu-nw-income-funds-none = [color=#CECECE][font size=16][bold]APOLLO MK.II - 后勤结算[/bold][/font][/color][color=#FFB454][font size=14]
 
-    过去 { $minutes } 分钟，我部后勤账户没有任何入账。请各单位尽快为后续补给筹措资金。[/font][/color]
+    过去 { $minutes } 分钟，我部后勤账户没有任何入账。请各单位尽快为后续补给筹措资金。
+
+    个人账户：每人入账 ${ $personal }。[/font][/color]
 cmu-nw-income-funds-line = · { $source }：${ $amount }
 cmu-nw-income-funds-printer = 磁盘终端数据回传
 cmu-nw-income-funds-drill = 钻井矿石出口

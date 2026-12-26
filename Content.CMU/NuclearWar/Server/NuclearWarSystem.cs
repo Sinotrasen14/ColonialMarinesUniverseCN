@@ -75,6 +75,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         InitializeBuildings();
         InitializeDrills();
         InitializeIncome();
+        InitializePersonal();
         InitializeEvolution();
     }
 
@@ -384,6 +385,9 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
     private void GrantStageReward(EntityUid uid, CMUNuclearPrinterComponent printer, int reward)
     {
+        if (reward > 0 && Active() is { } rule)
+            PayPersonalAccounts(rule);
+
         reward = NuclearRules.ScaledReward(reward, _players.PlayerCount);
         if (reward <= 0)
             return;

@@ -49,6 +49,7 @@ public sealed partial class NuclearWarSystem
     {
         rule.Funds.Take();
         rule.Resin.Take();
+        rule.PersonalFunds = 0;
         rule.NextIncomeReport = Timing.CurTime + TimeSpan.FromMinutes(NuclearRules.IncomeReportMinutes);
     }
 
@@ -58,22 +59,26 @@ public sealed partial class NuclearWarSystem
             return;
 
         rule.NextIncomeReport += TimeSpan.FromMinutes(NuclearRules.IncomeReportMinutes);
-        _marineAnnounce.AnnounceToMarines(IncomeReport("funds", rule.Funds), faction: "govfor");
+        _marineAnnounce.AnnounceToMarines(IncomeReport("funds", rule.Funds, rule.PersonalFunds), faction: "govfor");
+        rule.PersonalFunds = 0;
         _xenoAnnounce.AnnounceToHive(EntityUid.Invalid, _distress.TheHive, IncomeReport("resin", rule.Resin),
             new BioscanComponent().XenoSound);
     }
 
-    private string IncomeReport(string kind, NuclearIncome income)
+    private string IncomeReport(string kind, NuclearIncome income, int personal = 0)
     {
         var sources = income.Take();
         if (sources.Count == 0)
-            return Loc.GetString($"cmu-nw-income-{kind}-none", ("minutes", NuclearRules.IncomeReportMinutes));
+            return Loc.GetString($"cmu-nw-income-{kind}-none",
+                ("minutes", NuclearRules.IncomeReportMinutes),
+                ("personal", personal));
 
         var lines = sources.Select(entry => Loc.GetString($"cmu-nw-income-{kind}-line",
             ("source", Loc.GetString($"cmu-nw-income-{kind}-{entry.Source}")), ("amount", entry.Amount)));
         return Loc.GetString($"cmu-nw-income-{kind}",
             ("minutes", NuclearRules.IncomeReportMinutes),
             ("total", sources.Sum(entry => entry.Amount)),
-            ("lines", string.Join("\n", lines)));
+            ("lines", string.Join("\n", lines)),
+            ("personal", personal));
     }
 }

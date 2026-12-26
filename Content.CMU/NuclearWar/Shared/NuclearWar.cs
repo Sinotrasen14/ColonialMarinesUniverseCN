@@ -30,6 +30,10 @@ public static class NuclearRules
     public const int RewardPlayers = 20;
     /// <summary>A stage reward in proportion to the players online.</summary>
     public static int ScaledReward(int reward, int players) => reward * players / RewardPlayers;
+    /// <summary>What everyone's own bank account holds when they spawn.</summary>
+    public const int PersonalStartingFunds = 500;
+    /// <summary>What a finished printer stage pays into each living marine's own account.</summary>
+    public const int PersonalStageReward = 100;
     public const int DrillIncomeSeconds = 60;
     /// <summary>How often each side hears what it earned.</summary>
     public const int IncomeReportMinutes = 15;
