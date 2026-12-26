@@ -367,7 +367,9 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             var refund = EnsureComp<CMUXenoEvolutionRefundComponent>(xeno);
             refund.PreviousCaste = oldPrototype.ID;
             refund.EvolvedAt = _timing.CurTime;
-            refund.Points = args.OldXeno.Comp.Max;
+            // CMU14: castes that need no points must not hand out any.
+            // refund.Points = args.OldXeno.Comp.Max;
+            refund.Points = FixedPoint2.Min(args.OldXeno.Comp.Points, args.OldXeno.Comp.Max);
         }
         // CMU14 End
 
@@ -623,6 +625,9 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
             return false;
         }
+
+        if (!CMUShrikeCooldownPopup(xeno, prototype, hive, doPopup)) // CMU14
+            return false;
 
         // TODO RMC14 only allow evolving towards Queen if none is alive
         if (!xeno.Comp.CanEvolveWithoutGranter &&

@@ -36,6 +36,7 @@
     - CMUActionXenoUnrelentingForce
     - CMUActionXenoPsychicCure
     - ActionXenoPheromones
+    - CMUActionXenoWordShrike
     - ActionXenoPsychicWhisper
     - ActionXenoTransferPlasma
     - ActionXenoPlantWeeds
@@ -58,6 +59,9 @@
   - type: XenoPheromones
     pheromonesMultiplier: 3
     pheroSuffix: strong
+  - type: XenoWordQueen # Announcements to the hive, like the Queen
+    header: cmu-xeno-shrike-words-header
+    announcementOverlay: CMUAnnouncementXenoShrike
   - type: XenoPsychicCommunication
     whisperRange: 7
   - type: XenoPlasma
@@ -102,6 +106,12 @@
         - XenoHeavy
   - type: RMCXenoDamageVisuals
     prefix: shrike
+  - type: TacticalMapUser # Draws on the live map, like the Queen
+    xenos: true
+    canDraw: true
+    liveUpdate: true
+  - type: TacticalMapLiveUpdateOnOvi
+    enabled: false
   - type: TacticalMapIcon
     icon:
       sprite: /Textures/_RMC14/Interface/map_blips.rsi

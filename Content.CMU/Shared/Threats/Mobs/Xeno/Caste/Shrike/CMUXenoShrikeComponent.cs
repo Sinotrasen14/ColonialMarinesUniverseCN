@@ -9,6 +9,10 @@ namespace Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 [Access(typeof(CMUXenoShrikeSystem))]
 public sealed partial class CMUXenoShrikeComponent : Component
 {
+    /// <summary>How long after a Shrike dies before its hive can have another.</summary>
+    [DataField]
+    public TimeSpan RespawnCooldown = TimeSpan.FromMinutes(3);
+
     [DataField]
     public float FlingDistance = 3;
 
