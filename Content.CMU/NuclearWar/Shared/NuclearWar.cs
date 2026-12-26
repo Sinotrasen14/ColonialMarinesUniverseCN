@@ -25,8 +25,8 @@ public static class NuclearRules
     /// <summary>Govfor's requisitions budget when Crash starts. After that only the printers and drills pay.</summary>
     public const int CrashStartingFunds = 1000;
     /// <summary>What finishing a printer stage pays with <see cref="RewardPlayers"/> online; see <see cref="ScaledReward"/>.</summary>
-    public const int StageReward = 500;
-    public const int FinalStageReward = 2500;
+    public const int StageReward = 375;
+    public const int FinalStageReward = 1875;
     public const int RewardPlayers = 20;
     /// <summary>A stage reward in proportion to the players online.</summary>
     public static int ScaledReward(int reward, int players) => reward * players / RewardPlayers;
