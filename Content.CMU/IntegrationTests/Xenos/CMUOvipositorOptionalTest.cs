@@ -60,7 +60,8 @@ public sealed class CMUOvipositorOptionalTest : GameTest
         await Server.WaitAssertion(() =>
         {
             config.SetCVar(RMCCVars.RMCEvolutionPointsRequireOvipositorMinutes, oldMinutes);
-            var points = SEntMan.GetComponent<XenoEvolutionComponent>(drone).Points.Float();
+            var gained = SEntMan.GetComponent<XenoEvolutionComponent>(drone).Points;
+            var points = gained.Float();
             if (rule.Valid)
                 SEntMan.DeleteEntity(rule);
 
