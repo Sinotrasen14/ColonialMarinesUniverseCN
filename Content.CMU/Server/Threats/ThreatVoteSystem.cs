@@ -99,6 +99,25 @@ public sealed partial class ThreatVoteSystem : EntitySystem
         _roundJoinBlockedPlayers.UnionWith(heldPlayers);
     }
 
+    /// <summary>
+    ///     Whether the selected threat has seats, but none of these ready players would be held for one.
+    ///     False when the preset or planet offers no threat, as no volunteer could change that.
+    /// </summary>
+    public bool LacksVolunteers(Dictionary<NetUserId, HumanoidCharacterProfile> profiles)
+    {
+        if (!_auRound.UsesPostRoundstartThreatVote() ||
+            _auRound.SelectedPreset?.ID is not { } presetId ||
+            _auRound.GetSelectedPlanet() is not { } planet)
+            return false;
+
+        List<ThreatVoteCandidate> candidates = BuildLegacyCandidates(planet, presetId, Math.Max(1, profiles.Count));
+        if (candidates.Count == 0)
+            return false;
+
+        var threats = candidates.Select(candidate => new ProtoId<ThreatPrototype>(candidate.Threat.ID)).ToList();
+        return !_jobSelection.HasThreatVolunteer(profiles, threats, GetMaxRequiredBodyCount(candidates), presetId);
+    }
+
     public bool TryPrepareThreatVote(Dictionary<NetUserId, HumanoidCharacterProfile> profiles,
         MapId mapId)
     {

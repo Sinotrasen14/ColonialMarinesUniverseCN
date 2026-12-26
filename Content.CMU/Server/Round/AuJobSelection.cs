@@ -41,14 +41,7 @@ public sealed partial class AuJobSelectionSystem : EntitySystem
         var shuffledPlayers = profiles.Keys.ToList();
         _random.Shuffle(shuffledPlayers);
 
-        var assignments = ThreatVoteSelection.BuildHeldAssignments(
-            shuffledPlayers,
-            profiles,
-            candidateThreats,
-            heldBodyCount.Leaders,
-            heldBodyCount.Members,
-            presetId,
-            (player, job) => _players.TryGetSessionById(player, out var session) && _ghostRole.CanPlayForceJob(session, job));
+        var assignments = BuildThreatVotePool(shuffledPlayers, profiles, candidateThreats, heldBodyCount, presetId);
 
         foreach (var assignment in assignments)
         {
@@ -61,6 +54,28 @@ public sealed partial class AuJobSelectionSystem : EntitySystem
         return assignments.Select(assignment => assignment.Player).ToList();
     }
 
+    /// <summary>Whether <see cref="AssignThreatVotePoolJobs"/> would hold anyone, without assigning them.</summary>
+    public bool HasThreatVolunteer(
+        Dictionary<NetUserId, HumanoidCharacterProfile> profiles,
+        IReadOnlyList<ProtoId<ThreatPrototype>> candidateThreats,
+        ThreatVoteBodyCount heldBodyCount,
+        string? presetId)
+        => BuildThreatVotePool(profiles.Keys.ToList(), profiles, candidateThreats, heldBodyCount, presetId).Count > 0;
+
+    private List<ThreatVoteAssignment> BuildThreatVotePool(
+        List<NetUserId> players,
+        Dictionary<NetUserId, HumanoidCharacterProfile> profiles,
+        IReadOnlyList<ProtoId<ThreatPrototype>> candidateThreats,
+        ThreatVoteBodyCount heldBodyCount,
+        string? presetId)
+        => ThreatVoteSelection.BuildHeldAssignments(
+            players,
+            profiles,
+            candidateThreats,
+            heldBodyCount.Leaders,
+            heldBodyCount.Members,
+            presetId,
+            (player, job) => _players.TryGetSessionById(player, out var session) && _ghostRole.CanPlayForceJob(session, job));
 
     public void AssignThreatAndThirdPartyJobs(Dictionary<NetUserId, HumanoidCharacterProfile> profiles)
     {
