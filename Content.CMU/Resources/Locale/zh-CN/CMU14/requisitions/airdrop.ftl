@@ -17,3 +17,13 @@ cmu-airdrop-cooldown = 发射器或信标仍在冷却。
 cmu-airdrop-beacon-lost = 信标信号已丢失。
 cmu-airdrop-covered = 信标不在无遮挡的露天地面上。
 cmu-airdrop-launched = 货物已发射。请远离着陆区！
+
+cmu-asrs-account-faction = 账户：阵营（点击切换）
+cmu-asrs-account-personal = 账户：个人（点击切换）
+cmu-asrs-account-tooltip = 个人购买从你携带的身份卡存款扣款，物品不装箱，直接送到你脚下。每20分钟可购买一次。
+cmu-asrs-personal-ready = 个人账户：送到脚下 | 可用
+cmu-asrs-personal-cooldown = 个人账户：{ $time } 后可再次购买
+cmu-asrs-personal-no-card = 个人账户：未找到身份卡
+cmu-asrs-checkout-personal = 付款成功。物品已送到你脚下。
+cmu-asrs-checkout-cooldown = 订单被拒绝：个人账户仍在冷却。
+cmu-asrs-checkout-no-card = 订单被拒绝：没有可用的身份卡，请佩戴或拿在手上。

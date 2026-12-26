@@ -41,6 +41,7 @@ public sealed partial class RequisitionsItemizedView : Control
     public event Action? ItemsRequested;
     public event Action? BundlesRequested;
     public event Action? PlatformRequested;
+    public event Action? AccountRequested; // CMU14
     public event Action? SearchChanged;
     public event Action? CheckoutRequested;
     public RequisitionsTerminalTheme CatalogTheme => RequisitionsTerminalTheme.Neutral;
@@ -77,6 +78,7 @@ public sealed partial class RequisitionsItemizedView : Control
     public Label PreviewMetaLabel => _layout.PreviewMetaLabel;
     public Button ItemsTabButton => _layout.ItemsTabButton;
     public Button BundlesTabButton => _layout.BundlesTabButton;
+    public Button AccountButton => _layout.AccountButton; // CMU14
     public Button PlatformButton => _layout.PlatformButton;
     public Button CheckoutButton => _layout.CheckoutButton;
     public Button ReceiptDismissButton => _layout.ReceiptDismissButton;
@@ -148,6 +150,7 @@ public sealed partial class RequisitionsItemizedView : Control
 
         ItemsTabButton.OnPressed += _ => { NotifyActivity(); ItemsRequested?.Invoke(); };
         BundlesTabButton.OnPressed += _ => { NotifyActivity(); BundlesRequested?.Invoke(); };
+        AccountButton.OnPressed += _ => { NotifyActivity(); AccountRequested?.Invoke(); }; // CMU14
         PlatformButton.OnPressed += _ => { NotifyActivity(); PlatformRequested?.Invoke(); };
         SearchBar.OnTextChanged += _ => { NotifyActivity(); SearchChanged?.Invoke(); };
         CheckoutButton.OnPressed += _ => CheckoutRequested?.Invoke();
@@ -197,6 +200,7 @@ public sealed partial class RequisitionsItemizedView : Control
 
         theme.ApplyButton(ItemsTabButton, primary: true);
         theme.ApplyButton(BundlesTabButton);
+        theme.ApplyButton(AccountButton); // CMU14
         theme.ApplyButton(PlatformButton);
         manifest.ApplyButton(CheckoutButton, primary: true);
         manifest.ApplyButton(ReceiptDismissButton);

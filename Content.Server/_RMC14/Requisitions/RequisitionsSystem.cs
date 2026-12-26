@@ -106,6 +106,7 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
         _chasmFallingQuery = GetEntityQuery<ChasmFallingComponent>();
         SubscribeLocalEvent<RequisitionsDeliveryComponent, ComponentShutdown>(OnDeliveryShutdown); // CMU14
         InitializeAirdrop(); // CMU14
+        InitializePersonal(); // CMU14
         SubscribeLocalEvent<ColonyAtmComponent, EntInsertedIntoContainerMessage>(OnMoneyInserted);
 
         SubscribeLocalEvent<RequisitionsComputerComponent, MapInitEvent>(OnComputerMapInit);
@@ -247,6 +248,7 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
     private void OnComputerBeforeActivatableUIOpen(Entity<RequisitionsComputerComponent> computer, ref BeforeActivatableUIOpenEvent args)
     {
         EnsureAirdropHold(computer); // CMU14
+        OpenPersonalAccount(computer, args.User); // CMU14
         SetUILastInteracted(computer);
         SendUIState(computer);
     }
@@ -254,6 +256,9 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
     private void OnBuy(Entity<RequisitionsComputerComponent> computer, ref RequisitionsBuyMsg args)
     {
         var actor = args.Actor;
+        if (IsPersonalAccountActive(computer)) // CMU14: bundles are only for the faction account.
+            return;
+
         if (args.Category >= computer.Comp.Categories.Count)
         {
             Log.Error($"Player {ToPrettyString(actor)} tried to buy out of bounds requisitions order: category {args.Category}");

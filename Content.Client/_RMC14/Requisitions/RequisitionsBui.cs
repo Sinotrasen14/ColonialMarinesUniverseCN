@@ -6,6 +6,7 @@ using Content.Client.CMU14.Interface;
 using Content.Shared._RMC14.Requisitions;
 using Content.Shared._RMC14.Requisitions.Components;
 using Content.Shared.CMU14.Requisitions.Airdrop; // CMU14
+using Content.Shared.Item; // CMU14
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
 using Robust.Client.Audio;
@@ -132,6 +133,7 @@ public sealed partial class RequisitionsBui(EntityUid owner, Enum uiKey) : Bound
         _window.ItemizedView.ItemsRequested += () => ShowView(_window, _window.ItemizedView);
         _window.ItemizedView.BundlesRequested += () => ShowView(_window, _window.OrderCategoriesView);
         _window.ItemizedView.PlatformRequested += TrySendPlatformMessage;
+        _window.ItemizedView.AccountRequested += ToggleAccount; // CMU14
         _window.ItemizedView.SearchChanged += RebuildItemizedBrowser;
         _window.ItemizedView.CheckoutRequested += TryCheckout;
         ShowView(_window, _window.ItemizedView);
@@ -237,7 +239,47 @@ public sealed partial class RequisitionsBui(EntityUid owner, Enum uiKey) : Bound
 
         _window.ItemizedView.PlatformButton.Text = platformButtonLabel;
         _window.ItemizedView.PlatformButton.Disabled = platformButtonDisabled;
+        UpdateAccount(uiState); // CMU14
     }
+
+    // CMU14 begin: airdrop tablets can also spend the holder's own money.
+    private bool IsPersonal => _lastState?.Personal is { Active: true };
+
+    private void UpdateAccount(RequisitionsBuiState state)
+    {
+        var view = _window!.ItemizedView;
+        view.AccountButton.Visible = state.Personal != null;
+        view.BundlesTabButton.Visible = !IsPersonal;
+        view.PlatformButton.Visible = !IsPersonal;
+        if (state.Personal is not { } personal)
+            return;
+
+        view.AccountButton.Text = Loc.GetString(personal.Active ? "cmu-asrs-account-personal" : "cmu-asrs-account-faction");
+        view.AccountButton.ToolTip = Loc.GetString("cmu-asrs-account-tooltip");
+        if (!personal.Active)
+            return;
+
+        view.PlatformLabel.Text = !personal.HasCard
+            ? Loc.GetString("cmu-asrs-personal-no-card")
+            : personal.CooldownSeconds > 0
+                ? Loc.GetString("cmu-asrs-personal-cooldown", ("time", FormatTime(personal.CooldownSeconds)))
+                : Loc.GetString("cmu-asrs-personal-ready");
+    }
+
+    private void ToggleAccount()
+    {
+        if (_pendingCheckout == null && _lastState?.Personal is { } personal)
+            SendMessage(new CMUPersonalAccountMsg(!personal.Active));
+    }
+
+    /// <summary>Personal purchases come without a crate, so machines and vehicles are left out.</summary>
+    private bool IsOffered(RequisitionsItemEntry item)
+    {
+        return !IsPersonal ||
+               _prototypes.TryIndex<EntityPrototype>(item.Prototype, out var prototype) &&
+               prototype.TryComp<ItemComponent>(CompName.Get<ItemComponent>(EntMan.ComponentFactory), out _);
+    }
+    // CMU14 end
 
     private void UpdateBudget(RequisitionsBuiState uiState)
     {
@@ -309,6 +351,9 @@ public sealed partial class RequisitionsBui(EntityUid owner, Enum uiKey) : Bound
 
         _window.ItemizedView.FeedbackLabel.Text = Loc.GetString(result.Result switch
         {
+            RequisitionsCheckoutResult.Success when IsPersonal => "cmu-asrs-checkout-personal", // CMU14
+            RequisitionsCheckoutResult.PersonalCooldown => "cmu-asrs-checkout-cooldown", // CMU14
+            RequisitionsCheckoutResult.PersonalNoCard => "cmu-asrs-checkout-no-card", // CMU14
             RequisitionsCheckoutResult.Success => "cmu-asrs-checkout-success",
             RequisitionsCheckoutResult.InvalidOrder => "cmu-asrs-checkout-invalid",
             RequisitionsCheckoutResult.InsufficientFunds => "cmu-asrs-checkout-funds",
@@ -352,6 +397,8 @@ public sealed partial class RequisitionsBui(EntityUid owner, Enum uiKey) : Bound
         for (var catalogIndex = 0; catalogIndex < computer.ItemCatalog.Count; catalogIndex++)
         {
             var item = computer.ItemCatalog[catalogIndex];
+            if (!IsOffered(item)) // CMU14
+                continue;
             if (_selectedItemCategory == FavoritesCategory && !_favorites.Contains(item.Prototype))
                 continue;
             if (_selectedItemCategory == RecentCategory && !_recent.Contains(item.Prototype))
@@ -481,7 +528,8 @@ public sealed partial class RequisitionsBui(EntityUid owner, Enum uiKey) : Bound
         var requests = new List<(RequisitionsItemEntry Item, int Amount)>();
         foreach (var (prototype, amount) in _cart.OrderBy(pair => pair.Key.Id).ToArray())
         {
-            if (computer.ItemCatalog.FirstOrDefault(item => item.Prototype == prototype) is not { } item)
+            if (computer.ItemCatalog.FirstOrDefault(item => item.Prototype == prototype) is not { } item ||
+                !IsOffered(item)) // CMU14
             {
                 _cart.Remove(prototype);
                 continue;

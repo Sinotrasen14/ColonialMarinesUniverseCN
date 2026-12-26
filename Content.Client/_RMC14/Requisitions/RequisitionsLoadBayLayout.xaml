@@ -7,6 +7,7 @@
       </BoxContainer></PanelContainer>
       <BoxContainer Orientation="Horizontal" SeparationOverride="4">
         <Button Name="ItemsTabButton" Text="{Loc 'cmu-asrs-tab-items'}" MinWidth="130"/><Button Name="BundlesTabButton" Text="{Loc 'cmu-asrs-tab-bundles'}" MinWidth="130"/>
+        <Button Name="AccountButton" MinWidth="230" Visible="False"/>
         <Control HorizontalExpand="True"/><Label Name="StyleSubtitleLabel" Text="{Loc 'cmu-asrs-load-control'}"/>
       </BoxContainer>
       <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="8">

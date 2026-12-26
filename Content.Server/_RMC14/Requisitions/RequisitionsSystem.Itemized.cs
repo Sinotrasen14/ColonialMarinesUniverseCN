@@ -507,6 +507,13 @@ public sealed partial class RequisitionsSystem
             }
         }
 
+        // CMU14: paid by the buyer and delivered to them, not to the platform.
+        if (IsPersonalAccountActive(computer))
+        {
+            CheckoutPersonal(computer, actor, args.RequestId, runtime, requested, (int) totalCost);
+            return;
+        }
+
         computer.Comp.Account ??= GetAccount(computer.Comp.Faction);
         if (!TryComp(computer.Comp.Account, out RequisitionsAccountComponent? account) || account.Balance < totalCost)
         {
@@ -527,25 +534,11 @@ public sealed partial class RequisitionsSystem
             return;
         }
 
-        // CMU14: simulate each distinct stock pool once.
-        // var simulated = runtime.Sources.Values
-        //     .Where(source => !source.Unlimited)
-        var simulated = runtime.LimitedSources
-            .ToDictionary(source => source, source => new Dictionary<EntProtoId, int>(source.Current));
-        foreach (var (prototype, request) in requested)
+        // CMU14: personal purchases take their stock the same way.
+        if (!TryReserveItems(runtime, requested))
         {
-            if (!TryConsumeItem(runtime, prototype, request.Amount, simulated))
-            {
-                SendCheckoutResult(computer, actor, args.RequestId, RequisitionsCheckoutResult.InsufficientStock);
-                return;
-            }
-        }
-
-        foreach (var (source, current) in simulated)
-        {
-            source.Current = current;
-            if (!source.IsFull)
-                StartSourceReplenish(source, _timing.CurTime);
+            SendCheckoutResult(computer, actor, args.RequestId, RequisitionsCheckoutResult.InsufficientStock);
+            return;
         }
 
         account.Balance -= (int) totalCost;
@@ -572,6 +565,34 @@ public sealed partial class RequisitionsSystem
             $"{ToPrettyString(actor):actor} bought {itemCount} individual requisitions items in {shipments.Count} shipments for {totalCost}");
         _core.CreateARESLog(computer.Owner, LogCat,
             (string) $"{Name(actor)} bought {itemCount} individual ASRS items for {totalCost}$");
+    }
+
+    // CMU14 method: takes everything from stock, or nothing if any of it has run out.
+    private bool TryReserveItems(
+        ItemizedCatalogRuntime runtime,
+        Dictionary<EntProtoId, (RequisitionsItemEntry Item, int Amount)> requested)
+    {
+        // CMU14: simulate each distinct stock pool once.
+        // var simulated = runtime.Sources.Values
+        //     .Where(source => !source.Unlimited)
+        var simulated = runtime.LimitedSources
+            .ToDictionary(source => source, source => new Dictionary<EntProtoId, int>(source.Current));
+        foreach (var (prototype, request) in requested)
+        {
+            if (!TryConsumeItem(runtime, prototype, request.Amount, simulated))
+            {
+                return false;
+            }
+        }
+
+        foreach (var (source, current) in simulated)
+        {
+            source.Current = current;
+            if (!source.IsFull)
+                StartSourceReplenish(source, _timing.CurTime);
+        }
+
+        return true;
     }
 
     private void SendCheckoutResult(
