@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 06/07/2026 08:50:22
-  entityCount: 24669
+  entityCount: 24674
 maps:
 - 1
 grids:
@@ -175509,5 +175509,32 @@ entities:
     components:
     - type: Transform
       pos: 44.5,40.5
+      parent: 1
+- proto: CMUNuclearDrillSpawnPoint
+  entities:
+  - uid: 24670
+    components:
+    - type: Transform
+      pos: -20.5,15.5
+      parent: 1
+  - uid: 24671
+    components:
+    - type: Transform
+      pos: 31.5,22.5
+      parent: 1
+  - uid: 24672
+    components:
+    - type: Transform
+      pos: -66.5,36.5
+      parent: 1
+  - uid: 24673
+    components:
+    - type: Transform
+      pos: -28.5,71.5
+      parent: 1
+  - uid: 24674
+    components:
+    - type: Transform
+      pos: 26.5,-9.5
       parent: 1
 ...

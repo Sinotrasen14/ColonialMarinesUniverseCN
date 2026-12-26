@@ -5,48 +5,13 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/11/2026 15:52:16
-  entityCount: 11266
+  entityCount: 11270
 maps:
 - 1
 grids:
 - 1
 orphans: []
-nullspace:
-- 7600
-- 7809
-- 7924
-- 11581
-- 11582
-- 11583
-- 11584
-- 11585
-- 11586
-- 11587
-- 11588
-- 11589
-- 11590
-- 11591
-- 11592
-- 11593
-- 11594
-- 11595
-- 11596
-- 11597
-- 11598
-- 11599
-- 11600
-- 11601
-- 11602
-- 11603
-- 11604
-- 11605
-- 11606
-- 11607
-- 11608
-- 11609
-- 11610
-- 11611
-- 27757
+nullspace: []
 tilemap:
   0: Space
   113: CMFloorBlack
@@ -86663,5 +86628,27 @@ entities:
     components:
     - type: Transform
       pos: 39.5,24.5
+      parent: 1
+- proto: CMUNuclearDrillSpawnPoint
+  entities:
+  - uid: 1000000031
+    components:
+    - type: Transform
+      pos: 48.5,51.5
+      parent: 1
+  - uid: 1000000032
+    components:
+    - type: Transform
+      pos: 67.5,19.5
+      parent: 1
+  - uid: 1000000033
+    components:
+    - type: Transform
+      pos: 65.5,88.5
+      parent: 1
+  - uid: 1000000034
+    components:
+    - type: Transform
+      pos: 28.5,46.5
       parent: 1
 ...
