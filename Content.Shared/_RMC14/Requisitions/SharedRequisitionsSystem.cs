@@ -165,7 +165,13 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
             availableSlots,
             GetStockInfo(computer),
             GetItemStockInfo(computer));
+        ApplyPersonalAccount(computer, state); // CMU14
         _ui.SetUiState(computer.Owner, RequisitionsUIKey.Key, state);
+    }
+
+    // CMU14
+    protected virtual void ApplyPersonalAccount(Entity<RequisitionsComputerComponent> computer, RequisitionsBuiState state)
+    {
     }
 
     protected virtual List<RequisitionsStockInfo> GetStockInfo(Entity<RequisitionsComputerComponent> computer)

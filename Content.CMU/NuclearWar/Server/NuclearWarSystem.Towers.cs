@@ -20,6 +20,7 @@ public sealed partial class NuclearWarSystem
         GameRuleStartedEvent args)
     {
         base.Started(uid, component, gameRule, args);
+        AddNuclearEvolutionsToAll();
         if (component.Crash)
             return;
         _towerTakeoverBefore ??= _cfg.GetCVar(RMCCVars.RMCCommunicationTowerXenoTakeoverMinutes);

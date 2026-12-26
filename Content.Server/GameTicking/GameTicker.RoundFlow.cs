@@ -1285,6 +1285,15 @@ namespace Content.Server.GameTicking
 
             if (_roundStartTime < _gameTiming.CurTime)
             {
+                // CMU14: only the countdown asks. startround and other direct starts skip this.
+                var countdown = new Content.Server.CMU14.NuclearWar.CMURoundCountdownEndedEvent();
+                RaiseLocalEvent(ref countdown);
+                if (countdown.Delay is { } delay)
+                {
+                    DelayStart(delay);
+                    return;
+                }
+
                 StartRound();
             }
             // Preload maps so we can start faster

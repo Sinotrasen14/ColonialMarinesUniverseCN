@@ -1,4 +1,5 @@
 ﻿using Content.Shared._RMC14.Requisitions.Components;
+using Content.Shared.CMU14.Requisitions.Airdrop; // CMU14
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._RMC14.Requisitions;
@@ -19,6 +20,7 @@ public sealed class RequisitionsBuiState : BoundUserInterfaceState
     public int AvailableSlots;
     public List<RequisitionsStockInfo> Stock;
     public List<RequisitionsItemStockInfo> ItemStock;
+    public CMUPersonalAccountState? Personal; // CMU14: null on terminals without personal accounts.
 
     public RequisitionsBuiState(
         RequisitionsElevatorMode? platformLowered,

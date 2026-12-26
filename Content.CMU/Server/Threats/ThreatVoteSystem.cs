@@ -99,6 +99,27 @@ public sealed partial class ThreatVoteSystem : EntitySystem
         _roundJoinBlockedPlayers.UnionWith(heldPlayers);
     }
 
+    /// <summary>
+    ///     Whether the selected threat has seats, but none of these ready players would be held for one.
+    ///     False when the preset or planet offers no threat, as no volunteer could change that.
+    /// </summary>
+    public bool LacksVolunteers(Dictionary<NetUserId, HumanoidCharacterProfile> profiles)
+    {
+        if (!_auRound.UsesPostRoundstartThreatVote() ||
+            _auRound.SelectedPreset?.ID is not { } presetId ||
+            _auRound.GetSelectedPlanet() is not { } planet)
+            return false;
+
+        List<ThreatVoteCandidate> candidates = BuildLegacyCandidates(planet, presetId, Math.Max(1, profiles.Count));
+        if (candidates.Count == 0)
+            return false;
+
+        var threats = candidates.Select(candidate => new ProtoId<ThreatPrototype>(candidate.Threat.ID)).ToList();
+        ThreatVoteBodyCount seats = GetMaxRequiredBodyCount(candidates);
+        // A few ready players only fill the leader seat, but TryPrepareThreatVote then takes a lone member too.
+        return !_jobSelection.HasThreatVolunteer(profiles, threats, new(seats.Leaders, Math.Max(1, seats.Members)), presetId);
+    }
+
     public bool TryPrepareThreatVote(Dictionary<NetUserId, HumanoidCharacterProfile> profiles,
         MapId mapId)
     {
@@ -151,6 +172,9 @@ public sealed partial class ThreatVoteSystem : EntitySystem
             candidateIds,
             heldBodyCount,
             presetId);
+        // Too few ready players for a member seat and nobody wants to lead: take a member instead.
+        if (heldPlayers.Count == 0 && presetId is (AuRoundSystem.NuclearPreset or AuRoundSystem.CrashPreset))
+            heldPlayers = _jobSelection.AssignThreatVotePoolJobs(profiles, candidateIds, new(0, 1), presetId);
         if (heldPlayers.Count == 0 && presetId != AuRoundSystem.CrashPreset)
         {
             _jobSelection.ForcedJobAssignments.Clear();

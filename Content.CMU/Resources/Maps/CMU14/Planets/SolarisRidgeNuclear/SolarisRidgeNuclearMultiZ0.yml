@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/22/2026 06:46:59
-  entityCount: 29419
+  entityCount: 29427
 maps:
 - 1
 grids:
@@ -212804,4 +212804,46 @@ entities:
       pos: 151.5,-176.5
     - type: CMUFobMapAnchor
       relayName: cmu-fob-solaris-relay-research-eastern-passage
+- proto: CMUNuclearDrillSpawnPoint
+  entities:
+  - uid: 30074
+    components:
+    - type: Transform
+      pos: 83.5,-107.5
+      parent: 1
+  - uid: 30075
+    components:
+    - type: Transform
+      pos: 150.5,-60.5
+      parent: 1
+  - uid: 30076
+    components:
+    - type: Transform
+      pos: 128.5,-118.5
+      parent: 1
+  - uid: 30077
+    components:
+    - type: Transform
+      pos: 157.5,-47.5
+      parent: 1
+  - uid: 30078
+    components:
+    - type: Transform
+      pos: 170.5,-175.5
+      parent: 1
+  - uid: 30079
+    components:
+    - type: Transform
+      pos: 29.5,-176.5
+      parent: 1
+  - uid: 30080
+    components:
+    - type: Transform
+      pos: 121.5,-27.5
+      parent: 1
+  - uid: 30081
+    components:
+    - type: Transform
+      pos: 88.5,-73.5
+      parent: 1
 ...

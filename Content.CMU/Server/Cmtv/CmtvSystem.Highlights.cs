@@ -4,6 +4,7 @@ using Content.Shared._RMC14.OrbitalCannon;
 using Content.Shared._RMC14.Xenonids.Screech;
 using Content.Shared._RMC14.Xenonids.Word;
 using Content.Shared.CMU14.Cmtv;
+using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 using Content.Shared.Mobs;
 using Robust.Shared.Map;
 
@@ -42,7 +43,8 @@ public sealed partial class CmtvSystem
             }, after: [typeof(XenoScreechSystem)]);
         SubscribeLocalEvent<MobStateChangedEvent>(ev =>
         {
-            if (ev.NewMobState == MobState.Dead && _camera != null && HasComp<XenoWordQueenComponent>(ev.Target))
+            if (ev.NewMobState == MobState.Dead && _camera != null && HasComp<XenoWordQueenComponent>(ev.Target) &&
+                !HasComp<CMUXenoShrikeComponent>(ev.Target))
                 ShowHighlight(_transform.GetMapCoordinates(ev.Target), "cmu-cmtv-queen-death", 20);
         });
         SubscribeLocalEvent<ActiveFireMissionComponent, ComponentShutdown>(

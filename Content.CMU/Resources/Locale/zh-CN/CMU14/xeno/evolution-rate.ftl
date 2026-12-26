@@ -1,0 +1,11 @@
+cmu-xeno-evolution-rate = 每秒 +{ $rate }
+cmu-xeno-evolution-rate-time = 每秒 +{ $rate }，约 { $minutes } 分 { $seconds } 秒后点数满
+cmu-xeno-evolution-rate-full = 点数已满，不再增加
+cmu-xeno-evolution-source-normal = 基础
+cmu-xeno-evolution-source-early = 开局加成
+cmu-xeno-evolution-source-surge = 劫持飞船
+cmu-xeno-evolution-source-unknown = 其他
+cmu-xeno-evolution-source-count = { $name } ×{ $count }
+cmu-xeno-evolution-source-no-ovipositor = 没有女王产卵
+cmu-xeno-evolution-source-shrike = 没有女王产卵，有伯劳
+cmu-xeno-evolution-source-no-shrike = 没有女王产卵，也没有伯劳

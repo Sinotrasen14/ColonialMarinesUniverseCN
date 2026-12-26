@@ -100,6 +100,9 @@ public enum RequisitionsCheckoutResult
     InsufficientStock,
     NoPlatform,
     PlatformFull,
+    // CMU14
+    PersonalCooldown,
+    PersonalNoCard,
 }
 
 [Serializable, NetSerializable]

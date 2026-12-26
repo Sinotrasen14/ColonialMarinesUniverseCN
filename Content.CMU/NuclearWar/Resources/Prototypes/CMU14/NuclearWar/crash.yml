@@ -18,6 +18,7 @@
   - CMUCrashJobs
   - CMUCrashRule
   - CMUXenoMutationsRule
+  - CMURequireXenoRule
 
 - type: entity
   id: CMUCrashRule
@@ -26,6 +27,7 @@
   - type: AuVoteRule
   - type: CMUNuclearWarRule
     crash: true
+  - type: CMUOvipositorOptionalRule
 
 - type: entity
   id: CMUCrashJobs
@@ -45,7 +47,7 @@
       AU14JobGOVFORWeaponsSpecialist: 1
       AU14JobGOVFORSquadCombatTech: 3
       AU14JobGOVFORPlatoonCorpsman: 3
-      AU14JobGOVFORMilitaryDoctor: 1
+      AU14JobGOVFOROfficerMedical: 1
       AU14JobGOVFORAuxSupportSynth: 1
 
 - type: gameMap

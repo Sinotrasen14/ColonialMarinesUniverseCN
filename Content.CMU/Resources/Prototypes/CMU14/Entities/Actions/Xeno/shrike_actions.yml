@@ -1,0 +1,69 @@
+# Names and descriptions are in Locale/*/CMU14/xeno/shrike.ftl.
+- type: entity
+  parent: ActionXenoBase
+  id: CMUActionXenoPsychicFling
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 15
+  - type: Sprite
+    layers:
+    - sprite: CMU14/Actions/Xeno/shrike.rsi
+      state: fling
+      map: ["enum.ActionVisuals.Icon"]
+  - type: TargetAction
+    range: 3
+    deselectOnMiss: false
+  - type: EntityTargetAction
+    event: !type:CMUXenoPsychicFlingActionEvent
+    toggleOutline: false
+  - type: XenoActionPlasma
+    cost: 100
+  - type: XenoOffensiveAction
+  - type: ActionBlockIfResting
+  - type: RMCDazeableAction
+
+- type: entity
+  parent: ActionXenoBase
+  id: CMUActionXenoUnrelentingForce
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 60
+  - type: Sprite
+    layers:
+    - sprite: _RMC14/Actions/xeno_actions.rsi
+      state: screech
+      map: ["enum.ActionVisuals.Icon"]
+  - type: InstantAction
+    event: !type:CMUXenoUnrelentingForceActionEvent
+  - type: XenoActionPlasma
+    cost: 300
+  - type: ActionBlockIfResting
+  - type: RMCDazeableAction
+
+- type: entity
+  parent: ActionXenoBase
+  id: CMUActionXenoPsychicCure
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 60
+  - type: Sprite
+    layers:
+    - sprite: _RMC14/Actions/xeno_actions.rsi
+      state: heal_xeno
+      map: ["enum.ActionVisuals.Icon"]
+  - type: TargetAction
+    range: 4
+    deselectOnMiss: false
+  - type: EntityTargetAction
+    event: !type:CMUXenoPsychicCureActionEvent
+  - type: XenoActionPlasma
+    cost: 200
+  - type: ActionBlockIfResting
+  - type: RMCDazeableAction
+
+- type: entity
+  parent: ActionXenoWordQueen
+  id: CMUActionXenoWordShrike

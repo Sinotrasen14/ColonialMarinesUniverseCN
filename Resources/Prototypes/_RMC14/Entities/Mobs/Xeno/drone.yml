@@ -114,6 +114,9 @@
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
+  - type: CMUNuclearEvolution # CMU14
+    evolvesTo:
+    - CMXenoShrike
   - type: XenoEvolution
     canEvolveWithoutGranter: true
     max: 200

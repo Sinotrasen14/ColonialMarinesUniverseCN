@@ -17,3 +17,13 @@ cmu-airdrop-cooldown = The launcher or the beacon is still resetting.
 cmu-airdrop-beacon-lost = The beacon's signal was lost.
 cmu-airdrop-covered = The beacon is not on clear, open ground.
 cmu-airdrop-launched = Shipment launched. Keep the landing zone clear!
+
+cmu-asrs-account-faction = ACCOUNT: FACTION (SWITCH)
+cmu-asrs-account-personal = ACCOUNT: PERSONAL (SWITCH)
+cmu-asrs-account-tooltip = Personal purchases are charged to the ID card you carry and appear at your feet without a crate. One purchase every 20 minutes.
+cmu-asrs-personal-ready = PERSONAL: DELIVERY AT YOUR FEET | READY
+cmu-asrs-personal-cooldown = PERSONAL: NEXT PURCHASE IN { $time }
+cmu-asrs-personal-no-card = PERSONAL: NO ID CARD FOUND
+cmu-asrs-checkout-personal = Paid. Your items are at your feet.
+cmu-asrs-checkout-cooldown = Order rejected: your personal account is still on cooldown.
+cmu-asrs-checkout-no-card = Order rejected: no usable ID card. Wear it or hold it.

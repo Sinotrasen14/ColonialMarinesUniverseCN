@@ -179,8 +179,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         args.Handled = true;
         _ui.OpenUi(xeno.Owner, XenoEvolutionUIKey.Key, xeno);
 
-        var state = new XenoEvolveBuiState(LackingOvipositorForXeno(xeno.Owner));
-        _ui.SetUiState(xeno.Owner, XenoEvolutionUIKey.Key, state);
+        CMUUpdateEvolveUi(xeno.Owner); // CMU14
     }
 
     private void OnXenoEvolveBui(Entity<XenoEvolutionComponent> xeno, ref XenoEvolveBuiMsg args)
@@ -367,7 +366,9 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             var refund = EnsureComp<CMUXenoEvolutionRefundComponent>(xeno);
             refund.PreviousCaste = oldPrototype.ID;
             refund.EvolvedAt = _timing.CurTime;
-            refund.Points = args.OldXeno.Comp.Max;
+            // CMU14: castes that need no points must not hand out any.
+            // refund.Points = args.OldXeno.Comp.Max;
+            refund.Points = FixedPoint2.Min(args.OldXeno.Comp.Points, args.OldXeno.Comp.Max);
         }
         // CMU14 End
 
@@ -461,8 +462,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         var xenos = EntityQueryEnumerator<ActorComponent, XenoEvolutionComponent>();
         while (xenos.MoveNext(out var uid, out _, out _))
         {
-            var buiState = new XenoEvolveBuiState(LackingOvipositorForXeno(uid));
-            _ui.SetUiState(uid, XenoEvolutionUIKey.Key, buiState);
+            CMUUpdateEvolveUi(uid); // CMU14
         }
     }
 
@@ -482,8 +482,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
             if (HasComp<ActorComponent>(uid))
             {
-                var buiState = new XenoEvolveBuiState(LackingOvipositorForXeno(uid));
-                _ui.SetUiState(uid, XenoEvolutionUIKey.Key, buiState);
+                CMUUpdateEvolveUi(uid); // CMU14
             }
         }
     }
@@ -513,12 +512,11 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var buiState = new XenoEvolveBuiState(LackingOvipositorForHive(ent.Owner));
         var xenos = EntityQueryEnumerator<ActorComponent, XenoEvolutionComponent, HiveMemberComponent>();
         while (xenos.MoveNext(out var uid, out _, out _, out var member))
         {
             if (member.Hive == ent.Owner)
-                _ui.SetUiState(uid, XenoEvolutionUIKey.Key, buiState);
+                CMUUpdateEvolveUi(uid); // CMU14
         }
     }
 
@@ -623,6 +621,9 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
             return false;
         }
+
+        if (!CMUShrikeCooldownPopup(xeno, prototype, hive, doPopup)) // CMU14
+            return false;
 
         // TODO RMC14 only allow evolving towards Queen if none is alive
         if (!xeno.Comp.CanEvolveWithoutGranter &&
@@ -866,11 +867,6 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         return LackingOvipositorForHive(null);
     }
 
-    private bool LackingOvipositorForXeno(EntityUid xeno)
-    {
-        return LackingOvipositorForHive(_xenoHive.GetHive(xeno)?.Owner);
-    }
-
     private bool LackingOvipositorForHive(EntityUid? hive)
     {
         return NeedsOvipositor() && !HasOvipositor(hive);
@@ -1069,12 +1065,25 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         var roundDuration = _gameTicker.RoundDuration();
 
         var needsOvipositor = NeedsOvipositor();
+        var ovipositorOptional = CMUOvipositorOptional() != null; // CMU14
 
         var granters = EntityQueryEnumerator<XenoEvolutionGranterComponent>();
         while (granters.MoveNext(out var uid, out var granter))
         {
             if (granter.GotOvipositorPopup)
                 continue;
+
+            // CMU14: the ovipositor only speeds evolution up here, so do not demand it.
+            if (ovipositorOptional)
+            {
+                if (!needsOvipositor)
+                    continue;
+
+                granter.GotOvipositorPopup = true;
+                Dirty(uid, granter);
+                _xenoHive.AnnounceNeedsOvipositorToSameHive(uid, Loc.GetString("cmu-xeno-evolution-ovipositor-optional"));
+                continue;
+            }
 
             granter.GotOvipositorPopup = true;
             Dirty(uid, granter);
@@ -1086,18 +1095,6 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             );
 
             _xenoHive.AnnounceNeedsOvipositorToSameHive(uid);
-        }
-
-        FixedPoint2? evoOverride = null;
-        var overrideIgnoresGranter = false; // CMU14
-        var overrides = EntityQueryEnumerator<EvolutionOverrideComponent>();
-        while (overrides.MoveNext(out var comp))
-        {
-            // CMU14: xeno feedback and lifecycle.
-            // Overrides can overlap (for example a hive boon and the hijack surge).
-            // Entity iteration order must not let the weaker effect mask the stronger one.
-            evoOverride = evoOverride is { } previous ? FixedPoint2.Max(previous, comp.Amount) : comp.Amount;
-            overrideIgnoresGranter |= comp.IgnoreGranter; // CMU14
         }
 
         var evolution = EntityQueryEnumerator<XenoEvolutionComponent>();
@@ -1112,6 +1109,10 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             comp.LastPointsAt = time;
             Dirty(uid, comp);
 
+            // CMU14: keep an open evolution window current.
+            if (_ui.IsUiOpen(uid, XenoEvolutionUIKey.Key))
+                CMUUpdateEvolveUi(uid);
+
             if (!comp.GotPopup && CanEvolveAny((uid, comp)))
             {
                 comp.GotPopup = true;
@@ -1121,37 +1122,17 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
                 _audio.PlayEntity(comp.EvolutionReadySound, uid, uid);
                 continue;
             }
-            var evoBonus = FixedPoint2.Zero;
-            var bonuses = EntityQueryEnumerator<EvolutionBonusComponent>();
 
-            while (bonuses.MoveNext(out var bonusUid, out var bonus))
-            {
-                if (_xenoHive.FromSameHive(uid, bonusUid))
-                    evoBonus += bonus.Amount;
-            }
-
-            var points = (_earlyEvoBoostBefore > _gameTicker.RoundDuration()) ? comp.EarlyPointsPerSecond : comp.PointsPerSecond;
-            var gain = evoOverride ?? points + evoBonus;
+            // CMU14: the window shows this same rate.
+            var rate = CMUGetEvolutionRate((uid, comp));
             if (comp.Points < comp.Max || roundDuration < _evolutionAccumulatePointsBefore)
             {
-
-                var hasGranter = needsOvipositor
-                    ? HasOvipositorForXeno(uid)
-                    : HasLiving<XenoEvolutionGranterComponent>(1);
-
-                if (needsOvipositor && HasEvolutionIgnoreGranter(uid))
-                    hasGranter = true;
-
-                // CMU14: the timed hijack surge also grants evolution without an ovipositor.
-                // if (needsOvipositor && comp.RequiresGranter && !hasGranter)
-                if (needsOvipositor && comp.RequiresGranter && !hasGranter && !overrideIgnoresGranter)
-                    continue;
-
-                SetPoints((uid, comp), comp.Points + gain);
+                if (rate.PerSecond > FixedPoint2.Zero)
+                    SetPoints((uid, comp), comp.Points + rate.PerSecond);
             }
             else if (comp.Points > comp.Max)
             {
-                SetPoints((uid, comp), FixedPoint2.Max(comp.Points - gain, comp.Max));
+                SetPoints((uid, comp), FixedPoint2.Max(comp.Points - rate.BeforeMultiplier, comp.Max));
             }
         }
     }

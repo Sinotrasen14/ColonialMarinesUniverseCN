@@ -5,6 +5,7 @@ using Content.Server.CMU14.Round;
 using Content.Shared._RMC14.Crate;
 using Content.Shared._RMC14.Requisitions;
 using Content.Shared._RMC14.Requisitions.Components;
+using Content.Shared.Access.Components;
 using Content.Shared.CMU14.Requisitions.Airdrop;
 using Content.Shared.CMU14.util;
 using Content.Shared.Hands.EntitySystems;
@@ -38,6 +39,74 @@ public sealed class CMUAirdropConsoleTest : GameTest
     - id: RMCSecureCaseM54CMagHalf
     - id: CMWirecutter
 ";
+
+    [Test]
+    public async Task PersonalPurchaseLandsAtTheBuyersFeet()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var platoons = Server.System<PlatoonSpawnRuleSystem>();
+            platoons.SelectedGovforPlatoon = platoons.SelectedOpforPlatoon = SProtoMan.Index(USCM);
+            var maps = SEntMan.System<SharedMapSystem>();
+            var planet = maps.CreateMap(out _, runMapInit: true);
+            var grid = SEntMan.EnsureComponent<MapGridComponent>(planet);
+            maps.SetTile(planet, grid, Vector2i.Zero,
+                new Tile(Server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId));
+
+            var at = new EntityCoordinates(planet, .5f, .5f);
+            var console = SEntMan.SpawnEntity("CMUAirdropConsoleGovfor", at);
+            Assert.That(SEntMan.HasComponent<CMUPersonalRequisitionsComponent>(console), Is.False);
+
+            var tablet = SEntMan.SpawnEntity("CMUAirdropTabletGovfor", at);
+            var user = SEntMan.SpawnEntity("CMMobHuman", at);
+            Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(user, tablet), Is.True);
+            var card = SEntMan.EnsureComponent<IdCardComponent>(user);
+            card.AccountBalance = 1000000;
+
+            var computer = SEntMan.GetComponent<RequisitionsComputerComponent>(tablet);
+            var account = SEntMan.GetComponent<RequisitionsAccountComponent>(computer.Account!.Value);
+            var funds = account.Balance;
+            SEntMan.EventBus.RaiseLocalEvent(tablet, new BeforeActivatableUIOpenEvent(user));
+            SEntMan.EventBus.RaiseLocalEvent(tablet, new CMUPersonalAccountMsg(true)
+            {
+                Actor = user,
+                UiKey = RequisitionsUIKey.Key,
+            });
+
+            int Buy(RequisitionsItemEntry item)
+            {
+                var before = card.AccountBalance;
+                SEntMan.EventBus.RaiseLocalEvent(tablet, new RequisitionsCheckoutMsg(1,
+                    new List<RequisitionsCheckoutLine> { new(item.Prototype, 1) })
+                {
+                    Actor = user,
+                    UiKey = RequisitionsUIKey.Key,
+                });
+                return before - card.AccountBalance;
+            }
+
+            // Some of the catalogue can start out of stock.
+            var bought = computer.ItemCatalog.Where(item => item.Packable).FirstOrDefault(item => Buy(item) == item.Cost);
+            Assert.That(bought, Is.Not.Null);
+            Assert.That(account.Balance, Is.EqualTo(funds));
+
+            var hold = SEntMan.GetComponent<CMUAirdropConsoleComponent>(tablet).Hold!.Value;
+            Assert.That(SEntMan.GetComponent<RequisitionsElevatorComponent>(hold).Orders, Is.Empty);
+
+            var delivered = 0;
+            var query = SEntMan.EntityQueryEnumerator<ItemComponent, MetaDataComponent, TransformComponent>();
+            while (query.MoveNext(out _, out _, out var meta, out var xform))
+            {
+                if (meta.EntityPrototype?.ID == bought!.Prototype.Id && xform.ParentUid == planet)
+                    delivered++;
+            }
+
+            Assert.That(delivered, Is.EqualTo(1));
+
+            // The second purchase has to wait.
+            Assert.That(Buy(bought!), Is.Zero);
+        });
+    }
 
     [TestCase("CMUAirdropConsoleGovfor")]
     [TestCase("CMUAirdropTabletGovfor")]

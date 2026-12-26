@@ -273,6 +273,10 @@ public sealed partial class ThreatSystem : EntitySystem
         int playerBudget = ThreatVoteSelection.CalculateThreatPlayerBudget(playerCount, threat.ThreatRatio);
         if (_auRound.SelectedPreset?.ID == AuRoundSystem.CrashPreset)
             playerBudget = Math.Max(2, playerBudget);
+        // A member held without a leader needs a body of their own beside the leader's.
+        else if (_auRound.SelectedPreset?.ID == AuRoundSystem.NuclearPreset &&
+            ThreatSystem.CountThreatAssignments(assignedJobs).Leaders == 0)
+            playerBudget = Math.Max(2, playerBudget);
 
         if (isColonyFall)
         {

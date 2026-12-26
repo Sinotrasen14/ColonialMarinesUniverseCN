@@ -41,6 +41,7 @@ public sealed class RequisitionsLayoutRefs
     public readonly Label PreviewMetaLabel;
     public readonly Button ItemsTabButton;
     public readonly Button BundlesTabButton;
+    public readonly Button AccountButton; // CMU14
     public readonly Button PlatformButton;
     public readonly Button CheckoutButton;
     public readonly Button ReceiptDismissButton;
@@ -85,6 +86,7 @@ public sealed class RequisitionsLayoutRefs
         PreviewMetaLabel = Find<Label>("PreviewMetaLabel");
         ItemsTabButton = Find<Button>("ItemsTabButton");
         BundlesTabButton = Find<Button>("BundlesTabButton");
+        AccountButton = Find<Button>("AccountButton"); // CMU14
         PlatformButton = Find<Button>("PlatformButton");
         CheckoutButton = Find<Button>("CheckoutButton");
         ReceiptDismissButton = Find<Button>("ReceiptDismissButton");

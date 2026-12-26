@@ -8,6 +8,11 @@
         <BoxContainer Orientation="Vertical" Margin="4">
             <Label Name="PointsLabel" Access="Public" Text="Evolution points:" 
                    StyleClasses="LabelBold" HorizontalExpand="True" HorizontalAlignment="Center" />
+            <!-- CMU14: what the points come from. -->
+            <Label Name="RateLabel" Access="Public" Visible="False"
+                   HorizontalExpand="True" HorizontalAlignment="Center" />
+            <GridContainer Name="SourcesContainer" Access="Public" Columns="2" Visible="False"
+                           HorizontalAlignment="Center" Margin="0 2 0 4" />
             <RichTextLabel Name="OvipositorNeededLabel" Access="Public" 
                         HorizontalExpand="True" HorizontalAlignment="Center" Margin="0 4" />
             <RichTextLabel Name="OvermindNeededLabel" Access="Public" Visible="False"

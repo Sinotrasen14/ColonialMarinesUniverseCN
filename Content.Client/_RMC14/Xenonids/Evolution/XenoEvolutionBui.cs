@@ -146,6 +146,7 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
         _window.PointsLabel.Text = Loc.GetString("rmc-xeno-ui-evolution-points",
             ("points", (int)Math.Floor(((FixedPoint2)xeno.Points).Double())),
             ("maxPoints", xeno.Max));
+        CMUShowRate(xeno); // CMU14
 
         // CMU14: populate locked choices too so unlocking does not collapse and rebuild the layout.
         var available = new Dictionary<EntProtoId, bool>();

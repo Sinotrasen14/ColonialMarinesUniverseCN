@@ -471,7 +471,7 @@ public abstract partial class SharedXenoHiveSystem : EntitySystem
         }
     }
 
-    public void AnnounceNeedsOvipositorToSameHive(Entity<HiveMemberComponent?> xeno)
+    public void AnnounceNeedsOvipositorToSameHive(Entity<HiveMemberComponent?> xeno, string? message = null) // CMU14: message
     {
         if (GetHive(xeno) is not { } hive || hive.Comp.GotOvipositorPopup)
             return;
@@ -480,7 +480,7 @@ public abstract partial class SharedXenoHiveSystem : EntitySystem
         Dirty(hive);
 
         // TODO: loc
-        var msg = "Enough time has passed, we require the Queen in oviposition for evolution.";
+        var msg = message ?? "Enough time has passed, we require the Queen in oviposition for evolution.";
         var xenos = EntityQueryEnumerator<XenoComponent, HiveMemberComponent, ActorComponent>();
         while (xenos.MoveNext(out var uid, out _, out var member, out _))
         {
