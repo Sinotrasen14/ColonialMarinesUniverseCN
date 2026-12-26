@@ -6,6 +6,8 @@ using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Robust.Shared.GameObjects;
@@ -90,10 +92,30 @@ public sealed class CMUShrikeTest : GameTest
         {
             var drone = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords);
             var evolution = SEntMan.GetComponent<XenoEvolutionComponent>(drone);
-            Assert.That(evolution.EvolvesTo.Any(id => id == "CMXenoShrike"), Is.False);
+            Assert.That(evolution.EvolvesToWithoutPoints.Any(id => id == "CMXenoShrike"), Is.False);
 
             Server.System<XenoEvolutionSystem>().CMUAddEvolution(drone, "CMXenoShrike");
-            Assert.That(evolution.EvolvesTo.Count(id => id == "CMXenoShrike"), Is.EqualTo(1));
+            Assert.That(evolution.EvolvesToWithoutPoints.Count(id => id == "CMXenoShrike"), Is.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public async Task HiveWaitsThreeMinutesAfterItsShrikeDies()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var hives = Server.System<SharedXenoHiveSystem>();
+            var shrikes = Server.System<CMUXenoShrikeSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var otherHive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var shrike = SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords);
+            hives.SetHive(shrike, hive);
+            Assert.That(shrikes.GetRespawnCooldown(hive), Is.EqualTo(TimeSpan.Zero));
+
+            Server.System<MobStateSystem>().ChangeMobState(shrike, MobState.Dead);
+            Assert.That(shrikes.GetRespawnCooldown(hive), Is.EqualTo(TimeSpan.FromMinutes(3)));
+            Assert.That(shrikes.GetRespawnCooldown(otherHive), Is.EqualTo(TimeSpan.Zero));
         });
     }
 

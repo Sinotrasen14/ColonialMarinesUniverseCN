@@ -10,6 +10,7 @@ using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.Coordinates;
 using Content.Shared.Examine;
 using Content.Shared.Item;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -47,6 +48,7 @@ public sealed partial class CMUXenoShrikeSystem : EntitySystem
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<CMUXenoShrikeComponent, MobStateChangedEvent>(OnShrikeMobStateChanged);
         SubscribeLocalEvent<CMUXenoShrikeComponent, CMUXenoPsychicFlingActionEvent>(OnFling);
         SubscribeLocalEvent<CMUXenoShrikeComponent, CMUXenoUnrelentingForceActionEvent>(OnForce);
         SubscribeLocalEvent<CMUXenoShrikeComponent, CMUXenoPsychicCureActionEvent>(OnCure);

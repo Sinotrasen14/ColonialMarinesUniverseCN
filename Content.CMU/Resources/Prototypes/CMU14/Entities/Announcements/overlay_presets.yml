@@ -175,6 +175,14 @@
       fadeChars: 6
 
 - type: entity
+  parent: CMUAnnouncementXenoQueen
+  id: CMUAnnouncementXenoShrike
+  name: Shrike
+  components:
+  - type: CMUAnnouncementPreset
+    title: cmu-announcement-title-shrike
+
+- type: entity
   parent: CMUAnnouncementBase
   id: CMUAnnouncementFirstDeployment
   name: First Deployment
