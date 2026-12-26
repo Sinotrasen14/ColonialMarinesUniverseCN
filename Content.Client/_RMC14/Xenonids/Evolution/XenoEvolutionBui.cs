@@ -146,6 +146,7 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
         _window.PointsLabel.Text = Loc.GetString("rmc-xeno-ui-evolution-points",
             ("points", (int)Math.Floor(((FixedPoint2)xeno.Points).Double())),
             ("maxPoints", xeno.Max));
+        CMUShowRate(xeno); // CMU14
 
         // CMU14: populate locked choices too so unlocking does not collapse and rebuild the layout.
         var available = new Dictionary<EntProtoId, bool>();
@@ -207,13 +208,6 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
         else
         {
             _window.OvipositorNeededLabel.Visible = false;
-        }
-
-        // CMU14: some modes only slow evolution down without an ovipositor.
-        if (State is XenoEvolveBuiState { Slowed: true })
-        {
-            _window.OvipositorNeededLabel.SetMarkupPermissive(Loc.GetString("cmu-xeno-ui-evolution-slowed"));
-            _window.OvipositorNeededLabel.Visible = true;
         }
 
         // OvermindNeededLabel - add this RichTextLabel to XenoEvolutionWindow.xaml alongside OvipositorNeededLabel

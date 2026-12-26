@@ -1,4 +1,5 @@
-﻿using Robust.Shared.Prototypes;
+﻿using Content.Shared.CMU14.Xenonids.Evolution;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._RMC14.Xenonids.Evolution;
@@ -10,10 +11,10 @@ public enum XenoEvolutionUIKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class XenoEvolveBuiState(bool lackingOvipositor, bool slowed = false) : BoundUserInterfaceState
+public sealed class XenoEvolveBuiState(bool lackingOvipositor, CMUEvolutionRate? rate = null) : BoundUserInterfaceState
 {
     public readonly bool LackingOvipositor = lackingOvipositor;
-    public readonly bool Slowed = slowed; // CMU14: points still come without an ovipositor, only slower
+    public readonly CMUEvolutionRate? Rate = rate; // CMU14: what the points come from
 }
 
 [Serializable, NetSerializable]

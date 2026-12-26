@@ -1,0 +1,9 @@
+cmu-xeno-evolution-rate = +{ $rate } per second
+cmu-xeno-evolution-rate-time = +{ $rate } per second, full in about { $minutes }m { $seconds }s
+cmu-xeno-evolution-rate-full = Points are full and no longer rise
+cmu-xeno-evolution-source-normal = Base
+cmu-xeno-evolution-source-early = Early round boost
+cmu-xeno-evolution-source-surge = Dropship hijack
+cmu-xeno-evolution-source-unknown = Other
+cmu-xeno-evolution-source-count = { $name } ×{ $count }
+cmu-xeno-evolution-source-no-ovipositor = No Queen in oviposition

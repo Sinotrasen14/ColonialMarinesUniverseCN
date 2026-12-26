@@ -71,4 +71,31 @@ public sealed class CMUOvipositorOptionalTest : GameTest
                 Assert.That(points, Is.Zero);
         });
     }
+
+    [Test]
+    public async Task RateListsEverySource()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var hives = Server.System<SharedXenoHiveSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var otherHive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var drone = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords);
+            hives.SetHive(drone, hive);
+
+            // Two boons for this hive and one for another. They work from anywhere.
+            foreach (var owner in new[] { hive, hive, otherHive })
+                hives.SetHive(SEntMan.SpawnEntity("RMCHiveBoonEvolution", MapCoordinates.Nullspace), owner);
+
+            var comp = SEntMan.GetComponent<XenoEvolutionComponent>(drone);
+            var rate = Server.System<XenoEvolutionSystem>().CMUGetEvolutionRate((drone, comp));
+
+            Assert.That(rate.Sources, Has.Count.EqualTo(1));
+            Assert.That(rate.Sources[0].Source.Id, Is.EqualTo("RMCHiveBoonEvolution"));
+            Assert.That(rate.Sources[0].Count, Is.EqualTo(2));
+            Assert.That(rate.Sources[0].Amount.Float(), Is.EqualTo(1f));
+            Assert.That(rate.PerSecond, Is.EqualTo((rate.Base + rate.Sources[0].Amount) * rate.Multiplier));
+        });
+    }
 }
