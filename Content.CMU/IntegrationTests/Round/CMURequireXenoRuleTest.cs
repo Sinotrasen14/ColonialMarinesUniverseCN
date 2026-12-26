@@ -2,11 +2,13 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.NuclearWar;
 using Content.Server.CMU14.Round;
+using Content.Server.CMU14.Threats;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Presets;
 using Content.Shared.Roles;
 using Content.Shared.Preferences;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.CMU14.Round;
@@ -18,9 +20,9 @@ public sealed class CMURequireXenoRuleTest : GameTest
 
     public override PoolSettings PoolSettings => new() { InLobby = true, Dirty = true, Connected = true, DummyTicker = false };
 
-    [TestCase("NuclearWar")]
-    [TestCase("Crash")]
-    public async Task CountdownWaitsForAReadyXeno(string presetId)
+    [Test]
+    public async Task CountdownWaitsForAReadyXeno([Values("NuclearWar", "Crash")] string presetId,
+        [Values("AU14JobThreatLeader", "AU14JobThreatMember")] string job)
     {
         var ticker = Server.System<GameTicker>();
         await Server.WaitAssertion(() =>
@@ -39,10 +41,15 @@ public sealed class CMURequireXenoRuleTest : GameTest
             Assert.That(CountdownDelay(), Is.EqualTo(TimeSpan.FromMinutes(1)), "The ready player is no xeno.");
         });
 
-        await Pair.SetJobPriority("AU14JobThreatLeader", JobPriority.High);
+        await Pair.SetJobPriority(job, JobPriority.High);
         await Server.WaitAssertion(() =>
         {
             Assert.That(CountdownDelay(), Is.Null, "A ready xeno lets the round start.");
+            var user = ServerSession!.UserId;
+            Assert.That(Server.System<ThreatVoteSystem>().TryPrepareThreatVote(
+                new() { [user] = ticker.GetPlayerProfile(ServerSession) }, MapId.Nullspace), Is.True);
+            Assert.That(Server.System<AuJobSelectionSystem>().ForcedJobAssignments[user], Is.EqualTo(job),
+                "The only volunteer must hold a xeno seat.");
             ticker.ToggleReady(ServerSession!, false);
             Assert.That(CountdownDelay(), Is.EqualTo(TimeSpan.FromMinutes(1)), "The xeno is not ready.");
         });

@@ -115,7 +115,9 @@ public sealed partial class ThreatVoteSystem : EntitySystem
             return false;
 
         var threats = candidates.Select(candidate => new ProtoId<ThreatPrototype>(candidate.Threat.ID)).ToList();
-        return !_jobSelection.HasThreatVolunteer(profiles, threats, GetMaxRequiredBodyCount(candidates), presetId);
+        ThreatVoteBodyCount seats = GetMaxRequiredBodyCount(candidates);
+        // A few ready players only fill the leader seat, but TryPrepareThreatVote then takes a lone member too.
+        return !_jobSelection.HasThreatVolunteer(profiles, threats, new(seats.Leaders, Math.Max(1, seats.Members)), presetId);
     }
 
     public bool TryPrepareThreatVote(Dictionary<NetUserId, HumanoidCharacterProfile> profiles,
@@ -170,6 +172,9 @@ public sealed partial class ThreatVoteSystem : EntitySystem
             candidateIds,
             heldBodyCount,
             presetId);
+        // Too few ready players for a member seat and nobody wants to lead: take a member instead.
+        if (heldPlayers.Count == 0 && presetId is (AuRoundSystem.NuclearPreset or AuRoundSystem.CrashPreset))
+            heldPlayers = _jobSelection.AssignThreatVotePoolJobs(profiles, candidateIds, new(0, 1), presetId);
         if (heldPlayers.Count == 0 && presetId != AuRoundSystem.CrashPreset)
         {
             _jobSelection.ForcedJobAssignments.Clear();
