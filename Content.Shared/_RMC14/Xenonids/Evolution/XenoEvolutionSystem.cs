@@ -1065,7 +1065,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         var roundDuration = _gameTicker.RoundDuration();
 
         var needsOvipositor = NeedsOvipositor();
-        var noOvipositorMultiplier = CMUNoOvipositorMultiplier(); // CMU14
+        var ovipositorOptional = CMUOvipositorOptional() != null; // CMU14
 
         var granters = EntityQueryEnumerator<XenoEvolutionGranterComponent>();
         while (granters.MoveNext(out var uid, out var granter))
@@ -1074,7 +1074,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
                 continue;
 
             // CMU14: the ovipositor only speeds evolution up here, so do not demand it.
-            if (noOvipositorMultiplier != null)
+            if (ovipositorOptional)
             {
                 if (!needsOvipositor)
                     continue;

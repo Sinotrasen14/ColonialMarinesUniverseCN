@@ -26,6 +26,9 @@ public sealed class CMUEvolutionRate
 
     public float Multiplier = 1;
 
+    /// <summary>A living Shrike softens the lack of an ovipositor.</summary>
+    public bool Shrike;
+
     /// <summary>The points are full and no longer rise.</summary>
     public bool Full;
 }

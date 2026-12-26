@@ -8,5 +8,9 @@ namespace Content.Shared.CMU14.Xenonids.Evolution;
 public sealed partial class CMUOvipositorOptionalRuleComponent : Component
 {
     [DataField]
-    public float Multiplier = 0.5f;
+    public float Multiplier = 0.2f;
+
+    /// <summary>Used instead while the hive has a living Shrike.</summary>
+    [DataField]
+    public float ShrikeMultiplier = 0.5f;
 }

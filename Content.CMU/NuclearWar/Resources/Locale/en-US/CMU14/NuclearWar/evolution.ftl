@@ -1,1 +1,1 @@
-cmu-xeno-evolution-ovipositor-optional = The hive evolves at half speed while no Queen is on her ovipositor. Oviposition restores full speed.
+cmu-xeno-evolution-ovipositor-optional = The hive evolves slower while no Queen is on her ovipositor: half speed with a Shrike, a fifth without one. Oviposition restores full speed.

@@ -22,13 +22,17 @@ public sealed class CMUOvipositorOptionalTest : GameTest
         {
             var prototype = Server.ResolveDependency<IPrototypeManager>().Index<EntityPrototype>(rule);
             Assert.That(prototype.TryComp<CMUOvipositorOptionalRuleComponent>(out var comp, SEntMan.ComponentFactory), Is.True);
-            Assert.That(comp.Multiplier, Is.EqualTo(0.5f));
+            Assert.That(comp.Multiplier, Is.EqualTo(0.2f));
+            Assert.That(comp.ShrikeMultiplier, Is.EqualTo(0.5f));
         });
     }
 
-    [TestCase(false)]
-    [TestCase(true)]
-    public async Task PointsWithoutAnOvipositor(bool optional)
+    // One point a second this early in the round, over five seconds.
+    [TestCase(false, false, 0f, 0f)]
+    [TestCase(false, true, 0f, 0f)]
+    [TestCase(true, false, 0.6f, 1.4f)]
+    [TestCase(true, true, 1.5f, 3.5f)]
+    public async Task PointsWithoutAnOvipositor(bool optional, bool shrike, float min, float max)
     {
         var map = await Pair.CreateTestMap();
         EntityUid drone = default;
@@ -52,6 +56,9 @@ public sealed class CMUOvipositorOptionalTest : GameTest
             var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
             drone = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords);
             Server.System<SharedXenoHiveSystem>().SetHive(drone, hive);
+            if (shrike)
+                Server.System<SharedXenoHiveSystem>().SetHive(SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords), hive);
+
             Server.System<XenoEvolutionSystem>().SetPoints((drone, SEntMan.GetComponent<XenoEvolutionComponent>(drone)), 0);
         });
 
@@ -65,11 +72,7 @@ public sealed class CMUOvipositorOptionalTest : GameTest
             if (rule.Valid)
                 SEntMan.DeleteEntity(rule);
 
-            // One point a second this early in the round, halved.
-            if (optional)
-                Assert.That(points, Is.InRange(1.5f, 3.5f));
-            else
-                Assert.That(points, Is.Zero);
+            Assert.That(points, Is.InRange(min, max));
         });
     }
 

@@ -7,3 +7,5 @@ cmu-xeno-evolution-source-surge = Dropship hijack
 cmu-xeno-evolution-source-unknown = Other
 cmu-xeno-evolution-source-count = { $name } ×{ $count }
 cmu-xeno-evolution-source-no-ovipositor = No Queen in oviposition
+cmu-xeno-evolution-source-shrike = No Queen in oviposition, but a Shrike
+cmu-xeno-evolution-source-no-shrike = No Queen in oviposition and no Shrike

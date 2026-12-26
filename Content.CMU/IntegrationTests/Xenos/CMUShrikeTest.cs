@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._RMC14.Marines;
+using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
@@ -96,6 +97,21 @@ public sealed class CMUShrikeTest : GameTest
 
             Server.System<XenoEvolutionSystem>().CMUAddEvolution(drone, "CMXenoShrike");
             Assert.That(evolution.EvolvesToWithoutPoints.Count(id => id == "CMXenoShrike"), Is.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public async Task BuildsLikeADrone()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var shrike = SEntMan.GetComponent<XenoConstructionComponent>(SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords));
+            var drone = SEntMan.GetComponent<XenoConstructionComponent>(SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords));
+
+            Assert.That(shrike.CanBuild, Is.EqualTo(drone.CanBuild));
+            Assert.That(shrike.CanOrderConstruction, Is.EqualTo(drone.CanOrderConstruction));
+            Assert.That(shrike.BuildDelay, Is.EqualTo(drone.BuildDelay));
         });
     }
 

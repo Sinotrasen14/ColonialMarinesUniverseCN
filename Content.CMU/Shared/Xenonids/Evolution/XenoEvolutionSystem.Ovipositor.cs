@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 using Content.Shared.CMU14.Xenonids.Evolution;
 using Content.Shared.FixedPoint;
 using Content.Shared.GameTicking.Components;
@@ -7,11 +8,11 @@ namespace Content.Shared._RMC14.Xenonids.Evolution;
 
 public sealed partial class XenoEvolutionSystem
 {
-    /// <summary>How fast a hive evolves without an ovipositor, or null if it cannot. Rules only exist on the server.</summary>
-    public float? CMUNoOvipositorMultiplier()
+    /// <summary>The active rule that lets hives evolve without an ovipositor, if any. Rules only exist on the server.</summary>
+    private CMUOvipositorOptionalRuleComponent? CMUOvipositorOptional()
     {
         var rules = EntityQueryEnumerator<ActiveGameRuleComponent, CMUOvipositorOptionalRuleComponent>();
-        return rules.MoveNext(out _, out var rule) ? rule.Multiplier : null;
+        return rules.MoveNext(out _, out var rule) ? rule : null;
     }
 
     /// <summary>The points this xeno gains each second. Both the gain itself and the evolution window use this.</summary>
@@ -48,10 +49,17 @@ public sealed partial class XenoEvolutionSystem
 
         rate.BeforeMultiplier = rate.PerSecond;
 
-        if (!ignoresOvipositor && LackingOvipositorForHive(_xenoHive.GetHive(xeno.Owner)?.Owner) && !HasEvolutionIgnoreGranter(xeno))
+        var hive = _xenoHive.GetHive(xeno.Owner)?.Owner;
+        if (!ignoresOvipositor && LackingOvipositorForHive(hive) && !HasEvolutionIgnoreGranter(xeno))
         {
             rate.LackingOvipositor = true;
-            rate.Multiplier = CMUNoOvipositorMultiplier() ?? 0;
+            rate.Multiplier = 0;
+            if (CMUOvipositorOptional() is { } rule)
+            {
+                rate.Shrike = hive != null && HasLiving<CMUXenoShrikeComponent>(1, hive: hive);
+                rate.Multiplier = rate.Shrike ? rule.ShrikeMultiplier : rule.Multiplier;
+            }
+
             rate.PerSecond *= rate.Multiplier;
         }
 

@@ -39,7 +39,10 @@
     - CMUActionXenoWordShrike
     - ActionXenoPsychicWhisper
     - ActionXenoTransferPlasma
+    - ActionXenoOrderConstruction
     - ActionXenoPlantWeeds
+    - ActionXenoChooseStructure
+    - ActionXenoSecreteStructure
     - ActionXenoDevolve
     tier: 3
     bypassTierCount: true # One per hive, on top of the tier 3 slots
@@ -54,6 +57,14 @@
   - type: XenoDevolve
     devolvesTo:
     - CMXenoDrone
+  - type: XenoConstruction # Builds like a drone
+    buildDelay: 2
+    canOrderConstruction:
+    - HiveCoreXenoConstructionNode
+    - HiveEggMorpherXenoConstructionNode
+    - HiveClusterXenoConstructionNode
+    - HiveRecoveryNodeXenoConstructionNode
+    - HivePlasmaTreeXenoConstructionNode
   - type: XenoAcid
   - type: XenoDevour
   - type: XenoPheromones

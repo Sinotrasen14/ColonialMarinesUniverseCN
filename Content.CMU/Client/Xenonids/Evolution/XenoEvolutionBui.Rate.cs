@@ -48,7 +48,15 @@ public sealed partial class XenoEvolutionBui
         }
 
         if (rate.LackingOvipositor)
-            AddSource(Loc.GetString("cmu-xeno-evolution-source-no-ovipositor"), $"×{MathF.Round(rate.Multiplier * 100)}%");
+        {
+            var reason = "cmu-xeno-evolution-source-no-ovipositor";
+            if (rate.Shrike)
+                reason = "cmu-xeno-evolution-source-shrike";
+            else if (rate.Multiplier > 0)
+                reason = "cmu-xeno-evolution-source-no-shrike";
+
+            AddSource(Loc.GetString(reason), $"×{MathF.Round(rate.Multiplier * 100)}%");
+        }
     }
 
     private static string RateText(XenoEvolutionComponent xeno, CMUEvolutionRate rate)

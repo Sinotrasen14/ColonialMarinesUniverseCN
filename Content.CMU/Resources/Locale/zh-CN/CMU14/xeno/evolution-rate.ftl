@@ -7,3 +7,5 @@ cmu-xeno-evolution-source-surge = 劫持飞船
 cmu-xeno-evolution-source-unknown = 其他
 cmu-xeno-evolution-source-count = { $name } ×{ $count }
 cmu-xeno-evolution-source-no-ovipositor = 没有女王产卵
+cmu-xeno-evolution-source-shrike = 没有女王产卵，有伯劳
+cmu-xeno-evolution-source-no-shrike = 没有女王产卵，也没有伯劳
