@@ -78,3 +78,11 @@ public sealed partial class CMUHiveBuilderComponent : Component
 {
     public EntityUid? Action;
 }
+
+/// <summary>Castes this xeno can also evolve into while Nuclear War or Crash runs.</summary>
+[RegisterComponent]
+public sealed partial class CMUNuclearEvolutionComponent : Component
+{
+    [DataField(required: true)]
+    public List<EntProtoId> EvolvesTo = new();
+}

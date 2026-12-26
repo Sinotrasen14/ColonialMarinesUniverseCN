@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-4.0",
+  "copyright": "Taken from tgstation/TerraGov-Marine-Corps at https://github.com/tgstation/TerraGov-Marine-Corps/blob/db4ef253cdfb41a8bf49c37714335f4b50c51399/icons/Xeno/castes/shrike.dmi. License and authorship per TGMC README asset table.",
+  "size": {
+    "x": 64,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "alive",
+      "directions": 4
+    },
+    {
+      "name": "running",
+      "directions": 4
+    },
+    {
+      "name": "screeching",
+      "directions": 4
+    },
+    {
+      "name": "sleeping"
+    },
+    {
+      "name": "crit"
+    },
+    {
+      "name": "dead"
+    },
+    {
+      "name": "shrike_walk_1",
+      "directions": 4
+    },
+    {
+      "name": "shrike_rest_1"
+    },
+    {
+      "name": "shrike_downed_1"
+    },
+    {
+      "name": "shrike_walk_2",
+      "directions": 4
+    },
+    {
+      "name": "shrike_rest_2"
+    },
+    {
+      "name": "shrike_downed_2"
+    },
+    {
+      "name": "shrike_walk_3",
+      "directions": 4
+    },
+    {
+      "name": "shrike_rest_3"
+    },
+    {
+      "name": "shrike_downed_3"
+    }
+  ]
+}

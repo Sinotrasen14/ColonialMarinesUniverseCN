@@ -1,0 +1,105 @@
+using System.Numerics;
+using Content.IntegrationTests.Fixtures;
+using Content.Shared._RMC14.Marines;
+using Content.Shared._RMC14.Xenonids.Evolution;
+using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Stunnable;
+using Content.Shared.Throwing;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Maths;
+
+namespace Content.IntegrationTests.CMU14.Xenonids;
+
+[TestFixture]
+public sealed class CMUShrikeTest : GameTest
+{
+    [Test]
+    public async Task ForceThrowsOnlyEnemiesInFront()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var shrike = SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords);
+            Server.System<SharedTransformSystem>().SetWorldRotation(shrike, Direction.North.ToAngle());
+            var front = SpawnMarine(new Vector2(0, 2));
+            var behind = SpawnMarine(new Vector2(0, -2));
+
+            var force = new CMUXenoUnrelentingForceActionEvent
+            {
+                Performer = shrike,
+                Action = SpawnAction("CMUActionXenoUnrelentingForce"),
+            };
+            SEntMan.EventBus.RaiseLocalEvent(shrike, force);
+
+            Assert.That(force.Handled, Is.True);
+            Assert.That(SEntMan.HasComponent<ThrownItemComponent>(front), Is.True);
+            Assert.That(SEntMan.HasComponent<StunnedComponent>(front), Is.True);
+            Assert.That(SEntMan.HasComponent<ThrownItemComponent>(behind), Is.False);
+            Assert.That(SEntMan.HasComponent<StunnedComponent>(behind), Is.False);
+        });
+
+        EntityUid SpawnMarine(Vector2 offset)
+        {
+            var marine = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(offset));
+            SEntMan.EnsureComponent<MarineComponent>(marine);
+            return marine;
+        }
+    }
+
+    [Test]
+    public async Task CureHealsOnlyTheHive()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var hives = Server.System<SharedXenoHiveSystem>();
+            var damageable = Server.System<DamageableSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var shrike = SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords);
+            var sister = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords.Offset(new Vector2(1, 0)));
+            var stranger = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords.Offset(new Vector2(-1, 0)));
+            hives.SetHive(shrike, hive);
+            hives.SetHive(sister, hive);
+
+            foreach (var target in new[] { sister, stranger })
+            {
+                damageable.TryChangeDamage(target, new DamageSpecifier { DamageDict = { ["Blunt"] = 200 } }, true);
+                var before = damageable.GetTotalDamage(target);
+                var cure = new CMUXenoPsychicCureActionEvent
+                {
+                    Performer = shrike,
+                    Action = SpawnAction("CMUActionXenoPsychicCure"),
+                    Target = target,
+                };
+                SEntMan.EventBus.RaiseLocalEvent(shrike, cure);
+
+                Assert.That(cure.Handled, Is.EqualTo(target == sister));
+                Assert.That(damageable.GetTotalDamage(target) < before, Is.EqualTo(target == sister));
+            }
+        });
+    }
+
+    [Test]
+    public async Task DronesNeedNuclearWarToBecomeAShrike()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var drone = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords);
+            var evolution = SEntMan.GetComponent<XenoEvolutionComponent>(drone);
+            Assert.That(evolution.EvolvesTo.Any(id => id == "CMXenoShrike"), Is.False);
+
+            Server.System<XenoEvolutionSystem>().CMUAddEvolution(drone, "CMXenoShrike");
+            Assert.That(evolution.EvolvesTo.Count(id => id == "CMXenoShrike"), Is.EqualTo(1));
+        });
+    }
+
+    private Entity<Content.Shared.Actions.Components.ActionComponent> SpawnAction(string id)
+    {
+        var action = SEntMan.SpawnEntity(id, Robust.Shared.Map.MapCoordinates.Nullspace);
+        return (action, SEntMan.GetComponent<Content.Shared.Actions.Components.ActionComponent>(action));
+    }
+}

@@ -75,6 +75,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         InitializeBuildings();
         InitializeDrills();
         InitializeIncome();
+        InitializeEvolution();
     }
 
     private void OnMap(PostGameMapLoad ev)
