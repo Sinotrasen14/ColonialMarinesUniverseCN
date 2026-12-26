@@ -1,0 +1,25 @@
+# A small two-storey hotel. No mode or vote offers it: admins load it with
+# "loadgamemap <map number> CMUBiohazardHotel".
+- type: gameMap
+  id: CMUBiohazardHotel
+  mapName: 生化酒店
+  mapPath: /Maps/CMU14/Planets/BiohazardHotel/BiohazardHotelMultiZ0.yml
+  mapsAbove:
+  - /Maps/CMU14/Planets/BiohazardHotel/BiohazardHotelMultiZ1.yml
+  minPlayers: 0
+  maxRandomOffset: 0
+  randomRotation: false
+  stations:
+    BiohazardHotel:
+      stationProto: CMUStationWithoutJobs
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 生化酒店
+
+# The map has no spawn points, so its station must not offer jobs.
+- type: entity
+  parent: BaseStation
+  id: CMUStationWithoutJobs
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
