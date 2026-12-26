@@ -10,9 +10,10 @@ public enum XenoEvolutionUIKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class XenoEvolveBuiState(bool lackingOvipositor) : BoundUserInterfaceState
+public sealed class XenoEvolveBuiState(bool lackingOvipositor, bool slowed = false) : BoundUserInterfaceState
 {
     public readonly bool LackingOvipositor = lackingOvipositor;
+    public readonly bool Slowed = slowed; // CMU14: points still come without an ovipositor, only slower
 }
 
 [Serializable, NetSerializable]

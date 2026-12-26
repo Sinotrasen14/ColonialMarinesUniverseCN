@@ -209,6 +209,13 @@ public sealed partial class XenoEvolutionBui : BoundUserInterface
             _window.OvipositorNeededLabel.Visible = false;
         }
 
+        // CMU14: some modes only slow evolution down without an ovipositor.
+        if (State is XenoEvolveBuiState { Slowed: true })
+        {
+            _window.OvipositorNeededLabel.SetMarkupPermissive(Loc.GetString("cmu-xeno-ui-evolution-slowed"));
+            _window.OvipositorNeededLabel.Visible = true;
+        }
+
         // OvermindNeededLabel - add this RichTextLabel to XenoEvolutionWindow.xaml alongside OvipositorNeededLabel
         if (showOvermindLabel)
         {

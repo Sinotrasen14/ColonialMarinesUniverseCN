@@ -179,7 +179,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         args.Handled = true;
         _ui.OpenUi(xeno.Owner, XenoEvolutionUIKey.Key, xeno);
 
-        var state = new XenoEvolveBuiState(LackingOvipositorForXeno(xeno.Owner));
+        var state = CMUEvolveState(_xenoHive.GetHive(xeno.Owner)?.Owner); // CMU14
         _ui.SetUiState(xeno.Owner, XenoEvolutionUIKey.Key, state);
     }
 
@@ -463,7 +463,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         var xenos = EntityQueryEnumerator<ActorComponent, XenoEvolutionComponent>();
         while (xenos.MoveNext(out var uid, out _, out _))
         {
-            var buiState = new XenoEvolveBuiState(LackingOvipositorForXeno(uid));
+            var buiState = CMUEvolveState(_xenoHive.GetHive(uid)?.Owner); // CMU14
             _ui.SetUiState(uid, XenoEvolutionUIKey.Key, buiState);
         }
     }
@@ -484,7 +484,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
             if (HasComp<ActorComponent>(uid))
             {
-                var buiState = new XenoEvolveBuiState(LackingOvipositorForXeno(uid));
+                var buiState = CMUEvolveState(_xenoHive.GetHive(uid)?.Owner); // CMU14
                 _ui.SetUiState(uid, XenoEvolutionUIKey.Key, buiState);
             }
         }
@@ -515,7 +515,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var buiState = new XenoEvolveBuiState(LackingOvipositorForHive(ent.Owner));
+        var buiState = CMUEvolveState(ent.Owner); // CMU14
         var xenos = EntityQueryEnumerator<ActorComponent, XenoEvolutionComponent, HiveMemberComponent>();
         while (xenos.MoveNext(out var uid, out _, out _, out var member))
         {
@@ -871,11 +871,6 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         return LackingOvipositorForHive(null);
     }
 
-    private bool LackingOvipositorForXeno(EntityUid xeno)
-    {
-        return LackingOvipositorForHive(_xenoHive.GetHive(xeno)?.Owner);
-    }
-
     private bool LackingOvipositorForHive(EntityUid? hive)
     {
         return NeedsOvipositor() && !HasOvipositor(hive);
@@ -1074,12 +1069,25 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         var roundDuration = _gameTicker.RoundDuration();
 
         var needsOvipositor = NeedsOvipositor();
+        var noOvipositorMultiplier = CMUNoOvipositorMultiplier(); // CMU14
 
         var granters = EntityQueryEnumerator<XenoEvolutionGranterComponent>();
         while (granters.MoveNext(out var uid, out var granter))
         {
             if (granter.GotOvipositorPopup)
                 continue;
+
+            // CMU14: the ovipositor only speeds evolution up here, so do not demand it.
+            if (noOvipositorMultiplier != null)
+            {
+                if (!needsOvipositor)
+                    continue;
+
+                granter.GotOvipositorPopup = true;
+                Dirty(uid, granter);
+                _xenoHive.AnnounceNeedsOvipositorToSameHive(uid, Loc.GetString("cmu-xeno-evolution-ovipositor-optional"));
+                continue;
+            }
 
             granter.GotOvipositorPopup = true;
             Dirty(uid, granter);
@@ -1150,7 +1158,12 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
                 // CMU14: the timed hijack surge also grants evolution without an ovipositor.
                 // if (needsOvipositor && comp.RequiresGranter && !hasGranter)
                 if (needsOvipositor && comp.RequiresGranter && !hasGranter && !overrideIgnoresGranter)
-                    continue;
+                {
+                    if (noOvipositorMultiplier is not { } multiplier)
+                        continue;
+
+                    gain *= multiplier;
+                }
 
                 SetPoints((uid, comp), comp.Points + gain);
             }

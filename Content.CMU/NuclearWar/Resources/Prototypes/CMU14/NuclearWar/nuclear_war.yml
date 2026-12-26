@@ -30,6 +30,7 @@
   # Keep voting without the standard AuVoteRule's population-dependent bioscan.
   - type: AuVoteRule
   - type: CMUNuclearWarRule
+  - type: CMUOvipositorOptionalRule
 
 # Holds the lobby countdown while nobody ready can play a xeno. The startround command skips it.
 - type: entity
