@@ -1,23 +1,25 @@
 @echo off
 rem Updates the repo, builds the client and server in Release, then runs the server.
-rem Put this in the repository root. Usage:
+rem Keep this in Tools\ServerHosting; it works on the repository two folders up. Usage:
 rem   update_and_run_server.bat          update, build and run
 rem   update_and_run_server.bat run      run only, skipping update and build
 rem   update_and_run_server.bat build    update and build only
 
 setlocal
-cd /d "%~dp0"
+set "HOSTING=%~dp0"
+for %%R in ("%~dp0..\..") do set "ROOT=%%~fR"
+cd /d "%ROOT%" || goto fail
 
 rem ---- settings ----------------------------------------------------------
 set DOTNET="C:\Program Files\dotnet\dotnet.exe"
 rem Extra server cvars, e.g. --cvar game.lobbyduration=300
 set EXTRA=
 rem Download rate limits and the first-download CDN redirect: set them up once by running
-rem Tools\ServerHosting\download_proxy.bat, which saves its answers; this file then starts it too.
+rem download_proxy.bat next to this file, which saves its answers; this file then starts it too.
 rem nginx takes TCP %PORT% and the server's HTTP moves to STATUS_PORT; both ports are also written in
 rem the generated nginx configuration. Without it, downloads come straight from the server.
 rem ------------------------------------------------------------------------
-if exist "%~dp0Tools\ServerHosting\download_proxy.local.cmd" call "%~dp0Tools\ServerHosting\download_proxy.local.cmd"
+if exist "%HOSTING%download_proxy.local.cmd" call "%HOSTING%download_proxy.local.cmd"
 if not defined PORT set PORT=1212
 if not defined STATUS_PORT set STATUS_PORT=1214
 
@@ -47,7 +49,7 @@ set STATUS_CAPACITY=64
 if not defined DOWNLOAD_CONNECTIONS set DOWNLOAD_CONNECTIONS=4
 if defined NGINX_DIR (
     set STATUS_BIND=127.0.0.1:%STATUS_PORT%
-    call "%~dp0Tools\ServerHosting\download_proxy.bat" start || goto fail
+    call "%HOSTING%download_proxy.bat" start || goto fail
 )
 if defined NGINX_DIR (
     rem Leave status/info slots available even when the download proxy increases its live limit.
@@ -57,11 +59,11 @@ if %STATUS_CAPACITY% lss 64 set STATUS_CAPACITY=64
 if defined NGINX_DIR set "STATUS_EXTRA=--cvar status.max_connections=%STATUS_CAPACITY%"
 
 echo Starting the server on port %PORT% ...
-cd /d "%~dp0bin\Content.Server"
+cd /d "%ROOT%\bin\Content.Server" || goto fail
 rem loginlocal=false: behind a tunnel every player looks local and would get host admin.
 Content.Server.exe --cvar net.port=%PORT% --cvar status.bind=%STATUS_BIND% --cvar console.loginlocal=false %STATUS_EXTRA% %EXTRA%
 echo The server has stopped.
-if defined NGINX_DIR call "%~dp0Tools\ServerHosting\download_proxy.bat" stop
+if defined NGINX_DIR call "%HOSTING%download_proxy.bat" stop
 goto end
 
 :fail
