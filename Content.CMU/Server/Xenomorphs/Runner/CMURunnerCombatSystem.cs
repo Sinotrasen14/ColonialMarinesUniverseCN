@@ -319,6 +319,7 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
         brain.IncomingHits.Clear();
         brain.IncomingByMarine.Clear();
         brain.Target = null;
+        brain.SurroundTarget = null;
         brain.SupportingMarine = null;
         brain.ScreenedExit = null;
         if (TryComp<CMUCasteCombatComponent>(uid, out var kit))
@@ -695,10 +696,11 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
         if (_melee.TryGetWeapon(uid, out var weaponUid, out var weapon) &&
             offset.Length() <= _range.GetUserLightAttackRange(uid, target, weapon))
         {
-            _steering.Unregister(uid);
             brain.Decision = RunnerDecision.Pressing;
-            if (weapon.NextAttack > now) return;
-            Slash(uid, brain, target, weaponUid, weapon);
+            if (weapon.NextAttack <= now)
+                Slash(uid, brain, target, weaponUid, weapon);
+            if (!TrySurround(uid, brain, target, marineVelocity, _range.GetUserLightAttackRange(uid, target, weapon)))
+                _steering.Unregister(uid);
             return;
         }
         if (TryComp<XenoLeapComponent>(uid, out var leap) && offset.Length() <= (float) leap.Range &&

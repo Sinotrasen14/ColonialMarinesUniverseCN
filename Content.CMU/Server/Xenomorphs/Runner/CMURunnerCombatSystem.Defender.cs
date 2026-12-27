@@ -61,7 +61,8 @@ public sealed partial class CMURunnerCombatSystem
             if (!steel && ApproachSweep(uid, brain, kit, target, threat, gap, now))
                 return true;
 
-            Move(uid, _xform.GetMoverCoordinates(target), 0.2f, immediate: true);
+            if (!TrySurround(uid, brain, target, velocity, reach))
+                Move(uid, _xform.GetMoverCoordinates(target), 0.2f, immediate: true);
             return true;
         }
 

@@ -149,7 +149,8 @@ public sealed partial class CMURunnerCombatSystem
         brain.Exchange = ExchangeDecision.Continue;
         brain.TookHit = false;
         brain.NextThink = now + _time.TickPeriod;
-        Move(uid, new Robust.Shared.Map.EntityCoordinates(target, Vector2.Zero), reach * 0.7f, immediate: true);
+        if (!TrySurround(uid, brain, target, _physics.GetMapLinearVelocity(target), reach))
+            Move(uid, new Robust.Shared.Map.EntityCoordinates(target, Vector2.Zero), reach * 0.7f, immediate: true);
     }
 
     private bool PressOpening(EntityUid uid, CMURunnerCombatComponent brain, CMUCasteCombatComponent kit,

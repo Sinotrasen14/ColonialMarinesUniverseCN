@@ -202,6 +202,8 @@ public sealed partial class CMURunnerCombatSystem
         var delta = here.Position - enemy.Position;
         var gap = delta.Length();
         var ranged = firingDistance > 0;
+        if ((!ranged || gap <= reach + .25f) && TrySurround(uid, brain, target, velocity, reach))
+            return;
         if (!ranged && brain.SupportingMarine != null && gap <= reach + 0.4f &&
             HeldThrough(target, now + TimeSpan.FromSeconds(0.3)) &&
             ShelteredStrike(uid, brain, target, here, enemy, reach, now))
@@ -331,7 +333,7 @@ public sealed partial class CMURunnerCombatSystem
                     cost += 0.8f;
             }
             var destination = _xform.ToCoordinates(anchor, point);
-            if (!chasing) cost += Crowding(posts, destination.Position) * .5f;
+            cost += Crowding(posts, destination.Position) * .5f;
             if (cost >= best || !_steering.CanMoveStraightTo(uid, point) ||
                 !_interaction.InRangeUnobstructed(point, enemy, radius + 1.5f, predicate: e => e == uid || e == target))
                 continue;
@@ -433,6 +435,10 @@ public sealed partial class CMURunnerCombatSystem
         var partner = alternate ?? (brain.SupportingMarine == null ? enemy : brain.SupportPosition);
         var toLead = enemy.Position - here.Position;
         var gap = toLead.Length();
+        if (!passing && alternate == null && reach <= 2 && brain.Target is {} target &&
+            !TerminatingOrDeleted(target) && _xform.GetMapCoordinates(target) == enemy &&
+            TrySurround(uid, brain, target, velocity, reach))
+            return true;
         // Keep the short cut through the end of a swing cooldown.
         // The caller still tests attack reach on every decision.
         if (brain.CombatPosition is {} current && now < brain.NextPositionReview &&
@@ -725,6 +731,9 @@ public sealed partial class CMURunnerCombatSystem
         var there = _xform.GetMapCoordinates(target);
         var toTarget = there.Position - here.Position;
         var distance = toTarget.Length();
+        if (stopRange <= 1.8f && _melee.TryGetWeapon(uid, out _, out var weapon) &&
+            TrySurround(uid, brain, target, velocity, _range.GetUserLightAttackRange(uid, target, weapon)))
+            return;
         if (stopRange <= 1.8f && distance > stopRange + 0.7f && (brain.SupportingMarine != null || velocity.LengthSquared() > 0.6f))
         {
             var forward = Bearing(toTarget);
@@ -829,6 +838,7 @@ public sealed partial class CMURunnerCombatSystem
             brain.PassBearing = bearing;
             if (weapon.NextAttack <= now)
                 Slash(uid, brain, marine, weaponId, weapon);
+            TrySurround(uid, brain, marine, marineVelocity, reach);
             return true;
         }
 

@@ -124,7 +124,7 @@ public sealed partial class CMURunnerCombatSystem
             _steering.Unregister(uid);
             if (weapon.NextAttack <= now) Slash(uid, brain, victim, weaponId, weapon);
         }
-        else
+        else if (!TrySurround(uid, brain, victim, _physics.GetMapLinearVelocity(victim), reach))
             Move(uid, _xform.GetMoverCoordinates(victim), reach * 0.75f, immediate: true);
         return true;
 

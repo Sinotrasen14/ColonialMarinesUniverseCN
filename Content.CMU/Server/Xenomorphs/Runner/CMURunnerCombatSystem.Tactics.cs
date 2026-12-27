@@ -374,7 +374,8 @@ public sealed partial class CMURunnerCombatSystem
             {
                 if (brain.Decision != RunnerDecision.FollowingUp)
                     StartAttackManeuver(uid, brain, RunnerDecision.FollowingUp);
-                Move(uid, new EntityCoordinates(target, Vector2.Zero), MathF.Max(0.25f, range - 0.18f));
+                if (range > 2 || !TrySurround(uid, brain, target, _physics.GetMapLinearVelocity(target), range))
+                    Move(uid, new EntityCoordinates(target, Vector2.Zero), MathF.Max(0.25f, range - 0.18f));
                 return true;
             }
         }
