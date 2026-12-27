@@ -93,23 +93,15 @@ public sealed partial class DisplacementMapSystem : EntitySystem
 
         var displacementLayer = _serialization.CreateCopy(displacementDataLayer, notNullableOverride: true);
 
-        if (key is Enum)
-        {
-            // We are doing this enum-to-string conversion here because CopyToShaderParameters.LayerKey only takes a string,
-            // but LayerMap keys are stored as objects, and therefore can take enums.
-            // There is a key parser in SpriteComponent but it requires the qualified (i.e. full) enum name.
-            // It feels like CopyToShaderParameters should be able to just take objects, but until then:
-            displacementLayer.CopyToShaderParameters!.LayerKey = $"enum.{key.GetType().Name}.{key}";
-        }
-        else
-        {
-            // This previously assigned a string reading "this is impossible" if key.ToString eval'd to false.
-            // However, for the sake of sanity, we've changed this to assert non-null - !.
-            // If this throws an error, we're not sorry. Nanotrasen thanks you for your service fixing this bug.
-            displacementLayer.CopyToShaderParameters!.LayerKey = key.ToString()!;
-        }
+        // CMU14 start: give the layer its key directly instead of as text for the engine to parse. Clothing keys that merely
+        // look like enums broke that: accessory keys ("enum.HelmetAccessoryLayers.Helmet0_<name>") threw, which made every
+        // client that saw the wearer request full game states over and over, and webbing resolved to the wrong layer.
+        displacementLayer.CopyToShaderParameters!.LayerKey = "dummy";
+        var added = _sprite.AddLayer(sprite.AsNullable(), displacementLayer, index);
+        if (_sprite.TryGetLayer(sprite.AsNullable(), added, out var addedLayer, true))
+            addedLayer.CopyToShaderParameters!.LayerKey = key;
+        // CMU14 end
 
-        _sprite.AddLayer(sprite.AsNullable(), displacementLayer, index);
         _sprite.LayerMapSet(sprite.AsNullable(), displacementKey, index);
 
         return true;
