@@ -61,6 +61,7 @@ public abstract partial class SharedXenoParasiteSystem
     {
         SubscribeLocalEvent<InfectableComponent, InteractHandEvent>(CMUOnInfectableInteractHand,
             before: [typeof(StunShakeableSystem), typeof(InteractionPopupSystem)]);
+        CMUInitializeStrip();
     }
 
     /// <summary>
@@ -74,6 +75,14 @@ public abstract partial class SharedXenoParasiteSystem
         var hold = _net.IsServer
             ? TimeSpan.FromSeconds(_random.NextDouble(parasite.Comp.CMUMinHugTime.TotalSeconds, parasite.Comp.CMUMaxHugTime.TotalSeconds))
             : parasite.Comp.CMUMaxHugTime;
+
+        if (_net.IsServer)
+        {
+            var rule = CMUHuggerStripRule();
+            parasite.Comp.CMUStripDelay = rule?.StripDelay;
+            if (rule != null)
+                hold = rule.HoldTime;
+        }
 
         if (parasite.Comp.InfectedVictim is { } victim
             && TryComp<XenoNestedComponent>(victim, out var nested)
@@ -129,6 +138,14 @@ public abstract partial class SharedXenoParasiteSystem
         if (!_net.IsServer)
         {
             args.Handled = true;
+            return;
+        }
+
+        if (parasite.CMUStripDelay != null)
+        {
+            args.Handled = true;
+            _popup.PopupEntity(Loc.GetString("cmu-xeno-parasite-strip-hint", ("parasite", mask.Value)),
+                ent, args.User, PopupType.MediumCaution);
             return;
         }
 

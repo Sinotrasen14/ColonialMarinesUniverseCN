@@ -20,6 +20,7 @@ public abstract partial class SharedXenoParasiteSystem
             FallOffDelay = ent.Comp.FallOffDelay,
             FallOffAt = ent.Comp.FallOffAt,
             FellOff = ent.Comp.FellOff,
+            CMUStripDelay = ent.Comp.CMUStripDelay, // CMU14
             BaseTemporaryCollisionMask = ent.Comp.BaseTemporaryCollisionMask,
             LeapCollisionActive = ent.Comp.LeapCollisionActive,
             ThrownCollisionActive = ent.Comp.ThrownCollisionActive,
@@ -39,6 +40,7 @@ public abstract partial class SharedXenoParasiteSystem
         ent.Comp.FallOffDelay = state.FallOffDelay;
         ent.Comp.FallOffAt = state.FallOffAt;
         ent.Comp.FellOff = state.FellOff;
+        ent.Comp.CMUStripDelay = state.CMUStripDelay; // CMU14
         ent.Comp.BaseTemporaryCollisionMask = state.BaseTemporaryCollisionMask;
         ent.Comp.LeapCollisionActive = state.LeapCollisionActive;
         ent.Comp.ThrownCollisionActive = state.ThrownCollisionActive;
@@ -56,6 +58,7 @@ public sealed class XenoParasiteComponentState : ComponentState
     public TimeSpan FallOffDelay { get; init; }
     public TimeSpan? FallOffAt { get; init; }
     public bool FellOff { get; init; }
+    public TimeSpan? CMUStripDelay { get; init; } // CMU14
     public int BaseTemporaryCollisionMask { get; init; }
     public bool LeapCollisionActive { get; init; }
     public bool ThrownCollisionActive { get; init; }

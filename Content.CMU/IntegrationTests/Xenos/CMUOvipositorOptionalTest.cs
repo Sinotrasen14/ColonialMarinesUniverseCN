@@ -88,9 +88,9 @@ public sealed class CMUOvipositorOptionalTest : GameTest
             var drone = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords);
             hives.SetHive(drone, hive);
 
-            // Two boons for this hive and one for another. They work from anywhere.
+            // Two boons for this hive and one for another. On the map, so they go away together with their hives.
             foreach (var owner in new[] { hive, hive, otherHive })
-                hives.SetHive(SEntMan.SpawnEntity("RMCHiveBoonEvolution", MapCoordinates.Nullspace), owner);
+                hives.SetHive(SEntMan.SpawnEntity("RMCHiveBoonEvolution", map.GridCoords), owner);
 
             var comp = SEntMan.GetComponent<XenoEvolutionComponent>(drone);
             var rate = Server.System<XenoEvolutionSystem>().CMUGetEvolutionRate((drone, comp));

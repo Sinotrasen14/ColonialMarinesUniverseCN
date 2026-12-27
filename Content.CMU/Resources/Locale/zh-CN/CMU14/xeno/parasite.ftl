@@ -17,3 +17,6 @@ cmu-xeno-parasite-fell-off-1 = 你脸上的东西变得瘫软，剥落下来。�
 cmu-xeno-parasite-fell-off-2 = 它松开了，从你脸上滑落。你的喉咙火辣辣地疼。
 cmu-xeno-parasite-fell-off-3 = 那些腿松开了，这生物掉了下去。你剧烈地咳嗽。
 cmu-xeno-parasite-fell-off-4 = 它从你脸上脱落了。你又能自己呼吸了，但体内有些不对劲。
+cmu-xeno-parasite-strip-hint = {THE($parasite)}死死扣在脸上，徒手拍不下来。可以打开脱衣界面把它扯下来。
+cmu-xeno-parasite-strip-start = {THE($user)}开始把{THE($parasite)}从{THE($victim)}脸上扯下来！
+cmu-xeno-parasite-strip-done = {THE($user)}把{THE($parasite)}从{THE($victim)}脸上扯了下来！

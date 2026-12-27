@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server.CMU14.XenoMutations;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Shared._RMC14.Dialog;
 using Content.Shared._RMC14.Xenonids;
@@ -146,7 +147,10 @@ public sealed partial class NuclearWarSystem
             return;
 
         args.Handled = true;
+        // The mutation tower only feeds biomass, so it would be a waste of resin without it.
+        var biomass = GameTicker.IsGameRuleActive<CMUXenoMutationsRuleComponent>();
         var options = Buildings()
+            .Where(b => biomass || !b.Prototype.TryGetComponent(out CMUMutationTowerComponent? _, EntityManager.ComponentFactory))
             .Select(b => new DialogOption(
                 Loc.GetString("cmu-nw-build-option", ("name", b.Prototype.Name), ("cost", b.Building.Cost)),
                 new CMUHiveBuildChosenEvent(b.Prototype.ID),

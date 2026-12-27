@@ -2321,6 +2321,8 @@
   name: dropship weapons console
   suffix: Mohawk, Omaha
   components:
+  - type: TacticalMapComputer # the map tab reads it
+    faction: govfor
   - type: Transform
     anchored: true
     noRot: false
@@ -5978,6 +5980,8 @@
   name: dropship weapons console
   suffix: Mohawk, Omaha, Navy
   components:
+  - type: TacticalMapComputer # the map tab reads it
+    faction: govfor
   - type: Transform
     anchored: true
     noRot: false
@@ -9179,6 +9183,8 @@
   name: gunnery console
   suffix: Mohawk, Midway
   components:
+  - type: TacticalMapComputer # the map tab reads it
+    faction: govfor
   - type: DropshipTerminalWeapons
     gunnery: true
   - type: Transform
@@ -9428,6 +9434,8 @@
   name: dropship weapons console
   suffix: Mohawk, Midway
   components:
+  - type: TacticalMapComputer # the map tab reads it
+    faction: govfor
   - type: Transform
     anchored: true
     noRot: false
@@ -12816,6 +12824,8 @@
   name: gunnery console
   suffix: Mohawk, Midway, Navy
   components:
+  - type: TacticalMapComputer # the map tab reads it
+    faction: govfor
   - type: DropshipTerminalWeapons
     gunnery: true
   - type: Transform
@@ -13065,6 +13075,8 @@
   name: dropship weapons console
   suffix: Mohawk, Midway, Navy
   components:
+  - type: TacticalMapComputer # the map tab reads it
+    faction: govfor
   - type: Transform
     anchored: true
     noRot: false

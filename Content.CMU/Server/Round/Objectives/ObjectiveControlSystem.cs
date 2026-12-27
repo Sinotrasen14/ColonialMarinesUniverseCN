@@ -136,20 +136,18 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         _planetMapId = mapId;
         EnsureComp<RMCPlanetComponent>(_mapSystem.GetMap(mapId));
 
+        // RMC intel only spawned under RMC's own distress signal rule, which our presets don't use.
+        // Documents and devices are processed at each faction's Analyzer Machine.
+        // Spawning intel right as the map loads left it missing, while running the spawners later worked,
+        // so wait until the round has settled before seeding and spawning it.
+        if (SpawnsIntel(presetId))
+            ScheduleIntelSpawn(mapId);
+
+        // These two modes are played around the bomb and its disks, without catalog objectives.
         if (presetId is AuRoundSystem.NuclearPreset or AuRoundSystem.CrashPreset)
             return;
 
         SpawnMissingCatalogObjectives(bestPlanetGrid.Value, mapId, presetId);
-
-        // RMC intel only spawned under RMC's own distress signal rule, which our presets don't use.
-        // Documents and devices are processed at each faction's Analyzer Machine.
-        if (presetId.Equals("DistressSignal", StringComparison.OrdinalIgnoreCase)
-            || presetId.Equals("ForceOnForce", StringComparison.OrdinalIgnoreCase))
-        {
-            // Spawning intel right as the map loads left it missing, while running the spawners later worked,
-            // so wait until the round has settled before seeding and spawning it.
-            ScheduleIntelSpawn(mapId);
-        }
 
         bool hasPlanetMaster = false;
         var masterScan = EntityQueryEnumerator<CMUObjectiveMasterComponent, TransformComponent>();
@@ -214,6 +212,14 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     /// cabinet goes into its drawers.
     /// </summary>
     private static readonly TimeSpan IntelSpawnDelay = TimeSpan.FromMinutes(2.5);
+
+    /// <summary>Whether the planet gets intel at round start in this mode.</summary>
+    public static bool SpawnsIntel(string presetId)
+    {
+        return presetId.Equals("DistressSignal", StringComparison.OrdinalIgnoreCase)
+            || presetId.Equals("ForceOnForce", StringComparison.OrdinalIgnoreCase)
+            || presetId.Equals(AuRoundSystem.NuclearPreset, StringComparison.OrdinalIgnoreCase);
+    }
 
     private void ScheduleIntelSpawn(MapId mapId)
     {

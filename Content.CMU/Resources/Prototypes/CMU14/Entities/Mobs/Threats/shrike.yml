@@ -59,6 +59,14 @@
     - CMXenoDrone
   - type: XenoConstruction # Builds like a drone
     buildDelay: 2
+    canBuild:
+    - WallXenoResin
+    - WallXenoMembrane
+    - DoorXenoResin
+    - XenoStickyResin
+    - XenoFastResin
+    - XenoCollapseResin
+    - XenoResinSpikes
     canOrderConstruction:
     - HiveCoreXenoConstructionNode
     - HiveEggMorpherXenoConstructionNode

@@ -9,6 +9,9 @@ namespace Content.Server.CMU14.NuclearWar;
 public sealed partial class CMUNuclearWarRuleComponent : Component
 {
     [DataField] public bool Crash;
+    /// <summary>Given at spawn to the marines whose job has one of <see cref="StarterTabletRoles"/>.</summary>
+    [DataField] public EntProtoId? StarterTablet;
+    [DataField] public HashSet<string> StarterTabletRoles = new();
     public EntityUid? CrashShip;
     public TimeSpan CrashNextLarvaCheck;
     public bool CrashHivePrepared;
