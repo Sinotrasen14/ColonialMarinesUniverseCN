@@ -98,16 +98,16 @@
       LegRight: OrganReptilianLegRight
       FootLeft: OrganReptilianFootLeft
       FootRight: OrganReptilianFootRight
-      Brain: OrganReptilianBrain
+      Brain: CMUOrganHumanBrain
       Eyes: OrganReptilianEyes
       Tongue: OrganReptilianTongue
       Appendix: OrganReptilianAppendix
       Ears: OrganReptilianEars
-      Lungs: OrganReptilianLungs
-      Heart: OrganReptilianHeart
-      Stomach: OrganReptilianStomach
-      Liver: OrganReptilianLiver
-      Kidneys: OrganReptilianKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: HumanoidProfile
     species: Reptilian
     voice: RMCMaleReptilian
@@ -203,7 +203,7 @@
       group: Reptilian
 
 - type: entity
-  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorsoSexed, OrganBaseTorso, OrganReptilianExternal ] # CMU14
   id: OrganReptilianTorso
   components:
   - type: VisualOrganMarkings
@@ -211,7 +211,7 @@
     - enum.HumanoidVisualLayers.Tail
 
 - type: entity
-  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHeadSexed, OrganBaseHead, OrganReptilianExternal ] # CMU14
   id: OrganReptilianHead
   components:
   - type: VisualOrganMarkings
@@ -221,35 +221,35 @@
     - enum.HumanoidVisualLayers.HeadSide
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganReptilianExternal ] # CMU14
   id: OrganReptilianArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganReptilianExternal ] # CMU14
   id: OrganReptilianArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganReptilianExternal ] # CMU14
   id: OrganReptilianHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganReptilianExternal ] # CMU14
   id: OrganReptilianHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganReptilianExternal ] # CMU14
   id: OrganReptilianLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganReptilianExternal ] # CMU14
   id: OrganReptilianLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganReptilianExternal ] # CMU14
   id: OrganReptilianFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganReptilianExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganReptilianExternal ] # CMU14
   id: OrganReptilianFootRight
 
 - type: entity
@@ -257,7 +257,7 @@
   id: OrganReptilianBrain
 
 - type: entity
-  parent: [ OrganBaseEyes, OrganReptilianInternal, OrganReptilianExternal ]
+  parent: [ CMUOrganSpeciesEyes, OrganBaseEyes, OrganReptilianInternal, OrganReptilianExternal ] # CMU14
   id: OrganReptilianEyes
   components:
   - type: VisualOrgan

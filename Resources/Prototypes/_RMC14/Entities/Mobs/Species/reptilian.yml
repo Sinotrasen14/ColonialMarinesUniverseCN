@@ -2,7 +2,7 @@
   save: false
   parent:
   - AppearanceReptilian
-  - RMCBaseMobSpeciesOrganic
+  - CMUBaseMobPlayableSpecies
   id: CMMobReptilian
   name: "Urisst' C-M Mzhand"
   suffix: RMC14
@@ -21,16 +21,16 @@
       LegRight: OrganReptilianLegRight
       FootLeft: OrganReptilianFootLeft
       FootRight: OrganReptilianFootRight
-      Brain: OrganReptilianBrain
+      Brain: CMUOrganHumanBrain
       Eyes: OrganReptilianEyes
       Tongue: OrganReptilianTongue
       Appendix: OrganReptilianAppendix
       Ears: OrganReptilianEars
-      Lungs: OrganReptilianLungs
-      Heart: OrganReptilianHeart
-      Stomach: OrganReptilianStomach
-      Liver: OrganReptilianLiver
-      Kidneys: OrganReptilianKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: Icon
     sprite: Mobs/Species/Reptilian/parts.rsi
     state: full
