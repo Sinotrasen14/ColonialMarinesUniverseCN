@@ -54,6 +54,34 @@ public sealed class CMUEordTest : GameTest
         });
     }
 
+    /// <summary>A casualty keeps their body while they fight in the arena; an observer has none to keep.</summary>
+    [Test]
+    public async Task CasualtiesKeepTheirBody()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var eord = Server.System<CMUEordRuleSystem>();
+            var minds = Server.System<SharedMindSystem>();
+
+            var casualty = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+            var mind = minds.CreateMind(null);
+            minds.TransferTo(mind, casualty);
+            foreach (var _ in new[] { 1, 2 })
+            {
+                var fighter = SEntMan.SpawnEntity("CMUEordFighter", map.GridCoords);
+                eord.MoveMind(mind, fighter);
+                Assert.That(mind.Comp.CurrentEntity, Is.EqualTo(fighter));
+                Assert.That(mind.Comp.OwnedEntity, Is.EqualTo(casualty));
+            }
+
+            var observer = minds.CreateMind(null);
+            var body = SEntMan.SpawnEntity("CMUEordFighter", map.GridCoords);
+            eord.MoveMind(observer, body);
+            Assert.That(observer.Comp.OwnedEntity, Is.EqualTo(body));
+        });
+    }
+
     [Test]
     public async Task ArenaHasRoomForEveryone()
     {

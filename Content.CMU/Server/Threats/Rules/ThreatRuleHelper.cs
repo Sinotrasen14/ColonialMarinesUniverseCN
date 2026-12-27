@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server.CMU14.Eord;
 using Content.Server.CMU14.Ship;
 using Content.Shared.CMU14.Yautja;
 using Content.Shared._RMC14.Dropship;
@@ -94,7 +95,7 @@ internal sealed class ThreatRuleHelper : EntitySystem
             || HasComp<ApeComponent>(uid) || HasComp<TribalComponent>(uid)
             || HasComp<BiomorphComponent>(uid) || HasComp<BiomorphMimicComponent>(uid)
             || HasComp<ZombieSummonerComponent>(uid) || HasComp<ZombieSummonerMinionComponent>(uid)
-            || HasComp<CMUWendigoLabMadeComponent>(uid) || HasComp<CMUWendigoPackComponent>(uid))
+            || HasComp<CMUEordFighterComponent>(uid) || HasComp<CMUWendigoLabMadeComponent>(uid) || HasComp<CMUWendigoPackComponent>(uid))
             return true;
 
         if (HasComp<SynthComponent>(uid))

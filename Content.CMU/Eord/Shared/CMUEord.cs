@@ -7,7 +7,7 @@ namespace Content.Shared.CMU14.Eord;
 [CVarDefs]
 public sealed partial class CMUEordCCVars : CVars
 {
-    /// <summary>Whether ghosts may join the end of round deathmatch. Read continuously, so it applies at once.</summary>
+    /// <summary>Whether ghosts may join the deathmatch, during the round or after it. Read continuously, so it applies at once.</summary>
     public static readonly CVarDef<bool> Enabled =
         CVarDef.Create("cmu.eord_enabled", false, CVar.SERVERONLY);
 }

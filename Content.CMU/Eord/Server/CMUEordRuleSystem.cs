@@ -1,11 +1,15 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server.CMU14.Round.GunGame;
+using Content.Server.CMU14.ZLevels.Core;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Mind;
 using Content.Server.Station.Systems;
+using Content.Shared._RMC14.Marines;
+using Content.Shared._RMC14.Thunderdome;
 using Content.Shared.CMU14.Eord;
+using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -30,9 +34,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server.CMU14.Eord;
 
-/// <summary>Runs the end of round deathmatch.</summary>
+/// <summary>Runs the deathmatch.</summary>
 public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleComponent>
 {
+    [Dependency] private CMUZLevelsSystem _zLevels = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -46,6 +51,8 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StationSpawningSystem _spawning = default!;
     [Dependency] private TurfSystem _turf = default!;
+
+    private static readonly EntProtoId Rule = "CMUEordRule";
 
     /// <summary>How many places are compared to appear far from the others.</summary>
     private const int SpawnCandidates = 24;
@@ -62,6 +69,21 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
     {
         if (HasComp<GhostComponent>(args.Entity) && TryGetOpen(out _))
             RaiseNetworkEvent(new CMUEordStatusEvent(true), args.Player);
+    }
+
+    public override void Update(float frameTime)
+    {
+        // Turning it on is enough in any mode.
+        if (Enabled() && !GameTicker.IsGameRuleAdded<CMUEordRuleComponent>())
+            GameTicker.StartGameRule(Rule);
+
+        base.Update(frameTime);
+    }
+
+    private bool Enabled()
+    {
+        return GameTicker.RunLevel is GameRunLevel.InRound or GameRunLevel.PostRound &&
+               _config.GetCVar(CMUEordCCVars.Enabled);
     }
 
     private bool TryGetOpen(out Entity<CMUEordRuleComponent> open)
@@ -82,8 +104,7 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
 
     protected override void ActiveTick(EntityUid uid, CMUEordRuleComponent rule, GameRuleComponent gameRule, float frameTime)
     {
-        var open = GameTicker.RunLevel == GameRunLevel.PostRound && !rule.Failed &&
-                   _config.GetCVar(CMUEordCCVars.Enabled);
+        var open = Enabled() && !rule.Failed;
         if (open != rule.Open)
         {
             rule.Open = open;
@@ -108,8 +129,15 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
 
     private void UpdateFighter(CMUEordRuleComponent rule, NetUserId user, CMUEordFighter fighter)
     {
+        if (!rule.Open)
+        {
+            // Turned off: everyone goes back to the round as a ghost.
+            Remove(fighter.Body, fighter.Weapon);
+            return;
+        }
+
         var exists = !TerminatingOrDeleted(fighter.Body);
-        var owned = exists && _mind.TryGetMind(user, out _, out var mind) && mind.OwnedEntity == fighter.Body;
+        var owned = exists && _mind.TryGetMind(user, out _, out var mind) && mind.CurrentEntity == fighter.Body;
         if (owned && _mobState.IsAlive(fighter.Body))
         {
             fighter.DownAt = null;
@@ -121,7 +149,7 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
             return;
 
         // Whoever left the body for a ghost decides with the button when to come back.
-        if (rule.Open && owned && _players.TryGetSessionById(user, out var session) &&
+        if (owned && _players.TryGetSessionById(user, out var session) &&
             session.AttachedEntity == fighter.Body)
         {
             SpawnFighter(rule, session, fighter);
@@ -183,6 +211,11 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
         {
             var grids = GameTicker.LoadGameMap(_prototypes.Index(rule.Map), out _,
                 DeserializationOptions.Default with { InitializeMaps = true });
+            foreach (var grid in grids)
+            {
+                ExcludeFromRound(grid);
+            }
+
             rule.Spawns = grids
                 .Select(FindSpawns)
                 .OrderByDescending(spawns => spawns.Count)
@@ -195,6 +228,22 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
 
         rule.Failed = rule.Spawns.Count == 0;
         return !rule.Failed;
+    }
+
+    /// <summary>Bioscans and the like ignore the arena, as they do the thunderdome.</summary>
+    private void ExcludeFromRound(EntityUid grid)
+    {
+        if (Transform(grid).MapUid is not { } map)
+            return;
+
+        EnsureComp<ThunderdomeMapComponent>(map);
+        if (!TryComp(map, out CMUZLevelMapComponent? level))
+            return;
+
+        foreach (var above in _zLevels.GetAllMapsAbove((map, level)))
+        {
+            EnsureComp<ThunderdomeMapComponent>(above);
+        }
     }
 
     /// <summary>The largest stretch of floor that can be walked across, so nobody appears walled in.</summary>
@@ -274,17 +323,32 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
         _spawning.ApplyCallInIdentity(fighter.Body, profile, null);
 
         var mind = _mind.GetMind(session.UserId) ?? _mind.CreateMind(session.UserId, profile.Name).Owner;
+        MoveMind(mind, fighter.Body);
+        Remove(oldBody, oldWeapon);
+    }
+
+    /// <summary>Those with a body in the round only visit the arena, so a medic can still bring them back.</summary>
+    internal void MoveMind(EntityUid mind, EntityUid body)
+    {
+        if (Comp<MindComponent>(mind).OwnedEntity is { } original && !TerminatingOrDeleted(original) &&
+            !HasComp<GhostComponent>(original) && !HasComp<CMUEordFighterComponent>(original))
+        {
+            _mind.UnVisit(mind);
+            _mind.Visit(mind, body);
+            return;
+        }
+
         if (_roles.MindHasRole<ObserverRoleComponent>(mind))
             _roles.MindRemoveRole<ObserverRoleComponent>(mind);
-        _mind.TransferTo(mind, fighter.Body, ghostCheckOverride: true);
-
-        Remove(oldBody, oldWeapon);
+        _mind.TransferTo(mind, body, ghostCheckOverride: true);
     }
 
     /// <summary>A human in a random outfit with a random firearm.</summary>
     internal (EntityUid Body, EntityUid Weapon) SpawnBody(CMUEordRuleComponent rule, EntityCoordinates at)
     {
         var body = SpawnAtPosition(rule.Body, at);
+        // Marines are counted to scale the round's supplies.
+        RemComp<MarineComponent>(body);
         _spawning.EquipStartingGear(body, RobustRandom.Pick(rule.Outfits));
 
         if (!_prototypes.Index(rule.Armory).TryComp<CMUGunGameRuleComponent>(out var armory, EntityManager.ComponentFactory))

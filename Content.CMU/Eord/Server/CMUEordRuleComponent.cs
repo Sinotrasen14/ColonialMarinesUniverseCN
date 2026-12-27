@@ -7,8 +7,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.CMU14.Eord;
 
 /// <summary>
-/// After the round ends, ghosts may fight each other as armed humans in a small arena until the restart.
-/// Does nothing unless cmu.eord_enabled is on.
+/// Lets ghosts fight each other as armed humans in a small arena, both during the round and after it ends.
+/// Does nothing unless cmu.eord_enabled is on, which also starts the rule in modes that don't mount it.
 /// </summary>
 [RegisterComponent]
 public sealed partial class CMUEordRuleComponent : Component
@@ -45,6 +45,10 @@ public sealed partial class CMUEordRuleComponent : Component
 
     public readonly Dictionary<NetUserId, CMUEordFighter> Fighters = new();
 }
+
+/// <summary>A body in the arena. It takes no part in the round.</summary>
+[RegisterComponent]
+public sealed partial class CMUEordFighterComponent : Component;
 
 public sealed class CMUEordFighter
 {

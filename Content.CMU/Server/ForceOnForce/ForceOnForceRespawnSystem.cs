@@ -1,3 +1,4 @@
+using Content.Server.CMU14.Eord;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Shared._RMC14.Marines;
@@ -42,13 +43,15 @@ public sealed partial class ForceOnForceRespawnSystem : EntitySystem
     {
         // Gibbing can delete a living body without a MobStateChangedEvent. Keep an
         // existing death time when a corpse is gibbed so its wait does not restart.
-        if (TryComp<MindComponent>(ent.Comp.Mind, out var mind) && mind.UserId is { } player)
+        if (!HasComp<CMUEordFighterComponent>(ent) && TryComp<MindComponent>(ent.Comp.Mind, out var mind) && mind.UserId is { } player)
             _deaths.TryAdd(player, _timing.CurTime);
     }
 
     private void OnMobStateChanged(Entity<MindContainerComponent> ent, ref MobStateChangedEvent args)
     {
-        if (!TryComp<MindComponent>(ent.Comp.Mind, out var mind) || mind.UserId is not { } player)
+        // Dying in the deathmatch says nothing about the round.
+        if (HasComp<CMUEordFighterComponent>(ent) ||
+            !TryComp<MindComponent>(ent.Comp.Mind, out var mind) || mind.UserId is not { } player)
             return;
 
         if (args.NewMobState == MobState.Dead)

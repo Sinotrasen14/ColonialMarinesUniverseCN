@@ -5,7 +5,7 @@ using Robust.Client.UserInterface;
 
 namespace Content.Client.CMU14.Eord;
 
-/// <summary>Knows whether the ghost toolbar offers the end of round deathmatch.</summary>
+/// <summary>Knows whether the ghost toolbar offers the deathmatch.</summary>
 public sealed partial class CMUEordSystem : EntitySystem
 {
     [Dependency] private IUserInterfaceManager _ui = default!;

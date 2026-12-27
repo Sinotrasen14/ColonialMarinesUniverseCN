@@ -1,5 +1,5 @@
-# End of round deathmatch, after TGMC. A mode mounts it by adding CMUEordRule to its preset's rules. It stays off until
-# an admin turns it on in the dynamic balance window (cmu.eord_enabled).
+# Deathmatch for ghosts, after TGMC's end of round one but also open during the round. It stays off until an admin turns
+# it on in the dynamic balance window (cmu.eord_enabled); modes without the rule in their preset then get it as well.
 - type: entity
   parent: BaseGameRule
   id: CMUEordRule
@@ -24,6 +24,10 @@
     skills:
       RMCSkillFirearms: 2
       RMCSkillMedical: 1
+  - type: CMUEordFighter
+  # Belongs to no side of the round.
+  - type: NpcFactionMember
+    factions: []
 
 # No ID cards: faction-safe rounds would pass through others in the same outfit.
 - type: startingGear
