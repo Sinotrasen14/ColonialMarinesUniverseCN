@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.CMU14.Xenomorphs.Packs;
 using Content.Server.NPC.Pathfinding;
+using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Marines;
 using Content.Shared.NPC;
 using Content.Shared._RMC14.Xenonids.Leap;
@@ -81,7 +82,7 @@ public sealed partial class CMURunnerCombatSystem
 
     // A corner can stop a bullet without buying enough time to stand up.
     // Check both shoulders and a short unobstructed step by the pursuer.
-    private float RecoveryRisk(MapCoordinates gun, MapCoordinates point)
+    internal float RecoveryRisk(MapCoordinates gun, MapCoordinates point)
     {
         if (!gun.InRange(point, 11)) return 0;
         var delta = point.Position - gun.Position;
@@ -90,9 +91,10 @@ public sealed partial class CMURunnerCombatSystem
         var forward = delta / gap;
         var side = new Vector2(-forward.Y, forward.X);
         var risk = Math.Max(0, 6 - gap) * 2;
+        for (var stride = 1; stride <= 2; stride++)
         for (var sign = -1; sign <= 1; sign += 2)
         {
-            var peek = gun.Offset(forward + side * (sign * 1.25f));
+            var peek = gun.Offset((forward + side * (sign * 1.25f)) * stride);
             if (!HasBallisticCover(gun, peek) && !HasBallisticCover(peek, point))
                 return risk + 9;
         }
@@ -101,7 +103,7 @@ public sealed partial class CMURunnerCombatSystem
 
     private bool UnsafeRecovery(CMUCasteCoordinationComponent a, MapCoordinates here, TimeSpan now)
     {
-        if (a.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(6) &&
+        if (a.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(9) &&
             RecoveryRisk(threat.At, here) >= 8) return true;
         foreach (var (_, gun, seen) in a.RecentRifles)
             if (now - seen < TimeSpan.FromSeconds(3) && RecoveryRisk(gun, here) >= 8) return true;
@@ -145,7 +147,7 @@ public sealed partial class CMURunnerCombatSystem
                 if (guns.Count == cap) break;
             }
         }
-        if (a.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(6) &&
+        if (a.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(9) &&
             threat.At.MapId == origin.MapId && !guns.Exists(g => g.InRange(threat.At, .75f)))
             guns.Add(threat.At);
         // Share only observed hits and firing positions. A casualty still
@@ -193,6 +195,7 @@ public sealed partial class CMURunnerCombatSystem
         float Estimate(Vector2 point) => route.AvoidingFire ? 0 :
             Math.Max(0, Vector2.Distance(point, home.Position) - 2.35f);
 
+        var reports = Reports(uid);
         var examined = 0;
         while (pending.TryDequeue(out var poly, out var priority) && priority < best && ++examined <= 480)
         {
@@ -252,7 +255,9 @@ public sealed partial class CMURunnerCombatSystem
                 // protected doorway. Never mark the only exit impassable.
                 if (lanes.Exists(v => Vector2.DistanceSquared(v, next.Box.Center) < 0.81f))
                     total += step * (into > 0 ? 2.5f : 0.45f);
-                if (route.FailedStep is {} failed && now < route.RetryAfter &&
+                if (reports?.Failures.GetValueOrDefault((here.EntityId, next.Box.Center.Floored())) > now)
+                    total += 12;
+                else if (route.FailedStep is {} failed && now < route.RetryAfter &&
                     Vector2.DistanceSquared(next.Box.Center, failed.Position) < 0.49f) total += 12;
                 if (costs.ContainsKey(next) && known <= total) continue;
                 var predicted = total + Estimate(next.Box.Center);
@@ -307,13 +312,17 @@ public sealed partial class CMURunnerCombatSystem
     private bool TryExitLeap(EntityUid uid, CMURunnerCombatComponent brain, CMUCasteCoordinationComponent a,
         CasteReturnRoute route, EntityCoordinates here, int layer, int mask, TimeSpan now)
     {
-        if (!route.AvoidingFire || route.Next >= route.Steps.Count || now < a.NextExitLeap ||
+        if (!route.AvoidingFire || a.LastImpact is not {} impact ||
+            now - impact.Time > TimeSpan.FromSeconds(1.5) || a.RecoveryThreat is not {} threat ||
+            now - threat.Time > TimeSpan.FromSeconds(1.5) ||
+            route.Next >= route.Steps.Count || now < a.NextExitLeap ||
             brain.LeapAction.Id is not ("ActionXenoAssault" or "ActionXenoLeap") ||
             HasComp<ActiveDoAfterComponent>(uid) || !TryComp<XenoLeapComponent>(uid, out var leap) ||
             !TryComp<XenoPlasmaComponent>(uid, out var plasma) || !_supportPlasma.HasPlasma((uid, plasma), leap.PlasmaCost) ||
             ReadyLeap(uid) == null) return false;
         a.NextExitLeap = now + TimeSpan.FromSeconds(0.2);
         var origin = _xform.ToMapCoordinates(here);
+        if (!origin.InRange(threat.At, 12) || HasBallisticCover(threat.At, origin)) return false;
         var best = 0f;
         EntityCoordinates? landing = null;
         var range = (float) leap.Range;
@@ -326,7 +335,11 @@ public sealed partial class CMURunnerCombatSystem
             var end = _xform.ToMapCoordinates(step);
             if (!_interaction.InRangeUnobstructed(origin, end, 0, CollisionGroup.BarricadeImpassable,
                     e => !Transform(e).Anchored)) continue;
-            var score = distance;
+            var gain = Vector2.Distance(end.Position, threat.At.Position) -
+                       Vector2.Distance(origin.Position, threat.At.Position);
+            if (!HasBallisticCover(threat.At, end) && (gain < 1.5f ||
+                WoundFraction(uid) < .18f && !origin.InRange(threat.At, 3))) continue;
+            var score = distance + gain;
             foreach (var (_, at, seen) in a.RecentRifles)
             {
                 if (now - seen > TimeSpan.FromSeconds(1.5) || at.MapId != origin.MapId) continue;
@@ -354,19 +367,29 @@ public sealed partial class CMURunnerCombatSystem
         var (layer, mask) = _physics.GetHardCollision(uid);
         if (Vector2.DistanceSquared(here.Position, a.LastStep) > 0.09f)
         {
+            route.Blocked = false;
             a.LastStep = here.Position;
             a.LastMoved = a.LastProgress = now;
         }
         while (route.Next < route.Steps.Count &&
                Vector2.DistanceSquared(here.Position, route.Steps[route.Next].Position) <= 0.04f)
             route.Next++;
+        if (route.Next >= route.Steps.Count && route.Shelter == null && now >= route.RetryAfter &&
+            TryComp<NPCSteeringComponent>(uid, out var nav) && nav.Status == SteeringStatus.NoPath)
+        {
+            ReportFailure(uid, here, nav.Coordinates, now);
+            route.RetryAfter = now + TimeSpan.FromSeconds(1);
+            route.Blocked = true;
+            route.Review = now;
+            _steering.Unregister(uid);
+        }
         var stalled = route.Next < route.Steps.Count && now - a.LastMoved > TimeSpan.FromSeconds(0.26);
         var blocked = route.Next < route.Steps.Count &&
                       !ClearReturnStep(uid, here, route.Steps[route.Next], layer, mask);
         if (stalled || blocked)
         {
-            if (route.Next < route.Steps.Count)
-                route.FailedStep = route.Steps[route.Next];
+            route.FailedStep = route.Steps[route.Next];
+            ReportFailure(uid, here, route.Steps[route.Next], now);
             route.RetryAfter = now + TimeSpan.FromSeconds(1.25);
             route.Blocked = true;
             route.Review = now;
@@ -388,14 +411,50 @@ public sealed partial class CMURunnerCombatSystem
             // The local graph may still be rebuilding after construction.
             // Follow a clear breadcrumb until native navigation catches up.
             var goal = home;
+            var reports = Reports(uid);
+            var origin = _xform.ToMapCoordinates(here);
+            var best = Vector2.Distance(home.Position, here.Position);
             foreach (var point in a.Trail)
             {
-                if (Vector2.DistanceSquared(point.Position, here.Position) < 0.36f ||
+                var distance = Vector2.Distance(point.Position, home.Position);
+                if (distance >= best || Vector2.DistanceSquared(point.Position, here.Position) < .36f ||
+                    reports?.Failures.GetValueOrDefault((point.EntityId, point.Position.Floored())) > now ||
                     !ClearReturnStep(uid, here, point, layer, mask)) continue;
+                var end = _xform.ToMapCoordinates(point);
+                if (a.RecoveryThreat is {} gun && now - gun.Time < TimeSpan.FromSeconds(9) &&
+                    !HasBallisticCover(gun.At, end) && (HasBallisticCover(gun.At, origin) ||
+                    Vector2.Distance(end.Position, gun.At.Position) < Vector2.Distance(origin.Position, gun.At.Position))) continue;
                 goal = point;
-                break;
+                best = distance;
             }
-            brain.PlanReason = "Check the return trail while finding a path to weeds";
+            // On a stale graph, local steering can still take a safe step
+            // away from the gun instead of reversing a just-completed leap.
+            if (goal == home && a.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(4) &&
+                origin.InRange(threat.At, 11) && !HasBallisticCover(threat.At, origin))
+            {
+                var posts = NearbyPosts(uid, here);
+                var safest = float.MaxValue;
+                for (var i = 0; i < 8; i++)
+                {
+                    var angle = MathF.Tau * i / 8;
+                    var point = here.Offset(new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * 1.4f);
+                    if (reports?.Failures.GetValueOrDefault((point.EntityId, point.Position.Floored())) > now ||
+                        !ClearReturnStep(uid, here, point, layer, mask)) continue;
+                    var end = _xform.ToMapCoordinates(point);
+                    var protectedStep = HasBallisticCover(threat.At, end);
+                    var gain = Vector2.Distance(end.Position, threat.At.Position) -
+                               Vector2.Distance(origin.Position, threat.At.Position);
+                    if (!protectedStep && gain < .2f) continue;
+                    var cost = Vector2.Distance(home.Position, point.Position) + Crowding(posts, point.Position) -
+                               gain - (protectedStep ? 6 : 0);
+                    if (cost >= safest) continue;
+                    safest = cost;
+                    goal = point;
+                }
+            }
+            brain.PlanReason = goal == home ? "Navigate to weeds while the local graph rebuilds" :
+                "Use a safe return step while finding a path to weeds";
+            ClearExitLane(uid, a, here, goal, now);
             Move(uid, goal, 0.3f, immediate: goal != home);
             return;
         }
@@ -422,6 +481,7 @@ public sealed partial class CMURunnerCombatSystem
             "Follow connected floor back to the nest";
         if (Vector2.DistanceSquared(here.Position, next.Position) < 1)
             a.NextSupport = now + _time.TickPeriod;
+        ClearExitLane(uid, a, here, next, now);
         Move(uid, next, 0.13f, immediate: true);
     }
 }

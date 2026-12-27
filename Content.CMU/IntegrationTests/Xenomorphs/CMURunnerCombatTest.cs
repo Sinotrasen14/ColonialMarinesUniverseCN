@@ -321,12 +321,16 @@ public sealed class CMURunnerCombatTest : GameTest
                 Assert.That(steering.ImmediateContactStep, Is.True, brain.PlanReason);
                 Assert.That(steering.PreviewCorridor, Is.True, brain.PlanReason);
                 if (hasLeap)
-                    Assert.That(brain.AbilityUses.GetValueOrDefault("ActionXenoBoneChips"), Is.Positive);
+                    Assert.That(brain.AbilityUses.GetValueOrDefault("ActionXenoBoneChips"), Is.Zero,
+                        "Bone chips expire at four tiles. The lead starts five tiles away.");
             });
             await Pair.RunSeconds(2);
             await Server.WaitAssertion(() =>
             {
                 var brain = SEntMan.GetComponent<CMURunnerCombatComponent>(xeno);
+                if (hasLeap)
+                    Assert.That(brain.AbilityUses.GetValueOrDefault("ActionXenoBoneChips"), Is.Positive,
+                        "Use the shot after closing to projectile range.");
                 Assert.That(brain.LandedSlashes, Is.Positive, brain.PlanReason);
                 if (!hasLeap)
                     Assert.That(SEntMan.HasComponent<UserAcidedComponent>(lead), Is.True);

@@ -163,9 +163,10 @@ public sealed partial class CMUXenoPackSystem
         {
             if (xf.GridUid != grid) continue;
             var proto = MetaData(id).EntityPrototype?.ID;
-            if (proto is "DoorXenoResin" or "DoorXenoResinThick")
+            if (proto?.StartsWith("DoorXenoResin", StringComparison.Ordinal) == true)
                 nav.Gates[PositionOf(id)] = id;
-            else if (proto is not ("WallXenoResin" or "WallXenoResinThick"))
+            else if (proto?.StartsWith("WallXenoResin", StringComparison.Ordinal) != true &&
+                     proto?.StartsWith("WallXenoMembrane", StringComparison.Ordinal) != true)
                 continue;
             else
                 nav.SolidResin.Add(PositionOf(id));

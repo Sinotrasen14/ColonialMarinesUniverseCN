@@ -42,16 +42,26 @@ public sealed partial class CMURunnerCombatSystem
             return true;
 
         Span<Vector2> claims = stackalloc Vector2[24];
+        Span<Vector2> exits = stackalloc Vector2[24];
+        var occupied = 0;
         var count = 0;
         var shared = false;
         foreach (var other in _lookup.GetEntitiesInRange<CMURunnerCombatComponent>(center, 7))
         {
             var ally = other.Comp;
-            if (other.Owner == uid || ally.Target != target || ally.Disengaging || ally.EscapePoint != null ||
-                !_mob.IsAlive(other.Owner) || HasComp<ActorComponent>(other.Owner) ||
-                !_coordinationHive.FromSameHive(uid, other.Owner) || Transform(other.Owner).GridUid != grid ||
-                TryComp<CMUCasteCoordinationComponent>(other.Owner, out var partner) && partner.Withdrawing)
+            if (other.Owner == uid || !_mob.IsAlive(other.Owner) || HasComp<ActorComponent>(other.Owner) ||
+                !_coordinationHive.FromSameHive(uid, other.Owner) || Transform(other.Owner).GridUid != grid)
                 continue;
+            if (TryComp<CMUCasteCoordinationComponent>(other.Owner, out var partner) && partner.Withdrawing)
+            {
+                if (occupied == exits.Length) continue;
+                exits[occupied++] = _xform.GetWorldPosition(other.Owner) - center.Position;
+                if (partner.ReturnRoute is {} route)
+                    for (var j = route.Next; j < Math.Min(route.Next + 3, route.Steps.Count) && occupied < exits.Length; j++)
+                        exits[occupied++] = _xform.ToMapCoordinates(route.Steps[j]).Position - center.Position;
+                continue;
+            }
+            if (ally.Target != target || ally.Disengaging || ally.EscapePoint != null) continue;
             var held = ally.SurroundTarget == target && now < ally.SurroundUntil;
             var offset = held ? ally.SurroundOffset : _xform.GetWorldPosition(other.Owner) - center.Position;
             if (!held && offset.LengthSquared() > 4 &&
@@ -62,7 +72,7 @@ public sealed partial class CMURunnerCombatSystem
                 claims[count++] = offset;
             if (count == claims.Length) break;
         }
-        if (!shared || !_interaction.InRangeUnobstructed(uid, target, 7))
+        if (!shared && occupied == 0 || !_interaction.InRangeUnobstructed(uid, target, 7))
         {
             brain.SurroundTarget = null;
             return false;
@@ -103,6 +113,7 @@ public sealed partial class CMURunnerCombatSystem
                 score -= Math.Clamp(speed * .15f, .4f, 1.3f) * Vector2.Dot(facing, direction);
             if (brain.SupportingMarine != null && CoverAt(brain.SupportPosition, center.Offset(offset + lead)) < 3)
                 score += 5;
+            score += ExitLaneCost(from, offset + lead, exits[..occupied]);
             scores[i] = score;
         }
 
@@ -129,7 +140,8 @@ public sealed partial class CMURunnerCombatSystem
                 // already running to the shoulder. Split before reaching it.
                 var width = Math.Clamp((gap - radius) * .6f, 0, 1.2f);
                 var shoulder = center.Offset(lead + side * (radius + width) + forward * (width * .75f));
-                if (ClearStep(shoulder) && (brain.SupportingMarine == null ||
+                if (ExitLaneCost(from, shoulder.Position - center.Position, exits[..occupied]) < 3 &&
+                    ClearStep(shoulder) && (brain.SupportingMarine == null ||
                     CoverAt(brain.SupportPosition, shoulder) >= CoverAt(brain.SupportPosition, point)))
                     point = shoulder;
             }
@@ -159,5 +171,21 @@ public sealed partial class CMURunnerCombatSystem
             }
             return _steering.CanMoveStraightTo(uid, destination);
         }
+    }
+
+    // Penalize cutting across an outgoing fighter, even if the final
+    // melee slot is free. Keep a single-file passage usable.
+    internal static float ExitLaneCost(Vector2 from, Vector2 to, ReadOnlySpan<Vector2> exits)
+    {
+        var delta = to - from;
+        var length = Math.Max(.001f, delta.LengthSquared());
+        var cost = 0f;
+        foreach (var point in exits)
+        {
+            var t = Math.Clamp(Vector2.Dot(point - from, delta) / length, 0, 1);
+            var clearance = Vector2.Distance(point, from + t * delta);
+            if (t > 0) cost = Math.Max(cost, (1.15f - clearance) * 9);
+        }
+        return cost;
     }
 }
