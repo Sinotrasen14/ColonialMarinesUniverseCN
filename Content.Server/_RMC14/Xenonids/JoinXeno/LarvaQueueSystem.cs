@@ -134,7 +134,8 @@ public sealed partial class LarvaQueueSystem : EntitySystem
         {
             queue.AddReady(userId);
             _popup.PopupEntity(
-                Loc.GetString("rmc-xeno-larva-queue-added", ("position", queue.ReadyCount)),
+                Loc.GetString(CMUAtLimit(hiveId) ? "cmu-xeno-larva-queue-added-full" : "rmc-xeno-larva-queue-added", // CMU14
+                    ("position", queue.ReadyCount)),
                 actorEntity,
                 actorEntity);
 

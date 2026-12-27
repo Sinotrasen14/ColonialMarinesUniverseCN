@@ -2,10 +2,12 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.NuclearWar;
 using Content.Server.GameTicking.Presets;
+using Content.Server._RMC14.Xenonids.JoinXeno;
 using Content.Shared._RMC14.Dropship.Weapon;
 using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Xenonids.Hive;
-using Content.Shared.CMU14.NuclearWar;
+using Content.Shared.CMU14.Xenomorphs.Hive;
+using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 
@@ -62,36 +64,64 @@ public sealed class CMUNuclearLoadoutTest : GameTest
     }
 
     [Test]
-    public async Task HiveKeepsAtMostTwoPsychicRelays()
+    public async Task HiveBuildingLimitCountsStandingOnes()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            const string relay = "CMUHivePsychicRelay";
-            Assert.That(Server.ResolveDependency<IPrototypeManager>().Index<EntityPrototype>(relay)
-                .TryComp<CMUHiveBuildingComponent>(out var building, SEntMan.ComponentFactory), Is.True);
-            Assert.That(building!.Cost, Is.EqualTo(500));
-            Assert.That(building.MaxPerHive, Is.EqualTo(2));
-
+            const string tower = "CMUHiveEvolutionTower";
+            const int max = 2;
             var war = Server.System<NuclearWarSystem>();
             var hives = Server.System<SharedXenoHiveSystem>();
             var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
             var otherHive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
             var first = Build(hive);
             Build(otherHive);
-            Assert.That(war.AtBuildLimit(hive, relay, building.MaxPerHive), Is.False);
+            Assert.That(war.AtBuildLimit(hive, tower, max), Is.False);
 
             Build(hive);
-            Assert.That(war.AtBuildLimit(hive, relay, building.MaxPerHive), Is.True);
+            Assert.That(war.AtBuildLimit(hive, tower, max), Is.True);
 
             // Losing one frees its place.
             SEntMan.DeleteEntity(first);
-            Assert.That(war.AtBuildLimit(hive, relay, building.MaxPerHive), Is.False);
+            Assert.That(war.AtBuildLimit(hive, tower, max), Is.False);
 
             EntityUid Build(EntityUid owner)
             {
-                var uid = SEntMan.SpawnEntity(relay, map.GridCoords);
+                var uid = SEntMan.SpawnEntity(tower, map.GridCoords);
                 hives.SetHive(uid, owner);
+                return uid;
+            }
+        });
+    }
+
+    [Test]
+    public async Task QuotaClosesJoiningButIgnoresMinions()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var hives = Server.System<SharedXenoHiveSystem>();
+            var queue = Server.System<LarvaQueueSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            Spawn();
+            Assert.That(queue.CMUAtLimit(hive), Is.False, "no quota");
+
+            var quota = SEntMan.AddComponent<CMUHiveQuotaComponent>(hive);
+            quota.XenoSlots = 2;
+            SEntMan.AddComponent<CMUSwarmLesserComponent>(Spawn());
+            Assert.That(queue.CMUAtLimit(hive), Is.False, "a minion holds no slot");
+
+            var second = Spawn();
+            Assert.That(queue.CMUAtLimit(hive), Is.True);
+
+            SEntMan.DeleteEntity(second);
+            Assert.That(queue.CMUAtLimit(hive), Is.False);
+
+            EntityUid Spawn()
+            {
+                var uid = SEntMan.SpawnEntity("CMXenoRunner", map.GridCoords);
+                hives.SetHive(uid, hive);
                 return uid;
             }
         });

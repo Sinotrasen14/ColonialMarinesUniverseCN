@@ -692,6 +692,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
             var current = EntityQueryEnumerator<XenoComponent, HiveMemberComponent>();
             var slotCount = oldHive.Comp.FreeSlots.ToDictionary();
+            var fixedSlots = _xenoHive.CMUFixedTierSlots(oldHive.Owner, newXenoComp.Tier); // CMU14
             while (current.MoveNext(out var uid, out var existingComp, out var member))
             {
                 if (_mobState.IsDead(uid))
@@ -703,6 +704,10 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
                 total++;
 
                 if (existingComp.Tier < newXenoComp.Tier)
+                    continue;
+
+                // CMU14: the Shrike comes on top of a fixed number of slots.
+                if (fixedSlots != null && existingComp.BypassTierCount)
                     continue;
 
                 // CMU14 Begin: free slots are keyed by caste entity prototype, just like the evolution target.
@@ -717,8 +722,10 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             }
 
             existing = Math.Max(0, existing - _xenoHive.CMUBonusTierSlots(oldHive.Owner, newXenoComp.Tier)); // CMU14
-            if (total != 0 &&
-                existing / (float) total >= limit &&
+            // CMU14: a game mode can set the number of slots outright.
+            // if (total != 0 &&
+            //     existing / (float) total >= limit &&
+            if ((fixedSlots is { } slots ? existing >= slots : total != 0 && existing / (float) total >= limit) &&
                 (!slotCount.TryGetValue(newXeno, out var newXenoSlots) || newXenoSlots <= 0))
             {
                 if (doPopup)

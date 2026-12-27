@@ -124,6 +124,7 @@ public sealed partial class XenoWatchSystem
         // Shown to those who don't evolve themselves, like the Queen.
         CMUEvolutionRate? evolution = null;
         var counted = new List<(EntProtoId Caste, int Tier)>();
+        var tierThree = 0;
         var xenos = new List<CMUXeno>();
         var query = EntityQueryEnumerator<XenoComponent, HiveMemberComponent, MetaDataComponent>();
         while (query.MoveNext(out var uid, out var xeno, out var member, out var metaData))
@@ -139,6 +140,9 @@ public sealed partial class XenoWatchSystem
 
             if (xeno.CountedInSlots)
                 counted.Add((caste, xeno.Tier));
+
+            if (xeno.CountedInSlots && xeno.Tier >= 3 && !xeno.BypassTierCount)
+                tierThree++;
 
             var leader = HasComp<HiveLeaderComponent>(uid);
             var isQueen = HasComp<XenoEvolutionGranterComponent>(uid);
@@ -207,7 +211,9 @@ public sealed partial class XenoWatchSystem
             hive.Comp.BurrowedLarva,
             counted.Count,
             GetCMUTierSlots(hive, 2, total, counted),
-            GetCMUTierSlots(hive, 3, total, counted),
+            _hive.CMUFixedTierSlots(hive, 3) is { } slots
+                ? FixedPoint2.New(Math.Max(0, slots - tierThree))
+                : GetCMUTierSlots(hive, 3, total, counted),
             evolution: evolution);
     }
 

@@ -18,4 +18,8 @@ public abstract partial class SharedXenoHiveSystem
 
         return slots;
     }
+
+    /// <summary>The fixed number of slots the game mode set for <paramref name="tier"/>, or null to use the hive's fraction.</summary>
+    public int? CMUFixedTierSlots(EntityUid hive, int tier) =>
+        tier == 3 ? CompOrNull<CMUHiveQuotaComponent>(hive)?.TierThreeSlots : null;
 }

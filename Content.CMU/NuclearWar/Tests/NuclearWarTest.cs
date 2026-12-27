@@ -35,6 +35,17 @@ public sealed class NuclearWarTest
         Assert.That(rule.CheckElimination(false, false), Is.Null);
     }
 
+    [TestCase(0, 15, 1)]
+    [TestCase(14, 15, 1)]
+    [TestCase(29, 15, 1)]
+    [TestCase(30, 15, 2)]
+    [TestCase(24, 5, 4)]
+    [TestCase(24, 0, null)]
+    public void QuotaFollowsGovforWithAtLeastOneSlot(int govfor, int perSlot, int? slots)
+    {
+        Assert.That(NuclearRules.QuotaSlots(govfor, perSlot), Is.EqualTo(slots));
+    }
+
     [Test]
     public void ScansFollowRoundClockWithoutDuplicateReports()
     {

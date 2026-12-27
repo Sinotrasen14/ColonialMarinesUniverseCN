@@ -62,6 +62,14 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<int> RespawnMinutes =
         CVarDef.Create("cmu.respawn_minutes", 10, CVar.SERVERONLY);
 
+    /// <summary>Living govfor per tier 3 slot in Nuclear War and Crash, at least one slot. 0 goes back to the hive's fraction.</summary>
+    public static readonly CVarDef<int> GovforPerTierThreeSlot =
+        CVarDef.Create("cmu.govfor_per_tier_three_slot", 15, CVar.SERVERONLY);
+
+    /// <summary>Living govfor per xeno that may be alive in Nuclear War and Crash before joining closes. 0 for no limit.</summary>
+    public static readonly CVarDef<int> GovforPerXenoSlot =
+        CVarDef.Create("cmu.govfor_per_xeno_slot", 5, CVar.SERVERONLY);
+
     // Hours in a role needed for each playtime medal on non-xeno jobs. Platinum is the highest medal.
     // Xeno rank icons in the playtime stats window keep using the rmc.playtime_*_medal_time_hours cvars.
     public static readonly CVarDef<int> PlaytimeMedalBronzeHours =

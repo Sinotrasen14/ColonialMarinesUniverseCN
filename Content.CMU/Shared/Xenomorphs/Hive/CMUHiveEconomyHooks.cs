@@ -5,6 +5,10 @@ namespace Content.Shared.CMU14.Xenomorphs.Hive;
 [ByRefEvent]
 public readonly record struct CMULarvaBurstEvent(EntityUid Victim, EntityUid? Hive);
 
+/// <summary>Raised broadcast on the server before a player takes a burrowed larva straight from the pool.</summary>
+[ByRefEvent]
+public record struct CMUJoinBurrowedLarvaAttemptEvent(EntityUid Hive, bool Cancelled = false);
+
 /// <summary>Raised broadcast once a xeno has secured a host in a nest.</summary>
 [ByRefEvent]
 public readonly record struct CMUHostNestedEvent(EntityUid Xeno, EntityUid Victim);

@@ -58,6 +58,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     private readonly CheckBox _respawnEnabled = new() { Text = Loc.GetString("cmu-dynamic-balance-respawn-enabled") };
     private readonly CheckBox _eordEnabled = new() { Text = Loc.GetString("cmu-dynamic-balance-eord-enabled") };
     private readonly LineEdit _respawnMinutes = new() { MinWidth = 95 };
+    private readonly LineEdit _tierThree = new() { MinWidth = 95 };
+    private readonly LineEdit _xenoSlots = new() { MinWidth = 95 };
     private readonly Label _feedback = new();
     private readonly BoxContainer _hiveList = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4 };
     private readonly Button _apply;
@@ -68,7 +70,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     public CMUDynamicBalanceWindow()
     {
         Title = Loc.GetString("cmu-dynamic-balance-title");
-        MinSize = new Vector2(440, 400);
+        MinSize = new Vector2(440, 460);
 
         var root = new BoxContainer
         {
@@ -81,6 +83,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-damage-received", _received));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-speed", _speed));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-damage-dealt", _dealt));
+        root.AddChild(CreateFactorRow("cmu-dynamic-balance-govfor-per-tier-three", _tierThree));
+        root.AddChild(CreateFactorRow("cmu-dynamic-balance-govfor-per-xeno", _xenoSlots));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-respawn-minutes", _respawnMinutes));
         root.AddChild(_respawnEnabled);
         root.AddChild(_eordEnabled);
@@ -157,6 +161,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         _respawnEnabled.Pressed = values.RespawnEnabled;
         _eordEnabled.Pressed = values.EordEnabled;
         _respawnMinutes.Text = values.RespawnMinutes.ToString(CultureInfo.InvariantCulture);
+        _tierThree.Text = values.GovforPerTierThree.ToString(CultureInfo.InvariantCulture);
+        _xenoSlots.Text = values.GovforPerXeno.ToString(CultureInfo.InvariantCulture);
     }
 
     private void Apply()
@@ -164,13 +170,16 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         if (!float.TryParse(_received.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var received) ||
             !float.TryParse(_speed.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var speed) ||
             !float.TryParse(_dealt.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var dealt) ||
-            !int.TryParse(_respawnMinutes.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var respawnMinutes))
+            !int.TryParse(_respawnMinutes.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var respawnMinutes) ||
+            !int.TryParse(_tierThree.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var tierThree) ||
+            !int.TryParse(_xenoSlots.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var xenoSlots))
         {
             _feedback.Text = Loc.GetString("cmu-dynamic-balance-invalid");
             return;
         }
 
-        var values = new CMUDynamicBalanceValues(received, speed, dealt, _respawnEnabled.Pressed, respawnMinutes, _eordEnabled.Pressed);
+        var values = new CMUDynamicBalanceValues(received, speed, dealt, _respawnEnabled.Pressed, respawnMinutes, _eordEnabled.Pressed,
+            tierThree, xenoSlots);
         if (!values.IsValid)
         {
             _feedback.Text = Loc.GetString("cmu-dynamic-balance-invalid");

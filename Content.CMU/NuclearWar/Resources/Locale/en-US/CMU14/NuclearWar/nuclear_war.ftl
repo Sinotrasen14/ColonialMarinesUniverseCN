@@ -100,6 +100,7 @@ cmu-nw-build-title = 蜂巢工程
 cmu-nw-build-message = 当前王室树脂：{ $current }。建筑会建在你或女王之眼所在的杂草上。
 cmu-nw-build-option = { $name } — { $cost } 王室树脂
 cmu-nw-build-too-poor = 王室树脂不足：需要 { $cost }，现有 { $current }。
+cmu-xeno-larva-queue-added-full = 你已加入幼虫队列，位置为{ $position }。蜂巢的异形名额已满，有空位时会通知你。
 cmu-nw-build-limit = 蜂巢最多同时拥有 { $max } 座{ $name }。
 cmu-nw-build-too-close = 离同类建筑太近，至少需要间隔 { $tiles } 格。
 cmu-nw-build-done = 已建造{ $name }。

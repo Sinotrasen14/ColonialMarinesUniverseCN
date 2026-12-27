@@ -10,14 +10,18 @@ public readonly record struct CMUDynamicBalanceValues(
     float DamageDealt,
     bool RespawnEnabled,
     int RespawnMinutes,
-    bool EordEnabled)
+    bool EordEnabled,
+    int GovforPerTierThree,
+    int GovforPerXeno)
 {
-    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false);
+    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5);
 
     public const int MaxRespawnMinutes = 120;
+    public const int MaxGovforPerSlot = 100;
 
     public bool IsValid => IsMultiplier(DamageReceived) && IsMultiplier(Speed) && IsMultiplier(DamageDealt) &&
-        RespawnMinutes is >= 0 and <= MaxRespawnMinutes;
+        RespawnMinutes is >= 0 and <= MaxRespawnMinutes &&
+        GovforPerTierThree is >= 0 and <= MaxGovforPerSlot && GovforPerXeno is >= 0 and <= MaxGovforPerSlot;
 
     private static bool IsMultiplier(float value) => float.IsFinite(value) && value is >= 0f and <= 10f;
 }

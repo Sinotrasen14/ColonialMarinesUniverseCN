@@ -317,6 +317,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         if (rule.Finished)
             return;
 
+        UpdateQuota();
         if (!rule.Crash)
             UpdateEconomy(rule);
         UpdateBuildings();

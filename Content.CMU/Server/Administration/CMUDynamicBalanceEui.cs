@@ -51,7 +51,9 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         _config.GetCVar(RMCCVars.CMXenoDamageDealtMultiplier),
         _config.GetCVar(AU14CCVars.RespawnEnabled),
         _config.GetCVar(AU14CCVars.RespawnMinutes),
-        _config.GetCVar(CMUEordCCVars.Enabled));
+        _config.GetCVar(CMUEordCCVars.Enabled),
+        _config.GetCVar(AU14CCVars.GovforPerTierThreeSlot),
+        _config.GetCVar(AU14CCVars.GovforPerXenoSlot));
 
     public override EuiStateBase GetNewState()
     {
@@ -87,6 +89,8 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
                 _config.SetCVar(AU14CCVars.RespawnEnabled, values.RespawnEnabled);
                 _config.SetCVar(AU14CCVars.RespawnMinutes, values.RespawnMinutes);
                 _config.SetCVar(CMUEordCCVars.Enabled, values.EordEnabled);
+                _config.SetCVar(AU14CCVars.GovforPerTierThreeSlot, values.GovforPerTierThree);
+                _config.SetCVar(AU14CCVars.GovforPerXenoSlot, values.GovforPerXeno);
                 _adminLog.Add(LogType.Action, LogImpact.High,
                     $"{Player.Name} changed dynamic balance from {old} to {values}");
                 break;
