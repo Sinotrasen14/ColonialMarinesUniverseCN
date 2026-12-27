@@ -1,5 +1,8 @@
 using System.Numerics;
+using Content.Client._RMC14.TacticalMap;
+using Content.Client.CMU14.Camera;
 using Content.Client.CMU14.DroneOperator;
+using Content.Client.Eye;
 using Content.Client._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Zoom;
@@ -19,11 +22,13 @@ using Content.Shared.CMU14.Round.Antags.Rider;
 using Content.Shared.CMU14.Threats;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
+using Content.Shared.SurveillanceCamera;
 using Robust.Client.GameObjects;
 using Robust.Client.Input;
 using Robust.Client.UserInterface;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Linq;
@@ -34,6 +39,55 @@ namespace Content.IntegrationTests.CMU14.BugReports;
 public sealed class CMUInboxClientTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
+
+    [Test]
+    public async Task TelevisionReattachesWithoutChangingChannel()
+    {
+        var map = await Pair.CreateTestMap();
+        await RunTicksSync(20);
+        await Client.WaitAssertion(() =>
+        {
+            var camera = CEntMan.SpawnAtPosition(null, new EntityCoordinates(map.CGridUid, Vector2.Zero));
+            CEntMan.EnsureComponent<EyeComponent>(camera);
+            var window = new CMUTelevisionWindow();
+            try
+            {
+                var channel = CEntMan.GetNetEntity(camera);
+                window.UpdateDirectory(new CameraSessionDirectoryUiData(channel, "Feed", [], null, [], false));
+                Assert.That(CEntMan.HasComponent<LerpingEyeComponent>(camera), Is.True);
+
+                CEntMan.RemoveComponent<EyeComponent>(camera);
+                window.RefreshEye();
+                Assert.That(CEntMan.HasComponent<LerpingEyeComponent>(camera), Is.False);
+                CEntMan.EnsureComponent<EyeComponent>(camera);
+                window.RefreshEye();
+                Assert.That(CEntMan.HasComponent<LerpingEyeComponent>(camera), Is.True);
+            }
+            finally
+            {
+                window.UpdateDirectory(new CameraSessionDirectoryUiData(null, null, [], null, [], false));
+                CEntMan.DeleteEntity(camera);
+            }
+        });
+    }
+
+    [Test]
+    public void MapTitleBarSurvivesSmallerViewport()
+    {
+        var viewport = new Vector2(800, 600);
+        var saved = new TacticalMapSettings
+        {
+            WindowSize = new Vector2(1200, 480),
+            WindowPosition = new Vector2(900, 740),
+        };
+
+        var (size, position) = TacticalMapWindow.FitToViewport(saved, viewport);
+        Assert.That(size, Is.EqualTo(new Vector2(800, 480)));
+        Assert.That(position, Is.EqualTo(new Vector2(0, 120)));
+
+        saved.WindowPosition = new Vector2(-1);
+        Assert.That(TacticalMapWindow.FitToViewport(saved, viewport).Position, Is.EqualTo(new Vector2(-1)));
+    }
 
     [Test]
     public async Task WatcherStaysStillDuringStationaryZoom()
