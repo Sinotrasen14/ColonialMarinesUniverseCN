@@ -1,0 +1,324 @@
+using System.Linq;
+using System.Numerics;
+using Content.Server.CMU14.Round.GunGame;
+using Content.Server.GameTicking;
+using Content.Server.GameTicking.Rules;
+using Content.Server.Mind;
+using Content.Server.Station.Systems;
+using Content.Shared.CMU14.Eord;
+using Content.Shared.GameTicking.Components;
+using Content.Shared.Ghost.Components;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory;
+using Content.Shared.Maps;
+using Content.Shared.Mind;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Physics;
+using Content.Shared.Preferences;
+using Content.Shared.Roles;
+using Content.Shared.Roles.Components;
+using Content.Shared.Storage.EntitySystems;
+using Robust.Server.Player;
+using Robust.Shared.Configuration;
+using Robust.Shared.EntitySerialization;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Network;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+
+namespace Content.Server.CMU14.Eord;
+
+/// <summary>Runs the end of round deathmatch.</summary>
+public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleComponent>
+{
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MindSystem _mind = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private StationSpawningSystem _spawning = default!;
+    [Dependency] private TurfSystem _turf = default!;
+
+    /// <summary>How many places are compared to appear far from the others.</summary>
+    private const int SpawnCandidates = 24;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeNetworkEvent<CMUEordJoinRequest>(OnJoinRequest);
+        SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
+    }
+
+    /// <summary>Catches up players who connected after the deathmatch opened.</summary>
+    private void OnPlayerAttached(PlayerAttachedEvent args)
+    {
+        if (HasComp<GhostComponent>(args.Entity) && TryGetOpen(out _))
+            RaiseNetworkEvent(new CMUEordStatusEvent(true), args.Player);
+    }
+
+    private bool TryGetOpen(out Entity<CMUEordRuleComponent> open)
+    {
+        var rules = QueryActiveRules();
+        while (rules.MoveNext(out var uid, out _, out var rule, out _))
+        {
+            if (!rule.Open)
+                continue;
+
+            open = (uid, rule);
+            return true;
+        }
+
+        open = default;
+        return false;
+    }
+
+    protected override void ActiveTick(EntityUid uid, CMUEordRuleComponent rule, GameRuleComponent gameRule, float frameTime)
+    {
+        var open = GameTicker.RunLevel == GameRunLevel.PostRound && !rule.Failed &&
+                   _config.GetCVar(CMUEordCCVars.Enabled);
+        if (open != rule.Open)
+        {
+            rule.Open = open;
+            RaiseNetworkEvent(new CMUEordStatusEvent(open));
+        }
+
+        foreach (var (user, fighter) in rule.Fighters)
+        {
+            UpdateFighter(rule, user, fighter);
+        }
+    }
+
+    protected override void Ended(EntityUid uid, CMUEordRuleComponent rule, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    {
+        // On a restart the rule is deleted without ending, and clients reset themselves.
+        if (!rule.Open)
+            return;
+
+        rule.Open = false;
+        RaiseNetworkEvent(new CMUEordStatusEvent(false));
+    }
+
+    private void UpdateFighter(CMUEordRuleComponent rule, NetUserId user, CMUEordFighter fighter)
+    {
+        var exists = !TerminatingOrDeleted(fighter.Body);
+        var owned = exists && _mind.TryGetMind(user, out _, out var mind) && mind.OwnedEntity == fighter.Body;
+        if (owned && _mobState.IsAlive(fighter.Body))
+        {
+            fighter.DownAt = null;
+            return;
+        }
+
+        fighter.DownAt ??= Timing.CurTime;
+        if (!exists && TerminatingOrDeleted(fighter.Weapon) || Timing.CurTime < fighter.DownAt + rule.RespawnDelay)
+            return;
+
+        // Whoever left the body for a ghost decides with the button when to come back.
+        if (rule.Open && owned && _players.TryGetSessionById(user, out var session) &&
+            session.AttachedEntity == fighter.Body)
+        {
+            SpawnFighter(rule, session, fighter);
+            return;
+        }
+
+        Remove(fighter.Body, fighter.Weapon);
+    }
+
+    private void OnJoinRequest(CMUEordJoinRequest ev, EntitySessionEventArgs args)
+    {
+        if (TryGetOpen(out var rule))
+            Join(rule, args.SenderSession);
+    }
+
+    internal void Join(CMUEordRuleComponent rule, ICommonSession session)
+    {
+        if (!HasComp<GhostComponent>(session.AttachedEntity))
+            return;
+
+        if (!rule.Fighters.TryGetValue(session.UserId, out var fighter))
+            fighter = new CMUEordFighter();
+
+        // Going back to a living fighter must not heal or rearm them.
+        if (!TerminatingOrDeleted(fighter.Body) && _mobState.IsAlive(fighter.Body) &&
+            _mind.TryGetMind(session.UserId, out _, out var mind) && mind.OwnedEntity == fighter.Body)
+        {
+            _mind.UnVisit(session);
+            return;
+        }
+
+        if (fighter.DownAt is { } down && Timing.CurTime < down + rule.RespawnDelay)
+        {
+            var left = (int) Math.Ceiling((down + rule.RespawnDelay - Timing.CurTime).TotalSeconds);
+            ChatManager.DispatchServerMessage(session, Loc.GetString("cmu-eord-wait", ("seconds", left)));
+            return;
+        }
+
+        if (!PrepareArena(rule))
+        {
+            ChatManager.DispatchServerMessage(session, Loc.GetString("cmu-eord-failed"));
+            return;
+        }
+
+        SpawnFighter(rule, session, fighter);
+        rule.Fighters[session.UserId] = fighter;
+    }
+
+    /// <summary>Loads the arena for the first player, so that rounds without a deathmatch don't pay for it.</summary>
+    internal bool PrepareArena(CMUEordRuleComponent rule)
+    {
+        if (rule.Spawns.Count > 0)
+            return true;
+
+        if (rule.Failed)
+            return false;
+
+        try
+        {
+            var grids = GameTicker.LoadGameMap(_prototypes.Index(rule.Map), out _,
+                DeserializationOptions.Default with { InitializeMaps = true });
+            rule.Spawns = grids
+                .Select(FindSpawns)
+                .OrderByDescending(spawns => spawns.Count)
+                .FirstOrDefault() ?? new List<EntityCoordinates>();
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Could not load the end of round deathmatch arena {rule.Map}:\n{e}");
+        }
+
+        rule.Failed = rule.Spawns.Count == 0;
+        return !rule.Failed;
+    }
+
+    /// <summary>The largest stretch of floor that can be walked across, so nobody appears walled in.</summary>
+    private List<EntityCoordinates> FindSpawns(EntityUid uid)
+    {
+        var best = new List<EntityCoordinates>();
+        if (!TryComp(uid, out MapGridComponent? grid))
+            return best;
+
+        var floor = _maps.GetAllTiles(uid, grid)
+            .Where(tile => !_turf.IsSpace(tile) && !_turf.IsTileBlocked(tile, CollisionGroup.MobMask))
+            .Select(tile => tile.GridIndices)
+            .ToHashSet();
+
+        var reachable = new Queue<Vector2i>();
+        while (floor.Count > 0)
+        {
+            var start = floor.First();
+            floor.Remove(start);
+            reachable.Enqueue(start);
+            var spawns = new List<EntityCoordinates>();
+            while (reachable.TryDequeue(out var index))
+            {
+                spawns.Add(_maps.GridTileToLocal(uid, grid, index));
+                foreach (var direction in new[] { Vector2i.Up, Vector2i.Down, Vector2i.Left, Vector2i.Right })
+                {
+                    if (floor.Remove(index + direction))
+                        reachable.Enqueue(index + direction);
+                }
+            }
+
+            if (spawns.Count > best.Count)
+                best = spawns;
+        }
+
+        return best;
+    }
+
+    private EntityCoordinates PickSpawn(CMUEordRuleComponent rule, CMUEordFighter moving)
+    {
+        var others = rule.Fighters.Values
+            .Where(other => other != moving && other.DownAt == null && !TerminatingOrDeleted(other.Body))
+            .Select(other => _transform.GetWorldPosition(other.Body))
+            .ToList();
+
+        var best = RobustRandom.Pick(rule.Spawns);
+        if (others.Count == 0)
+            return best;
+
+        var bestDistance = -1f;
+        for (var i = 0; i < SpawnCandidates; i++)
+        {
+            var at = RobustRandom.Pick(rule.Spawns);
+            var position = _transform.ToMapCoordinates(at).Position;
+            var distance = others.Min(other => Vector2.DistanceSquared(other, position));
+            if (distance <= bestDistance)
+                continue;
+
+            bestDistance = distance;
+            best = at;
+        }
+
+        return best;
+    }
+
+    private void SpawnFighter(CMUEordRuleComponent rule, ICommonSession session, CMUEordFighter fighter)
+    {
+        var profile = GameTicker.GetPlayerProfile(session);
+        // Everyone fights as a human, whatever the character is.
+        if (profile.Species != HumanoidCharacterProfile.DefaultSpecies)
+            profile = HumanoidCharacterProfile.RandomWithSpecies().WithName(profile.Name);
+
+        var oldBody = fighter.Body;
+        var oldWeapon = fighter.Weapon;
+        (fighter.Body, fighter.Weapon) = SpawnBody(rule, PickSpawn(rule, fighter));
+        fighter.DownAt = null;
+        _spawning.ApplyCallInIdentity(fighter.Body, profile, null);
+
+        var mind = _mind.GetMind(session.UserId) ?? _mind.CreateMind(session.UserId, profile.Name).Owner;
+        if (_roles.MindHasRole<ObserverRoleComponent>(mind))
+            _roles.MindRemoveRole<ObserverRoleComponent>(mind);
+        _mind.TransferTo(mind, fighter.Body, ghostCheckOverride: true);
+
+        Remove(oldBody, oldWeapon);
+    }
+
+    /// <summary>A human in a random outfit with a random firearm.</summary>
+    internal (EntityUid Body, EntityUid Weapon) SpawnBody(CMUEordRuleComponent rule, EntityCoordinates at)
+    {
+        var body = SpawnAtPosition(rule.Body, at);
+        _spawning.EquipStartingGear(body, RobustRandom.Pick(rule.Outfits));
+
+        if (!_prototypes.Index(rule.Armory).TryComp<CMUGunGameRuleComponent>(out var armory, EntityManager.ComponentFactory))
+            return (body, EntityUid.Invalid);
+
+        var stage = RobustRandom.Pick(armory.Weapons.Concat(armory.Pistols).Where(stage => stage.Weapon != null).ToList());
+        var weapon = SpawnAtPosition(stage.Weapon!.Value, at);
+        _hands.TryPickupAnyHand(body, weapon);
+
+        if (stage.Magazine is { } magazine)
+        {
+            for (var i = 0; i < rule.Magazines; i++)
+            {
+                var spare = SpawnAtPosition(magazine, at);
+                if (!Store(body, "pocket1", spare) && !Store(body, "back", spare))
+                    QueueDel(spare);
+            }
+        }
+
+        return (body, weapon);
+    }
+
+    private bool Store(EntityUid body, string slot, EntityUid item)
+    {
+        return _inventory.TryGetSlotEntity(body, slot, out var bag) &&
+               _storage.Insert(bag.Value, item, out _, playSound: false);
+    }
+
+    private void Remove(EntityUid body, EntityUid weapon)
+    {
+        if (!TerminatingOrDeleted(body))
+            QueueDel(body);
+        // A weapon someone else took stays with them until they drop it.
+        if (!TerminatingOrDeleted(weapon) && HasComp<MapGridComponent>(Transform(weapon).ParentUid))
+            QueueDel(weapon);
+    }
+}

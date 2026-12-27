@@ -9,9 +9,10 @@ public readonly record struct CMUDynamicBalanceValues(
     float Speed,
     float DamageDealt,
     bool RespawnEnabled,
-    int RespawnMinutes)
+    int RespawnMinutes,
+    bool EordEnabled)
 {
-    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10);
+    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false);
 
     public const int MaxRespawnMinutes = 120;
 

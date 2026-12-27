@@ -8,6 +8,7 @@ using Content.Shared.Administration;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CMU14.Administration;
 using Content.Shared.CMU14.CCVar;
+using Content.Shared.CMU14.Eord;
 using Content.Shared.Database;
 using Content.Shared.Eui;
 using Robust.Shared.Configuration;
@@ -49,7 +50,8 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         _config.GetCVar(RMCCVars.CMXenoSpeedMultiplier),
         _config.GetCVar(RMCCVars.CMXenoDamageDealtMultiplier),
         _config.GetCVar(AU14CCVars.RespawnEnabled),
-        _config.GetCVar(AU14CCVars.RespawnMinutes));
+        _config.GetCVar(AU14CCVars.RespawnMinutes),
+        _config.GetCVar(CMUEordCCVars.Enabled));
 
     public override EuiStateBase GetNewState()
     {
@@ -84,6 +86,7 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
                 _config.SetCVar(RMCCVars.CMXenoDamageDealtMultiplier, values.DamageDealt);
                 _config.SetCVar(AU14CCVars.RespawnEnabled, values.RespawnEnabled);
                 _config.SetCVar(AU14CCVars.RespawnMinutes, values.RespawnMinutes);
+                _config.SetCVar(CMUEordCCVars.Enabled, values.EordEnabled);
                 _adminLog.Add(LogType.Action, LogImpact.High,
                     $"{Player.Name} changed dynamic balance from {old} to {values}");
                 break;

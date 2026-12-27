@@ -75,6 +75,7 @@ public sealed partial class GhostUIController : UIController, IOnSystemChanged<G
             ticker.CurrentGamemodeTitle == Loc.GetString("cmu-gun-game-name")
                 ? Loc.GetString("cmu-gun-game-join")
                 : "Respawn";
+        Gui.EordButton.Visible = EntityManager.System<Content.Client.CMU14.Eord.CMUEordSystem>().Open; // CMU14
         Gui.Update(_system?.AvailableGhostRoleCount, _system?.Player?.CanReturnToBody);
     }
 
