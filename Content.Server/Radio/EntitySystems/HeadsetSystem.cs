@@ -30,7 +30,9 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
 
     private void OnKeysChanged(EntityUid uid, HeadsetComponent component, EncryptionChannelsChangedEvent args)
     {
-        UpdateRadioChannels(uid, component, args.Component);
+        // CMU14: store keys on unworn headsets. Equipping activates the receiver.
+        if (component.IsEquipped)
+            UpdateRadioChannels(uid, component, args.Component);
     }
 
     private void UpdateRadioChannels(EntityUid uid, HeadsetComponent headset, EncryptionKeyHolderComponent? keyHolder = null)

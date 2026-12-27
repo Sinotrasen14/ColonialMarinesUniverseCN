@@ -30,6 +30,9 @@ public sealed class CMUSquadRecoveryTest : GameTest
             {
                 _squad[i] = SEntMan.SpawnAtPosition("CMUExpeditionScavenger", new EntityCoordinates(map.Grid, 7.5f, 4.5f + 2 * i));
                 Agent(i).Squad = 3703;
+                // Keep the test grid effectively lit. Preparing a flare for the old
+                // travel destination would occupy the rifle hand during regroup.
+                Agent(i).MinimumSightLight = 0;
             }
         });
         await Pair.RunSeconds(1.5f);
@@ -144,6 +147,9 @@ public sealed class CMUSquadRecoveryTest : GameTest
                 Assert.That(Agents.OrderAssault(_squad[i], Position(i)), Is.True);
                 Agent(i).PreferredFireRange = 5;
                 Agent(i).NextReposition = TimeSpan.MaxValue;
+                // A smoke throw starts a separate withdrawal and obscures the second lane.
+                // Keep both rifles ready so this exercises the blocked route handoff.
+                Agent(i).NextGrenade = TimeSpan.MaxValue;
             }
         });
         await Pair.RunSeconds(0.5f);
