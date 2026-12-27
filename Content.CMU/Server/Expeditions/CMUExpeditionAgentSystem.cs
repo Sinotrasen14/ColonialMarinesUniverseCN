@@ -76,7 +76,17 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
     private void OnMobState(Entity<CMUExpeditionAgentComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.OldMobState == MobState.Alive && args.NewMobState != MobState.Alive)
+        {
+            // One loss, even if a critical casualty subsequently dies.
+            ent.Comp.CasualtyPressureUntil = _timing.CurTime + TimeSpan.FromSeconds(12);
             ObserveCasualtyDanger(ent);
+            RequestSquadRefresh(ent.Comp);
+        }
+        else if (args.NewMobState == MobState.Alive)
+        {
+            ent.Comp.CasualtyPressureUntil = TimeSpan.Zero;
+            RequestSquadRefresh(ent.Comp);
+        }
         if (args.NewMobState != MobState.Alive)
             Stop(ent);
     }
@@ -326,7 +336,8 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         if (UpdateExposedMovement(uid, agent, now))
             return;
 
-        if (MaintainDecision(uid, agent, now))
+        var antiArmor = seen != null && PrioritizingVehicle(agent) && HasReadyRocket(uid);
+        if (!antiArmor && MaintainDecision(uid, agent, now))
             return;
 
         if (agent.FlareItem == null && agent.UtilityCleanupItem == null && RunMedic(uid, agent, damage, hit, now))
@@ -357,12 +368,12 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         }
         if (RespondToHeldCorner(uid, agent, now))
             return;
-        if (hasAmmo && HoldCoveringFire(uid, agent, now))
+        if (antiArmor && !agent.CornerHolding && ApproachVehicleShot(uid, agent, now))
+            return;
+        if (!antiArmor && hasAmmo && HoldCoveringFire(uid, agent, now))
             return;
         if (hasAmmo && (WaitForSquadOrdnance(uid, agent, now) || YieldSpecialistLane(uid, agent, now) ||
-            !agent.CornerHolding && FollowSquadDuty(uid, agent, now)))
-            return;
-        if (!agent.CornerHolding && ApproachVehicleShot(uid, agent, now))
+            !antiArmor && !agent.CornerHolding && FollowSquadDuty(uid, agent, now)))
             return;
         if (FollowAssaultOrder(uid, agent, hasAmmo, damage, now))
             return;
@@ -631,20 +642,30 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         var currentUsable = false;
         EntityUid? flankTarget = null;
         var flankScore = float.MaxValue;
-        var readyRocket = agent.AntiVehicle && HasReadyRocket(uid);
+        EntityUid? vehiclePriority = null;
+        if (agent.AntiVehicle && candidates.Count > 0 && HasReadyRocket(uid))
+        {
+            // Sorted by distance. Acquisition already checked hostility, sight
+            // and recognition. Do not let an infantry volley or focus outscore AT.
+            foreach (var candidate in candidates)
+            {
+                if (!VehicleBody(candidate.Target))
+                    continue;
+                vehiclePriority = candidate.Target;
+                break;
+            }
+        }
         for (var index = 0; index < candidates.Count; index++)
         {
             var (hostile, distance) = candidates[index];
-            if (index >= 4 && hostile != agent.Focus && hostile != agent.Target && !(readyRocket && ArmedVehicle(hostile)) && !SectorTarget(agent, hostile) &&
+            if (index >= 4 && hostile != agent.Focus && hostile != agent.Target && !SectorTarget(agent, hostile) &&
                 (index >= 6 || !IsMeleeThreat(hostile)))
                 continue;
             var point = Transform(hostile).Coordinates;
             var usable = armed && _transform.InRange(stance, point, range) &&
                 SafeShot(uid, agent, rifle, point, stance, shotNeighbors);
             var score = distance + (usable ? 0 : agent.DetectionRange + 4);
-            if (readyRocket && ArmedVehicle(hostile))
-                score -= agent.DetectionRange + 8;
-            else if (ArmedVehicle(hostile))
+            if (VehicleBody(hostile))
                 score += agent.DetectionRange; // Riflemen prefer exposed infantry over armor they cannot defeat.
             if (PlanFor(agent)?.UrgentThreat == hostile && agent.Duty != CMUSquadDuty.RearGuard &&
                 agent.TargetAssignments.GetValueOrDefault(hostile) < 2)
@@ -682,15 +703,16 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
             seen = hostile;
         }
         // Only recognized contacts can be designated. Normal sight, safe-shot and close defense still apply.
-        var hasPriority = agent.Focus is { } priority && candidates.Exists(candidate => candidate.Target == priority);
+        var hasPriority = vehiclePriority != null ||
+            agent.Focus is { } priority && candidates.Exists(candidate => candidate.Target == priority);
         if (hasPriority)
         {
-            seen = agent.Focus;
+            seen = vehiclePriority ?? agent.Focus;
             flankTarget = null;
         }
         // Keep a visible contact while completing a move or utility action. A tree briefly
         // hiding that contact must not erase the destination halfway through a step-out.
-        if (agent.RushTarget is { } rusher && nearestRush < 2.2f && candidates.Exists(candidate => candidate.Target == rusher))
+        if (vehiclePriority == null && agent.RushTarget is { } rusher && nearestRush < 2.2f && candidates.Exists(candidate => candidate.Target == rusher))
             seen = rusher;
         else if (!hasPriority && currentUsable && agent.Target is { } meleeTarget && IsMeleeThreat(meleeTarget) && now < agent.NextTargetSwitch)
             seen = meleeTarget;
@@ -720,6 +742,18 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         }
         if (seen is { } target)
         {
+            if (vehiclePriority != null && (agent.Target != target || agent.ContactFromRadio))
+            {
+                agent.NextWeaponChoice = now;
+                agent.NextVehicleApproach = now;
+                agent.NextReposition = now;
+                agent.DecisionUntil = now;
+                agent.PendingWeapon = null;
+                CancelAimedWeapon(agent);
+                RequestSquadRefresh(agent);
+            }
+            if (agent.AssaultDestination != null && agent.SquadPhase == "assault-advance" && agent.LastSeen == null)
+                RequestSquadRefresh(agent);
             ResetContactSearch(agent);
             if (agent.LastSeen == null || now - agent.LastContact > TimeSpan.FromSeconds(30))
                 agent.FirstContact = now;

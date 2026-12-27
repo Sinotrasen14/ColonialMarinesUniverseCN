@@ -4,7 +4,6 @@ using Content.Server.CMU14.Xenomorphs.Lurker;
 using Content.Shared._RMC14.Xenonids.Flurry;
 using Content.Shared._RMC14.Tackle;
 using Content.Shared._RMC14.Atmos;
-using Content.Shared._RMC14.Xenonids.Crest;
 using Content.Shared._RMC14.Xenonids.Heatshield;
 using Content.Shared._RMC14.Xenonids.Energy;
 using Content.Shared._RMC14.Xenonids.Hedgehog;
@@ -23,26 +22,16 @@ public sealed partial class CMURunnerCombatSystem
     [Dependency] private XenoEnergySystem _energy = default!;
     [Dependency] private SharedRMCFlammableSystem _flames = default!;
 
+    [Dependency] private XenoHeatshieldSystem _heatshield = default!;
+
     private bool PrepareHeatshield(EntityUid uid, CMURunnerCombatComponent brain, EntityUid target,
-        TimeSpan now, bool clear, bool aligned, bool screened, float gap, float fraction)
+        TimeSpan now, bool clear, bool screened, float gap, float fraction)
     {
-        var braced = TryComp<XenoCrestComponent>(uid, out var crest) && crest.Lowered;
-        if (braced && TryCasteAction(uid, brain, uid, "ActionXenoToggleCrest"))
-            braced = false;
+        var heatshield = Comp<XenoHeatshieldComponent>(uid);
         if (_flames.IsOnFire((uid, null)))
         {
-            // After ignition the starting plasma covers only one follow-up.
-            // Spend it on faster claws in contact or use the spray at range.
-            // The selected marine is guaranteed to be in the spray.
-            // Aim through the lead, so a nearby partner can be caught
-            // without risking the whole cast on a crossing target.
-            if (clear && aligned && gap < 2.5f && brain.SupportingMarine != null &&
-                _xform.GetMapCoordinates(uid).InRange(brain.SupportPosition, 3.5f))
-                TryCasteAction(uid, brain, target, "ActionXenoVomitBile");
             if (clear && gap < 2.5f && !HasComp<XenoThermoregulatingComponent>(uid))
                 TryCasteAction(uid, brain, uid, "ActionXenoThermoregulation");
-            if (clear && gap <= 5 && TryCasteAction(uid, brain, target, "ActionXenoVomitBile"))
-                brain.NextThink = now + _time.TickPeriod;
             return false;
         }
 
@@ -71,13 +60,15 @@ public sealed partial class CMURunnerCombatSystem
             clear && (gap < 8 || !safeToLight || brain.IncomingDps > 0)) ||
             ReadyAction(uid, "ActionXenoSelfImmolate") == null)
             return false;
+        // Absorb now owns the Heatshield's crest and blocks ignition. Leave
+        // it up while waiting for an opening, then respect its real cooldown.
+        if (heatshield.Absorbing && !TryCasteAction(uid, brain, uid, "CMUActionXenoAbsorb"))
+            return false;
         StartAttackManeuver(uid, brain, RunnerDecision.Preparing);
-        if (!braced)
-            TryCasteAction(uid, brain, uid, "ActionXenoToggleCrest");
         if (!TryCasteAction(uid, brain, uid, "ActionXenoSelfImmolate"))
             return false;
         brain.Exchange = ExchangeDecision.Continue;
-        brain.PlanReason = freshPin || held ? "Ignite during the knockdown" : "Ignite before spraying bile";
+        brain.PlanReason = freshPin || held ? "Ignite during the knockdown" : "Ignite before closing";
         brain.NextThink = now + _time.TickPeriod * 2;
         return true;
     }
@@ -593,7 +584,7 @@ public sealed partial class CMURunnerCombatSystem
             return true;
         }
         if ((finishPin || kit?.Stance == CasteStance.Skirmish ||
-            kit?.Opener?.Id == "ActionXenoVomitBile") && !stunned)
+            kit?.Opener?.Id == "CMUActionXenoFireSweep") && !stunned)
             brain.NextThink = now + _time.TickPeriod;
         // Give the Sapper room to step sideways on cooldown. The
         // disarm above still checks its own range before each attempt.

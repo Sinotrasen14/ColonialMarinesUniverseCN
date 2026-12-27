@@ -340,7 +340,7 @@ public sealed partial class CMURunnerCombatSystem
             return true;
         }
         var heatshield = (pair || brain.BrokePair) && HasComp<XenoHeatshieldComponent>(uid);
-        if (heatshield && PrepareHeatshield(uid, brain, target, now, clear, aligned, screened, gap, fraction))
+        if (heatshield && PrepareHeatshield(uid, brain, target, now, clear, screened, gap, fraction))
             return true;
         var warrior = kit?.Opener?.Id == "ActionXenoLunge";
         var gambler = kit?.Preparation?.Id == "CMUActionXenoGamble";

@@ -99,7 +99,7 @@ public sealed partial class CMUExpeditionAgentSystem
     private bool AcquisitionHostile(EntityUid uid, CMUExpeditionAgentComponent agent, EntityUid other)
     {
         if (VehicleBody(other))
-            return ArmedVehicle(other) && VehicleDisposition(uid, agent, other) > 0;
+            return HostileVehicle(uid, agent, other);
         if (agent.Focus == other && CanDesignate(uid, agent, other))
             return true;
         if (agent.TargetFactions.Count == 0 && !HasComp<NpcFactionMemberComponent>(other) &&
@@ -124,7 +124,7 @@ public sealed partial class CMUExpeditionAgentSystem
         if (!Exists(target) || IsFriendly(uid, target))
             return false;
         if (VehicleBody(target))
-            return ArmedVehicle(target) && VehicleDisposition(uid, agent, target) > 0;
+            return HostileVehicle(uid, agent, target);
         if (agent.Focus == target && CanDesignate(uid, agent, target))
             return true;
         var orderedFaction = agent.TargetFactions.Count > 0 &&
@@ -219,6 +219,9 @@ public sealed partial class CMUExpeditionAgentSystem
         ResetTravelCohesion(agent);
         ClearThreatAssessment(agent);
         agent.State = CMUExpeditionAgentState.Guard;
+        agent.NextDutyMove = TimeSpan.Zero;
+        RequestThink(agent, _timing.CurTime);
+        RequestSquadRefresh(agent);
     }
 
     private static readonly TimeSpan BlastCooldown = TimeSpan.FromSeconds(35);

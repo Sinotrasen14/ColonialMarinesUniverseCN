@@ -20,6 +20,7 @@ public sealed partial class CMUCasteCoordinationComponent
 
 public sealed partial class CMURunnerCombatSystem
 {
+    [Dependency] private CMUXenoPackSystem _packs = default!;
     [Dependency] private PryingSystem _prying = default!;
     [Dependency] private SharedXenoAcidSystem _corrosion = default!;
 
@@ -161,7 +162,10 @@ public sealed partial class CMURunnerCombatSystem
         void Reject(Vector2i cell)
         {
             if (terrain != null) terrain.DeniedUntil[cell] = now + TimeSpan.FromSeconds(15);
-            if (march != null) march.NextRoute = default;
+            if (march == null) return;
+            march.NextRoute = march.Check = default;
+            if (admin != null && !fighting)
+                _packs.RequestPackUpdate(admin.Pack);
         }
     }
 }

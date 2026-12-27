@@ -39,6 +39,22 @@ need gameplay validation. No integration tests are required by this implementati
 
 ## Assault orders and readable diagnostics
 
+The squad counts a nearby loss for twelve seconds from the transition out of Alive.
+Critical followed by death counts once. Recovery clears that loss, and a wounded member
+with an empty weapon contributes only once. A new episode of heavy pressure can trigger
+one regroup. The squad fixes a rally behind the leader relative to the latest observed
+contact, or around the leader without a bearing. It resumes its standing mission on arrival,
+when pressure eases or after six seconds, even when some positions are unreachable.
+
+An explicit Assault exempts its recipients from morale withdrawal, including during an
+existing regroup. Repeating the same active objective preserves progress. Native incapacitation,
+emergency treatment, imminent hazards, ammunition work and actual firing safety still apply.
+Orders, casualties, knockdowns and failed bounds request an early local reassessment.
+An obstructed advancing member yields for two seconds so another approach can be tried.
+Soldiers in effective range at a secured objective can cover those still moving into position.
+The squad panel and `cmu-expedition-ai-status here` distinguish direct holds, rear guard,
+suppression, wounds, recovery, casualty pressure and ammunition shortages.
+
 An assault retains a strategic destination across local firefights and survival actions. In contact,
 the squad rotates short advances between ready members while others fire. A member already advancing
 keeps its assignment until the bound finishes or a higher-priority action interrupts it. Actual covering
@@ -494,10 +510,12 @@ for the existing physical reload action. Disarm recovery takes precedence over o
 
 Assault troops use M63 SMGs, support gunners use M41AE2 heavy pulse rifles, marksmen use M4SPR
 rifles, and rich scavengers use the modern M41A/2. All except poor scrappers carry backup pistols.
-Rocketeers carry an SMG, pistol and one AT-loaded RPG-36 in suit storage. The AI uses a conservative
-4.5–6 m window within the rocket's native range. It discards the spent tube and selects a firearm again.
-There is no rocket refill. Selection reserves a squad launcher; successful shots impose a
-20-second squad rocket cooldown. Clustered enemies or repeatedly punished peeks justify its use.
+Rocketeers carry an SMG, pistol and two AT-loaded RPG-36s, one slung and one in the backpack.
+A visible hostile vehicle takes priority over infantry, even during an existing target commitment.
+The AI uses a 4.5–6 m window to the first hull impact and discards spent tubes. The squad staggers
+vehicle launches by 1.5 seconds. Rockets against clusters, recent shooters or repeated hits on a peek
+require more than two ready rounds on the shooter and no known hostile vehicle. This leaves two
+rounds for vehicles. Infantry launches retain the 20-second squad cooldown.
 Close melee rushes favor the ready firearm. Each shot checks splash safety, nearer bodies that
 could intercept the rocket, the forward corridor, and the native two-tile cardinal backblast area.
 
@@ -624,10 +642,11 @@ Manual verification for equipment, water and mobile fire (not yet run):
    preparation. Confirm useful throws, cancellation when unsafe and at most two per 35-second
    decision. Apply crossfire or expose a casualty: confirm smoke placement, no duplicate screen,
    actual cloud-based sight loss and no automatic healing in exposed smoke.
-5. Present a cluster at 5–6 m to a rocketeer. Repeat with a friendly behind the tube, a nearer
-   intercepting body, a blocked corridor and a rushing alien. Confirm held unsafe shots, one
-   actual rocket, native wield/backblast effects, a discarded spent tube, firearm return and
-   the 20-second squad rocket cooldown. Launchers have no reload supply in these loadouts.
+5. Present a cluster at 5–6 m to a rocketeer. Check that both issued rockets are held. Issue
+   a third tube and confirm one launch, native wield and backblast, and the two-round reserve.
+   Introduce a hostile APC during the infantry cooldown and confirm an immediate target switch.
+   Repeat with a friendly behind the tube, a nearer intercepting body, a blocked corridor and
+   a rushing alien. Confirm the rocketeer holds unsafe shots.
 6. Generate an expedition and confirm one short GOVFOR ARES priority assignment when the LZ
    opens. Use the status command during all scenarios and record six-guard search cost.
 

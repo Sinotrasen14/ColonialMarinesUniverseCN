@@ -7,7 +7,8 @@ public sealed partial class CMUExpeditionAgentSystem
 {
     private void Decision(CMUExpeditionAgentComponent agent, string owner, string reason, double seconds = 0)
     {
-        if (agent.DecisionOwner != owner)
+        if (agent.DecisionOwner != owner ||
+            agent.DecisionReason != reason && owner is "search" or "assault-wait" or "regroup")
         {
             agent.DecisionHistory.Enqueue($"{_timing.CurTime.TotalSeconds:F1}: {agent.DecisionOwner} -> {owner}: {reason}");
             while (agent.DecisionHistory.Count > 12)
@@ -35,10 +36,15 @@ public sealed partial class CMUExpeditionAgentSystem
             Decision(agent, "flare", "preparing-illumination");
         else if (agent.WorkItem != null || agent.PreparingWork)
             Decision(agent, "fortification", agent.FortificationDecision);
+        else if (agent.SquadPhase == "withdraw" && agent.State == CMUExpeditionAgentState.Reposition &&
+            agent.DutyPoint is { } rally && agent.CoverDestination == rally)
+            Decision(agent, "regroup", "moving-to-rally");
         else if (agent.CoverDestination != null)
             Decision(agent, "movement", agent.State.ToString());
         else if (agent.OrderedDestination != null)
             Decision(agent, "orders", agent.OrderBlocked ? "route-blocked" : "following-destination");
+        else if (agent.HoldPosition && agent.Target == null && agent.State is CMUExpeditionAgentState.Guard or CMUExpeditionAgentState.Watch)
+            Decision(agent, "orders", "hold-order");
         else
             Decision(agent, agent.State.ToString(), agent.LastFireCheck);
     }

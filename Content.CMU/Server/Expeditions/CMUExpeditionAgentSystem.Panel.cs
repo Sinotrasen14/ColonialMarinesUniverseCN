@@ -196,7 +196,7 @@ public sealed partial class CMUExpeditionAgentSystem
 
     private string SquadPhaseReasonDiagnostic(string reason) => reason switch
     {
-        "no-active-members" or "closing-melee-threat" or "casualties-or-empty-weapons" or "vehicle-contact" or
+        "no-active-members" or "closing-melee-threat" or "casualty-withdrawal" or "ammunition-withdrawal" or "vehicle-contact" or
             "assault-contact" or "assault-objective" or "moving-to-order" or "no-contact" or "engaging-contact" =>
             Loc.GetString($"cmu-squad-phase-reason-{reason}"),
         _ => reason,
@@ -211,6 +211,10 @@ public sealed partial class CMUExpeditionAgentSystem
             return Loc.GetString("cmu-squads-status-utility-cleanup");
         if (agent.PendingWeapon != null)
             return Loc.GetString("cmu-squads-status-weapon", ("reason", agent.WeaponDecision));
+        if (agent.DecisionOwner is "search" or "assault-wait" or "regroup" or "orders" &&
+            agent.DecisionReason is "hold-order" or "rear-guard" or "suppressed" or "wounded" or "recovering" or
+                "at-rally" or "moving-to-rally" or "casualty-withdrawal" or "ammunition-withdrawal")
+            return Loc.GetString($"cmu-squads-status-{agent.DecisionReason}");
         if (agent.WaitingForDoor != null)
             return Loc.GetString("cmu-squads-status-door", ("reason", agent.DoorDecision));
         if (agent.TrafficWaitingSince != null || agent.CohesionWaitSince != null ||
