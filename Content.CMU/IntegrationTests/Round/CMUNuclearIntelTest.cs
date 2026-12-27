@@ -14,4 +14,13 @@ public sealed class CMUNuclearIntelTest : GameTest
     {
         Assert.That(ObjectiveControlSystem.SpawnsIntel(preset), Is.EqualTo(intel));
     }
+
+    [TestCase("NuclearWar", "DistressSignal")]
+    [TestCase("DistressSignal", "DistressSignal")]
+    [TestCase("ForceOnForce", "ForceOnForce")]
+    [TestCase("Crash", "Crash")]
+    public void NuclearWarSharesDistressObjectives(string preset, string objectives)
+    {
+        Assert.That(ObjectiveControlSystem.GetObjectivePreset(preset), Is.EqualTo(objectives));
+    }
 }

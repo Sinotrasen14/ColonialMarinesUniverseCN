@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using Content.Server.CMU14.Round;
@@ -158,10 +159,11 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         if (SpawnsIntel(presetId))
             ScheduleIntelSpawn(mapId);
 
-        // These two modes are played around the bomb and its disks, without catalog objectives.
-        if (presetId is AuRoundSystem.NuclearPreset or AuRoundSystem.CrashPreset)
+        // Crash is played around the bomb and its disks alone.
+        if (presetId == AuRoundSystem.CrashPreset)
             return;
 
+        presetId = GetObjectivePreset(presetId);
         SpawnMissingCatalogObjectives(bestPlanetGrid.Value, mapId, presetId);
 
         bool hasPlanetMaster = false;
@@ -227,6 +229,15 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     /// cabinet goes into its drawers.
     /// </summary>
     private static readonly TimeSpan IntelSpawnDelay = TimeSpan.FromMinutes(2.5);
+
+    /// <summary>The preset whose objectives a mode uses. Nuclear War shares Distress Signal's.</summary>
+    [return: NotNullIfNotNull(nameof(presetId))]
+    public static string? GetObjectivePreset(string? presetId)
+    {
+        return string.Equals(presetId, AuRoundSystem.NuclearPreset, StringComparison.OrdinalIgnoreCase)
+            ? "DistressSignal"
+            : presetId;
+    }
 
     /// <summary>Whether the planet gets intel at round start in this mode.</summary>
     public static bool SpawnsIntel(string presetId)
@@ -465,7 +476,7 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         if (GetOrReselectObjMaster() is not { } master)
             return;
 
-        var presetId = _gameTicker.Preset?.ID.ToLowerInvariant() ?? string.Empty;
+        var presetId = GetObjectivePreset(_gameTicker.Preset?.ID)?.ToLowerInvariant() ?? string.Empty;
         var modeObjectives = GetInactiveObjectives(presetId, Transform(_objectiveMasterUid).MapID);
         _logs.Info($"[OBJ-CTRL] Main(): Preset='{presetId}', Eligible objectives={modeObjectives.Count}");
 
