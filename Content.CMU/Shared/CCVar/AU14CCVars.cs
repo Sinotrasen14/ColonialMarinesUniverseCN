@@ -78,6 +78,10 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<float> XenoBalanceShift =
         CVarDef.Create("cmu.xeno_balance_shift", 0f, CVar.REPLICATED | CVar.SERVER);
 
+    /// <summary>The furthest automatic balance moves the shift at one check, a minute apart.</summary>
+    public static readonly CVarDef<float> BalanceShiftStep =
+        CVarDef.Create("cmu.balance_shift_step", 0.2f, CVar.SERVERONLY);
+
     /// <summary>Armor a full shift takes from xenos, or adds to them, when their damage is worked out. 0 for none.</summary>
     public static readonly CVarDef<int> XenoBalanceArmor =
         CVarDef.Create("cmu.xeno_balance_armor", 5, CVar.REPLICATED | CVar.SERVER);
@@ -87,7 +91,7 @@ public sealed partial class AU14CCVars : CVars
         CVarDef.Create("cmu.balance_points_ground", 40, CVar.SERVERONLY);
 
     public static readonly CVarDef<int> BalancePointsShip =
-        CVarDef.Create("cmu.balance_points_ship", 24, CVar.SERVERONLY);
+        CVarDef.Create("cmu.balance_points_ship", 16, CVar.SERVERONLY);
 
     public static readonly CVarDef<int> BalancePointsTierOne =
         CVarDef.Create("cmu.balance_points_tier_one", 180, CVar.SERVERONLY);

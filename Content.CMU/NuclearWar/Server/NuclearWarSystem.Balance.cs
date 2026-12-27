@@ -1,6 +1,7 @@
 using Content.Server.Chat.Managers;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Parasite;
+using Content.Shared.CMU14.Administration;
 using Content.Shared.CMU14.CCVar;
 using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Database;
@@ -41,7 +42,11 @@ public sealed partial class NuclearWarSystem
         var auto = _cfg.GetCVar(AU14CCVars.AutoBalance);
         var shift = _cfg.GetCVar(AU14CCVars.XenoBalanceShift);
         if (auto)
-            shift = score.NextShift(shift);
+        {
+            var step = Math.Clamp(_cfg.GetCVar(AU14CCVars.BalanceShiftStep), 0, CMUDynamicBalanceValues.MaxShiftStep);
+            shift = score.NextShift(shift, step);
+        }
+
 
         ApplyBalance(rule, score, shift);
         // The shift moves nearly every minute; only a new verdict is worth telling.

@@ -9,9 +9,9 @@ namespace Content.Shared.CMU14.NuclearWar;
 public readonly record struct CMUBalanceWeights(int Ground, int Ship, int TierOne, int TierTwo, int TierThree, int TierFour)
 {
     /// <summary>
-    ///     Five govfor on the planet make 200, the middle of tier 1 and tier 2, and aboard ship they count for 60%.
+    ///     Five govfor on the planet make 200, the middle of tier 1 and tier 2, and aboard ship they count for 40%.
     /// </summary>
-    public static readonly CMUBalanceWeights Default = new(40, 24, 180, 220, 240, 260);
+    public static readonly CMUBalanceWeights Default = new(40, 16, 180, 220, 240, 260);
 
     /// <summary>A larva that has yet to evolve.</summary>
     public const int TierZero = 80;

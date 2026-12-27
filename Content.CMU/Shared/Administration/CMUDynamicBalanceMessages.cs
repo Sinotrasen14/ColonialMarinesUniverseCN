@@ -16,19 +16,23 @@ public readonly record struct CMUDynamicBalanceValues(
     int GovforPerXeno,
     bool AutoBalance,
     int BalanceArmor,
+    float ShiftStep,
     CMUBalanceWeights Weights)
 {
-    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5, true, 5,
+    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5, true, 5, 0.2f,
         CMUBalanceWeights.Default);
 
     public const int MaxRespawnMinutes = 120;
     public const int MaxGovforPerSlot = 100;
     public const int MaxBalanceArmor = 50;
+    /// <summary>Enough to go from one end of the shift to the other at once.</summary>
+    public const float MaxShiftStep = 2f;
 
     public bool IsValid => IsMultiplier(DamageReceived) && IsMultiplier(Speed) && IsMultiplier(DamageDealt) &&
         RespawnMinutes is >= 0 and <= MaxRespawnMinutes &&
         GovforPerTierThree is >= 0 and <= MaxGovforPerSlot && GovforPerXeno is >= 0 and <= MaxGovforPerSlot &&
-        BalanceArmor is >= 0 and <= MaxBalanceArmor && Weights.IsValid;
+        BalanceArmor is >= 0 and <= MaxBalanceArmor &&
+        float.IsFinite(ShiftStep) && ShiftStep is >= 0f and <= MaxShiftStep && Weights.IsValid;
 
     private static bool IsMultiplier(float value) => float.IsFinite(value) && value is >= 0f and <= 10f;
 }

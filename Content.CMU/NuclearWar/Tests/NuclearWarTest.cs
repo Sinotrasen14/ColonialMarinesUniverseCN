@@ -47,7 +47,7 @@ public sealed class NuclearWarTest
     }
 
     [TestCase(10, 0, 400, CMUBalanceVerdict.Even)] // a tier 1 and a tier 2
-    [TestCase(0, 10, 240, CMUBalanceVerdict.Even)] // aboard ship they count for 60%
+    [TestCase(0, 10, 160, CMUBalanceVerdict.Even)] // aboard ship they count for 40%
     [TestCase(10, 0, 320, CMUBalanceVerdict.Even)]
     [TestCase(10, 0, 319, CMUBalanceVerdict.GovforAhead)]
     [TestCase(10, 0, 199, CMUBalanceVerdict.GovforFarAhead)]
@@ -94,13 +94,16 @@ public sealed class NuclearWarTest
         Assert.That(CMUBalanceScore.ArmorShift(shift, full), Is.EqualTo(armor));
     }
 
-    [TestCase(200, 0, -0.2f)]
-    [TestCase(200, -0.9f, -1)]
-    [TestCase(800, -1, -0.8f)]
-    [TestCase(400, 0.1f, 0)]
-    public void BalanceShiftMovesOneStepAtATime(int xenoPoints, float current, float next)
+    [TestCase(200, 0, 0.5f, -0.5f)]
+    [TestCase(200, 1, 2, -1)]
+    [TestCase(200, 1, 0, 1)]
+    [TestCase(200, 0, 0.2f, -0.2f)]
+    [TestCase(200, -0.9f, 0.2f, -1)]
+    [TestCase(800, -1, 0.2f, -0.8f)]
+    [TestCase(400, 0.1f, 0.2f, 0)]
+    public void BalanceShiftMovesOneStepAtATime(int xenoPoints, float current, float step, float next)
     {
-        Assert.That(Score(10, 0, xenoPoints).NextShift(current), Is.EqualTo(next).Within(0.001f));
+        Assert.That(Score(10, 0, xenoPoints).NextShift(current, step), Is.EqualTo(next).Within(0.001f));
     }
 
     [Test]

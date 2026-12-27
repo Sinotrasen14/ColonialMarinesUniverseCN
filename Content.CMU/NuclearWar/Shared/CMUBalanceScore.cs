@@ -56,12 +56,9 @@ public readonly record struct CMUBalanceScore(CMUBalanceWeights Weights, int Gro
         }
     }
 
-    /// <summary>The furthest the applied shift moves at one check.</summary>
-    public const float ShiftStep = 0.2f;
-
     /// <summary>The shift to apply next: <see cref="Shift"/>, or one step towards it from the current one.</summary>
-    public float NextShift(float current) =>
-        MathF.Round(Math.Clamp(Shift, current - ShiftStep, current + ShiftStep), 2);
+    public float NextShift(float current, float step) =>
+        MathF.Round(Math.Clamp(Shift, current - step, current + step), 2);
 
     public string VerdictText => Loc.GetString(Verdict switch
     {
