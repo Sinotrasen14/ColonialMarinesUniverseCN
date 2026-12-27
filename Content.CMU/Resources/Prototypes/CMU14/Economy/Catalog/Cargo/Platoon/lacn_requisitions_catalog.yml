@@ -1,9 +1,16 @@
 - type: entity
   abstract: false
   id: LACNCargoCatalog
-  parent: [ CMUASRSInstruments, CMUASRSResearchGoodies, CMUASRSBotanyGoodies, CMUASRSAtmosGoodies, CMUASRSManpad, CMUASRSAntiArmor, CMUASRSJeepKits ]
+  parent: [ CMUASRSInstruments, CMUASRSResearchGoodies, CMUASRSBotanyGoodies, CMUASRSAtmosGoodies, CMUASRSManpad, CMUASRSAntiArmor, CMUASRSFogoATGMItems, CMUASRSJeepKits ]
   components:
   - type: RequisitionsComputer
+    itemOverrides:
+    - prototype: CMUATGMMissile
+      cost: 200
+    - prototype: CMUATGMMissileBagFilled
+      cost: 1300
+    - prototype: CMUATGMCase
+      cost: 1200
     categories:
     - name: Materials
       entries:
