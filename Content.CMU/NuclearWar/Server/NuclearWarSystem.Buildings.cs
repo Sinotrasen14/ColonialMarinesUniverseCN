@@ -168,6 +168,13 @@ public sealed partial class NuclearWarSystem
             !proto.TryGetComponent(out CMUHiveBuildingComponent? building, EntityManager.ComponentFactory))
             return;
 
+        if (AtBuildLimit(hive, proto.ID, building.MaxPerHive))
+        {
+            _popup.PopupCursor(Loc.GetString("cmu-nw-build-limit", ("name", proto.Name), ("max", building.MaxPerHive)),
+                ent, PopupType.MediumCaution);
+            return;
+        }
+
         var resin = _boons.EnsureBoons(hive).Comp.RoyalResin;
         if (resin < building.Cost)
         {
@@ -205,6 +212,23 @@ public sealed partial class NuclearWarSystem
         return TryComp(queen, out QueenEyeActionComponent? eye) && eye.Eye is { } watcher && !TerminatingOrDeleted(watcher)
             ? Transform(watcher).Coordinates
             : Transform(queen).Coordinates;
+    }
+
+    /// <summary>Whether the hive already has as many of this building as it may keep. Destroyed ones free their place.</summary>
+    public bool AtBuildLimit(EntityUid hive, string building, int max)
+    {
+        if (max <= 0)
+            return false;
+
+        var count = 0;
+        var query = EntityQueryEnumerator<CMUHiveBuildingComponent, HiveMemberComponent, MetaDataComponent>();
+        while (query.MoveNext(out var uid, out _, out var member, out var meta))
+        {
+            if (member.Hive == hive && meta.EntityPrototype?.ID == building && !TerminatingOrDeleted(uid))
+                count++;
+        }
+
+        return count >= max;
     }
 
     private bool TooClose(EntityCoordinates site, CMUHiveBuildingComponent building)

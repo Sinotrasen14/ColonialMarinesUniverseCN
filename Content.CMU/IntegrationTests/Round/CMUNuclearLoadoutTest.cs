@@ -4,6 +4,8 @@ using Content.Server.CMU14.NuclearWar;
 using Content.Server.GameTicking.Presets;
 using Content.Shared._RMC14.Dropship.Weapon;
 using Content.Shared._RMC14.TacticalMap;
+using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.CMU14.NuclearWar;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 
@@ -56,6 +58,42 @@ public sealed class CMUNuclearLoadoutTest : GameTest
             Assert.That(nuclear, Does.Contain("CMUXenoMutationsRule"));
             Assert.That(crash, Does.Contain("CMUHuggerStripRule"));
             Assert.That(crash, Does.Contain("CMUXenoMutationsRule"));
+        });
+    }
+
+    [Test]
+    public async Task HiveKeepsAtMostTwoPsychicRelays()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            const string relay = "CMUHivePsychicRelay";
+            Assert.That(Server.ResolveDependency<IPrototypeManager>().Index<EntityPrototype>(relay)
+                .TryComp<CMUHiveBuildingComponent>(out var building, SEntMan.ComponentFactory), Is.True);
+            Assert.That(building!.Cost, Is.EqualTo(500));
+            Assert.That(building.MaxPerHive, Is.EqualTo(2));
+
+            var war = Server.System<NuclearWarSystem>();
+            var hives = Server.System<SharedXenoHiveSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var otherHive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var first = Build(hive);
+            Build(otherHive);
+            Assert.That(war.AtBuildLimit(hive, relay, building.MaxPerHive), Is.False);
+
+            Build(hive);
+            Assert.That(war.AtBuildLimit(hive, relay, building.MaxPerHive), Is.True);
+
+            // Losing one frees its place.
+            SEntMan.DeleteEntity(first);
+            Assert.That(war.AtBuildLimit(hive, relay, building.MaxPerHive), Is.False);
+
+            EntityUid Build(EntityUid owner)
+            {
+                var uid = SEntMan.SpawnEntity(relay, map.GridCoords);
+                hives.SetHive(uid, owner);
+                return uid;
+            }
         });
     }
 

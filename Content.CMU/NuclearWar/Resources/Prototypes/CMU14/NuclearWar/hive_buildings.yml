@@ -149,10 +149,11 @@
   parent: CMUHiveBuildingBase
   id: CMUHivePsychicRelay
   name: 灵能中继
-  description: 一个从地面长出的病态凸起物。每座中继为蜂巢额外提供 2 个二阶和 1 个三阶进化名额。
+  description: 一个从地面长出的病态凸起物。每座中继为蜂巢额外提供 2 个二阶和 1 个三阶进化名额。每个蜂巢最多同时拥有 2 座。
   components:
   - type: CMUHiveBuilding
-    cost: 300
+    cost: 500
+    maxPerHive: 2
   - type: TacticalMapIcon
     icon:
       sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
