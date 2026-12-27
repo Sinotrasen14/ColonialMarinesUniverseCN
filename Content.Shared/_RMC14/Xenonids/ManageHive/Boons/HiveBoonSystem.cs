@@ -559,6 +559,13 @@ public sealed partial class HiveBoonSystem : EntitySystem
         if (_hive.GetHive(manage.Owner) is not { } hive)
             return;
 
+        // CMU14: A disabled larva bank would discard the grant after charging for a one-use boon.
+        if (boonComp.Event is HiveBoonActivateLarvaSurgeEvent && !hive.Comp.BurrowedLarvaEnabled)
+        {
+            _popup.PopupCursor(Loc.GetString("cmu-boon-larva-disabled"), manage, PopupType.MediumCaution);
+            return;
+        }
+
         var boons = EnsureBoons(hive);
         if (boons.Comp.RoyalResin < boonComp.Cost)
         {

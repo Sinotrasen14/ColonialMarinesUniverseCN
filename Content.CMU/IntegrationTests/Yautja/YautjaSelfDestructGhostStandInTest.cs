@@ -4,6 +4,7 @@ using Content.Shared.Body.Systems;
 using Content.Shared.CMU14.Ghost;
 using Content.Shared.CMU14.Yautja;
 using Content.Shared.Inventory;
+using Content.Shared.Explosion.EntitySystems;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.CMU14.Yautja;
@@ -11,6 +12,22 @@ namespace Content.IntegrationTests.CMU14.Yautja;
 [TestFixture]
 public sealed class YautjaSelfDestructGhostStandInTest : GameTest
 {
+    [Test]
+    public void BigBlastHasMoreReachThanSmallBlast()
+    {
+        static float Radius(YautjaSelfDestructExplosionType mode)
+        {
+            var bracer = new YautjaBracerComponent { SelfDestructExplosionType = mode };
+            return SharedExplosionSystem.CalculateBlastRadius(
+                YautjaSelfDestructSystem.SelfDestructTotalIntensity(bracer),
+                bracer.SelfDestructIntensitySlope,
+                YautjaSelfDestructSystem.SelfDestructMaxIntensity(bracer));
+        }
+
+        Assert.That(Radius(YautjaSelfDestructExplosionType.Big),
+            Is.GreaterThan(Radius(YautjaSelfDestructExplosionType.Small)));
+    }
+
     // observers from the lobby carry a hidden body dressed in their job. a pred SD next to them gibbed it and
     // dropped the gear on the floor
     [Test]

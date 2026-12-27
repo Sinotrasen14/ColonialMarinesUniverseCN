@@ -1336,7 +1336,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
         tacticalMap.OpforBlips.Remove(tracked.Owner.Id);
         tacticalMap.GovforBlips.Remove(tracked.Owner.Id);
         tacticalMap.ClfBlips.Remove(tracked.Owner.Id);
-        tacticalMap.YautjaBlips.Remove(tracked.Owner.Id); // CMU14
+        // CMU14: a hunter mark is independent of faction tracking and restraints.
+        if (!HasComp<YautjaTrackedPreyComponent>(tracked.Owner))
+            tacticalMap.YautjaBlips.Remove(tracked.Owner.Id);
         tacticalMap.LasalleBlips.Remove(tracked.Owner.Id); // CMU14
         tacticalMap.MapDirty = true;
         tracked.Comp.Map = null;
@@ -1454,7 +1456,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
                         map.OpforBlips.Remove(ent.Owner.Id);
                         map.GovforBlips.Remove(ent.Owner.Id);
                         map.ClfBlips.Remove(ent.Owner.Id);
-                        map.YautjaBlips.Remove(ent.Owner.Id); // CMU14
+                        // CMU14: a hunter mark is independent of faction tracking and restraints.
+                        if (!HasComp<YautjaTrackedPreyComponent>(ent.Owner))
+                            map.YautjaBlips.Remove(ent.Owner.Id);
                         map.MapDirty = true;
                     }
                 }
@@ -1466,7 +1470,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
                     curMap.OpforBlips.Remove(ent.Owner.Id);
                     curMap.GovforBlips.Remove(ent.Owner.Id);
                     curMap.ClfBlips.Remove(ent.Owner.Id);
-                    curMap.YautjaBlips.Remove(ent.Owner.Id); // CMU14
+                    // CMU14: a hunter mark is independent of faction tracking and restraints.
+                    if (!HasComp<YautjaTrackedPreyComponent>(ent.Owner))
+                        curMap.YautjaBlips.Remove(ent.Owner.Id);
                     curMap.MapDirty = true;
                 }
 
