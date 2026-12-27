@@ -88,6 +88,12 @@ public sealed partial class CommandSpeechSystem : EntitySystem
 
         ent.Comp.CommandSpeechAction = null;
 
+        // CMU14: remove the squad-only announcement action when no longer a squad leader.
+        if (ent.Comp.SquadAnnouncementAction is { } squadAnnouncementAction)
+            _actions.RemoveAction(ent.Owner, squadAnnouncementAction);
+
+        ent.Comp.SquadAnnouncementAction = null;
+
         // an innate commander who was also a squad leader keeps their own toggle
         if (TryComp(ent, out InnateCommandSpeechComponent? innate))
             SetCommandSpeech(ent, innate.Active);
@@ -95,6 +101,7 @@ public sealed partial class CommandSpeechSystem : EntitySystem
 
     private void OnSquadLeaderMapInit(Entity<SquadLeaderComponent> ent, ref MapInitEvent args)
     {
+        _actions.AddAction(ent.Owner, ref ent.Comp.SquadAnnouncementAction, ent.Comp.SquadAnnouncementActionId); // CMU14: squad-only announcement
         // innate commanders already have the action
         if (TryComp(ent, out InnateCommandSpeechComponent? innate))
         {
