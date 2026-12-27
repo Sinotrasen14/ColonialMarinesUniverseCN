@@ -48,10 +48,12 @@ public sealed partial class CMUExpeditionAgentSystem
 
         TryComp<CMUExpeditionMapComponent>(center.EntityId, out var map);
         squad = map?.NextSquad ?? 1;
-        // Include manually spawned squads when allocating a map-local identifier.
+        // A cabin and its exterior share one number space. Otherwise a console
+        // order to ground squad 1 could also send every APC's squad 1 outside.
+        var exterior = SquadExterior(center.EntityId);
         var existing = EntityQueryEnumerator<CMUExpeditionAgentComponent, TransformComponent>();
-        while (existing.MoveNext(out var member, out var transform))
-            if (transform.MapUid == mapUid)
+        while (existing.MoveNext(out var other, out var member, out _))
+            if (SquadExterior(other) == exterior)
                 squad = Math.Max(squad, member.Squad + 1);
         if (map != null)
             map.NextSquad = squad + 1;
@@ -108,10 +110,20 @@ public sealed partial class CMUExpeditionAgentSystem
 
     public bool OrderSquadPoint(EntityUid uid, EntityCoordinates center, string action, List<EntityCoordinates> reserved, Direction? facing = null)
     {
-        if (!TryComp<CMUExpeditionAgentComponent>(uid, out var agent) || !CanOrderSquadMember(uid) ||
-            !TrySquadCoordinates(center, out center) ||
-            action == "patrol-add" && agent.PatrolPoints.Count >= 8)
+        if (!TryComp<CMUExpeditionAgentComponent>(uid, out var agent) || !CanOrderSquadMember(uid))
             return false;
+        var clicked = center;
+        bool Result(bool accepted, string reason)
+        {
+            RecordAgent(uid, agent, "order", reason, action, clicked);
+            return accepted;
+        }
+        if (!TrySquadCoordinates(center, out center))
+            return Result(false, "invalid-ground");
+        if (action == "assault" && !CanReachAssaultMap(uid, Transform(center.EntityId).MapUid, out _))
+            return Result(false, "unreachable-map");
+        if (action == "patrol-add" && agent.PatrolPoints.Count >= 8)
+            return Result(false, "patrol-full");
         // Travel formations can close to body spacing when a narrow objective cannot
         // fit the preferred firing intervals. Every member still receives a distinct goal.
         var travelling = action is "assault" or "move";
@@ -127,9 +139,9 @@ public sealed partial class CMUExpeditionAgentSystem
             if (action != "patrol-add")
                 agent.OrderRally = center;
             reserved.Add(point);
-            return true;
+            return Result(true, "accepted");
         }
-        return false;
+        return Result(false, "no-safe-formation-position");
     }
 
     public bool OrderPatrol(EntityUid uid, CMUExpeditionAgentComponent agent, string action)

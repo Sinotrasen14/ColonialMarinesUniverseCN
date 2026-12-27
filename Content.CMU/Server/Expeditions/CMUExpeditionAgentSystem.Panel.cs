@@ -363,7 +363,12 @@ public sealed partial class CMUExpeditionAgentSystem
                 case CMUSquadPanelAction.Assault:
                 case CMUSquadPanelAction.Guard:
                 case CMUSquadPanelAction.PatrolAdd:
-                    if (point == default || !OrderSquadPoint(member, point,
+                    if (point == default)
+                    {
+                        RecordAgent(member, agent, "order", "invalid-map", message.Action.ToString());
+                        continue;
+                    }
+                    if (!OrderSquadPoint(member, point,
                             message.Action == CMUSquadPanelAction.Assault ? "assault" : message.Action == CMUSquadPanelAction.Move ? "move" :
                             message.Action == CMUSquadPanelAction.Guard ? "guard" : "patrol-add", reserved, facing))
                         continue;

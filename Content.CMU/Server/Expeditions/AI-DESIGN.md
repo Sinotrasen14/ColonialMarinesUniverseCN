@@ -74,6 +74,38 @@ tactic cause and rocket safety decision. Copy diagnostics exports the displayed 
 Rocket checks distinguish hull obstruction, range, blast area, backblast and friendly firing-cone blocks;
 the first-impact ray includes vehicle hull collision layers and preserves intervening obstacles.
 
+### Vehicles and post-round review
+
+An exterior Assault also applies to squads spawned directly in a vehicle interior.
+The cabin must belong to a vehicle on the requested map. Soldiers approach a free hatch,
+use its normal exit interaction and resume their individual formation goals outside.
+They wait for the vehicle to slow down and for locks to open. Failed exits are retried,
+favoring another hatch. A replacement order cancels the pending exit.
+
+Foot soldiers check the projected path of visible moving vehicles, including reversing
+and friendly vehicles. They prefer a short sidestep on safe ground and retain the
+assault objective. Vehicle collisions still use the normal knockdown and recovery rules.
+
+Each server writes JSON Lines to its own user data under
+`cmu-expedition-diagnostics/round-<round ID>.jsonl`. The newest 30 rounds with records
+are retained. Batches flush every three seconds, at round end, on cleanup and on shutdown.
+Match `actor` with the replay key or the numeric network ID in combat logs. Times include
+`utc` and simulation `seconds`. Coordinates use map space.
+
+Start with the orders, the episodes of little movement, and the final living decisions.
+
+```sh
+jq -c 'select(.kind != "sample") | {utc, actor, squad, kind, reason, clicked, goal, still, vehicle}' "$file"
+jq -c --argjson id 123 'select(.actor == $id)' "$file"
+```
+
+`stationary` means an outstanding movement task with under a quarter tile of displacement
+for at least three seconds. Read `owner`, `decision`, `assault`, `steering`, `waypoint`,
+`traffic`, `door`, `blocked`, `thinkAge` and recent `history` to distinguish a tactical wait,
+a route failure and delayed decisions. Physical knockdowns have separate `down` and
+`stood` events. A rejected command records its requested point separately from the
+soldier's existing objective.
+
 Faction spawn kits select a role-appropriate native primary and matching finite ammunition in addition
 to clothing. The catalog covers USCM, RMC, UPP, PMC, CLF, CMB, LACN, CCAF, UACG and Prodigy; scavenger
 kits retain their mixed equipment. The panel groups variants into rifleman, assault, support, marksman,

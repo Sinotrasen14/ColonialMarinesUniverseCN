@@ -9,7 +9,7 @@ public sealed partial class CMUExpeditionAgentSystem
     {
         if (!TryComp<CMUExpeditionAgentComponent>(uid, out var agent) || !CanOrderSquadMember(uid) ||
             !TrySquadCoordinates(destination, out destination) || !ValidOrderPoint(uid, destination) ||
-            Transform(uid).MapID != Transform(destination.EntityId).MapID)
+            !CanReachAssaultMap(uid, Transform(destination.EntityId).MapUid, out var transport))
             return false;
         // Repeated clicks on the same objective should not restart a bound,
         // interrupt a dressing or discard the only usable route.
@@ -21,14 +21,18 @@ public sealed partial class CMUExpeditionAgentSystem
         if (!OrderPosition(uid, destination, false))
             return false;
         agent.AssaultDestination = destination;
+        agent.AssaultTransport = transport;
+        if (transport != null)
+            agent.OrderedDestination = null; // The exterior is not a cabin waypoint.
         agent.AssaultBoundsCompleted = 0;
-        agent.AssaultDecision = "advancing-to-objective";
+        agent.AssaultDecision = transport == null ? "advancing-to-objective" : "disembarking";
         agent.DutyUntil = TimeSpan.Zero;
         return true;
     }
 
-    private static void ClearAssaultOrder(CMUExpeditionAgentComponent agent)
+    private void ClearAssaultOrder(CMUExpeditionAgentComponent agent)
     {
+        CancelDisembark(agent);
         agent.AssaultDestination = null;
         agent.AssaultObjectiveSecured = false;
         agent.AssaultBoundDestination = null;

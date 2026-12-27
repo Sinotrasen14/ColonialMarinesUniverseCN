@@ -452,7 +452,8 @@ public sealed partial class CMUExpeditionAgentSystem
                 continue;
             // Bodies need personal space even across squads. Future-position reservations
             // remain squad-local so unrelated squads cannot reserve each other's whole area.
-            if (_transform.InRange(coordinates, transform.Coordinates, 1.3f) && IsFriendly(uid, other))
+            if ((_transform.InRange(coordinates, transform.Coordinates, 1.3f) ||
+                 agent.DodgePoint is { } dodge && _transform.InRange(coordinates, dodge, 1.3f)) && IsFriendly(uid, other))
                 return true;
             if (owner.Squad != agent.Squad || agent.State is CMUExpeditionAgentState.Disabled or CMUExpeditionAgentState.Incapacitated)
                 continue;

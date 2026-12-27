@@ -116,6 +116,7 @@ public sealed partial class CMUExpeditionAgentSystem
 
     private void OnLearningRoundRestart(RoundRestartCleanupEvent args)
     {
+        FlushJournal();
         SaveExperience();
         _experience = _roundExperience;
         _roundExperience = new();
@@ -140,6 +141,7 @@ public sealed partial class CMUExpeditionAgentSystem
 
     public override void Shutdown()
     {
+        FlushJournal();
         SaveExperience();
         base.Shutdown();
     }

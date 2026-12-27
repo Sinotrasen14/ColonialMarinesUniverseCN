@@ -176,6 +176,8 @@ public sealed partial class CMUExpeditionAgentSystem
     public void ResetOrders(EntityUid uid, CMUExpeditionAgentComponent agent)
     {
         ClearAssaultOrder(agent);
+        agent.JournalStillSince = _timing.CurTime;
+        agent.NextJournalSample = _timing.CurTime + TimeSpan.FromSeconds(1);
         ResetSquadOperations(uid, agent);
         agent.AutoPatrol = false;
         agent.AutoPatrolAnchor = null;

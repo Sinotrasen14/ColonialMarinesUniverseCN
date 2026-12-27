@@ -67,6 +67,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         InitializeEquipment();
         InitializeRecovery();
         InitializeLearning();
+        InitializeJournal();
         InitializeVision();
         InitializeHearing();
         InitializeSquadPanel();
@@ -88,18 +89,24 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
             RequestSquadRefresh(ent.Comp);
         }
         if (args.NewMobState != MobState.Alive)
-            Stop(ent);
+            Stop(ent, args.NewMobState.ToString());
     }
 
-    private void OnPlayerAttached(Entity<CMUExpeditionAgentComponent> ent, ref PlayerAttachedEvent args) => Stop(ent);
+    private void OnPlayerAttached(Entity<CMUExpeditionAgentComponent> ent, ref PlayerAttachedEvent args) => Stop(ent, "player-control");
     private void OnShutdown(Entity<CMUExpeditionAgentComponent> ent, ref ComponentShutdown args)
     {
-        Stop(ent);
+        Stop(ent, "removed");
         RemoveFromSquadPlan(ent);
     }
 
-    private void Stop(Entity<CMUExpeditionAgentComponent> ent)
+    private void Stop(Entity<CMUExpeditionAgentComponent> ent, string reason = "disabled")
     {
+        if (ent.Comp.DiagnosticsStoppedAt == null && ent.Comp.JournalPosition != null)
+            RecordAgent(ent, ent.Comp, "stop", reason);
+        ent.Comp.JournalPosition = null;
+        ent.Comp.JournalStalled = false;
+        ent.Comp.JournalDown = false;
+        ent.Comp.JournalVehicleDecision = null;
         FreezeLivingDiagnostics(ent, ent.Comp);
         if (ent.Comp.AssaultDestination != null)
         {
@@ -135,6 +142,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
+        FlushJournalIfDue();
         if (EntityManager.Count<CMUExpeditionAgentComponent>() == 0)
             return;
 
@@ -171,11 +179,16 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
                     Stop((uid, agent));
                 continue;
             }
-            if (PauseForKnockdown(uid, agent))
+            var down = PauseForKnockdown(uid, agent);
+            if (agent.NextJournalCheck <= now || down != agent.JournalDown)
+                SampleAgent(uid, agent, now, down);
+            if (down)
                 continue;
             if (agent.NextThink <= now)
                 _dueThinks.Add((uid, agent));
         }
+        if (_dueThinks.Count > 0)
+            SnapshotMovingVehicles();
         RunDueThinks(now);
         // Shooting is not part of the decision budget. Always revalidate targets and
         // friendly lanes at the native weapon cadence, including deferred agents.
@@ -216,11 +229,14 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         if (revision == agent.DecisionRevision)
             DescribeActivity(agent);
         CaptureLivingDiagnostics(uid, agent, now);
+        RecordVehicleChange(uid, agent);
     }
 
     private void ThinkCore(EntityUid uid, CMUExpeditionAgentComponent agent, TransformComponent transform, TimeSpan now)
     {
         RetryUtilityCleanup(uid, agent, now);
+        if (FollowDisembark(uid, agent, now) || AvoidMovingVehicle(uid, agent, now))
+            return;
         // Wound/bleeding ticks explicitly marked non-interrupting by their native
         // damage event must not masquerade as attacks and cancel every dressing.
         var hit = agent.PendingInterruptingDamage;
