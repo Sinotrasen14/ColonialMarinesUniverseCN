@@ -25,7 +25,7 @@ public sealed class CMUShipWeaponSpreadTest : GameTest
 
     [TestCase("CMUPrecisionStrike", "CMURoofDestroyable", true)]
     [TestCase("CMURailcannonStrike", "CMURoofSouthDestroyable", true)]
-    [TestCase("CMURailcannonStrike", "CMURoofOuterHull8Destroyable", false)]
+    [TestCase("CMURailcannonStrike", "CMURoofOuterHull8Destroyable", true)]
     public async Task BreachingStrikesRespectRoofMaterial(string weapon, string roofId, bool breaches)
     {
         var map = await Pair.CreateTestMap();

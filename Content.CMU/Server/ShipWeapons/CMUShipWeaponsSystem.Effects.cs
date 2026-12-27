@@ -376,33 +376,26 @@ public sealed partial class CMUShipWeaponsSystem
         }
     }
 
-    private void BreakCaveRoofAbove(MapCoordinates impact)
+    private void BreachOrbitalRoofs(MapCoordinates impact)
     {
-        var impactMap = _map.GetMap(impact.MapId);
-        if (!_zLevels.TryGetZNetwork(impactMap, out var network) || !TryComp<CMUZLevelMapComponent>(impactMap, out var level))
-            return;
-
-        foreach (var (depth, map) in _zLevels.GetOrderedNetworkMaps(network.Value))
+        foreach (var coordinates in _ordnance.GetColumnLevels(impact))
         {
-            if (depth <= level.Depth ||
-                !_zLevels.TryGetMapCoordinates(map, impact.Position, out var coordinates) ||
-                !TryGetBreachableRoof(coordinates, out var tileRef))
+            if (!_map.TryFindGridAt(coordinates, out var gridUid, out var grid) ||
+                !_area.CanOrbitalBombard(_transform.ToCoordinates(gridUid, coordinates), out _) ||
+                !_ordnance.IsRoofOrLattice(coordinates))
             {
                 continue;
             }
 
-            _tileDestruction.DestroyTile(tileRef);
-        }
-    }
+            var tile = _map.WorldToTile(gridUid, grid, coordinates.Position);
+            if (!_map.TryGetTileRef(gridUid, grid, tile, out var tileRef) || tileRef.Tile.IsEmpty)
+                continue;
 
-    private bool TryGetBreachableRoof(MapCoordinates coordinates, out TileRef tileRef)
-    {
-        tileRef = default;
-        return _map.TryFindGridAt(coordinates, out var gridUid, out var grid) &&
-               _map.TryGetTileRef(gridUid, grid, _map.WorldToTile(gridUid, grid, coordinates.Position), out tileRef) &&
-               !tileRef.Tile.IsEmpty &&
-               _cloudTileDefinitions[tileRef.Tile.TypeId] is ContentTileDefinition
-                   { BreachableCaveRoof: true, Indestructible: false };
+            _tileDestruction.DestroyTile(tileRef);
+            // Some roofs have no base turf, or deconstruct to another roof.
+            if (_ordnance.IsRoofOrLattice(coordinates))
+                _map.SetTile(gridUid, grid, tile, new Tile(_cloudTileDefinitions["Space"].TileId));
+        }
     }
 
     private void RailImpactOnLevel(EntityUid source, DamageSpecifier damage, MapCoordinates impact)
