@@ -59,6 +59,66 @@ public sealed class CMUXenoFieldTest : GameTest
         });
     }
 
+    [TestCase("Runner", 5)]
+    [TestCase("Warrior", 10)]
+    [TestCase("Defender", 5)]
+    [TestCase("Drone", 5)]
+    [TestCase("Ravager", 5)]
+    [TestCase("Spitter", 5)]
+    [TestCase("Boiler", 5)]
+    [TestCase("Praetorian", 5)]
+    [TestCase("Spitter", 30)]
+    public async Task PatAdjacentHiveMateThroughNormalHandInteraction(string caste, int stacks)
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid helper = default, patient = default, outsider = default, minor = default;
+        await Server.WaitAssertion(() =>
+        {
+            for (var x = -3; x <= 3; x++)
+            for (var y = -3; y <= 3; y++)
+                Server.System<SharedMapSystem>().SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, y), map.Tile.Tile);
+            var origin = new EntityCoordinates(map.Grid, .5f, .5f);
+            var hive = SSpawnAtPosition("CMXenoHive", origin);
+            var other = SSpawnAtPosition("CMXenoHive", origin);
+            var hives = Server.System<SharedXenoHiveSystem>();
+            helper = SSpawnAtPosition($"CMUXeno{caste}NPC", origin);
+            hives.SetHive(helper, hive);
+            // Ordinary playable bodies have no AI component and cannot roll by themselves.
+            patient = SSpawnAtPosition("CMXenoWarrior", origin.Offset(Vector2.UnitX));
+            outsider = SSpawnAtPosition("CMXenoWarrior", origin.Offset(-Vector2.UnitX));
+            minor = SSpawnAtPosition("CMXenoWarrior", origin.Offset(Vector2.UnitY));
+            hives.SetHive(patient, hive);
+            hives.SetHive(outsider, other);
+            hives.SetHive(minor, hive);
+        });
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+        {
+            var fire = Server.System<SharedRMCFlammableSystem>();
+            Assert.That(fire.Ignite(outsider, 30, 30, 30), Is.True);
+            Assert.That(fire.Ignite(minor, 2, 10, 10), Is.True);
+            Assert.That(fire.Ignite(patient, 30, stacks, stacks), Is.True);
+            Server.System<Content.Shared.CombatMode.SharedCombatModeSystem>().SetInCombatMode(helper, true);
+        });
+        await Pair.RunTicksSync(15);
+        await Server.WaitAssertion(() =>
+        {
+            var brain = SEntMan.GetComponent<CMURunnerCombatComponent>(helper);
+            Assert.That(brain.AbilityUses.GetValueOrDefault("PatFire"), Is.EqualTo(1), brain.PlanReason);
+            Assert.That(SEntMan.GetComponent<FirePatterComponent>(helper).LastPat, Is.GreaterThan(TimeSpan.Zero));
+            Assert.That(SEntMan.GetComponent<FlammableComponent>(patient).FireStacks, Is.LessThanOrEqualTo(stacks - 5));
+        });
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+        {
+            var brain = SEntMan.GetComponent<CMURunnerCombatComponent>(helper);
+            Assert.That(SEntMan.GetComponent<FlammableComponent>(patient).OnFire, Is.False);
+            Assert.That(SEntMan.GetComponent<FlammableComponent>(outsider).OnFire, Is.True);
+            Assert.That(brain.AbilityUses.GetValueOrDefault("PatFire"), Is.EqualTo(stacks == 10 ? 2 : 1));
+            Assert.That(brain.AbilityUses.Keys.Any(id => id.StartsWith("ActionXenoSprayAcid")), Is.EqualTo(stacks == 30));
+        });
+    }
+
     [TestCase("Spitter")]
     [TestCase("Boiler")]
     [TestCase("Praetorian")]

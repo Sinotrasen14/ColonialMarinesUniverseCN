@@ -6,6 +6,7 @@ using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
 using Content.Server.NPC.Systems;
 using Content.Server._RMC14.Weapons.Melee;
+using Content.Shared._RMC14.Atmos;
 using Content.Shared._RMC14.Input;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Xenonids.AcidSlash;
@@ -59,6 +60,7 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
     {
         SubscribeLocalEvent<CMURunnerCombatComponent, RefreshMovementSpeedModifiersEvent>(OnSpeed);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => ClearTraces());
+        SubscribeLocalEvent<OnFireComponent, ComponentShutdown>(OnBurnEnded);
         SubscribeLocalEvent<CMURunnerCombatComponent, ComponentInit>(OnNpcInit);
         SubscribeLocalEvent<CMUCasteCombatComponent, MapInitEvent>(OnCasteMapInit);
         SubscribeLocalEvent<CMURunnerCombatComponent, DamageChangedEvent>(OnInjured);
