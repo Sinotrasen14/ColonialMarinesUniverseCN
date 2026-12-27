@@ -46,6 +46,7 @@ public sealed partial class CMUShipWeaponsSystem
     public static readonly EntProtoId GasHaze = "CMUShipWeaponGasHaze";
     private static readonly Vector2i[] CloudSpreadDirections =
         [new(1, 0), new(-1, 0), new(0, 1), new(0, -1)];
+    private readonly List<(int Offset, MapId Map, EntityUid Uid, CMUShipWeaponCloudSpreadComponent Field)> _cloudNeighbors = new(2);
     private static readonly int[] CloudLevelOffsets = [-1, 1];
 
     private void InitializeEffects()
@@ -112,8 +113,7 @@ public sealed partial class CMUShipWeaponsSystem
                 continue;
 
             var center = _transform.GetMapCoordinates(uid);
-            foreach (var tile in field.CoveredTiles)
-                QueueVerticalCloudSpread(center, tile, field);
+            QueueVerticalCloudSpread(center, field);
 
             var nextFrontier = new HashSet<Vector2i>();
             foreach (var tile in field.Frontier)
@@ -155,33 +155,55 @@ public sealed partial class CMUShipWeaponsSystem
         }
     }
 
-    private void QueueVerticalCloudSpread(MapCoordinates center, Vector2i tile,
-        CMUShipWeaponCloudSpreadComponent field)
+    private void QueueVerticalCloudSpread(MapCoordinates center, CMUShipWeaponCloudSpreadComponent field)
     {
-        var cell = center.Offset(new Vector2(tile.X, tile.Y));
+        var pending = field.VerticalFrontier;
+        if (pending.Count == 0)
+            return;
+
+        // Resolve the adjacent decks once per field, not twice per tile on every spread tick.
+        _cloudNeighbors.Clear();
         var map = _map.GetMap(center.MapId);
         foreach (var offset in CloudLevelOffsets)
         {
-            if (!_zLevels.TryMapOffset(map, offset, out _, out var otherMap) ||
-                !field.LevelFields.TryGetValue(otherMap.MapId, out var target) ||
-                !TryComp<CMUShipWeaponCloudSpreadComponent>(target, out var targetField) ||
-                targetField.CoveredTiles.Contains(tile) ||
-                !IsCloudTileOpen(cell))
-                continue;
-
-            var other = new MapCoordinates(cell.Position, otherMap.MapId);
-            var upper = offset > 0 ? other : cell;
-            var lower = offset > 0 ? cell : other;
-            if (!IsCloudFloorOpen(upper) || !IsCloudTileOpen(other))
-                continue;
-
-            _cloudRoofs.Clear();
-            _lookup.GetEntitiesInRange(lower, 0.1f, _cloudRoofs);
-            if (_cloudRoofs.Any(roof => roof.Comp.Enabled))
-                continue;
-
-            _verticalCloudSpread.Add((target, tile));
+            if (_zLevels.TryMapOffset(map, offset, out _, out var otherMap) &&
+                field.LevelFields.TryGetValue(otherMap.MapId, out var target) &&
+                TryComp<CMUShipWeaponCloudSpreadComponent>(target, out var targetField))
+                _cloudNeighbors.Add((offset, otherMap.MapId, target, targetField));
         }
+
+        // Compact in place. A wall or roof may open later, so keep blocked cells until the
+        // corresponding tiles are covered. Coverage only grows over this strike's lifetime.
+        var retained = 0;
+        for (var i = 0; i < pending.Count; i++)
+        {
+            var tile = pending[i];
+            var retry = false;
+            foreach (var (offset, otherMap, target, targetField) in _cloudNeighbors)
+            {
+                if (targetField.CoveredTiles.Contains(tile))
+                    continue;
+
+                retry = true;
+                var cell = center.Offset(new Vector2(tile.X, tile.Y));
+                var other = new MapCoordinates(cell.Position, otherMap);
+                var upper = offset > 0 ? other : cell;
+                if (!IsCloudFloorOpen(upper) || !IsCloudTileOpen(cell) || !IsCloudTileOpen(other))
+                    continue;
+
+                var lower = offset > 0 ? cell : other;
+                _cloudRoofs.Clear();
+                _lookup.GetEntitiesInRange(lower, 0.1f, _cloudRoofs);
+                if (!_cloudRoofs.Any(roof => roof.Comp.Enabled))
+                    _verticalCloudSpread.Add((target, tile));
+            }
+
+            if (retry)
+                pending[retained++] = tile;
+        }
+
+        pending.RemoveRange(retained, pending.Count - retained);
+        _cloudNeighbors.Clear();
     }
 
     private bool IsCloudFloorOpen(MapCoordinates cell)
@@ -238,6 +260,7 @@ public sealed partial class CMUShipWeaponsSystem
         // Spread clouds share the impact's deadline rather than extending it with each generation.
         Comp<TimedDespawnComponent>(spawned).Lifetime = (float) (field.EndsAt - _timing.CurTime).TotalSeconds;
         field.CoveredTiles.Add(tile);
+        field.VerticalFrontier.Add(tile);
         field.Clouds.Add(spawned);
         return true;
     }

@@ -19,6 +19,10 @@ public sealed partial class AttachableHolderComponent : Component
 
     [DataField, AutoNetworkedField]
     public float RandomAttachmentChance = 0.5f;
+
+    // CMU14 - some rails support a magnetic harness without supporting slings.
+    [DataField, AutoNetworkedField]
+    public bool AllowSling = true;
 }
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *

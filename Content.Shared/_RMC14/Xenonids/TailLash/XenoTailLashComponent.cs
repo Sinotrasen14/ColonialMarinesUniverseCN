@@ -39,4 +39,8 @@ public sealed partial class XenoTailLashComponent : Component
 
     [DataField, AutoNetworkedField]
     public Box2Rotated? Area;
+
+    // CMU14: An attack cannot transfer to a different deck during windup.
+    [AutoNetworkedField]
+    public EntityUid? AreaGrid;
 }

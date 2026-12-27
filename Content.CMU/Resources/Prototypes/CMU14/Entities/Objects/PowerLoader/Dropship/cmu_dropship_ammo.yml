@@ -325,9 +325,10 @@
     roundsPerShot: 3
     weapon: CMUDropshipAttachmentM4332FlareLauncher
     directFireProjectile: CMUDropshipBangaloreProjectile
-  - type: DropshipFabricatorPrintable
-    category: Ammo
-    cost: 300
+  # Ground-only ammunition cannot be used by the Lexington pilot in hover.
+  - type: RemoveComponents
+    components:
+    - type: DropshipFabricatorPrintable
 
 - type: entity
   parent: RMCDropshipAttachmentAmmoRocket

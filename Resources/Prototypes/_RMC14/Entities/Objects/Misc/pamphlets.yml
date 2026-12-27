@@ -87,6 +87,8 @@
   - type: Sprite
     state: pamphlet_spotter
   - type: SkillPamphlet
+    blacklist: # CMU14
+      components: [SniperWhitelist]
     addComps:
     - type: SpotterWhitelist
     addSkills:

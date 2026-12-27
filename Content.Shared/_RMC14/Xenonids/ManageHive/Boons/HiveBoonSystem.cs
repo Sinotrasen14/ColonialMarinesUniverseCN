@@ -329,15 +329,7 @@ public sealed partial class HiveBoonSystem : EntitySystem
         if (ent.Comp.State != CommunicationsTowerState.Broken)
             return;
 
-        var anchored = _rmcMap.GetAnchoredEntitiesEnumerator(ent);
-        while (anchored.MoveNext(out var uid))
-        {
-            if (TryComp(uid, out XenoWeedsComponent? weeds) &&
-                TryComp(weeds.Source, out HiveClusterComponent? cluster))
-            {
-                ReplaceCluster((weeds.Source.Value, cluster), ent);
-            }
-        }
+        TryTakeOverTower(ent); // CMU14: include all four tiles, as in the timed retry.
     }
 
     private void OnTowerRepairAttempt(Entity<CommunicationsTowerComponent> ent, ref RMCRepairableTargetAttemptEvent args)
@@ -871,7 +863,9 @@ public sealed partial class HiveBoonSystem : EntitySystem
                 .OrderByDescending(a => a.Votes)
                 .ToList();
 
-            var king = SpawnAtPosition(cocoonComp.Spawn, cocoonId.ToCoordinates());
+            // CMU14 - the king must share the language and faction of the hive that hatched it.
+            var prototype = _hive.GetHive(cocoonId)?.Comp.KingPrototype ?? cocoonComp.Spawn;
+            var king = SpawnAtPosition(prototype, cocoonId.ToCoordinates());
             _hive.SetSameHive(cocoonId, king);
             EnsureComp<HiveConstructionSuppressAnnouncementsComponent>(cocoonId);
             QueueDel(cocoonId);

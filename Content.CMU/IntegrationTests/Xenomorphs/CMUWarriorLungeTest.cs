@@ -366,6 +366,47 @@ public sealed class CMUWarriorLungeTest : GameTest
         });
     }
 
+    [TestCase(1.1f, false, true)]
+    [TestCase(1.4f, false, false)]
+    [TestCase(1.1f, true, false)]
+    public async Task WindowFrameImpactChecksOnlyTheSelectedMarine(float distance, bool wall, bool shouldGrab)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            var transform = Server.System<SharedTransformSystem>();
+            for (var x = 0; x <= 5; x++)
+            for (var y = 0; y <= 1; y++)
+                maps.SetTile(map.Grid, new Vector2i(x, y), map.Tile.Tile);
+
+            var origin = map.GridCoords.Offset(new Vector2(0.5f, 0.5f));
+            var impact = origin.Offset(new Vector2(2, 0.2f));
+            var warrior = SEntMan.SpawnAtPosition("CMXenoWarrior", origin);
+            var selected = SEntMan.SpawnAtPosition("CMMobHuman", impact.Offset(new Vector2(distance, 0)));
+            var other = SEntMan.SpawnAtPosition("CMMobHuman", impact.Offset(-Vector2.UnitX));
+            var frame = SEntMan.SpawnEntity("RMCWindowFrameAlmayer", origin.Offset(new Vector2(2, 1)));
+            Lunge(warrior, selected);
+            transform.SetCoordinates(warrior, impact);
+            if (wall)
+            {
+                var cover = SEntMan.SpawnEntity("CMBarricadeMetal", origin.Offset(new Vector2(2, 0)));
+                transform.SetLocalRotation(cover, Angle.FromDegrees(90));
+                var center = Server.System<SharedPhysicsSystem>().GetHardAABB(cover).Center;
+                var mapId = transform.GetMapCoordinates(warrior).MapId;
+                transform.SetMapCoordinates(warrior, new MapCoordinates(center - new Vector2(0.55f, 0), mapId));
+                transform.SetMapCoordinates(selected, new MapCoordinates(center + new Vector2(0.55f, 0), mapId));
+            }
+
+            var flight = SEntMan.GetComponent<ThrownItemComponent>(warrior);
+            Server.System<ThrownItemSystem>().ThrowCollideInteraction(flight, warrior, frame);
+            Assert.That(SEntMan.GetComponent<PullerComponent>(warrior).Pulling,
+                Is.EqualTo(shouldGrab ? selected : (EntityUid?) null));
+            Assert.That(SEntMan.HasComponent<XenoLungeStunnedComponent>(selected), Is.EqualTo(shouldGrab));
+            Assert.That(SEntMan.HasComponent<XenoLungeStunnedComponent>(other), Is.False);
+        });
+    }
+
     [Test]
     public async Task LandingCannotReachThroughNewCover()
     {

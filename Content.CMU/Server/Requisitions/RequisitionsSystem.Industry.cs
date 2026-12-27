@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Requisitions.Components;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Content.Shared.CMU14.ColonyEconomy;
 using Content.Shared.CMU14.Fluids;
+using Content.Shared.CMU14.Requisitions.StockConsole;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
@@ -69,7 +70,12 @@ public sealed partial class RequisitionsSystem
              HasComp<FluidTankComponent>(cargo) && HasComp<FluidFillableComponent>(cargo)))
             return false;
         if (!HasComp<CargoSellWhitelistComponent>(cargo) && !HasComp<RequisitionsInvoiceComponent>(cargo) && !exportable)
-            return false;
+        {
+            // Only a requester's first completed order receives a payable invoice.
+            // Take their other filled slips off the lift without paying a second time.
+            return TryComp(cargo, out CMURequisitionSlipComponent? slip) &&
+                   slip.Ordered.Count > 0 && slip.Remaining.Count == 0;
+        }
 
         if (!_sellCargoRewards)
             return true;

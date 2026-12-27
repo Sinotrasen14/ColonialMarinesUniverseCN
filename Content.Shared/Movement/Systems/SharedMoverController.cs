@@ -482,7 +482,7 @@ public abstract partial class SharedMoverController : VirtualController
                 soundModifier += volumeEv.Modifier;
 
                 var audioParams = sound.Params
-                    .AddVolume(sound.Params.Volume + soundModifier)
+                    .AddVolume(soundModifier) // CMU14: the tile volume is already in sound.Params.
                     .WithVariation(sound.Params.Variation ?? mobMover.FootstepVariation);
 
                 // If we're a relay target then predict the sound for all relays.

@@ -11,7 +11,9 @@ namespace Content.Client._RMC14.Weapons.Ranged.Targeting;
 
 public sealed partial class TargetingOverlay : Overlay // CMU14: reuse descriptors.
 {
-    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
+    // CMU14: the local warning must follow the night vision redraw. Lasers stay below FOV.
+    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV | OverlaySpace.WorldSpace;
+    [Dependency] private Robust.Client.Player.IPlayerManager _players = default!;
 
     private readonly IEntityManager _entManager;
     private readonly SpriteSystem _sprite;
@@ -23,6 +25,9 @@ public sealed partial class TargetingOverlay : Overlay // CMU14: reuse descripto
 
     public TargetingOverlay(IEntityManager entManager, IGameTiming timing)
     {
+        // CMU14
+        IoCManager.InjectDependencies(this);
+        ZIndex = 3;
         _entManager = entManager;
         _sprite = entManager.System<SpriteSystem>();
         _timing = timing;
@@ -36,6 +41,19 @@ public sealed partial class TargetingOverlay : Overlay // CMU14: reuse descripto
     // CMU14 method: keep resource resolution live while reusing descriptors and target positions.
     protected override void Draw(in OverlayDrawArgs args)
     {
+        // CMU14: only the local player can receive an above-FOV warning.
+        var local = _players.LocalEntity;
+        if (args.Space == OverlaySpace.WorldSpace)
+        {
+            if (local is { } self &&
+                _entManager.TryGetComponent(self, out RMCTargetedComponent? mark) &&
+                _entManager.TryGetComponent(self, out TransformComponent? xform) &&
+                xform.MapID == args.MapId)
+                DrawMark(args.WorldHandle, self, mark, xform, _transform.GetWorldPosition(xform));
+
+            return;
+        }
+
         var query = _entManager.EntityQueryEnumerator<RMCTargetedComponent>();
         var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
         var targetingLaserQuery = _entManager.GetEntityQuery<TargetingLaserComponent>();
@@ -89,64 +107,71 @@ public sealed partial class TargetingOverlay : Overlay // CMU14: reuse descripto
                 worldHandle.DrawTextureRect(laserRsi, rotated, Color.White.WithAlpha(alpha));
             }
 
-            var worldPosCross = worldPos;
-
-            if (targeted.TargetType == TargetedEffects.None)
-                continue;
-
-            // Targeted crosshair visuals
-            var lockOnState = targeted.SpotterState;
-            string? directionState = null;
-
-            switch (targeted.TargetType)
-            {
-                case TargetedEffects.Targeted:
-                    lockOnState = targeted.LockOnState;
-                    directionState = targeted.LockOnStateDirection;
-                    break;
-                case TargetedEffects.TargetedIntense:
-                    lockOnState = targeted.LockOnStateIntense;
-                    directionState = targeted.LockOnStateIntenseDirection;
-                    break;
-            }
-
-            var lockOnRsi = _sprite.GetState(CMUGetDescriptor(targeted.RsiPath, lockOnState));
-            var time = _animTime % lockOnRsi.AnimationLength;
-            var delay = 0f;
-            var frameIndex = 0;
-            for (var i = 0; i < lockOnRsi.DelayCount; i++)
-            {
-                delay += lockOnRsi.GetDelay(i);
-                if (!(time < delay))
-                    continue;
-
-                frameIndex = i;
-                break;
-            }
-
-            var lockonTexture = lockOnRsi.GetFrames(RsiDirection.South)[frameIndex];
-            var centerOffset = new Vector2(lockonTexture.Width / 2f / EyeManager.PixelsPerMeter, lockonTexture.Height / 2f / EyeManager.PixelsPerMeter);
-            worldHandle.DrawTexture(lockonTexture, worldPosCross - centerOffset);
-
-            if (directionState == null || !targeted.ShowDirection)
-                continue;
-
-            // Direction arrow visual
-            if (!TryGetTargetDirection((uid, targeted, targetXform), out var direction))
-                continue;
-
-            var rsiDirection = direction switch
-            {
-                Direction.East => RsiDirection.East,
-                Direction.North => RsiDirection.North,
-                Direction.West => RsiDirection.West,
-                _ => RsiDirection.South,
-            };
-
-            var directionRsi = _sprite.GetState(CMUGetDescriptor(targeted.RsiPath, directionState));
-            var directionTexture = directionRsi.GetFrame(rsiDirection, 0);
-            worldHandle.DrawTexture(directionTexture, worldPosCross - centerOffset);
+            // CMU14: draw everyone else's marks through the standard visibility pass.
+            if (uid != local)
+                DrawMark(worldHandle, uid, targeted, targetXform, worldPos);
         }
+    }
+
+    // CMU14: both render passes use the same animation and direction.
+    private void DrawMark(DrawingHandleWorld worldHandle, EntityUid uid, RMCTargetedComponent targeted,
+        TransformComponent targetXform, Vector2 worldPosCross)
+    {
+        if (targeted.TargetType == TargetedEffects.None)
+            return;
+
+        // Targeted crosshair visuals
+        var lockOnState = targeted.SpotterState;
+        string? directionState = null;
+
+        switch (targeted.TargetType)
+        {
+            case TargetedEffects.Targeted:
+                lockOnState = targeted.LockOnState;
+                directionState = targeted.LockOnStateDirection;
+                break;
+            case TargetedEffects.TargetedIntense:
+                lockOnState = targeted.LockOnStateIntense;
+                directionState = targeted.LockOnStateIntenseDirection;
+                break;
+        }
+
+        var lockOnRsi = _sprite.GetState(CMUGetDescriptor(targeted.RsiPath, lockOnState));
+        var time = _animTime % lockOnRsi.AnimationLength;
+        var delay = 0f;
+        var frameIndex = 0;
+        for (var i = 0; i < lockOnRsi.DelayCount; i++)
+        {
+            delay += lockOnRsi.GetDelay(i);
+            if (!(time < delay))
+                continue;
+
+            frameIndex = i;
+            break;
+        }
+
+        var lockonTexture = lockOnRsi.GetFrames(RsiDirection.South)[frameIndex];
+        var centerOffset = new Vector2(lockonTexture.Width / 2f / EyeManager.PixelsPerMeter, lockonTexture.Height / 2f / EyeManager.PixelsPerMeter);
+        worldHandle.DrawTexture(lockonTexture, worldPosCross - centerOffset);
+
+        if (directionState == null || !targeted.ShowDirection)
+            return;
+
+        // Direction arrow visual
+        if (!TryGetTargetDirection((uid, targeted, targetXform), out var direction))
+            return;
+
+        var rsiDirection = direction switch
+        {
+            Direction.East => RsiDirection.East,
+            Direction.North => RsiDirection.North,
+            Direction.West => RsiDirection.West,
+            _ => RsiDirection.South,
+        };
+
+        var directionRsi = _sprite.GetState(CMUGetDescriptor(targeted.RsiPath, directionState));
+        var directionTexture = directionRsi.GetFrame(rsiDirection, 0);
+        worldHandle.DrawTexture(directionTexture, worldPosCross - centerOffset);
     }
 
     public bool TryGetTargetDirection(Entity<RMCTargetedComponent, TransformComponent> target, out Direction direction)

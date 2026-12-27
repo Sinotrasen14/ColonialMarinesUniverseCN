@@ -341,14 +341,20 @@ public sealed partial class VehicleWeaponsSystem : EntitySystem
 
     private void OnOperatorShotAttempted(Entity<VehicleWeaponsOperatorComponent> ent, ref ShotAttemptedEvent args)
     {
+        if (args.User != ent.Owner || ent.Comp.Vehicle is not { } vehicle)
+            return;
+
+        // CMU14: predict deterministic damage refusals from the replicated selection.
+        // The server owns OperatorSelections, misfire rolls and feedback.
         if (_net.IsClient)
-            return;
+        {
+            if (ent.Comp.SelectedWeapon == args.Used.Owner &&
+                (TryComp(vehicle, out HardpointIntegrityComponent? hull) && hull.Integrity <= 0f ||
+                 !_hardpoints.IsHardpointFunctional(args.Used.Owner)))
+                args.Cancel();
 
-        if (args.User != ent.Owner)
             return;
-
-        if (ent.Comp.Vehicle is not { } vehicle)
-            return;
+        }
 
         if (TryComp(vehicle, out HardpointIntegrityComponent? frameIntegrity) &&
             frameIntegrity.Integrity <= 0f)

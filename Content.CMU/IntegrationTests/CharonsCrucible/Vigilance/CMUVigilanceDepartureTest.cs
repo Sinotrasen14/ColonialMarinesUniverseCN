@@ -1,5 +1,8 @@
 using System;
 using System.Numerics;
+using System.Linq;
+using Content.Server.CMU14.CharonsCrucible.Vigilance;
+using Robust.Shared.Audio.Components;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared.CMU14.CharonsCrucible.Vigilance;
 using Robust.Shared.GameObjects;
@@ -10,6 +13,28 @@ namespace Content.IntegrationTests.CMU14.CharonsCrucible.Vigilance;
 [TestFixture]
 public sealed class CMUVigilanceDepartureTest : GameTest
 {
+    [Test]
+    public async Task TransitLoopUsesTheDeckWithoutResolvingGridPhysics()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var console = SSpawnAtPosition("CMUComputerVigilanceNavigation", map.GridCoords);
+            var state = SComp<CMUVigilanceDepartureConsoleComponent>(console);
+            state.TravelAt = SGameTiming.CurTime;
+            Server.System<CMUVigilanceSystem>().Update(0.1f);
+
+            Assert.That(state.InTransit, Is.True);
+            var audio = SEntMan.QueryEntities<AudioComponent>()
+                .Single(a => a.Comp.Params.Loop && SComp<TransformComponent>(a.Owner).MapUid == map.MapUid);
+            Assert.That(SComp<TransformComponent>(audio.Owner).ParentUid, Is.EqualTo(map.MapUid));
+            Assert.That(audio.Comp.Flags.HasFlag(AudioFlags.GridAudio), Is.False);
+#pragma warning disable RA0002 // Check the map audio setting applied by the engine.
+            Assert.That(audio.Comp.Global, Is.True);
+#pragma warning restore RA0002
+        });
+    }
+
     [Test]
     public async Task OnlyTheSameOperatorCanConfirmAnOpenOrder()
     {

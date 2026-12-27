@@ -41,6 +41,9 @@ public sealed partial class SkillPamphletComponent : Component
     [DataField, AutoNetworkedField]
     public List<PamphletWhitelist> Whitelists = new();
 
+    [DataField] // CMU14: exclude incompatible specializations before reading.
+    public EntityWhitelist? Blacklist;
+
     [DataField, AutoNetworkedField]
     public List<JobWhitelist> JobWhitelists = new();
 

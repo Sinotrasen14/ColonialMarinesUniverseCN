@@ -12,7 +12,6 @@ using Content.Shared.GameTicking;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Robust.Server.GameObjects;
-using Robust.Shared.Containers;
 
 namespace Content.Server.CMU14.CriminalRecords;
 
@@ -159,26 +158,21 @@ public sealed partial class CMUFirearmRegistrySystem : EntitySystem
     }
 
     /// <summary>Every serial-numbered gun in the crate, including ones packed inside cases.</summary>
-    private List<Entity<CMUGunSerialNumberComponent>> FindGuns(EntityUid crate)
+    internal List<Entity<CMUGunSerialNumberComponent>> FindGuns(EntityUid crate)
     {
         var found = new List<Entity<CMUGunSerialNumberComponent>>();
         var pending = new Stack<EntityUid>();
         pending.Push(crate);
         while (pending.TryPop(out var uid))
         {
-            if (uid != crate && TryComp(uid, out CMUGunSerialNumberComponent? serial) && serial.Serial.Length > 0)
+            if (TryComp(uid, out CMUGunSerialNumberComponent? serial) && serial.Serial.Length > 0)
                 found.Add((uid, serial));
 
-            if (!TryComp(uid, out ContainerManagerComponent? containers))
-                continue;
-
-            foreach (var container in containers.Containers.Values)
-            {
-                foreach (var contained in container.ContainedEntities)
-                {
-                    pending.Push(contained);
-                }
-            }
+            // Requisitions parents overflow items directly to the shipment. The transform tree
+            // includes these as well as nested containers, and visits each firearm exactly once.
+            var children = Transform(uid).ChildEnumerator;
+            while (children.MoveNext(out var child))
+                pending.Push(child);
         }
 
         return found;

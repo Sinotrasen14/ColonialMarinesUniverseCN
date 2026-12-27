@@ -9,6 +9,7 @@
   - type: Corrodible
     isCorrodible: false
   - type: RMCMagneticItem
+    magnetizeToSlots: [SuitStorage, Belt] # CMU14
   - type: GunUserWhitelist # CMU14
     whitelist:
       components:

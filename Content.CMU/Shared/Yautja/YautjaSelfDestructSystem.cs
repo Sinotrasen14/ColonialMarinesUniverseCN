@@ -420,7 +420,12 @@ public sealed partial class YautjaSelfDestructSystem : EntitySystem
         if (user is { } victim && !TerminatingOrDeleted(victim))
         {
             if (TryComp<BodyComponent>(victim, out var body))
-                _body.GibBody(victim, true, body, launchGibs: false, splatModifier: bracer.Comp.SelfDestructGibSplatModifier);
+            {
+                // GibBody detaches organs, limbs and worn items. Only the wearer's
+                // remains are part of the self-destruct equipment cleanup.
+                equipment.UnionWith(_body.GibBody(victim, true, body, launchGibs: false,
+                    splatModifier: bracer.Comp.SelfDestructGibSplatModifier));
+            }
             else
                 QueueDel(victim);
         }

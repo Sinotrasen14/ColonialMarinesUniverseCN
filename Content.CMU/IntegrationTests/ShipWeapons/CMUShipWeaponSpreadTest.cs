@@ -259,6 +259,10 @@ public sealed class CMUShipWeaponSpreadTest : GameTest
             field = SEntMan.EntityQuery<CMUShipWeaponCloudSpreadComponent>().Single().Owner;
             var spread = SComp<CMUShipWeaponCloudSpreadComponent>(field);
             Assert.That(spread.CoveredTiles.Contains(new Vector2i(30, 0)), Is.True);
+            Assert.That(spread.Clouds, Is.Not.Empty);
+            Assert.That(spread.Clouds.Count(uid => SEntMan.HasComponent<Robust.Shared.Physics.Components.PhysicsComponent>(uid)),
+                Is.EqualTo(weapon == "CMUEMSStrike" ? 0 : spread.Clouds.Count),
+                "EMS uses field exposure. Ordinary smoke and toxic gas retain collision bodies.");
             Assert.That(spread.CoveredTiles.Contains(new Vector2i(31, 0)), Is.False);
             Assert.That(spread.CoveredTiles.Contains(new Vector2i(0, 31)), Is.False);
             if (weapon == "CMUEMSStrike")
@@ -271,6 +275,8 @@ public sealed class CMUShipWeaponSpreadTest : GameTest
         {
             var spread = SComp<CMUShipWeaponCloudSpreadComponent>(field);
             Assert.That(spread.CoveredTiles.Contains(new Vector2i(31, 0)), Is.True);
+            Assert.That(spread.VerticalFrontier, Does.Not.Contain(new Vector2i(30, 0)),
+                "Already covered cells without an adjacent deck should retire after the first pass.");
             Assert.That(spread.CoveredTiles.Contains(new Vector2i(32, 0)), Is.False,
                 "spread advances only one neighboring tile per second");
             Assert.That(spread.CoveredTiles.Contains(new Vector2i(0, 31)), Is.True,

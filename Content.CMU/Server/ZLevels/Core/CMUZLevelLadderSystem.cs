@@ -2,6 +2,9 @@ using Content.Server.CMU14.ZLevelBuilding.Pit; // RUMC: the hatch of a pit
 using Content.Shared.CMU14.ZLevelBuilding.Pit; // RUMC: the hatch of a pit
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared._RMC14.Dropship;
+using Content.Server.CMU14.Dropship.Rappel;
+using Content.Shared.CMU14.Dropship.Rappel;
+using Content.Shared.CMU14.Dropship.TacticalLand;
 using Content.Shared.CMU14.ZLevels.Core;
 using Content.Shared.DoAfter;
 using Content.Shared.Ghost.Components;
@@ -298,8 +301,7 @@ public sealed partial class CMUZLevelLadderSystem : EntitySystem
 
         // Recheck when the climb finishes: the floor or supporting ladder may have disappeared during it.
         if (!HasComp<GhostComponent>(user) &&
-            ((offset > 0 && _map.TryFindGridAt(destination.Value.Owner, ladderPosition, out var overhead, out _) &&
-              HasComp<DropshipComponent>(overhead) && Transform(ent).GridUid != overhead) ||
+            ((offset > 0 && !CanClimbToGrid(ent, destination.Value.Owner, ladderPosition)) ||
              !TryClimbLanding(user, destination.Value, ref ladderPosition, ent.Comp.LandingLocalPosition)))
         {
             _popup.PopupEntity(Loc.GetString("cmu-zlevel-ladder-no-footing"), ent, user, PopupType.SmallCaution);
@@ -322,6 +324,21 @@ public sealed partial class CMUZLevelLadderSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.FinishSound, user);
         var othersMessage = Loc.GetString("cmu-zlevel-ladder-finish-others", ("user", user));
         _popup.PopupEntity(selfMessage, othersMessage, user, user);
+    }
+
+    private bool CanClimbToGrid(EntityUid ladder, EntityUid destination, System.Numerics.Vector2 position)
+    {
+        var found = _map.TryFindGridAt(destination, position, out var overhead, out _);
+        if (!TryComp<RappelReturnComponent>(ladder, out var link))
+            return !found || !HasComp<DropshipComponent>(overhead) || Transform(ladder).GridUid == overhead;
+
+        // A ground ladder must never become a way onto a passing dropship. The deployed
+        // line is the exception, and only while both ends still meet on the same tile.
+        return found && HasComp<DropshipTacticalHoverComponent>(overhead) &&
+               TryComp<EEXRappelSystemComponent>(link.Deployer, out var rappel) &&
+               rappel.GroundEndpoint == ladder && rappel.Dropship == overhead &&
+               !TerminatingOrDeleted(link.UpperEndpoint) && Transform(link.UpperEndpoint).GridUid == overhead &&
+               System.Numerics.Vector2.DistanceSquared(_transform.GetWorldPosition(link.UpperEndpoint), position) < 0.25f;
     }
 
     private bool TryClimbLanding(EntityUid user, Entity<CMUZLevelMapComponent> destination,

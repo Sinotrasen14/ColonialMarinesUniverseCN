@@ -20,18 +20,19 @@ public sealed class CMUTankGrenadeAimTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = false, Dirty = true };
 
-    [Test]
-    public async Task GrenadeKeepsBarrelDirectionWhileTurretIsStillTurning()
+    [TestCase("VehicleTank", "primary", "VehicleTankGrenadeLauncher")]
+    [TestCase("VehicleHumvee", "turret", "VehicleHumveeLauncher")]
+    public async Task LaunchedGrenadeClearsItsOwnHull(string vehicle, string slot, string weapon)
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var transform = Server.System<SharedTransformSystem>();
-            var tank = SEntMan.SpawnEntity("VehicleTank", map.GridCoords);
+            var tank = SEntMan.SpawnAttachedTo(vehicle, map.GridCoords);
             var slots = Server.System<ItemSlotsSystem>();
-            Assert.That(slots.TryGetSlot(tank, "primary", out var primary), Is.True);
+            Assert.That(slots.TryGetSlot(tank, slot, out var primary), Is.True);
             var turret = primary!.Item!.Value;
-            var launcher = SEntMan.SpawnEntity("VehicleTankGrenadeLauncher", map.GridCoords);
+            var launcher = SEntMan.SpawnAttachedTo(weapon, map.GridCoords);
             Assert.That(slots.TryInsert(turret, "turret-launcher", launcher, null), Is.True);
             var turretComp = SEntMan.GetComponent<VehicleTurretComponent>(turret);
 #pragma warning disable RA0002 // Set a controlled mid-turn fixture without advancing the physics simulation.
@@ -42,7 +43,7 @@ public sealed class CMUTankGrenadeAimTest : GameTest
             var gunner = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(5, 5)));
             var origin = transform.GetMapCoordinates(launcher);
             var barrelDirection = transform.GetWorldRotation(turret).ToWorldVec();
-            var cursorDirection = Angle.FromDegrees(40).RotateVec(barrelDirection);
+            var cursorDirection = vehicle == "VehicleTank" ? Angle.FromDegrees(40).RotateVec(barrelDirection) : barrelDirection;
             var cursor = new MapCoordinates(origin.Position + cursorDirection * 8, origin.MapId);
 
             var shots = Server.System<SharedGunSystem>().AttemptShoot(

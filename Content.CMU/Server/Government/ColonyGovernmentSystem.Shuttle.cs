@@ -286,15 +286,16 @@ public sealed partial class ColonyGovernmentSystem
     private bool TryDepart(ColonyGovernmentComponent comp)
     {
         comp.ShuttleFailure = string.Empty;
-        if (comp.Shuttle is not { } shuttle || comp.ShuttleReturn is not { } marker || !TryFindNavigation(shuttle, out var navigation))
+        // A destroyed console or missing return marker also leads to grid deletion.
+        if (comp.Shuttle is { } occupied && HasPassengers(occupied))
         {
-            AbortLanded(comp);
+            comp.ShuttleFailure = Loc.GetString("rumc-world-fail-passengers");
             return false;
         }
 
-        if (HasPassengers(shuttle))
+        if (comp.Shuttle is not { } shuttle || comp.ShuttleReturn is not { } marker || !TryFindNavigation(shuttle, out var navigation))
         {
-            comp.ShuttleFailure = Loc.GetString("rumc-world-fail-passengers");
+            AbortLanded(comp);
             return false;
         }
 
@@ -371,7 +372,7 @@ public sealed partial class ColonyGovernmentSystem
         {
             case ShuttlePhase.Calling:
                 // A flight that has not ended in time is given up.
-                if (now >= comp.ShuttleUntil)
+                if (now >= comp.ShuttleUntil && (comp.Shuttle == null || !HasPassengers(comp.Shuttle.Value)))
                 {
                     comp.ShuttleFailure = Loc.GetString("rumc-world-fail-flight");
                     AbortCall(comp);
@@ -389,7 +390,9 @@ public sealed partial class ColonyGovernmentSystem
             case ShuttlePhase.Departing:
                 if (now >= comp.ShuttleUntil)
                 {
-                    ClearShuttle(comp);
+                    // Someone can step aboard during spin-up. Away retries cleanup once empty.
+                    if (comp.Shuttle is { } shuttle && !HasPassengers(shuttle))
+                        ClearShuttle(comp);
                     comp.Phase = ShuttlePhase.Away;
                     comp.ShuttleUntil = now + TimeSpan.FromMinutes(AwayMinutes);
                 }

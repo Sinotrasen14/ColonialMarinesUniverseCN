@@ -15,6 +15,13 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Server.CMU14.Dropship.Rappel;
 
+[RegisterComponent]
+public sealed partial class RappelReturnComponent : Component
+{
+    public EntityUid UpperEndpoint;
+    public EntityUid Deployer;
+}
+
 public sealed partial class EEXRappelSystem : SharedEEXRappelSystem
 {
     [Dependency] private SharedMapSystem _map = default!;
@@ -80,7 +87,11 @@ public sealed partial class EEXRappelSystem : SharedEEXRappelSystem
         }
 
         DeleteGroundEndpoint(ent);
-        ent.Comp.GroundEndpoint = Spawn(ent.Comp.GroundEndpointPrototype, groundCoordinates);
+        var ground = Spawn(ent.Comp.GroundEndpointPrototype, groundCoordinates);
+        ent.Comp.GroundEndpoint = ground;
+        var link = EnsureComp<RappelReturnComponent>(ground);
+        link.Deployer = ent;
+        link.UpperEndpoint = args.Equipment;
 
         if (Dropship.TryGetGridDropship(ent, out var dropship))
             ent.Comp.Dropship = dropship;

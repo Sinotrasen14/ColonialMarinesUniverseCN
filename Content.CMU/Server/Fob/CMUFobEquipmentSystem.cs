@@ -358,8 +358,10 @@ public sealed partial class CMUFobEquipmentSystem : EntitySystem
     private void UpdateDeploymentCollision(Entity<CMUFobEquipmentComponent> ent)
     {
         var layer = CollisionGroup.MidImpassable | CollisionGroup.LowImpassable;
-        _collision.SetBlocking(ent, ent.Comp.Deployed && Transform(ent).Anchored
-            && ent.Comp.Kind != CMUFobEquipmentKind.Sensor, layer);
+        // Melee traces include Opaque. A sensor must remain passable to mobs when deployed.
+        var sensor = ent.Comp.Kind == CMUFobEquipmentKind.Sensor;
+        _collision.SetBlocking(ent, ent.Comp.Deployed && Transform(ent).Anchored,
+            sensor ? CollisionGroup.Opaque : layer, sensor);
     }
 
     private void OnPickup(Entity<CMUFobEquipmentComponent> ent, ref GettingPickedUpAttemptEvent args)

@@ -243,6 +243,10 @@ public sealed partial class XenoLungeSystem : EntitySystem
         if (_xeno.CanAbilityAttackTarget(xeno, args.Target) && !TouchingLungeTarget(xeno, args.Target))
             return;
 
+        // CMU14: check the selected marine before an obstacle consumes the landing.
+        if (TryGrabOnObstacleHit(xeno, args.Target))
+            return;
+
         ApplyLungeHitEffects(xeno.AsNullable(), args.Target, true);
     }
 

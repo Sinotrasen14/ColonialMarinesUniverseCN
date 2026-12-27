@@ -1,5 +1,6 @@
 using Content.Shared._RMC14.Communications;
 using Content.Shared._RMC14.Xenonids.Weeds;
+using Robust.Shared.Map;
 
 // ReSharper disable CheckNamespace
 namespace Content.Shared._RMC14.Xenonids.ManageHive.Boons;
@@ -16,20 +17,31 @@ public sealed partial class HiveBoonSystem
         var towers = EntityQueryEnumerator<CommunicationsTowerComponent>();
         while (towers.MoveNext(out var uid, out var tower))
         {
-            if (tower.XenoControlled || tower.State != CommunicationsTowerState.Broken)
-                continue;
+            TryTakeOverTower((uid, tower));
+        }
+    }
 
-            var anchored = _rmcMap.GetAnchoredEntitiesEnumerator(uid);
-            while (anchored.MoveNext(out var anchoredUid))
+    private void TryTakeOverTower(Entity<CommunicationsTowerComponent> tower)
+    {
+        if (tower.Comp.XenoControlled || tower.Comp.State != CommunicationsTowerState.Broken)
+            return;
+
+        // The TC-3T fixture covers the anchor and three more tiles in tower-local space.
+        for (var y = 0; y < 2; y++)
+        {
+            for (var x = 0; x < 2; x++)
             {
-                if (!TryComp(anchoredUid, out XenoWeedsComponent? weeds) ||
-                    !TryComp(weeds.Source, out HiveClusterComponent? cluster))
+                var anchored = _rmcMap.GetAnchoredEntitiesEnumerator(new EntityCoordinates(tower.Owner, x, y));
+                while (anchored.MoveNext(out var uid))
                 {
-                    continue;
-                }
+                    if (!TryComp(uid, out XenoWeedsComponent? weeds) ||
+                        !TryComp(weeds.Source, out HiveClusterComponent? cluster) ||
+                        TerminatingOrDeleted(weeds.Source.Value) || EntityManager.IsQueuedForDeletion(weeds.Source.Value))
+                        continue;
 
-                ReplaceCluster((weeds.Source.Value, cluster), (uid, tower));
-                break;
+                    ReplaceCluster((weeds.Source.Value, cluster), tower);
+                    return;
+                }
             }
         }
     }

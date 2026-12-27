@@ -45,7 +45,8 @@ public sealed partial class AttachableHolderSystem
 
     private void EnsureCMUSlingSlot(Entity<AttachableHolderComponent> holder)
     {
-        if (!holder.Comp.Slots.TryGetValue(CMUSlingRailSlot, out var rail) ||
+        if (!holder.Comp.AllowSling ||
+            !holder.Comp.Slots.TryGetValue(CMUSlingRailSlot, out var rail) ||
             rail.Whitelist?.Tags is not { } tags ||
             (!tags.Contains("RMCAttachmentMagneticHarness") && !tags.Contains("RMCAttachmentRail")))
             return;
@@ -69,6 +70,10 @@ public sealed partial class AttachableHolderSystem
 
         if (!TryComp<CMUSlingComponent>(attachable, out var sling))
             return _whitelist.IsWhitelistPass(slot.Whitelist, attachable);
+
+        // All three mounts apply the same sling modifiers to the weapon.
+        if (!holder.Comp.AllowSling || HasCMUSling(holder.Owner))
+            return false;
 
         if (sling.Mount == CMUSlingMount.Sling)
         {

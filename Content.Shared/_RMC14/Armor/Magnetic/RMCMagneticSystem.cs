@@ -114,6 +114,7 @@ public sealed partial class RMCMagneticSystem : EntitySystem
                 continue;
 
             args.Args.Magnetizer = ent;
+            args.Args.ReceivingContainer = container.ID; // CMU14: remember the chosen inventory slot.
             break;
         }
     }
@@ -131,12 +132,13 @@ public sealed partial class RMCMagneticSystem : EntitySystem
         // A regular sling can fall back to the wearer only while its destination is free.
         if (!ent.Comp.NeedsMagneticField && magnetizer == default)
         {
-            var slots = _inventory.GetSlotEnumerator(user, ent.Comp.MagnetizeToSlots & SlotFlags.SUITSTORAGE);
+            var slots = _inventory.GetSlotEnumerator(user, ent.Comp.MagnetizeToSlots); // CMU14: include the FW3 belt mount.
             while (slots.MoveNext(out var slot))
             {
                 if (slot.Count > 0)
                     continue;
 
+                receivingContainer = slot.ID; // CMU14
                 magnetizer = user;
                 break;
             }
@@ -317,7 +319,9 @@ public sealed partial class RMCMagneticSystem : EntitySystem
             var magnetizer = comp.Magnetizer;
             // CMU14: dead references can never receive the item, and while they last they
             // spam PVS resolve errors on every state send.
-            if (TerminatingOrDeleted(user)
+            // CMU14: a successful transfer after the drop (vendor, locker, hand) owns the item now.
+            if (_container.IsEntityInContainer(uid)
+                || TerminatingOrDeleted(user)
                 || TerminatingOrDeleted(magnetizer)
                 || (comp.ReceivingItem is { } receiving && TerminatingOrDeleted(receiving)))
             {
@@ -339,23 +343,18 @@ public sealed partial class RMCMagneticSystem : EntitySystem
                     Dirty(uid, comp);
                 }
             }
-            else
+            // CMU14: only use the free slot that accepted the return.
+            else if (_inventory.TryGetSlotContainer(user, comp.ReceivingContainer, out var slot, out _) &&
+                     slot.Count == 0 &&
+                     _inventory.TryEquip(user, uid, slot.ID, silent: true, force: true))
             {
-                var slots = _inventory.GetSlotEnumerator(user, SlotFlags.SUITSTORAGE);
-                while (slots.MoveNext(out var slot))
-                {
-                    if (_inventory.TryEquip(user, uid, slot.ID, silent: true, force: true)) // CMU14: a failed automatic return should not spam equip errors.
-                    {
-                        var popup = Loc.GetString("rmc-magnetize-return",
-                            ("item", uid),
-                            ("magnetizer", magnetizer));
-                        _popup.PopupEntity(popup, user, user, PopupType.Medium);
+                var popup = Loc.GetString("rmc-magnetize-return",
+                    ("item", uid),
+                    ("magnetizer", magnetizer));
+                _popup.PopupEntity(popup, user, user, PopupType.Medium);
 
-                        comp.Returned = true;
-                        Dirty(uid, comp);
-                        break;
-                    }
-                }
+                comp.Returned = true;
+                Dirty(uid, comp);
             }
 
             RemCompDeferred<RMCReturnToInventoryComponent>(uid);

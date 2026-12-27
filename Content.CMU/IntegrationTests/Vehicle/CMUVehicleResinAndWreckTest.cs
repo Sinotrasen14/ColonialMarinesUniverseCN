@@ -13,6 +13,9 @@ using Content.Shared.Item.ItemToggle;
 using Content.Shared.Vehicle;
 using Content.Shared.Vehicle.Components;
 using Content.Shared.Verbs;
+using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Events;
+using Robust.Server.GameStates;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
@@ -23,6 +26,58 @@ namespace Content.IntegrationTests.CMU14.Vehicle;
 [TestFixture]
 public sealed class CMUVehicleResinAndWreckTest : GameTest
 {
+    [Test]
+    public async Task DamagedHumveeStopsPredictedShotsOnlyWhenTheGunOrFrameIsDisabled()
+    {
+        var map = await Pair.CreateTestMap();
+        NetEntity gunNet = default;
+        NetEntity driverNet = default;
+        EntityUid hull = default;
+        EntityUid gun = default;
+        await Server.WaitAssertion(() =>
+        {
+            hull = SEntMan.SpawnEntity("VehicleHumvee", map.GridCoords);
+            gun = SEntMan.SpawnEntity("VehicleHumveeCannon", map.GridCoords);
+            var driver = SEntMan.SpawnEntity(null, map.GridCoords);
+            var controls = SEntMan.EnsureComponent<VehicleWeaponsOperatorComponent>(driver);
+            controls.Vehicle = hull;
+            controls.SelectedWeapon = gun;
+            gunNet = SEntMan.GetNetEntity(gun);
+            driverNet = SEntMan.GetNetEntity(driver);
+            foreach (var uid in new[] { driver, hull, gun })
+                Server.System<PvsOverrideSystem>().AddSessionOverride(uid, ServerSession!);
+        });
+
+        foreach (var (frameOk, gunOk) in new[] { (true, true), (false, true), (true, false), (true, true) })
+        {
+            await Server.WaitAssertion(() =>
+            {
+                void SetHealth(EntityUid uid, bool functional)
+                {
+                    var integrity = SEntMan.GetComponent<HardpointIntegrityComponent>(uid);
+                    integrity.Integrity = functional ? integrity.MaxIntegrity : 0;
+                    SEntMan.Dirty(uid, integrity);
+                }
+
+                SetHealth(hull, frameOk);
+                SetHealth(gun, gunOk);
+            });
+            await Pair.RunTicksSync(8);
+            await Client.WaitAssertion(() =>
+            {
+                var user = CEntMan.GetEntity(driverNet);
+                var weapon = CEntMan.GetEntity(gunNet);
+                var attempt = new ShotAttemptedEvent
+                {
+                    User = user,
+                    Used = (weapon, CEntMan.GetComponent<GunComponent>(weapon)),
+                };
+                CEntMan.EventBus.RaiseLocalEvent(user, ref attempt);
+                Assert.That(attempt.Cancelled, Is.EqualTo(!frameOk || !gunOk));
+            });
+        }
+    }
+
     [Test]
     public async Task StrippedFrameRetainsRepairFloorAfterHeavyWear()
     {

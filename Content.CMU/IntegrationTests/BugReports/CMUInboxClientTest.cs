@@ -1,3 +1,10 @@
+using System.Numerics;
+using Content.Client.CMU14.DroneOperator;
+using Content.Client._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Zoom;
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Systems;
 using Content.Client.UserInterface.Systems.Chat;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._RMC14.Announce.Core;
@@ -27,6 +34,69 @@ namespace Content.IntegrationTests.CMU14.BugReports;
 public sealed class CMUInboxClientTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
+
+    [Test]
+    public async Task WatcherStaysStillDuringStationaryZoom()
+    {
+        var map = await Pair.CreateTestMap();
+        NetEntity watcher = default;
+        await Server.WaitAssertion(() =>
+        {
+            var uid = SEntMan.SpawnEntity("RMCXenoParasiteWatcher", map.GridCoords);
+            SEntMan.EnsureComponent<InputMoverComponent>(uid);
+            watcher = SEntMan.GetNetEntity(uid);
+            Server.System<Robust.Server.GameStates.PvsOverrideSystem>().AddSessionOverride(uid, ServerSession!);
+        });
+        await Pair.RunTicksSync(8);
+        await Client.WaitAssertion(() =>
+        {
+            var uid = CEntMan.GetEntity(watcher);
+            var sprite = CEntMan.GetComponent<SpriteComponent>(uid);
+            var zoom = CEntMan.GetComponent<XenoZoomComponent>(uid);
+            Assert.That(Client.System<SpriteSystem>().LayerMapTryGet((uid, sprite), XenoVisualLayers.Base, out var layer, false), Is.True);
+#pragma warning disable RA0002
+            CEntMan.GetComponent<InputMoverComponent>(uid).HeldMoveButtons = MoveButtons.Up;
+            foreach (var enabled in new[] { false, true, false })
+            {
+                zoom.Enabled = enabled;
+                Client.System<XenoVisualizerSystem>().UpdateSprite(uid);
+                Assert.That(sprite[layer].RsiState.Name, Is.EqualTo(enabled ? "alive" : "running"));
+            }
+#pragma warning restore RA0002
+        });
+    }
+
+    [Test]
+    public async Task FlamerDroneTransferDoesNotRestoreAnExpiredMovementOffset()
+    {
+        var map = await Pair.CreateTestMap();
+        NetEntity drone = default;
+        await Server.WaitAssertion(() =>
+        {
+            var uid = SEntMan.SpawnEntity("CMUFlamerDrone", map.GridCoords);
+            drone = SEntMan.GetNetEntity(uid);
+            Server.System<Robust.Server.GameStates.PvsOverrideSystem>().AddSessionOverride(uid, ServerSession!);
+        });
+        await Pair.RunTicksSync(8);
+        await Client.WaitAssertion(() =>
+        {
+            var uid = CEntMan.GetEntity(drone);
+            var sprite = CEntMan.GetComponent<SpriteComponent>(uid);
+            var sprites = Client.System<SpriteSystem>();
+            var animations = Client.System<AnimationPlayerSystem>();
+            var transfer = Client.System<CMUDroneOperatorVisualSystem>();
+            sprites.SetOffset((uid, sprite), new Vector2(0, 1));
+            transfer.PlayShake(uid, 1);
+            sprites.SetOffset((uid, sprite), Vector2.Zero);
+            animations.FrameUpdate(.25f);
+            Assert.That(sprite.Offset, Is.EqualTo(Vector2.Zero));
+            transfer.PlayShake(uid, 1);
+            animations.FrameUpdate(1.1f);
+            Assert.That(sprite.Offset, Is.EqualTo(Vector2.Zero));
+            Assert.That(sprites.LayerMapTryGet((uid, sprite), "hull", out var hull, false), Is.True);
+            Assert.That(sprite.LayerData[hull].Offset, Is.EqualTo(Vector2.Zero));
+        });
+    }
 
     [Test]
     public async Task CalledCommandosGetTheirRadioAndTheirSidesAnnouncements()

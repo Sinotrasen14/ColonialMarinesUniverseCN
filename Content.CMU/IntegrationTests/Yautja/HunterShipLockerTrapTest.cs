@@ -16,6 +16,27 @@ public sealed class HunterShipLockerTrapTest
     private const string Locker = "CMUHunterShipMeatLockerFoodMeatx16";
 
     [Test]
+    public async Task HunterShipCrateInitializesWithThreeFalconDrones()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var map = await pair.CreateTestMap();
+        await pair.Server.WaitAssertion(() =>
+        {
+            var entities = pair.Server.EntMan;
+            var crate = entities.SpawnAttachedTo("CMUHunterShipObjStructureClosetCrateClosedBasicSouth", map.GridCoords);
+            var contents = entities.GetComponent<EntityStorageComponent>(crate).Contents;
+            Assert.That(contents.Count, Is.EqualTo(3));
+            foreach (var drone in contents.ContainedEntities)
+            {
+                Assert.That(entities.GetComponent<MetaDataComponent>(drone).EntityPrototype?.ID,
+                    Is.EqualTo("CMUYautjaFalconDrone"));
+                Assert.That(entities.GetComponent<FixturesComponent>(drone).Fixtures["fix1"].Hard, Is.False);
+            }
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
     public async Task ClosingALockerLeavesTheNeighbourOutAndAnOpenLockerIsWalkable()
     {
         await using var pair = await PoolManager.GetServerClient();

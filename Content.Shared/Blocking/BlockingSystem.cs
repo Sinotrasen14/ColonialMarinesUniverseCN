@@ -191,7 +191,10 @@ public sealed partial class BlockingSystem : EntitySystem
             var intersecting = _lookup.GetLocalEntitiesIntersecting(playerTileRef.Value, 0f);
             foreach (var uid in intersecting)
             {
-                if (uid != user && _mobQuery.HasComponent(uid))
+                // CMU14: an adjacent raised shield touches this tile with its fixture.
+                // Only a mob standing on the tile would be trapped by raising the shield.
+                if (uid != user && _mobQuery.HasComponent(uid) &&
+                    _turf.GetTileRef(Transform(uid).Coordinates) == playerTileRef)
                 {
                     TooCloseError(user);
                     return false;

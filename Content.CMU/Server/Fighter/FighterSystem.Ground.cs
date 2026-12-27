@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.CMU14.Round.Objectives;
 using Content.Shared.Buckle.Components;
+using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared.CMU14.Fighter;
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.Interaction;
@@ -20,6 +21,7 @@ namespace Content.Server.CMU14.Fighter;
 
 public sealed partial class FighterSystem
 {
+    [Dependency] private SkillsSystem _flightSkills = default!;
     [Dependency] private SharedPhysicsSystem _groundPhysics = default!;
     [Dependency] private EntityLookupSystem _groundLookup = default!;
     [Dependency] private SharedInteractionSystem _groundInteraction = default!;
@@ -285,6 +287,12 @@ public sealed partial class FighterSystem
         if (!TryGetSeat(user, out var seat, out var aircraft) || !seat.Comp.Pilot || aircraft.Comp.ForcedRetreat ||
             aircraft.Comp.GroundEntity is not { } hull || !TryComp(hull, out FighterGroundComponent? ground) ||
             ground.State != FighterGroundState.Grounded) return false;
+        if (user is not { } pilot || !_flightSkills.HasSkill(pilot, "RMCSkillPilot", 1))
+        {
+            _popup.PopupEntity(Loc.GetString("cmu-fighter-pilot-required"), seat.Owner, user);
+            return false;
+        }
+
         var coordinates = Transform(hull).Coordinates;
         if (!GroundSiteClear(hull, coordinates))
         {

@@ -12,6 +12,10 @@ public sealed partial class XenoAcidHoleWallComponent : Component
     [DataField]
     public EntProtoId HolePrototype = "RMCAcidHole";
 
+    // CMU14 - natural rock and carved stone have no metal frame.
+    [DataField]
+    public bool LeavesGirder = true;
+
     [DataField]
     public float DamageNearCapRatio = 0.9f;
 
