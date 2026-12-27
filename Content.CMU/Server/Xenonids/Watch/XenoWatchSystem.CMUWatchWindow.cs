@@ -1,5 +1,6 @@
 using Content.Shared.CMU14.Xenomorphs.Pathogen;
 using Content.Shared.CMU14.Xenonids;
+using Content.Shared.CMU14.Xenonids.Evolution;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Xenonids;
@@ -114,11 +115,14 @@ public sealed partial class XenoWatchSystem
 
         var viewer = GetNetEntity(ent.Owner);
         return new CMUXenoWatchBuiState(roster.Xenos.FindAll(row => row.Entity != viewer),
-            roster.BurrowedLarva, roster.XenoCount, roster.TierTwoSlots, roster.TierThreeSlots, queen, canSetLeader);
+            roster.BurrowedLarva, roster.XenoCount, roster.TierTwoSlots, roster.TierThreeSlots, queen, canSetLeader,
+            GetCMUEvolutionRate(ent.Owner) ?? roster.Evolution);
     }
 
     private CMUXenoWatchBuiState BuildRoster(Entity<HiveComponent> hive, CMUXenoSpecies species, bool pathogen)
     {
+        // Shown to those who don't evolve themselves, like the Queen.
+        CMUEvolutionRate? evolution = null;
         var counted = new List<(EntProtoId Caste, int Tier)>();
         var xenos = new List<CMUXeno>();
         var query = EntityQueryEnumerator<XenoComponent, HiveMemberComponent, MetaDataComponent>();
@@ -147,6 +151,13 @@ public sealed partial class XenoWatchSystem
             FixedPoint2 evo = 0;
             if (TryComp<XenoEvolutionComponent>(uid, out var evoComp))
                 evo = evoComp.Points;
+
+            if (evolution == null && evoComp is { RequiresGranter: true } && GetCMUEvolutionRate(uid) is { } rate)
+            {
+                // Whether this one is full says nothing about the hive.
+                rate.Full = false;
+                evolution = rate;
+            }
 
             var health = FixedPoint2.New(1);
             if (TryComp<DamageableComponent>(uid, out var damageable) &&
@@ -196,7 +207,16 @@ public sealed partial class XenoWatchSystem
             hive.Comp.BurrowedLarva,
             counted.Count,
             GetCMUTierSlots(hive, 2, total, counted),
-            GetCMUTierSlots(hive, 3, total, counted));
+            GetCMUTierSlots(hive, 3, total, counted),
+            evolution: evolution);
+    }
+
+    /// <summary>What this xeno gains in evolution points, or null if it doesn't evolve.</summary>
+    private CMUEvolutionRate? GetCMUEvolutionRate(EntityUid uid)
+    {
+        return TryComp(uid, out XenoEvolutionComponent? evolution) && evolution.Max > FixedPoint2.Zero
+            ? _xenoEvolution.CMUGetEvolutionRate((uid, evolution))
+            : null;
     }
 
     private CMUXenoSpecies GetCMUSpecies(EntityUid uid)

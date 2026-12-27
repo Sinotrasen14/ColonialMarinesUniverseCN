@@ -23,7 +23,7 @@ public sealed class CMUOvipositorOptionalTest : GameTest
             var prototype = Server.ResolveDependency<IPrototypeManager>().Index<EntityPrototype>(rule);
             Assert.That(prototype.TryComp<CMUOvipositorOptionalRuleComponent>(out var comp, SEntMan.ComponentFactory), Is.True);
             Assert.That(comp.Multiplier, Is.EqualTo(0.2f));
-            Assert.That(comp.ShrikeMultiplier, Is.EqualTo(0.5f));
+            Assert.That(comp.ShrikeMultiplier, Is.EqualTo(0.4f));
         });
     }
 
@@ -31,7 +31,7 @@ public sealed class CMUOvipositorOptionalTest : GameTest
     [TestCase(false, false, 0f, 0f)]
     [TestCase(false, true, 0f, 0f)]
     [TestCase(true, false, 0.6f, 1.4f)]
-    [TestCase(true, true, 1.5f, 3.5f)]
+    [TestCase(true, true, 1.5f, 2.5f)]
     public async Task PointsWithoutAnOvipositor(bool optional, bool shrike, float min, float max)
     {
         var map = await Pair.CreateTestMap();

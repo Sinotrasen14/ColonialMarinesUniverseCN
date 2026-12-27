@@ -11,3 +11,4 @@ cmu-xeno-watch-remove-leader = Remove Leader
 cmu-xeno-watch-heal = Heal
 cmu-xeno-watch-transfer-plasma = Transfer Plasma
 cmu-xeno-watch-stop = Stop Watching
+cmu-xeno-watch-evolution-rate = Evolution points: { $rate }

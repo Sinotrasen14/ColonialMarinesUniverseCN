@@ -1,8 +1,11 @@
 using System.Linq;
 using System.Text.RegularExpressions;
+using Content.Client.CMU14.Xenonids.Evolution;
 using Content.Client.Stylesheets;
 using Content.Shared.CMU14.Xenonids;
+using Content.Shared.CMU14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Strain;
 using Content.Shared._RMC14.Xenonids.Watch;
 using Content.Shared.FixedPoint;
@@ -136,6 +139,7 @@ public sealed class CMUXenoWatchBui : BoundUserInterface
         _window = EnsureWindow();
         _window.BurrowedLarvaLabel.Text = Loc.GetString("cmu-xeno-watch-burrowed-larva", ("count", s.BurrowedLarva));
         _window.XenoCount.Text = Loc.GetString("cmu-xeno-watch-total-sisters", ("count", s.XenoCount));
+        ShowEvolution(_window, s.Evolution);
 
         foreach (var key in _xenoCounts.Keys)
         {
@@ -278,6 +282,20 @@ public sealed class CMUXenoWatchBui : BoundUserInterface
         }
 
         UpdateList();
+    }
+
+    /// <summary>The viewer's own evolution rate, or the hive's for those who don't evolve, like the Queen.</summary>
+    private void ShowEvolution(CMUXenoWatchWindow window, CMUEvolutionRate? rate)
+    {
+        window.Evolution.Visible = rate != null;
+        window.EvolutionSources.Visible = rate != null;
+        if (rate == null)
+            return;
+
+        var own = EntMan.GetComponentOrNull<XenoEvolutionComponent>(Owner);
+        window.Evolution.Text = Loc.GetString("cmu-xeno-watch-evolution-rate",
+            ("rate", CMUEvolutionRateDisplay.RateText(rate, own)));
+        CMUEvolutionRateDisplay.FillSources(window.EvolutionSources, rate, _prototype);
     }
 
     private CMUXenoWatchWindow EnsureWindow()

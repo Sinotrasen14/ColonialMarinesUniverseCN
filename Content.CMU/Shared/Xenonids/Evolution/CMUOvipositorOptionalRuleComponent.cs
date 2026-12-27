@@ -12,5 +12,5 @@ public sealed partial class CMUOvipositorOptionalRuleComponent : Component
 
     /// <summary>Used instead while the hive has a living Shrike.</summary>
     [DataField]
-    public float ShrikeMultiplier = 0.5f;
+    public float ShrikeMultiplier = 0.4f;
 }
