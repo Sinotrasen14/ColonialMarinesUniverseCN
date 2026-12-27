@@ -350,7 +350,11 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
             if (end >= count)
             {
                 controller.Cursor = 0;
-                controller.NextThink = _timing.CurTime + controller.ThinkInterval;
+                var interval = controller.ThinkInterval;
+                // Refresh occupied melee slots as prey moves. Keep idle work and sight scans sparse.
+                if (controller.AssignedTargets.Count > 0 && interval > TimeSpan.FromMilliseconds(150))
+                    interval = TimeSpan.FromMilliseconds(150);
+                controller.NextThink = _timing.CurTime + interval;
             }
         }
     }

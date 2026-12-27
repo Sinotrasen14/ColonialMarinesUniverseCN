@@ -49,6 +49,14 @@ public sealed partial class CMUQueenSwarmSystem
         Wake(ent, ent.Comp);
         ent.Comp.PauseUntil = TimeSpan.Zero;
         ent.Comp.NextSense = TimeSpan.Zero;
+        // The hive owns the scheduler. Wake it too, coalescing volleys across members.
+        if (_hive.GetHive(ent.Owner) is { } hive &&
+            TryComp<CMUSwarmControllerComponent>(hive.Owner, out var controller) && !controller.Passive &&
+            controller.NextThink > controller.NextDamageResponse)
+        {
+            controller.NextThink = TimeSpan.FromTicks(Math.Max(_timing.CurTime.Ticks, controller.NextDamageResponse.Ticks));
+            controller.NextDamageResponse = controller.NextThink + TimeSpan.FromMilliseconds(100);
+        }
     }
 
     private void SetSlow(EntityUid member, CMUSwarmAgentComponent agent, bool slow)

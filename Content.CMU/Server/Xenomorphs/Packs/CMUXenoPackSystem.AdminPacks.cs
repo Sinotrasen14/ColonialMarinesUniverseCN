@@ -77,6 +77,8 @@ public sealed partial class CMUXenoPackSystem
             admin.Wing = (existing + placed) / 3;
             placed++;
         }
+        if (placed > 0 && pack != null)
+            RequestPackUpdate(pack);
         return placed;
     }
 
@@ -188,6 +190,7 @@ public sealed partial class CMUXenoPackSystem
         pack.Order = order;
         pack.Site = site;
         pack.NextSurvey = default;
+        RequestPackUpdate(pack);
         foreach (var uid in members)
         {
             if (HasComp<ActorComponent>(uid) || !TryComp<CMUAdminXenoComponent>(uid, out var member) ||
@@ -199,7 +202,9 @@ public sealed partial class CMUXenoPackSystem
             if (march.Builder && previous != null && previous == pack.Construction) continue;
             march.RallyPost = null;
             march.AnchorSince = default;
-            Comp<CMUCasteCoordinationComponent>(uid).PanelPlan = null;
+            var ally = Comp<CMUCasteCoordinationComponent>(uid);
+            ally.PanelPlan = null;
+            ally.CheckPassage = default;
             march.Panel = march.Work = null;
             march.Site = null;
             march.Module = null;
@@ -209,7 +214,7 @@ public sealed partial class CMUXenoPackSystem
             if (!TryComp<CMUPackTerrainComponent>(pack.Grid, out var floor) || floor.Districts.Count == 0)
                 march.District = 0;
             march.Cursor = 0;
-            march.NextRoute = march.ReviewModule = march.Check = default;
+            march.NextRoute = march.ReviewModule = march.Check = march.NextContactCheck = default;
             march.Job = order.ToString();
             if (Comp<CMURunnerCombatComponent>(uid).Target == null)
                 _packSteering.Unregister(uid);
@@ -262,13 +267,20 @@ public sealed partial class CMUXenoPackSystem
         return best;
     }
 
+    // Coalesce new orders and blocked paths without advancing every pack's survey.
+    private readonly HashSet<AdminXenoPack> _pendingPacks = new();
+
+    internal void RequestPackUpdate(AdminXenoPack pack) => _pendingPacks.Add(pack);
+
     private void UpdateAdminPacks(TimeSpan now)
     {
-        if (now < _nextPackTick) return;
-        _nextPackTick = now + TimeSpan.FromSeconds(1);
+        var scheduled = now >= _nextPackTick;
+        if (!scheduled && _pendingPacks.Count == 0) return;
+        if (scheduled) _nextPackTick = now + TimeSpan.FromSeconds(1);
         foreach (var group in ActivePacks())
         {
             var pack = group.Key;
+            if (!scheduled && !_pendingPacks.Contains(pack)) continue;
             if (pack.Zone is {} zone) ObserveZone(pack, zone);
             if (pack.Order == CMUXenoOrder.Release && pack.Zone == null) continue;
             var grid = pack.Grid;
@@ -371,6 +383,7 @@ public sealed partial class CMUXenoPackSystem
                     continue;
                 }
                 if (now < march.NextRoute && march.Route.Count > 0) continue;
+                if (march.NextRoute == default) march.Check = default;
                 march.NextRoute = now + TimeSpan.FromSeconds(3);
                 var goal = building ? buildCenter : patrol ? member.PatrolGoal!.Value : pack.Goal;
                 // The final approach assigns a reachable post around the order.
@@ -417,5 +430,6 @@ public sealed partial class CMUXenoPackSystem
                 march.Route = path.Count == 0 ? [goal] : new List<Vector2i>(path);
             }
         }
+        _pendingPacks.Clear();
     }
 }
