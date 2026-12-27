@@ -149,17 +149,21 @@ public sealed partial class CMUExpeditionAgentSystem
 
     private bool FollowOrders(EntityUid uid, CMUExpeditionAgentComponent agent, TimeSpan now)
     {
+        // ContinueMove can reach the rally in this same decision. Don't take
+        // a step back toward the old destination while waiting for the others.
+        if (WaitAtRally(uid, agent))
+            return true;
         if (FollowLevelOrder(uid, agent, now))
             return true;
         if (agent.OrderedDestination is not { } destination)
             return false;
         // Survival can decline the assault earlier in Think without clearing its
         // order. The quiet-contact fallback must not restart that same advance.
-        if (agent.AssaultDestination != null &&
-            (agent.LastDamage >= agent.RetreatDamage || agent.RecoveryUntil > now || agent.SquadPhase == "withdraw"))
+        if (agent.AssaultDestination != null && NeedsAssaultRecovery(uid, agent, now))
         {
             _steering.Unregister(uid);
             agent.AssaultDecision = "recovering-before-advance";
+            Decision(agent, "assault-wait", agent.RecoveryUntil > now ? "recovering" : "wounded");
             return true;
         }
         var start = Transform(uid).Coordinates;

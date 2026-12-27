@@ -11,6 +11,7 @@ using Content.Shared.CMU14.Expeditions;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mobs;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Wieldable;
 using Content.Shared.Weapons.Ranged.Events;
@@ -172,12 +173,14 @@ public sealed class CMUAssaultReadinessTest : GameTest
             SEntMan.GetComponent<CMUExpeditionAgentComponent>(guard).LastFireCheck));
     }
 
-    [Test]
-    public async Task SecuredAssaultKeepsCoveringWhileAnotherMemberAdvances()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task SecuredAssaultKeepsCoveringWhileAnotherMemberAdvances(bool casualties)
     {
         var map = await Pair.CreateTestMap();
         var guards = new List<EntityUid>();
         var guns = new List<EntityUid>();
+        var reserves = new List<EntityUid>();
         await Server.WaitAssertion(() =>
         {
             Floor(map.Grid, map.Tile.Tile);
@@ -192,6 +195,12 @@ public sealed class CMUAssaultReadinessTest : GameTest
                 guns.Add(gun.Owner);
                 Assert.That(Server.System<CMUExpeditionAgentSystem>().OrderAssault(guard,
                     new EntityCoordinates(map.Grid, 5.5f, 2.5f + i * 3)), Is.True);
+                if (casualties)
+                {
+                    var reserve = SEntMan.SpawnAttachedTo("CMUExpeditionScavenger", new EntityCoordinates(map.Grid, 1.5f + 2 * i, 8.5f));
+                    SEntMan.GetComponent<CMUExpeditionAgentComponent>(reserve).Squad = 42;
+                    reserves.Add(reserve);
+                }
             }
         });
         await Pair.RunSeconds(5);
@@ -208,6 +217,8 @@ public sealed class CMUAssaultReadinessTest : GameTest
                 agent.PreferredFireRange = 5;
             }
             ammunition.AddRange(guns.Select(Ammo));
+            foreach (var reserve in reserves)
+                Server.System<MobStateSystem>().ChangeMobState(reserve, MobState.Dead);
             var enemy = SEntMan.SpawnAtPosition("CMMobHuman", new EntityCoordinates(map.Grid, 13.5f, 4));
             SEntMan.AddComponent<GodmodeComponent>(enemy);
             Server.System<NpcFactionSystem>().AddFaction(enemy, EnemyFaction);

@@ -1,4 +1,6 @@
 using System.Linq;
+using Content.Server.CMU14.Weapons.Ranged.Backblast;
+using Content.Shared.CMU14.Backpack;
 using Content.Shared.CMU14.Lobby;
 using Content.Shared.Storage;
 using Content.Shared.Weapons.Ranged.Components;
@@ -31,6 +33,7 @@ public sealed partial class CMUExpeditionAgentSystem
     private bool EquipSquadKit(EntityUid uid, CMUExpeditionAgentComponent agent, string kit)
     {
         var gear = CMUOperationKit.Apply(null, kit);
+        var displaced = new List<EntityUid>();
         var worn = new Dictionary<string, EntityUid>();
         var slots = _inventory.GetSlotEnumerator(uid);
         while (slots.MoveNext(out var slot))
@@ -58,11 +61,7 @@ public sealed partial class CMUExpeditionAgentSystem
                 success = false;
                 break;
             }
-            if (worn.TryGetValue(slot, out var old) && HasComp<StorageComponent>(item) && !MovePackContents(old, item))
-            {
-                success = false;
-                break;
-            }
+            ConfigureLauncher(agent, item);
         }
         foreach (var (slot, original) in worn)
         {
@@ -72,24 +71,84 @@ public sealed partial class CMUExpeditionAgentSystem
                 continue;
             if (!changes.Contains(slot))
                 success = false;
-            Del(original);
+            // A small pouch is a valid replacement for the issued holster. Do
+            // not require it to accept a pistol or a whole AT pack's contents.
+            displaced.Add(original);
         }
-        if (!success || gear.Inhand.Count > 0 && !EquipSquadPrimary(uid, agent, gear.Inhand[0]))
-            return false;
-
-        if (!gear.Storage.TryGetValue("back", out var supplies))
-            return true;
-        if (!_inventory.TryGetSlotEntity(uid, "back", out var pack) || !TryComp<StorageComponent>(pack, out var storage))
-            return false;
-        foreach (var proto in supplies)
+        var issued = new List<EntityUid>();
+        try
         {
-            var item = SpawnAtPosition(proto, Transform(uid).Coordinates);
-            if (StoreOwnedItem(uid, item, storage))
-                continue;
-            Del(item);
-            return false;
+            if (!success)
+                return false;
+            if (gear.Storage.TryGetValue("back", out var supplies))
+            {
+                if (!_inventory.TryGetSlotEntity(uid, "back", out var pack) || !TryComp<StorageComponent>(pack, out var storage))
+                    return false;
+                // A pack-only edit can also target a full issued bag. Stage its
+                // original contents until all explicit requests have fitted.
+                foreach (var item in storage.Container.ContainedEntities.ToArray())
+                {
+                    if (!_containers.Remove(item, storage.Container, destination: Transform(uid).Coordinates))
+                        return false;
+                    issued.Add(item);
+                }
+                foreach (var proto in supplies)
+                {
+                    var item = SpawnAtPosition(proto, Transform(uid).Coordinates);
+                    ConfigureLauncher(agent, item);
+                    if (StoreOwnedItem(uid, item, storage))
+                        continue;
+                    Del(item);
+                    return false;
+                }
+                foreach (var item in issued)
+                    if (!StoreOwnedItem(uid, item, storage) && !StoreSupply(uid, item))
+                        Del(item);
+                issued.Clear();
+            }
+            // GM selections get first use of their requested slots. Retain
+            // as much issued equipment as fits in legal storage on this body.
+            foreach (var (slot, old) in worn)
+            {
+                if (!displaced.Contains(old) || !TryComp<StorageComponent>(old, out var source))
+                    continue;
+                _inventory.TryGetSlotEntity(uid, slot, out var replacement);
+                foreach (var item in source.Container.ContainedEntities.ToArray())
+                {
+                    if (TryComp<StorageComponent>(replacement, out var destination) && StoreOwnedItem(uid, item, destination))
+                        continue;
+                    StoreSupply(uid, item);
+                }
+            }
+            return gear.Inhand.Count == 0 || EquipSquadPrimary(uid, agent, gear.Inhand[0]);
         }
-        return true;
+        finally
+        {
+            foreach (var item in issued)
+                Del(item);
+            foreach (var original in displaced)
+                Del(original);
+        }
+    }
+
+    private bool NativeLauncher(EntityUid item) => HasComp<GunComponent>(item) &&
+        (HasComp<CMUBackblastComponent>(item) || HasComp<CMUBackpackRocketLauncherComponent>(item));
+
+    // GM-issued and recovered launchers follow the same firing restrictions as
+    // the issued disposable tube. Only configure the instance in AI possession.
+    private void ConfigureLauncher(CMUExpeditionAgentComponent agent, EntityUid item)
+    {
+        if (!NativeLauncher(item))
+            return;
+        agent.AntiVehicle = true;
+        var role = EnsureComp<CMUExpeditionWeaponRoleComponent>(item);
+        if (role.Rocket)
+            return;
+        role.Rocket = true;
+        role.Priority = 45;
+        role.MinimumRange = 4.5f;
+        role.MaximumRange = 6;
+        role.BurstLimit = 1;
     }
 
     private bool EquipSquadPrimary(EntityUid uid, CMUExpeditionAgentComponent agent, EntProtoId primary)
@@ -110,6 +169,7 @@ public sealed partial class CMUExpeditionAgentSystem
             return false;
         Del(old.Owner);
         var weapon = SpawnAtPosition(primary, Transform(uid).Coordinates);
+        ConfigureLauncher(agent, weapon);
         if (!_hands.TryPickup(uid, weapon, hand, animate: false))
         {
             Del(weapon);

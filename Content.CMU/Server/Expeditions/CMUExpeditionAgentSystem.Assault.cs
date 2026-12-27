@@ -11,6 +11,13 @@ public sealed partial class CMUExpeditionAgentSystem
             !TrySquadCoordinates(destination, out destination) || !ValidOrderPoint(uid, destination) ||
             Transform(uid).MapID != Transform(destination.EntityId).MapID)
             return false;
+        // Repeated clicks on the same objective should not restart a bound,
+        // interrupt a dressing or discard the only usable route.
+        if (agent.AssaultDestination == destination && !agent.AssaultObjectiveSecured && !agent.OrderBlocked)
+        {
+            RequestThink(agent, _timing.CurTime);
+            return true;
+        }
         if (!OrderPosition(uid, destination, false))
             return false;
         agent.AssaultDestination = destination;
@@ -70,7 +77,7 @@ public sealed partial class CMUExpeditionAgentSystem
             agent.OrderedDestination = agent.AssaultObjectiveSecured ? null : objective;
             agent.AssaultNextBound = now + TimeSpan.FromSeconds(1);
         }
-        if (agent.SquadPhase is "anti-rush" or "withdraw" or "anti-armor")
+        if (agent.SquadPhase is "anti-rush" or "anti-armor")
         {
             if (agent.AssaultBoundDestination != null)
             {
@@ -81,20 +88,12 @@ public sealed partial class CMUExpeditionAgentSystem
                 agent.OrderedDestination = agent.AssaultObjectiveSecured ? null : objective;
                 agent.State = CMUExpeditionAgentState.Guard;
             }
-            agent.AssaultDecision = "squad-response-priority";
+            agent.AssaultDecision = agent.SquadPhase;
             return false;
         }
-        if (agent.HoldPosition || agent.Action != null || agent.Treatment != null || agent.TreatmentMedicine != null ||
-            agent.PendingWeapon != null || agent.AimedWeapon != null || agent.FlareItem != null || agent.UtilityCleanupItem != null ||
-            agent.WorkItem != null || agent.PreparingWork || agent.ScavengeTarget != null || agent.FireRescueTarget != null ||
-            agent.RushTarget != null || agent.SpacingDestination != null || agent.VaultTarget != null ||
-            agent.CornerHolding || agent.CornerDestination != null || agent.RecoveryUntil > now ||
-            agent.State is CMUExpeditionAgentState.Healing or CMUExpeditionAgentState.Reloading or
-                CMUExpeditionAgentState.Retreat or CMUExpeditionAgentState.Withdraw or CMUExpeditionAgentState.OutOfAmmo ||
-            damage >= agent.RetreatDamage || !hasAmmo || GrenadeDanger(Transform(uid).Coordinates) ||
-            ShouldTreat(agent, damage, now) && TreatmentSafe(uid, agent) && HasMedicine(uid))
+        if (!hasAmmo || AssaultInterrupted(uid, agent, now))
         {
-            agent.AssaultDecision = "survival-or-utility-priority";
+            agent.AssaultDecision = agent.CornerHolding ? agent.CornerDecision : "survival-or-utility-priority";
             return false;
         }
         var start = Transform(uid).Coordinates;
@@ -108,7 +107,8 @@ public sealed partial class CMUExpeditionAgentSystem
                 agent.OrderRoute.Clear();
             agent.AssaultBoundDestination = null;
             agent.OrderedDestination = agent.AssaultObjectiveSecured ? null : objective;
-            agent.AssaultNextBound = now + TimeSpan.FromSeconds(0.8);
+            agent.AssaultNextBound = now + TimeSpan.FromSeconds(agent.LastMoveFailed ? 2 : 0.8);
+            RequestSquadRefresh(agent);
             agent.State = CMUExpeditionAgentState.Guard;
             agent.AssaultDecision = "covering-next-bound";
         }
@@ -127,19 +127,13 @@ public sealed partial class CMUExpeditionAgentSystem
         var approach = objective;
         if (agent.AssaultObjectiveSecured)
         {
-            if (agent.LastSeen is not { } seen || now >= agent.ForgetAt || !Exists(seen.EntityId) ||
-                Transform(seen.EntityId).MapID != Transform(uid).MapID ||
-                !_transform.InRange(objective, seen, agent.LeashRange))
+            if (!TryAssaultApproach(uid, agent, objective, now, out approach))
             {
                 agent.AssaultDecision = "objective-secured";
                 return false;
             }
-            // Use the observed position, never the hidden target's current transform.
-            var offset = _transform.ToCoordinates(start.EntityId, _transform.ToMapCoordinates(seen)).Position - start.Position;
-            var advance = offset.Length() - ApproachRange(uid, agent);
-            if (advance <= 0.5f)
+            if (approach == start)
                 return SupportAssaultAdvance(uid, agent, damage, now);
-            approach = start.Offset(Vector2.Normalize(offset) * Math.Min(advance, 6));
         }
         if (!AssaultWeaponReady(uid))
         {
@@ -180,7 +174,7 @@ public sealed partial class CMUExpeditionAgentSystem
                 agent.NextAssaultRoute = now + TimeSpan.FromSeconds(2);
                 if (!BuildTacticalRoute(uid, agent, approach, ordered: true, allowVaults: false))
                 {
-                    agent.AssaultDecision = "objective-route-blocked";
+                    YieldAssaultBound(agent, now, "objective-route-blocked");
                     return SupportAssaultAdvance(uid, agent, damage, now);
                 }
                 foreach (var point in agent.Route)
@@ -193,7 +187,7 @@ public sealed partial class CMUExpeditionAgentSystem
             !KnownDangerPassage(uid, agent, start, next))
         {
             agent.OrderRoute.Clear();
-            agent.AssaultDecision = "waiting-for-safe-approach";
+            YieldAssaultBound(agent, now, "waiting-for-safe-approach");
             return SupportAssaultAdvance(uid, agent, damage, now);
         }
         var direction = _transform.ToCoordinates(start.EntityId, _transform.ToMapCoordinates(next)).Position - start.Position;
@@ -231,13 +225,17 @@ public sealed partial class CMUExpeditionAgentSystem
                 agent.AssaultDecision = "opening-objective-route";
                 return true;
             }
-            agent.AssaultDecision = waitingForCover ? "waiting-for-assault-cover" : "waiting-for-safe-bound";
+            if (waitingForCover)
+                agent.AssaultDecision = "waiting-for-assault-cover";
+            else
+                YieldAssaultBound(agent, now, "waiting-for-safe-bound");
             return SupportAssaultAdvance(uid, agent, damage, now);
         }
         ClearCover(agent);
         if (!BeginMove(uid, agent, step, CMUExpeditionAgentState.Reposition, now))
         {
             ReleaseManeuver(uid, agent);
+            YieldAssaultBound(agent, now, "bound-blocked");
             return SupportAssaultAdvance(uid, agent, damage, now);
         }
         agent.OrderedDestination = step;
@@ -245,6 +243,56 @@ public sealed partial class CMUExpeditionAgentSystem
         agent.AssaultDecision = "advancing-under-fire";
         Decision(agent, "assault-bound", "advancing-under-fire");
         return true;
+    }
+
+    private bool NeedsAssaultRecovery(EntityUid uid, CMUExpeditionAgentComponent agent, TimeSpan now) =>
+        agent.RecoveryUntil > now || agent.LastDamage >= agent.EmergencyHealDamage ||
+        agent.LastDamage >= agent.RetreatDamage && ShouldTreat(agent, agent.LastDamage, now) && HasMedicine(uid);
+
+    // The planner and the soldier must agree about who can act.
+    private bool AssaultInterrupted(EntityUid uid, CMUExpeditionAgentComponent agent, TimeSpan now) =>
+        agent.HoldPosition || agent.Action != null || agent.Treatment != null || agent.TreatmentMedicine != null ||
+        agent.PendingWeapon != null || agent.AimedWeapon != null || agent.FlareItem != null || agent.UtilityCleanupItem != null ||
+        agent.WorkItem != null || agent.PreparingWork || agent.ScavengeTarget != null || agent.FireRescueTarget != null ||
+        agent.RushTarget != null || agent.SpacingDestination != null || agent.VaultTarget != null ||
+        agent.CornerHolding || agent.CornerDestination != null || NeedsAssaultRecovery(uid, agent, now) ||
+        agent.State is CMUExpeditionAgentState.Incapacitated or CMUExpeditionAgentState.Disabled or
+            CMUExpeditionAgentState.Healing or CMUExpeditionAgentState.Reloading or CMUExpeditionAgentState.Retreat or
+            CMUExpeditionAgentState.Withdraw or CMUExpeditionAgentState.OutOfAmmo || GrenadeDanger(Transform(uid).Coordinates) ||
+        ShouldTreat(agent, agent.LastDamage, now) && TreatmentSafe(uid, agent) && HasMedicine(uid);
+
+    private bool CanTakeAssaultBound(EntityUid uid, CMUExpeditionAgentComponent agent, TimeSpan now) =>
+        agent.AssaultDestination is { } objective && (agent.AssaultBoundDestination != null || now >= agent.AssaultNextBound) &&
+        (agent.CoveringFor == null || now >= agent.CoveringUntil) && !AssaultInterrupted(uid, agent, now) &&
+        AssaultWeaponReady(uid) && (agent.AssaultBoundDestination != null || !CommittedMovement(agent) &&
+            (!agent.AssaultObjectiveSecured || TryAssaultApproach(uid, agent, objective, now, out var point) &&
+                point != Transform(uid).Coordinates));
+
+    // A soldier already in effective range can cover someone with ground left
+    // to take. Only the last observed position can justify leaving the objective.
+    private bool TryAssaultApproach(EntityUid uid, CMUExpeditionAgentComponent agent, EntityCoordinates objective,
+        TimeSpan now, out EntityCoordinates approach)
+    {
+        var start = Transform(uid).Coordinates;
+        approach = start;
+        if (agent.LastSeen is not { } seen || now >= agent.ForgetAt || !Exists(seen.EntityId) ||
+            Transform(seen.EntityId).MapID != Transform(uid).MapID || !_transform.InRange(objective, seen, agent.LeashRange))
+            return false;
+        var offset = _transform.ToCoordinates(start.EntityId, _transform.ToMapCoordinates(seen)).Position - start.Position;
+        var advance = offset.Length() - ApproachRange(uid, agent);
+        if (advance > 0.5f)
+            approach = start.Offset(Vector2.Normalize(offset) * Math.Min(advance, 6));
+        return true;
+    }
+
+    private void YieldAssaultBound(CMUExpeditionAgentComponent agent, TimeSpan now, string reason)
+    {
+        agent.AssaultDecision = reason;
+        if (agent.Duty != CMUSquadDuty.Advance)
+            return;
+        // Let a teammate with a different approach try before retrying this lane.
+        agent.AssaultNextBound = now + TimeSpan.FromSeconds(2);
+        RequestSquadRefresh(agent);
     }
 
     private bool AssaultExposureSafe(EntityUid uid, CMUExpeditionAgentComponent agent, EntityCoordinates start,

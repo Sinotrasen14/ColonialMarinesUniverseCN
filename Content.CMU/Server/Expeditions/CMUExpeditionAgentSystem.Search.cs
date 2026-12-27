@@ -60,14 +60,18 @@ public sealed partial class CMUExpeditionAgentSystem
         }
         // Emergency actions run before this controller. Suppression can pause an
         // investigation but cannot renew its deadline or override a hold order.
-        if (agent.HoldPosition || agent.LastDamage >= agent.RetreatDamage ||
-            agent.RecoveryUntil > now || agent.Duty is CMUSquadDuty.Recover or CMUSquadDuty.RearGuard ||
-            agent.SquadPhase == "withdraw" || now < agent.SuppressedUntil && agent.Stress >= 0.65f)
+        var hold = agent.HoldPosition ? "hold-order" :
+            agent.LastDamage >= agent.RetreatDamage ? "wounded" :
+            agent.RecoveryUntil > now || agent.Duty == CMUSquadDuty.Recover ? "recovering" :
+            agent.SquadPhase == "withdraw" ? agent.SquadPhaseReason :
+            now < agent.SuppressedUntil && agent.Stress >= 0.65f ? "suppressed" :
+            agent.Duty == CMUSquadDuty.RearGuard ? "rear-guard" : null;
+        if (hold != null)
         {
             agent.ContactInspectUntil = null;
             _steering.Unregister(uid);
             agent.State = CMUExpeditionAgentState.Watch;
-            Decision(agent, "search", "holding-under-orders-or-pressure");
+            Decision(agent, "search", hold);
             return true;
         }
         var inspectRange = !sound && agent.LastContactWasMelee ? agent.MeleeStandoffRange : 2.5f;

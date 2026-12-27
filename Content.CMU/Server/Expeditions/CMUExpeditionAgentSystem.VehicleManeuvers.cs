@@ -10,11 +10,11 @@ public sealed partial class CMUExpeditionAgentSystem
     private bool ApproachVehicleShot(EntityUid uid, CMUExpeditionAgentComponent agent, TimeSpan now)
     {
         if (!agent.AntiVehicle || now < agent.NextVehicleApproach || agent.Target is not { } target ||
-            !Visible(uid, target, agent.FireRange) || agent.Action != null ||
+            !VehicleBody(target) || !Visible(uid, target, agent.DetectionRange) || agent.Action != null ||
             agent.Treatment != null || agent.RushTarget != null || agent.FlareItem != null || agent.PendingWeapon != null ||
-            CommittedMovement(agent) || HasCoverCommitment(uid, agent, now) || now - agent.LastHit < TimeSpan.FromSeconds(1))
+            CommittedMovement(agent) || now - agent.LastHit < TimeSpan.FromSeconds(1))
             return false;
-        agent.NextVehicleApproach = now + TimeSpan.FromSeconds(3);
+        agent.NextVehicleApproach = now + TimeSpan.FromSeconds(0.75);
         var launcher = CarriedWeapons(uid).FirstOrDefault(weapon =>
             TryComp<CMUExpeditionWeaponRoleComponent>(weapon, out var role) && role.Rocket && WeaponAmmo(weapon) > 0);
         if (launcher == default || !TryComp<GunComponent>(launcher, out var rocket))
@@ -32,7 +32,7 @@ public sealed partial class CMUExpeditionAgentSystem
         // unseen contact or override a covering commitment simply to spend a rocket.
         var currentExposure = ExposureScore(uid, agent, start);
         var currentDistance = Vector2.Distance(_transform.ToMapCoordinates(start).Position, _transform.ToMapCoordinates(aim).Position);
-        var approaching = ArmedVehicle(target) && agent.RocketDecision == "rocket-out-of-range";
+        var approaching = agent.RocketDecision == "rocket-out-of-range";
         EntityCoordinates? chosen = null;
         var best = float.MinValue;
         foreach (var candidate in NearbySquadPositions(start, 3))

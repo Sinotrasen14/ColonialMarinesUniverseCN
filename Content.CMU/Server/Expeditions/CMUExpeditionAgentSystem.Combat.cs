@@ -85,11 +85,18 @@ public sealed partial class CMUExpeditionAgentSystem
             agent.RocketsFired++;
             agent.RocketDecision = "rocket-fired";
             agent.NextRocket = _timing.CurTime + TimeSpan.FromSeconds(20);
+            // Stagger actual launches, but do not make an AT team wait out the
+            // infantry fire-support cooldown when a vehicle appears.
+            agent.NextVehicleRocket = _timing.CurTime + TimeSpan.FromSeconds(1.5);
+            RequestSquadRefresh(agent);
             agent.NextWeaponChoice = _timing.CurTime;
             var squad = EntityQueryEnumerator<CMUExpeditionAgentComponent>();
             while (squad.MoveNext(out var other, out var buddy))
                 if (SameSquad(args.User, agent, other, buddy))
+                {
                     buddy.NextRocket = agent.NextRocket;
+                    buddy.NextVehicleRocket = agent.NextVehicleRocket;
+                }
         }
         if (agent.MovingFire && CanFireWhileMoving(args.User, agent))
         {
@@ -315,8 +322,9 @@ public sealed partial class CMUExpeditionAgentSystem
             !TryComp(target, out TransformComponent? transform))
         {
             // A guessed flash position is unsuitable for blast weapons or homing entity locks.
-            if (TryComp<CMUExpeditionWeaponRoleComponent>(gun.Owner, out var role) && role.Rocket ||
-                !TryFlashAim(uid, agent, out point))
+            if (TryComp<CMUExpeditionWeaponRoleComponent>(gun.Owner, out var role) && role.Rocket)
+                return false;
+            if (!TryFlashAim(uid, agent, out point))
             {
                 if (TryReturnFireAim(uid, agent, gun, out point))
                 {
