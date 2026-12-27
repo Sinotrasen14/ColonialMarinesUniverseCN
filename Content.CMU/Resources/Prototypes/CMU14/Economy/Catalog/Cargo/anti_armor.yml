@@ -23,6 +23,24 @@
         stockReplenishDelay: 900
         stockReplenishAmount: 1
 
+# CMU14: loose FOGO-ATGM items for the USCM, LACN, HAZOPS and RMC platoon catalogs.
+# The ASRS itemized store (and the airdrop tablets that use the same platoon reqlist)
+# offers these in the shared Anti-Armor category instead of only selling full bundles.
+- type: entity
+  abstract: true
+  id: CMUASRSFogoATGMItems
+  components:
+  - type: RequisitionsComputer
+    categories:
+    - name: Anti-Armor
+      entries:
+      - cost: 200
+        crate: CMUATGMMissile
+        cmuFactionVendorItem: true
+      - cost: 1200
+        crate: CMUATGMCase
+        cmuFactionVendorItem: true
+
 - type: entity
   parent: RMCCrateWeapons
   id: CMUCrateATGM
