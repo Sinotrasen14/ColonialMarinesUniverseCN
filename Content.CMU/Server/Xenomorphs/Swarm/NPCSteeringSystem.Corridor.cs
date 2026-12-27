@@ -64,7 +64,9 @@ public sealed partial class NPCSteeringSystem
             break;
         }
         _entSetPool.Return(nearby);
-        if (crowded)
+        // A lesser with its own close attack position can finish that step
+        // through passable siblings. Keep all terrain and fixture checks.
+        if (crowded && !(contact && IsSwarmLesser(uid)))
             return fallback;
 
         var (layer, mask) = _physics.GetHardCollision(uid);

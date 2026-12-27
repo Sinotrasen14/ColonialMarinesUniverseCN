@@ -42,12 +42,22 @@ public sealed partial class CMURunnerCombatSystem
                      order.Work == null && !a.Withdrawing && !a.PressingContact &&
                      !HasComp<ActiveDoAfterComponent>(uid);
         if (!recall && now - a.LastRifleHit < TimeSpan.FromSeconds(2)) return false;
-        if (now < order.Check) return true;
         if (!recall && brain.Target != null && now - brain.SeenAt < TimeSpan.FromSeconds(6)) return false;
         if (order.District > 0 && WoundFraction(uid) > .13f && _weeds.IsOnFriendlyWeeds(uid)) return false;
         if (a.Withdrawing && (!a.ReadyAtNest && WoundFraction(uid) > .05f ||
             now - a.LastRifleHit < TimeSpan.FromSeconds(6))) return false;
-        if (!recall && (VisibleRifle(uid, order.Frontline ? 6 : 10, out _) || WoundFraction(uid) > .35f)) return false;
+        // Contact can interrupt a long waypoint even while steering is still current.
+        if (!recall && now >= order.NextContactCheck)
+        {
+            order.NextContactCheck = now + TimeSpan.FromMilliseconds(100);
+            if (VisibleRifle(uid, order.Frontline ? 6 : 10, out _))
+            {
+                brain.NextThink = now;
+                return false;
+            }
+        }
+        if (now < order.Check) return true;
+        if (!recall && WoundFraction(uid) > .35f) return false;
         if (recall)
         {
             EndStrike(a);

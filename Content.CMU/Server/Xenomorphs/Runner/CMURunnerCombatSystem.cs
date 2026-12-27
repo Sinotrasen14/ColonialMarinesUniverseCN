@@ -110,7 +110,6 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
             ent.Comp.Target = attacker;
             ent.Comp.LastSeen = _xform.GetMoverCoordinates(attacker);
             ent.Comp.SeenAt = _time.CurTime;
-            ent.Comp.NextThink = _time.CurTime;
         }
         else if (ent.Comp.Target is {} target && attacker != target)
         {
@@ -123,11 +122,20 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
         RecordDamage(ent.Comp.IncomingHits, _time.CurTime, amount);
         if (!ent.Comp.IncomingByMarine.TryGetValue(attacker, out var source))
             ent.Comp.IncomingByMarine[attacker] = source = new();
+        // Interrupt a wait for the first hit of each burst, including crossfire.
+        // Sustained damage still accumulates, but does not force a think per pellet.
+        var alert = source.Count == 0 || _time.CurTime - source[^1].Time >= TimeSpan.FromMilliseconds(100);
+        if (alert)
+        {
+            ent.Comp.NextThink = _time.CurTime;
+            ent.Comp.NextPositionReview = default;
+        }
         RecordDamage(source, _time.CurTime, amount);
         ent.Comp.TookHit = true;
         if (TryComp<CMUCasteCoordinationComponent>(ent.Owner, out var member))
         {
             member.LastRifleHit = _time.CurTime;
+            if (alert) member.CheckPassage = default;
             if (amount > 0)
             {
                 RememberRifle(ent.Owner, member, attacker, _time.CurTime);
@@ -259,7 +267,7 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
                     continue;
                 ReviewCoverWait(uid, brain, ally, now);
             }
-            if (now < brain.NextThink)
+            if (now < brain.NextThink && !ContactChanged(uid, brain, now))
                 continue;
             brain.NextThink = now + TimeSpan.FromSeconds(ally == null ? 0.15 : 0.1);
             Think(uid, brain, now);
@@ -342,6 +350,28 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
             _speed.RefreshMovementSpeedModifiers(uid);
         brain.TookHit = false;
         brain.PassHits = 0;
+    }
+
+    // Only interrupt the wait on a change. Think still owns the decision to
+    // strike, keep cover, or disengage and all normal weapon/action checks.
+    private bool ContactChanged(EntityUid uid, CMURunnerCombatComponent brain, TimeSpan now)
+    {
+        if (brain.Target is not {} target)
+            return false;
+        if (TerminatingOrDeleted(target) || !CanHunt(uid, target))
+            return true;
+        if (brain.LastSeen is not {} last || now - brain.SeenAt > TimeSpan.FromMilliseconds(500) ||
+            !last.IsValid(EntityManager) || _xform.GetMoverCoordinates(target) == last)
+            return false;
+        var here = _xform.GetMapCoordinates(uid);
+        var there = _xform.GetMapCoordinates(target);
+        if (!here.InRange(there, 3f) || !_melee.TryGetWeapon(uid, out _, out var weapon) || weapon.NextAttack > now)
+            return false;
+        var reach = _range.GetUserLightAttackRange(uid, target, weapon);
+        if (here.InRange(_xform.ToMapCoordinates(last), reach) || !_interaction.InRangeUnobstructed(uid, target, reach))
+            return false;
+        brain.NextPositionReview = default;
+        return true;
     }
 
     private void Think(EntityUid uid, CMURunnerCombatComponent brain, TimeSpan now)

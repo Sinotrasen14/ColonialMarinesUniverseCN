@@ -127,11 +127,11 @@
   - type: CMURunnerCombat
   - type: CMUCasteCombat
     stance: Guard
-    opener: ActionXenoVomitBile
+    opener: CMUActionXenoFireSweep
     followUp: ActionXenoTailSlam
     pressMelee: true
     attacks:
-      ActionXenoVomitBile: 5
+      CMUActionXenoFireSweep: 4
       ActionXenoTailSlam: 2.3
 
 - type: entity

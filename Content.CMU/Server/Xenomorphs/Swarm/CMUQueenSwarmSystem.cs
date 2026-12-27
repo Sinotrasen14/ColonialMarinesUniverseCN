@@ -332,10 +332,16 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     CancelWork(member, agent);
                     if (traversal?.Route != null)
                         ClearTraversal(member, traversal);
-                    controller.AssignedTargets[hostile] = controller.AssignedTargets.GetValueOrDefault(hostile) + 1;
+                    var slot = controller.AssignedTargets.GetValueOrDefault(hostile);
+                    controller.AssignedTargets[hostile] = slot + 1;
                     var target = BlockingBarricade(member, hostile) ?? hostile;
-                    MoveTo(member, new EntityCoordinates(target, Vector2.Zero), target == hostile ? 0.2f : 0.6f);
-                    EnsureComp<NPCMeleeCombatComponent>(member).Target = target;
+                    var melee = EnsureComp<NPCMeleeCombatComponent>(member);
+                    melee.Target = target;
+                    melee.ExternalSteering = true;
+                    if (target != hostile)
+                        MoveTo(member, new EntityCoordinates(target, Vector2.Zero), 0.6f);
+                    else
+                        ApproachPrey(member, target, slot);
                     continue;
                 }
                 ThinkOrder(member, agent, targetAnchor, controller, i);
@@ -344,7 +350,11 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
             if (end >= count)
             {
                 controller.Cursor = 0;
-                controller.NextThink = _timing.CurTime + controller.ThinkInterval;
+                var interval = controller.ThinkInterval;
+                // Refresh occupied melee slots as prey moves. Keep idle work and sight scans sparse.
+                if (controller.AssignedTargets.Count > 0 && interval > TimeSpan.FromMilliseconds(150))
+                    interval = TimeSpan.FromMilliseconds(150);
+                controller.NextThink = _timing.CurTime + interval;
             }
         }
     }

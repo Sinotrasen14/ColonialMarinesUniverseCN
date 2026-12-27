@@ -48,7 +48,7 @@ public sealed partial class CMUXenoMarchComponent : Component
     public List<Vector2i> Route = new();
     public int Cursor;
     public EntityCoordinates? RallyCenter, RallyPost;
-    public TimeSpan Check, NextSeed;
+    public TimeSpan Check, NextContactCheck, NextSeed;
     public int District;
     public ResinSite? Site;
     public ResinModule? Module;

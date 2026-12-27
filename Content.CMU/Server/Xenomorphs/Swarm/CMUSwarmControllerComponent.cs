@@ -17,6 +17,7 @@ public sealed partial class CMUSwarmControllerComponent : Component
     [DataField] public TimeSpan TargetMemory = TimeSpan.FromSeconds(3);
     public TimeSpan NextSummon;
     public TimeSpan NextThink;
+    public TimeSpan NextDamageResponse;
     public bool Passive;
     public EntityUid? Anchor;
     public EntityUid? Marker;

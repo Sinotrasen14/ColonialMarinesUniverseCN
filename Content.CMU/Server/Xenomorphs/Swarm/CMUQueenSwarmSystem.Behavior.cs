@@ -49,6 +49,14 @@ public sealed partial class CMUQueenSwarmSystem
         Wake(ent, ent.Comp);
         ent.Comp.PauseUntil = TimeSpan.Zero;
         ent.Comp.NextSense = TimeSpan.Zero;
+        // The hive owns the scheduler. Wake it too, coalescing volleys across members.
+        if (_hive.GetHive(ent.Owner) is { } hive &&
+            TryComp<CMUSwarmControllerComponent>(hive.Owner, out var controller) && !controller.Passive &&
+            controller.NextThink > controller.NextDamageResponse)
+        {
+            controller.NextThink = TimeSpan.FromTicks(Math.Max(_timing.CurTime.Ticks, controller.NextDamageResponse.Ticks));
+            controller.NextDamageResponse = controller.NextThink + TimeSpan.FromMilliseconds(100);
+        }
     }
 
     private void SetSlow(EntityUid member, CMUSwarmAgentComponent agent, bool slow)
@@ -202,7 +210,7 @@ public sealed partial class CMUQueenSwarmSystem
     private bool Reached(EntityUid member, EntityCoordinates destination, float range) =>
         Transform(member).Coordinates.TryDistance(EntityManager, _transform, destination, out var distance) && distance <= range;
 
-    private void MoveTo(EntityUid member, EntityCoordinates destination, float range, bool group = false)
+    private void MoveTo(EntityUid member, EntityCoordinates destination, float range, bool group = false, bool contact = false)
     {
         if (Reached(member, destination, range))
         {
@@ -213,12 +221,13 @@ public sealed partial class CMUQueenSwarmSystem
         {
             if (current.Status == SteeringStatus.NoPath)
                 _steering.Unregister(member);
-            else if (current.Coordinates == destination)
+            else if (current.Coordinates == destination && current.ImmediateContactStep == contact)
                 return;
         }
         var steering = _steering.Register(member, destination);
         ConfigureSteering(steering, group);
         steering.Range = range;
+        steering.ImmediateContactStep = contact;
     }
 
     private bool WorkRunning(EntityUid member)
