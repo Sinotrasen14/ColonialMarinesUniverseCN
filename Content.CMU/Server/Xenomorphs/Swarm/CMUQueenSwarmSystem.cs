@@ -332,10 +332,16 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     CancelWork(member, agent);
                     if (traversal?.Route != null)
                         ClearTraversal(member, traversal);
-                    controller.AssignedTargets[hostile] = controller.AssignedTargets.GetValueOrDefault(hostile) + 1;
+                    var slot = controller.AssignedTargets.GetValueOrDefault(hostile);
+                    controller.AssignedTargets[hostile] = slot + 1;
                     var target = BlockingBarricade(member, hostile) ?? hostile;
-                    MoveTo(member, new EntityCoordinates(target, Vector2.Zero), target == hostile ? 0.2f : 0.6f);
-                    EnsureComp<NPCMeleeCombatComponent>(member).Target = target;
+                    var melee = EnsureComp<NPCMeleeCombatComponent>(member);
+                    melee.Target = target;
+                    melee.ExternalSteering = true;
+                    if (target != hostile)
+                        MoveTo(member, new EntityCoordinates(target, Vector2.Zero), 0.6f);
+                    else
+                        ApproachPrey(member, target, slot);
                     continue;
                 }
                 ThinkOrder(member, agent, targetAnchor, controller, i);

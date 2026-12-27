@@ -90,7 +90,9 @@ public sealed partial class NPCCombatSystem
         }
 
         // TODO: When I get parallel operators move this as NPC combat shouldn't be handling this.
-        _steering.Register(uid, new EntityCoordinates(component.Target, Vector2.Zero), steering);
+        // CMU14: _steering.Register(uid, new EntityCoordinates(component.Target, Vector2.Zero), steering);
+        if (!component.ExternalSteering)
+            _steering.Register(uid, new EntityCoordinates(component.Target, Vector2.Zero), steering);
 
         if (distance > _rmcMeleeWeapon.GetUserLightAttackRange(uid, component.Target, weapon))
         {

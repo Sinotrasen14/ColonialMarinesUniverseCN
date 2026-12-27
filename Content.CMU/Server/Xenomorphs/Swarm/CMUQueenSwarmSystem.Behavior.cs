@@ -202,7 +202,7 @@ public sealed partial class CMUQueenSwarmSystem
     private bool Reached(EntityUid member, EntityCoordinates destination, float range) =>
         Transform(member).Coordinates.TryDistance(EntityManager, _transform, destination, out var distance) && distance <= range;
 
-    private void MoveTo(EntityUid member, EntityCoordinates destination, float range, bool group = false)
+    private void MoveTo(EntityUid member, EntityCoordinates destination, float range, bool group = false, bool contact = false)
     {
         if (Reached(member, destination, range))
         {
@@ -213,12 +213,13 @@ public sealed partial class CMUQueenSwarmSystem
         {
             if (current.Status == SteeringStatus.NoPath)
                 _steering.Unregister(member);
-            else if (current.Coordinates == destination)
+            else if (current.Coordinates == destination && current.ImmediateContactStep == contact)
                 return;
         }
         var steering = _steering.Register(member, destination);
         ConfigureSteering(steering, group);
         steering.Range = range;
+        steering.ImmediateContactStep = contact;
     }
 
     private bool WorkRunning(EntityUid member)
