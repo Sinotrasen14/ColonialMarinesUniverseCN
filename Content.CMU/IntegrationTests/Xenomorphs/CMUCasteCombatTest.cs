@@ -696,7 +696,9 @@ public sealed class CMUCasteCombatTest : GameTest
             var heat = SEntMan.GetComponent<XenoHeatshieldComponent>(xeno);
             // With only enough heat for the leading row, a point-blank
             // target is outside the sweep even though it is inside range.
+#pragma warning disable RA0002 // Arrange the minimum-heat boundary before the real sweep runs.
             heat.Heat = heat.FireSweepMinHeat;
+#pragma warning restore RA0002
             var marine = SSpawnAtPosition("CMMobHuman", aim);
             SEntMan.EnsureComponent<MarineComponent>(marine);
             SEntMan.GetComponent<CMURunnerCombatComponent>(xeno).Target = marine;
@@ -740,7 +742,9 @@ public sealed class CMUCasteCombatTest : GameTest
                 xeno = SSpawnAtPosition("CMUXenoDefenderHeatshieldNPC", new EntityCoordinates(grid, 9.5f, 16.5f));
                 if (absorbing)
                 {
+#pragma warning disable RA0002 // Start the timing fixture in the middle of absorption.
                     SEntMan.GetComponent<XenoHeatshieldComponent>(xeno).Absorbing = true;
+#pragma warning restore RA0002
                     Server.System<XenoCrestSystem>().SetLowered((xeno, SEntMan.GetComponent<XenoCrestComponent>(xeno)), true);
                 }
                 var lead = SSpawnAtPosition("CMMobHuman", new EntityCoordinates(grid, 9.5f + distance, 16.5f));

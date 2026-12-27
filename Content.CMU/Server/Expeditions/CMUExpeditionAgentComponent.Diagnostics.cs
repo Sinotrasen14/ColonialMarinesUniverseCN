@@ -1,4 +1,5 @@
 using Content.Shared.DoAfter;
+using Robust.Shared.Map;
 
 namespace Content.Server.CMU14.Expeditions;
 
@@ -7,6 +8,13 @@ public sealed partial class CMUExpeditionAgentComponent
     public CMUExpeditionDiagnosticSnapshot? LastLivingDiagnostics;
     public TimeSpan? DiagnosticsStoppedAt;
     public string[] FrozenDecisionHistory = Array.Empty<string>();
+    public TimeSpan NextJournalCheck;
+    public TimeSpan NextJournalSample;
+    public TimeSpan JournalStillSince;
+    public MapCoordinates? JournalPosition;
+    public bool JournalStalled;
+    public bool JournalDown;
+    public string? JournalVehicleDecision;
 }
 
 // Only the volatile diagnostics erased by stopping are sampled. Inventory and
