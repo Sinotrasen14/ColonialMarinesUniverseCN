@@ -28,13 +28,16 @@ public sealed class CMUNuclearLoadoutTest : GameTest
         await Server.WaitAssertion(() =>
         {
             var prototypes = Server.ResolveDependency<IPrototypeManager>();
-            Assert.That(prototypes.Index<EntityPrototype>("CMUNuclearWarRule")
-                .TryComp<CMUNuclearWarRuleComponent>(out var rule, SEntMan.ComponentFactory), Is.True);
+            foreach (var mode in new[] { "CMUNuclearWarRule", "CMUCrashRule" })
+            {
+                Assert.That(prototypes.Index<EntityPrototype>(mode)
+                    .TryComp<CMUNuclearWarRuleComponent>(out var rule, SEntMan.ComponentFactory), Is.True);
 
-            var mob = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
-            var before = Tablets();
-            Server.System<NuclearWarSystem>().GiveStarterTablet(mob, job, rule);
-            Assert.That(Tablets() - before, Is.EqualTo(tablets));
+                var mob = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+                var before = Tablets();
+                Server.System<NuclearWarSystem>().GiveStarterTablet(mob, job, rule);
+                Assert.That(Tablets() - before, Is.EqualTo(tablets), mode);
+            }
         });
 
         int Tablets() => SEntMan.EntityQuery<MetaDataComponent>(true)
@@ -51,6 +54,7 @@ public sealed class CMUNuclearLoadoutTest : GameTest
             var crash = prototypes.Index<GamePresetPrototype>("Crash").Rules.Select(rule => rule.ToString()).ToList();
             Assert.That(nuclear, Does.Contain("CMUHuggerStripRule"));
             Assert.That(nuclear, Does.Not.Contain("CMUXenoMutationsRule"));
+            Assert.That(crash, Does.Contain("CMUHuggerStripRule"));
             Assert.That(crash, Does.Not.Contain("CMUXenoMutationsRule"));
         });
     }

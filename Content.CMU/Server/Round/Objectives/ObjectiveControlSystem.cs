@@ -37,6 +37,8 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     private readonly List<(EntityUid Uid, CMUObjectiveComponent Comp)> _allObjectives = new();
     private EntityUid _objectiveMasterUid = EntityUid.Invalid;
     private MapId _planetMapId = MapId.Nullspace;
+    /// <summary>A planet loaded ahead of the round that still needs its intel once the round starts.</summary>
+    private MapId? _pendingIntelMap;
     private ISawmill _logs = default!;
 
     /// <summary>True once a winning final objective has been activated.</summary>
@@ -52,6 +54,7 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         _logs = Logger.GetSawmill("objectives");
         SubscribeLocalEvent<PostGameMapLoad>(OnPostGameMapLoad);
         SubscribeLocalEvent<MapRemovedEvent>(OnMapRemoved);
+        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
         SubscribeLocalEvent<CMUObjectiveComponent, ComponentStartup>(OnObjectiveStartup);
         SubscribeLocalEvent<CMUObjectiveComponent, ComponentShutdown>(OnObjectiveShutdown);
         SubscribeLocalEvent<SpendWinPointsEvent>(OnSpendWinPoints);
@@ -61,6 +64,18 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     {
         if (ev.MapId == _planetMapId)
             _planetMapId = MapId.Nullspace;
+
+        if (ev.MapId == _pendingIntelMap)
+            _pendingIntelMap = null;
+    }
+
+    private void OnRunLevelChanged(GameRunLevelChangedEvent ev)
+    {
+        if (ev.New != GameRunLevel.InRound || _pendingIntelMap is not { } mapId)
+            return;
+
+        _pendingIntelMap = null;
+        ScheduleIntelSpawn(mapId);
     }
 
     public override void Shutdown()
@@ -223,6 +238,13 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
 
     private void ScheduleIntelSpawn(MapId mapId)
     {
+        // The planet loads shortly before the countdown ends, and the countdown can be extended for minutes after that.
+        if (_gameTicker.RunLevel == GameRunLevel.PreRoundLobby)
+        {
+            _pendingIntelMap = mapId;
+            return;
+        }
+
         var roundId = _gameTicker.RoundId;
         Timer.Spawn(IntelSpawnDelay, () =>
         {
