@@ -80,12 +80,6 @@ public sealed partial class CmuAppearanceOptions : BoxContainer
                     Loc.GetString("ui-options-crt-chat-row-tint-off")),
             ]);
 
-        // CMU14: prop terminals. Kept apart from the theme toggles above because they are about
-        // motion and sound, which people want to turn off without losing the look.
-        controller.AddOptionCheckBox(CCVars.CMUTerminalSounds, TerminalSoundsCheckBox);
-        controller.AddOptionPercentSlider(CCVars.CMUTerminalVolume, TerminalVolumeSlider);
-        controller.AddOptionCheckBox(CCVars.CMUTerminalCursorBlink, TerminalCursorBlinkCheckBox);
-        controller.AddOptionCheckBox(CCVars.CMUTerminalIconTint, TerminalIconTintCheckBox);
     }
 
     private void UpdateCrtUiOptionsVisibility()

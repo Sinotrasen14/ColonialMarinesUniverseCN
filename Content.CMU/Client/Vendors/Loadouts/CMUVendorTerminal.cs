@@ -27,8 +27,8 @@ namespace Content.Client.CMU14.Vendors.Loadouts;
 /// </summary>
 /// <remarks>
 ///     Follows the player's settings: the phosphor colour and effect strengths come from the CRT
-///     theme, the tube pass only runs while the menu effect is on, and the cursor, icon tint and sounds
-///     follow the terminal options. Reduced motion stops the blink.
+///     theme, the tube pass only runs while the menu effect is on, and the sounds follow the interface
+///     volume. Reduced motion stops the blink.
 ///     With the theme off the screen falls back to the plain palette.
 /// </remarks>
 public sealed class CMUVendorTerminal
@@ -291,9 +291,9 @@ public sealed class CMUVendorTerminal
 
     /// <summary>
     ///     How an item's icon is tinted on the screen: drawn in the phosphor, the way a monochrome tube
-    ///     would show it, while staying recognisable. Untinted with the theme or the option off.
+    ///     would show it, while staying recognisable. Untinted with the theme off.
     /// </summary>
-    public Color IconTint => StyleNano.CrtUiEnabled && _system.IconTint
+    public Color IconTint => StyleNano.CrtUiEnabled
         ? Color.InterpolateBetween(Color.White, CrtTerminalPalette.Accent, TintStrength)
         : Color.White;
 }
@@ -444,7 +444,7 @@ public sealed class TerminalHeader
 }
 
 /// <summary>
-///     The client side of the loadout terminals: their settings, keypress sounds and the names they show.
+///     The client side of the loadout terminals: their keypress sounds and the names they show.
 /// </summary>
 /// <remarks>
 ///     Sounds go through the audio manager directly, like the interface click, rather than as
@@ -462,7 +462,7 @@ public sealed partial class CMUVendorTerminalSystem : EntitySystem
     private const string SoundPath = "/Audio/CMU14/Interface/Terminal/";
     private const int KeypressCount = 4;
 
-    private const float KeypressGain = 0.45f;
+    private const float KeypressGain = 0.36f;
 
     private readonly List<IAudioSource> _keypresses = new();
     private bool _loaded;
@@ -477,9 +477,7 @@ public sealed partial class CMUVendorTerminalSystem : EntitySystem
     }
 
     /// <summary>Whether the prompt cursor should blink.</summary>
-    public bool CursorBlinks => _cfg.GetCVar(CCVars.CMUTerminalCursorBlink) && !_cfg.GetCVar(CCVars.ReducedMotion);
-
-    public bool IconTint => _cfg.GetCVar(CCVars.CMUTerminalIconTint);
+    public bool CursorBlinks => !_cfg.GetCVar(CCVars.ReducedMotion);
 
     /// <summary>An item's name, or a line saying it is gone when a loadout still lists one that was removed.</summary>
     public string ItemName(string proto)
@@ -498,7 +496,8 @@ public sealed partial class CMUVendorTerminalSystem : EntitySystem
     /// <summary>One key of the terminal's keyboard, never the same recording twice running.</summary>
     public void PlayKeypress()
     {
-        if (!Load() || _keypresses.Count == 0)
+        Load();
+        if (_keypresses.Count == 0)
             return;
 
         var index = _random.Next(_keypresses.Count);
@@ -507,18 +506,15 @@ public sealed partial class CMUVendorTerminalSystem : EntitySystem
 
         _lastKeypress = index;
         var source = _keypresses[index];
-        source.Gain = KeypressGain * _random.NextFloat(0.8f, 1f) * _cfg.GetCVar(CCVars.CMUTerminalVolume) * _cfg.GetCVar(CCVars.InterfaceVolume);
+        source.Gain = KeypressGain * _random.NextFloat(0.8f, 1f) * _cfg.GetCVar(CCVars.InterfaceVolume);
         source.Restart();
     }
 
-    /// <summary>Loads the sounds the first time one is wanted, and says whether sounds are on.</summary>
-    private bool Load()
+    /// <summary>Loads the sounds the first time one is wanted.</summary>
+    private void Load()
     {
-        if (!_cfg.GetCVar(CCVars.CMUTerminalSounds))
-            return false;
-
         if (_loaded)
-            return true;
+            return;
 
         _loaded = true;
         for (var i = 1; i <= KeypressCount; i++)
@@ -526,7 +522,6 @@ public sealed partial class CMUVendorTerminalSystem : EntitySystem
             if (Create($"{SoundPath}keypress_{i}.ogg") is { } source)
                 _keypresses.Add(source);
         }
-        return true;
     }
 
     private IAudioSource? Create(string path)

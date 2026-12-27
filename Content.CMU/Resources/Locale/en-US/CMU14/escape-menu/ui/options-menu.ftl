@@ -87,12 +87,3 @@ cmu-ui-options-vault-on-bump = Vault by walking into ledges and railings
 cmu-ui-options-vault-on-bump-tooltip = Walking into a ledge or railing you can vault over starts vaulting it. Tables and barricades are left out. Keep pushing into it to finish, or step away to cancel.
 cmu-ui-options-no-shake-when-resting = Stay down when resting
 cmu-ui-options-no-shake-when-resting-tooltip = While you lie down on purpose, others can't shake you back up. Being stunned, knocked down or unconscious still lets them.
-
-cmu-ui-options-terminal = Terminals
-cmu-ui-options-terminal-sounds = Terminal sounds
-cmu-ui-options-terminal-sounds-tooltip = Keypress sounds on the loadout terminals.
-cmu-ui-options-terminal-volume = Terminal volume
-cmu-ui-options-terminal-cursor-blink = Blinking terminal cursor
-cmu-ui-options-terminal-cursor-blink-tooltip = Off keeps the cursor lit. Reduced motion also stops the blink.
-cmu-ui-options-terminal-icon-tint = Tint item icons to the screen colour
-cmu-ui-options-terminal-icon-tint-tooltip = Off shows items in their own colours, which is easier to tell apart.

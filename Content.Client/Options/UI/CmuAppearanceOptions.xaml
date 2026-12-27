@@ -21,17 +21,5 @@
     <ui:OptionDropDown Name="ChatRowTintDropDown"
            Title="{Loc 'ui-options-crt-chat-row-tint'}"
            ToolTip="{Loc 'ui-options-crt-chat-row-tint-tooltip'}" />
-    <!-- CMU14: prop terminals (loadout vendors) -->
-    <Label Text="{Loc 'cmu-ui-options-terminal'}" StyleClasses="LabelKeyText" Margin="0 6 0 0" />
-    <CheckBox Name="TerminalSoundsCheckBox"
-              Text="{Loc 'cmu-ui-options-terminal-sounds'}"
-              ToolTip="{Loc 'cmu-ui-options-terminal-sounds-tooltip'}" />
-    <ui:OptionSlider Name="TerminalVolumeSlider" Title="{Loc 'cmu-ui-options-terminal-volume'}" />
-    <CheckBox Name="TerminalCursorBlinkCheckBox"
-              Text="{Loc 'cmu-ui-options-terminal-cursor-blink'}"
-              ToolTip="{Loc 'cmu-ui-options-terminal-cursor-blink-tooltip'}" />
-    <CheckBox Name="TerminalIconTintCheckBox"
-              Text="{Loc 'cmu-ui-options-terminal-icon-tint'}"
-              ToolTip="{Loc 'cmu-ui-options-terminal-icon-tint-tooltip'}" />
 
 </BoxContainer>

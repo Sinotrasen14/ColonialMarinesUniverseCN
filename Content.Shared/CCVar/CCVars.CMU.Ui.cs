@@ -235,23 +235,4 @@ public sealed partial class CCVars
     /// </summary>
     public static readonly CVarDef<bool> CMUCrtMenuEffect =
         CVarDef.Create("cmu.crt_menu_effect", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
-    /// <summary>Keypress sounds on prop terminals.</summary>
-    public static readonly CVarDef<bool> CMUTerminalSounds =
-        CVarDef.Create("cmu.terminal_sounds", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
-    /// <summary>Volume of terminal sounds, on top of the interface volume.</summary>
-    public static readonly CVarDef<float> CMUTerminalVolume =
-        CVarDef.Create("cmu.terminal_volume", 0.8f, CVar.CLIENTONLY | CVar.ARCHIVE);
-
-    /// <summary>Blinks the prompt cursor on prop terminals. Off leaves it lit. Reduced motion also stops it.</summary>
-    public static readonly CVarDef<bool> CMUTerminalCursorBlink =
-        CVarDef.Create("cmu.terminal_cursor_blink", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
-    /// <summary>
-    ///     Draws item icons on prop terminals in the phosphor colour, as a monochrome tube would. Off
-    ///     shows them in their own colours, which is easier to tell apart.
-    /// </summary>
-    public static readonly CVarDef<bool> CMUTerminalIconTint =
-        CVarDef.Create("cmu.terminal_icon_tint", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 }
