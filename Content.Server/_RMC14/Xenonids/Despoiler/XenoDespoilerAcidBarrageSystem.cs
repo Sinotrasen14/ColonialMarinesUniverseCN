@@ -72,6 +72,12 @@ public sealed partial class XenoDespoilerAcidBarrageSystem : EntitySystem
         if (args.SenderSession.AttachedEntity is not { } uid)
             return;
 
+        StartCharge(uid, msg.Target); // CMU14
+    }
+
+    // CMU14: shared entry point for player input and server-controlled castes.
+    public void StartCharge(EntityUid uid, NetCoordinates target)
+    {
         if (!_despoilerQuery.HasComp(uid) || !_armedQuery.HasComp(uid) || _chargingQuery.HasComp(uid))
             return;
 
@@ -85,7 +91,8 @@ public sealed partial class XenoDespoilerAcidBarrageSystem : EntitySystem
         charging.StartedAt = _timing.CurTime;
         charging.ExpiresAt = _timing.CurTime + TimeSpan.FromSeconds(action.MaxChargeSeconds);
         charging.Empowered = _catalyze.IsEmpowered(uid, Comp<XenoDespoilerComponent>(uid));
-        charging.Target = msg.Target;
+        // CMU14: charging.Target = msg.Target;
+        charging.Target = target; // CMU14
         charging.SpeedMultiplier = action.ChargingSpeedMultiplier;
         Dirty(uid, charging);
 
@@ -98,6 +105,12 @@ public sealed partial class XenoDespoilerAcidBarrageSystem : EntitySystem
         if (args.SenderSession.AttachedEntity is not { } uid)
             return;
 
+        ReleaseCharge(uid, msg.Target); // CMU14
+    }
+
+    // CMU14: use the same native volley and cooldown for a server-controlled release.
+    public void ReleaseCharge(EntityUid uid, NetCoordinates target)
+    {
         if (!TryComp<XenoDespoilerComponent>(uid, out var comp))
             return;
 
@@ -110,7 +123,8 @@ public sealed partial class XenoDespoilerAcidBarrageSystem : EntitySystem
             return;
         }
 
-        var coords = GetCoordinates(msg.Target);
+        // CMU14: var coords = GetCoordinates(msg.Target);
+        var coords = GetCoordinates(target); // CMU14
         if (!coords.IsValid(EntityManager))
             coords = GetCoordinates(charge.Target);
 

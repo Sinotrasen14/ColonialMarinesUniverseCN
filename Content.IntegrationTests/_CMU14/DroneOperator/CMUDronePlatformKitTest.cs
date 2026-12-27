@@ -12,7 +12,7 @@ namespace Content.IntegrationTests.CMU14.DroneOperator;
 [TestFixture]
 public sealed class CMUDronePlatformKitTest
 {
-    [TestCase(CMUDronePlatform.Humanoid, "CMUDroneBodyFrame", 13)]
+    [TestCase(CMUDronePlatform.Humanoid, "CMUDroneBodyFrame", 14)]
     [TestCase(CMUDronePlatform.Tracked, "CMUCombatDroneHull", 7)]
     [TestCase(CMUDronePlatform.Flamer, "CMUFlamerDroneHull", 7)]
     public async Task InGameChoiceUnpacksOneKitThroughTheUi(CMUDronePlatform platform, string hullId, int itemCount)
@@ -54,7 +54,10 @@ public sealed class CMUDronePlatformKitTest
             Assert.That(entities.EntityExists(kit), Is.False);
             var contents = entities.GetComponent<StorageComponent>(pack).Container.ContainedEntities;
             Assert.That(contents, Has.Count.EqualTo(itemCount));
-            Assert.That(contents.Select(uid => entities.GetComponent<MetaDataComponent>(uid).EntityPrototype!.ID), Does.Contain(hullId));
+            var items = contents.Select(uid => entities.GetComponent<MetaDataComponent>(uid).EntityPrototype!.ID);
+            Assert.That(items, Does.Contain(hullId));
+            if (platform == CMUDronePlatform.Humanoid)
+                Assert.That(items, Has.Exactly(1).EqualTo("CMUDroneModuleMelee"));
             Assert.That(entities.System<CMUDronePlatformKitSystem>().TrySelectPlatform((kit, kitComponent), user, platform), Is.False);
             Assert.That(contents, Has.Count.EqualTo(itemCount), "A second redemption must not duplicate the supplies.");
         });

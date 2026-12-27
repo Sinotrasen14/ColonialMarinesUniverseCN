@@ -44,6 +44,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.CMU14.Round;
@@ -51,6 +52,15 @@ namespace Content.IntegrationTests.CMU14.Round;
 public sealed class CMUGunGameTestLateJoin : GameTest
 {
     public override PoolSettings PoolSettings => new() { Dirty = true, InLobby = true };
+
+    private void SetArena(GameTicker ticker)
+    {
+        // Use a fixed, compact planet so the join tests don't depend on the size of a random map's initial state.
+        var preset = Server.ResolveDependency<ISerializationManager>()
+            .CreateCopy(ticker.FindGamePreset("CMUGunGame")!, notNullableOverride: true);
+        preset.SupportedPlanets = ["CMUPlanetFortMcNeil"];
+        ticker.SetGamePreset(preset);
+    }
 
     [TestCase(false), TestCase(true), CancelAfter(300000)]
     public async Task FullRimKeepsAnObserverViewUntilASpawnOpens(bool readyAtStart)
@@ -62,7 +72,7 @@ public sealed class CMUGunGameTestLateJoin : GameTest
         EntityUid blocker = default;
         await Server.WaitAssertion(() =>
         {
-            ticker.SetGamePreset("CMUGunGame");
+            SetArena(ticker);
             ticker.ToggleReady(ServerSession!, readyAtStart);
             ticker.StartRound(true);
             rule = SEntMan.EntityQuery<CMUGunGameRuleComponent>().Single();
@@ -125,7 +135,7 @@ public sealed class CMUGunGameTestLateJoin : GameTest
             var config = Server.ResolveDependency<IConfigurationManager>();
             config.SetCVar(CCVars.OocEnableDuringRound, false);
             config.SetCVar(CCVars.OocEnabled, true);
-            ticker.SetGamePreset("CMUGunGame");
+            SetArena(ticker);
             ticker.StartRound(true);
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
             Assert.That(config.GetCVar(CCVars.OocEnabled), Is.True);

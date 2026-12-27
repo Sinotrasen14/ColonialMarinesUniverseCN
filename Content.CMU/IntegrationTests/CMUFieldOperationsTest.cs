@@ -186,14 +186,15 @@ public sealed class CMUFieldOperationsTest : GameTest
     }
 
     [Test]
-    public async Task OrdinaryXenoSpeechIsUnchanged()
+    public async Task OrdinaryXenoSpeechUsesHiveVocabularyAndPreservesCase()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var xeno = SSpawnAtPosition("CMXenoDrone", map.GridCoords);
             const string message = "BRO, landing zone, LZ, sniper and marines";
-            Assert.That(Server.System<CMChatSystem>().SanitizeMessageReplaceWords(xeno, message), Is.EqualTo(message));
+            Assert.That(Server.System<CMChatSystem>().SanitizeMessageReplaceWords(xeno, message),
+                Is.EqualTo("SISTER, landing zone, METAL BIRD PERCH, long spitter and tall hosts"));
         });
     }
 

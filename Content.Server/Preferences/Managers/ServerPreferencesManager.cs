@@ -507,7 +507,7 @@ namespace Content.Server.Preferences.Managers
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
-                await _db.SaveSelectedCharacterIndexAsync(message.MsgChannel.UserId, message.SelectedCharacterIndex);
+                await SavePreference(userId, prefsData, () => _db.SaveSelectedCharacterIndexAsync(userId, index, prefsData.Writes)); // CMU14
             }
         }
 
@@ -551,7 +551,7 @@ namespace Content.Server.Preferences.Managers
             SelectedCharacterChanged?.Invoke(userId);
 
             if (ShouldStorePrefs(session.Channel.AuthType))
-                await _db.SaveCharacterSlotAsync(userId, profile, slot);
+                await SavePreference(userId, prefsData, () => _db.SaveCharacterSlotAsync(userId, profile, slot, prefsData.Writes)); // CMU14
         }
 
         public async Task SetConstructionFavorites(NetUserId userId, List<ProtoId<ConstructionPrototype>> favorites)
@@ -567,7 +567,7 @@ namespace Content.Server.Preferences.Managers
 
             var session = _playerManager.GetSessionById(userId);
             if (ShouldStorePrefs(session.Channel.AuthType))
-                await _db.SaveConstructionFavoritesAsync(userId, favorites);
+                await SavePreference(userId, prefsData, () => _db.SaveConstructionFavoritesAsync(userId, favorites, prefsData.Writes)); // CMU14
         }
 
         private async void HandleDeleteCharacterMessage(MsgDeleteCharacter message)
@@ -621,11 +621,11 @@ namespace Content.Server.Preferences.Managers
             {
                 if (nextSlot != null)
                 {
-                    await _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value);
+                    await SavePreference(userId, prefsData, () => _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value, prefsData.Writes)); // CMU14
                 }
                 else
                 {
-                    await _db.SaveCharacterSlotAsync(userId, null, slot);
+                    await SavePreference(userId, prefsData, () => _db.SaveCharacterSlotAsync(userId, null, slot, prefsData.Writes)); // CMU14
                 }
             }
         }
@@ -661,7 +661,7 @@ namespace Content.Server.Preferences.Managers
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
-                await _db.SaveConstructionFavoritesAsync(userId, validatedList);
+                await SavePreference(userId, prefsData, () => _db.SaveConstructionFavoritesAsync(userId, validatedList, prefsData.Writes)); // CMU14
             }
         }
 
@@ -691,7 +691,7 @@ namespace Content.Server.Preferences.Managers
 
                 async Task LoadPrefs()
                 {
-                    var prefs = await GetOrCreatePreferencesAsync(session.UserId, cancel);
+                    var prefs = await GetOrCreatePreferencesAsync(session.UserId, cancel, prefsData.Writes); // CMU14
                     prefsData.Prefs = ConvertPreferences(prefs);
                 }
             }
@@ -775,9 +775,9 @@ namespace Content.Server.Preferences.Managers
             return null;
         }
 
-        private async Task<Preference> GetOrCreatePreferencesAsync(NetUserId userId, CancellationToken cancel)
+        private async Task<Preference> GetOrCreatePreferencesAsync(NetUserId userId, CancellationToken cancel, CMUPlayerWrites writes) // CMU14
         {
-            var prefs = await _db.GetPlayerPreferencesAsync(userId, cancel);
+            var prefs = await _db.GetPlayerPreferencesAsync(userId, cancel, writes); // CMU14
             if (prefs is null)
             {
                 // The player has no characters, so the Company assigns them one
@@ -789,7 +789,7 @@ namespace Content.Server.Preferences.Managers
                 var profile = HumanoidCharacterProfile.Random(speciesToBlacklist);
                 profile = profile.WithJobFromCvar(_cfg);
 
-                return await _db.InitPrefsAsync(userId, profile, cancel);
+                return await _db.InitPrefsAsync(userId, profile, cancel, writes); // CMU14
             }
 
             return prefs;
@@ -841,8 +841,21 @@ namespace Content.Server.Preferences.Managers
             return loginType.HasStaticUserId();
         }
 
+        // CMU14 Begin: warn only the session that attempted the stale edit.
+        private Task SavePreference(NetUserId user, PlayerPrefData data, Func<Task> save)
+        {
+            return data.Writes.Run(save, () =>
+            {
+                if (_cachedPlayerPrefs.GetValueOrDefault(user) == data && _playerManager.TryGetSessionById(user, out var player))
+                    _dependencies.Resolve<Content.Server.Chat.Managers.IChatManager>()
+                        .DispatchServerMessage(player, Loc.GetString("cmu-stale-character"));
+            });
+        }
+        // CMU14 End
+
         private sealed class PlayerPrefData
         {
+            public readonly CMUPlayerWrites Writes = new(); // CMU14
             public bool PrefsLoaded;
             public PlayerPreferences? Prefs;
         }
