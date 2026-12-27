@@ -54,6 +54,8 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     public TimeSpan NextBalanceCheck;
     /// <summary>The verdict admins last heard.</summary>
     public CMUBalanceVerdict BalanceVerdict;
+    /// <summary>The balance checks of the round, for the chart in the dynamic balance panel.</summary>
+    public readonly List<CMUBalanceSample> BalanceHistory = new();
 
     public CMURoundStatisticsWinner? CheckElimination(bool marines, bool xenos)
     {

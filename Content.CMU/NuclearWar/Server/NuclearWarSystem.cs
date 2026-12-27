@@ -73,6 +73,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         InitializeHijack();
         InitializePower();
         InitializeEconomy();
+        InitializeBalance();
         InitializeBuildings();
         InitializeDrills();
         InitializeIncome();

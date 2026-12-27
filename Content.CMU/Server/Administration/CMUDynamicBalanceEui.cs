@@ -10,6 +10,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.CMU14.Administration;
 using Content.Shared.CMU14.CCVar;
 using Content.Shared.CMU14.Eord;
+using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Database;
 using Content.Shared.Eui;
 using Robust.Shared.Configuration;
@@ -55,7 +56,8 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         _config.GetCVar(CMUEordCCVars.Enabled),
         _config.GetCVar(AU14CCVars.GovforPerTierThreeSlot),
         _config.GetCVar(AU14CCVars.GovforPerXenoSlot),
-        _config.GetCVar(AU14CCVars.AutoBalance));
+        _config.GetCVar(AU14CCVars.AutoBalance),
+        CMUBalanceWeights.Read(_config));
 
     public override EuiStateBase GetNewState()
     {
@@ -68,8 +70,9 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         }
 
         hives.Sort((left, right) => StringComparer.Ordinal.Compare(left.Name, right.Name));
-        return new CMUDynamicBalanceState(GetValues(), hives, _entities.System<NuclearWarSystem>().GetBalanceScore(),
-            _config.GetCVar(AU14CCVars.XenoBalanceShift));
+        var war = _entities.System<NuclearWarSystem>();
+        return new CMUDynamicBalanceState(GetValues(), hives, war.GetBalanceScore(),
+            _config.GetCVar(AU14CCVars.XenoBalanceShift), war.GetBalanceHistory());
     }
 
     public override void HandleMessage(EuiMessageBase msg)
@@ -95,8 +98,18 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
                 _config.SetCVar(AU14CCVars.GovforPerTierThreeSlot, values.GovforPerTierThree);
                 _config.SetCVar(AU14CCVars.GovforPerXenoSlot, values.GovforPerXeno);
                 _config.SetCVar(AU14CCVars.AutoBalance, values.AutoBalance);
+                values.Weights.Write(_config);
                 _adminLog.Add(LogType.Action, LogImpact.High,
                     $"{Player.Name} changed dynamic balance from {old} to {values}");
+                break;
+
+            case CMUDynamicBalanceShiftMsg shift:
+                var before = _config.GetCVar(AU14CCVars.XenoBalanceShift);
+                if (!_entities.System<NuclearWarSystem>().TrySetBalanceShift(shift.Shift))
+                    return;
+
+                _adminLog.Add(LogType.Action, LogImpact.High,
+                    $"{Player.Name} changed the xeno balance shift from {before} to {_config.GetCVar(AU14CCVars.XenoBalanceShift)}");
                 break;
 
             case CMUDynamicBalanceLarvaMsg larva when larva.Delta is 1 or -1:

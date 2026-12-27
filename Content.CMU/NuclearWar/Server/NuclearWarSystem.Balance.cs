@@ -20,31 +20,66 @@ public sealed partial class NuclearWarSystem
 
     private static readonly TimeSpan BalanceCheckInterval = TimeSpan.FromMinutes(1);
 
+    /// <summary>Four hours of checks.</summary>
+    private const int BalanceHistoryLimit = 240;
+
+    private void InitializeBalance()
+    {
+        // Whatever an admin sets by hand afterwards stays.
+        Subs.CVar(_cfg, AU14CCVars.AutoBalance, on =>
+        {
+            if (!on)
+                SetBalanceShift(0);
+        });
+    }
+
     private void UpdateBalance(CMUNuclearWarRuleComponent rule)
     {
-        if (!_cfg.GetCVar(AU14CCVars.AutoBalance))
-        {
-            rule.NextBalanceCheck = default;
-            rule.BalanceVerdict = default;
-            SetBalanceShift(0);
-            return;
-        }
-
         if (Timing.CurTime < rule.NextBalanceCheck || GetBalanceScore() is not { } score)
             return;
 
-        rule.NextBalanceCheck = Timing.CurTime + BalanceCheckInterval;
-        var shift = score.NextShift(_cfg.GetCVar(AU14CCVars.XenoBalanceShift));
-        SetBalanceShift(shift);
+        var auto = _cfg.GetCVar(AU14CCVars.AutoBalance);
+        var shift = _cfg.GetCVar(AU14CCVars.XenoBalanceShift);
+        if (auto)
+            shift = score.NextShift(shift);
+
+        ApplyBalance(rule, score, shift);
         // The shift moves nearly every minute; only a new verdict is worth telling.
         if (rule.BalanceVerdict == score.Verdict)
             return;
 
         rule.BalanceVerdict = score.Verdict;
+        if (!auto)
+            return;
+
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"Automatic balance set the xeno shift to {shift} at {score.GovforPoints} govfor and {score.XenoPoints} xeno points");
         _chat.SendAdminAnnouncement(Loc.GetString("cmu-dynamic-balance-announcement", ("verdict", score.VerdictText),
             ("shift", CMUBalanceScore.ShiftText(shift))));
+    }
+
+    /// <summary>
+    ///     Sets the shift at once. Automatic balance, while on, moves it on from there a minute later. False outside
+    ///     Nuclear War and Crash.
+    /// </summary>
+    public bool TrySetBalanceShift(float shift)
+    {
+        if (!float.IsFinite(shift) || Active() is not { } rule || GetBalanceScore() is not { } score)
+            return false;
+
+        ApplyBalance(rule, score, MathF.Round(Math.Clamp(shift, -1, 1), 2));
+        return true;
+    }
+
+    public List<CMUBalanceSample> GetBalanceHistory() => Active() is { } rule ? [.. rule.BalanceHistory] : [];
+
+    private void ApplyBalance(CMUNuclearWarRuleComponent rule, CMUBalanceScore score, float shift)
+    {
+        rule.NextBalanceCheck = Timing.CurTime + BalanceCheckInterval;
+        SetBalanceShift(shift);
+        if (rule.BalanceHistory.Count >= BalanceHistoryLimit)
+            rule.BalanceHistory.RemoveAt(0);
+        rule.BalanceHistory.Add(new CMUBalanceSample((float) GameTicker.RoundDuration().TotalMinutes, score.Shift, shift));
     }
 
     private void SetBalanceShift(float shift)
@@ -62,7 +97,8 @@ public sealed partial class NuclearWarSystem
         if (Active() == null)
             return null;
 
-        int ground = 0, ship = 0, xenos = 0, xenoPoints = 0;
+        int ground = 0, ship = 0;
+        var tiers = new int[5];
         var query = EntityQueryEnumerator<MobStateComponent, MindContainerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var mob, out var mind, out var transform))
         {
@@ -74,8 +110,7 @@ public sealed partial class NuclearWarSystem
                 if (!IsHiveFighter(uid) || HasComp<XenoParasiteComponent>(uid))
                     continue;
 
-                xenos++;
-                xenoPoints += CMUBalanceScore.TierPoints(xeno.DisplayTier);
+                tiers[Math.Clamp(xeno.DisplayTier, 0, 4)]++;
             }
             else if (Marine(uid) && !_threat.IsEliminated(uid, mob))
             {
@@ -86,6 +121,7 @@ public sealed partial class NuclearWarSystem
             }
         }
 
-        return new CMUBalanceScore(ground, ship, xenos, xenoPoints);
+        return new CMUBalanceScore(CMUBalanceWeights.Read(_cfg), ground, ship,
+            tiers[0], tiers[1], tiers[2], tiers[3], tiers[4]);
     }
 }

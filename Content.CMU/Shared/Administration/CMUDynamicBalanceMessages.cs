@@ -14,16 +14,19 @@ public readonly record struct CMUDynamicBalanceValues(
     bool EordEnabled,
     int GovforPerTierThree,
     int GovforPerXeno,
-    bool AutoBalance)
+    bool AutoBalance,
+    CMUBalanceWeights Weights)
 {
-    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5, true);
+    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5, true,
+        CMUBalanceWeights.Default);
 
     public const int MaxRespawnMinutes = 120;
     public const int MaxGovforPerSlot = 100;
 
     public bool IsValid => IsMultiplier(DamageReceived) && IsMultiplier(Speed) && IsMultiplier(DamageDealt) &&
         RespawnMinutes is >= 0 and <= MaxRespawnMinutes &&
-        GovforPerTierThree is >= 0 and <= MaxGovforPerSlot && GovforPerXeno is >= 0 and <= MaxGovforPerSlot;
+        GovforPerTierThree is >= 0 and <= MaxGovforPerSlot && GovforPerXeno is >= 0 and <= MaxGovforPerSlot &&
+        Weights.IsValid;
 
     private static bool IsMultiplier(float value) => float.IsFinite(value) && value is >= 0f and <= 10f;
 }
@@ -33,7 +36,7 @@ public readonly record struct CMUDynamicBalanceHive(NetEntity Id, string Name, i
 
 [Serializable, NetSerializable]
 public sealed class CMUDynamicBalanceState(CMUDynamicBalanceValues values, List<CMUDynamicBalanceHive> hives,
-    CMUBalanceScore? score, float shift) : EuiStateBase
+    CMUBalanceScore? score, float shift, List<CMUBalanceSample> history) : EuiStateBase
 {
     public readonly CMUDynamicBalanceValues Values = values;
     public readonly List<CMUDynamicBalanceHive> Hives = hives;
@@ -41,12 +44,20 @@ public sealed class CMUDynamicBalanceState(CMUDynamicBalanceValues values, List<
     public readonly CMUBalanceScore? Score = score;
     /// <summary>The automatic balance shift now applied, from 1, weakening xenos, to -1.</summary>
     public readonly float Shift = shift;
+    public readonly List<CMUBalanceSample> History = history;
 }
 
 [Serializable, NetSerializable]
 public sealed class CMUDynamicBalanceSetMsg(CMUDynamicBalanceValues values) : EuiMessageBase
 {
     public readonly CMUDynamicBalanceValues Values = values;
+}
+
+/// <summary>Sets the balance shift at once.</summary>
+[Serializable, NetSerializable]
+public sealed class CMUDynamicBalanceShiftMsg(float shift) : EuiMessageBase
+{
+    public readonly float Shift = shift;
 }
 
 [Serializable, NetSerializable]

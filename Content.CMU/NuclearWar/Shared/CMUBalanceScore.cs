@@ -4,28 +4,18 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.CMU14.NuclearWar;
 
 /// <summary>
-///     How the living sides of Nuclear War and Crash compare. Five govfor on the planet are worth one xeno halfway
-///     between tier 1 and tier 2. Burrowed larvae, buildings and resources are left out.
+///     How the living sides of Nuclear War and Crash compare. By default five govfor on the planet are worth
+///     one xeno halfway between tier 1 and tier 2. Xenos count by their displayed tier, 4 being the Queen and the King.
+///     Burrowed larvae, buildings and resources are left out.
 /// </summary>
 [Serializable, NetSerializable]
-public readonly record struct CMUBalanceScore(int Ground, int Ship, int Xenos, int XenoPoints)
+public readonly record struct CMUBalanceScore(CMUBalanceWeights Weights, int Ground, int Ship,
+    int TierZero, int TierOne, int TierTwo, int TierThree, int TierFour)
 {
-    /// <summary>Five of these make 200, the middle of tier 1 (180) and tier 2 (220).</summary>
-    public const int GroundPoints = 40;
-    /// <summary>60% of <see cref="GroundPoints"/>: govfor who aren't on the planet.</summary>
-    public const int ShipPoints = 24;
+    public int GovforPoints => Ground * Weights.Ground + Ship * Weights.Ship;
 
-    public int GovforPoints => Ground * GroundPoints + Ship * ShipPoints;
-
-    /// <summary>What a living xeno is worth by its displayed tier, 4 being the Queen and the King.</summary>
-    public static int TierPoints(int tier) => tier switch
-    {
-        <= 0 => 80,
-        1 => 180,
-        2 => 220,
-        3 => 240,
-        _ => 260,
-    };
+    public int XenoPoints => TierZero * CMUBalanceWeights.TierZero + TierOne * Weights.TierOne + TierTwo * Weights.TierTwo +
+        TierThree * Weights.TierThree + TierFour * Weights.TierFour;
 
     /// <summary>Even within a 5:4 lead for either side; beyond 2:1 the lead is large.</summary>
     public CMUBalanceVerdict Verdict

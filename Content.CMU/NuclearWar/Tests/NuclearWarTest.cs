@@ -56,8 +56,20 @@ public sealed class NuclearWarTest
     [TestCase(0, 0, 0, CMUBalanceVerdict.Even)]
     public void FiveGovforMatchOneXenoBetweenTierOneAndTwo(int ground, int ship, int xenoPoints, CMUBalanceVerdict verdict)
     {
-        Assert.That(CMUBalanceScore.TierPoints(1) + CMUBalanceScore.TierPoints(2), Is.EqualTo(CMUBalanceScore.GroundPoints * 10));
-        Assert.That(new CMUBalanceScore(ground, ship, 0, xenoPoints).Verdict, Is.EqualTo(verdict));
+        var weights = CMUBalanceWeights.Default;
+        Assert.That(weights.TierOne + weights.TierTwo, Is.EqualTo(weights.Ground * 10));
+        Assert.That(Score(ground, ship, xenoPoints).Verdict, Is.EqualTo(verdict));
+    }
+
+    private static CMUBalanceScore Score(int ground, int ship, int xenoPoints) =>
+        new(CMUBalanceWeights.Default with { TierOne = xenoPoints }, ground, ship, 0, 1, 0, 0, 0);
+
+    [Test]
+    public void BalanceScoreAddsUpEveryUnit()
+    {
+        var score = new CMUBalanceScore(new CMUBalanceWeights(40, 24, 180, 220, 240, 260), 13, 2, 1, 1, 1, 1, 1);
+        Assert.That(score.GovforPoints, Is.EqualTo(568));
+        Assert.That(score.XenoPoints, Is.EqualTo(980));
     }
 
     [TestCase(400, 0)]
@@ -69,7 +81,7 @@ public sealed class NuclearWarTest
     [TestCase(0, -1)]
     public void BalanceShiftRunsFromMinusOneToOne(int xenoPoints, float shift)
     {
-        Assert.That(new CMUBalanceScore(10, 0, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
+        Assert.That(Score(10, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
     }
 
     [TestCase(200, 0, -0.2f)]
@@ -78,7 +90,7 @@ public sealed class NuclearWarTest
     [TestCase(400, 0.1f, 0)]
     public void BalanceShiftMovesOneStepAtATime(int xenoPoints, float current, float next)
     {
-        Assert.That(new CMUBalanceScore(10, 0, 0, xenoPoints).NextShift(current), Is.EqualTo(next).Within(0.001f));
+        Assert.That(Score(10, 0, xenoPoints).NextShift(current), Is.EqualTo(next).Within(0.001f));
     }
 
     [Test]

@@ -78,6 +78,25 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<float> XenoBalanceShift =
         CVarDef.Create("cmu.xeno_balance_shift", 0f, CVar.REPLICATED | CVar.SERVER);
 
+    // What a living govfor on the planet or elsewhere, and a living xeno of each tier, adds to its side of the balance score.
+    public static readonly CVarDef<int> BalancePointsGround =
+        CVarDef.Create("cmu.balance_points_ground", 40, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsShip =
+        CVarDef.Create("cmu.balance_points_ship", 24, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsTierOne =
+        CVarDef.Create("cmu.balance_points_tier_one", 180, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsTierTwo =
+        CVarDef.Create("cmu.balance_points_tier_two", 220, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsTierThree =
+        CVarDef.Create("cmu.balance_points_tier_three", 240, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsTierFour =
+        CVarDef.Create("cmu.balance_points_tier_four", 260, CVar.SERVERONLY);
+
     // Hours in a role needed for each playtime medal on non-xeno jobs. Platinum is the highest medal.
     // Xeno rank icons in the playtime stats window keep using the rmc.playtime_*_medal_time_hours cvars.
     public static readonly CVarDef<int> PlaytimeMedalBronzeHours =
