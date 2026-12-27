@@ -57,6 +57,7 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         _config.GetCVar(AU14CCVars.GovforPerTierThreeSlot),
         _config.GetCVar(AU14CCVars.GovforPerXenoSlot),
         _config.GetCVar(AU14CCVars.AutoBalance),
+        _config.GetCVar(AU14CCVars.XenoBalanceArmor),
         CMUBalanceWeights.Read(_config));
 
     public override EuiStateBase GetNewState()
@@ -98,6 +99,7 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
                 _config.SetCVar(AU14CCVars.GovforPerTierThreeSlot, values.GovforPerTierThree);
                 _config.SetCVar(AU14CCVars.GovforPerXenoSlot, values.GovforPerXeno);
                 _config.SetCVar(AU14CCVars.AutoBalance, values.AutoBalance);
+                _config.SetCVar(AU14CCVars.XenoBalanceArmor, values.BalanceArmor);
                 values.Weights.Write(_config);
                 _adminLog.Add(LogType.Action, LogImpact.High,
                     $"{Player.Name} changed dynamic balance from {old} to {values}");

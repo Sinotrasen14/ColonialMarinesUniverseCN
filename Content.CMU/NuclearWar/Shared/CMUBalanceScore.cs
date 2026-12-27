@@ -72,11 +72,15 @@ public readonly record struct CMUBalanceScore(CMUBalanceWeights Weights, int Gro
         _ => "cmu-dynamic-balance-score-even",
     });
 
-    /// <summary>A shift and what it does to the xeno multipliers.</summary>
-    public static string ShiftText(float shift)
+    /// <summary>What a shift adds to xeno armor, when a full one is worth <paramref name="full"/>.</summary>
+    public static int ArmorShift(float shift, int full) => (int) MathF.Round(-shift * full);
+
+    /// <summary>A shift and what it does to xenos.</summary>
+    public static string ShiftText(float shift, int fullArmor)
     {
         return Loc.GetString("cmu-dynamic-balance-shift", ("shift", Signed(shift)), ("received", Signed(shift * DamageShift)),
-            ("speed", Signed(-shift * SpeedShift)), ("dealt", Signed(-shift * DamageShift)));
+            ("speed", Signed(-shift * SpeedShift)), ("dealt", Signed(-shift * DamageShift)),
+            ("armor", ArmorShift(shift, fullArmor).ToString("+0;-0;0", CultureInfo.InvariantCulture)));
 
         static string Signed(float value) => value.ToString("+0.00;-0.00;0", CultureInfo.InvariantCulture);
     }

@@ -78,6 +78,10 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<float> XenoBalanceShift =
         CVarDef.Create("cmu.xeno_balance_shift", 0f, CVar.REPLICATED | CVar.SERVER);
 
+    /// <summary>Armor a full shift takes from xenos, or adds to them, when their damage is worked out. 0 for none.</summary>
+    public static readonly CVarDef<int> XenoBalanceArmor =
+        CVarDef.Create("cmu.xeno_balance_armor", 5, CVar.REPLICATED | CVar.SERVER);
+
     // What a living govfor on the planet or elsewhere, and a living xeno of each tier, adds to its side of the balance score.
     public static readonly CVarDef<int> BalancePointsGround =
         CVarDef.Create("cmu.balance_points_ground", 40, CVar.SERVERONLY);

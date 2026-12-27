@@ -66,7 +66,9 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     private readonly LineEdit _tierThree = new() { MinWidth = 95 };
     private readonly LineEdit _xenoSlots = new() { MinWidth = 95 };
     private readonly Label _verdict = new();
-    private readonly GridContainer _scoreTable = new() { Columns = 4, HSeparationOverride = 12 };
+    // GridContainer swaps the two separations when it places its children, so unless they are equal the rows run over
+    // whatever is below the table.
+    private readonly GridContainer _scoreTable = new() { Columns = 4, HSeparationOverride = 6, VSeparationOverride = 6 };
     private readonly ScoreRow _ground;
     private readonly ScoreRow _ship;
     private readonly ScoreRow _govfor;
@@ -81,6 +83,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     private readonly Label _shiftPick = new() { MinWidth = 50 };
     private readonly Label _shift = new();
     private readonly CheckBox _autoBalance = new() { Text = Loc.GetString("cmu-dynamic-balance-auto") };
+    private readonly LineEdit _balanceArmor = new() { MinWidth = 95 };
     private readonly Label _feedback = new();
     private readonly BoxContainer _hiveList = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4 };
     private readonly Button _apply;
@@ -161,6 +164,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
                 _verdict,
                 _shift,
                 _autoBalance,
+                CreateFactorRow("cmu-dynamic-balance-armor", _balanceArmor),
                 new BoxContainer
                 {
                     SeparationOverride = 6,
@@ -185,7 +189,22 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
             Orientation = BoxContainer.LayoutOrientation.Vertical,
             Children =
             {
-                new BoxContainer { VerticalExpand = true, Children = { root, score } },
+                new BoxContainer
+                {
+                    VerticalExpand = true,
+                    Children =
+                    {
+                        root,
+                        // Scrolls on screens too low for the whole column.
+                        new ScrollContainer
+                        {
+                            HorizontalExpand = true,
+                            HScrollEnabled = false,
+                            ReturnMeasure = true,
+                            Children = { score },
+                        },
+                    },
+                },
                 _feedback,
                 new BoxContainer { Children = { _apply, _reset } },
             },
@@ -237,7 +256,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
             _shiftPick.Text = state.Shift.ToString("+0.00;-0.00;0", CultureInfo.InvariantCulture);
         }
 
-        _shift.Text = CMUBalanceScore.ShiftText(state.Shift);
+        _shift.Text = CMUBalanceScore.ShiftText(state.Shift, state.Values.BalanceArmor);
         if (_currentValues != state.Values)
         {
             _currentValues = state.Values;
@@ -304,6 +323,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         _respawnEnabled.Pressed = values.RespawnEnabled;
         _eordEnabled.Pressed = values.EordEnabled;
         _autoBalance.Pressed = values.AutoBalance;
+        _balanceArmor.Text = values.BalanceArmor.ToString(CultureInfo.InvariantCulture);
         SetPoints(_ground, values.Weights.Ground);
         SetPoints(_ship, values.Weights.Ship);
         SetPoints(_tierOne, values.Weights.TierOne);
@@ -323,6 +343,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
             !int.TryParse(_respawnMinutes.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var respawnMinutes) ||
             !int.TryParse(_tierThree.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var tierThree) ||
             !int.TryParse(_xenoSlots.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var xenoSlots) ||
+            !int.TryParse(_balanceArmor.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var balanceArmor) ||
             !TryGetPoints(_ground, out var ground) || !TryGetPoints(_ship, out var ship) ||
             !TryGetPoints(_tierOne, out var one) || !TryGetPoints(_tierTwo, out var two) ||
             !TryGetPoints(_tierThreePoints, out var three) || !TryGetPoints(_tierFour, out var four))
@@ -332,7 +353,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         }
 
         var values = new CMUDynamicBalanceValues(received, speed, dealt, _respawnEnabled.Pressed, respawnMinutes, _eordEnabled.Pressed,
-            tierThree, xenoSlots, _autoBalance.Pressed, new CMUBalanceWeights(ground, ship, one, two, three, four));
+            tierThree, xenoSlots, _autoBalance.Pressed, balanceArmor, new CMUBalanceWeights(ground, ship, one, two, three, four));
         if (!values.IsValid)
         {
             _feedback.Text = Loc.GetString("cmu-dynamic-balance-invalid");

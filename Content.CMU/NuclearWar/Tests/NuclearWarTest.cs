@@ -84,6 +84,16 @@ public sealed class NuclearWarTest
         Assert.That(Score(10, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
     }
 
+    [TestCase(1, 5, -5)]
+    [TestCase(-1, 5, 5)]
+    [TestCase(-0.2f, 5, 1)]
+    [TestCase(0, 5, 0)]
+    [TestCase(1, 0, 0)]
+    public void BalanceShiftMovesArmor(float shift, int full, int armor)
+    {
+        Assert.That(CMUBalanceScore.ArmorShift(shift, full), Is.EqualTo(armor));
+    }
+
     [TestCase(200, 0, -0.2f)]
     [TestCase(200, -0.9f, -1)]
     [TestCase(800, -1, -0.8f)]

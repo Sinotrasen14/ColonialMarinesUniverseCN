@@ -55,7 +55,7 @@ public sealed partial class NuclearWarSystem
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"Automatic balance set the xeno shift to {shift} at {score.GovforPoints} govfor and {score.XenoPoints} xeno points");
         _chat.SendAdminAnnouncement(Loc.GetString("cmu-dynamic-balance-announcement", ("verdict", score.VerdictText),
-            ("shift", CMUBalanceScore.ShiftText(shift))));
+            ("shift", CMUBalanceScore.ShiftText(shift, _cfg.GetCVar(AU14CCVars.XenoBalanceArmor)))));
     }
 
     /// <summary>
