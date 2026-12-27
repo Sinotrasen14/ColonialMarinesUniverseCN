@@ -1,0 +1,18 @@
+# CMU14: squad leaders get an action that announces to their own squad only.
+- type: entity
+  id: CMUActionSquadAnnouncement
+  parent: ActionMarineBase
+  name: Squad Announcement
+  description: Send an announcement to your squad. Only squadmates can see it.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    backgroundOn:
+      sprite: _RMC14/Actions/xeno_actions.rsi
+      state: template_on_big
+    icon:
+      sprite: _RMC14/Objects/Devices/command_tablet.rsi
+      state: cotablet
+    useDelay: 60
+  - type: InstantAction
+    event: !type:CMUSquadAnnouncementActionEvent
