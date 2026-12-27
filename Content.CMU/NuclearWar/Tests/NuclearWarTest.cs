@@ -62,14 +62,14 @@ public sealed class NuclearWarTest
     }
 
     private static CMUBalanceScore Score(int ground, int ship, int xenoPoints) =>
-        new(CMUBalanceWeights.Default with { TierOne = xenoPoints }, ground, ship, 0, 1, 0, 0, 0);
+        new(CMUBalanceWeights.Default with { TierOne = xenoPoints }, ground, ship, 0, 1, 0, 0, 0, 0);
 
     [Test]
     public void BalanceScoreAddsUpEveryUnit()
     {
-        var score = new CMUBalanceScore(new CMUBalanceWeights(40, 24, 180, 220, 240, 260), 13, 2, 1, 1, 1, 1, 1);
+        var score = new CMUBalanceScore(new CMUBalanceWeights(40, 24, 180, 220, 240, 260, 3), 13, 2, 1, 1, 1, 1, 1, 7);
         Assert.That(score.GovforPoints, Is.EqualTo(568));
-        Assert.That(score.XenoPoints, Is.EqualTo(980));
+        Assert.That(score.XenoPoints, Is.EqualTo(1001));
     }
 
     [TestCase(400, 0)]

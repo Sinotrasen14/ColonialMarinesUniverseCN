@@ -37,6 +37,10 @@ public sealed partial class CMUXenoMutationsRuleComponent : Component
     [DataField]
     public float ReactorIncome = 1;
 
+    /// <summary>Added to a mutation's cost for each one the xeno already has, every tier counted.</summary>
+    [DataField]
+    public int CostPerMutation = 3;
+
     /// <summary>Castes with no biomass, so no mutations either, by xeno role.</summary>
     [DataField]
     public HashSet<string> Excluded = ["CMXenoLarva", "CMXenoParasite", "CMXenoLesserDrone", "CMXenoQueen"];
@@ -56,6 +60,10 @@ public sealed partial class CMUBiomassComponent : Component
     [ViewVariables]
     public List<ProtoId<CMUXenoMutationPrototype>> Mutations = new();
 
+    /// <summary>What the mutations cost, refunded on evolving.</summary>
+    [ViewVariables]
+    public int Spent;
+
     public EntityUid? Action;
 }
 
@@ -72,6 +80,10 @@ public sealed partial class CMUMutationRegenerationComponent : Component
 
     [DataField]
     public TimeSpan Interval = TimeSpan.FromSeconds(5);
+
+    /// <summary>Damage stops the healing for this long.</summary>
+    [DataField]
+    public TimeSpan DamagePause = TimeSpan.FromSeconds(10);
 
     public TimeSpan NextHeal;
 }

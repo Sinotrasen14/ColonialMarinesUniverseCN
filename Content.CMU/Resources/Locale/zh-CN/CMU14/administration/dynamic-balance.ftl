@@ -35,6 +35,7 @@ cmu-dynamic-balance-unit-tier-three = 异形 T3
 cmu-dynamic-balance-unit-tier-two = 异形 T2
 cmu-dynamic-balance-unit-tier-one = 异形 T1
 cmu-dynamic-balance-unit-tier-zero = 异形 T0（幼虫）
+cmu-dynamic-balance-unit-mutation = 异形突变（按已买个数，每级算一个）
 cmu-dynamic-balance-unit-xenos = 异形合计
 cmu-dynamic-balance-set-shift = 立即设为
 cmu-dynamic-balance-chart-applied = 实际

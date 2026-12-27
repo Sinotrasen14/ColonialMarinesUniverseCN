@@ -1,4 +1,5 @@
 using Content.Server.Chat.Managers;
+using Content.Server.CMU14.XenoMutations;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared.CMU14.Administration;
@@ -46,7 +47,6 @@ public sealed partial class NuclearWarSystem
             var step = Math.Clamp(_cfg.GetCVar(AU14CCVars.BalanceShiftStep), 0, CMUDynamicBalanceValues.MaxShiftStep);
             shift = score.NextShift(shift, step);
         }
-
 
         ApplyBalance(rule, score, shift);
         // The shift moves nearly every minute; only a new verdict is worth telling.
@@ -102,7 +102,7 @@ public sealed partial class NuclearWarSystem
         if (Active() == null)
             return null;
 
-        int ground = 0, ship = 0;
+        int ground = 0, ship = 0, mutations = 0;
         var tiers = new int[5];
         var query = EntityQueryEnumerator<MobStateComponent, MindContainerComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var mob, out var mind, out var transform))
@@ -116,6 +116,7 @@ public sealed partial class NuclearWarSystem
                     continue;
 
                 tiers[Math.Clamp(xeno.DisplayTier, 0, 4)]++;
+                mutations += CompOrNull<CMUBiomassComponent>(uid)?.Mutations.Count ?? 0;
             }
             else if (Marine(uid) && !_threat.IsEliminated(uid, mob))
             {
@@ -127,6 +128,6 @@ public sealed partial class NuclearWarSystem
         }
 
         return new CMUBalanceScore(CMUBalanceWeights.Read(_cfg), ground, ship,
-            tiers[0], tiers[1], tiers[2], tiers[3], tiers[4]);
+            tiers[0], tiers[1], tiers[2], tiers[3], tiers[4], mutations);
     }
 }

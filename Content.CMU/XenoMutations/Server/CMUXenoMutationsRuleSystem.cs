@@ -165,7 +165,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
                 Loc.GetString("cmu-mutation-option",
                     ("category", Loc.GetString($"cmu-mutation-category-{m.Category}")),
                     ("name", Loc.GetString(m.Name)),
-                    ("cost", m.Cost)),
+                    ("cost", Price(rule, ent.Comp, m))),
                 new CMUMutationChosenEvent(m.ID),
                 tooltip: Loc.GetString(m.Description)))
             .ToList();
@@ -174,15 +174,29 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
         var message = Loc.GetString("cmu-mutation-shop-message",
             ("biomass", (int) ent.Comp.Biomass),
             ("max", (int) rule.MaxBiomass),
+            ("step", rule.CostPerMutation),
             ("owned", owned.Count == 0 ? Loc.GetString("cmu-mutation-none") : string.Join("、", owned)));
         _dialog.OpenOptions(ent, Loc.GetString("cmu-mutation-shop-title"), options, message);
     }
 
-    /// <summary>Not yet bought, and the tier below already is.</summary>
-    private static bool CanBuy(CMUBiomassComponent biomass, CMUXenoMutationPrototype mutation)
+    /// <summary>
+    ///     Not yet bought, and either the next tier of a bought mutation or the first of its category: like TGMC, a xeno
+    ///     has one mutation of each category.
+    /// </summary>
+    private bool CanBuy(CMUBiomassComponent biomass, CMUXenoMutationPrototype mutation)
     {
-        return !biomass.Mutations.Contains(mutation.ID) &&
-               (mutation.Upgrades is not { } below || biomass.Mutations.Contains(below));
+        if (biomass.Mutations.Contains(mutation.ID))
+            return false;
+
+        if (mutation.Upgrades is { } below)
+            return biomass.Mutations.Contains(below);
+
+        return !biomass.Mutations.Any(id => _protos.TryIndex(id, out var owned) && owned.Category == mutation.Category);
+    }
+
+    private static int Price(CMUXenoMutationsRuleComponent rule, CMUBiomassComponent biomass, CMUXenoMutationPrototype mutation)
+    {
+        return mutation.Cost + rule.CostPerMutation * biomass.Mutations.Count;
     }
 
     /// <summary>The bought mutations not replaced by a higher tier.</summary>
@@ -209,14 +223,16 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
             !_protos.TryIndex(args.Mutation, out var mutation) || !CanBuy(ent.Comp, mutation))
             return;
 
-        if (ent.Comp.Biomass < mutation.Cost)
+        var price = Price(rule, ent.Comp, mutation);
+        if (ent.Comp.Biomass < price)
         {
             _popup.PopupEntity(Loc.GetString("cmu-mutation-too-poor",
-                ("cost", mutation.Cost), ("biomass", (int) ent.Comp.Biomass)), ent, ent, PopupType.SmallCaution);
+                ("cost", price), ("biomass", (int) ent.Comp.Biomass)), ent, ent, PopupType.SmallCaution);
             return;
         }
 
-        ent.Comp.Biomass -= mutation.Cost;
+        ent.Comp.Biomass -= price;
+        ent.Comp.Spent += price;
         if (mutation.Upgrades is { } below && _protos.TryIndex(below, out var replaced))
             EntityManager.RemoveComponents(ent, replaced.Components);
 
@@ -233,7 +249,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
             !TryComp(args.NewXeno, out XenoComponent? xeno) || rule.Excluded.Contains(xeno.Role))
             return;
 
-        var refund = old.Mutations.Sum(id => _protos.TryIndex(id, out var mutation) ? mutation.Cost : 0);
+        var refund = old.Spent;
         EnsureBiomass(args.NewXeno).Biomass = old.Biomass + refund;
         if (refund > 0)
         {

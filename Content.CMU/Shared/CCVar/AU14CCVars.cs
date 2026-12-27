@@ -105,6 +105,10 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<int> BalancePointsTierFour =
         CVarDef.Create("cmu.balance_points_tier_four", 260, CVar.SERVERONLY);
 
+    /// <summary>For each mutation a living xeno has bought, every tier counted.</summary>
+    public static readonly CVarDef<int> BalancePointsMutation =
+        CVarDef.Create("cmu.balance_points_mutation", 3, CVar.SERVERONLY);
+
     // Hours in a role needed for each playtime medal on non-xeno jobs. Platinum is the highest medal.
     // Xeno rank icons in the playtime stats window keep using the rmc.playtime_*_medal_time_hours cvars.
     public static readonly CVarDef<int> PlaytimeMedalBronzeHours =

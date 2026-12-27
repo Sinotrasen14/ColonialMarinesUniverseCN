@@ -77,6 +77,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     private readonly ScoreRow _tierTwo;
     private readonly ScoreRow _tierThreePoints;
     private readonly ScoreRow _tierFour;
+    private readonly ScoreRow _mutations;
     private readonly ScoreRow _xenos;
     private readonly CMUBalanceChart _chart = new();
     private readonly Slider _shiftSlider = new() { MinValue = -1, MaxValue = 1, HorizontalExpand = true, MinWidth = 220 };
@@ -142,6 +143,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         _tierTwo = AddScoreRow("tier-two");
         _tierOne = AddScoreRow("tier-one");
         _tierZero = AddScoreRow("tier-zero", false);
+        _mutations = AddScoreRow("mutation");
         _xenos = AddScoreRow("xenos", false);
 
         _shiftSlider.OnValueChanged += _ => _shiftPick.Text = Picked().ToString("+0.00;-0.00;0", CultureInfo.InvariantCulture);
@@ -244,7 +246,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
 
     public void UpdateState(CMUDynamicBalanceState state)
     {
-        UpdateScore(state.Score ?? new CMUBalanceScore(state.Values.Weights, 0, 0, 0, 0, 0, 0, 0));
+        UpdateScore(state.Score ?? new CMUBalanceScore(state.Values.Weights, 0, 0, 0, 0, 0, 0, 0, 0));
         _verdict.Text = state.Score is { } score
             ? Loc.GetString("cmu-dynamic-balance-verdict", ("verdict", score.VerdictText))
             : Loc.GetString("cmu-dynamic-balance-score-none");
@@ -305,6 +307,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         _tierTwo.Set(score.TierTwo, weights.TierTwo, score.TierTwo * weights.TierTwo);
         _tierThreePoints.Set(score.TierThree, weights.TierThree, score.TierThree * weights.TierThree);
         _tierFour.Set(score.TierFour, weights.TierFour, score.TierFour * weights.TierFour);
+        _mutations.Set(score.Mutations, weights.Mutation, score.Mutations * weights.Mutation);
         _xenos.Set(score.TierZero + score.TierOne + score.TierTwo + score.TierThree + score.TierFour, null, score.XenoPoints);
     }
 
@@ -333,6 +336,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         SetPoints(_tierTwo, values.Weights.TierTwo);
         SetPoints(_tierThreePoints, values.Weights.TierThree);
         SetPoints(_tierFour, values.Weights.TierFour);
+        SetPoints(_mutations, values.Weights.Mutation);
         _respawnMinutes.Text = values.RespawnMinutes.ToString(CultureInfo.InvariantCulture);
         _tierThree.Text = values.GovforPerTierThree.ToString(CultureInfo.InvariantCulture);
         _xenoSlots.Text = values.GovforPerXeno.ToString(CultureInfo.InvariantCulture);
@@ -350,7 +354,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
             !float.TryParse(_shiftStep.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var shiftStep) ||
             !TryGetPoints(_ground, out var ground) || !TryGetPoints(_ship, out var ship) ||
             !TryGetPoints(_tierOne, out var one) || !TryGetPoints(_tierTwo, out var two) ||
-            !TryGetPoints(_tierThreePoints, out var three) || !TryGetPoints(_tierFour, out var four))
+            !TryGetPoints(_tierThreePoints, out var three) || !TryGetPoints(_tierFour, out var four) ||
+            !TryGetPoints(_mutations, out var mutation))
         {
             _feedback.Text = Loc.GetString("cmu-dynamic-balance-invalid");
             return;
@@ -358,7 +363,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
 
         var values = new CMUDynamicBalanceValues(received, speed, dealt, _respawnEnabled.Pressed, respawnMinutes, _eordEnabled.Pressed,
             tierThree, xenoSlots, _autoBalance.Pressed, balanceArmor, shiftStep,
-            new CMUBalanceWeights(ground, ship, one, two, three, four));
+            new CMUBalanceWeights(ground, ship, one, two, three, four, mutation));
         if (!values.IsValid)
         {
             _feedback.Text = Loc.GetString("cmu-dynamic-balance-invalid");

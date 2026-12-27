@@ -10,12 +10,12 @@ namespace Content.Shared.CMU14.NuclearWar;
 /// </summary>
 [Serializable, NetSerializable]
 public readonly record struct CMUBalanceScore(CMUBalanceWeights Weights, int Ground, int Ship,
-    int TierZero, int TierOne, int TierTwo, int TierThree, int TierFour)
+    int TierZero, int TierOne, int TierTwo, int TierThree, int TierFour, int Mutations)
 {
     public int GovforPoints => Ground * Weights.Ground + Ship * Weights.Ship;
 
     public int XenoPoints => TierZero * CMUBalanceWeights.TierZero + TierOne * Weights.TierOne + TierTwo * Weights.TierTwo +
-        TierThree * Weights.TierThree + TierFour * Weights.TierFour;
+        TierThree * Weights.TierThree + TierFour * Weights.TierFour + Mutations * Weights.Mutation;
 
     /// <summary>Even within a 5:4 lead for either side; beyond 2:1 the lead is large.</summary>
     public CMUBalanceVerdict Verdict

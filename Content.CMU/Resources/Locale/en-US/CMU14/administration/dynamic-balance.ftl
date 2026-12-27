@@ -35,6 +35,7 @@ cmu-dynamic-balance-unit-tier-three = Xeno tier 3
 cmu-dynamic-balance-unit-tier-two = Xeno tier 2
 cmu-dynamic-balance-unit-tier-one = Xeno tier 1
 cmu-dynamic-balance-unit-tier-zero = Xeno tier 0 (larva)
+cmu-dynamic-balance-unit-mutation = Xeno mutations (bought, each tier counts)
 cmu-dynamic-balance-unit-xenos = Xeno total
 cmu-dynamic-balance-set-shift = Set now
 cmu-dynamic-balance-chart-applied = Applied
