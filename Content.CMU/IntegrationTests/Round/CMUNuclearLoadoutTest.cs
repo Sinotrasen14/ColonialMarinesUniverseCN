@@ -53,9 +53,9 @@ public sealed class CMUNuclearLoadoutTest : GameTest
             var nuclear = prototypes.Index<GamePresetPrototype>("NuclearWar").Rules.Select(rule => rule.ToString()).ToList();
             var crash = prototypes.Index<GamePresetPrototype>("Crash").Rules.Select(rule => rule.ToString()).ToList();
             Assert.That(nuclear, Does.Contain("CMUHuggerStripRule"));
-            Assert.That(nuclear, Does.Not.Contain("CMUXenoMutationsRule"));
+            Assert.That(nuclear, Does.Contain("CMUXenoMutationsRule"));
             Assert.That(crash, Does.Contain("CMUHuggerStripRule"));
-            Assert.That(crash, Does.Not.Contain("CMUXenoMutationsRule"));
+            Assert.That(crash, Does.Contain("CMUXenoMutationsRule"));
         });
     }
 
