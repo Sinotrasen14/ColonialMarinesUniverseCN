@@ -539,7 +539,6 @@ public sealed partial class XenoHeatshieldSystem
         var intensity = (int) MathF.Round(8f + 32f * MathF.Sqrt(t));
         var burnDuration = (int) MathF.Round(8f + 42f * t);
         var lifetime = xeno.Comp.FireSweepTileLifetime;
-        var tiles = Math.Max(1, (int) MathF.Ceiling(17f * t));
 
         xeno.Comp.Heat = 0;
         Dirty(xeno);
@@ -548,42 +547,50 @@ public sealed partial class XenoHeatshieldSystem
         UpdateHeatAura(xeno);
         UpdateHeatAlert(xeno);
 
-        var origin = _transform.GetMapCoordinates(xeno);
-        var target = _transform.ToMapCoordinates(args.Target);
-        var direction = GetCardinalDirection(origin, target, xeno);
-        var coords = _transform.GetMoverCoordinates(xeno);
-
         if (_net.IsClient)
             return;
 
         var chain = _onCollide.SpawnChain();
         EnsureComp<TimedDespawnComponent>(chain.Owner).Lifetime = (float) lifetime.TotalSeconds + 5f;
 
-        var spawned = 0;
+        foreach (var tile in FireSweepTiles(xeno.Owner, args.Target, t))
+            SpawnSweepFire(tile, intensity, burnDuration, lifetime, chain);
+    }
+
+    // Preview the same ordered, heat-limited footprint that the cast will ignite.
+    public bool CanSweepTarget(EntityUid uid, EntityCoordinates target)
+    {
+        if (!TryComp<XenoHeatshieldComponent>(uid, out var heat) ||
+            heat.Absorbing || heat.Heat < heat.FireSweepMinHeat)
+            return false;
+
+        return FireSweepTiles(uid, target, HeatFraction(heat)).Contains(_rmcMap.SnapToGrid(target));
+    }
+
+    private IEnumerable<EntityCoordinates> FireSweepTiles(EntityUid uid, EntityCoordinates target, float fraction)
+    {
+        var direction = GetCardinalDirection(_transform.GetMapCoordinates(uid), _transform.ToMapCoordinates(target), uid);
+        var coords = _transform.GetMoverCoordinates(uid);
+        var remaining = Math.Max(1, (int) MathF.Ceiling(17f * fraction));
         foreach (var offset in GetFireSweepOffsets(direction))
         {
-            if (spawned >= tiles)
-                break;
-
             var tile = _rmcMap.SnapToGrid(coords.Offset(offset));
-            if (!_sweepInteraction.InRangeUnobstructed(xeno.Owner, tile, 4f) ||
-                !SpawnSweepFire(tile, intensity, burnDuration, lifetime, chain))
+            if (!_sweepInteraction.InRangeUnobstructed(uid, tile, 4f) || !CanIgniteTile(tile))
                 continue;
 
-            spawned++;
+            yield return tile;
+            if (--remaining == 0)
+                yield break;
         }
     }
 
-    private bool SpawnSweepFire(
+    private void SpawnSweepFire(
         EntityCoordinates coords,
         int intensity,
         int burnDuration,
         TimeSpan lifetime,
         Entity<CollideChainComponent> chain)
     {
-        if (!CanIgniteTile(coords))
-            return false;
-
         var tier = CMUFuelProfileSystem.TierFor(intensity);
         var color = CMUFuelProfileSystem.TierColor(tier);
         var fire = Spawn("CMUTileFireHeatSweep", coords);
@@ -610,8 +617,6 @@ public sealed partial class XenoHeatshieldSystem
         tierComp.Tier = tier;
         tierComp.Color = color;
         Dirty(fire, tierComp);
-
-        return true;
     }
 
     private IEnumerable<Vector2> GetFireSweepOffsets(Vector2 forward)

@@ -215,7 +215,7 @@ public sealed partial class CMURunnerCombatSystem
             (!TryComp<CMUCasteCombatComponent>(uid, out var form) ||
              form.Stance == CasteStance.DefendWeeds ||
              form.Stance == CasteStance.Skirmish && !form.PressMelee ||
-             form.Opener?.Id is "ActionXenoVomitBile" or "ActionXenoToxicSpit" or "ActionXenoVenatorCorrosiveSpit" or
+             form.Opener?.Id is "CMUActionXenoFireSweep" or "ActionXenoToxicSpit" or "ActionXenoVenatorCorrosiveSpit" or
                  "ActionXenoDeployTraps" or "ActionXenoSpit" ||
              brain.BrokePair && form.Preparation?.Id == "ActionXenoSpikeShield" ||
              form.Attacks.ContainsKey("CMUActionXenoBullGore")) &&
@@ -418,7 +418,7 @@ public sealed partial class CMURunnerCombatSystem
         TryComp<CMUCasteCombatComponent>(uid, out var caste);
         var lesser = caste?.Preparation?.Id == "ActionLesserDronePlantWeeds";
         var reaper = caste?.Opener?.Id == "ActionXenoRapture";
-        var heatshield = caste?.Opener?.Id == "ActionXenoVomitBile";
+        var heatshield = caste?.Opener?.Id == "CMUActionXenoFireSweep";
         var closeFighter = heatshield || caste?.Opener?.Id is "ActionXenoAcidBall" or
             "ActionXenoDeployTraps" or "ActionXenoLunge" or
             "ActionXenoTremor" or "ActionXenoSpit" ||
