@@ -83,7 +83,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
         var xenos = EntityQueryEnumerator<XenoComponent, HiveMemberComponent>();
         while (xenos.MoveNext(out var uid, out var xeno, out var member))
         {
-            if (rule.Minions.Contains(xeno.Role) || _mobState.IsDead(uid) || member.Hive is not { } hive)
+            if (rule.Excluded.Contains(xeno.Role) || _mobState.IsDead(uid) || member.Hive is not { } hive)
                 continue;
 
             var biomass = EnsureBiomass(uid);
@@ -230,7 +230,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
     private void OnNewXenoEvolved(ref NewXenoEvolvedEvent args)
     {
         if (ActiveRule() is not { } rule || !TryComp(args.OldXeno, out CMUBiomassComponent? old) ||
-            !TryComp(args.NewXeno, out XenoComponent? xeno) || rule.Minions.Contains(xeno.Role))
+            !TryComp(args.NewXeno, out XenoComponent? xeno) || rule.Excluded.Contains(xeno.Role))
             return;
 
         var refund = old.Mutations.Sum(id => _protos.TryIndex(id, out var mutation) ? mutation.Cost : 0);

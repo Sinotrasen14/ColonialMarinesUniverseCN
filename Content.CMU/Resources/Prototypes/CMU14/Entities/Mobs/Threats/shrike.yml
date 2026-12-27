@@ -44,8 +44,7 @@
     - ActionXenoChooseStructure
     - ActionXenoSecreteStructure
     - ActionXenoDevolve
-    tier: 3
-    bypassTierCount: true # One per hive, on top of the tier 3 slots
+    tier: 3 # CNCMU: takes a tier 3 slot like the others, and still only one per hive
     hudOffset: -0.15,0.2
     unlockAt: 0
   - type: CMUXenoShrike

@@ -165,6 +165,7 @@ public sealed partial class XenoSystem : EntitySystem
         Subs.CVar(_config, RMCCVars.CMXenoDamageDealtMultiplier, v => _xenoDamageDealtMultiplier = v, true);
         Subs.CVar(_config, RMCCVars.CMXenoDamageReceivedMultiplier, v => _xenoDamageReceivedMultiplier = v, true);
         Subs.CVar(_config, RMCCVars.CMXenoSpeedMultiplier, UpdateXenoSpeedMultiplier, true);
+        CMUInitializeBalance(); // CMU14
         Subs.CVar(_config, RMCCVars.RMCXenoSpawnInitialMuteDurationSeconds, v => _xenoSpawnMuteDuration = TimeSpan.FromSeconds(v), true);
 
         UpdatesAfter.Add(typeof(SharedXenoPheromonesSystem));
@@ -181,7 +182,7 @@ public sealed partial class XenoSystem : EntitySystem
             }
         }
 
-        if (!MathHelper.CloseTo(_xenoSpeedMultiplier, 1))
+        if (!MathHelper.CloseTo(CMUSpeed, 1)) // CMU14: with the balance shift
             _movementSpeed.RefreshMovementSpeedModifiers((xeno.Owner, null));
 
         if (xeno.Comp.MuteOnSpawn)
@@ -340,26 +341,29 @@ public sealed partial class XenoSystem : EntitySystem
 
     private void OnXenoGetMeleeDamage(Entity<XenoComponent> ent, ref GetMeleeDamageEvent args)
     {
-        if (MathHelper.CloseTo(_xenoDamageDealtMultiplier, 1))
+        // CMU14: with the balance shift
+        if (MathHelper.CloseTo(CMUDamageDealt, 1))
             return;
 
-        args.Damage *= _xenoDamageDealtMultiplier;
+        args.Damage *= CMUDamageDealt;
     }
 
     private void OnXenoDamageModify(Entity<XenoComponent> ent, ref DamageModifyEvent args)
     {
-        if (MathHelper.CloseTo(_xenoDamageReceivedMultiplier, 1))
+        // CMU14: with the balance shift
+        if (MathHelper.CloseTo(CMUDamageReceived, 1))
             return;
 
-        args.Damage *= _xenoDamageReceivedMultiplier;
+        args.Damage *= CMUDamageReceived;
     }
 
     private void OnXenoRefreshSpeed(Entity<XenoComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
-        if (MathHelper.CloseTo(_xenoSpeedMultiplier, 1))
+        // CMU14: with the balance shift
+        if (MathHelper.CloseTo(CMUSpeed, 1))
             return;
 
-        args.ModifySpeed(_xenoSpeedMultiplier, _xenoSpeedMultiplier);
+        args.ModifySpeed(CMUSpeed, CMUSpeed);
     }
 
     private void OnXenoMeleeHit(Entity<XenoComponent> xeno, ref MeleeHitEvent args)

@@ -706,10 +706,6 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
                 if (existingComp.Tier < newXenoComp.Tier)
                     continue;
 
-                // CMU14: the Shrike comes on top of a fixed number of slots.
-                if (fixedSlots != null && existingComp.BypassTierCount)
-                    continue;
-
                 // CMU14 Begin: free slots are keyed by caste entity prototype, just like the evolution target.
                 // if (slotCount.TryGetValue(existingComp.Role.Id, out var freeSlots) && freeSlots > 0)
                 //     slotCount[existingComp.Role.Id] = freeSlots - 1;

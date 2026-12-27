@@ -46,6 +46,41 @@ public sealed class NuclearWarTest
         Assert.That(NuclearRules.QuotaSlots(govfor, perSlot), Is.EqualTo(slots));
     }
 
+    [TestCase(10, 0, 400, CMUBalanceVerdict.Even)] // a tier 1 and a tier 2
+    [TestCase(0, 10, 240, CMUBalanceVerdict.Even)] // aboard ship they count for 60%
+    [TestCase(10, 0, 320, CMUBalanceVerdict.Even)]
+    [TestCase(10, 0, 319, CMUBalanceVerdict.GovforAhead)]
+    [TestCase(10, 0, 199, CMUBalanceVerdict.GovforFarAhead)]
+    [TestCase(10, 0, 501, CMUBalanceVerdict.XenosAhead)]
+    [TestCase(10, 0, 801, CMUBalanceVerdict.XenosFarAhead)]
+    [TestCase(0, 0, 0, CMUBalanceVerdict.Even)]
+    public void FiveGovforMatchOneXenoBetweenTierOneAndTwo(int ground, int ship, int xenoPoints, CMUBalanceVerdict verdict)
+    {
+        Assert.That(CMUBalanceScore.TierPoints(1) + CMUBalanceScore.TierPoints(2), Is.EqualTo(CMUBalanceScore.GroundPoints * 10));
+        Assert.That(new CMUBalanceScore(ground, ship, 0, xenoPoints).Verdict, Is.EqualTo(verdict));
+    }
+
+    [TestCase(400, 0)]
+    [TestCase(500, 0.32f)]
+    [TestCase(320, -0.32f)]
+    [TestCase(800, 1)]
+    [TestCase(200, -1)]
+    [TestCase(2000, 1)]
+    [TestCase(0, -1)]
+    public void BalanceShiftRunsFromMinusOneToOne(int xenoPoints, float shift)
+    {
+        Assert.That(new CMUBalanceScore(10, 0, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
+    }
+
+    [TestCase(200, 0, -0.2f)]
+    [TestCase(200, -0.9f, -1)]
+    [TestCase(800, -1, -0.8f)]
+    [TestCase(400, 0.1f, 0)]
+    public void BalanceShiftMovesOneStepAtATime(int xenoPoints, float current, float next)
+    {
+        Assert.That(new CMUBalanceScore(10, 0, 0, xenoPoints).NextShift(current), Is.EqualTo(next).Within(0.001f));
+    }
+
     [Test]
     public void ScansFollowRoundClockWithoutDuplicateReports()
     {
@@ -77,10 +112,10 @@ public sealed class NuclearWarTest
 
     [TestCase(0, 30, 10, 0)]
     [TestCase(3, 0, 10, 0)]
-    [TestCase(1, 15, 5, 1.05)]
-    [TestCase(1, 30, 10, 2.1)]
-    [TestCase(3, 30, 10, 3.627272727)]
-    [TestCase(1, 30, 15, 1.707317073)]
+    [TestCase(1, 15, 3, 1.05)]
+    [TestCase(1, 30, 6, 2.1)]
+    [TestCase(3, 30, 6, 3.627272727)]
+    [TestCase(1, 30, 7, 1.8)]
     [TestCase(1, 30, 30, 1.47)]
     public void ProductionFollowsPopulationRatioAndStructureCount(int structures, int humans, int xenos, double expected)
     {

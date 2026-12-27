@@ -156,7 +156,7 @@ public sealed partial class NuclearWarSystem
         if (Timing.CurTime < rule.CrashNextLarvaCheck || !TryComp<HiveComponent>(_distress.TheHive, out var hive))
             return;
         rule.CrashNextLarvaCheck = Timing.CurTime + TimeSpan.FromMinutes(2);
-        var desired = Math.Max(2, (int) Math.Ceiling(livingMarines / 2.46));
+        var desired = Math.Max(2, livingMarines / HumansPerXeno());
         if (livingXenos + hive.BurrowedLarva < desired)
             _hive.ChangeBurrowedLarva((_distress.TheHive, hive), 1);
     }

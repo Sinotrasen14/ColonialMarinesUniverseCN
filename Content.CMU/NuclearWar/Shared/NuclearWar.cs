@@ -32,6 +32,8 @@ public static class NuclearRules
     public static int ScaledReward(int reward, int players) => reward * players / RewardPlayers;
     /// <summary>One slot per <paramref name="perSlot"/> govfor and never less than one; null when that is 0, for no quota.</summary>
     public static int? QuotaSlots(int govfor, int perSlot) => perSlot <= 0 ? null : Math.Max(1, govfor / perSlot);
+    /// <summary>Govfor per xeno that larva production aims for when the xeno slots have no ratio of their own.</summary>
+    public const int HumansPerXeno = 5;
     /// <summary>What everyone's own bank account holds when they spawn.</summary>
     public const int PersonalStartingFunds = 500;
     /// <summary>What a finished printer stage pays into each living marine's own account.</summary>

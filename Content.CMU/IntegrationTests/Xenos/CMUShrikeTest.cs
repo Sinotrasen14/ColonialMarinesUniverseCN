@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._RMC14.Marines;
+using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
@@ -97,6 +98,19 @@ public sealed class CMUShrikeTest : GameTest
 
             Server.System<XenoEvolutionSystem>().CMUAddEvolution(drone, "CMXenoShrike");
             Assert.That(evolution.EvolvesToWithoutPoints.Count(id => id == "CMXenoShrike"), Is.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public async Task TakesATierThreeSlot()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var xeno = SEntMan.GetComponent<XenoComponent>(SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords));
+            Assert.That(xeno.Tier, Is.EqualTo(3));
+            Assert.That(xeno.CountedInSlots, Is.True);
+            Assert.That(xeno.BypassTierCount, Is.False);
         });
     }
 

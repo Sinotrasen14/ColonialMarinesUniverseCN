@@ -1,6 +1,7 @@
 using System.Threading;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
+using Content.Server.CMU14.NuclearWar;
 using Content.Server.EUI;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Xenonids.Hive;
@@ -53,7 +54,8 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         _config.GetCVar(AU14CCVars.RespawnMinutes),
         _config.GetCVar(CMUEordCCVars.Enabled),
         _config.GetCVar(AU14CCVars.GovforPerTierThreeSlot),
-        _config.GetCVar(AU14CCVars.GovforPerXenoSlot));
+        _config.GetCVar(AU14CCVars.GovforPerXenoSlot),
+        _config.GetCVar(AU14CCVars.AutoBalance));
 
     public override EuiStateBase GetNewState()
     {
@@ -66,7 +68,8 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         }
 
         hives.Sort((left, right) => StringComparer.Ordinal.Compare(left.Name, right.Name));
-        return new CMUDynamicBalanceState(GetValues(), hives);
+        return new CMUDynamicBalanceState(GetValues(), hives, _entities.System<NuclearWarSystem>().GetBalanceScore(),
+            _config.GetCVar(AU14CCVars.XenoBalanceShift));
     }
 
     public override void HandleMessage(EuiMessageBase msg)
@@ -91,6 +94,7 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
                 _config.SetCVar(CMUEordCCVars.Enabled, values.EordEnabled);
                 _config.SetCVar(AU14CCVars.GovforPerTierThreeSlot, values.GovforPerTierThree);
                 _config.SetCVar(AU14CCVars.GovforPerXenoSlot, values.GovforPerXeno);
+                _config.SetCVar(AU14CCVars.AutoBalance, values.AutoBalance);
                 _adminLog.Add(LogType.Action, LogImpact.High,
                     $"{Player.Name} changed dynamic balance from {old} to {values}");
                 break;

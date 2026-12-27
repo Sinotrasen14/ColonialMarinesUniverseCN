@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Eui;
 using Robust.Shared.Serialization;
 
@@ -12,9 +13,10 @@ public readonly record struct CMUDynamicBalanceValues(
     int RespawnMinutes,
     bool EordEnabled,
     int GovforPerTierThree,
-    int GovforPerXeno)
+    int GovforPerXeno,
+    bool AutoBalance)
 {
-    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5);
+    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5, true);
 
     public const int MaxRespawnMinutes = 120;
     public const int MaxGovforPerSlot = 100;
@@ -30,10 +32,15 @@ public readonly record struct CMUDynamicBalanceValues(
 public readonly record struct CMUDynamicBalanceHive(NetEntity Id, string Name, int Larva, bool PoolEnabled);
 
 [Serializable, NetSerializable]
-public sealed class CMUDynamicBalanceState(CMUDynamicBalanceValues values, List<CMUDynamicBalanceHive> hives) : EuiStateBase
+public sealed class CMUDynamicBalanceState(CMUDynamicBalanceValues values, List<CMUDynamicBalanceHive> hives,
+    CMUBalanceScore? score, float shift) : EuiStateBase
 {
     public readonly CMUDynamicBalanceValues Values = values;
     public readonly List<CMUDynamicBalanceHive> Hives = hives;
+    /// <summary>Null outside Nuclear War and Crash.</summary>
+    public readonly CMUBalanceScore? Score = score;
+    /// <summary>The automatic balance shift now applied, from 1, weakening xenos, to -1.</summary>
+    public readonly float Shift = shift;
 }
 
 [Serializable, NetSerializable]

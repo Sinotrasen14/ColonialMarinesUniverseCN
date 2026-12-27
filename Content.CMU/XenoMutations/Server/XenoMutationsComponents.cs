@@ -4,7 +4,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.CMU14.XenoMutations;
 
 /// <summary>
-///     Biomass and mutations, after TGMC: every xeno but the minions earns biomass of its own and spends it on
+///     Biomass and mutations, after TGMC: every xeno but the excluded castes earns biomass of its own and spends it on
 ///     mutations. Rates are per minute.
 /// </summary>
 [RegisterComponent, Access(typeof(CMUXenoMutationsRuleSystem))]
@@ -37,9 +37,9 @@ public sealed partial class CMUXenoMutationsRuleComponent : Component
     [DataField]
     public float ReactorIncome = 1;
 
-    /// <summary>Castes with no biomass, by xeno role.</summary>
+    /// <summary>Castes with no biomass, so no mutations either, by xeno role.</summary>
     [DataField]
-    public HashSet<string> Minions = ["CMXenoLarva", "CMXenoParasite", "CMXenoLesserDrone"];
+    public HashSet<string> Excluded = ["CMXenoLarva", "CMXenoParasite", "CMXenoLesserDrone", "CMXenoQueen"];
 
     public Dictionary<EntityUid, float> HiveHostIncome = new();
 

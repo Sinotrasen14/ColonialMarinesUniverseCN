@@ -1,4 +1,4 @@
-cmu-dynamic-balance-title = Dynamic Balance
+cmu-dynamic-balance-title = CMUCN Dynamic Balance
 cmu-dynamic-balance-damage-received = Xenomorph damage received multiplier
 cmu-dynamic-balance-speed = Xenomorph movement speed multiplier
 cmu-dynamic-balance-damage-dealt = Xenomorph melee damage multiplier
@@ -10,6 +10,20 @@ cmu-dynamic-balance-eord-enabled = Enable EORD (deathmatch ghosts can join at an
 cmu-dynamic-balance-apply = Apply
 cmu-dynamic-balance-reset = Reset to defaults
 cmu-dynamic-balance-invalid = Enter modifiers from 0 to 10 and whole numbers: minutes from 0 to 120, govfor per slot from 0 to 100.
+cmu-dynamic-balance-score-title = Balance score
+cmu-dynamic-balance-score =
+    Govfor: { $govfor } points ({ $ground } on the planet, { $ship } aboard ship)
+    Xenos: { $points } points ({ $xenos } alive)
+    Verdict: { $verdict }
+cmu-dynamic-balance-score-none = Only shown during Nuclear War and Crash.
+cmu-dynamic-balance-score-even = Even
+cmu-dynamic-balance-score-govfor = Govfor ahead
+cmu-dynamic-balance-score-govfor-far = Govfor far ahead
+cmu-dynamic-balance-score-xenos = Xenos ahead
+cmu-dynamic-balance-score-xenos-far = Xenos far ahead
+cmu-dynamic-balance-auto = Adjust xeno strength to the balance score (Nuclear War, Crash; by up to 0.2 a minute)
+cmu-dynamic-balance-shift = Automatic balance: { $shift } (xeno damage received { $received }, speed { $speed }, melee damage { $dealt })
+cmu-dynamic-balance-announcement = Balance is now: { $verdict }. { $shift }
 cmu-dynamic-balance-larva-title = Remaining burrowed larvae
 cmu-dynamic-balance-no-hives = No active hives.
 cmu-dynamic-balance-hive-row = { $name }: { $count }

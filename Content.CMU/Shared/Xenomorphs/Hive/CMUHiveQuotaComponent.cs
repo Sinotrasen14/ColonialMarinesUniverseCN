@@ -9,7 +9,7 @@ namespace Content.Shared.CMU14.Xenomorphs.Hive;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class CMUHiveQuotaComponent : Component
 {
-    /// <summary>Tier 3 xenos the hive may have, in place of its tier 3 fraction. The Shrike is not counted.</summary>
+    /// <summary>Tier 3 xenos the hive may have, in place of its tier 3 fraction.</summary>
     [DataField, AutoNetworkedField]
     public int? TierThreeSlots;
 

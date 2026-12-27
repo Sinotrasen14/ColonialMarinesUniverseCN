@@ -51,6 +51,9 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     /// <summary>What each living marine was paid personally since the last income report.</summary>
     public int PersonalFunds;
     public TimeSpan NextIncomeReport;
+    public TimeSpan NextBalanceCheck;
+    /// <summary>The verdict admins last heard.</summary>
+    public CMUBalanceVerdict BalanceVerdict;
 
     public CMURoundStatisticsWinner? CheckElimination(bool marines, bool xenos)
     {

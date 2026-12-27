@@ -70,6 +70,14 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<int> GovforPerXenoSlot =
         CVarDef.Create("cmu.govfor_per_xeno_slot", 5, CVar.SERVERONLY);
 
+    /// <summary>Whether Nuclear War and Crash shift the xeno multipliers against the side that is ahead.</summary>
+    public static readonly CVarDef<bool> AutoBalance =
+        CVarDef.Create("cmu.auto_balance", true, CVar.SERVERONLY);
+
+    /// <summary>The shift now applied, from 1, weakening xenos, to -1, strengthening them. Set by the game mode, not by hand.</summary>
+    public static readonly CVarDef<float> XenoBalanceShift =
+        CVarDef.Create("cmu.xeno_balance_shift", 0f, CVar.REPLICATED | CVar.SERVER);
+
     // Hours in a role needed for each playtime medal on non-xeno jobs. Platinum is the highest medal.
     // Xeno rank icons in the playtime stats window keep using the rmc.playtime_*_medal_time_hours cvars.
     public static readonly CVarDef<int> PlaytimeMedalBronzeHours =

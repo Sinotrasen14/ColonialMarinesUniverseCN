@@ -37,4 +37,8 @@ public sealed partial class NuclearWarSystem
         quota.XenoSlots = xenos;
         Dirty(hive.Owner, quota);
     }
+
+    /// <summary>The ratio larva are produced towards: the one of the xeno slots, or its default when they are unlimited.</summary>
+    private int HumansPerXeno() =>
+        _cfg.GetCVar(AU14CCVars.GovforPerXenoSlot) is > 0 and var perSlot ? perSlot : NuclearRules.HumansPerXeno;
 }

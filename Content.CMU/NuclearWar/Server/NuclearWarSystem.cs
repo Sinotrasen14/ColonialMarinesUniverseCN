@@ -61,6 +61,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             _surfaceMap = null;
             _crashOmaha = null;
             RestoreTowerTakeover();
+            SetBalanceShift(0);
         });
         SubscribeLocalEvent<CMUNuclearPrinterComponent, InteractHandEvent>(OnPrinter);
         SubscribeLocalEvent<CMUNuclearPrinterComponent, NuclearWorkEvent>(OnWork);
@@ -318,6 +319,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             return;
 
         UpdateQuota();
+        UpdateBalance(rule);
         if (!rule.Crash)
             UpdateEconomy(rule);
         UpdateBuildings();
@@ -457,7 +459,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
         var collapsing = rule.Cycle.CollapseAt != null;
         var gained = rule.Cycle.Tick(Timing.CurTime, structures, activeHumans, livingXenos, hive.BurrowedLarva,
-            CorruptedReactors());
+            CorruptedReactors(), HumansPerXeno());
         if (gained > 0)
             _hive.ChangeBurrowedLarva(main, gained);
 

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Eui;
 using Content.Shared.CMU14.Administration;
+using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Eui;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface.Controls;
@@ -60,6 +61,9 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     private readonly LineEdit _respawnMinutes = new() { MinWidth = 95 };
     private readonly LineEdit _tierThree = new() { MinWidth = 95 };
     private readonly LineEdit _xenoSlots = new() { MinWidth = 95 };
+    private readonly Label _score = new();
+    private readonly Label _shift = new();
+    private readonly CheckBox _autoBalance = new() { Text = Loc.GetString("cmu-dynamic-balance-auto") };
     private readonly Label _feedback = new();
     private readonly BoxContainer _hiveList = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 4 };
     private readonly Button _apply;
@@ -70,7 +74,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     public CMUDynamicBalanceWindow()
     {
         Title = Loc.GetString("cmu-dynamic-balance-title");
-        MinSize = new Vector2(440, 460);
+        MinSize = new Vector2(440, 610);
 
         var root = new BoxContainer
         {
@@ -80,6 +84,10 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
             SeparationOverride = 6,
             Margin = new Thickness(8),
         };
+        root.AddChild(new Label { Text = Loc.GetString("cmu-dynamic-balance-score-title"), StyleClasses = { "LabelKeyText" } });
+        root.AddChild(_score);
+        root.AddChild(_shift);
+        root.AddChild(_autoBalance);
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-damage-received", _received));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-speed", _speed));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-damage-dealt", _dealt));
@@ -118,6 +126,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
 
     public void UpdateState(CMUDynamicBalanceState state)
     {
+        _score.Text = ScoreText(state.Score);
+        _shift.Text = CMUBalanceScore.ShiftText(state.Shift);
         if (_currentValues != state.Values)
         {
             _currentValues = state.Values;
@@ -153,6 +163,16 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         }
     }
 
+    private static string ScoreText(CMUBalanceScore? score)
+    {
+        if (score is not { } value)
+            return Loc.GetString("cmu-dynamic-balance-score-none");
+
+        return Loc.GetString("cmu-dynamic-balance-score", ("ground", value.Ground), ("ship", value.Ship),
+            ("govfor", value.GovforPoints), ("xenos", value.Xenos), ("points", value.XenoPoints),
+            ("verdict", value.VerdictText));
+    }
+
     private void SetFields(CMUDynamicBalanceValues values)
     {
         _received.Text = values.DamageReceived.ToString(CultureInfo.InvariantCulture);
@@ -160,6 +180,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         _dealt.Text = values.DamageDealt.ToString(CultureInfo.InvariantCulture);
         _respawnEnabled.Pressed = values.RespawnEnabled;
         _eordEnabled.Pressed = values.EordEnabled;
+        _autoBalance.Pressed = values.AutoBalance;
         _respawnMinutes.Text = values.RespawnMinutes.ToString(CultureInfo.InvariantCulture);
         _tierThree.Text = values.GovforPerTierThree.ToString(CultureInfo.InvariantCulture);
         _xenoSlots.Text = values.GovforPerXeno.ToString(CultureInfo.InvariantCulture);
@@ -179,7 +200,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         }
 
         var values = new CMUDynamicBalanceValues(received, speed, dealt, _respawnEnabled.Pressed, respawnMinutes, _eordEnabled.Pressed,
-            tierThree, xenoSlots);
+            tierThree, xenoSlots, _autoBalance.Pressed);
         if (!values.IsValid)
         {
             _feedback.Text = Loc.GetString("cmu-dynamic-balance-invalid");

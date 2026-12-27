@@ -141,7 +141,7 @@ public sealed partial class XenoWatchSystem
             if (xeno.CountedInSlots)
                 counted.Add((caste, xeno.Tier));
 
-            if (xeno.CountedInSlots && xeno.Tier >= 3 && !xeno.BypassTierCount)
+            if (xeno.CountedInSlots && xeno.Tier >= 3)
                 tierThree++;
 
             var leader = HasComp<HiveLeaderComponent>(uid);
