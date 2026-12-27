@@ -17,6 +17,7 @@ using Content.Shared._RMC14.Xenonids.Hive;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.CMU14.BugReports;
 
@@ -41,8 +42,15 @@ public sealed class CMUInboxHiveTest : GameTest
                 Server.System<SharedGameTicker>().RoundDuration() + TimeSpan.FromMinutes(1);
 #pragma warning restore RA0002
             var origin = map.GridCoords.Offset(new Vector2(0.5f));
-            for (var x = -1; x <= 1; x++)
-            for (var y = 0; y <= 1; y++)
+            var prototype = SProtoMan.Index<EntityPrototype>(pillar);
+            var factory = Server.ResolveDependency<IComponentFactory>();
+            Assert.That(prototype.TryGetComponent<XenoSecretionLimitedComponent>(out var limit, factory), Is.True);
+            var cap = limit!.Amount;
+            Assert.That(cap, Is.Positive);
+
+            // Give each builder a row with room for one more pillar than their allowance.
+            for (var x = 0; x <= 2 * cap + 1; x++)
+            for (var y = 0; y <= 2; y++)
             {
                 maps.SetTile(map.Grid, new Vector2i(x, y), map.Tile.Tile);
                 hives.SetHive(SSpawnAtPosition("XenoWeeds", origin.Offset(new Vector2(x, y))), hive);
@@ -56,19 +64,33 @@ public sealed class CMUInboxHiveTest : GameTest
                 construction.TryStartSecrete((builder, SComp<XenoConstructionComponent>(builder)),
                     pillar, origin.Offset(new Vector2(x, y)));
 
+            var transforms = Server.System<SharedTransformSystem>();
+            bool BuildInRow(EntityUid builder, int index, int row)
+            {
+                var x = 2 * index;
+                transforms.SetCoordinates(builder, origin.Offset(new Vector2(x, row)));
+                return Build(builder, x + 1, row);
+            }
+
             var charges = construction.GetHiveInstantBuildsRemaining(hive);
-            Assert.That(Build(lord, 1, 0), Is.True);
+            Assert.That(BuildInRow(lord, 0, 0), Is.True);
             var first = SEntMan.QueryEntities<AcidPillarComponent>().Single().Owner;
-            Assert.That(Build(lord, -1, 0), Is.False, "The other side is spaced far enough, but this builder is capped.");
             Assert.That(Build(queen, 1, 1), Is.False, "A second builder cannot bypass spacing.");
-            Assert.That(Build(queen, -1, 1), Is.True, "Each builder has a separate allowance.");
-            Assert.That(construction.CanPlaceLimitedXenoStructure(queen, pillar), Is.False);
-            Assert.That(construction.GetHiveInstantBuildsRemaining(hive), Is.EqualTo(charges - 2));
+
+            for (var i = 1; i < cap; i++)
+                Assert.That(BuildInRow(lord, i, 0), Is.True);
+            Assert.That(BuildInRow(lord, cap, 0), Is.False, "A clear tile cannot bypass the builder cap.");
+
+            for (var i = 0; i < cap; i++)
+                Assert.That(BuildInRow(queen, i, 2), Is.True, "Each builder has a separate allowance.");
+            Assert.That(BuildInRow(queen, cap, 2), Is.False);
+            Assert.That(construction.GetHiveInstantBuildsRemaining(hive), Is.EqualTo(charges - 2 * cap));
 
             SEntMan.DeleteEntity(first);
             Assert.That(construction.CanPlaceLimitedXenoStructure(queen, pillar), Is.False);
-            Assert.That(Build(lord, 1, 0), Is.True, "Destruction frees only the original builder's slot.");
-            Assert.That(SEntMan.QueryEntities<AcidPillarComponent>().Count(), Is.EqualTo(2));
+            Assert.That(BuildInRow(lord, cap, 0), Is.True, "Destruction frees only the original builder's slot.");
+            Assert.That(construction.CanPlaceLimitedXenoStructure(lord, pillar), Is.False);
+            Assert.That(SEntMan.QueryEntities<AcidPillarComponent>().Count(), Is.EqualTo(2 * cap));
         });
     }
 
