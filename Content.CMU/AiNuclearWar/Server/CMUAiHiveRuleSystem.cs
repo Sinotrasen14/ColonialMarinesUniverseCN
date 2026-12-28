@@ -12,6 +12,7 @@ using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.CMU14.Threats;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.Ghost.Roles.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
