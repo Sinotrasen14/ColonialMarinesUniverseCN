@@ -15,4 +15,6 @@
   <Import Project="$(MSBuildThisFileDirectory)Content.CMU/XenoMutations/XenoMutations.targets" />
   <!-- CMU14: compile the end of round deathmatch rule in its matching assemblies. -->
   <Import Project="$(MSBuildThisFileDirectory)Content.CMU/Eord/Eord.targets" />
+  <!-- CMU14: compile the mentor and apprentice matching in its matching assemblies. -->
+  <Import Project="$(MSBuildThisFileDirectory)Content.CMU/Mentorship/Mentorship.targets" />
 </Project>
