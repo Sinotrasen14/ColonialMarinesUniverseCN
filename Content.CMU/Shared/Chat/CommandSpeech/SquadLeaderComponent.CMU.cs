@@ -13,11 +13,4 @@ public sealed partial class SquadLeaderComponent
 
     [DataField, AutoNetworkedField]
     public bool CommandSpeechActive;
-
-    // CMU14: squad-only announcement action.
-    [DataField]
-    public EntProtoId SquadAnnouncementActionId = "CMUActionSquadAnnouncement";
-
-    [DataField]
-    public EntityUid? SquadAnnouncementAction;
 }

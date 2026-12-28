@@ -29,7 +29,7 @@ public sealed partial class RequisitionsComputerComponent : Component
     /// <summary>
     /// Per-item price and weight corrections for cases where the derived values are not appropriate.
     /// </summary>
-    [DataField, AlwaysPushInheritance]
+    [DataField]
     public List<RequisitionsItemOverride> ItemOverrides = new();
 
     [DataField]
