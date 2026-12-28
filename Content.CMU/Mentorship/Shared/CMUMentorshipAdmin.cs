@@ -29,6 +29,15 @@ public sealed class CMUMentorshipEuiState(List<CMUMentorEntry> entries) : EuiSta
     public readonly List<CMUMentorEntry> Entries = entries;
 }
 
+/// <summary>Signs a player up as a mentor or an apprentice on their behalf.</summary>
+[Serializable, NetSerializable]
+public sealed class CMUMentorshipAssignMsg(NetUserId user, CMUMentorRole role, CMUApprenticeTypes types) : EuiMessageBase
+{
+    public readonly NetUserId User = user;
+    public readonly CMUMentorRole Role = role;
+    public readonly CMUApprenticeTypes Types = types;
+}
+
 /// <summary>Breaks up a player's pair, and with <paramref name="signOff"/> also takes them off the list.</summary>
 [Serializable, NetSerializable]
 public sealed class CMUMentorshipRemoveMsg(NetUserId user, bool signOff) : EuiMessageBase

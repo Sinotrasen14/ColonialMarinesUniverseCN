@@ -69,5 +69,30 @@ public sealed partial class CMUMentorshipSystem
         return true;
     }
 
+    /// <summary>
+    ///     Signs an online player up on an admin's word and looks for a partner at once. Unlike the lobby buttons, a
+    ///     change of role ends the pair they are in.
+    /// </summary>
+    public bool TryAssign(NetUserId user, CMUMentorRole role, CMUApprenticeTypes types)
+    {
+        if (role == CMUMentorRole.None || !_players.TryGetSessionById(user, out var session) ||
+            session.Status == SessionStatus.Disconnected)
+            return false;
+
+        var before = _signUps.Find(s => s.User == user)?.Role;
+        if (!TrySignUp(session, role, types))
+            return false;
+
+        if (before != role)
+        {
+            if (TryGetBinding(user, out var binding))
+                Unbind(binding);
+            Tell(user, role == CMUMentorRole.Mentor ? "cmu-mentor-assigned-mentor" : "cmu-mentor-assigned-apprentice");
+        }
+
+        _checks[user] = _timing.CurTime;
+        return true;
+    }
+
     public string? GetSignedUpName(NetUserId user) => _signUps.Find(s => s.User == user)?.Name;
 }

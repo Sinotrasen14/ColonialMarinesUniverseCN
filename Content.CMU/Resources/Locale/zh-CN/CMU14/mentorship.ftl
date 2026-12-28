@@ -30,6 +30,16 @@ cmu-mentor-unbind-refused = 对方没有同意解除绑定。
 cmu-mentor-unbind-busy = 对方现在无法回应，请稍后再试。
 cmu-mentor-signed-off = 管理员取消了你的导师/学徒报名。
 
+cmu-mentor-assigned-mentor = 管理员将你设为导师。
+cmu-mentor-assigned-apprentice = 管理员将你设为学徒。
+
+cmu-mentor-admin-assign = 指定玩家
+cmu-mentor-admin-assign-pick = 先从上面选择一名玩家
+cmu-mentor-admin-assign-picked = 已选择：{ $player }
+cmu-mentor-admin-assign-types = 导师接受的学徒类型
+cmu-mentor-admin-make-mentor = 设为导师
+cmu-mentor-admin-make-apprentice = 设为学徒
+
 cmu-mentor-admin-title = CMUCN 导师
 cmu-mentor-admin-summary = 导师 { $mentors } 人，学徒 { $apprentices } 人，已绑定 { $pairs } 对
 cmu-mentor-admin-column-player = 玩家

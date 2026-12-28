@@ -1,3 +1,4 @@
+using Content.Client.CMU14.Interface;
 using Content.Shared.CMU14.Mentorship;
 using Robust.Client.UserInterface.Controls;
 
@@ -8,16 +9,16 @@ public sealed partial class CMUMentorLobbyButtons : BoxContainer
 {
     [Dependency] private IEntityManager _entities = default!;
 
-    private readonly Button _mentor = new() { HorizontalExpand = true, MinHeight = 28 };
-    private readonly Button _apprentice = new() { HorizontalExpand = true, MinHeight = 28 };
+    private readonly Button _mentor = MakeButton();
+    private readonly Button _apprentice = MakeButton();
     private CMUMentorshipSystem? _system;
     private CMUMentorWindow? _window;
 
     public CMUMentorLobbyButtons()
     {
         IoCManager.InjectDependencies(this);
-        Orientation = LayoutOrientation.Horizontal;
-        SeparationOverride = 5;
+        Orientation = LayoutOrientation.Vertical;
+        SeparationOverride = CmuPanelMetrics.GroupSeparation;
         HorizontalExpand = true;
         _mentor.ToolTip = Loc.GetString("cmu-mentor-tooltip-mentor");
         _apprentice.ToolTip = Loc.GetString("cmu-mentor-tooltip-apprentice");
@@ -28,6 +29,14 @@ public sealed partial class CMUMentorLobbyButtons : BoxContainer
         AddChild(_mentor);
         AddChild(_apprentice);
     }
+
+    /// <summary>The same size as the lobby's observe button.</summary>
+    private static Button MakeButton() => new()
+    {
+        HorizontalExpand = true,
+        MinHeight = CmuPanelMetrics.RowCompact,
+        StyleClasses = { "ButtonBig" },
+    };
 
     protected override void EnteredTree()
     {

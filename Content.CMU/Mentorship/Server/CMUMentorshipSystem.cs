@@ -93,15 +93,19 @@ public sealed partial class CMUMentorshipSystem : EntitySystem
             signUp?.Types ?? CMUApprenticeTypes.None), session);
     }
 
-    private void OnSignUp(CMUMentorSignUpRequest msg, EntitySessionEventArgs args)
+    private void OnSignUp(CMUMentorSignUpRequest msg, EntitySessionEventArgs args) =>
+        TrySignUp(args.SenderSession, msg.Role, msg.Types);
+
+    /// <returns>False if the request makes no sense, such as a mentor who teaches nothing.</returns>
+    private bool TrySignUp(ICommonSession session, CMUMentorRole role, CMUApprenticeTypes types)
     {
-        var user = args.SenderSession.UserId;
-        var types = msg.Role == CMUMentorRole.Mentor ? msg.Types & CMUApprenticeTypes.All : CMUApprenticeTypes.None;
-        if (!Enum.IsDefined(msg.Role) || msg.Role == CMUMentorRole.Mentor && types == CMUApprenticeTypes.None)
-            return;
+        var user = session.UserId;
+        types = role == CMUMentorRole.Mentor ? types & CMUApprenticeTypes.All : CMUApprenticeTypes.None;
+        if (!Enum.IsDefined(role) || role == CMUMentorRole.Mentor && types == CMUApprenticeTypes.None)
+            return false;
 
         var index = _signUps.FindIndex(s => s.User == user);
-        if (index != -1 && _signUps[index].Role == msg.Role)
+        if (index != -1 && _signUps[index].Role == role)
         {
             // Changing what they teach keeps a mentor's place.
             _signUps[index] = _signUps[index] with { Types = types };
@@ -111,11 +115,12 @@ public sealed partial class CMUMentorshipSystem : EntitySystem
             if (index != -1)
                 _signUps.RemoveAt(index);
             // A pair they are in stays: ending it takes both players or an admin.
-            if (msg.Role != CMUMentorRole.None)
-                _signUps.Add(new SignUp(user, args.SenderSession.Name, msg.Role, types));
+            if (role != CMUMentorRole.None)
+                _signUps.Add(new SignUp(user, session.Name, role, types));
         }
 
-        SendState(args.SenderSession);
+        SendState(session);
+        return true;
     }
 
     /// <summary>Joining the round, a larva or a new caste all attach the player to another body.</summary>

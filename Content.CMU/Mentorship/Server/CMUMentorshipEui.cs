@@ -11,7 +11,7 @@ using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Server.CMU14.Mentorship;
 
-/// <summary>Lists the mentors and apprentices to admins, who can break up pairs and sign players off.</summary>
+/// <summary>Lists the mentors and apprentices to admins, who can break up pairs and sign players up or off.</summary>
 public sealed partial class CMUMentorshipEui : BaseEui
 {
     [Dependency] private IAdminManager _admin = default!;
@@ -46,10 +46,21 @@ public sealed partial class CMUMentorshipEui : BaseEui
     public override void HandleMessage(EuiMessageBase msg)
     {
         base.HandleMessage(msg);
-        if (msg is not CMUMentorshipRemoveMsg remove || !_admin.HasAdminFlag(Player, AdminFlags.Admin))
+        if (!_admin.HasAdminFlag(Player, AdminFlags.Admin))
             return;
 
         var mentorship = _entities.System<CMUMentorshipSystem>();
+        if (msg is CMUMentorshipAssignMsg assign && mentorship.TryAssign(assign.User, assign.Role, assign.Types))
+        {
+            _adminLog.Add(LogType.Action, LogImpact.Medium,
+                $"{Player.Name} signed {mentorship.GetSignedUpName(assign.User)} up as {assign.Role} in the mentor list");
+            StateDirty();
+            return;
+        }
+
+        if (msg is not CMUMentorshipRemoveMsg remove)
+            return;
+
         var name = mentorship.GetSignedUpName(remove.User);
         if (!mentorship.TryRemove(remove.User, remove.SignOff))
             return;

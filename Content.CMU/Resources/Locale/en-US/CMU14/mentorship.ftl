@@ -30,6 +30,16 @@ cmu-mentor-unbind-refused = They did not agree to end the mentorship.
 cmu-mentor-unbind-busy = They can't answer right now. Try again later.
 cmu-mentor-signed-off = An admin took you off the mentor and apprentice list.
 
+cmu-mentor-assigned-mentor = An admin made you a mentor.
+cmu-mentor-assigned-apprentice = An admin made you an apprentice.
+
+cmu-mentor-admin-assign = Assign a player
+cmu-mentor-admin-assign-pick = Pick a player above first
+cmu-mentor-admin-assign-picked = Picked: { $player }
+cmu-mentor-admin-assign-types = Apprentices the mentor accepts
+cmu-mentor-admin-make-mentor = Make mentor
+cmu-mentor-admin-make-apprentice = Make apprentice
+
 cmu-mentor-admin-title = CMUCN Mentors
 cmu-mentor-admin-summary = { $mentors } mentors, { $apprentices } apprentices, { $pairs } pairs
 cmu-mentor-admin-column-player = Player
