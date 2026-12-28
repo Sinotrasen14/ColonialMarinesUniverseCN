@@ -32,14 +32,7 @@
   # Keep voting without the standard AuVoteRule's population-dependent bioscan.
   - type: AuVoteRule
   - type: CMUNuclearWarRule
-    starterTablet: CMUAirdropTabletGovfor
-    starterTabletRoles: # the round roles of the jobs, so every platoon's variant counts
-    - SquadSergeant # squad leader
-    - RadioTelephoneOperator
-    - IntelOfficer
-    - Advisor
-    - AuxTech # logistics technician
-    - LogisticsOfficer
+    starterTablet: CMUAirdropTabletGovfor # for every govfor marine
 
 # Parasites infect after 25 seconds, and until then others can pull them off through the strip menu in 5 seconds.
 # Any mode can mount it by listing it in its preset's rules; admins can also run `addgamerule CMUHuggerStripRule`.

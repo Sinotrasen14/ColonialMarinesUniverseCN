@@ -24,9 +24,9 @@ public sealed class CMUNuclearLoadoutTest : GameTest
     [TestCase("AU14JobGOVFORadvisor", 1)]
     [TestCase("AU14JobGOVFORAuxTech", 1)]
     [TestCase("AU14JobGOVFOROfficerLogistics", 1)]
-    [TestCase("AU14JobGOVFORSquadRifleman", 0)]
+    [TestCase("AU14JobGOVFORSquadRifleman", 1)]
     [TestCase("AU14JobOPFORSquadSergeant", 0)]
-    public async Task SomeJobsStartWithAnAirdropTablet(string job, int tablets)
+    public async Task GovforStartsWithAnAirdropTablet(string job, int tablets)
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>

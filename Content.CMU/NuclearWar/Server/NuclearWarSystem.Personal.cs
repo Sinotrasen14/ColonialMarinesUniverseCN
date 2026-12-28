@@ -46,8 +46,7 @@ public sealed partial class NuclearWarSystem
     public void GiveStarterTablet(EntityUid mob, ProtoId<JobPrototype> jobId, CMUNuclearWarRuleComponent rule)
     {
         if (rule.StarterTablet is not { } prototype || !_protos.TryIndex(jobId, out var job) ||
-            job.RoundSide != RoundJobSide.Govfor || job.RoundRole is not { } role ||
-            !rule.StarterTabletRoles.Contains(role))
+            job.RoundSide != RoundJobSide.Govfor)
         {
             return;
         }

@@ -29,14 +29,7 @@
   - type: AuVoteRule
   - type: CMUNuclearWarRule
     crash: true
-    starterTablet: CMUAirdropTabletGovfor
-    starterTabletRoles: # as in Nuclear War; only the first two are normally open in Crash
-    - SquadSergeant
-    - RadioTelephoneOperator
-    - IntelOfficer
-    - Advisor
-    - AuxTech
-    - LogisticsOfficer
+    starterTablet: CMUAirdropTabletGovfor # for every govfor marine
 
 - type: entity
   id: CMUCrashJobs
