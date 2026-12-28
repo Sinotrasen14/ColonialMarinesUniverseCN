@@ -1,6 +1,8 @@
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.ZLevels.Core;
+using Content.Server.Shuttles.Components;
 using Content.Shared._RMC14.Actions;
+using Content.Shared._RMC14.Dropship;
 using Content.Shared.Actions;
 using Content.Shared.CMU14.Dropship.Integrity;
 using Content.Shared.CMU14.Threats.Mobs.Xeno.ZJump;
@@ -33,11 +35,12 @@ public sealed class CMUXenoGunshipHullTest : GameTest
             var maps = Server.System<SharedMapSystem>();
             maps.SetTile(map.Grid, new Vector2i(1, 0), map.Tile.Tile);
             maps.SetTile(map.Grid, new Vector2i(1, 1), map.Tile.Tile);
-            var hull = SEntMan.EnsureComponent<DropshipIntegrityComponent>(ship);
-            var target = SpawnHull(ship, "CMNormandyWall1", 1, 0);
+            var target = SEntMan.SpawnAttachedTo("CMNormandyWall1", new EntityCoordinates(ship, 1.5f, 0.5f));
+            var neighbor = SEntMan.SpawnAttachedTo("CMNormandyWall2", new EntityCoordinates(ship, 1.5f, 1.5f));
+            var hull = StartGunship(map);
             Assert.That(SEntMan.HasComponent<DamageableComponent>(target), Is.False);
             wall = SEntMan.GetNetEntity(target);
-            adjacent = SEntMan.GetNetEntity(SpawnHull(ship, "CMNormandyWall2", 1, 1));
+            adjacent = SEntMan.GetNetEntity(neighbor);
             aim = SEntMan.GetNetCoordinates(Server.Transform(target).Coordinates);
             var xeno = SEntMan.SpawnAttachedTo("CMXenoRunner", new EntityCoordinates(ship, 0.5f, 0.9f));
             Server.PlayerMan.SetAttachedEntity(ServerSession, xeno);
@@ -78,8 +81,8 @@ public sealed class CMUXenoGunshipHullTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var hull = SEntMan.EnsureComponent<DropshipIntegrityComponent>(map.Grid);
-            var door = SpawnHull(map.Grid, "CMNormandyDoorSinglePort", 0, 0);
+            var door = SEntMan.SpawnAttachedTo("CMNormandyDoorSinglePort", map.GridCoords.Offset(new Vector2(0.5f)));
+            var hull = StartGunship(map);
             var bolts = SComp<DoorBoltComponent>(door);
             Server.System<SharedDoorSystem>().SetBoltsDown((door, bolts), true);
             var xeno = SEntMan.SpawnAttachedTo("CMXenoWarrior", map.GridCoords.Offset(new Vector2(1.5f, 0.5f)));
@@ -96,12 +99,24 @@ public sealed class CMUXenoGunshipHullTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var hull = SEntMan.EnsureComponent<DropshipIntegrityComponent>(map.Grid);
-            var wall = SpawnHull(map.Grid, "CMNormandyWall1", 0, 0);
+            var wall = SEntMan.SpawnAttachedTo("CMNormandyWall1", map.GridCoords.Offset(new Vector2(0.5f)));
+            var hull = StartGunship(map);
             Strike(SEntMan.SpawnAttachedTo("CMMobHuman", map.GridCoords.Offset(new Vector2(1.5f, 0.5f))), wall);
             Strike(SEntMan.SpawnAttachedTo("CMXenoRunner", map.GridCoords.Offset(new Vector2(9.5f, 0.5f))), wall);
             Assert.That(hull.Integrity, Is.EqualTo(hull.MaxIntegrity));
         });
+    }
+
+    private DropshipIntegrityComponent StartGunship(TestMapData map)
+    {
+        Server.System<SharedMapSystem>().SetTile(map.Grid, new Vector2i(-1, 0), map.Tile.Tile);
+        SEntMan.EnsureComponent<ShuttleComponent>(map.Grid);
+        SEntMan.EnsureComponent<DropshipComponent>(map.Grid);
+        Assert.That(SEntMan.HasComponent<DropshipIntegrityComponent>(map.Grid), Is.False);
+
+        // A pilot seat opts this shuttle into integrity and discovers the already anchored hull parts.
+        SEntMan.SpawnAttachedTo("CMUGunshipPilotSeat", map.GridCoords.Offset(new Vector2(-0.5f, 0.5f)));
+        return SComp<DropshipIntegrityComponent>(map.Grid);
     }
 
     private EntityUid SpawnHull(EntityUid grid, string prototype, int x, int y)
