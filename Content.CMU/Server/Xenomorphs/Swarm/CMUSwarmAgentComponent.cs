@@ -22,6 +22,8 @@ public sealed partial class CMUSwarmAgentComponent : Component
     public TimeSpan NextWork;
     public TimeSpan NextSense;
     public bool Slow;
+    /// <summary>CNCMU: attacks humans of any faction, not just hostile ones.</summary>
+    public bool AttacksAllHumans;
 }
 
 public sealed class CMUSwarmOrder

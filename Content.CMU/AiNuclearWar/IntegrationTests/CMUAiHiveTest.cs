@@ -10,9 +10,11 @@ using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared.Actions;
 using Content.Shared.CMU14.NuclearWar;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.Movement.Components;
 using Content.Shared.NPC;
+using Content.Shared.NPC.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -134,6 +136,20 @@ public sealed class CMUAiHiveTest : GameTest
     }
 
     [Test]
+    public async Task MembersAreNotAttachedToTheirSpawnPoint()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var person = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, new EntityCoordinates(person, Vector2.Zero));
+            var xeno = Server.System<CMUQueenSwarmSystem>().SpawnMember(hive, home, "CMXenoDrone")!.Value;
+            Assert.That(SEntMan.GetComponent<TransformComponent>(xeno).ParentUid, Is.EqualTo(map.Grid.Owner));
+        });
+    }
+
+    [Test]
     public async Task RoutesReachAcrossTheMap()
     {
         var map = await Pair.CreateTestMap();
@@ -164,6 +180,38 @@ public sealed class CMUAiHiveTest : GameTest
             var transform = Server.System<SharedTransformSystem>();
             Assert.That(transform.GetWorldPosition(xeno).X, Is.GreaterThan(transform.GetWorldPosition(human).X - 45));
         });
+    }
+
+    [TestCase("CMMobHuman")]
+    [TestCase("CMMobReptilian")]
+    public async Task DronesAttackHumansOfAnyFaction(string species)
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid human = default;
+        await Server.WaitPost(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            var gravity = SEntMan.EnsureComponent<GravityComponent>(map.Grid);
+            gravity.Enabled = true;
+            gravity.Inherent = true;
+            for (var x = 0; x <= 8; x++)
+            {
+                for (var y = -2; y <= 2; y++)
+                    maps.SetTile(map.Grid, new Vector2i(x, y), map.Tile.Tile);
+            }
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            human = SEntMan.SpawnEntity(species, map.GridCoords.Offset(new Vector2(4.5f, 0.5f)));
+            Server.System<NpcFactionSystem>().ClearFactions(human);
+            var drone = swarm.SpawnMember(hive, home, "CMXenoDrone")!.Value;
+            swarm.AttackAllHumans(drone);
+            swarm.GiveHunt(drone, swarm.HuntMob(human));
+        });
+        await Pair.RunSeconds(8);
+        await Server.WaitAssertion(() =>
+            Assert.That(Server.System<DamageableSystem>().GetTotalDamage(human).Float(), Is.Positive));
     }
 
     [Test]

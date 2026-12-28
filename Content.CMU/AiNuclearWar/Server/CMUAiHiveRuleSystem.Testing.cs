@@ -1,5 +1,4 @@
 using Content.Shared._RMC14.Xenonids.Hive;
-using Content.Shared.Coordinates;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.CMU14.AiNuclearWar;
@@ -18,14 +17,15 @@ public sealed partial class CMUAiHiveRuleSystem
         if (!HasComp<HiveComponent>(_distress.TheHive))
             return 0;
 
-        // They must not depend on the admin's body, which may be a ghost about to go.
-        var home = Spawn(null, admin.ToCoordinates());
+        // On the ground where the admin is, not attached to the admin.
+        var home = Spawn(null, _xforms.GetMoverCoordinates(admin));
         var spawned = 0;
         for (; spawned < count; spawned++)
         {
             if (_swarm.SpawnMember(_distress.TheHive, home, caste) is not { } xeno)
                 break;
 
+            _swarm.AttackAllHumans(xeno);
             ScaleHealth(xeno, TestHealth);
             _testXenos.Add(xeno);
         }
@@ -62,7 +62,7 @@ public sealed partial class CMUAiHiveRuleSystem
         if (order)
             _nextTestOrders = Timing.CurTime + TimeSpan.FromSeconds(3);
 
-        var humans = order ? Humans(planetOnly: false) : new List<EntityUid>();
+        var humans = order ? Prey(planetOnly: false) : new List<EntityUid>();
         foreach (var xeno in _testXenos)
         {
             if (!_mobState.IsAlive(xeno))

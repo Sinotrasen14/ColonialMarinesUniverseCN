@@ -13,6 +13,7 @@ using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.CMU14.Threats;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost.Roles.Components;
+using Content.Shared.Humanoid;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -98,7 +99,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             SpawnWave(rule, rule.Grown!.Value, humans.Count);
         }
 
-        GiveOrders(rule, war, humans);
+        GiveOrders(rule, war, Prey());
     }
 
     private void UseAbilities(CMUAiHiveRuleComponent rule)
@@ -171,6 +172,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
                 return;
 
             rule.Xenos[xeno] = role;
+            _swarm.AttackAllHumans(xeno);
             ScaleHealth(xeno, rule.Health);
         }
     }
@@ -184,15 +186,30 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         }
     }
 
-    /// <summary>Living human players, on the planet or anywhere.</summary>
-    private List<EntityUid> Humans(bool planetOnly = true)
+    /// <summary>Humans of any species to attack, players or not, on the planet or anywhere.</summary>
+    private List<EntityUid> Prey(bool planetOnly = true)
+    {
+        var prey = new List<EntityUid>();
+        var query = EntityQueryEnumerator<HumanoidProfileComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var xform))
+        {
+            if (_swarm.IsPrey(uid) && !HasComp<CMUEordFighterComponent>(uid) &&
+                (!planetOnly || _planet.IsOnPlanetLevel(xform)))
+                prey.Add(uid);
+        }
+
+        return prey;
+    }
+
+    /// <summary>Living human players on the planet, who decide how many xenos there are.</summary>
+    private List<EntityUid> Humans()
     {
         var humans = new List<EntityUid>();
         var query = EntityQueryEnumerator<ActorComponent, MobStateComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var mob, out var xform))
         {
             if (_mobState.IsAlive(uid, mob) && !HasComp<XenoComponent>(uid) && !HasComp<CMUEordFighterComponent>(uid) &&
-                (!planetOnly || _planet.IsOnPlanetLevel(xform)))
+                _planet.IsOnPlanetLevel(xform))
                 humans.Add(uid);
         }
 

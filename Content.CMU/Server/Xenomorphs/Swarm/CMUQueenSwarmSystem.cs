@@ -293,7 +293,8 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     continue;
                 agent.NextSense = _timing.CurTime + TimeSpan.FromSeconds(1);
                 var candidates = 0;
-                foreach (var hostile in _factions.GetNearbyHostiles(member, controller.SightRange))
+                // CNCMU: foreach (var hostile in _factions.GetNearbyHostiles(member, controller.SightRange))
+                foreach (var hostile in NearbyEnemies(member, agent, controller.SightRange))
                 {
                     if (candidates++ == 8 || sightBudget-- <= 0)
                         break;
