@@ -1,6 +1,8 @@
 cmu-mutation-shop-title = 突变
 cmu-mutation-shop-message = 生物质：{ $biomass } / { $max }（进化退还的部分可以超过上限）
     已有突变：{ $owned }
+    生存、进攻、专精每类只能选一种突变并逐级升级，选定后不能更换；进化时全部退还，可以重新选择。
+    每已有一个突变（每级算一个），之后的价格 +{ $step }。
 cmu-mutation-none = 无
 cmu-mutation-option = 【{ $category }】{ $name }（{ $cost } 生物质）
 cmu-mutation-too-poor = 生物质不足：需要 { $cost }，你只有 { $biomass }。
@@ -24,9 +26,9 @@ cmu-mutation-leech-desc = 每次攻击命中活着的宿主，回复 5% 最大�
 cmu-mutation-celerity = 迅捷
 cmu-mutation-celerity-desc = 移动速度 +10%。
 cmu-mutation-regeneration-1 = 再生 I
-cmu-mutation-regeneration-1-desc = 每 5 秒回复 0.8% 最大生命。
+cmu-mutation-regeneration-1-desc = 每 5 秒回复 0.8% 最大生命，受伤后暂停 10 秒。
 cmu-mutation-regeneration-2 = 再生 II
-cmu-mutation-regeneration-2-desc = 每 2.5 秒回复 1.6% 最大生命，替换再生 I。需要再生 I。
+cmu-mutation-regeneration-2-desc = 每 2.5 秒回复 1.6% 最大生命，受伤后暂停 10 秒，替换再生 I。需要再生 I。
 cmu-mutation-crush = 碾压
 cmu-mutation-crush-desc = 只打中建筑和物体的攻击伤害 +20%。墙等按固定次数破坏的目标不受影响。
 cmu-mutation-ionize-1 = 电离 I

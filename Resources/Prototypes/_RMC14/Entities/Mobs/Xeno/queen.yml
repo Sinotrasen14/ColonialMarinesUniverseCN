@@ -41,8 +41,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      500: Critical
-      600: Dead
+      450: Critical  # CNCMU: -10%, was 500
+      540: Dead  # CNCMU: -10%, was 600
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -106,7 +106,7 @@
     plasmaRegenOnWeeds: 4
     plasmaTransferDelay: 0
   - type: CMArmor
-    xenoArmor: 35
+    xenoArmor: 30  # CNCMU: -5, was 35
     explosionArmor: 100
   - type: XenoWordQueen
   - type: XenoPsychicCommunication
@@ -122,15 +122,15 @@
   - type: MeleeWeapon
     damage:
       types:
-        Blunt: 16
-        Slash: 16
-        Piercing: 16
+        Blunt: 14.4  # CNCMU: -10%, was 16
+        Slash: 14.4  # CNCMU: -10%, was 16
+        Piercing: 14.4  # CNCMU: -10%, was 16
   - type: XenoTailStab
     tailDamage:
       types:
-        Blunt: 20
-        Slash: 20
-        Piercing: 20
+        Blunt: 18  # CNCMU: -10%, was 20
+        Slash: 18  # CNCMU: -10%, was 20
+        Piercing: 18  # CNCMU: -10%, was 20
   - type: XenoOvipositorCapable
   - type: Tackle
     chance: 0.55
@@ -159,8 +159,8 @@
         - BulletImpassable
   - type: DropshipHijacker
   - type: MovementSpeedModifier
-    baseWalkSpeed: 1.6
-    baseSprintSpeed: 2.8
+    baseWalkSpeed: 1.44  # CNCMU: -10%, was 1.6
+    baseSprintSpeed: 2.52  # CNCMU: -10%, was 2.8
   - type: SlowOnPull
     slowdowns:
     - multiplier: 0.505
@@ -241,8 +241,8 @@
     message: cm-xeno-death-queen
     color: "#921992"
   - type: XenoMaturing
-    critThreshold: 1200
-    deadThreshold: 1300
+    critThreshold: 1080  # CNCMU: -10%, was 1200
+    deadThreshold: 1170  # CNCMU: -10%, was 1300
     addComponents:
     - type: XenoScreech
     - type: XenoQueenSpit
@@ -286,7 +286,7 @@
     weak: false
   - type: XenoMeleeSever
     # chance: 0.4 # CMU14
-    chance: 0.26 # CMU14
+    chance: 0 # CMU14
   - type: CommendationGiver
   - type: XenoInhands
     prefix: queen

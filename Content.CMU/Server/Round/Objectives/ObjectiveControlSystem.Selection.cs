@@ -254,7 +254,7 @@ public sealed partial class ObjectiveControlSystem
             return;
         }
 
-        var presetId = _gameTicker.Preset?.ID;
+        var presetId = GetObjectivePreset(_gameTicker.Preset?.ID);
         if (string.IsNullOrWhiteSpace(presetId))
             return;
 
@@ -298,7 +298,7 @@ public sealed partial class ObjectiveControlSystem
                    (faction != null ? $" for faction '{faction}'." : "."));
     }
 
-    public string GetOppositeFaction(string faction, string? mode) => (mode?.ToLowerInvariant(), faction.ToLowerInvariant()) switch
+    public string GetOppositeFaction(string faction, string? mode) => (GetObjectivePreset(mode)?.ToLowerInvariant(), faction.ToLowerInvariant()) switch
     {
         ("forceonforce", "govfor") => "opfor",
         ("forceonforce", "opfor") => "govfor",

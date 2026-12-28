@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
 using Content.Server.CMU14.Round;
@@ -37,6 +38,8 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     private readonly List<(EntityUid Uid, CMUObjectiveComponent Comp)> _allObjectives = new();
     private EntityUid _objectiveMasterUid = EntityUid.Invalid;
     private MapId _planetMapId = MapId.Nullspace;
+    /// <summary>A planet loaded ahead of the round that still needs its intel once the round starts.</summary>
+    private MapId? _pendingIntelMap;
     private ISawmill _logs = default!;
 
     /// <summary>True once a winning final objective has been activated.</summary>
@@ -52,6 +55,7 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         _logs = Logger.GetSawmill("objectives");
         SubscribeLocalEvent<PostGameMapLoad>(OnPostGameMapLoad);
         SubscribeLocalEvent<MapRemovedEvent>(OnMapRemoved);
+        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
         SubscribeLocalEvent<CMUObjectiveComponent, ComponentStartup>(OnObjectiveStartup);
         SubscribeLocalEvent<CMUObjectiveComponent, ComponentShutdown>(OnObjectiveShutdown);
         SubscribeLocalEvent<SpendWinPointsEvent>(OnSpendWinPoints);
@@ -61,6 +65,18 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     {
         if (ev.MapId == _planetMapId)
             _planetMapId = MapId.Nullspace;
+
+        if (ev.MapId == _pendingIntelMap)
+            _pendingIntelMap = null;
+    }
+
+    private void OnRunLevelChanged(GameRunLevelChangedEvent ev)
+    {
+        if (ev.New != GameRunLevel.InRound || _pendingIntelMap is not { } mapId)
+            return;
+
+        _pendingIntelMap = null;
+        ScheduleIntelSpawn(mapId);
     }
 
     public override void Shutdown()
@@ -136,20 +152,19 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         _planetMapId = mapId;
         EnsureComp<RMCPlanetComponent>(_mapSystem.GetMap(mapId));
 
-        if (presetId is AuRoundSystem.NuclearPreset or AuRoundSystem.CrashPreset)
-            return;
-
-        SpawnMissingCatalogObjectives(bestPlanetGrid.Value, mapId, presetId);
-
         // RMC intel only spawned under RMC's own distress signal rule, which our presets don't use.
         // Documents and devices are processed at each faction's Analyzer Machine.
-        if (presetId.Equals("DistressSignal", StringComparison.OrdinalIgnoreCase)
-            || presetId.Equals("ForceOnForce", StringComparison.OrdinalIgnoreCase))
-        {
-            // Spawning intel right as the map loads left it missing, while running the spawners later worked,
-            // so wait until the round has settled before seeding and spawning it.
+        // Spawning intel right as the map loads left it missing, while running the spawners later worked,
+        // so wait until the round has settled before seeding and spawning it.
+        if (SpawnsIntel(presetId))
             ScheduleIntelSpawn(mapId);
-        }
+
+        // Crash is played around the bomb and its disks alone.
+        if (presetId == AuRoundSystem.CrashPreset)
+            return;
+
+        presetId = GetObjectivePreset(presetId);
+        SpawnMissingCatalogObjectives(bestPlanetGrid.Value, mapId, presetId);
 
         bool hasPlanetMaster = false;
         var masterScan = EntityQueryEnumerator<CMUObjectiveMasterComponent, TransformComponent>();
@@ -215,8 +230,32 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     /// </summary>
     private static readonly TimeSpan IntelSpawnDelay = TimeSpan.FromMinutes(2.5);
 
+    /// <summary>The preset whose objectives a mode uses. Nuclear War shares Distress Signal's.</summary>
+    [return: NotNullIfNotNull(nameof(presetId))]
+    public static string? GetObjectivePreset(string? presetId)
+    {
+        return string.Equals(presetId, AuRoundSystem.NuclearPreset, StringComparison.OrdinalIgnoreCase)
+            ? "DistressSignal"
+            : presetId;
+    }
+
+    /// <summary>Whether the planet gets intel at round start in this mode.</summary>
+    public static bool SpawnsIntel(string presetId)
+    {
+        return presetId.Equals("DistressSignal", StringComparison.OrdinalIgnoreCase)
+            || presetId.Equals("ForceOnForce", StringComparison.OrdinalIgnoreCase)
+            || presetId.Equals(AuRoundSystem.NuclearPreset, StringComparison.OrdinalIgnoreCase);
+    }
+
     private void ScheduleIntelSpawn(MapId mapId)
     {
+        // The planet loads shortly before the countdown ends, and the countdown can be extended for minutes after that.
+        if (_gameTicker.RunLevel == GameRunLevel.PreRoundLobby)
+        {
+            _pendingIntelMap = mapId;
+            return;
+        }
+
         var roundId = _gameTicker.RoundId;
         Timer.Spawn(IntelSpawnDelay, () =>
         {
@@ -437,7 +476,7 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
         if (GetOrReselectObjMaster() is not { } master)
             return;
 
-        var presetId = _gameTicker.Preset?.ID.ToLowerInvariant() ?? string.Empty;
+        var presetId = GetObjectivePreset(_gameTicker.Preset?.ID)?.ToLowerInvariant() ?? string.Empty;
         var modeObjectives = GetInactiveObjectives(presetId, Transform(_objectiveMasterUid).MapID);
         _logs.Info($"[OBJ-CTRL] Main(): Preset='{presetId}', Eligible objectives={modeObjectives.Count}");
 

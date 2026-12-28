@@ -1,4 +1,4 @@
-cmu-admin-music-list = 音乐列表
+cmu-admin-music-list = CMUCN 音乐列表
 cmu-admin-music-list-search = 按名字搜索……
 cmu-admin-music-list-count = {$shown} / {$total}
 cmu-admin-music-list-preview = 预览

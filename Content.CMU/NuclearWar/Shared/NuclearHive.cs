@@ -22,6 +22,9 @@ public sealed record CMUHivePheromoneChosenEvent(NetEntity Tower, XenoPheromones
 public sealed partial class CMUReactorCorruptDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
+public sealed partial class CMUDrainDoAfterEvent : SimpleDoAfterEvent;
+
+[Serializable, NetSerializable]
 public enum CMUHivePheromoneTowerVisuals : byte
 {
     Pheromones,
@@ -40,6 +43,10 @@ public sealed partial class CMUHiveBuildingComponent : Component
 
     [DataField]
     public string? SpacingGroup;
+
+    /// <summary>How many of this building a hive can have standing at once; 0 means no limit.</summary>
+    [DataField]
+    public int MaxPerHive;
 }
 
 /// <summary>Present on a reactor while the hive has it corrupted, so clients can tint it.</summary>

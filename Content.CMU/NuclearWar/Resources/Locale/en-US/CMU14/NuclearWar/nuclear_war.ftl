@@ -100,6 +100,8 @@ cmu-nw-build-title = 蜂巢工程
 cmu-nw-build-message = 当前王室树脂：{ $current }。建筑会建在你或女王之眼所在的杂草上。
 cmu-nw-build-option = { $name } — { $cost } 王室树脂
 cmu-nw-build-too-poor = 王室树脂不足：需要 { $cost }，现有 { $current }。
+cmu-xeno-larva-queue-added-full = 你已加入幼虫队列，位置为{ $position }。蜂巢的异形名额已满，有空位时会通知你。
+cmu-nw-build-limit = 蜂巢最多同时拥有 { $max } 座{ $name }。
 cmu-nw-build-too-close = 离同类建筑太近，至少需要间隔 { $tiles } 格。
 cmu-nw-build-done = 已建造{ $name }。
 cmu-nw-pheromone-title = 信息素之塔
@@ -108,7 +110,12 @@ cmu-nw-pheromone-Warding = 守护信息素
 cmu-nw-pheromone-Frenzy = 狂暴信息素
 cmu-nw-reactor-corrupt-verb = 腐化反应堆
 cmu-nw-reactor-corrupted = 反应堆被树脂腐化，停止供电！
-cmu-nw-reactor-corrupted-examine = [color=purple]它被异形树脂腐化了，正在为蜂巢提供资源。修复后可清除腐化。[/color]
+cmu-nw-reactor-corrupted-examine = [color=purple]它被异形树脂腐化了，正在为蜂巢提供资源。修复后可清除腐化。只有超过两成 GOVFOR 在地面时才会产出。[/color]
+cmu-nw-drain-verb = 抽取生命力
+cmu-nw-drain-on-fire = 你身上着火了，无法抽取！
+cmu-nw-drain-start = 异形张开内颚，开始抽取尸体的生命力！
+cmu-nw-drain-done = 你抽干了它的生命力，蜂巢获得 { $amount } 份王室树脂。
+cmu-nw-drain-examine = [color=purple]它的生命力已经被抽干了。[/color]
 cmu-nw-reactor-cleansed = 反应堆已修复，腐化被清除。
 
 # Admin-only panel controls
@@ -158,4 +165,5 @@ cmu-nw-income-resin-passive = 蜂巢自身的滋养
 cmu-nw-income-resin-reactor = 被腐化的反应堆
 cmu-nw-income-resin-pylon = 蜂巢塔的供给
 cmu-nw-income-resin-burst = 破体而出的幼虫
+cmu-nw-income-resin-drain = 从尸体抽取的生命力
 cmu-nw-income-resin-hijack = 被夺下的铁鸟

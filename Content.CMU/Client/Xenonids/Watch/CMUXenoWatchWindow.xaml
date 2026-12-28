@@ -12,7 +12,8 @@
                     <BoxContainer Orientation="Vertical">
                         <Label Name="XenoCount" Access="Public" Text="Total Sisters: 0" HorizontalAlignment="Center" />
                         <Label Name="BurrowedLarvaLabel" Access="Public" Text="Burrowed Larva: 0" HorizontalAlignment="Center" />
-                        <Label Name="Evolution" Access="Public" Text="Evolution Rate: 0" HorizontalAlignment="Center" Visible="False"/>
+                        <Label Name="Evolution" Access="Public" HorizontalAlignment="Center" Margin="0 4 0 0" Visible="False"/>
+                        <GridContainer Name="EvolutionSources" Access="Public" Columns="2" HorizontalAlignment="Center" Margin="0 2 0 4" Visible="False"/>
                     </BoxContainer>
                 </CollapsibleBody>
             </Collapsible>

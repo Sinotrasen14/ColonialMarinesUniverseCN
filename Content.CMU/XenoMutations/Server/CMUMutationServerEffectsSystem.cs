@@ -40,6 +40,7 @@ public sealed partial class CMUMutationServerEffectsSystem : EntitySystem
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<CMUMutationRegenerationComponent, DamageChangedEvent>(OnRegenerationDamaged);
         SubscribeLocalEvent<CMUMutationVampirismComponent, MeleeHitEvent>(OnVampirismMeleeHit);
 
         SubscribeLocalEvent<CMUMutationIonizeComponent, ComponentStartup>(OnIonizeStartup);
@@ -65,6 +66,12 @@ public sealed partial class CMUMutationServerEffectsSystem : EntitySystem
             if (!_mobState.IsDead(uid))
                 HealShare(uid, regen.HealFraction, 0);
         }
+    }
+
+    private void OnRegenerationDamaged(Entity<CMUMutationRegenerationComponent> ent, ref DamageChangedEvent args)
+    {
+        if (args.DamageIncreased)
+            ent.Comp.NextHeal = _timing.CurTime + ent.Comp.DamagePause;
     }
 
     /// <summary>

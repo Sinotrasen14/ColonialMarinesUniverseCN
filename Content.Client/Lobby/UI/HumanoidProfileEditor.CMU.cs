@@ -108,6 +108,8 @@ public sealed partial class HumanoidProfileEditor
         TabContainer.SetTabVisible(CharacterDescriptionTabIndex, _allowCharacterDescription);
         TabContainer.SetTabTitle(RegulationAppearanceTabIndex,
             Loc.GetString("humanoid-profile-editor-regulation-appearance-tab"));
+        // Every job keeps the character's own hair, so these choices would do nothing.
+        TabContainer.SetTabVisible(RegulationAppearanceTabIndex, false);
         TabContainer.SetTabTitle(InsurgencyTabIndex, Loc.GetString("humanoid-profile-editor-insurgency-tab"));
         TabContainer.SetTabTitle(ColonyFallTabIndex, Loc.GetString("humanoid-profile-editor-colony-fall-tab"));
         TabContainer.SetTabTitle(DistressSignalTabIndex,

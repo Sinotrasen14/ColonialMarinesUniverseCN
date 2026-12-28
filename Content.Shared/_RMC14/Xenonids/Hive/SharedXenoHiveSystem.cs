@@ -577,6 +577,15 @@ public abstract partial class SharedXenoHiveSystem : EntitySystem
                 || hive.Comp.BurrowedLarva <= 0))
             return false;
 
+        // CMU14: the queue checks the hive's xeno limit itself, direct joins ask here.
+        if (!ignorePoolGate)
+        {
+            var attempt = new Content.Shared.CMU14.Xenomorphs.Hive.CMUJoinBurrowedLarvaAttemptEvent(hive.Owner);
+            RaiseLocalEvent(ref attempt);
+            if (attempt.Cancelled)
+                return false;
+        }
+
         if (!TryGetBurrowedLarvaSpawnPosition(hive, out var position))
             return false;
 

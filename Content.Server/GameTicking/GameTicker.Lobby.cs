@@ -336,6 +336,10 @@ namespace Content.Server.GameTicking
             RaiseNetworkEvent(GetStatusMsg(player), player.Channel);
             // update server info to reflect new ready count
             UpdateInfoText();
+
+            // CMU14: the server notice shows on readying up
+            if (ready)
+                RaiseLocalEvent(new Content.Server.CMU14.Notify.CMUPlayerReadiedEvent(player));
         }
 
         public bool UserHasJoinedGame(ICommonSession session)

@@ -124,7 +124,8 @@ public sealed partial class NuclearWarSystem
 
         var now = Timing.CurTime;
         WarnHiveOfTimeLeft(rule, deadline - now);
-        UpdateStageMusic(rule, deadline - now);
+        // Turned off on request: the four and a half minute piece from six minutes left. Uncomment to bring it back.
+        // UpdateStageMusic(rule, deadline - now);
         if (!rule.DetonationStarted)
         {
             var sound = _audio.ResolveSound(DetonationSound);

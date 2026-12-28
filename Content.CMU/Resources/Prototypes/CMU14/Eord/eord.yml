@@ -1,0 +1,80 @@
+# Deathmatch for ghosts, after TGMC's end of round one but also open during the round. It stays off until an admin turns
+# it on in the dynamic balance window (cmu.eord_enabled); modes without the rule in their preset then get it as well.
+- type: entity
+  parent: BaseGameRule
+  id: CMUEordRule
+  components:
+  - type: CMUEordRule
+    map: CMUBiohazardHotel
+    body: CMUEordFighter
+    armory: CMUGunGameRule
+    outfits:
+    - CMUEordGearMarine
+    - CMUEordGearPMC
+    - CMUEordGearUPP
+    - CMUEordGearCLF
+
+- type: entity
+  parent: CMMobHuman
+  id: CMUEordFighter
+  suffix: EORD
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Skills
+    skills:
+      RMCSkillFirearms: 2
+      RMCSkillMedical: 1
+  - type: CMUEordFighter
+  # Belongs to no side of the round.
+  - type: NpcFactionMember
+    factions: []
+
+# No ID cards: faction-safe rounds would pass through others in the same outfit.
+- type: startingGear
+  id: CMUEordGearMarine
+  equipment:
+    head: ArmorHelmetM10
+    jumpsuit: JumpsuitMarine
+    outerClothing: CMArmorM3Medium
+    gloves: CMHandsBlackMarine
+    shoes: CMBootsBlackFilled
+    back: CMSatchelMarine
+    pocket1: RMCPouchGeneralLarge
+    pocket2: RMCPouchFirstAidERTFill
+
+- type: startingGear
+  id: CMUEordGearPMC
+  equipment:
+    head: ArmorHelmetPMC
+    mask: RMCMaskCoifPMC
+    jumpsuit: RMCJumpsuitVeteranPMC
+    outerClothing: RMCArmorM4PMCNoLight
+    gloves: RMCHandsVeteran
+    shoes: RMCBootsPMCFilled
+    back: RMCSatchelPMC
+    pocket1: RMCPouchGeneralLarge
+    pocket2: RMCPouchFirstAidERTFill
+
+- type: startingGear
+  id: CMUEordGearUPP
+  equipment:
+    head: ArmorHelmetSPP
+    jumpsuit: CMJumpsuitSPP
+    outerClothing: RMCArmorSPPRifleman
+    gloves: RMCHandsVeteranSPP
+    shoes: RMCBootsSPPFilled
+    back: CMSatchelMarine
+    pocket1: RMCPouchGeneralLarge
+    pocket2: RMCPouchFirstAidERTFill
+
+- type: startingGear
+  id: CMUEordGearCLF
+  equipment:
+    head: RMCHeadMilitiaHood
+    jumpsuit: RMCJumpsuitCLFWebbing
+    outerClothing: RMCCoatMilitiaVest
+    gloves: CMHandsBlackMarine
+    shoes: CMBootsBlackFilled
+    back: CMSatchelMarine
+    pocket1: RMCPouchGeneralLarge
+    pocket2: RMCPouchFirstAidERTFill

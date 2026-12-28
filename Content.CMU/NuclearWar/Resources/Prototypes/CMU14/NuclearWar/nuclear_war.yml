@@ -20,8 +20,10 @@
   - AddGovfor
   - AddGovforAuxiliaryStaffDistress
   - CMUNuclearWarRule
-  - CMUXenoMutationsRule
   - CMURequireXenoRule
+  - CMUHuggerStripRule
+  - CMUXenoMutationsRule
+  - CMUEordRule
 
 - type: entity
   id: CMUNuclearWarRule
@@ -30,7 +32,17 @@
   # Keep voting without the standard AuVoteRule's population-dependent bioscan.
   - type: AuVoteRule
   - type: CMUNuclearWarRule
-  - type: CMUOvipositorOptionalRule
+    starterTablet: CMUAirdropTabletGovfor # for every govfor marine
+
+# Parasites infect after 25 seconds, and until then others can pull them off through the strip menu in 5 seconds.
+# Any mode can mount it by listing it in its preset's rules; admins can also run `addgamerule CMUHuggerStripRule`.
+- type: entity
+  id: CMUHuggerStripRule
+  parent: BaseGameRule
+  components:
+  - type: CMUHuggerStripRule
+    holdTime: 25
+    stripDelay: 5
 
 # Holds the lobby countdown while nobody ready can play a xeno. The startround command skips it.
 - type: entity

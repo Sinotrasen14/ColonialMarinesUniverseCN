@@ -62,6 +62,13 @@ public sealed partial class CMUHiveSiloComponent : Component;
 [RegisterComponent]
 public sealed partial class CMUHivePheromoneTowerComponent : Component;
 
+/// <summary>A human body someone has played, whose life force the hive can drain once it is dead.</summary>
+[RegisterComponent]
+public sealed partial class CMUDrainableComponent : Component
+{
+    public bool Drained;
+}
+
 /// <summary>A colony reactor the hive can corrupt. Corrupted reactors feed the hive until repaired.</summary>
 [RegisterComponent]
 public sealed partial class CMUCorruptibleReactorComponent : Component

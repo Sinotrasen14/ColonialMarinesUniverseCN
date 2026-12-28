@@ -22,14 +22,19 @@ public sealed partial class NuclearWarSystem
     [Dependency] private SharedRMCPowerSystem _reactors = default!;
     [Dependency] private SharedTacticalMapSystem _tacticalMap = default!;
 
-    private const int StartingResin = 500;
-    private const int BurstResin = 200;
+    private const int StartingResin = 100; // CNCMU
+    private const int BurstResin = 50; // CNCMU
+    private const int GovforBurstResin = 150; // CNCMU
     private const int HijackResin = 1000;
     private const int PylonResin = 15;
     /// <summary>Paid per minute for the whole round, whatever the hive holds.</summary>
     private const double PassiveResinPerMinute = 5;
-    /// <summary>Paid per minute when every surface reactor is corrupted; split evenly per reactor.</summary>
+    /// <summary>
+    ///     Paid per minute when every surface reactor is corrupted; split evenly per reactor. As in TGMC, nothing while
+    ///     no more than <see cref="ReactorGroundShare"/> of the living govfor is on the planet.
+    /// </summary>
     private const double ReactorResinPerMinute = 30;
+    private const double ReactorGroundShare = 0.2;
     private static readonly TimeSpan CorruptDelay = TimeSpan.FromSeconds(15);
     private static readonly ResPath ReactorBlips = new("/Textures/CMU14/NuclearWar/hive_blips.rsi");
 
@@ -72,7 +77,7 @@ public sealed partial class NuclearWarSystem
         if (Active() is not { } rule || MainHive() is not { } hive || ev.Hive is { } owner && owner != hive.Owner)
             return;
 
-        EarnResin(rule, hive, "burst", BurstResin);
+        EarnResin(rule, hive, "burst", Marine(ev.Victim) ? GovforBurstResin : BurstResin);
     }
 
     private void GrantHijackResin(CMUNuclearWarRuleComponent rule)
@@ -146,7 +151,8 @@ public sealed partial class NuclearWarSystem
             return;
 
         rule.PendingResin += PassiveResinPerMinute / 60;
-        if (corrupted > 0 && rule.Reactors > 0)
+        if (corrupted > 0 && rule.Reactors > 0 && GetBalanceScore() is { } forces &&
+            forces.Ground > (forces.Ground + forces.Ship) * ReactorGroundShare)
             rule.PendingReactorResin += ReactorResinPerMinute / 60 * corrupted / rule.Reactors;
 
         rule.PendingResin = PayResin(rule, hive, "passive", rule.PendingResin);

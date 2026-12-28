@@ -1,9 +1,18 @@
 - type: entity
   abstract: false
   id: USCMCargoCatalog
-  parent: [ CMUASRSInstruments, CMUASRSResearchGoodies, CMUASRSBotanyGoodies, CMUASRSAtmosGoodies, CMUASRSManpad, CMUASRSAntiArmor, CMUASRSJeepKits ]
+  parent: [ CMUASRSInstruments, CMUASRSResearchGoodies, CMUASRSBotanyGoodies, CMUASRSAtmosGoodies, CMUASRSManpad, CMUASRSAntiArmor, CMUASRSFogoATGMItems, CMUASRSJeepKits ]
   components:
   - type: RequisitionsComputer
+    itemOverrides:
+    - prototype: CMUATGMMissile
+      cost: 200
+    - prototype: CMUATGMMissileBagFilled
+      cost: 1300
+    - prototype: CMUATGMMount
+      cost: 300
+    - prototype: CMUATGMCase
+      cost: 900
     categories:
     - name: Materials
       entries:

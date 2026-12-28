@@ -6,5 +6,7 @@
         <Button Name="GhostWarpButton" Text="{Loc ghost-gui-ghost-warp-button}" />
         <Button Name="GhostRolesButton" />
         <Button Name="LateJoinButton" Text="Respawn" />
+        <!-- CMU14: end of round deathmatch. -->
+        <Button Name="EordButton" Text="{Loc cmu-eord-join}" Visible="False" Access="Public" />
     </BoxContainer>
 </widgets:GhostGui>

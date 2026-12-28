@@ -235,11 +235,11 @@
     sprite: Mobs/Species/Moth/parts.rsi
 
 - type: entity
-  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganMothExternal ]
+  parent: [ CMUPartSpeciesTorso, OrganBaseTorsoSexed, OrganBaseTorso, OrganMothExternal ] # CMU14
   id: OrganMothTorso
 
 - type: entity
-  parent: [ OrganBaseHead, OrganMothExternal ]
+  parent: [ CMUPartSpeciesHead, OrganBaseHead, OrganMothExternal ] # CMU14
   id: OrganMothHead
   components:
   - type: VisualOrganMarkings
@@ -247,35 +247,35 @@
     - enum.HumanoidVisualLayers.HeadTop
 
 - type: entity
-  parent: [ OrganBaseArmLeft, OrganMothExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmLeft, OrganMothExternal ] # CMU14
   id: OrganMothArmLeft
 
 - type: entity
-  parent: [ OrganBaseArmRight, OrganMothExternal ]
+  parent: [ CMUPartSpeciesArm, OrganBaseArmRight, OrganMothExternal ] # CMU14
   id: OrganMothArmRight
 
 - type: entity
-  parent: [ OrganBaseHandLeft, OrganMothExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandLeft, OrganMothExternal ] # CMU14
   id: OrganMothHandLeft
 
 - type: entity
-  parent: [ OrganBaseHandRight, OrganMothExternal ]
+  parent: [ CMUPartSpeciesHand, OrganBaseHandRight, OrganMothExternal ] # CMU14
   id: OrganMothHandRight
 
 - type: entity
-  parent: [ OrganBaseLegLeft, OrganMothExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegLeft, OrganMothExternal ] # CMU14
   id: OrganMothLegLeft
 
 - type: entity
-  parent: [ OrganBaseLegRight, OrganMothExternal ]
+  parent: [ CMUPartSpeciesLeg, OrganBaseLegRight, OrganMothExternal ] # CMU14
   id: OrganMothLegRight
 
 - type: entity
-  parent: [ OrganBaseFootLeft, OrganMothExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootLeft, OrganMothExternal ] # CMU14
   id: OrganMothFootLeft
 
 - type: entity
-  parent: [ OrganBaseFootRight, OrganMothExternal ]
+  parent: [ CMUPartSpeciesFoot, OrganBaseFootRight, OrganMothExternal ] # CMU14
   id: OrganMothFootRight
 
 - type: entity
@@ -283,7 +283,7 @@
   id: OrganMothBrain
 
 - type: entity
-  parent: [ OrganMothVisual, OrganBaseEyes, OrganMothInternal ]
+  parent: [ CMUOrganSpeciesEyes, OrganMothVisual, OrganBaseEyes, OrganMothInternal ] # CMU14
   id: OrganMothEyes
 
 - type: entity

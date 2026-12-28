@@ -1,3 +1,5 @@
+using Content.Shared.CMU14.NuclearWar;
+
 namespace Content.Server.CMU14.NuclearWar;
 
 public sealed class NuclearHiveCycle
@@ -7,7 +9,6 @@ public sealed class NuclearHiveCycle
     private const double PointsPerHumanPerMinute = 0.035;
     private const double StructureWeight = 1.75;
     private const double NuclearWarMultiplier = 2;
-    private const double TargetHumansPerXeno = 2.46;
     private static readonly TimeSpan ScanInterval = TimeSpan.FromMinutes(15);
     private static readonly TimeSpan CollapseDelay = TimeSpan.FromMinutes(5);
     private TimeSpan _nextScan = ScanInterval;
@@ -32,7 +33,7 @@ public sealed class NuclearHiveCycle
     ///     structure does, but only hive structures produce larva.
     /// </summary>
     public int Tick(TimeSpan now, int structures, int activeHumans, int livingXenos, int reserves,
-        int corruptedReactors = 0)
+        int corruptedReactors = 0, int humansPerXeno = NuclearRules.HumansPerXeno)
     {
         _establishBy ??= now + CollapseDelay;
         var elapsed = (now - (_lastTick ?? now)).TotalSeconds;
@@ -53,7 +54,7 @@ public sealed class NuclearHiveCycle
         if (availableSlots <= 0 || activeHumans == 0 || elapsed <= 0)
             return 0;
 
-        var rate = PointsPerMinute(structures, activeHumans, livingXenos + reserves);
+        var rate = PointsPerMinute(structures, activeHumans, livingXenos + reserves, humansPerXeno);
         _larvaPoints = Math.Min(_larvaPoints + elapsed * rate / 60, availableSlots * PointsPerLarva);
         var gained = (int) (_larvaPoints / PointsPerLarva);
         _larvaPoints -= gained * PointsPerLarva;
@@ -61,7 +62,8 @@ public sealed class NuclearHiveCycle
     }
 
     // TGMC Nuclear War silo production, using this mode's hive structures in place of silos.
-    public static double PointsPerMinute(int structures, int activeHumans, int xenosWithReserves)
+    public static double PointsPerMinute(int structures, int activeHumans, int xenosWithReserves,
+        int humansPerXeno = NuclearRules.HumansPerXeno)
     {
         if (structures == 0 || activeHumans == 0)
             return 0;
@@ -69,7 +71,7 @@ public sealed class NuclearHiveCycle
         var structureMultiplier = (structures + StructureWeight) / (1 + StructureWeight);
         var populationMultiplier = xenosWithReserves == 0
             ? 1
-            : Math.Clamp(activeHumans / (xenosWithReserves * TargetHumansPerXeno), 0.7, 1);
+            : Math.Clamp(activeHumans / ((double) xenosWithReserves * humansPerXeno), 0.7, 1);
         return structureMultiplier * PointsPerHumanPerMinute * activeHumans * NuclearWarMultiplier * populationMultiplier;
     }
 

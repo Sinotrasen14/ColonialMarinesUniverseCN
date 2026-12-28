@@ -19,3 +19,6 @@ cmu-xeno-parasite-fell-off-1 = The thing on your face goes limp and peels away. 
 cmu-xeno-parasite-fell-off-2 = It lets go and slides off your face. Your throat is raw.
 cmu-xeno-parasite-fell-off-3 = The legs loosen and the creature drops away. You cough hard.
 cmu-xeno-parasite-fell-off-4 = It's off your face. You can breathe on your own again, but something feels wrong inside.
+cmu-xeno-parasite-strip-hint = {CAPITALIZE(THE($parasite))} is clamped on too tightly to pat off. Pull it off through the strip menu.
+cmu-xeno-parasite-strip-start = {CAPITALIZE(THE($user))} starts pulling {THE($parasite)} off {THE($victim)}'s face!
+cmu-xeno-parasite-strip-done = {CAPITALIZE(THE($user))} pulls {THE($parasite)} off {THE($victim)}'s face!

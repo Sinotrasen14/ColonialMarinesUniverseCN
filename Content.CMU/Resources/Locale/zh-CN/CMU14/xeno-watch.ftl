@@ -11,3 +11,4 @@ cmu-xeno-watch-remove-leader = 移除领袖
 cmu-xeno-watch-heal = 治疗
 cmu-xeno-watch-transfer-plasma = 转移等离子体
 cmu-xeno-watch-stop = 停止观察
+cmu-xeno-watch-evolution-rate = 进化点：{ $rate }

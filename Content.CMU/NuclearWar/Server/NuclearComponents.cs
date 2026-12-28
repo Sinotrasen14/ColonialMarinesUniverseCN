@@ -9,6 +9,8 @@ namespace Content.Server.CMU14.NuclearWar;
 public sealed partial class CMUNuclearWarRuleComponent : Component
 {
     [DataField] public bool Crash;
+    /// <summary>Given at spawn to everyone with a govfor job.</summary>
+    [DataField] public EntProtoId? StarterTablet;
     public EntityUid? CrashShip;
     public TimeSpan CrashNextLarvaCheck;
     public bool CrashHivePrepared;
@@ -48,6 +50,11 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     /// <summary>What each living marine was paid personally since the last income report.</summary>
     public int PersonalFunds;
     public TimeSpan NextIncomeReport;
+    public TimeSpan NextBalanceCheck;
+    /// <summary>The verdict admins last heard.</summary>
+    public CMUBalanceVerdict BalanceVerdict;
+    /// <summary>The balance checks of the round, for the chart in the dynamic balance panel.</summary>
+    public readonly List<CMUBalanceSample> BalanceHistory = new();
 
     public CMURoundStatisticsWinner? CheckElimination(bool marines, bool xenos)
     {

@@ -62,6 +62,53 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<int> RespawnMinutes =
         CVarDef.Create("cmu.respawn_minutes", 10, CVar.SERVERONLY);
 
+    /// <summary>Living govfor per tier 3 slot in Nuclear War and Crash, at least one slot. 0 goes back to the hive's fraction.</summary>
+    public static readonly CVarDef<int> GovforPerTierThreeSlot =
+        CVarDef.Create("cmu.govfor_per_tier_three_slot", 15, CVar.SERVERONLY);
+
+    /// <summary>Living govfor per xeno that may be alive in Nuclear War and Crash before joining closes. 0 for no limit.</summary>
+    public static readonly CVarDef<int> GovforPerXenoSlot =
+        CVarDef.Create("cmu.govfor_per_xeno_slot", 5, CVar.SERVERONLY);
+
+    /// <summary>Whether Nuclear War and Crash shift the xeno multipliers against the side that is ahead.</summary>
+    public static readonly CVarDef<bool> AutoBalance =
+        CVarDef.Create("cmu.auto_balance", true, CVar.SERVERONLY);
+
+    /// <summary>The shift now applied, from 1, weakening xenos, to -1, strengthening them. Set by the game mode, not by hand.</summary>
+    public static readonly CVarDef<float> XenoBalanceShift =
+        CVarDef.Create("cmu.xeno_balance_shift", 0f, CVar.REPLICATED | CVar.SERVER);
+
+    /// <summary>The furthest automatic balance moves the shift at one check, a minute apart.</summary>
+    public static readonly CVarDef<float> BalanceShiftStep =
+        CVarDef.Create("cmu.balance_shift_step", 0.2f, CVar.SERVERONLY);
+
+    /// <summary>Armor a full shift takes from xenos, or adds to them, when their damage is worked out. 0 for none.</summary>
+    public static readonly CVarDef<int> XenoBalanceArmor =
+        CVarDef.Create("cmu.xeno_balance_armor", 5, CVar.REPLICATED | CVar.SERVER);
+
+    // What a living govfor on the planet or elsewhere, and a living xeno of each tier, adds to its side of the balance score.
+    public static readonly CVarDef<int> BalancePointsGround =
+        CVarDef.Create("cmu.balance_points_ground", 40, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsShip =
+        CVarDef.Create("cmu.balance_points_ship", 16, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsTierOne =
+        CVarDef.Create("cmu.balance_points_tier_one", 180, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsTierTwo =
+        CVarDef.Create("cmu.balance_points_tier_two", 220, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsTierThree =
+        CVarDef.Create("cmu.balance_points_tier_three", 240, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> BalancePointsTierFour =
+        CVarDef.Create("cmu.balance_points_tier_four", 260, CVar.SERVERONLY);
+
+    /// <summary>For each mutation a living xeno has bought, every tier counted.</summary>
+    public static readonly CVarDef<int> BalancePointsMutation =
+        CVarDef.Create("cmu.balance_points_mutation", 3, CVar.SERVERONLY);
+
     // Hours in a role needed for each playtime medal on non-xeno jobs. Platinum is the highest medal.
     // Xeno rank icons in the playtime stats window keep using the rmc.playtime_*_medal_time_hours cvars.
     public static readonly CVarDef<int> PlaytimeMedalBronzeHours =

@@ -66,7 +66,6 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
     [Dependency] private ActorSystem _actors = default!;
     [Dependency] private IdCardSystem _cardSystem = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
-    [Dependency] private HumanoidOrganAppearanceSystem _humanoidAppearance = default!;
     [Dependency] private HumanoidProfileSystem _humanoidProfile = default!;
     [Dependency] private SharedVisualBodySystem _visualBody = default!;
     [Dependency] private IdentitySystem _identity = default!;
@@ -77,7 +76,6 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
     [Dependency] private PlatoonSpawnRuleSystem _platoonSpawnRuleSystem = default!;
     [Dependency] private SquadSystem _squadSystem = default!;
     [Dependency] private NpcFactionSystem _npcFaction = default!;
-    [Dependency] private MarkingManager _markingManager = default!;
     [Dependency] private YautjaProfileApplySystem _yautjaProfile = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
     [Dependency] private MindSystem _mindSystem = default!;
@@ -342,7 +340,6 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             if (loadout != null && loadoutProto != null)
                 ApplyRoleLoadoutEffects(jobEntity, loadout, loadoutProto);
 
-            ApplyRegulationAppearance(jobEntity, profile);
             ApplyTeamFaction(jobEntity, team);
 
             if (HasComp<YautjaComponent>(jobEntity) &&
@@ -483,7 +480,6 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         if (loadout != null && loadoutProto != null)
             ApplyRoleLoadoutEffects(entity.Value, loadout, loadoutProto);
 
-        ApplyRegulationAppearance(entity.Value, profile);
         _identity.QueueIdentityUpdate(entity.Value);
 
         // cmu edit start
@@ -811,54 +807,6 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 
         _adminLog.Add(LogType.RMCCharacterDescription,
             $"{ToPrettyString(uid):player} has skin tone {NamedColorHelper.NearestColorName(profile.Appearance.SkinColor)}");
-    }
-
-    /// <summary>
-    /// Overrides the spawned mob's hairstyle/color and facial hair/color with the player's
-    /// Regulation Appearance selections, if the job (via <see cref="RoundJobProfileSystem"/>)
-    /// attached a <see cref="RegulationAppearanceComponent"/> to it. The player's normal civilian
-    /// selections in their saved profile are left untouched.
-    /// </summary>
-    private void ApplyRegulationAppearance(EntityUid uid, HumanoidCharacterProfile? profile)
-    {
-        if (profile == null || !HasComp<RegulationAppearanceComponent>(uid))
-            return;
-
-        if (!TryComp<HumanoidProfileComponent>(uid, out var humanoid))
-            return;
-
-        var appearance = profile.Appearance;
-        ApplyRegulationHairLayer(uid, humanoid, HumanoidVisualLayers.Hair,
-            appearance.RegulationHairStyleId, appearance.RegulationHairColor);
-        ApplyRegulationHairLayer(uid, humanoid, HumanoidVisualLayers.FacialHair,
-            appearance.RegulationFacialHairStyleId, appearance.RegulationFacialHairColor);
-    }
-
-    private void ApplyRegulationHairLayer(
-        EntityUid uid,
-        HumanoidProfileComponent humanoid,
-        HumanoidVisualLayers layer,
-        string styleId,
-        Color color)
-    {
-        if (!_humanoidAppearance.TryGetMarkings(uid, layer, out var organ, out var markingData, out _))
-            return;
-
-        List<Marking> markings = [];
-        if (styleId == HairStyles.DefaultHairStyle.Id || styleId == HairStyles.DefaultFacialHairStyle.Id)
-        {
-            _humanoidAppearance.SetMarkings(uid, organ, layer, markings);
-            return;
-        }
-
-        if (_prototypeManager.TryIndex<MarkingPrototype>(styleId, out var prototype) &&
-            prototype.BodyPart == layer &&
-            _markingManager.CanBeApplied(markingData.Group, humanoid.Sex, prototype))
-        {
-            markings.Add(prototype.AsMarking().WithColor(color));
-        }
-
-        _humanoidAppearance.SetMarkings(uid, organ, layer, markings);
     }
 
     private bool IsBadBloodFactionMember(EntityUid uid)

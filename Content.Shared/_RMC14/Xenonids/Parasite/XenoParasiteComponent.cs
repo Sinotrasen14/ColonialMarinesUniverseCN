@@ -45,6 +45,10 @@ public sealed partial class XenoParasiteComponent : Component
 
     [DataField("cmuAttachedAt", customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan? CMUAttachedAt;
+
+    /// <summary>How long others need to pull the parasite off through the strip menu. Null when they can't.</summary>
+    [DataField("cmuStripDelay")]
+    public TimeSpan? CMUStripDelay;
     // cmu edit end
 
     [DataField]

@@ -114,6 +114,15 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         var hasEnt = _inventorySystem.TryGetSlotEntity(strippable, args.Slot, out var held, inventory);
 
+        // CMU14: parasites come off faces their own way.
+        if (hasEnt)
+        {
+            var attempt = new Content.Shared.CMU14.Xenomorphs.Parasite.CMUStripSlotAttemptEvent(user, held!.Value);
+            RaiseLocalEvent(strippable, ref attempt);
+            if (attempt.Handled)
+                return;
+        }
+
         if (_handsSystem.GetActiveItem((user, userHands)) is { } activeItem && !hasEnt)
             StartStripInsertInventory((user, userHands), strippable.Owner, activeItem, args.Slot);
         else if (hasEnt)

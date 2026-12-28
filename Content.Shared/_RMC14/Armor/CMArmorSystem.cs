@@ -54,6 +54,7 @@ public sealed partial class CMArmorSystem : EntitySystem
 
     public override void Initialize()
     {
+        CMUInitializeBalance(); // CMU14
         _rmcAllowSuitStorageUserWhitelistQuery = GetEntityQuery<RMCAllowSuitStorageUserWhitelistComponent>();
 
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
@@ -399,6 +400,7 @@ public sealed partial class CMArmorSystem : EntitySystem
                 }
             }
 
+            ev.XenoArmor = CMUBalancedArmor(ev.XenoArmor); // CMU14
             // CMU14: upstream line is ev.XenoArmor = (int)(ev.XenoArmor * ev.ArmorModifier);
             ev.XenoArmor = (int)(ev.XenoArmor * ev.ArmorModifier * armorEffectiveness);
             // CMU14 End

@@ -14,7 +14,6 @@ public sealed partial class StationSpawningSystem
         _humanoidProfile.ApplyProfileTo(mob, profile);
         _metaSystem.SetEntityName(mob, profile.Name);
         ApplyProfileBloodType(mob, profile);
-        ApplyRegulationAppearance(mob, profile);
 
         if (_configurationManager.GetCVar(CCVars.CharacterDescription))
         {

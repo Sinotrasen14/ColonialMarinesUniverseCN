@@ -35,6 +35,77 @@ public sealed class NuclearWarTest
         Assert.That(rule.CheckElimination(false, false), Is.Null);
     }
 
+    [TestCase(0, 15, 1)]
+    [TestCase(14, 15, 1)]
+    [TestCase(29, 15, 1)]
+    [TestCase(30, 15, 2)]
+    [TestCase(24, 5, 4)]
+    [TestCase(24, 0, null)]
+    public void QuotaFollowsGovforWithAtLeastOneSlot(int govfor, int perSlot, int? slots)
+    {
+        Assert.That(NuclearRules.QuotaSlots(govfor, perSlot), Is.EqualTo(slots));
+    }
+
+    [TestCase(10, 0, 400, CMUBalanceVerdict.Even)] // a tier 1 and a tier 2
+    [TestCase(0, 10, 160, CMUBalanceVerdict.Even)] // aboard ship they count for 40%
+    [TestCase(10, 0, 320, CMUBalanceVerdict.Even)]
+    [TestCase(10, 0, 319, CMUBalanceVerdict.GovforAhead)]
+    [TestCase(10, 0, 199, CMUBalanceVerdict.GovforFarAhead)]
+    [TestCase(10, 0, 501, CMUBalanceVerdict.XenosAhead)]
+    [TestCase(10, 0, 801, CMUBalanceVerdict.XenosFarAhead)]
+    [TestCase(0, 0, 0, CMUBalanceVerdict.Even)]
+    public void FiveGovforMatchOneXenoBetweenTierOneAndTwo(int ground, int ship, int xenoPoints, CMUBalanceVerdict verdict)
+    {
+        var weights = CMUBalanceWeights.Default;
+        Assert.That(weights.TierOne + weights.TierTwo, Is.EqualTo(weights.Ground * 10));
+        Assert.That(Score(ground, ship, xenoPoints).Verdict, Is.EqualTo(verdict));
+    }
+
+    private static CMUBalanceScore Score(int ground, int ship, int xenoPoints) =>
+        new(CMUBalanceWeights.Default with { TierOne = xenoPoints }, ground, ship, 0, 1, 0, 0, 0, 0);
+
+    [Test]
+    public void BalanceScoreAddsUpEveryUnit()
+    {
+        var score = new CMUBalanceScore(new CMUBalanceWeights(40, 24, 180, 220, 240, 260, 3), 13, 2, 1, 1, 1, 1, 1, 7);
+        Assert.That(score.GovforPoints, Is.EqualTo(568));
+        Assert.That(score.XenoPoints, Is.EqualTo(1001));
+    }
+
+    [TestCase(400, 0)]
+    [TestCase(500, 0.32f)]
+    [TestCase(320, -0.32f)]
+    [TestCase(800, 1)]
+    [TestCase(200, -1)]
+    [TestCase(2000, 1)]
+    [TestCase(0, -1)]
+    public void BalanceShiftRunsFromMinusOneToOne(int xenoPoints, float shift)
+    {
+        Assert.That(Score(10, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
+    }
+
+    [TestCase(1, 5, -5)]
+    [TestCase(-1, 5, 5)]
+    [TestCase(-0.2f, 5, 1)]
+    [TestCase(0, 5, 0)]
+    [TestCase(1, 0, 0)]
+    public void BalanceShiftMovesArmor(float shift, int full, int armor)
+    {
+        Assert.That(CMUBalanceScore.ArmorShift(shift, full), Is.EqualTo(armor));
+    }
+
+    [TestCase(200, 0, 0.5f, -0.5f)]
+    [TestCase(200, 1, 2, -1)]
+    [TestCase(200, 1, 0, 1)]
+    [TestCase(200, 0, 0.2f, -0.2f)]
+    [TestCase(200, -0.9f, 0.2f, -1)]
+    [TestCase(800, -1, 0.2f, -0.8f)]
+    [TestCase(400, 0.1f, 0.2f, 0)]
+    public void BalanceShiftMovesOneStepAtATime(int xenoPoints, float current, float step, float next)
+    {
+        Assert.That(Score(10, 0, xenoPoints).NextShift(current, step), Is.EqualTo(next).Within(0.001f));
+    }
+
     [Test]
     public void ScansFollowRoundClockWithoutDuplicateReports()
     {
@@ -66,10 +137,10 @@ public sealed class NuclearWarTest
 
     [TestCase(0, 30, 10, 0)]
     [TestCase(3, 0, 10, 0)]
-    [TestCase(1, 15, 5, 1.05)]
-    [TestCase(1, 30, 10, 2.1)]
-    [TestCase(3, 30, 10, 3.627272727)]
-    [TestCase(1, 30, 15, 1.707317073)]
+    [TestCase(1, 15, 3, 1.05)]
+    [TestCase(1, 30, 6, 2.1)]
+    [TestCase(3, 30, 6, 3.627272727)]
+    [TestCase(1, 30, 7, 1.8)]
     [TestCase(1, 30, 30, 1.47)]
     public void ProductionFollowsPopulationRatioAndStructureCount(int structures, int humans, int xenos, double expected)
     {

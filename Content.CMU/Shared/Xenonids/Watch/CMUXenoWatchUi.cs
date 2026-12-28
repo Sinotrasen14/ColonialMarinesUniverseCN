@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.Xenonids.Evolution;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -33,7 +34,8 @@ public sealed class CMUXenoWatchBuiState(
     FixedPoint2 tierTwoSlots,
     FixedPoint2 tierThreeSlots,
     bool isQueen = false,
-    bool canSetLeader = false) : BoundUserInterfaceState
+    bool canSetLeader = false,
+    CMUEvolutionRate? evolution = null) : BoundUserInterfaceState
 {
     public readonly List<CMUXeno> Xenos = xenos;
     public readonly int BurrowedLarva = burrowedLarva;
@@ -42,6 +44,7 @@ public sealed class CMUXenoWatchBuiState(
     public readonly FixedPoint2 TierThreeSlots = tierThreeSlots;
     public readonly bool IsQueen = isQueen;
     public readonly bool CanSetLeader = canSetLeader;
+    public readonly CMUEvolutionRate? Evolution = evolution;
 }
 
 [Serializable, NetSerializable]

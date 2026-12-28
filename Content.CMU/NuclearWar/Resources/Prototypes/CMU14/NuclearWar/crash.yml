@@ -3,7 +3,7 @@
   alias: [crash]
   name: cmu-crash-title
   description: cmu-crash-description
-  showInVote: true
+  showInVote: false # CNCMU: out of the vote for now; admins can still pick it
   allowDiggingDown: false
   requiresGovforVote: true
   supportedPlanets:
@@ -17,8 +17,10 @@
   - RemoveAllJobs
   - CMUCrashJobs
   - CMUCrashRule
-  - CMUXenoMutationsRule
   - CMURequireXenoRule
+  - CMUHuggerStripRule
+  - CMUXenoMutationsRule
+  - CMUEordRule
 
 - type: entity
   id: CMUCrashRule
@@ -27,7 +29,7 @@
   - type: AuVoteRule
   - type: CMUNuclearWarRule
     crash: true
-  - type: CMUOvipositorOptionalRule
+    starterTablet: CMUAirdropTabletGovfor # for every govfor marine
 
 - type: entity
   id: CMUCrashJobs

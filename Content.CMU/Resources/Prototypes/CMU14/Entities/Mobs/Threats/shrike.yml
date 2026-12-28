@@ -22,8 +22,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      600: Critical
-      700: Dead
+      540: Critical  # CNCMU: -10%, was 600
+      630: Dead  # CNCMU: -10%, was 700
   - type: Xeno
     role: CMXenoShrike
     actionIds:
@@ -44,8 +44,7 @@
     - ActionXenoChooseStructure
     - ActionXenoSecreteStructure
     - ActionXenoDevolve
-    tier: 3
-    bypassTierCount: true # One per hive, on top of the tier 3 slots
+    tier: 3 # CNCMU: takes a tier 3 slot like the others, and still only one per hive
     hudOffset: -0.15,0.2
     unlockAt: 0
   - type: CMUXenoShrike
@@ -59,6 +58,14 @@
     - CMXenoDrone
   - type: XenoConstruction # Builds like a drone
     buildDelay: 2
+    canBuild:
+    - WallXenoResin
+    - WallXenoMembrane
+    - DoorXenoResin
+    - XenoStickyResin
+    - XenoFastResin
+    - XenoCollapseResin
+    - XenoResinSpikes
     canOrderConstruction:
     - HiveCoreXenoConstructionNode
     - HiveEggMorpherXenoConstructionNode
@@ -80,7 +87,7 @@
     maxPlasma: 800
     plasmaRegenOnWeeds: 5
   - type: CMArmor
-    xenoArmor: 25
+    xenoArmor: 20  # CNCMU: -5, was 25
     explosionArmor: 30
   - type: XenoClaws
     clawType: Sharp
@@ -99,8 +106,8 @@
   - type: Tackle
     max: 4
   - type: MovementSpeedModifier
-    baseWalkSpeed: 2.4
-    baseSprintSpeed: 4.2
+    baseWalkSpeed: 2.16  # CNCMU: -10%, was 2.4
+    baseSprintSpeed: 3.78  # CNCMU: -10%, was 4.2
   - type: SlowOnPull
     slowdowns:
     - multiplier: 0.45

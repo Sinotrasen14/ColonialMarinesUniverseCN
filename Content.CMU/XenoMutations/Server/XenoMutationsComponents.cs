@@ -4,7 +4,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.CMU14.XenoMutations;
 
 /// <summary>
-///     Biomass and mutations, after TGMC: every xeno but the minions earns biomass of its own and spends it on
+///     Biomass and mutations, after TGMC: every xeno but the excluded castes earns biomass of its own and spends it on
 ///     mutations. Rates are per minute.
 /// </summary>
 [RegisterComponent, Access(typeof(CMUXenoMutationsRuleSystem))]
@@ -37,9 +37,13 @@ public sealed partial class CMUXenoMutationsRuleComponent : Component
     [DataField]
     public float ReactorIncome = 1;
 
-    /// <summary>Castes with no biomass, by xeno role.</summary>
+    /// <summary>Added to a mutation's cost for each one the xeno already has, every tier counted.</summary>
     [DataField]
-    public HashSet<string> Minions = ["CMXenoLarva", "CMXenoParasite", "CMXenoLesserDrone"];
+    public int CostPerMutation = 3;
+
+    /// <summary>Castes with no biomass, so no mutations either, by xeno role.</summary>
+    [DataField]
+    public HashSet<string> Excluded = ["CMXenoLarva", "CMXenoParasite", "CMXenoLesserDrone", "CMXenoQueen"];
 
     public Dictionary<EntityUid, float> HiveHostIncome = new();
 
@@ -55,6 +59,10 @@ public sealed partial class CMUBiomassComponent : Component
 
     [ViewVariables]
     public List<ProtoId<CMUXenoMutationPrototype>> Mutations = new();
+
+    /// <summary>What the mutations cost, refunded on evolving.</summary>
+    [ViewVariables]
+    public int Spent;
 
     public EntityUid? Action;
 }
@@ -72,6 +80,10 @@ public sealed partial class CMUMutationRegenerationComponent : Component
 
     [DataField]
     public TimeSpan Interval = TimeSpan.FromSeconds(5);
+
+    /// <summary>Damage stops the healing for this long.</summary>
+    [DataField]
+    public TimeSpan DamagePause = TimeSpan.FromSeconds(10);
 
     public TimeSpan NextHeal;
 }

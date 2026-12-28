@@ -2,7 +2,7 @@
   save: false
   parent:
   - AppearanceMoth
-  - RMCBaseMobSpeciesOrganic
+  - CMUBaseMobPlayableSpecies
   id: CMMobMoth
   name: "Urist C.M McFluff"
   suffix: RMC14
@@ -21,16 +21,16 @@
       LegRight: OrganMothLegRight
       FootLeft: OrganMothFootLeft
       FootRight: OrganMothFootRight
-      Brain: OrganMothBrain
+      Brain: CMUOrganHumanBrain
       Eyes: OrganMothEyes
       Tongue: OrganMothTongue
       Appendix: OrganMothAppendix
       Ears: OrganMothEars
-      Lungs: OrganMothLungs
-      Heart: OrganMothHeart
-      Stomach: OrganMothStomach
-      Liver: OrganMothLiver
-      Kidneys: OrganMothKidneys
+      Lungs: CMUOrganHumanLungs
+      Heart: CMUOrganHumanHeart
+      Stomach: CMUOrganHumanStomach
+      Liver: CMUOrganHumanLiver
+      Kidneys: CMUOrganHumanKidneys
   - type: MothAccent
   - type: ZombieAccentOverride
     accent: zombieMoth

@@ -692,6 +692,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
 
             var current = EntityQueryEnumerator<XenoComponent, HiveMemberComponent>();
             var slotCount = oldHive.Comp.FreeSlots.ToDictionary();
+            var fixedSlots = _xenoHive.CMUFixedTierSlots(oldHive.Owner, newXenoComp.Tier); // CMU14
             while (current.MoveNext(out var uid, out var existingComp, out var member))
             {
                 if (_mobState.IsDead(uid))
@@ -717,8 +718,10 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             }
 
             existing = Math.Max(0, existing - _xenoHive.CMUBonusTierSlots(oldHive.Owner, newXenoComp.Tier)); // CMU14
-            if (total != 0 &&
-                existing / (float) total >= limit &&
+            // CMU14: a game mode can set the number of slots outright.
+            // if (total != 0 &&
+            //     existing / (float) total >= limit &&
+            if ((fixedSlots is { } slots ? existing >= slots : total != 0 && existing / (float) total >= limit) &&
                 (!slotCount.TryGetValue(newXeno, out var newXenoSlots) || newXenoSlots <= 0))
             {
                 if (doPopup)
@@ -1065,7 +1068,6 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         var roundDuration = _gameTicker.RoundDuration();
 
         var needsOvipositor = NeedsOvipositor();
-        var ovipositorOptional = CMUOvipositorOptional() != null; // CMU14
 
         var granters = EntityQueryEnumerator<XenoEvolutionGranterComponent>();
         while (granters.MoveNext(out var uid, out var granter))
@@ -1073,28 +1075,20 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             if (granter.GotOvipositorPopup)
                 continue;
 
-            // CMU14: the ovipositor only speeds evolution up here, so do not demand it.
-            if (ovipositorOptional)
-            {
-                if (!needsOvipositor)
-                    continue;
-
-                granter.GotOvipositorPopup = true;
-                Dirty(uid, granter);
-                _xenoHive.AnnounceNeedsOvipositorToSameHive(uid, Loc.GetString("cmu-xeno-evolution-ovipositor-optional"));
+            // CMU14: do not demand it before it is needed.
+            if (!needsOvipositor)
                 continue;
-            }
 
             granter.GotOvipositorPopup = true;
             Dirty(uid, granter);
 
-            _popup.PopupEntity("It is time to settle down and let your children grow.",
+            _popup.PopupEntity(Loc.GetString("cmu-xeno-evolution-needs-ovipositor-queen"), // CMU14: localized
                 uid,
                 uid,
                 PopupType.LargeCaution
             );
 
-            _xenoHive.AnnounceNeedsOvipositorToSameHive(uid);
+            _xenoHive.AnnounceNeedsOvipositorToSameHive(uid, Loc.GetString("cmu-xeno-evolution-needs-ovipositor")); // CMU14: localized
         }
 
         var evolution = EntityQueryEnumerator<XenoEvolutionComponent>();
@@ -1132,7 +1126,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             }
             else if (comp.Points > comp.Max)
             {
-                SetPoints((uid, comp), FixedPoint2.Max(comp.Points - rate.BeforeMultiplier, comp.Max));
+                SetPoints((uid, comp), FixedPoint2.Max(comp.Points - rate.WithOvipositor, comp.Max));
             }
         }
     }

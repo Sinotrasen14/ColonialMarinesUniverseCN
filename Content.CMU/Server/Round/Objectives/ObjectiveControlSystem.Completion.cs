@@ -206,6 +206,10 @@ public sealed partial class ObjectiveControlSystem
             return;
 
         var presetId = _gameTicker.Preset?.ID;
+        // A final objective ends the round. Only the bomb and the hive decide Nuclear War; its points just buy tech.
+        if (presetId == AuRoundSystem.NuclearPreset)
+            return;
+
         var finalObjectives = GetInactiveObjectives(presetId, _planetMapId)
             .Where(obj => obj.Comp.ObjectiveLevel == 3
                 && obj.Comp.Factions.Any(f => f.Equals(factionKey, StringComparison.OrdinalIgnoreCase)));
