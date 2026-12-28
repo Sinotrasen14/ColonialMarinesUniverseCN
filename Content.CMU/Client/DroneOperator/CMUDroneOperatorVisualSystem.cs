@@ -23,8 +23,13 @@ public sealed partial class CMUDroneOperatorVisualSystem : EntitySystem
 
     private void OnDroneAndroidShake(CMUDroneAndroidShakeEvent ev)
     {
-        if (GetEntity(ev.Drone) is not { Valid: true } drone ||
-            TerminatingOrDeleted(drone) ||
+        if (GetEntity(ev.Drone) is { Valid: true } drone)
+            PlayShake(drone, ev.Duration);
+    }
+
+    internal void PlayShake(EntityUid drone, float duration)
+    {
+        if (TerminatingOrDeleted(drone) ||
             !TryComp<SpriteComponent>(drone, out var sprite))
         {
             return;
@@ -34,32 +39,29 @@ public sealed partial class CMUDroneOperatorVisualSystem : EntitySystem
         if (_animation.HasRunningAnimation(player, TransferShakeKey))
             _animation.Stop((drone, player), TransferShakeKey);
 
-        var duration = MathF.Max(0.01f, ev.Duration);
-        var start = sprite.Offset;
-        EnsureComp<CMUDroneTransferShakeComponent>(drone).OriginalOffset = start;
-        // Key times are intervals, so all four steps must fit inside the animation duration.
-        var interval = duration * 0.25f;
+        // A transfer can overlap a fall, water immersion or another whole-sprite animation.
+        // Never capture that temporary offset as a combat drone's permanent body position.
+        var state = EnsureComp<CMUDroneTransferShakeComponent>(drone);
+        state.HullOnly = _sprite.LayerMapTryGet((drone, sprite), "hull", out var layer, false);
+        var start = state.OriginalOffset = state.HullOnly ? sprite.LayerData[layer].Offset : sprite.Offset;
+        var interval = MathF.Max(0.01f, duration) * 0.25f;
+        AnimationTrackProperty track = state.HullOnly
+            ? new HullShakeTrack(_sprite)
+            : new AnimationTrackComponentProperty
+            {
+                ComponentType = typeof(SpriteComponent),
+                Property = nameof(SpriteComponent.Offset),
+            };
+        track.KeyFrames.Add(new(start, 0f));
+        track.KeyFrames.Add(new(start + new Vector2(ShakeAmplitude, 0f), interval));
+        track.KeyFrames.Add(new(start + new Vector2(-ShakeAmplitude, 0f), interval));
+        track.KeyFrames.Add(new(start + new Vector2(ShakeAmplitude * 0.5f, 0f), interval));
+        track.KeyFrames.Add(new(start, interval));
         var animation = new Animation
         {
-            Length = TimeSpan.FromSeconds(duration),
-            AnimationTracks =
-            {
-                new AnimationTrackComponentProperty
-                {
-                    ComponentType = typeof(SpriteComponent),
-                    Property = nameof(SpriteComponent.Offset),
-                    KeyFrames =
-                    {
-                        new AnimationTrackProperty.KeyFrame(start, 0f),
-                        new AnimationTrackProperty.KeyFrame(start + new Vector2(ShakeAmplitude, 0f), interval),
-                        new AnimationTrackProperty.KeyFrame(start + new Vector2(-ShakeAmplitude, 0f), interval),
-                        new AnimationTrackProperty.KeyFrame(start + new Vector2(ShakeAmplitude * 0.5f, 0f), interval),
-                        new AnimationTrackProperty.KeyFrame(start, interval),
-                    }
-                }
-            }
+            Length = TimeSpan.FromSeconds(interval * 4),
+            AnimationTracks = { track },
         };
-
         _animation.Play((drone, player), animation, TransferShakeKey);
     }
 
@@ -70,8 +72,21 @@ public sealed partial class CMUDroneOperatorVisualSystem : EntitySystem
 
         // Stopping an animation does not restore its last keyframe. Restore before a new transfer starts.
         if (TryComp<SpriteComponent>(ent, out var sprite))
-            _sprite.SetOffset((ent, sprite), ent.Comp.OriginalOffset);
+        {
+            if (ent.Comp.HullOnly)
+                _sprite.LayerSetOffset((ent, sprite), "hull", ent.Comp.OriginalOffset);
+            else
+                _sprite.SetOffset((ent, sprite), ent.Comp.OriginalOffset);
+        }
 
         RemComp<CMUDroneTransferShakeComponent>(ent);
+    }
+
+    private sealed class HullShakeTrack(SpriteSystem sprites) : AnimationTrackProperty
+    {
+        protected override void ApplyProperty(object context, object value)
+        {
+            sprites.LayerSetOffset((EntityUid) context, "hull", (Vector2) value);
+        }
     }
 }

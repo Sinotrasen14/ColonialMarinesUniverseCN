@@ -1336,7 +1336,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
         tacticalMap.OpforBlips.Remove(tracked.Owner.Id);
         tacticalMap.GovforBlips.Remove(tracked.Owner.Id);
         tacticalMap.ClfBlips.Remove(tracked.Owner.Id);
-        tacticalMap.YautjaBlips.Remove(tracked.Owner.Id); // CMU14
+        // CMU14: a hunter mark is independent of faction tracking and restraints.
+        if (!HasComp<YautjaTrackedPreyComponent>(tracked.Owner))
+            tacticalMap.YautjaBlips.Remove(tracked.Owner.Id);
         tacticalMap.LasalleBlips.Remove(tracked.Owner.Id); // CMU14
         tacticalMap.MapDirty = true;
         tracked.Comp.Map = null;
@@ -1454,7 +1456,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
                         map.OpforBlips.Remove(ent.Owner.Id);
                         map.GovforBlips.Remove(ent.Owner.Id);
                         map.ClfBlips.Remove(ent.Owner.Id);
-                        map.YautjaBlips.Remove(ent.Owner.Id); // CMU14
+                        // CMU14: a hunter mark is independent of faction tracking and restraints.
+                        if (!HasComp<YautjaTrackedPreyComponent>(ent.Owner))
+                            map.YautjaBlips.Remove(ent.Owner.Id);
                         map.MapDirty = true;
                     }
                 }
@@ -1466,7 +1470,9 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
                     curMap.OpforBlips.Remove(ent.Owner.Id);
                     curMap.GovforBlips.Remove(ent.Owner.Id);
                     curMap.ClfBlips.Remove(ent.Owner.Id);
-                    curMap.YautjaBlips.Remove(ent.Owner.Id); // CMU14
+                    // CMU14: a hunter mark is independent of faction tracking and restraints.
+                    if (!HasComp<YautjaTrackedPreyComponent>(ent.Owner))
+                        curMap.YautjaBlips.Remove(ent.Owner.Id);
                     curMap.MapDirty = true;
                 }
 
@@ -1514,22 +1520,7 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
             ent.Comp.Map = trackingMap.Owner;
         }
 
-        var status = TacticalMapBlipStatus.Alive;
-        if (_mobState.IsDead(ent))
-        {
-            var stage = _unrevivableSystem.GetUnrevivableStage(ent.Owner, 5);
-            if (_rottingQuery.HasComp(ent) || _unrevivableSystem.IsUnrevivable(ent))
-                status = TacticalMapBlipStatus.Undefibabble;
-            else if (stage <= 1)
-                status = TacticalMapBlipStatus.Defibabble;
-            else if (stage == 2)
-                status = TacticalMapBlipStatus.Defibabble2;
-            else if (stage == 3)
-                status = TacticalMapBlipStatus.Defibabble3;
-            else if (stage == 4)
-                status = TacticalMapBlipStatus.Defibabble4;
-        }
-
+        var status = GetTrackedStatus(ent); // CMU14: shared with the ship squad view.
         var blip = new TacticalMapBlip(indices, icon, ent.Comp.Color, status, ent.Comp.Background, ent.Comp.HiveLeader);
 
         ClearBlipFromAllBuckets(tacticalMap, ent.Owner); // CMU14
@@ -2242,7 +2233,11 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
         });
     }
 
-    private Dictionary<int, TacticalMapBlip> BuildSquadBlips(SquadTeamComponent squadTeam, TacticalMapComponent map)
+    // CMU14: reuse squad membership and fireteam numbering on ship decks without a battlefield map.
+    private Dictionary<int, TacticalMapBlip> BuildSquadBlips(SquadTeamComponent squadTeam, TacticalMapComponent map) =>
+        BuildSquadBlips(squadTeam, uid => FindBlipInMap(uid.Id, map));
+
+    private Dictionary<int, TacticalMapBlip> BuildSquadBlips(SquadTeamComponent squadTeam, Func<EntityUid, TacticalMapBlip?> lookup)
     {
         var fireteamNumbers = new Dictionary<int, int>();
         for (var ft = 0; ft < squadTeam.Fireteams.Fireteams.Length; ft++)
@@ -2262,7 +2257,7 @@ public sealed partial class TacticalMapSystem : SharedTacticalMapSystem
         var squadBlips = new Dictionary<int, TacticalMapBlip>();
         foreach (var memberUid in squadTeam.Members)
         {
-            var blip = FindBlipInMap(memberUid.Id, map);
+            var blip = lookup(memberUid); // CMU14
             if (blip == null) continue;
 
             squadBlips[memberUid.Id] = blip.Value with

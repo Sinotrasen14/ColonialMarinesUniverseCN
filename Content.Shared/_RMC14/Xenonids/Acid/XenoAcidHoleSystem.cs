@@ -673,9 +673,13 @@ public sealed partial class XenoAcidHoleSystem : EntitySystem
     {
         ClearHole(wall, deleteHole: true);
 
-        var xform = Transform(wall);
-        var damagedGirder = Spawn(DamagedGirderPrototype, xform.Coordinates);
-        _transform.SetLocalRotation(damagedGirder, xform.LocalRotation);
+        // CMU14 - only framed walls leave a damaged girder.
+        if (wall.Comp.LeavesGirder)
+        {
+            var xform = Transform(wall);
+            var damagedGirder = SpawnAttachedTo(DamagedGirderPrototype, xform.Coordinates);
+            _transform.SetLocalRotation(damagedGirder, xform.LocalRotation);
+        }
         QueueDel(wall);
     }
 

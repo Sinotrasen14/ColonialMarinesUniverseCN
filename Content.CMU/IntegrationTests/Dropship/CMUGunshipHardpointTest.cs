@@ -228,6 +228,18 @@ public sealed class CMUGunshipHardpointTest : GameTest
     }
 
     [Test]
+    public async Task LexingtonFabricatorOffersOnlyUsableM4332Boxes()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var printables = Server.System<DropshipFabricatorSystem>().Printables.Select(id => id.Id).ToArray();
+            Assert.That(printables, Does.Contain("CMUDropshipAttachmentAmmoM4332Flares"));
+            Assert.That(printables, Does.Not.Contain("CMUDropshipAttachmentAmmoBangalore"));
+            Assert.That(printables, Does.Not.Contain("CMUDropshipAttachmentAmmoRocketMiniMikeGunship"));
+        });
+    }
+
+    [Test]
     public async Task LexingtonATGMIsUnavailable()
     {
         var map = await Pair.CreateTestMap();

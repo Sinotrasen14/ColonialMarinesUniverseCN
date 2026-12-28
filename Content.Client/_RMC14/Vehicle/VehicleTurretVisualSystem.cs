@@ -93,44 +93,43 @@ public sealed partial class VehicleTurretVisualSystem : EntitySystem
         if (!TryComp(ent.Owner, out SpriteComponent? sprite))
             return;
 
-        if (!TryGetEntity(ent.Comp.Turret, out var turretUid))
-            return;
+        // CMU14: the visual can arrive before its turret, or without the nested
+        // item entirely. Never display the generic Humvee item as a tank barrel.
+        var layer = (ent.Owner, sprite);
+        var depth = (int) DrawDepth.OverMobs;
+        // An elevated enclosed hull is drawn at OverMobs during the Z pass.
+        // Keep its turret above it and its attachments above the turret.
+        if (ent.Comp.EnclosedHull)
+            depth++;
+        if (ent.Comp.Attachment)
+            depth++;
+        if (sprite.DrawDepth != depth)
+            _sprite.SetDrawDepth(layer, depth);
 
-        if (TryComp(turretUid, out VehicleTurretComponent? turret) &&
-            !string.IsNullOrWhiteSpace(turret.OverlayState))
+        if (!string.IsNullOrWhiteSpace(ent.Comp.OverlayState))
         {
-            SetOverlayDepth(ent.Owner, (EntityUid)turretUid, sprite);
-            var overlayState = turret.OverlayState;
-            if (!string.IsNullOrWhiteSpace(turret.OverlayRsi))
-                _sprite.LayerSetRsi((ent.Owner, sprite), 0, new ResPath(turret.OverlayRsi), overlayState);
+            if (!string.IsNullOrWhiteSpace(ent.Comp.OverlayRsi))
+                _sprite.LayerSetRsi(layer, 0, new ResPath(ent.Comp.OverlayRsi), ent.Comp.OverlayState);
             else
-                _sprite.LayerSetRsiState((ent.Owner, sprite), 0, overlayState);
-
-            _sprite.LayerSetVisible((ent.Owner, sprite), 0, true);
+                _sprite.LayerSetRsiState(layer, 0, ent.Comp.OverlayState);
+        }
+        else if (TryGetEntity(ent.Comp.Turret, out var turretUid) &&
+                 TryComp(turretUid, out VehicleTurretComponent? _) &&
+                 TryComp(turretUid, out SpriteComponent? turretSprite) &&
+                 turretSprite.BaseRSI != null && turretSprite.AllLayers.Any())
+        {
+            var state = _sprite.LayerGetRsiState((turretUid.Value, turretSprite), 0).ToString();
+            _sprite.LayerSetRsi(layer, 0, turretSprite.BaseRSI);
+            _sprite.LayerSetRsiState(layer, 0, state);
+        }
+        else
+        {
+            _sprite.LayerSetVisible(layer, 0, false);
             return;
         }
 
-        if (!TryComp(turretUid, out SpriteComponent? turretSprite))
-            return;
-
-        if (turretSprite.BaseRSI == null || !turretSprite.AllLayers.Any())
-            return;
-
-        SetOverlayDepth(ent.Owner, (EntityUid)turretUid, sprite);
-        var state = _sprite.LayerGetRsiState(((EntityUid)turretUid, turretSprite), 0).ToString();
-        _sprite.LayerSetRsi((ent.Owner, sprite), 0, turretSprite.BaseRSI);
-        _sprite.LayerSetRsiState((ent.Owner, sprite), 0, state);
-        _sprite.LayerSetVisible((ent.Owner, sprite), 0, true);
-    }
-
-    private void SetOverlayDepth(EntityUid overlayUid, EntityUid turretUid, SpriteComponent sprite)
-    {
-        var depth = (int) DrawDepth.OverMobs;
-        if (HasComp<VehicleTurretAttachmentComponent>(turretUid))
-            depth += 1;
-
-        if (sprite.DrawDepth != depth)
-            _sprite.SetDrawDepth((overlayUid, sprite), depth);
+        _sprite.LayerSetVisible(layer, 0, true);
+        // CMU14 End
     }
 
     private bool TryComputeRenderedTransform(

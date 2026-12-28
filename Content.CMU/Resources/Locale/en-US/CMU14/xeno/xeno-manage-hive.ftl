@@ -17,3 +17,4 @@ xeno-allies-break-window-name = Break an alliance with
 
 xeno-allies-break-all-individuals-window-name = Break all personal alliances
 xeno-allies-break-all-individuals-subtext = Are you sure?
+cmu-boon-larva-disabled = This hive cannot receive burrowed larvae.

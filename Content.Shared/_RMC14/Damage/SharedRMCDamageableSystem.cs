@@ -638,7 +638,8 @@ public abstract partial class SharedRMCDamageableSystem : EntitySystem
         var damageOverTimeQuery = EntityQueryEnumerator<DamageOverTimeComponent>();
         while (damageOverTimeQuery.MoveNext(out var uid, out var damage))
         {
-            if (time >= damage.NextDamageAt)
+            // CMU14: orbital gas and other mob-only clouds never damage barricades.
+            if (damage.BarricadeDamage != null && time >= damage.NextDamageAt)
             {
                 damage.NextDamageAt = time + damage.DamageEvery;
 
@@ -646,9 +647,6 @@ public abstract partial class SharedRMCDamageableSystem : EntitySystem
                 while (anchoredEnumerator.MoveNext(out var anchored))
                 {
                     if (!_barricadeQuery.HasComp(anchored))
-                        continue;
-
-                    if (damage.BarricadeDamage == null)
                         continue;
 
                     var userDamage = EnsureComp<UserDamageOverTimeComponent>(anchored);

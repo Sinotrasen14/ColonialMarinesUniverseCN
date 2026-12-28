@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Content.Shared.CMU14.Medical.Anatomy.BodyParts.Events;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared.Body.Part;
+using Content.Shared.CMU14.ZLevelBuilding.Pit;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Damage.Prototypes;
@@ -85,8 +86,9 @@ public abstract partial class SharedHitLocationSystem : EntitySystem
         if (!HasComp<CMUHumanMedicalComponent>(ent))
             return;
 
-        // Area impacts are distributed once by the explosion transaction.
-        if (args.Impact.Delivery == DamageImpactDelivery.Explosion)
+        // Area impacts distribute their applied damage across parts after the body transaction.
+        if (args.Impact.Delivery == DamageImpactDelivery.Explosion ||
+            args.Impact.Delivery == DamageImpactDelivery.Environment && HasComp<FallSpikesComponent>(args.Origin))
             return;
 
         if (args.Damage.GetTotal() <= 0)

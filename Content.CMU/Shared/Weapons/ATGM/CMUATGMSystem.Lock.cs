@@ -198,6 +198,7 @@ public sealed partial class CMUATGMSystem
             resolved == finder.Owner ||
             resolved == launcherUid ||
             resolved == mount ||
+            HasComp<Content.Shared._RMC14.Xenonids.Weeds.XenoWeedsComponent>(resolved) ||
             IsCrewOrCarried(resolved, user, launcherUid, mount))
         {
             reason = "cmu-atgm-lock-invalid-target";

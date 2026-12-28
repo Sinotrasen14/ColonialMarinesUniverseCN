@@ -91,7 +91,7 @@ public sealed partial class VehicleSupplySystem
         while (query.MoveNext(out var uid, out var lift))
         {
             if (uid == ignoreLift || lift.PendingSupplySide != side ||
-                string.IsNullOrEmpty(lift.PendingVehicle) || lift.PendingVehicleEntity != null)
+                string.IsNullOrEmpty(lift.PendingVehicle)) // CMU14: a returning vehicle also reserves a deployment slot.
                 continue;
             count++;
             // cmu edit start
@@ -124,7 +124,7 @@ public sealed partial class VehicleSupplySystem
     {
         var key = Normalize(entry.Vehicle.Id);
         return GetStoredCount(lift.Comp, key) > 0 &&
-            (TryGetStoredEntity(lift.Comp, key, 0, out _) || CanIssueVehicle(side, entry));
+            CanIssueVehicle(side, entry); // CMU14: stored copies count against the same active fleet cap.
     }
 
     private void CancelPendingVehicle(Entity<VehicleSupplyLiftComponent> lift)
@@ -135,6 +135,9 @@ public sealed partial class VehicleSupplySystem
             AddStored(lift.Comp, key);
             AddStoredEntity(lift.Comp, key, stored);
         }
+        // CMU14: canceling a reserved factory delivery must return the stock it consumed.
+        else if (lift.Comp.PendingVehicleEntity == null && !string.IsNullOrEmpty(lift.Comp.PendingVehicle))
+            AddStored(lift.Comp, Normalize(lift.Comp.PendingVehicle));
         lift.Comp.PendingVehicle = string.Empty;
         lift.Comp.PendingVehicleEntity = null;
         lift.Comp.PendingVehicleGroup = string.Empty;

@@ -1,5 +1,7 @@
 using System.Numerics;
+using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared.Interaction;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
@@ -87,6 +89,24 @@ public sealed partial class XenoLungeSystem
         return _physicsQuery.TryGetComponent(target, out var body) && body.CanCollide && body.Hard &&
             (body.CollisionLayer & (int) CollisionGroup.ThrownItem) != 0 &&
             _physics.TryGetNearest(warrior, target, out _, out _, out var gap) && gap <= PhysicsConstants.LinearSlop;
+    }
+
+    // An obstacle impact consumes the throw before the normal landing check runs.
+    // Give only the selected target the same short, unobstructed reach at impact.
+    private bool TryGrabOnObstacleHit(Entity<XenoActiveLungeComponent> warrior, EntityUid obstacle)
+    {
+        var target = warrior.Comp.Target;
+        if (target == obstacle || TerminatingOrDeleted(obstacle) || !Transform(obstacle).Anchored ||
+            HasComp<MobStateComponent>(obstacle) || HasComp<RMCLungeProtectionComponent>(obstacle) ||
+            HasComp<RMCLeapProtectionComponent>(obstacle) || _pulling.IsPulling(warrior) ||
+            TerminatingOrDeleted(target) || !_xeno.CanAbilityAttackTarget(warrior, target) ||
+            !_physicsQuery.TryGetComponent(target, out var body) || !body.CanCollide || !body.Hard ||
+            (body.CollisionLayer & (int) CollisionGroup.ThrownItem) == 0)
+            return false;
+
+        var here = _transform.GetMapCoordinates(warrior);
+        return here.InRange(_transform.GetMapCoordinates(target), LandingReach) &&
+               ApplyLungeHitEffects(warrior.AsNullable(), target, true);
     }
 
     private void OnLungeThrowStopped(Entity<XenoActiveLungeComponent> ent, ref StopThrowEvent args)

@@ -65,12 +65,9 @@ public sealed partial class GameTicker
             _sawmill.Info($"Fallback - Failed to start round, attempting to start fallback presets.");
             foreach (var preset in fallbackPresets)
             {
-                _sawmill.Info($"Fallback - Clearing up gamerules");
-                ClearGameRules();
-                _sawmill.Info($"Fallback - Attempting to start '{preset}'");
-                SetGamePreset(preset, resetDelay: 1);
-                AddGamePresetRules();
-                StartGamePresetRules();
+                // CMU14: an invalid fallback must not retry the failed preset.
+                if (!TryStartFallbackPreset(preset))
+                    continue;
 
                 startAttempt.Uncancel();
                 RaiseLocalEvent(startAttempt);
@@ -80,7 +77,7 @@ public sealed partial class GameTicker
                     _chatManager.SendAdminAnnouncement(
                         Loc.GetString("game-ticker-start-round-cannot-start-game-mode-fallback",
                             ("failedGameMode", presetTitle),
-                            ("fallbackMode", Loc.GetString(preset))));
+                            ("fallbackMode", Loc.GetString(CurrentPreset!.ModeTitle)))); // CMU14
                     RefreshLateJoinAllowed();
                     startFailed = false;
                     break;
@@ -102,6 +99,23 @@ public sealed partial class GameTicker
             return false;
         }
 
+        return true;
+    }
+
+    // CMU14: the fallback is already running in this round. The next lobby must use the default.
+    internal bool TryStartFallbackPreset(string preset)
+    {
+        if (!TryFindGamePreset(preset.Trim(), out var fallback))
+        {
+            _sawmill.Warning($"Fallback - Skipping unknown preset '{preset}'.");
+            return false;
+        }
+
+        ClearGameRules();
+        _sawmill.Info($"Fallback - Attempting to start '{fallback.ID}'");
+        SetGamePreset(fallback, resetDelay: 0);
+        AddGamePresetRules();
+        StartGamePresetRules();
         return true;
     }
 

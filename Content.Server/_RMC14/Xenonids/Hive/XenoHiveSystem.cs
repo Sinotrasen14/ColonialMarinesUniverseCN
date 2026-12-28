@@ -165,7 +165,8 @@ public sealed partial class XenoHiveSystem : SharedXenoHiveSystem
 
     private void TryAssignPathogenHive(EntityUid uid)
     {
-        if (TerminatingOrDeleted(uid))
+        // CMU14 - a delayed default assignment must not replace an infection's explicit hive.
+        if (TerminatingOrDeleted(uid) || GetHive(uid) != null)
             return;
 
         var hives = EntityQueryEnumerator<HiveComponent, MetaDataComponent>();

@@ -895,6 +895,17 @@
       RMCSkillFireman: 2
   - type: JobPrefix
     prefix: rumc-unit-prefix-engineer
+  - type: Language
+    spokenLanguages:
+    - Russian
+    - English
+    - Mandarin
+    understoodLanguages:
+    - Russian
+    - English
+    - Mandarin
+    currentLanguage: Russian
+    defaultLanguage: Russian
   name: rumc-unit-rumcjobuppengineer-name
   description: rumc-unit-rumcjobuppengineer-desc
   playTimeTracker: RUMCJobUPPEngineer
@@ -1387,7 +1398,7 @@
   announceAsSurvivors: false
   partyspawn: RUMCMedicsSpawnUPP
   entrymethod: shuttle
-  dropshippath: /Maps/CMU14/Dropships/genericthirdpartyshuttle.yml
+  dropshippath: /Maps/CMU14/Dropships/rmc_ert_spp_shuttle.yml
   weight: 0
   minplayers: 0
   maxplayers: 400
@@ -1411,7 +1422,7 @@
   announceAsSurvivors: false
   partyspawn: RUMCEngineersSpawnUPP
   entrymethod: shuttle
-  dropshippath: /Maps/CMU14/Dropships/genericthirdpartyshuttle.yml
+  dropshippath: /Maps/CMU14/Dropships/rmc_ert_spp_shuttle.yml
   weight: 0
   minplayers: 0
   maxplayers: 400

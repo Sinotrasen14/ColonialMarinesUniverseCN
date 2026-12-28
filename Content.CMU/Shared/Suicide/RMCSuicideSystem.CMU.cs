@@ -1,6 +1,8 @@
 // ReSharper disable CheckNamespace
 
 using Content.Shared.Damage;
+using Content.Shared.CMU14.Weapons.Safety;
+using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Ranged;
@@ -12,6 +14,18 @@ namespace Content.Shared._RMC14.Suicide;
 // CMU14: gun suicides consult the chambered ammunition; less-lethal rounds cannot finish one.
 public sealed partial class RMCSuicideSystem
 {
+    [Dependency] private CMUGunSafetySystem _safety = default!;
+
+    private bool CMUCanFire(EntityUid gun)
+    {
+        if (_safety.IsOn(gun))
+            return false;
+
+        var count = new GetAmmoCountEvent();
+        RaiseLocalEvent(gun, ref count);
+        return count.Count > 0;
+    }
+
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 

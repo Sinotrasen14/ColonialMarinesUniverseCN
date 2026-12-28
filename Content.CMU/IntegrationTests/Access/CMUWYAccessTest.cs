@@ -76,6 +76,25 @@ public sealed class CMUWYAccessTest
 
     // Admins in aghost open every WY door, whatever its tier.
     [Test]
+    public async Task AdminPdaCardCanConfigureAdvertisedAccess()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var entities = server.EntMan;
+            var tool = entities.SpawnEntity("CMUAdminAccessConfigurator", map.GridCoords);
+            var card = entities.SpawnEntity("CMIDCardHighCommand", map.GridCoords);
+            var advertised = entities.GetComponent<AccessOverriderComponent>(tool).AccessLevels;
+            var allowed = server.System<AccessReaderSystem>().FindAccessTags(card);
+            Assert.That(advertised, Is.Not.Empty);
+            Assert.That(advertised.Except(allowed), Is.Empty);
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
     public async Task AdminGhostOpensEveryWYDoor()
     {
         await using var pair = await PoolManager.GetServerClient();

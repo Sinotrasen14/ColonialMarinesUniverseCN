@@ -3,7 +3,10 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._RMC14.Vehicle;
 using Content.Shared._RMC14.Weapons.Ranged;
+using Content.Shared.Buckle.Components;
+using Content.Shared.CMU14.Vehicle.Open;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared.Mobs;
@@ -20,18 +23,19 @@ public sealed class CMUTankGrenadeAimTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = false, Dirty = true };
 
-    [Test]
-    public async Task GrenadeKeepsBarrelDirectionWhileTurretIsStillTurning()
+    [TestCase("VehicleTank", "primary", "VehicleTankGrenadeLauncher")]
+    [TestCase("VehicleHumvee", "turret", "VehicleHumveeLauncher")]
+    public async Task LaunchedGrenadeClearsItsOwnHull(string vehicle, string slot, string weapon)
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var transform = Server.System<SharedTransformSystem>();
-            var tank = SEntMan.SpawnEntity("VehicleTank", map.GridCoords);
+            var tank = SEntMan.SpawnAttachedTo(vehicle, map.GridCoords);
             var slots = Server.System<ItemSlotsSystem>();
-            Assert.That(slots.TryGetSlot(tank, "primary", out var primary), Is.True);
+            Assert.That(slots.TryGetSlot(tank, slot, out var primary), Is.True);
             var turret = primary!.Item!.Value;
-            var launcher = SEntMan.SpawnEntity("VehicleTankGrenadeLauncher", map.GridCoords);
+            var launcher = SEntMan.SpawnAttachedTo(weapon, map.GridCoords);
             Assert.That(slots.TryInsert(turret, "turret-launcher", launcher, null), Is.True);
             var turretComp = SEntMan.GetComponent<VehicleTurretComponent>(turret);
 #pragma warning disable RA0002 // Set a controlled mid-turn fixture without advancing the physics simulation.
@@ -42,7 +46,7 @@ public sealed class CMUTankGrenadeAimTest : GameTest
             var gunner = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(5, 5)));
             var origin = transform.GetMapCoordinates(launcher);
             var barrelDirection = transform.GetWorldRotation(turret).ToWorldVec();
-            var cursorDirection = Angle.FromDegrees(40).RotateVec(barrelDirection);
+            var cursorDirection = vehicle == "VehicleTank" ? Angle.FromDegrees(40).RotateVec(barrelDirection) : barrelDirection;
             var cursor = new MapCoordinates(origin.Position + cursorDirection * 8, origin.MapId);
 
             var shots = Server.System<SharedGunSystem>().AttemptShoot(
@@ -116,6 +120,72 @@ public sealed class CMUTankGrenadeAimTest : GameTest
                 "A killed victim must no longer absorb following LTAA rounds.");
             Assert.That(PreventsContact(round, nextVictim), Is.False,
                 "The living target behind the corpse must remain hittable.");
+        });
+    }
+
+    [TestCase("CMUProjectileLTBCannonHE")]
+    [TestCase("RMCProjectileLTBCannon")]
+    public async Task ExplosiveShellClearsTankButCollidesWithWalls(string shell)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var tank = SEntMan.SpawnAttachedTo("VehicleTank", map.GridCoords);
+            var slots = Server.System<ItemSlotsSystem>();
+            Assert.That(slots.TryGetSlot(tank, "primary", out var primary), Is.True);
+            var turret = primary!.Item!.Value;
+            var gun = SEntMan.SpawnAttachedTo("VehicleTankLTBCannon", map.GridCoords);
+            Assert.That(slots.TryInsert(turret, "turret-cannon", gun, null), Is.True);
+            var round = SSpawnAtPosition(shell, map.GridCoords);
+            SComp<ProjectileComponent>(round).Weapon = gun;
+            Assert.That(PreventsContact(round, tank), Is.True);
+            var wall = SSpawnAtPosition("CMWallMetal", map.GridCoords.Offset(new Vector2(4, 0)));
+            Assert.That(PreventsContact(round, wall), Is.False);
+        });
+    }
+
+    [Test]
+    public async Task JeepTurretClearsOwnCrewOnlyDuringLaunch()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid jeep = default;
+        await Server.WaitPost(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            for (var x = -3; x <= 3; x++)
+            for (var y = -3; y <= 3; y++)
+                maps.SetTile(map.Grid, new Vector2i(x, y), map.Tile.Tile);
+            jeep = SSpawnAtPosition("CMUVehicleJeepGunner", map.GridCoords.Offset(new Vector2(0.5f)));
+        });
+        await RunTicksSync(5);
+
+        EntityUid driver = default, driverSeat = default;
+        await Server.WaitPost(() =>
+        {
+            var seats = SComp<CMUVehicleSeatsComponent>(jeep).SeatEntities;
+            driverSeat = seats.First(s => SComp<CMUVehicleSeatComponent>(s).Driver);
+            driver = SSpawnAtPosition("CMMobHuman", map.GridCoords.Offset(new Vector2(1.45f, 0.75f)));
+            Server.System<CMUVehicleSeatSystem>().ClickSeat(driverSeat, driver);
+        });
+        await RunSeconds(4f);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<BuckleComponent>(driver).BuckledTo, Is.EqualTo(driverSeat));
+
+            var slots = Server.System<ItemSlotsSystem>();
+            Assert.That(slots.TryGetSlot(jeep, "turret", out var turret), Is.True);
+            Assert.That(slots.TryGetSlot(turret!.Item!.Value, "turret-gun", out var mount), Is.True);
+            var round = SSpawnAtPosition("VehicleBulletLTAAAP", map.GridCoords);
+            var projectile = SComp<ProjectileComponent>(round);
+            projectile.WhenToStopIgnoringShooter = SGameTiming.CurTime + TimeSpan.FromSeconds(1);
+            projectile.Weapon = SSpawnAtPosition("CMUJeepMG", map.GridCoords);
+            Assert.That(PreventsContact(round, driver), Is.False, "An incoming round can hit the driver.");
+
+            projectile.Weapon = mount!.Item!.Value;
+            Assert.That(PreventsContact(round, driver), Is.True);
+            projectile.WhenToStopIgnoringShooter = SGameTiming.CurTime;
+            Assert.That(PreventsContact(round, driver), Is.False, "A returning round is no longer protected.");
         });
     }
 

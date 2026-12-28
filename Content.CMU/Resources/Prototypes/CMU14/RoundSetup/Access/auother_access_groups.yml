@@ -64,3 +64,17 @@
   - CMAccessPilot
   - CMAccessCrewman
   - RMCAccessVehicleCrew
+
+# Additional entries on the admin ghost's access configurator, outside ordinary command groups.
+- type: accessGroup
+  id: CMUAdminConfigurator
+  tags:
+  - AU14AccessGovforJuniorOfficer
+  - AU14AccessOpforJuniorOfficer
+  - AU14AccessAmbassadorUA
+  - AU14AccessAmbassadorTWE
+  - AU14AccessAmbassadorUPP
+  - AU14AccessAmbassadorICSC
+  - AU14AccessAmbassadorCCA
+  - AU14AccessOrbitalManagement
+  - AU14AccessOrbitalLaw

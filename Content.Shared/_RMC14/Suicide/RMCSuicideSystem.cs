@@ -47,7 +47,8 @@ public sealed partial class RMCSuicideSystem : EntitySystem
             return;
 
         if (!_hands.TryGetActiveItem(args.Target, out var active) ||
-            !HasComp<GunComponent>(active))
+            !HasComp<GunComponent>(active) ||
+            !CMUCanFire(active.Value)) // CMU14
         {
             return;
         }
@@ -57,6 +58,9 @@ public sealed partial class RMCSuicideSystem : EntitySystem
             Text = Loc.GetString("rmc-suicide"),
             Act = () =>
             {
+                if (!CMUCanFire(active.Value)) // CMU14
+                    return;
+
                 var time = _timing.CurTime;
                 if (time < ent.Comp.LastAttempt + ent.Comp.Cooldown)
                 {
@@ -109,6 +113,9 @@ public sealed partial class RMCSuicideSystem : EntitySystem
             _admin.Add(LogType.RMCSuicide, LogImpact.High, $"{ToPrettyString(user)} failed to suicide: no gun.");
             return;
         }
+
+        if (!CMUCanFire(held)) // CMU14: safety and ammo can change during the action.
+            return;
 
         var ammo = new List<(EntityUid? Entity, IShootable Shootable)>();
         var ev = new TakeAmmoEvent(1, ammo, Transform(user).Coordinates, user);

@@ -3,6 +3,8 @@
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Chat.Systems;
+using Content.Server._RMC14.Language.Systems;
+using Content.Server.Radio.EntitySystems;
 using Content.Server.CMU14.Radio;
 using Content.Shared.Chat;
 using Content.Shared.CMU14.Intel;
@@ -17,6 +19,31 @@ namespace Content.IntegrationTests.CMU14.Chat;
 [TestFixture]
 public sealed class CMURadioEmoteTest : GameTest
 {
+    [TestCase("SignLanguage")]
+    [TestCase("TacticalSignLanguage")]
+    public async Task ImplicitLanguageCannotTransmitSigns(string language)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var speaker = SSpawnAtPosition("CMMobHuman", map.GridCoords);
+            SEntMan.EnsureComponent<TelecomExemptComponent>(speaker);
+            var receiver = SEntMan.SpawnEntity(null, map.GridCoords);
+            SEntMan.EnsureComponent<ActiveRadioComponent>(receiver).Channels.Add(SharedChatSystem.CommonChannel);
+            var probe = SEntMan.EnsureComponent<CMURadioEmoteProbeComponent>(receiver);
+            var languages = Server.System<LanguageSystem>();
+            var radio = Server.System<RadioSystem>();
+            languages.SetExclusiveLanguage(speaker, language);
+            radio.SendRadioMessage(speaker, "Check", SharedChatSystem.CommonChannel, speaker, null);
+            Assert.That(probe.Wrapped, Is.Empty);
+
+            // A blocked transmission must not suppress the same words in a spoken language.
+            languages.SetExclusiveLanguage(speaker, "English");
+            radio.SendRadioMessage(speaker, "Check", SharedChatSystem.CommonChannel, speaker, null);
+            Assert.That(probe.Wrapped, Has.Count.EqualTo(1));
+        });
+    }
+
     [Test]
     public async Task RadioEmoteReadsAsAnActionOnTheNet()
     {

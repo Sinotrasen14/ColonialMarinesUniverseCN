@@ -512,7 +512,7 @@ public sealed partial class AmbassadorConsoleSystem : EntitySystem
             case MotherOfferGroup.Pmc:
             case MotherOfferGroup.Workers:
             case MotherOfferGroup.Support:
-                if (_thirdParty.ReinforcementsBlocked(msg.Actor))
+                if (_timing.CurTime < comp.NextCallInAt || _thirdParty.ReinforcementsBlocked(msg.Actor))
                     return;
                 // A party that is the same for all but belongs to whoever calls it has one for each faction.
                 var calledParty = offer.Parties.TryGetValue(comp.FactionName, out var byFaction) ? byFaction : offer.Party;
@@ -522,6 +522,7 @@ public sealed partial class AmbassadorConsoleSystem : EntitySystem
                 if (!_worldMarket.TrySpendPoints(comp.FactionName, _worldMarket.OfferCost(comp.FactionName, offer)))
                     return;
 
+                comp.NextCallInAt = _timing.CurTime + comp.CallInCooldown;
                 _thirdParty.SpawnThirdParty(party, spawn, false, caller: new ThirdPartyCaller(Name(msg.Actor), comp.FactionName, comp.Languages, msg.Actor, uid));
                 break;
 

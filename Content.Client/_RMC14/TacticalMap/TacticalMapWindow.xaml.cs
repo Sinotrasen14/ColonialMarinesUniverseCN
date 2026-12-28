@@ -20,42 +20,8 @@ public sealed partial class TacticalMapWindow : RMCPopOutWindow
     public TacticalMapWindow()
     {
         InitializeSettings();
-
-        Vector2i targetSize = new(600, 600);
-        Vector2 targetPosition = new(-1, -1);
-
-        if (_settingsLoaded && _settingsManager != null)
-        {
-            try
-            {
-                var settings = _settingsManager.LoadSettings(_currentMapName);
-
-                if (settings.WindowSize.X > 0 && settings.WindowSize.Y > 0)
-                {
-                    targetSize = new Vector2i((int)settings.WindowSize.X, (int)settings.WindowSize.Y);
-                }
-
-                if (settings.WindowPosition.X != -1.0f || settings.WindowPosition.Y != -1.0f)
-                {
-                    targetPosition = new Vector2(
-                        Math.Max(0, settings.WindowPosition.X),
-                        Math.Max(0, settings.WindowPosition.Y)
-                    );
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.Warning($"Failed to load window settings for map '{_currentMapName}', using defaults: {ex}");
-            }
-        }
-
-        SetSize = targetSize;
         RobustXamlLoader.Load(this);
-
-        if (targetPosition.X != -1.0f && targetPosition.Y != -1.0f)
-        {
-            LayoutContainer.SetPosition(this, targetPosition);
-        }
+        LoadWindowSettings(); // CMU14: restore after XAML sets the default size.
 
         OnPopout += () => Wrapper.ColorsButton.Visible = false;
         OnClose += OnWindowClose;
@@ -97,25 +63,37 @@ public sealed partial class TacticalMapWindow : RMCPopOutWindow
         {
             var settings = _settingsManager.LoadSettings(_currentMapName);
 
-            if (settings.WindowSize.X > 0 && settings.WindowSize.Y > 0)
-            {
-                var size = new Vector2i((int)settings.WindowSize.X, (int)settings.WindowSize.Y);
-                SetSize = size;
-            }
-
-            if (settings.WindowPosition.X != -1.0f || settings.WindowPosition.Y != -1.0f)
-            {
-                var position = new Vector2(
-                    Math.Max(0, settings.WindowPosition.X),
-                    Math.Max(0, settings.WindowPosition.Y)
-                );
+            // CMU14: the old monitor or UI scale can put the close button off screen.
+            var (size, position) = FitToViewport(settings, UserInterfaceManager.WindowRoot.Size);
+            SetSize = size;
+            if (position != new Vector2(-1))
                 LayoutContainer.SetPosition(this, position);
-            }
         }
         catch (Exception ex)
         {
             _logger.Warning($"Failed to load window settings for map '{_currentMapName}': {ex}");
         }
+    }
+
+    // CMU14: use UI coordinates, including the window's title bar.
+    internal static (Vector2 Size, Vector2 Position) FitToViewport(TacticalMapSettings settings, Vector2 viewport)
+    {
+        var size = settings.WindowSize;
+        if (!float.IsFinite(size.X) || !float.IsFinite(size.Y) || size.X <= 0 || size.Y <= 0)
+            size = new Vector2(1000, 800);
+
+        var position = settings.WindowPosition;
+        if (!float.IsFinite(position.X) || !float.IsFinite(position.Y))
+            position = new Vector2(-1);
+
+        if (viewport.X > 0 && viewport.Y > 0)
+        {
+            size = Vector2.Min(size, viewport);
+            if (position != new Vector2(-1))
+                position = Vector2.Clamp(position, Vector2.Zero, viewport - size);
+        }
+
+        return (size, position);
     }
 
     private void OnWindowClose()

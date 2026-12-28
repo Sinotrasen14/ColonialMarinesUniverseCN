@@ -15,4 +15,8 @@ public sealed partial class ClothingRequireEquippedComponent : Component
 
     [DataField, AutoNetworkedField]
     public bool AutoUnequip = false;
+
+    // CMU14: null permits held items, e.g. the smart gun sight.
+    [DataField, AutoNetworkedField]
+    public string? RequiredSlot;
 }

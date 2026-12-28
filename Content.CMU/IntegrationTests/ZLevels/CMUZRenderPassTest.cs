@@ -6,6 +6,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Shared.CMU14.ZLevels;
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Moq;
+using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Graphics;
@@ -17,6 +18,35 @@ namespace Content.IntegrationTests.CMU14.ZLevels;
 [TestFixture]
 public sealed class CMUZRenderPassTest : GameTest
 {
+    [Test]
+    public async Task FaintRoofPreviewHidesOccupantsOnlyDuringThatPass()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var maps = Client.System<SharedMapSystem>();
+            var upper = maps.CreateMap(out var id, runMapInit: true);
+            try
+            {
+                var target = CEntMan.SpawnEntity("CMXenoDrone", new MapCoordinates(Vector2.Zero, id));
+                var sprite = CEntMan.GetComponent<SpriteComponent>(target);
+                var system = Client.System<CMUClientZLevelsSystem>();
+                var source = new Mock<IClydeViewport>();
+                source.SetupGet(v => v.Eye).Returns(new ScalingViewport.ZEye { Position = new MapCoordinates(Vector2.Zero, id) });
+                var visible = new List<bool>();
+                source.Setup(v => v.Render()).Callback(() => visible.Add(sprite.Visible));
+                Assert.That(sprite.Visible, Is.True);
+                system.RenderViewport(source.Object, faintUpper: true);
+                Assert.That(sprite.Visible, Is.True, "The preview must restore visibility for other cameras.");
+                system.RenderViewport(source.Object);
+                Assert.That(visible, Is.EqualTo(new[] { false, true }));
+            }
+            finally
+            {
+                CEntMan.DeleteEntity(upper);
+            }
+        });
+    }
+
     [Test]
     public async Task LowerStackIsCopiedOnceBeforeBaseAndClosedFloorSkipsIt()
     {

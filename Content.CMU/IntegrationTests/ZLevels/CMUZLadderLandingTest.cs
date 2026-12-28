@@ -1,4 +1,8 @@
 using Content.IntegrationTests.Fixtures;
+using Content.Shared._RMC14.Dropship;
+using Content.Shared._RMC14.Dropship.Utility.Components;
+using Content.Shared.CMU14.Dropship.Rappel;
+using Content.Shared.CMU14.Dropship.TacticalLand;
 using Content.Shared.CMU14.Xenomorphs.Construction;
 using Content.Shared.CMU14.Xenos;
 using Content.Shared.CMU14.ZLevelBuilding;
@@ -206,6 +210,48 @@ public sealed class CMUZLadderLandingTest : GameTest
             Assert.That(SComp<TransformComponent>(climber).MapUid, Is.EqualTo(lower.MapUid));
             Assert.That(SComp<TransformComponent>(body).MapUid, Is.EqualTo(lower.MapUid),
                 "Restoring a safe landing must allow both entities to use the ladder normally.");
+            SEntMan.DeleteEntity(network);
+        });
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task RappelReturnsOnlyToItsOwnDeployedEndpoint(bool connected)
+    {
+        var lower = await Pair.CreateTestMap();
+        var upper = await Pair.CreateTestMap();
+        EntityUid network = default;
+        EntityUid climber = default;
+        await Server.WaitAssertion(() =>
+        {
+            var levels = Server.System<CMUZLevelsSystem>();
+            var created = levels.CreateZNetwork();
+            network = created;
+            Assert.That(levels.TryAddMapsIntoZNetwork(created, new() { [lower.MapUid] = 0, [upper.MapUid] = 1 }), Is.True);
+            SEntMan.EnsureComponent<DropshipComponent>(upper.Grid);
+            SEntMan.EnsureComponent<DropshipTacticalHoverComponent>(upper.Grid);
+            Server.System<SharedMapSystem>().SetTile(upper.Grid, new Vector2i(1, 0), lower.Tile.Tile);
+            Server.System<SharedMapSystem>().SetTile(upper.Grid, new Vector2i(2, 0), lower.Tile.Tile);
+            var deck = new EntityCoordinates(upper.Grid, 0.5f, 0.5f);
+            var deployer = SSpawnAtPosition("CMUDropshipAttachmentEEXRappelSystem", new EntityCoordinates(upper.Grid, 2.5f, 0.5f));
+            var endpoint = SSpawnAtPosition("CMUEEXRappelDropshipEndpoint", deck);
+            SEntMan.EventBus.RaiseLocalEvent(deployer, new RMCEquipmentDeployedEvent(true, endpoint));
+            var ground = SComp<EEXRappelSystemComponent>(deployer).GroundEndpoint!.Value;
+            if (!connected)
+                SEntMan.DeleteEntity(endpoint);
+
+            climber = SSpawnAtPosition("CMMobHuman", new EntityCoordinates(lower.Grid, 0.5f, 0.5f));
+            Assert.That(SComp<EEXRappelSystemComponent>(deployer).Dropship, Is.EqualTo(upper.Grid.Owner));
+            Assert.That(SComp<TransformComponent>(ground).MapUid, Is.EqualTo(lower.MapUid));
+            Assert.That(levels.HasClimbLanding(climber, (upper.MapUid, SComp<CMUZLevelMapComponent>(upper.MapUid)),
+                new Vector2(0.5f), SComp<CMUZLevelLadderComponent>(ground).LandingLocalPosition), Is.True);
+            SComp<CMUZLevelLadderComponent>(ground).Delay = TimeSpan.Zero;
+            SEntMan.EventBus.RaiseLocalEvent(ground, new ActivateInWorldEvent(climber, ground, true));
+        });
+        await RunSeconds(0.25f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<TransformComponent>(climber).MapUid, Is.EqualTo(connected ? upper.MapUid : lower.MapUid));
             SEntMan.DeleteEntity(network);
         });
     }

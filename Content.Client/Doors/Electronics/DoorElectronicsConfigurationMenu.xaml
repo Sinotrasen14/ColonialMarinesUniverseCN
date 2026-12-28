@@ -5,7 +5,8 @@
     <!-- CMU14 <Control Name="AccessLevelControlContainer" /> -->
     <BoxContainer Orientation="Vertical" SeparationOverride="6">
         <LineEdit Name="AccessSearch" PlaceHolder="{Loc cmu-door-access-search}" />
-        <ScrollContainer MaxHeight="460" HScrollEnabled="False">
+        <!-- CMU14 - ScrollContainer otherwise reports zero height to the vertical box. -->
+        <ScrollContainer Name="AccessScroll" MaxHeight="460" VerticalExpand="True" ReturnMeasure="True" HScrollEnabled="False">
             <Control Name="AccessLevelControlContainer" />
         </ScrollContainer>
     </BoxContainer>
