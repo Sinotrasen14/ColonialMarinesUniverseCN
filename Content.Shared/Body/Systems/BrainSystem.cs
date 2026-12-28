@@ -1,3 +1,4 @@
+using Content.Shared._RMC14.TrainingDummy; // CMU14
 using Content.Shared.Body.Components;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Mind;
@@ -23,6 +24,10 @@ public sealed partial class BrainSystem : EntitySystem
     private void HandleMind(EntityUid newEntity, EntityUid oldEntity)
     {
         if (TerminatingOrDeleted(newEntity) || TerminatingOrDeleted(oldEntity))
+            return;
+
+        // CMU14: brain insertion runs after training dummies drop their mind container.
+        if (HasComp<RMCTrainingDummyComponent>(newEntity) || HasComp<RMCTrainingDummyComponent>(oldEntity))
             return;
 
         EnsureComp<MindContainerComponent>(newEntity);
