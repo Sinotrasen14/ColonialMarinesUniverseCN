@@ -65,7 +65,7 @@ public sealed class CMUAiHiveTest : GameTest
 
             Assert.That(SProtoMan.Index(rule.Core).HasComp<HiveCoreComponent>(SEntMan.ComponentFactory), Is.True);
             foreach (var caste in rule.TierOne.Concat(rule.TierTwo).Concat(rule.TierThree).Append(rule.Weeder))
-                Assert.That(SProtoMan.Index(caste).HasComp<XenoComponent>(SEntMan.ComponentFactory), Is.True, caste);
+                Assert.That(SProtoMan.Index(caste).HasComp<XenoComponent>(SEntMan.ComponentFactory), Is.True, caste.Id);
         });
     }
 
