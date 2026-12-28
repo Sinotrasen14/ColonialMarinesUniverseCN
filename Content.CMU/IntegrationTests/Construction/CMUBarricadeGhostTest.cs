@@ -1,5 +1,6 @@
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared._RMC14.Construction;
+using Content.Shared._RMC14.Construction.Prototypes;
 using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared.Construction;
 using Content.Shared.Construction.Prototypes;
@@ -10,10 +11,13 @@ namespace Content.IntegrationTests.CMU14.Construction;
 public sealed class CMUBarricadeGhostTest : InteractionTest
 {
     [TestCase("AU14BarricadeMetal", "RMCMetalBarricadeBuild", "CMSheetMetal", 1)]
+    [TestCase("AU14BarricadeMetal", "RMCMetalBarricadeBuild", "CMSheetMetal", 4)]
     [TestCase("AU14BarricadeMetalDoor", "RMCMetalBarricadeFoldableBuild", "CMSheetMetal", 0)]
     [TestCase("AU14BarricadePlasteel", "RMCPlasteelBarricadeBuild", "CMSheetPlasteel", 4)]
     [TestCase("AU14BarricadePlasteel", "RMCPlasteelBarricadeBuild", "CMSheetPlasteel", 0)]
     [TestCase("AU14BarricadePlasteelDoor", "RMCPlasteelBarricadeFoldableBuild", "CMSheetPlasteel", 2)]
+    // At high skill the build would fall below the recipe minimum without the cap.
+    [TestCase("AU14BarricadePlasteelDoor", "RMCPlasteelBarricadeFoldableBuild", "CMSheetPlasteel", 6)]
     [TestCase("AU14BarricadeWood", "RMCWoodenBarricadeBuild", "RMCPlankWood", 4)]
     public async Task GhostMatchesInHandBuildTime(string barricade, string recipe, string material, int skill)
     {
@@ -32,6 +36,8 @@ public sealed class CMUBarricadeGhostTest : InteractionTest
         var ghost = ActiveDoAfters.Single().Args;
         Assert.That(ghost.Event, Is.TypeOf<InitialConstructionDoAfterEvent>());
         Assert.That(ghost.Delay, Is.EqualTo(inHand.Delay));
+        var minimum = SProtoMan.Index<RMCConstructionPrototype>(recipe).DoAfterTimeMin;
+        Assert.That(ghost.Delay, Is.GreaterThanOrEqualTo(minimum));
 
         await AwaitDoAfters();
         await CheckTargetChange();
