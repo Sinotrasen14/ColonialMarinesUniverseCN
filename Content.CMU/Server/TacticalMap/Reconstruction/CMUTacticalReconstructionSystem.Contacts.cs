@@ -97,6 +97,10 @@ public sealed partial class CMUTacticalReconstructionSystem
                     IsOperator: target == actor));
             }
         }
+        if (survey.MapChoice == CMUReconMapChoice.Ship && IncludesLayer(survey, CMUReconLayer.Squad) &&
+            _tacticalMaps.GetShipSquadBlips(source, survey.Atlas.Maps) is { } shipSquad)
+            Add(shipSquad);
+
         if (TryComp<TacticalMapUserComponent>(source, out var user))
         {
             // The classic squad tab has a separate authorized live feed (including SL and fireteam badges).
