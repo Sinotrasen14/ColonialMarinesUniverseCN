@@ -17,6 +17,9 @@ public sealed partial class NPCMeleeCombatComponent : Component
 
     [ViewVariables]
     public CombatStatus Status = CombatStatus.Normal;
+
+    // CMU14: allow a formation controller to own movement while melee owns the attack.
+    public bool ExternalSteering;
 }
 
 public enum CombatStatus : byte

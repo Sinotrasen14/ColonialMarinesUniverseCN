@@ -21,14 +21,18 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
     {
         base.Initialize();
         SubscribeLocalEvent<HeadsetComponent, RadioReceiveEvent>(OnHeadsetReceive);
-        SubscribeLocalEvent<HeadsetComponent, EncryptionChannelsChangedEvent>(OnKeysChanged);
+        // CMU14 - include built-in and squad channels in the receiver snapshot.
+        SubscribeLocalEvent<HeadsetComponent, EncryptionChannelsChangedEvent>(OnKeysChanged,
+            after: [typeof(Content.Shared._RMC14.Radio.RMCRadioSystem)]);
 
         SubscribeLocalEvent<WearingHeadsetComponent, EntitySpokeEvent>(OnSpeak);
     }
 
     private void OnKeysChanged(EntityUid uid, HeadsetComponent component, EncryptionChannelsChangedEvent args)
     {
-        UpdateRadioChannels(uid, component, args.Component);
+        // CMU14: store keys on unworn headsets. Equipping activates the receiver.
+        if (component.IsEquipped)
+            UpdateRadioChannels(uid, component, args.Component);
     }
 
     private void UpdateRadioChannels(EntityUid uid, HeadsetComponent headset, EncryptionKeyHolderComponent? keyHolder = null)

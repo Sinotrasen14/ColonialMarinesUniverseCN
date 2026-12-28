@@ -1,3 +1,5 @@
+using System.Linq;
+using Content.Shared.CMU14.Paper;
 using Content.Shared.CMU14.Photocopier;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
@@ -20,6 +22,7 @@ public sealed class CMUPhotocopierSystem : EntitySystem
 {
     public const string PaperSlot = "cmu_photocopier_paper";
 
+    private static readonly EntProtoId PaperTool = "CMUUniversalPaperTool";
     private static readonly EntProtoId CopyPrototype = "CMPaper";
 
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
@@ -119,7 +122,16 @@ public sealed class CMUPhotocopierSystem : EntitySystem
         EntityUid copy;
         if (TryComp<PaperComponent>(original, out var source))
         {
-            copy = Spawn(CopyPrototype, _transform.GetMapCoordinates(ent.Owner));
+            // Only reproduce stationery. Other paper prototypes can grant gameplay items or access.
+            var template = CopyPrototype;
+            if (MetaData(original).EntityPrototype is { } prototype &&
+                ProtoMan.Index(PaperTool).TryComp(out UniversalPaperToolComponent? tool, EntityManager.ComponentFactory) &&
+                tool.Templates.Any(t => t.Prototype.Id == prototype.ID))
+            {
+                template = prototype.ID;
+            }
+
+            copy = Spawn(template, _transform.GetMapCoordinates(ent.Owner));
             if (TryComp<PaperComponent>(copy, out var paper))
             {
                 paper.Content = source.Content;

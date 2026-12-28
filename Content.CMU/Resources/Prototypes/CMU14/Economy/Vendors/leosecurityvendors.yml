@@ -73,6 +73,7 @@
       - id: AU14GunCasePistolHG45
       - id: RMCGunCasePistolM1984
       - id: CMUGunCasePistolTPR9Civilian
+      - id: CMUKitGlock75Duty
       - id: AU14GunCasePistolM44Civ
     - name: Long Arms
       choices: { CMUCMBLongArms: 1 }
@@ -87,6 +88,8 @@
         amount: 6
       - id: CMU14MagazinePistolM1984Rubber
         amount: 6
+      - id: CMU14MagazinePistolGlock75Rubber
+        amount: 6
     - name: Limited Munitions & Equipment
       entries:
       - id: BoxFlashbang
@@ -95,6 +98,9 @@
       - id: AU14PacketGrenadeTearGasFilled
         amount: 3
         points: 10
+      - id: CMU14MagazinePistolGlock75
+        amount: 50
+        points: 5
       - id: RMCMagazinePistolM1984HP
         amount: 50
         points: 5
@@ -338,6 +344,7 @@
       entries:
       - id: AU14GunCasePistolL45
       - id: CMUGunCaseRevolverWarwickPolice
+      - id: CMUKitGlock75Duty
     - name: Long Arms
       choices: { CMUCMBLongArms: 1 }
       entries:
@@ -347,6 +354,8 @@
     - name: Less-Lethal Ammunition
       entries:
       - id: CMU14MagazinePistolL54Rubber
+        amount: 6
+      - id: CMU14MagazinePistolGlock75Rubber
         amount: 6
     - name: Restraining Gear
       entries:

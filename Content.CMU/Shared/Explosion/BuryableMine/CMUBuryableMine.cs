@@ -1,5 +1,4 @@
 using Content.Shared._RMC14.Explosion;
-using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared.Burial.Components;
 using Content.Shared.DoAfter;
@@ -17,7 +16,6 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 using Robust.Shared.Timing;
@@ -44,12 +42,9 @@ public sealed partial class CMUBuryableMineComponent : Component
     [DataField]
     public TimeSpan ArmDelay = TimeSpan.FromSeconds(3);
 
-    /// <summary>Only vehicles and big xenos set it off; people only sometimes, and smaller xenos never.</summary>
+    /// <summary>Only vehicles and tier two or higher xenos set it off.</summary>
     [DataField]
     public bool HeavyTrigger = true;
-
-    [DataField]
-    public float HumanTriggerChance = 0.25f;
 
     [DataField]
     public ProtoId<TagPrototype> ShovelTag = "Shovel";
@@ -72,7 +67,6 @@ public sealed class CMUBuryableMineSystem : EntitySystem
     [Dependency] private ItemToggleSystem _itemToggle = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -165,15 +159,8 @@ public sealed class CMUBuryableMineSystem : EntitySystem
         if (HasComp<GridVehicleMoverComponent>(tripper) || HasComp<VehicleComponent>(tripper))
             return;
 
-        if (HasComp<XenoComponent>(tripper))
-        {
-            if (TryComp(tripper, out RMCSizeComponent? size) && size.Size >= RMCSizes.Big)
-                return;
-        }
-        else if (_net.IsServer && _random.Prob(ent.Comp.HumanTriggerChance))
-        {
+        if (TryComp<XenoComponent>(tripper, out var xeno) && xeno.Tier >= 2)
             return;
-        }
 
         // Not heavy enough to set it off.
         args.Cancelled = true;

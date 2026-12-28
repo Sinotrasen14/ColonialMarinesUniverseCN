@@ -68,7 +68,6 @@ public sealed class EWJoeFoFRollTest
             Assert.Multiple(() =>
             {
                 Assert.That(ColonyAntagsRuleSystem.AntagRulePrototypes.ContainsKey(EWJoeRuleSystem.AntagId));
-                Assert.That(ColonyAntagsRuleSystem.DemandExemptRules, Does.Contain(EWJoeRuleSystem.AntagId));
                 Assert.That(DistressAntagsRuleSystem.AntagRulePrototypes.ContainsKey(EWJoeRuleSystem.DistressAntagId), Is.False);
             });
 

@@ -21,7 +21,25 @@ public sealed partial class TattooGunComponent : Component
     public List<ProtoId<DepartmentPrototype>> BlockedDepartments = new()
     {
         "AU14DepartmentColonyCommand",
-        "AU14DepartmentGovernmentForces"
+    };
+
+    /// <summary>
+    ///     Round roles shared by the equivalent GOVFOR, OPFOR and faction-specific jobs.
+    /// </summary>
+    [DataField]
+    public HashSet<string> BlockedRoundRoles = new()
+    {
+        "PlatoonCommander",
+        "ExecutiveOfficer",
+        "JuniorOfficer", // Platoon Operator (Staff Officer)
+        "Advisor",
+        "IntelOfficer",
+        "LogisticsOfficer",
+        "CMO",
+        "ChiefMP",
+        "EngineeringOfficer",
+        "AuxSupportSynth",
+        "CivilianColonySynthetic",
     };
 
     /// <summary>

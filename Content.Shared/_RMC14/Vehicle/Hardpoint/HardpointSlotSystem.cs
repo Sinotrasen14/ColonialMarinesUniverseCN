@@ -90,6 +90,10 @@ public sealed partial class HardpointSlotSystem : EntitySystem
             return;
 
         // entry point must fall through to VehicleSystem boarding first
+        // CMU14: detached turrets have their own slots. Let normal item pickup handle them.
+        if (HasComp<HardpointItemComponent>(ent))
+            return;
+
         if (_rmcVehicles.TryFindEntryPoint(ent.Owner, args.User, out _))
             return;
 

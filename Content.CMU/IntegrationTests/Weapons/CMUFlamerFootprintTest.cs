@@ -291,6 +291,40 @@ public sealed class CMUFlamerFootprintTest : GameTest
             Assert.That(row.Count(), Is.EqualTo(row.Max(tile => tile.X) - row.Min(tile => tile.X) + 1));
     }
 
+    [TestCase(.5f, .5f)]
+    [TestCase(.95f, .95f)]
+    [TestCase(.05f, .05f)]
+    public async Task NapalmXKeepsStationaryFiringTileClear(float x, float y)
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var start = new EntityCoordinates(_map.Grid, x, y);
+            var user = SSpawnAtPosition("CMMobHuman", start);
+            var gun = SSpawnAtPosition("RMCWeaponFlamerUnloaded", start);
+            var provider = SComp<RMCFlamerAmmoProviderComponent>(gun);
+            var tank = SSpawnAtPosition("CMUFlamerDroneFuelTank", start);
+            var solutions = Server.System<SharedSolutionContainerSystem>();
+            Assert.That(solutions.TryGetSolution(tank, SComp<RMCFlamerTankComponent>(tank).SolutionId, out var solution), Is.True);
+            solutions.RemoveAllSolution(solution!.Value);
+            Assert.That(solutions.TryAddReagent(solution.Value, "RMCNapalmX", 15), Is.True);
+            var containers = Server.System<SharedContainerSystem>();
+            Assert.That(containers.Insert(tank, containers.GetContainer(gun, provider.ContainerId)), Is.True);
+            Server.System<SharedRMCFlamerSystem>().ShootFlamer((gun, provider), (gun, SComp<GunComponent>(gun)),
+                user, start, new EntityCoordinates(_map.Grid, 5.5f, 4.5f));
+        });
+        await Pair.RunSeconds(3);
+        await Server.WaitAssertion(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            var tiles = SEntMan.EntityQuery<TileFireComponent, TransformComponent>()
+                .Where(pair => pair.Item2.GridUid == _map.Grid.Owner)
+                .Select(pair => maps.TileIndicesFor(_map.Grid, _map.Grid.Comp, pair.Item2.Coordinates))
+                .ToArray();
+            Assert.That(tiles, Is.Not.Empty);
+            Assert.That(tiles, Does.Not.Contain(Vector2i.Zero));
+        });
+    }
+
     [Test]
     public async Task WallStopsTheStreamAndItsFuelCost()
     {

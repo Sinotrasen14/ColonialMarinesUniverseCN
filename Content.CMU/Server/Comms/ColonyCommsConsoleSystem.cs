@@ -2,6 +2,8 @@ using Content.Server.CMU14.Chat; // CMU14
 using Content.Server.Radio.EntitySystems;
 using Content.Shared.CMU14;
 using Content.Shared.Audio;
+using Content.Shared.Access.Systems;
+using Content.Shared.UserInterface;
 using Content.Shared.Popups;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -20,9 +22,27 @@ public sealed partial class ColonyCommsConsoleSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ColonyGarrisonLiaisonFundsSystem _funds = default!;
 
+    [Dependency] private AccessReaderSystem _access = default!;
+
+    private bool Allowed(EntityUid console, EntityUid user, bool silent = false)
+    {
+        if (_access.IsAllowed(user, console))
+            return true;
+        if (!silent)
+            _popup.PopupEntity(Loc.GetString("cmu-colony-comms-denied"), console, user);
+        return false;
+    }
+
+    private void OnOpenAttempt(Entity<ColonyCommsConsoleComponent> ent, ref ActivatableUIOpenAttemptEvent args)
+    {
+        if (!Allowed(ent, args.User, args.Silent))
+            args.Cancel();
+    }
+
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<ColonyCommsConsoleComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
         SubscribeLocalEvent<ColonyCommsConsoleComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<ColonyCommsConsoleComponent, ColonyCommsConsoleMessage>(OnMessageSent);
         SubscribeLocalEvent<ColonyCommsConsoleComponent, ColonyCommsConsoleSendMessageBuiMsg>(OnSendMessageBuiMsg);
@@ -67,6 +87,9 @@ public sealed partial class ColonyCommsConsoleSystem : EntitySystem
 
     private void OnSendMessageBuiMsg(EntityUid uid, ColonyCommsConsoleComponent component, ColonyCommsConsoleSendMessageBuiMsg args)
     {
+        if (!Allowed(uid, args.Actor))
+            return;
+
         var message = args.Message?.Trim();
         if (string.IsNullOrEmpty(message))
             return;
@@ -93,6 +116,8 @@ public sealed partial class ColonyCommsConsoleSystem : EntitySystem
 
     private void OnSirenBuiMsg(EntityUid uid, ColonyCommsConsoleComponent component, ColonyCommsConsoleSirenBuiMsg args)
     {
+        if (!Allowed(uid, args.Actor))
+            return;
         var sirenActive = !component.SirenActive;
         var sirenQuery = AllEntityQuery<ColonySirenComponent>();
         while (sirenQuery.MoveNext(out var sirenUid, out _))

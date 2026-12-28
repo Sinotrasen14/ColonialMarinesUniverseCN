@@ -18,6 +18,8 @@
     base: strata_ice
   - type: Transform
     noRot: true
+  - type: XenoAcidHoleWall
+    leavesGirder: false
   - type: SoundOnGather
   - type: Gatherable
     toolWhitelist:

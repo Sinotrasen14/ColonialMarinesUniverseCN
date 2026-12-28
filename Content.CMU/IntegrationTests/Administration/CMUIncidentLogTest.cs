@@ -371,6 +371,41 @@ public sealed class CMUIncidentLogTest : GameTest
     }
 
     [Test]
+    public async Task RolloverKeepsTerrainEquipmentAndTheLastItemPosition()
+    {
+        var map = await Pair.CreateTestMap();
+        var at = DateTime.UtcNow.AddMinutes(1);
+        CMULogPoint origin = default;
+        Task<CMUIncidentSceneSystem.ReplayWorld> old = null!;
+        await Server.WaitAssertion(() =>
+        {
+            var recorder = Server.System<CMUIncidentSceneSystem>();
+            var p = Server.System<SharedTransformSystem>().ToMapCoordinates(map.GridCoords);
+            origin = new((int) p.MapId, (int) MathF.Floor(p.X), (int) MathF.Floor(p.Y), "", null);
+            var frame = new CMUIncidentSceneSystem.MotionFrame(at,
+                [new(1, origin.Map, p.Position, 0, false, "Pat", "CMMobHuman", null, Outfit: 0)]);
+            recorder.RecordMotion(22001, frame);
+            recorder.Outfits.Add([new("head", "helmet", null, null)]);
+            recorder.QueueTerrain(frame);
+            recorder.SampleTerrain(at);
+            var item = SSpawnAtPosition("CMWirecutter", map.GridCoords);
+            recorder.FlushGround(at);
+            recorder.RecordMotion(22001, frame with { At = at.AddSeconds(20) });
+            SEntMan.DeleteEntity(item);
+            recorder.FlushGround(at.AddSeconds(21));
+            recorder.RecordMotion(22002, new(at.AddMinutes(1), []));
+            recorder.Outfits.Add([new("head", "other helmet", null, null)]);
+            old = recorder.WorldAt(22001, origin, null, CancellationToken.None);
+        });
+
+        var world = await old.WaitAsync(TimeSpan.FromSeconds(30));
+        Assert.That(world.Outfits.Single().Single().Prototype, Is.EqualTo("helmet"));
+        Assert.That(world.HasTerrain(origin, at), Is.True);
+        var items = world.GroundAt(origin, at.AddSeconds(20), out _)!;
+        Assert.That(items.Single(item => item.Prototype == "CMWirecutter").End, Is.EqualTo(1000));
+    }
+
+    [Test]
     public async Task ReplayIncludesNearbyEventsAndRealMovementOnly()
     {
         var now = DateTime.UtcNow;
@@ -393,7 +428,8 @@ public sealed class CMUIncidentLogTest : GameTest
             previous = system.ReplayFrames(5, now, CancellationToken.None);
         });
         Assert.That(await otherRound, Is.Empty);
-        Assert.That(await previous, Is.Empty);
+        Assert.That((await previous).SelectMany(frame => frame.People), Is.EqualTo((await tail).SelectMany(frame => frame.People)),
+            "round rollover must flush the last partial page");
         var tracks = CMUIncidentSceneSystem.BuildTracks(await tail, anchor, out var limited);
         Assert.That(limited, Is.False);
         Assert.That(tracks, Has.Length.EqualTo(1));

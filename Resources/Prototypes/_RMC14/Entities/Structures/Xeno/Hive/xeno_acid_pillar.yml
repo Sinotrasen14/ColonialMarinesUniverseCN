@@ -64,7 +64,7 @@
     plasma: 250
   - type: XenoSecretionLimited
     id: HiveAcidPillarXeno
-    unlimited: true
+    amount: 5 # CMU14: per builder, in addition to spacing.
   - type: DeletedByWeedKiller
   - type: Flammable
     fireSpread: false

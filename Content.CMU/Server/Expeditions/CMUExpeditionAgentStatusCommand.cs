@@ -85,6 +85,9 @@ public sealed partial class CMUExpeditionAgentStatusCommand : LocalizedEntityCom
                 ("checks", agent.SightChecksLastThink), ("limit", Math.Clamp(agent.SightChecksPerThink, 3, 16)),
                 ("contacts", agent.ContactRecognition.Count), ("searching", agent.ContactSearchPoint != null),
                 ("remaining", Math.Max(0, (agent.ContactSearchUntil - _timing.CurTime).TotalSeconds).ToString("F1"))));
+            shell.WriteLine(Loc.GetString("cmu-expedition-ai-decision-status",
+                ("phase", agent.SquadPhase), ("cause", agent.SquadPhaseReason), ("duty", agent.Duty.ToString()),
+                ("owner", agent.DecisionOwner), ("reason", agent.DecisionReason), ("assault", agent.AssaultDecision)));
             shell.WriteLine(Loc.GetString("cmu-expedition-ai-logistics-status",
                 ("outfit", agent.Outfit), ("decision", agent.SupplyDecision), ("shared", agent.SuppliesShared),
                 ("received", agent.SuppliesReceived), ("crates", agent.CratesOpened)));

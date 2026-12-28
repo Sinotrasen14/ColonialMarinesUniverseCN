@@ -9,16 +9,33 @@
     sprite: CMU14/Objects/Medical/splint.rsi
   - type: CMUSplintItem
     applyDelay: 3
-    uses: 4
     maxSuppressed: Simple
     applySound:
       path: /Audio/_RMC14/Medical/splint.ogg
+  - type: Stack
+    stackType: CMUSplint
+    count: 4
   - type: Tag
     tags:
     - CMUSplintItem
   - type: Sprite
     sprite: CMU14/Objects/Medical/splint.rsi
     state: icon
+
+- type: stack
+  id: CMUSplint
+  name: splint
+  icon: { sprite: "/Textures/CMU14/Objects/Medical/splint.rsi", state: icon }
+  spawn: CMUSplintSingle
+  maxCount: 4
+
+- type: entity
+  parent: CMUSplintItem
+  id: CMUSplintSingle
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
 
 - type: Tag
   id: CMUSplintItem

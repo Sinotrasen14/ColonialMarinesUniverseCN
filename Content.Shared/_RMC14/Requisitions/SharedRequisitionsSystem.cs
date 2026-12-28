@@ -197,9 +197,7 @@ public abstract partial class SharedRequisitionsSystem : EntitySystem
         if (elevators.Count == 0)
             return null;
 
-        if (elevators.Count == 1)
-            return elevators[0];
-
+        // CMU14: even a single remaining lift must match the console's faction and map.
         // If the computer has a faction set, prefer elevators which match that faction to fully segregate lifts
         var compFaction = computer.Comp.Faction;
         if (!string.IsNullOrEmpty(compFaction) && compFaction != "none")

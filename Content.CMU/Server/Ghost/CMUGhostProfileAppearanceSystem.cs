@@ -10,6 +10,7 @@ using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Inventory;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Content.Shared.Shuttles.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -46,6 +47,7 @@ public sealed partial class CMUGhostProfileAppearanceSystem : EntitySystem
             return;
 
         var standIn = SpawnAttachedTo(species.DollPrototype, new EntityCoordinates(ghost, Vector2.Zero));
+        EnsureComp<FTLSmashImmuneComponent>(standIn);
         EnsureComp<CMUGhostAppearanceStandInComponent>(standIn);
 
         // Whatever can't see the ghost can't see what it carries, or the engine would send the ghost along with it.
@@ -54,7 +56,7 @@ public sealed partial class CMUGhostProfileAppearanceSystem : EntitySystem
 
         _visualBody.ApplyProfileTo(standIn, profile);
         _humanoidProfile.ApplyProfileTo(standIn, profile);
-        DressInPreferredJob(standIn, profile, player);
+        Wear(standIn, PreferredOutfit(profile, player).Reverse().ToArray());
 
         _ghostAppearance.SetSource(ghost, standIn);
     }
@@ -62,20 +64,20 @@ public sealed partial class CMUGhostProfileAppearanceSystem : EntitySystem
     /// <summary>
     ///     The preferred job's clothes and the player's chosen loadout, worn equipment only, like the lobby preview.
     /// </summary>
-    private void DressInPreferredJob(EntityUid standIn, HumanoidCharacterProfile profile, ICommonSession player)
+    private IEnumerable<IEquipmentLoadout> PreferredOutfit(HumanoidCharacterProfile profile, ICommonSession player)
     {
         if (!_prototypes.TryIndex(PickPreferredJob(profile), out JobPrototype? job) &&
             !_prototypes.TryIndex(SharedGameTicker.FallbackOverflowJob, out job))
         {
-            return;
+            yield break;
         }
 
         if (_prototypes.TryIndex(job.StartingGear, out var gear))
-            Wear(standIn, gear);
+            yield return gear;
 
         var (key, proto) = LoadoutSystem.GetJobLoadoutInfo(job.ID, _prototypes);
         if (proto == null)
-            return;
+            yield break;
 
         var loadout = profile.GetLoadoutOrDefault(key, player, profile.Species, EntityManager, _prototypes);
         foreach (var group in loadout.SelectedLoadouts.Values)
@@ -86,9 +88,9 @@ public sealed partial class CMUGhostProfileAppearanceSystem : EntitySystem
                     continue;
 
                 if (_prototypes.TryIndex(loadoutProto.StartingGear, out var loadoutGear))
-                    Wear(standIn, loadoutGear);
+                    yield return loadoutGear;
 
-                Wear(standIn, loadoutProto);
+                yield return loadoutProto;
             }
         }
     }
@@ -129,14 +131,17 @@ public sealed partial class CMUGhostProfileAppearanceSystem : EntitySystem
         return best != JobPriority.Never;
     }
 
-    private void Wear(EntityUid standIn, IEquipmentLoadout loadout)
+    private void Wear(EntityUid standIn, IEquipmentLoadout[] overridesFirst)
     {
         if (!_inventory.TryGetSlots(standIn, out var slots))
             return;
 
         foreach (var slot in slots)
         {
-            var itemType = loadout.GetGear(slot.Name);
+            // Replacing a worn uniform drops its belt and pockets. Resolve the
+            // final item before equipping anything so no temporary gear spills.
+            var itemType = overridesFirst.Select(loadout => loadout.GetGear(slot.Name))
+                .FirstOrDefault(id => !string.IsNullOrEmpty(id));
             if (string.IsNullOrEmpty(itemType))
                 continue;
 

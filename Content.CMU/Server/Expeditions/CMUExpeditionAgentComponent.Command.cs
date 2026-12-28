@@ -10,6 +10,7 @@ public sealed partial class CMUExpeditionAgentComponent
     public CMUSquadDuty Duty;
     public string SquadPhase = "holding";
     public string SquadPhaseReason = "no-contact";
+    public TimeSpan CasualtyPressureUntil;
     public EntityCoordinates? DutyPoint;
     public TimeSpan NextDutyMove;
     public TimeSpan NextRegroupRoute;

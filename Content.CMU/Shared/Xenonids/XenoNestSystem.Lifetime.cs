@@ -1,7 +1,18 @@
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Systems;
+
 namespace Content.Shared._RMC14.Xenonids.Construction.Nest;
 
 public sealed partial class XenoNestSystem
 {
+    [Dependency] private SharedPhysicsSystem _nestPhysics = default!;
+
+    private void CMUStopHostMotion(EntityUid host)
+    {
+        if (TryComp<PhysicsComponent>(host, out var physics))
+            _nestPhysics.ResetDynamics(host, physics);
+    }
+
     private void CMUOnNestedTerminating(Entity<XenoNestedComponent> ent, ref EntityTerminatingEvent args)
     {
         if (!_net.IsServer || !TryComp<XenoNestComponent>(ent.Comp.Nest, out var nest) ||

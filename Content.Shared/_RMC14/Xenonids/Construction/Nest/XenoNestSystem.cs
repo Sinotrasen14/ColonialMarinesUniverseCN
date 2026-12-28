@@ -379,6 +379,7 @@ public sealed partial class XenoNestSystem : EntitySystem
 
         _transform.SetCoordinates(victim, nest.ToCoordinates());
         _transform.SetLocalRotation(victim, Angle.Zero);
+        CMUStopHostMotion(victim); // CMU14 - clear momentum left by the pull.
 
         _standing.Stand(victim, force: true);
 
@@ -803,9 +804,15 @@ public sealed partial class XenoNestSystem : EntitySystem
             }
         }
 
-        var position = xform.LocalPosition;
-        _transform.SetLocalPosition(nested, position + xform.LocalRotation.ToWorldVec() / 2);
-        _transform.AttachToGridOrMap(nested, xform);
+        // CMU14 - the host may already have been detached by another removal event.
+        // Only apply the exit offset in nest space, and leave no stored impulse on release.
+        if (xform.ParentUid == nest)
+        {
+            _transform.SetLocalPosition(nested, xform.LocalRotation.ToWorldVec() / 2);
+            _transform.AttachToGridOrMap(nested, xform);
+            CMUStopHostMotion(nested);
+        }
+        // CMU14 End
 
         RemCompDeferred<XenoNestedComponent>(nested);
         QueueDel(nest);

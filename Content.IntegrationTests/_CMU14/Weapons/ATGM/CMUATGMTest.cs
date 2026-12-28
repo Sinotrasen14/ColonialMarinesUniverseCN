@@ -344,6 +344,10 @@ public sealed class CMUATGMTest : GameTest
             });
 
             // The crew and their kit are never valid targets: the missile would home on its own team.
+            // CMU14: ground cover is not a valid missile lock.
+            var weeds = SEntMan.SpawnEntity("XenoWeeds", map.GridCoords);
+            Assert.That(atgm.TryLock(finder, spotter, weeds), Is.False);
+            SEntMan.DeleteEntity(weeds);
             var carried = SEntMan.SpawnEntity("CMUATGMMissile", map.GridCoords);
             Assert.That(hands.TryPickupAnyHand(spotter, carried), Is.True);
             var gunner = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);

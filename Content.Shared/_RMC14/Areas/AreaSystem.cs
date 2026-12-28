@@ -5,6 +5,7 @@ using Content.Shared._RMC14.GameStates;
 using Content.Shared._RMC14.Warps;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared.Coordinates;
+using Content.Shared.CMU14.WeedKiller; // CMU14
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.GameTicking;
@@ -393,10 +394,11 @@ public sealed partial class AreaSystem : EntitySystem
 
     public bool CanResinPopup(Entity<MapGridComponent, AreaGridComponent?> grid, Vector2i indices, EntityUid? user, bool popup = true)
     {
-        if (!TryGetArea(grid, indices, out var area, out _))
-            return true;
-
-        if (area.Value.Comp.WeedKilling)
+        // CMU14: circular deployments must also suppress tiles without an assigned area.
+        TryGetArea(grid, indices, out var area, out _);
+        if (area?.Comp.WeedKilling == true ||
+            TryComp(grid.Owner, out CMUWeedKillerZoneComponent? zone) &&
+            CMUWeedKillerZoneComponent.Contains(zone.Center, zone.Radius, indices))
         {
             if (user != null && popup)
                 _popup.PopupEntity("This area is unsuited to host the hive!", user.Value, user.Value, PopupType.MediumCaution);
@@ -404,7 +406,7 @@ public sealed partial class AreaSystem : EntitySystem
             return false;
         }
 
-        if (area.Value.Comp.ResinAllowed)
+        if (area == null || area.Value.Comp.ResinAllowed) // CMU14
             return true;
 
         var roundDuration = _gameTicker.RoundDuration();

@@ -20,4 +20,8 @@ public sealed partial class KillAllColonistRuleComponent : Component
     /// </summary>
     [DataField("percent")]
     public int Percent = 100;
+
+    /// <summary>Optional result to show in both chat and the round summary when this rule wins.</summary>
+    [DataField]
+    public string? VictoryAnnouncement;
 }

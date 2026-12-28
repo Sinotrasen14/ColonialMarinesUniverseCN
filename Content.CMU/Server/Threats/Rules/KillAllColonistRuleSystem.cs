@@ -1,3 +1,4 @@
+using Content.Server.Chat.Managers;
 using Content.Server.CMU14.Ship;
 using Content.Server.CMU14.RoundStatistics;
 using Content.Server.CMU14.Round;
@@ -26,6 +27,7 @@ public sealed partial class KillAllColonistRuleSystem : GameRuleSystem<KillAllCo
     [Dependency] private RMCPlanetSystem _rmcPlanet = default!;
     [Dependency] private CMURoundStatisticsSystem _roundStats = default!;
     [Dependency] private ThreatRuleHelper _threatRuleHelper = default!;
+    [Dependency] private IChatManager _chat = default!;
     private const string DefaultWinMsg = "Threat victory: Required percentage of Colonists eliminated.";
 
     public override void Initialize()
@@ -112,12 +114,16 @@ public sealed partial class KillAllColonistRuleSystem : GameRuleSystem<KillAllCo
         if (_gameTicker.RunLevel != GameRunLevel.InRound)
             return;
 
-        string? winMessage = _auRoundSystem.SelectedThreat?.WinMessage;
+        var winMessage = ruleComp.VictoryAnnouncement ?? _auRoundSystem.SelectedThreat?.WinMessage;
         // a win message may be a Fluent key; plain text is passed through as before
         if (!string.IsNullOrEmpty(winMessage) && Loc.TryGetString(winMessage, out var localized))
             winMessage = localized;
 
         _roundStats.RecordKillAllColonistRule();
-        _gameTicker.EndRound(!string.IsNullOrEmpty(winMessage) ? winMessage : DefaultWinMsg);
+        var result = !string.IsNullOrEmpty(winMessage) ? winMessage : DefaultWinMsg;
+        _gameTicker.EndRound(result);
+        // EndRound can be held by an admin. Never announce victory until it succeeds.
+        if (ruleComp.VictoryAnnouncement != null && _gameTicker.RunLevel == GameRunLevel.PostRound)
+            _chat.DispatchServerAnnouncement(result);
     }
 }

@@ -97,6 +97,10 @@ public sealed partial class XenoWeedsSystem : SharedXenoWeedsSystem
 
             var grid = new Entity<MapGridComponent>(gridId, gridComp);
             var indices = _map.CoordinatesToTile(gridId, gridComp, uid.ToCoordinates());
+            // CMU14: weeds trapped under a newly built wall or closed airlock cannot spread outward.
+            if (HasStructureBlockingWeeds(grid, indices))
+                continue;
+
             foreach (var cardinal in _rmcMap.AtmosCardinalDirections)
             {
                 var blocked = false;
@@ -112,10 +116,7 @@ public sealed partial class XenoWeedsSystem : SharedXenoWeedsSystem
                 var anchored = _rmcMap.GetAnchoredEntitiesEnumerator(grid, neighbor);
                 while (anchored.MoveNext(out var anchoredId))
                 {
-                    if (_airtightQuery.TryGetComponent(anchoredId, out var airtight) &&
-                        airtight.AirBlocked &&
-                        !_tag.HasTag(anchoredId, IgnoredTag) &&
-                        !_allowWeedSpreadQuery.HasComp(anchoredId))
+                    if (IsTileStructureBlockingWeeds(anchoredId))
                     {
                         blocked = true;
                         continue;
@@ -262,6 +263,15 @@ public sealed partial class XenoWeedsSystem : SharedXenoWeedsSystem
             RemCompDeferred<XenoWeedsSpreadingComponent>(uid);
             _spread.Add((uid, weeds));
         }
+    }
+
+    // CMU14: share natural spreading's airtight blocker rule with remote weed expansion/placement.
+    protected override bool IsTileStructureBlockingWeeds(EntityUid uid)
+    {
+        return _airtightQuery.TryGetComponent(uid, out var airtight) &&
+               airtight.AirBlocked &&
+               !_tag.HasTag(uid, IgnoredTag) &&
+               !_allowWeedSpreadQuery.HasComp(uid);
     }
 
     /// <summary>

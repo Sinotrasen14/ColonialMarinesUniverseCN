@@ -32,29 +32,42 @@ public sealed partial class CMUExpeditionAgentSystem
         });
     }
 
-    public CMUSquadPanelState SquadPanelState(NetEntity? selected, string status)
+    public CMUSquadPanelState SquadPanelState(NetEntity? selected, string status, NetEntity? recipient = null)
     {
         UpdateSquadPlans(_timing.CurTime);
         if (selected == null && _squadPlans.Count > 0)
             selected = GetNetEntity(_squadPlans.First().Key);
         var state = new CMUSquadPanelState
         {
-            Selected = selected, Status = status,
+            Selected = selected, Status = status, Member = recipient, Roles = PanelRoles.ToList(),
             Variants = PanelSquadVariants.ToList(), Outfits = OutfitNames.Order().ToList(),
             Doctrines = DoctrineNames.Order().ToList(),
             Factions = ProtoMan.EnumeratePrototypes<NpcFactionPrototype>().Select(proto => proto.ID).Order().ToList(),
         };
+        var actors = EntityQueryEnumerator<ActorComponent>();
+        while (actors.MoveNext(out var body, out var actor))
+        {
+            if (!ValidPlayerPosition(body))
+                continue;
+            state.Positions.Add(new CMUFocusOption(GetNetEntity(body),
+                $"{MetaData(body).EntityName} ({actor.PlayerSession.Name})"));
+        }
+        state.Positions.Sort((a, b) => string.CompareOrdinal(a.Label, b.Label));
         foreach (var (root, plan) in _squadPlans.OrderBy(pair => pair.Key.Id).Take(100))
         {
             var member = plan.Members.FirstOrDefault(uid => Exists(uid) && HasComp<CMUExpeditionAgentComponent>(uid) && CanOrderSquadMember(uid),
                 plan.Members.FirstOrDefault(uid => Exists(uid) && HasComp<CMUExpeditionAgentComponent>(uid)));
             if (!Exists(member) || !Exists(root))
                 continue;
-            var agent = Comp<CMUExpeditionAgentComponent>(member);
             state.Squads.Add(new CMUSquadSummary(GetNetEntity(root), Loc.GetString("cmu-squads-summary",
-                ("squad", agent.Squad), ("count", plan.Members.Count), ("map", Transform(member).MapID), ("phase", SquadPhaseDiagnostic(plan.Phase)))));
+                ("squad", Comp<CMUExpeditionAgentComponent>(member).Squad), ("count", plan.Members.Count), ("map", Transform(member).MapID), ("phase", SquadPhaseDiagnostic(plan.Phase)))));
             if (selected != GetNetEntity(root))
                 continue;
+            if (recipient is { } single && plan.Members.Contains(GetEntity(single)) && CanOrderSquadMember(GetEntity(single)))
+                member = GetEntity(single);
+            var agent = Comp<CMUExpeditionAgentComponent>(member);
+            state.Focus = agent.Focus is { } focused && Exists(focused) ? GetNetEntity(focused) : null;
+            state.FocusOptions.AddRange(state.Positions.Where(option => CanDesignate(member, agent, GetEntity(option.Body))));
             state.Friendlies = agent.FriendlyFactions.Count == 0 ? "default" : string.Join(",", agent.FriendlyFactions);
             state.Targets = agent.TargetFactions.Count == 0 ? "default" : string.Join(",", agent.TargetFactions);
             state.CurrentDoctrine = agent.Doctrine;
@@ -153,7 +166,7 @@ public sealed partial class CMUExpeditionAgentSystem
                     a.OrderRoute.Concat(a.Route).Take(48).Select(point => Position(point)).Where(point => point != null).Select(point => point!.Value).ToList(),
                     a.BadCover.Where(entry => entry.Until > _timing.CurTime).Select(entry => Position(entry.Point))
                         .Where(point => point != null).Select(point => point!.Value).ToList(), summary, detail,
-                    CanOrderSquadMember(uid), a.LastDamage >= a.HealDamage, order, tactic, tacticReason, action, activityStatus, recordedActivity));
+                    CanOrderSquadMember(uid), a.LastDamage >= a.HealDamage, order, tactic, tacticReason, action, activityStatus, recordedActivity, a.CombatRole.ToString()));
             }
         }
         return state;
@@ -183,7 +196,7 @@ public sealed partial class CMUExpeditionAgentSystem
 
     private string SquadPhaseReasonDiagnostic(string reason) => reason switch
     {
-        "no-active-members" or "closing-melee-threat" or "casualties-or-empty-weapons" or "vehicle-contact" or
+        "no-active-members" or "closing-melee-threat" or "casualty-withdrawal" or "ammunition-withdrawal" or "vehicle-contact" or
             "assault-contact" or "assault-objective" or "moving-to-order" or "no-contact" or "engaging-contact" =>
             Loc.GetString($"cmu-squad-phase-reason-{reason}"),
         _ => reason,
@@ -198,6 +211,10 @@ public sealed partial class CMUExpeditionAgentSystem
             return Loc.GetString("cmu-squads-status-utility-cleanup");
         if (agent.PendingWeapon != null)
             return Loc.GetString("cmu-squads-status-weapon", ("reason", agent.WeaponDecision));
+        if (agent.DecisionOwner is "search" or "assault-wait" or "regroup" or "orders" &&
+            agent.DecisionReason is "hold-order" or "rear-guard" or "suppressed" or "wounded" or "recovering" or
+                "at-rally" or "moving-to-rally" or "casualty-withdrawal" or "ammunition-withdrawal")
+            return Loc.GetString($"cmu-squads-status-{agent.DecisionReason}");
         if (agent.WaitingForDoor != null)
             return Loc.GetString("cmu-squads-status-door", ("reason", agent.DoorDecision));
         if (agent.TrafficWaitingSince != null || agent.CohesionWaitSince != null ||
@@ -220,12 +237,15 @@ public sealed partial class CMUExpeditionAgentSystem
         return Loc.GetString("cmu-squads-status-none");
     }
 
+    private bool ValidPlayerPosition(EntityUid body) =>
+        Exists(body) && HasComp<ActorComponent>(body) && _mobs.IsAlive(body) && Transform(body).MapUid != null;
+
     public string ControlSquad(ICommonSession player, CMUSquadPanelMessage message, ref NetEntity? selected)
     {
         if (!_squadAdmin.HasAdminFlag(player, AdminFlags.Admin) || !Enum.IsDefined(message.Action) ||
             message.Value == null || message.Variant == null || message.Outfit == null || message.Doctrine == null || message.Facing == null ||
             message.Value.Length > 256 || message.Variant.Length > 32 || message.Outfit.Length > 32 || message.Doctrine.Length > 32 ||
-            message.AimSkillPercent is < 0 or > 100 ||
+            message.Kits is not { Count: <= 12 } || message.Composition is not { Count: <= 12 } || message.AimSkillPercent is < 0 or > 100 ||
             !float.IsFinite(message.X) || !float.IsFinite(message.Y))
             return Loc.GetString("cmu-squads-invalid");
         if (message.Action == CMUSquadPanelAction.Refresh)
@@ -237,18 +257,36 @@ public sealed partial class CMUExpeditionAgentSystem
             return "";
         }
         EntityCoordinates point = default;
-        if (message.Here && player.AttachedEntity is { } observer)
+        if (message.PositionOf is { } anchor)
+        {
+            var body = GetEntity(anchor);
+            if (!ValidPlayerPosition(body))
+                return Loc.GetString("cmu-squads-missing-position");
+            // Take a snapshot. Orders never track the player's movements after this point.
+            point = _transform.ToCoordinates(Transform(body).MapUid!.Value, _transform.GetMapCoordinates(body));
+        }
+        else if (message.Here && player.AttachedEntity is { } observer && Exists(observer))
             point = Transform(observer).Coordinates;
         else if (!message.Here && _maps.MapExists(new MapId(message.Map)))
             point = new EntityCoordinates(_maps.GetMap(new MapId(message.Map)), new Vector2(message.X, message.Y));
         if (message.Action == CMUSquadPanelAction.Spawn)
         {
-            if (point == default || !Doctrines.ContainsKey(message.Doctrine))
+            if (point == default || !Doctrines.ContainsKey(message.Doctrine) ||
+                message.Composition.Count > 0 && (message.Composition.Count != message.Count ||
+                    message.Composition.Any(role => !PanelRoles.Contains(role))))
                 return Loc.GetString("cmu-squads-invalid");
-            var spawned = SpawnSquad(point, message.Count, message.Variant, out var id, message.Outfit);
+            if (!IsOutfit(message.Outfit) || !IsSquadVariant(message.Variant) || message.Count is < 1 or > 12 ||
+                !CMUSquadNames.Units.Contains(message.NameUnit))
+                return Loc.GetString("cmu-squads-invalid");
+            if (message.Kits.Count != 0 && (!_squadAdmin.HasAdminFlag(player, AdminFlags.Spawn) ||
+                message.Kits.Count != message.Count || message.Kits.Any(kit => !ValidSquadKit(kit))))
+                return Loc.GetString("cmu-squads-invalid");
+            var spawned = SpawnSquad(point, message.Count, message.Variant, out var id, message.Outfit,
+                message.Composition, message.Kits, message.NameUnit);
+            if (spawned == 0 && message.Kits.Count > 0 && id != 0)
+                return Loc.GetString("cmu-ai-kit-failed");
             if (spawned == 0)
                 return Loc.GetString("cmu-expedition-ai-no-space");
-            _nextSquadPlan = TimeSpan.Zero;
             UpdateSquadPlans(_timing.CurTime);
             var group = _squadPlans.LastOrDefault(pair => pair.Value.Members.Any(member =>
                 Comp<CMUExpeditionAgentComponent>(member).Squad == id && Transform(member).MapID == Transform(point.EntityId).MapID));
@@ -258,11 +296,16 @@ public sealed partial class CMUExpeditionAgentSystem
                 foreach (var member in group.Value.Members)
                     SetDoctrine(member, message.Doctrine);
             }
-            _squadLog.Add(LogType.AdminCommands, LogImpact.Medium, $"{player.Name} spawned {spawned} expedition agents with squad panel");
-            return Loc.GetString("cmu-squads-applied", ("count", spawned));
+            _squadLog.Add(LogType.AdminCommands, LogImpact.Medium, $"{player.Name} spawned {spawned} expedition agents with squad panel, outfit {message.Outfit}, name unit {message.NameUnit}, kit overrides {string.Join(" | ", message.Kits)}");
+            return Loc.GetString("cmu-squads-deployed", ("count", spawned), ("total", message.Count));
         }
         if (message.Root is not { } networkRoot || !_squadPlans.TryGetValue(GetEntity(networkRoot), out var plan))
             return Loc.GetString("cmu-expedition-orders-none");
+        // An invalid recipient must never turn an individual order into a squad order.
+        if (message.Member is { } recipient &&
+            (message.Action is CMUSquadPanelAction.AutoPatrol or CMUSquadPanelAction.Cooperation ||
+             !plan.Members.Contains(GetEntity(recipient)) || !CanOrderSquadMember(GetEntity(recipient))))
+            return Loc.GetString("cmu-squads-missing-member");
         if (message.Action == CMUSquadPanelAction.AutoPatrol && message.Enabled)
         {
             foreach (var member in plan.Members.Where(CanOrderSquadMember))
@@ -298,16 +341,34 @@ public sealed partial class CMUExpeditionAgentSystem
         var count = 0;
         foreach (var member in plan.Members.ToArray())
         {
-            if (!CanOrderSquadMember(member))
+            if (!CanOrderSquadMember(member) || message.Member is { } targetMember && GetNetEntity(member) != targetMember)
                 continue;
             var agent = Comp<CMUExpeditionAgentComponent>(member);
             switch (message.Action)
             {
+                case CMUSquadPanelAction.Focus:
+                case CMUSquadPanelAction.ClearFocus:
+                    EntityUid? focus = null;
+                    if (message.Action == CMUSquadPanelAction.Focus)
+                    {
+                        if (message.Focus is not { } requested || !CanDesignate(member, agent, GetEntity(requested)))
+                            continue;
+                        focus = GetEntity(requested);
+                    }
+                    agent.Focus = focus;
+                    agent.NextTargetSwitch = TimeSpan.Zero;
+                    RequestThink(agent, _timing.CurTime);
+                    break;
                 case CMUSquadPanelAction.Move:
                 case CMUSquadPanelAction.Assault:
                 case CMUSquadPanelAction.Guard:
                 case CMUSquadPanelAction.PatrolAdd:
-                    if (point == default || !OrderSquadPoint(member, point,
+                    if (point == default)
+                    {
+                        RecordAgent(member, agent, "order", "invalid-map", message.Action.ToString());
+                        continue;
+                    }
+                    if (!OrderSquadPoint(member, point,
                             message.Action == CMUSquadPanelAction.Assault ? "assault" : message.Action == CMUSquadPanelAction.Move ? "move" :
                             message.Action == CMUSquadPanelAction.Guard ? "guard" : "patrol-add", reserved, facing))
                         continue;
@@ -349,6 +410,14 @@ public sealed partial class CMUExpeditionAgentSystem
                     if (plan.Leader is not { } leader || !OrderSquadPoint(member, Transform(leader).Coordinates, "move", reserved))
                         continue;
                     break;
+                case CMUSquadPanelAction.Resume:
+                    ResetOrders(member, agent);
+                    agent.Patrolling = false;
+                    agent.OrderedDestination = null;
+                    agent.Home = Transform(member).Coordinates;
+                    agent.Focus = null;
+                    RequestThink(agent, _timing.CurTime);
+                    break;
                 case CMUSquadPanelAction.Hold:
                 case CMUSquadPanelAction.Resupply:
                     ResetOrders(member, agent);
@@ -366,7 +435,8 @@ public sealed partial class CMUExpeditionAgentSystem
             count++;
         }
         _squadLog.Add(LogType.AdminCommands, LogImpact.Medium,
-            $"{player.Name} used expedition squad action {message.Action} on {count} agents ({networkRoot})");
-        return Loc.GetString("cmu-squads-applied", ("count", count));
+            $"{player.Name} used expedition squad action {message.Action} on {count} agents ({networkRoot}), member {message.Member}, focus {message.Focus}");
+        return count == 0 ? Loc.GetString("cmu-squads-no-change") :
+            Loc.GetString("cmu-squads-applied", ("count", count));
     }
 }

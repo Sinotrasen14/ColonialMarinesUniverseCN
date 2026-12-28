@@ -19,6 +19,7 @@ public sealed partial class CMUIncidentSceneSystem
     public override void Initialize()
     {
         base.Initialize();
+        InitializeArchive();
         InitializeGround();
         InitializeTerrain();
         InitializePortraits();

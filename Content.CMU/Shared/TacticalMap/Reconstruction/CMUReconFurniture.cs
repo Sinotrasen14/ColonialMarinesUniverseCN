@@ -188,5 +188,6 @@ public static class CMUReconFurniture
         return pixels;
     }
 
-    private static byte Encode(float value) => checked((byte) MathF.Round(value * 100));
+    // Wizden 297.0.6 cannot load the conv.ovf.u1 instruction emitted by a checked byte cast.
+    private static byte Encode(float value) => byte.CreateChecked(MathF.Round(value * 100));
 }

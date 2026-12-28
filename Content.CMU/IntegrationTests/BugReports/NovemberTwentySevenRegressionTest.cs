@@ -136,8 +136,10 @@ public sealed class NovemberTwentySevenRegressionTest : GameTest
     }
 
     // BUG-1524: antag gear for a slot the job already filled was deleted, so a WY agent with full pockets had no data link
-    [Test]
-    public async Task AntagGearForAFullSlotEndsUpInTheirBag()
+    [TestCase("WeylandYutaniAgent", "CMUCorporateDataLink", "CMUIDCardWYAgent")]
+    [TestCase("CLFVeteran", "AU14CaseCLFVeteranKeepsake", "AUPaperCLFVeteran")]
+    [TestCase("CLFSaboteur", "CMUCaseCLFSaboteur", "CMMultitool")]
+    public async Task AntagGearForAFullSlotEndsUpInTheirBag(string role, string kit, string extra)
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
@@ -151,7 +153,7 @@ public sealed class NovemberTwentySevenRegressionTest : GameTest
 
             var rule = SEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
             var selection = SEntMan.AddComponent<AntagSelectionComponent>(rule);
-            var def = SProtoMan.Index<AntagSpecifierPrototype>("WeylandYutaniAgent");
+            var def = SProtoMan.Index<AntagSpecifierPrototype>(role);
             var ev = new AfterAntagEntitySelectedEvent(null, agent, (rule, selection), def);
             SEntMan.EventBus.RaiseLocalEvent(rule, ref ev, true);
 
@@ -159,8 +161,8 @@ public sealed class NovemberTwentySevenRegressionTest : GameTest
                 .SelectMany(Contents)
                 .Select(e => SEntMan.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID)
                 .ToList();
-            Assert.That(carried, Does.Contain("CMUCorporateDataLink"));
-            Assert.That(carried, Does.Contain("CMUIDCardWYAgent"));
+            Assert.That(carried, Has.Exactly(1).EqualTo(kit));
+            Assert.That(carried, Does.Contain(extra));
         });
     }
 

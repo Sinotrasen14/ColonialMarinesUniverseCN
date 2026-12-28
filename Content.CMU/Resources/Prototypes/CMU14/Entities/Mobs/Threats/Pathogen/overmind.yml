@@ -5,6 +5,8 @@
   name: Overmind
   description: The mind that connects the Confluence. You are everywhere and nowhere.
   components:
+  - type: FlashImmunity
+    showInExamine: false
   - type: RMCActionOrder
     id: CMU14XenoOvermindEyeOrder
   - type: GhostRole

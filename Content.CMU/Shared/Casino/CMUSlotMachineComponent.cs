@@ -50,7 +50,7 @@ public sealed partial class CMUSlotMachineComponent : Component
 
     /// <summary>Dollars paid = chips x mult / this. 10 returns roughly 90% of what goes in.</summary>
     [DataField, AutoNetworkedField]
-    public int ScoreDivisor = 10;
+    public int ScoreDivisor = 22;
 
     // Percentage of the base jackpot and the accumulated prize pool awarded on a jackpot.
     [DataField, AutoNetworkedField]

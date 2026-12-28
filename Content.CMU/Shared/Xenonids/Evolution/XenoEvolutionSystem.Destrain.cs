@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.Xenonids.Strain;
+using Content.Shared.Actions.Components;
 using Content.Shared.CMU14.Xenonids.Strain;
 using Content.Shared.Popups;
 using Content.Shared.Prototypes;
@@ -37,6 +38,35 @@ public sealed partial class XenoEvolutionSystem
         _popup.PopupEntity(Loc.GetString("cmu-xeno-destrain-cooldown",
             ("minutes", seconds / 60), ("seconds", seconds % 60)), xeno, xeno, PopupType.MediumCaution);
         return false;
+    }
+
+    private void TransferStrainCombatState(EntityUid oldXeno, EntityUid newXeno)
+    {
+        var damage = _damageable.GetAllDamage(oldXeno);
+        if (damage.GetTotal() > 0)
+        {
+            // A strain may have a different health pool. Keep the injury fraction and damage types.
+            if (_mobThresholds.TryGetIncapThreshold(oldXeno, out var before) && before.Value > 0 &&
+                _mobThresholds.TryGetIncapThreshold(newXeno, out var after) && after.Value > 0)
+                damage *= after.Value.Float() / before.Value.Float();
+
+            _damageable.SetDamage(newXeno, damage);
+        }
+
+        var cooldowns = new Dictionary<string, ActionCooldown>();
+        foreach (var action in _action.GetActions(oldXeno))
+        {
+            if (action.Comp.Cooldown is { } cooldown && cooldown.End > _timing.CurTime &&
+                Prototype(action.Owner) is { } proto)
+                cooldowns[proto.ID] = cooldown;
+        }
+
+        foreach (var action in _action.GetActions(newXeno))
+        {
+            if (Prototype(action.Owner) is { } proto && cooldowns.TryGetValue(proto.ID, out var previous) &&
+                (action.Comp.Cooldown is not { } current || current.End < previous.End))
+                _action.SetCooldown((action.Owner, action.Comp), previous.Start, previous.End);
+        }
     }
 
     private void StartDestrainCooldown(EntityUid xeno)

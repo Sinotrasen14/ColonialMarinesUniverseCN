@@ -67,6 +67,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         InitializeEquipment();
         InitializeRecovery();
         InitializeLearning();
+        InitializeJournal();
         InitializeVision();
         InitializeHearing();
         InitializeSquadPanel();
@@ -76,20 +77,36 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
     private void OnMobState(Entity<CMUExpeditionAgentComponent> ent, ref MobStateChangedEvent args)
     {
         if (args.OldMobState == MobState.Alive && args.NewMobState != MobState.Alive)
+        {
+            // One loss, even if a critical casualty subsequently dies.
+            ent.Comp.CasualtyPressureUntil = _timing.CurTime + TimeSpan.FromSeconds(12);
             ObserveCasualtyDanger(ent);
+            RequestSquadRefresh(ent.Comp);
+        }
+        else if (args.NewMobState == MobState.Alive)
+        {
+            ent.Comp.CasualtyPressureUntil = TimeSpan.Zero;
+            RequestSquadRefresh(ent.Comp);
+        }
         if (args.NewMobState != MobState.Alive)
-            Stop(ent);
+            Stop(ent, args.NewMobState.ToString());
     }
 
-    private void OnPlayerAttached(Entity<CMUExpeditionAgentComponent> ent, ref PlayerAttachedEvent args) => Stop(ent);
+    private void OnPlayerAttached(Entity<CMUExpeditionAgentComponent> ent, ref PlayerAttachedEvent args) => Stop(ent, "player-control");
     private void OnShutdown(Entity<CMUExpeditionAgentComponent> ent, ref ComponentShutdown args)
     {
-        Stop(ent);
+        Stop(ent, "removed");
         RemoveFromSquadPlan(ent);
     }
 
-    private void Stop(Entity<CMUExpeditionAgentComponent> ent)
+    private void Stop(Entity<CMUExpeditionAgentComponent> ent, string reason = "disabled")
     {
+        if (ent.Comp.DiagnosticsStoppedAt == null && ent.Comp.JournalPosition != null)
+            RecordAgent(ent, ent.Comp, "stop", reason);
+        ent.Comp.JournalPosition = null;
+        ent.Comp.JournalStalled = false;
+        ent.Comp.JournalDown = false;
+        ent.Comp.JournalVehicleDecision = null;
         FreezeLivingDiagnostics(ent, ent.Comp);
         if (ent.Comp.AssaultDestination != null)
         {
@@ -125,6 +142,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
+        FlushJournalIfDue();
         if (EntityManager.Count<CMUExpeditionAgentComponent>() == 0)
             return;
 
@@ -161,11 +179,16 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
                     Stop((uid, agent));
                 continue;
             }
-            if (PauseForKnockdown(uid, agent))
+            var down = PauseForKnockdown(uid, agent);
+            if (agent.NextJournalCheck <= now || down != agent.JournalDown)
+                SampleAgent(uid, agent, now, down);
+            if (down)
                 continue;
             if (agent.NextThink <= now)
                 _dueThinks.Add((uid, agent));
         }
+        if (_dueThinks.Count > 0)
+            SnapshotMovingVehicles();
         RunDueThinks(now);
         // Shooting is not part of the decision budget. Always revalidate targets and
         // friendly lanes at the native weapon cadence, including deferred agents.
@@ -206,11 +229,14 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         if (revision == agent.DecisionRevision)
             DescribeActivity(agent);
         CaptureLivingDiagnostics(uid, agent, now);
+        RecordVehicleChange(uid, agent);
     }
 
     private void ThinkCore(EntityUid uid, CMUExpeditionAgentComponent agent, TransformComponent transform, TimeSpan now)
     {
         RetryUtilityCleanup(uid, agent, now);
+        if (FollowDisembark(uid, agent, now) || AvoidMovingVehicle(uid, agent, now))
+            return;
         // Wound/bleeding ticks explicitly marked non-interrupting by their native
         // damage event must not masquerade as attacks and cancel every dressing.
         var hit = agent.PendingInterruptingDamage;
@@ -326,7 +352,8 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         if (UpdateExposedMovement(uid, agent, now))
             return;
 
-        if (MaintainDecision(uid, agent, now))
+        var antiArmor = seen != null && PrioritizingVehicle(agent) && HasReadyRocket(uid);
+        if (!antiArmor && MaintainDecision(uid, agent, now))
             return;
 
         if (agent.FlareItem == null && agent.UtilityCleanupItem == null && RunMedic(uid, agent, damage, hit, now))
@@ -357,12 +384,12 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         }
         if (RespondToHeldCorner(uid, agent, now))
             return;
-        if (hasAmmo && HoldCoveringFire(uid, agent, now))
+        if (antiArmor && !agent.CornerHolding && ApproachVehicleShot(uid, agent, now))
+            return;
+        if (!antiArmor && hasAmmo && HoldCoveringFire(uid, agent, now))
             return;
         if (hasAmmo && (WaitForSquadOrdnance(uid, agent, now) || YieldSpecialistLane(uid, agent, now) ||
-            !agent.CornerHolding && FollowSquadDuty(uid, agent, now)))
-            return;
-        if (!agent.CornerHolding && ApproachVehicleShot(uid, agent, now))
+            !antiArmor && !agent.CornerHolding && FollowSquadDuty(uid, agent, now)))
             return;
         if (FollowAssaultOrder(uid, agent, hasAmmo, damage, now))
             return;
@@ -425,7 +452,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
 
         if (agent.State == CMUExpeditionAgentState.HoldAngle)
         {
-            if (seen != null)
+            if (seen != null && _transform.InRange(uid, seen.Value, WeaponFireRange(uid, agent)))
             {
                 if (now >= agent.PositionCommittedUntil && now >= agent.NextReposition)
                 {
@@ -456,7 +483,8 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
                 // Ready the rifle while hidden, then evaluate the same cone the trigger will use.
                 if (now < agent.FireAt || !CanLeaveCover(uid, agent))
                     return;
-                if (!GrenadeDanger(peek) && FiringLaneClear(uid, peek, threat))
+                if (_transform.InRange(peek, threat, WeaponFireRange(uid, agent))
+                    && !GrenadeDanger(peek) && FiringLaneClear(uid, peek, threat))
                 {
                     BeginMove(uid, agent, peek, CMUExpeditionAgentState.Peeking, now);
                     return;
@@ -523,7 +551,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
 
         var separation = Vector2.Distance(_transform.GetWorldPosition(uid), _transform.GetWorldPosition(seen.Value));
         var engagementRange = WeaponFireRange(uid, agent);
-        if (separation > engagementRange || agent.State == CMUExpeditionAgentState.Investigate && separation > engagementRange - 1.25f)
+        if (separation > engagementRange || agent.State == CMUExpeditionAgentState.Investigate && separation > ApproachRange(uid, agent) + 0.25f)
         {
             if (agent.State != CMUExpeditionAgentState.Investigate)
                 ClearCover(agent);
@@ -562,6 +590,8 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
 
     private EntityUid? Observe(EntityUid uid, CMUExpeditionAgentComponent agent, TransformComponent transform, TimeSpan now)
     {
+        if (agent.Focus is { } focus && !CanDesignate(uid, agent, focus))
+            agent.Focus = null;
         EntityUid? seen = null;
         var candidates = _observationCandidates;
         candidates.Clear();
@@ -619,6 +649,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         var stance = agent.State == CMUExpeditionAgentState.Recover && agent.PeekPosition is { } peek
             ? peek : transform.Coordinates;
         var armed = _guns.TryGetGun(uid, out var rifle);
+        var range = armed ? EngagementRange(uid, agent, rifle) : 0;
         var shotNeighbors = _observationShotNeighbors;
         shotNeighbors.Clear();
         if (armed && candidates.Count > 0)
@@ -627,20 +658,30 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         var currentUsable = false;
         EntityUid? flankTarget = null;
         var flankScore = float.MaxValue;
-        var readyRocket = agent.AntiVehicle && HasReadyRocket(uid);
+        EntityUid? vehiclePriority = null;
+        if (agent.AntiVehicle && candidates.Count > 0 && HasReadyRocket(uid))
+        {
+            // Sorted by distance. Acquisition already checked hostility, sight
+            // and recognition. Do not let an infantry volley or focus outscore AT.
+            foreach (var candidate in candidates)
+            {
+                if (!VehicleBody(candidate.Target))
+                    continue;
+                vehiclePriority = candidate.Target;
+                break;
+            }
+        }
         for (var index = 0; index < candidates.Count; index++)
         {
             var (hostile, distance) = candidates[index];
-            if (index >= 4 && hostile != agent.Target && !(readyRocket && ArmedVehicle(hostile)) && !SectorTarget(agent, hostile) &&
+            if (index >= 4 && hostile != agent.Focus && hostile != agent.Target && !SectorTarget(agent, hostile) &&
                 (index >= 6 || !IsMeleeThreat(hostile)))
                 continue;
             var point = Transform(hostile).Coordinates;
-            var usable = armed && _transform.InRange(stance, point, agent.FireRange) &&
+            var usable = armed && _transform.InRange(stance, point, range) &&
                 SafeShot(uid, agent, rifle, point, stance, shotNeighbors);
             var score = distance + (usable ? 0 : agent.DetectionRange + 4);
-            if (readyRocket && ArmedVehicle(hostile))
-                score -= agent.DetectionRange + 8;
-            else if (ArmedVehicle(hostile))
+            if (VehicleBody(hostile))
                 score += agent.DetectionRange; // Riflemen prefer exposed infantry over armor they cannot defeat.
             if (PlanFor(agent)?.UrgentThreat == hostile && agent.Duty != CMUSquadDuty.RearGuard &&
                 agent.TargetAssignments.GetValueOrDefault(hostile) < 2)
@@ -677,13 +718,21 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
             best = score;
             seen = hostile;
         }
+        // Only recognized contacts can be designated. Normal sight, safe-shot and close defense still apply.
+        var hasPriority = vehiclePriority != null ||
+            agent.Focus is { } priority && candidates.Exists(candidate => candidate.Target == priority);
+        if (hasPriority)
+        {
+            seen = vehiclePriority ?? agent.Focus;
+            flankTarget = null;
+        }
         // Keep a visible contact while completing a move or utility action. A tree briefly
         // hiding that contact must not erase the destination halfway through a step-out.
-        if (agent.RushTarget is { } rusher && nearestRush < 2.2f && candidates.Exists(candidate => candidate.Target == rusher))
+        if (vehiclePriority == null && agent.RushTarget is { } rusher && nearestRush < 2.2f && candidates.Exists(candidate => candidate.Target == rusher))
             seen = rusher;
-        else if (currentUsable && agent.Target is { } meleeTarget && IsMeleeThreat(meleeTarget) && now < agent.NextTargetSwitch)
+        else if (!hasPriority && currentUsable && agent.Target is { } meleeTarget && IsMeleeThreat(meleeTarget) && now < agent.NextTargetSwitch)
             seen = meleeTarget;
-        else if (currentVisible && HasCoverCommitment(uid, agent, now))
+        else if (!hasPriority && currentVisible && HasCoverCommitment(uid, agent, now))
         {
             seen = agent.Target;
             flankTarget = null;
@@ -699,7 +748,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
                     seen = agent.Target;
             }
         }
-        if (agent.RushTarget == null && flankTarget == null && agent.Target != null && seen != agent.Target)
+        if (!hasPriority && agent.RushTarget == null && flankTarget == null && agent.Target != null && seen != agent.Target)
         {
             if (currentVisible && (CommittedMovement(agent) || agent.Action != null ||
                 agent.State == CMUExpeditionAgentState.Healing || now < agent.NextTargetSwitch))
@@ -709,6 +758,18 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         }
         if (seen is { } target)
         {
+            if (vehiclePriority != null && (agent.Target != target || agent.ContactFromRadio))
+            {
+                agent.NextWeaponChoice = now;
+                agent.NextVehicleApproach = now;
+                agent.NextReposition = now;
+                agent.DecisionUntil = now;
+                agent.PendingWeapon = null;
+                CancelAimedWeapon(agent);
+                RequestSquadRefresh(agent);
+            }
+            if (agent.AssaultDestination != null && agent.SquadPhase == "assault-advance" && agent.LastSeen == null)
+                RequestSquadRefresh(agent);
             ResetContactSearch(agent);
             if (agent.LastSeen == null || now - agent.LastContact > TimeSpan.FromSeconds(30))
                 agent.FirstContact = now;
@@ -910,8 +971,11 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
             Move(uid, destination, validated: true);
             return true;
         }
-        if (state is CMUExpeditionAgentState.Reposition or CMUExpeditionAgentState.Retreat or CMUExpeditionAgentState.OutOfAmmo or CMUExpeditionAgentState.Withdraw &&
-            agent.LastSeen != null && !_transform.InRange(Transform(uid).Coordinates, destination, 2) && !BuildTacticalRoute(uid, agent, destination))
+        var start = Transform(uid).Coordinates;
+        if (state is CMUExpeditionAgentState.Reposition or CMUExpeditionAgentState.Retreat or CMUExpeditionAgentState.OutOfAmmo or CMUExpeditionAgentState.Withdraw
+            && agent.LastSeen != null && (!_transform.InRange(start, destination, 2)
+                || !KnownDangerPassage(uid, agent, start, destination) || !RoutePassage(uid, start, destination))
+            && !BuildTacticalRoute(uid, agent, destination))
         {
             agent.MoveUntil = now;
             ReleaseManeuver(uid, agent);
@@ -945,7 +1009,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         // stance near the destination has the required firing cone, not at an arbitrary tile centre.
         var clearStance = precise && agent.LastSeen is { } threat &&
             _transform.InRange(transform.Coordinates, destination, 0.7f) &&
-            _transform.InRange(transform.Coordinates, threat, agent.FireRange - 0.25f) &&
+            _transform.InRange(transform.Coordinates, threat, WeaponFireRange(uid, agent) - 0.25f) &&
             FiringLaneClear(uid, transform.Coordinates, threat);
         var shelteredStop = (seekingShelter || agent.State is CMUExpeditionAgentState.Reposition or CMUExpeditionAgentState.Withdraw) &&
             _transform.InRange(transform.Coordinates, destination, 0.55f) && BodyFits(uid, transform.Coordinates) &&

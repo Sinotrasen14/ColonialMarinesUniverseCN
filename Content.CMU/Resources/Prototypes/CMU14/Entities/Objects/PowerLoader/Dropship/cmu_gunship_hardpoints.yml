@@ -102,8 +102,10 @@
     maxRounds: 12
     directFireProjectile: CMUMiniMinnyProjectile
     directFireRate: 4
-  - type: DropshipFabricatorPrintable
-    cost: 300
+  # The flare box parent is printable, but these rockets are ground-only.
+  - type: RemoveComponents
+    components:
+    - type: DropshipFabricatorPrintable
 
 - type: entity
   parent: RMCBaseProjectileRocket84mm

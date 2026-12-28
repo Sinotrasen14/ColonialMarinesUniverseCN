@@ -119,6 +119,7 @@ public sealed partial class ThirdPartySystem : EntitySystem
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
+        _blackoutUntil = default;
         _spawningActive = false;
         _thirdPartyList = null;
         _currentThreat = null;
@@ -234,6 +235,10 @@ public sealed partial class ThirdPartySystem : EntitySystem
         Dictionary<NetUserId, (ProtoId<JobPrototype>?, EntityUid)>? assignedJobs = null, bool? overrideDropship = null,
         string? summoningFaction = null, ThirdPartyCaller? caller = null)
     {
+        if (!roundStart && party.ID == "UNISCTeamParty" && IsColonyFall &&
+            _prototypeManager.TryIndex<PartySpawnPrototype>("CMUColonyFallUNISCSpawn", out var team))
+            spawnProto = team;
+
         if (caller is { } calledBy)
             LogThirdPartyCall(party, calledBy);
 
@@ -770,7 +775,7 @@ public sealed partial class ThirdPartySystem : EntitySystem
                         reusableUnsafeLeaderMarkers, spawnedLeaders, parachuteMode, useDropship, "leader",
                         !roundStart, ref lastUsedMarker))
                     _sawmill.Warning($"[ThirdPartySystem] Failed to spawn leader {protoId}");
-                else if (!roundStart && party.AllowSavedCharacters)
+                else if (party.AllowSavedCharacters)
                     EnsureComp<CMUCallInCharacterComponent>(spawnedLeaders[^1]);
 
                 yield return ForceDeploymentStep.Spawned;
@@ -810,7 +815,7 @@ public sealed partial class ThirdPartySystem : EntitySystem
                         reusableUnsafeGruntMarkers, spawnedGrunts, parachuteMode, useDropship, "grunt",
                         !roundStart, ref lastUsedMarker))
                     _sawmill.Warning($"[ThirdPartySystem] Failed to spawn grunt {protoId}");
-                else if (!roundStart && party.AllowSavedCharacters)
+                else if (party.AllowSavedCharacters)
                     EnsureComp<CMUCallInCharacterComponent>(spawnedGrunts[^1]);
 
                 yield return ForceDeploymentStep.Spawned;

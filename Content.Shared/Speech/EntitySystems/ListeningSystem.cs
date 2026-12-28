@@ -1,6 +1,7 @@
 using Content.Shared.Chat;
 using Content.Shared.Speech.Components;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Mentor.ImaginaryFriend; // CMU14
 
 namespace Content.Shared.Speech.EntitySystems;
 
@@ -22,7 +23,8 @@ public sealed partial class ListeningSystem : EntitySystem
     /// </summary>
     public void PingListeners(EntityUid source, string message, string? obfuscatedMessage)
     {
-        if (HasComp<XenoComponent>(source))
+        // CMU14: microphones rebroadcast as the receiver, losing the private recipient filter.
+        if (HasComp<XenoComponent>(source) || HasComp<ImaginaryFriendComponent>(source))
             return;
 
         // TODO whispering / audio volume? Microphone sensitivity?

@@ -248,6 +248,7 @@
     - 0,0,14,1 # 15 slots
   - type: ClothingRequireEquipped
     autoUnequip: true
+    requiredSlot: outerClothing # CMU14: held scout armor does not support the cloak.
     whitelist:
       tags:
       - RMCScoutArmor

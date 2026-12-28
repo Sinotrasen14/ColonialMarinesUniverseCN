@@ -167,7 +167,7 @@ internal sealed partial class CMUReplayPanel : BoxContainer
             if (window != null)
                 Camera = new(p.Map, p.X, p.Y);
         };
-        if (window is { Live: true })
+        if (window is { Live: true } or { ReferenceTerrain: true })
         {
             _screen.PanApproachingEdge += WarmCamera;
             _screen.PanReleased += MoveCamera;

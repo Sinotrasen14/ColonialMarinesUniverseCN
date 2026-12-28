@@ -15,7 +15,7 @@ namespace Content.Server.Administration.Logs;
 
 public sealed partial class CMUIncidentSceneSystem
 {
-    private readonly record struct Region(int Map, int X, int Y)
+    internal readonly record struct Region(int Map, int X, int Y)
     {
         public CMULogPoint Center => new(Map, X * Width + Radius, Y * Width + Radius, "", null);
         public static Region At(int map, float x, float y) =>
@@ -24,7 +24,6 @@ public sealed partial class CMUIncidentSceneSystem
 
     // The whole round shares one spatial history. Only the requested viewport goes on
     // the wire. Neither the time page nor the selection of nearby logs owns the map.
-    private readonly Dictionary<Region, List<(DateTime At, CMUIncidentScene Scene)>> _terrain = new();
     private readonly Queue<Region> _mapRegions = new();
     private readonly Queue<Region> _nearbyRegions = new();
     private readonly Queue<Region> _occupiedRegions = new();
@@ -64,8 +63,6 @@ public sealed partial class CMUIncidentSceneSystem
 
     private void ClearTerrain()
     {
-        _terrain.Clear();
-        _levelHistory.Clear();
         _mapRegions.Clear();
         _nearbyRegions.Clear();
         _occupiedRegions.Clear();
@@ -87,7 +84,7 @@ public sealed partial class CMUIncidentSceneSystem
         {
             var world = _maps.GridTileToWorld(args.Entity.Owner, args.Entity.Comp, change.GridIndices);
             var key = Region.At((int) world.MapId, world.X, world.Y);
-            if (_terrain.ContainsKey(key))
+            if (_world.Terrain.ContainsKey(key))
                 _dirtyRegions.Add(key);
             else if (_queuedRegions.Add(key))
                 _mapRegions.Enqueue(key);
@@ -171,7 +168,7 @@ public sealed partial class CMUIncidentSceneSystem
                 var key = Region.At(map, pos.X, pos.Y);
                 if (!keys.Add(key))
                     continue;
-                if (_terrain.ContainsKey(key))
+                if (_world.Terrain.ContainsKey(key))
                     _dirtyRegions.Add(key);
                 else if (_queuedRegions.Add(key))
                     _mapRegions.Enqueue(key);
@@ -187,13 +184,13 @@ public sealed partial class CMUIncidentSceneSystem
             var key = Region.At(actor.Map, actor.Position.X, actor.Position.Y);
             if (!_sampledCenters.Add(key))
                 continue;
-            if (!_terrain.ContainsKey(key))
+            if (!_world.Terrain.ContainsKey(key))
                 _occupiedRegions.Enqueue(key);
             for (var x = -2; x <= 2; x++)
             for (var y = -2; y <= 2; y++)
             {
                 var near = new Region(key.Map, key.X + x, key.Y + y);
-                if (!_terrain.ContainsKey(near) && _priority.Add(near))
+                if (!_world.Terrain.ContainsKey(near) && _priority.Add(near))
                     _nearbyRegions.Enqueue(near);
             }
         }
@@ -217,14 +214,17 @@ public sealed partial class CMUIncidentSceneSystem
             var refresh = _pendingRefresh.Remove(key);
             _queuedRegions.Remove(key);
             _priority.Remove(key);
-            if ((!refresh && _terrain.ContainsKey(key)) || !_maps.MapExists(new MapId(key.Map)))
+            if ((!refresh && _world.Terrain.ContainsKey(key)) || !_maps.MapExists(new MapId(key.Map)))
                 continue;
 
             var scene = Capture(key.Center, terrainOnly: true);
-            if (!_terrain.TryGetValue(key, out var history))
-                _terrain.Add(key, history = new());
+            if (!_world.Terrain.TryGetValue(key, out var history))
+                _world.Terrain.Add(key, history = new());
             if (history.Count == 0 || !SameTerrain(history[^1].Scene, scene))
+            {
                 history.Add((now, scene));
+                _changedTerrain.Add(new(key, now, scene));
+            }
             if (++count >= 12 || Stopwatch.GetElapsedTime(start).TotalMilliseconds >= 1.5)
                 break;
         }
@@ -232,8 +232,7 @@ public sealed partial class CMUIncidentSceneSystem
 
     // Save membership with the terrain. Map ids need not be consecutive, and the
     // live network may have changed or been deleted by the time a log is reviewed.
-    private readonly record struct LevelState(DateTime At, EntityUid Network, int Depth);
-    private readonly Dictionary<int, List<LevelState>> _levelHistory = new();
+    internal readonly record struct LevelState(DateTime At, int Network, int Depth);
 
     private void CaptureLevels(DateTime now)
     {
@@ -245,34 +244,16 @@ public sealed partial class CMUIncidentSceneSystem
                 continue;
             var key = (int) map.MapId;
             present.Add(key);
-            if (!_levelHistory.TryGetValue(key, out var history))
-                _levelHistory.Add(key, history = new());
-            if (history.Count == 0 || history[^1].Network != level.NetworkUid || history[^1].Depth != level.Depth)
-                history.Add(new(now, level.NetworkUid, level.Depth));
+            if (!_world.Levels.TryGetValue(key, out var history))
+                _world.Levels.Add(key, history = new());
+            if (history.Count == 0 || history[^1].Network != level.NetworkUid.Id || history[^1].Depth != level.Depth)
+                history.Add(new(now, level.NetworkUid.Id, level.Depth));
         }
-        foreach (var (id, history) in _levelHistory)
+        foreach (var (id, history) in _world.Levels)
         {
-            if (!present.Contains(id) && history[^1].Network.IsValid())
-                history.Add(new(now, EntityUid.Invalid, 0));
+            if (!present.Contains(id) && history[^1].Network != 0)
+                history.Add(new(now, 0, 0));
         }
-    }
-
-    internal CMUReplayLevel[]? RecordedLevels(int round, CMULogPoint origin, DateTime at)
-    {
-        if (round != _historyRound || !_levelHistory.TryGetValue(origin.Map, out var current))
-            return null;
-        var network = current.FindLast(state => state.At <= at).Network;
-        if (!network.IsValid())
-            return null;
-        var levels = new List<CMUReplayLevel>();
-        foreach (var (map, history) in _levelHistory)
-        {
-            var level = history.FindLast(state => state.At <= at);
-            if (level.Network == network && (map == origin.Map || HasTerrain(round, origin with { Map = map }, at)))
-                levels.Add(new(map, level.Depth));
-        }
-        levels.Sort(static (a, b) => a.Depth.CompareTo(b.Depth));
-        return levels.Count < 2 ? null : levels.ToArray();
     }
 
     private static bool SameTerrain(CMUIncidentScene a, CMUIncidentScene b) =>
@@ -281,33 +262,67 @@ public sealed partial class CMUIncidentSceneSystem
         a.Poses.AsSpan().SequenceEqual(b.Poses) && a.Symbols.AsSpan().SequenceEqual(b.Symbols) &&
         a.Decals.AsSpan().SequenceEqual(b.Decals);
 
-    internal bool HasTerrain(int round, CMULogPoint point, DateTime at) =>
-        round == _historyRound && _terrain.TryGetValue(Region.At(point.Map, point.X, point.Y), out var parts) &&
-        parts.Count != 0 && parts[0].At <= at;
+    internal CMUReplayLevel[]? RecordedLevels(int round, CMULogPoint origin, DateTime at) =>
+        round == _historyRound ? _world.RecordedLevels(origin, at) : null;
 
-    internal void AddTerrain(int round, CMULogPoint origin, DateTime at, List<AdminLogsEui.Scenery> parts,
-        DateTime? page = null)
+    internal bool HasTerrain(int round, CMULogPoint point, DateTime at) =>
+        round == _historyRound && _world.HasTerrain(point, at);
+
+    internal void AddTerrain(int round, CMULogPoint origin, DateTime at, List<AdminLogsEui.Scenery> parts, DateTime? page = null)
     {
-        if (round != _historyRound)
-            return;
-        var center = Region.At(origin.Map, origin.X, origin.Y);
-        const int distance = CMUIncidentReplay.MapRadius + Radius;
-        // Innermost first so that the area label and the object budget favour the camera.
-        for (var ring = 0; ring <= 2; ring++)
-        for (var x = -ring; x <= ring; x++)
-        for (var y = -ring; y <= ring; y++)
+        if (round == _historyRound)
+            _world.AddTerrain(origin, at, parts, page);
+    }
+
+    internal sealed partial class ReplayWorld
+    {
+        internal readonly Dictionary<Region, List<(DateTime At, CMUIncidentScene Scene)>> Terrain = new();
+        internal readonly Dictionary<int, List<LevelState>> Levels = new();
+
+        internal CMUReplayLevel[]? RecordedLevels(CMULogPoint origin, DateTime at)
         {
-            if (Math.Max(Math.Abs(x), Math.Abs(y)) != ring)
-                continue;
-            var key = new Region(origin.Map, center.X + x, center.Y + y);
-            var p = key.Center;
-            if (Math.Abs(p.X - origin.X) > distance || Math.Abs(p.Y - origin.Y) > distance ||
-                !_terrain.TryGetValue(key, out var history))
-                continue;
-            var index = history.FindLastIndex(part => part.At <= at);
-            if (index >= 0)
-                parts.Add(new(p, page == null ? history[index].Scene :
-                    TimedFixtures(history, page.Value, history[index].Scene), null, true));
+            if (!Levels.TryGetValue(origin.Map, out var current))
+                return null;
+            var network = current.FindLast(state => state.At <= at).Network;
+            if (network == 0)
+                return null;
+            var levels = new List<CMUReplayLevel>();
+            foreach (var (map, history) in Levels)
+            {
+                var level = history.FindLast(state => state.At <= at);
+                if (level.Network == network && (map == origin.Map || HasTerrain(origin with { Map = map }, at)))
+                    levels.Add(new(map, level.Depth));
+            }
+            levels.Sort(static (a, b) => a.Depth.CompareTo(b.Depth));
+            return levels.Count < 2 ? null : levels.ToArray();
+        }
+
+        internal bool HasTerrain(CMULogPoint point, DateTime at) =>
+            Terrain.TryGetValue(Region.At(point.Map, point.X, point.Y), out var parts) &&
+            parts.Count != 0 && parts[0].At <= at;
+
+        internal void AddTerrain(CMULogPoint origin, DateTime at, List<AdminLogsEui.Scenery> parts,
+            DateTime? page = null)
+        {
+            var center = Region.At(origin.Map, origin.X, origin.Y);
+            const int distance = CMUIncidentReplay.MapRadius + Radius;
+            // Innermost first so that the area label and the object budget favour the camera.
+            for (var ring = 0; ring <= 2; ring++)
+            for (var x = -ring; x <= ring; x++)
+            for (var y = -ring; y <= ring; y++)
+            {
+                if (Math.Max(Math.Abs(x), Math.Abs(y)) != ring)
+                    continue;
+                var key = new Region(origin.Map, center.X + x, center.Y + y);
+                var p = key.Center;
+                if (Math.Abs(p.X - origin.X) > distance || Math.Abs(p.Y - origin.Y) > distance ||
+                    !Terrain.TryGetValue(key, out var history))
+                    continue;
+                var index = history.FindLastIndex(part => part.At <= at);
+                if (index >= 0)
+                    parts.Add(new(p, page == null ? history[index].Scene :
+                        TimedFixtures(history, page.Value, history[index].Scene), null, true));
+            }
         }
     }
 

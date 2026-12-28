@@ -442,10 +442,37 @@
     transparency: 0.2
 
 # Gardener's weeds
+# CMU14: both randomization and smoothing restore the selected layer color.
+- type: palette
+  id: CMUGardenWeeds
+  name: ent-XenoHardyWeedsSource
+  colors:
+    garden: "#a1a1a1"
+
 - type: entity # TODO RMC14 sound
   parent: XenoWeeds
   id: XenoHardyWeeds
   components:
+  # CMU14: keep the dark underlay separate from the hive's whole-sprite tint.
+  - type: RandomSprite
+    available:
+    - 0:
+        weed0: CMUGardenWeeds
+        weed1: CMUGardenWeeds
+        weed2: CMUGardenWeeds
+        weed3: CMUGardenWeeds
+        weed4: CMUGardenWeeds
+        weed5: CMUGardenWeeds
+        weed6: CMUGardenWeeds
+        weed7: CMUGardenWeeds
+        weed8: CMUGardenWeeds
+        weed9: CMUGardenWeeds
+        weed10: CMUGardenWeeds
+        weed11: CMUGardenWeeds
+        weed12: CMUGardenWeeds
+        weed13: CMUGardenWeeds
+        weed14: CMUGardenWeeds
+        weed15: CMUGardenWeeds
   - type: Sprite
     layers: # CMU14: keep the gardener tint when the hive colors the sprite.
     - state: weed0

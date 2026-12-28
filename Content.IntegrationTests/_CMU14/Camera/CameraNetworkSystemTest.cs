@@ -2,6 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Server.Camera;
+using Content.Server.Chat.Systems;
+using Content.Server._RMC14.Chat.Chat;
+using Content.Shared._RMC14.Mentor.ImaginaryFriend;
+using Content.Shared._RMC14.Overwatch;
+using Content.Shared.Speech.EntitySystems;
+using Robust.Shared.Player;
 using Content.Server.GameTicking;
 using Content.Server.Maps;
 using Content.Server.Power;
@@ -584,7 +590,8 @@ public sealed class CameraNetworkSystemTest
                         Assert.That(selectedVisual, Is.EqualTo(SurveillanceCameraVisuals.InUse));
                     });
 
-                    microphones.RelayEntityMessage(camera, microphone, new ListenEvent("before close", speaker));
+                    var listening = entMan.System<ListeningSystem>();
+                    listening.PingListeners(speaker, "before close", null);
                     Assert.Multiple(() =>
                     {
                         Assert.That(speechProbe.Events, Is.EqualTo(1));
@@ -592,8 +599,31 @@ public sealed class CameraNetworkSystemTest
                         Assert.That(speechProbe.Message, Is.EqualTo("before close"));
                     });
 
+                    var friend = entMan.AddComponent<ImaginaryFriendComponent>(speaker);
+                    listening.PingListeners(speaker, "private", null);
+                    Assert.That(speechProbe.Events, Is.EqualTo(1), "Private speech reached the monitor");
+
                     entMan.EventBus.RaiseLocalEvent(monitor,
                         new BoundUIClosedEvent(SurveillanceCameraMonitorUiKey.Key, monitor, viewer));
+
+                    // Overwatch expands recipients before the imaginary friend's chat filter runs.
+                    var watching = entMan.AddComponent<OverwatchWatchingComponent>(viewer);
+#pragma warning disable RA0002 // Exercise the real chat subscription without opening a second console.
+                    watching.Watching = camera;
+                    var recipients = new Dictionary<ICommonSession, ChatSystem.ICChatRecipientData>();
+                    entMan.EventBus.RaiseEvent(EventSource.Local, new ExpandICChatRecipientsEvent(speaker, 7, recipients));
+                    Assert.That(recipients.ContainsKey(playerSession), Is.True);
+                    var chat = new ChatMessageAfterGetRecipients(recipients, ChatRecipientPurpose.Speech);
+                    entMan.EventBus.RaiseLocalEvent(speaker, ref chat);
+                    Assert.That(recipients.ContainsKey(playerSession), Is.False);
+                    friend.Imaginer = viewer;
+                    recipients[playerSession] = new(1, false);
+                    entMan.EventBus.RaiseLocalEvent(speaker, ref chat);
+                    Assert.That(recipients.ContainsKey(playerSession), Is.True);
+                    watching.Watching = null;
+#pragma warning restore RA0002
+                    friend.Imaginer = null;
+                    entMan.RemoveComponent<ImaginaryFriendComponent>(speaker);
 
                     microphones.RelayEntityMessage(camera, microphone, new ListenEvent("after close", speaker));
                     Assert.That(appearances.TryGetData(camera, SurveillanceCameraVisualsKey.Key,

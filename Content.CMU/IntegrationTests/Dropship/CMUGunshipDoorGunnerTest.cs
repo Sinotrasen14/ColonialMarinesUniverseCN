@@ -29,6 +29,53 @@ public sealed class CMUGunshipDoorGunnerTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
 
+    [Test]
+    public async Task RotatingAnOccupiedMountCannotSwingTheOperatorOffTheDeck()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var transforms = Server.System<SharedTransformSystem>();
+            transforms.SetLocalRotation(map.Grid, Angle.FromDegrees(90));
+            var origin = new EntityCoordinates(map.Grid, 0.5f, 0.8f);
+            var gun = SSpawnAtPosition("CMUM2CDoorGunDropship", origin);
+            var user = SSpawnAtPosition("CMMobHuman", origin);
+            SEntMan.EnsureComponent<Content.Shared._RMC14.Dropship.DropshipComponent>(map.Grid);
+            var mounts = Server.System<SharedWeaponMountSystem>();
+            var mount = SComp<WeaponMountComponent>(gun);
+            mounts.SetRotationLocked((gun, mount), false);
+            var buckle = Server.System<SharedBuckleSystem>();
+            transforms.SetLocalRotation(gun, Angle.Zero);
+            Assert.That(buckle.TryBuckle(user, user, gun), Is.False, "The seat is over empty space.");
+            transforms.SetLocalRotation(gun, Angle.FromDegrees(180));
+            Assert.That(buckle.TryBuckle(user, user, gun), Is.True);
+            var safePosition = transforms.GetWorldPosition(user);
+            mounts.RotateMount((gun, mount), user, 180);
+            Assert.That(Vector2.Distance(transforms.GetWorldPosition(user), safePosition), Is.LessThan(0.001f));
+        });
+    }
+
+    [Test]
+    public async Task RotatingAMountOnARotatedDeckUsesOnlyTheRequestedTurn()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var transforms = Server.System<SharedTransformSystem>();
+            transforms.SetLocalRotation(map.Grid, Angle.FromDegrees(90));
+            var gun = SSpawnAtPosition("CMUM2CDoorGunDropship", map.GridCoords);
+            var mount = SComp<WeaponMountComponent>(gun);
+            var initial = transforms.GetWorldRotation(gun);
+            var mounts = Server.System<SharedWeaponMountSystem>();
+            mounts.RotateMount((gun, mount), null, 45);
+            var expected = (initial + Angle.FromDegrees(45)).ToWorldVec();
+            Assert.That(Vector2.Distance(transforms.GetWorldRotation(gun).ToWorldVec(), expected), Is.LessThan(0.001f));
+            mounts.SetRotationLocked((gun, mount), true);
+            mounts.RotateMount((gun, mount), null, 90);
+            Assert.That(Vector2.Distance(transforms.GetWorldRotation(gun).ToWorldVec(), expected), Is.LessThan(0.001f));
+        });
+    }
+
     [TestCase("RMCDropshipAttachmentDoorGun", 1)]
     [TestCase("CMUDropshipAttachmentDoorGunM2C", -1)]
     public async Task DoorGunnerActionsRestoreMountAndReuseActions(string prototype, int side)

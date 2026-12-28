@@ -28,6 +28,7 @@ using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.NPC;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
+using Content.Shared.Explosion;
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
@@ -87,6 +88,8 @@ public sealed partial class CMUConstructionRobotSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<CMUConstructionRobotComponent, ComponentInit>(OnRobotInit);
+        SubscribeLocalEvent<CMUConstructionRobotComponent, BeforeExplodeEvent>(ProtectCargo,
+            after: [typeof(Content.Server.Storage.EntitySystems.StorageSystem)]);
         SubscribeLocalEvent<CMUConstructionRobotComponent, GetVerbsEvent<Verb>>(OnRobotGetVerbs);
         SubscribeLocalEvent<CMUConstructionRobotComponent, DragDropTargetEvent>(OnRobotDragDrop);
         SubscribeLocalEvent<CMUConstructionRobotComponent, CMUConstructionRobotRefuelDoAfterEvent>(OnRobotRefuel);
@@ -117,6 +120,13 @@ public sealed partial class CMUConstructionRobotSystem : EntitySystem
 
         UpdateOwnerHud();
         UpdateVisors();
+    }
+
+    // Blast damage goes to the chassis. Destruction still empties the cargo bay.
+    private void ProtectCargo(Entity<CMUConstructionRobotComponent> robot, ref BeforeExplodeEvent args)
+    {
+        foreach (var stack in robot.Comp.Materials!.ContainedEntities)
+            args.Contents.Remove(stack);
     }
 
     private void OnRobotInit(Entity<CMUConstructionRobotComponent> ent, ref ComponentInit args)

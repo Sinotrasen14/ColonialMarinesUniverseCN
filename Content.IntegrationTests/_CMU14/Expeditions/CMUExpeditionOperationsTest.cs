@@ -4,6 +4,7 @@ using Content.Server.CMU14.Expeditions;
 using Content.Server.CMU14.Fighter;
 using Content.Shared.CMU14.Fighter;
 using Content.Shared._RMC14.Marines;
+using Content.Shared._RMC14.Marines.Skills;
 using Content.Shared._RMC14.Entrenching;
 using Content.Shared.CMU14.Expeditions;
 using Robust.Shared.GameObjects;
@@ -74,6 +75,8 @@ public sealed class CMUExpeditionOperationsTest : GameTest
             var ground = SEntMan.GetComponent<FighterGroundComponent>(fighter);
             var flights = Server.System<FighterSystem>();
             var launch = SEntMan.GetComponent<TransformComponent>(fighter).Coordinates;
+            Assert.That(flights.TryLaunchExpedition(pilot, map), Is.False, "Boarding alone does not grant pilot training.");
+            Server.System<SkillsSystem>().SetSkill(pilot, "RMCSkillPilot", 2);
             Assert.That(flights.TryLaunchExpedition(pilot, map), Is.True);
             var flight = SEntMan.GetComponent<FighterAircraftComponent>(ground.Aircraft!.Value);
             Assert.That(flight.TerrainMap, Is.EqualTo(map));

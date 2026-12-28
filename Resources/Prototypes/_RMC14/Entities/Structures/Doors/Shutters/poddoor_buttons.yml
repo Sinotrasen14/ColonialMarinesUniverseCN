@@ -22,7 +22,9 @@
   - type: Clickable
   - type: InteractionOutline
   - type: WallMount
-    arc: 360
+    # CMU14: keep the control visible, but only reach through its support from the front.
+    arc: 180
+    directionalVisibility: false
   - type: RMCDoorButton
   - type: Appearance
   - type: GenericVisualizer

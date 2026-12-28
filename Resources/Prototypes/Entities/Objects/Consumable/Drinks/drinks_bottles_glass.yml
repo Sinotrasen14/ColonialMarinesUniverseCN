@@ -533,6 +533,7 @@
       reagents:
       - ReagentId: Beer
         Quantity: 240
+  - type: CraftsIntoMolotov # CMU14: crown caps are single-use.
   - type: Label
     currentLabel: reagent-name-beer
   - type: Sprite
@@ -557,6 +558,7 @@
       reagents:
       - ReagentId: Ale
         Quantity: 240
+  - type: CraftsIntoMolotov # CMU14: crown caps are single-use.
   - type: Label
     currentLabel: reagent-name-ale
   - type: Sprite
@@ -575,6 +577,7 @@
   name: beer bottle # beer it is. coffee. beer? coff-ee? be-er? c-o... b-e
   description: An alcoholic beverage made from malted grains, hops, yeast, and water.
   components:
+  - type: CraftsIntoMolotov # CMU14: crown caps are single-use.
   - type: Label
     currentLabel: reagent-name-beer
   - type: Sprite
@@ -604,6 +607,7 @@
   name: Magm-Ale bottle
   description: A true dorf's drink of choice.
   components:
+  - type: CraftsIntoMolotov # CMU14: crown caps are single-use.
   - type: Label
     currentLabel: reagent-name-ale
   - type: Sprite

@@ -2,6 +2,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Shared.Antag;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.CMU14.Round.Antags.Cannibal;
+using Content.Shared.CMU14.Round.Antags.ColonyBounty;
 using Content.Shared.CMU14.Traits.Conditions;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -63,12 +64,17 @@ public sealed class CMUCannibalMealTest : GameTest
             damage.TryChangeDamage(eater, wound, true);
             var cannibal = SEntMan.GetComponent<CannibalComponent>(eater);
             Assert.That(cannibal.MealsEaten, Is.Zero);
+            Assert.That(SEntMan.HasComponent<ColonyBountyComponent>(eater), Is.False);
             foreach (var food in new[] { raw, steak })
             {
                 var before = damage.GetAllDamage(eater).GetTotal();
                 var finished = new FullyEatenEvent(feeder) { Eater = eater };
                 SEntMan.EventBus.RaiseLocalEvent(food, ref finished);
                 Assert.That(damage.GetAllDamage(eater).GetTotal(), Is.LessThan(before));
+                var bounty = SEntMan.GetComponent<ColonyBountyComponent>(eater);
+                Assert.That(bounty.RecordName, Is.Not.Null);
+                Assert.That(bounty.Reason, Is.Not.Null);
+                Assert.That(bounty.Bounty, Is.EqualTo(food == raw ? 1200 : 2000));
             }
             Assert.That(cannibal.MealsEaten, Is.EqualTo(2));
 

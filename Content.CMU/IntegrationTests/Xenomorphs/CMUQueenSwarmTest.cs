@@ -5,6 +5,8 @@ using Content.Server.CMU14.Round;
 using Content.Server.GameTicking.Presets;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Server.NPC.Components;
+using Content.Shared._RMC14.Weapons.Melee;
+using Content.Shared.Weapons.Melee;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Eye;
 using Content.Shared._RMC14.Xenonids.Egg;
@@ -184,6 +186,7 @@ public sealed class CMUQueenSwarmTest : GameTest
     {
         var map = await Pair.CreateTestMap();
         var lessers = new List<EntityUid>();
+        EntityUid enemy = default;
         await Server.WaitPost(() =>
         {
             var maps = SEntMan.System<SharedMapSystem>();
@@ -196,7 +199,7 @@ public sealed class CMUQueenSwarmTest : GameTest
             swarm.Anchor = SEntMan.SpawnEntity("CMUSwarmGuardMarker", map.GridCoords);
             if (attacking)
             {
-                var enemy = SEntMan.SpawnEntity(null, map.GridCoords);
+                enemy = SEntMan.SpawnEntity(null, map.GridCoords);
                 SEntMan.AddComponent<MobStateComponent>(enemy);
                 SEntMan.System<NpcFactionSystem>().AddFaction(enemy, EnemyFaction);
             }
@@ -213,6 +216,16 @@ public sealed class CMUQueenSwarmTest : GameTest
         {
             var positions = lessers.Select(uid => SEntMan.GetComponent<TransformComponent>(uid).Coordinates.Position).ToArray();
             var visibleMembers = positions.Count(pos => positions.Count(other => Vector2.DistanceSquared(pos, other) < 0.09f) == 1);
+            TestContext.Progress.WriteLine($"Attacking={attacking}, individually visible={visibleMembers}/{lessers.Count}");
+            if (attacking)
+            {
+                var center = SEntMan.GetComponent<TransformComponent>(enemy).Coordinates.Position;
+                Assert.That(lessers.All(u => SEntMan.GetComponent<NPCMeleeCombatComponent>(u).Target == enemy), Is.True);
+                var range = Server.System<SharedRMCMeleeWeaponSystem>().GetUserLightAttackRange(
+                    lessers[0], enemy, SEntMan.GetComponent<MeleeWeaponComponent>(lessers[0]));
+                Assert.That(positions.Max(p => Vector2.Distance(p, center)), Is.AtMost(range),
+                    "Spreading out must keep the attackers in claw range");
+            }
             Assert.That(visibleMembers, Is.GreaterThanOrEqualTo(24), "Accumulated summons must spread into individually visible positions.");
         });
     }

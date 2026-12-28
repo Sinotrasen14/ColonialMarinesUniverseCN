@@ -57,6 +57,7 @@ public sealed partial class WorkingJoesShipmentRuleSystem : GameRuleSystem<CMUWo
             if (rule.ThreatId.Id != args.Threat.ID)
                 continue;
 
+            EntityManager.System<Content.Server.CMU14.Ops.ThirdParty.ThirdPartySystem>().BeginJoeBlackout();
             Deploy(rule, args.Leaders, args.Members);
             return;
         }

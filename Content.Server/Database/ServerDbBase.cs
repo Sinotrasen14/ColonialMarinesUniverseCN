@@ -64,11 +64,24 @@ namespace Content.Server.Database
         #region Preferences
         public async Task<Preference?> GetPlayerPreferencesAsync(
             NetUserId userId,
-            CancellationToken cancel = default)
+            CancellationToken cancel = default, CMUPlayerWrites? writes = null) // CMU14
         {
             await using var db = await GetDb(cancel);
+            // CMU14 Begin: fetch slot versions and all child tables from one protected snapshot.
+            await using var transaction = writes == null ? null : await BeginAccount(db.DbContext, userId);
+            var prefs = await ReadPreferences(db.DbContext, userId, cancel);
+            if (transaction != null)
+            {
+                if (prefs != null)
+                    writes!.Loaded(prefs, await ReadStamps(db.DbContext, userId.UserId));
+                await transaction.CommitAsync(cancel);
+            }
+            return prefs;
+        }
 
-            return await db.DbContext
+        private static async Task<Preference?> ReadPreferences(ServerDbContext context, NetUserId userId, CancellationToken cancel = default)
+        {
+            return await context
                 .Preference
                 .Include(p => p.Profiles).ThenInclude(h => h.Jobs)
                 .Include(p => p.Profiles).ThenInclude(h => h.Antags)
@@ -82,17 +95,40 @@ namespace Content.Server.Database
                 .AsSplitQuery()
                 .SingleOrDefaultAsync(p => p.UserId == userId.UserId, cancel);
         }
+        // CMU14 End
 
-        public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
+        public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index, CMUPlayerWrites? writes = null) // CMU14
         {
             using var preferencesLock = await LockPreferencesAsync(userId);
             await using var db = await GetDb();
 
+            // CMU14 Begin
+            await using var transaction = await BeginAccount(db.DbContext, userId);
+            if (transaction != null && writes != null)
+            {
+                await CheckSlot(db.DbContext, userId, index, writes);
+                var selected = await db.DbContext.Preference.Where(p => p.UserId == userId.UserId)
+                    .Select(p => p.SelectedCharacterSlot).SingleAsync();
+                if (selected != writes.Selected && selected != index)
+                    throw new CMUStaleSaveException();
+            }
+            // CMU14 End
+
             // Profile edits and selection messages are handled asynchronously. Make the FK check part of the
             // update so a selection racing a slot deletion becomes a no-op instead of throwing a DbUpdateException.
-            await db.DbContext.Preference
+            var affected = await db.DbContext.Preference // CMU14
                 .Where(p => p.UserId == userId.UserId && p.Profiles.Any(profile => profile.Slot == index))
                 .ExecuteUpdateAsync(setters => setters.SetProperty(p => p.SelectedCharacterSlot, index));
+            // CMU14 Begin
+            if (transaction != null)
+            {
+                if (writes != null && affected != 1)
+                    throw new CMUStaleSaveException();
+                await transaction.CommitAsync();
+                if (writes != null)
+                    writes.Selected = index;
+            }
+            // CMU14 End
         }
 
         /// <summary>
@@ -119,17 +155,29 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
-        public async Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? humanoid, int slot)
+        public async Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? humanoid, int slot, CMUPlayerWrites? writes = null) // CMU14
         {
             using var preferencesLock = await LockPreferencesAsync(userId);
             await using var db = await GetDb();
             await using var transaction = await db.DbContext.Database.BeginTransactionAsync();
 
+            // CMU14 Begin
+            await LockAccount(db.DbContext, userId.UserId);
+            await CheckSlot(db.DbContext, userId, slot, writes);
             if (humanoid is null)
             {
+                // Deleting a locally unselected slot must not move another session's selection.
+                if (writes != null && db.DbContext is PostgresServerDbContext &&
+                    await db.DbContext.Preference.AnyAsync(p => p.UserId == userId.UserId && p.SelectedCharacterSlot == slot))
+                    throw new CMUStaleSaveException();
                 await DeleteCharacterSlot(db.DbContext, userId, slot);
                 await db.DbContext.SaveChangesAsync();
+                if (writes != null && db.DbContext is PostgresServerDbContext &&
+                    await db.DbContext.Profile.AnyAsync(p => p.Preference.UserId == userId.UserId && p.Slot == slot))
+                    throw new CMUStaleSaveException();
                 await transaction.CommitAsync();
+                writes?.Saved(slot, null);
+                // CMU14 End
                 return;
             }
 
@@ -171,7 +219,12 @@ namespace Content.Server.Database
             }
 
             await db.DbContext.SaveChangesAsync();
+            // CMU14 Begin
+            var stamp = writes != null && db.DbContext is PostgresServerDbContext
+                ? await StampSlot(db.DbContext, userId.UserId, slot) : null;
             await transaction.CommitAsync();
+            writes?.Saved(slot, stamp);
+            // CMU14 End
         }
 
         private static async Task DeleteCharacterSlot(ServerDbContext db, NetUserId userId, int slot)
@@ -204,11 +257,20 @@ namespace Content.Server.Database
             db.Profile.Remove(profile);
         }
 
-        public async Task<Preference> InitPrefsAsync(NetUserId userId, HumanoidCharacterProfile defaultProfile)
+        public async Task<Preference> InitPrefsAsync(NetUserId userId, HumanoidCharacterProfile defaultProfile, CMUPlayerWrites? writes = null) // CMU14
         {
             using var preferencesLock = await LockPreferencesAsync(userId);
             await using var db = await GetDb();
 
+            // CMU14 Begin: simultaneous first logins must use the same generated profile.
+            await using var transaction = await BeginAccount(db.DbContext, userId);
+            if (transaction != null && await ReadPreferences(db.DbContext, userId) is { } created)
+            {
+                writes?.Loaded(created, await ReadStamps(db.DbContext, userId.UserId));
+                await transaction.CommitAsync();
+                return created;
+            }
+            // CMU14 End
             var profile = ConvertProfiles((HumanoidCharacterProfile) defaultProfile, 0);
             var prefs = new Preference
             {
@@ -223,16 +285,30 @@ namespace Content.Server.Database
             db.DbContext.Preference.Add(prefs);
 
             await db.DbContext.SaveChangesAsync();
-
+            // CMU14 Begin
+            if (transaction != null)
+            {
+                writes?.Loaded(prefs, await ReadStamps(db.DbContext, userId.UserId));
+                await transaction.CommitAsync();
+            }
+            // CMU14 End
             return prefs;
         }
 
-        public async Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
+        public async Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot, CMUPlayerWrites? writes = null) // CMU14
         {
             using var preferencesLock = await LockPreferencesAsync(userId);
             await using var db = await GetDb();
             await using var transaction = await db.DbContext.Database.BeginTransactionAsync();
 
+            // CMU14 Begin
+            await LockAccount(db.DbContext, userId.UserId);
+            await CheckSlot(db.DbContext, userId, deleteSlot, writes);
+            await CheckSlot(db.DbContext, userId, newSlot, writes);
+            if (writes != null && db.DbContext is PostgresServerDbContext &&
+                !await db.DbContext.Preference.AnyAsync(p => p.UserId == userId.UserId && p.SelectedCharacterSlot == writes.Selected))
+                throw new CMUStaleSaveException();
+            // CMU14 End
             if (deleteSlot == newSlot || !await db.DbContext.Profile
                     .AnyAsync(p => p.Preference.UserId == userId.UserId && p.Slot == newSlot))
                 return;
@@ -243,6 +319,13 @@ namespace Content.Server.Database
             await DeleteCharacterSlot(db.DbContext, userId, deleteSlot);
             await db.DbContext.SaveChangesAsync();
             await transaction.CommitAsync();
+            // CMU14 Begin
+            if (writes != null)
+            {
+                writes.Selected = newSlot;
+                writes.Saved(deleteSlot, null);
+            }
+            // CMU14 End
         }
 
         public async Task SaveAdminOOCColorAsync(NetUserId userId, Color color)
@@ -258,17 +341,26 @@ namespace Content.Server.Database
 
         }
 
-        public async Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)
+        public async Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites, CMUPlayerWrites? writes = null) // CMU14
         {
             await using var db = await GetDb();
+            await using var transaction = await BeginAccount(db.DbContext, userId); // CMU14
             var prefs = await db.DbContext.Preference.SingleAsync(p => p.UserId == userId.UserId);
 
             var favorites = new List<string>(constructionFavorites.Count);
             foreach (var favorite in constructionFavorites)
                 favorites.Add(favorite.Id);
-            prefs.ConstructionFavorites = favorites;
-
+            // CMU14 Begin
+            prefs.ConstructionFavorites = transaction != null && writes != null
+                ? MergeFavorites(prefs.ConstructionFavorites, writes.Favorites, favorites) : favorites;
             await db.DbContext.SaveChangesAsync();
+            if (transaction != null)
+            {
+                await transaction.CommitAsync();
+                if (writes != null)
+                    writes.Favorites = favorites;
+            }
+            // CMU14 End
         }
 
         private static async Task SetSelectedCharacterSlotAsync(NetUserId userId, int newSlot, ServerDbContext db)
@@ -676,6 +768,7 @@ namespace Content.Server.Database
         {
             await using var db = await GetDb();
 
+            await using var transaction = await BeginAccount(db.DbContext, userId); // CMU14: simultaneous first login.
             var record = await db.DbContext.Player.SingleOrDefaultAsync(p => p.UserId == userId.UserId);
             if (record == null)
             {
@@ -692,6 +785,8 @@ namespace Content.Server.Database
             record.LastSeenHWId = hwId;
 
             await db.DbContext.SaveChangesAsync();
+            if (transaction != null) // CMU14
+                await transaction.CommitAsync();
         }
 
         public async Task<PlayerRecord?> GetPlayerRecordByUserName(string userName, CancellationToken cancel)
@@ -2998,6 +3093,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
         public async Task IncreaseInfects(Guid player)
         {
             await using var db = await GetDb();
+            await using var transaction = await BeginAccount(db.DbContext, new NetUserId(player)); // CMU14
             var stats = await db.DbContext.RMCPlayerStats
                 .FirstOrDefaultAsync(s => s.PlayerId == player);
 
@@ -3008,6 +3104,8 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             stats.ParasiteInfects++;
 
             await db.DbContext.SaveChangesAsync();
+            if (transaction != null) // CMU14
+                await transaction.CommitAsync();
         }
 
         public async Task<Dictionary<string, List<string>>?> GetActionOrder(Guid player)
@@ -3018,12 +3116,17 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 .ToDictionaryAsync(a => a.Id, a => a.Actions);
         }
 
-        public async Task SetActionOrder(Guid player, string id, List<string> actions)
+        public async Task SetActionOrder(Guid player, string id, List<string> actions, CMUPlayerWrites? writes = null) // CMU14
         {
             await using var db = await GetDb();
+            await using var transaction = await BeginAccount(db.DbContext, new NetUserId(player)); // CMU14
             var order = await db.DbContext.RMCPlayerActionOrder
                 .FirstOrDefaultAsync(a => a.PlayerId == player && a.Id == id);
 
+            // CMU14 Begin
+            if (transaction != null && writes != null)
+                CheckActionBar(writes, id, order?.Actions);
+            // CMU14 End
             order ??= db.DbContext.RMCPlayerActionOrder
                 .Add(new RMCPlayerActionOrder
                 {
@@ -3035,6 +3138,14 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             order.Actions = new List<string>(actions);
 
             await db.DbContext.SaveChangesAsync();
+            // CMU14 Begin
+            if (transaction != null)
+            {
+                await transaction.CommitAsync();
+                if (writes != null)
+                    writes.ActionBars[id] = new(actions);
+            }
+            // CMU14 End
         }
 
         public async Task AddChatBan(int? round, NetUserId target, (IPAddress, int)? addressRange, ImmutableTypedHwid? hwid, TimeSpan? duration, ChatType type, NetUserId admin, string reason)

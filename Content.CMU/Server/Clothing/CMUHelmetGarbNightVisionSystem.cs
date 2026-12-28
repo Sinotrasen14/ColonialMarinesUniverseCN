@@ -1,4 +1,5 @@
 using Content.Shared._RMC14.NightVision;
+using Content.Shared._RMC14.Scoping;
 using Content.Shared.CMU14.Clothing;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
@@ -18,6 +19,7 @@ public sealed class CMUHelmetGarbNightVisionSystem : EntitySystem
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private ItemToggleSystem _itemToggle = default!;
     [Dependency] private SharedNightVisionSystem _nightVision = default!;
+    [Dependency] private SharedScopeSystem _scope = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     private TimeSpan _nextCheck;
@@ -55,10 +57,29 @@ public sealed class CMUHelmetGarbNightVisionSystem : EntitySystem
             return;
 
         if (nightVision.User is { } previous)
+        {
+            StopPoweredScope(previous);
             _nightVision.DisableNightVisionItem((ent, nightVision), previous);
+        }
 
         if (wearer is { } user)
+        {
+            StopPoweredScope(user);
             _nightVision.EnableNightVisionItem((ent, nightVision), user);
+        }
+    }
+
+    // A powered scope saves the underlying vision state. Restore it before the helmet changes that state.
+    private void StopPoweredScope(EntityUid wearer)
+    {
+        if (TryComp(wearer, out ScopingComponent? scoping) &&
+            scoping.Scope is { } optic &&
+            TryComp(optic, out NightVisionItemComponent? vision) &&
+            vision.User == wearer &&
+            TryComp(optic, out ScopeComponent? scope))
+        {
+            _scope.Unscope((optic, scope));
+        }
     }
 
     /// <summary>Whoever has the helmet these goggles are in on their head.</summary>

@@ -420,7 +420,12 @@ public sealed partial class YautjaSelfDestructSystem : EntitySystem
         if (user is { } victim && !TerminatingOrDeleted(victim))
         {
             if (TryComp<BodyComponent>(victim, out var body))
-                _body.GibBody(victim, true, body, launchGibs: false, splatModifier: bracer.Comp.SelfDestructGibSplatModifier);
+            {
+                // GibBody detaches organs, limbs and worn items. Only the wearer's
+                // remains are part of the self-destruct equipment cleanup.
+                equipment.UnionWith(_body.GibBody(victim, true, body, launchGibs: false,
+                    splatModifier: bracer.Comp.SelfDestructGibSplatModifier));
+            }
             else
                 QueueDel(victim);
         }
@@ -473,22 +478,22 @@ public sealed partial class YautjaSelfDestructSystem : EntitySystem
     internal static float SelfDestructTotalIntensity(YautjaBracerComponent bracer)
     {
         return bracer.SelfDestructExplosionType == YautjaSelfDestructExplosionType.Big
-            ? 600
-            : 800;
+            ? 800
+            : 600;
     }
 
     internal static float SelfDestructMaxIntensity(YautjaBracerComponent bracer)
     {
         return bracer.SelfDestructExplosionType == YautjaSelfDestructExplosionType.Big
-            ? 50
-            : 550;
+            ? 550
+            : 50;
     }
 
     internal static int SelfDestructMaxTileBreak(
         YautjaSelfDestructExplosionType type,
-        int configuredSmallValue)
+        int configuredBigValue)
     {
-        return type == YautjaSelfDestructExplosionType.Big ? 0 : configuredSmallValue;
+        return type == YautjaSelfDestructExplosionType.Big ? configuredBigValue : 0;
     }
 
     private bool CanArmSelfDestruct(Entity<YautjaBracerComponent> bracer, EntityUid user)

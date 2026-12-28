@@ -11,6 +11,7 @@ using Content.Shared.CMU14.Expeditions;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mobs;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Wieldable;
 using Content.Shared.Weapons.Ranged.Events;
@@ -91,7 +92,8 @@ public sealed class CMUAssaultReadinessTest : GameTest
                 SEntMan.TryGetComponent<AttachableToggleableComponent>(attachment, out var toggle) && toggle.Active &&
                 toggle.InstantToggle == AttachableInstantToggleConditions.Brace), Is.True,
                 "A stationary gunner should complete native bipod deployment before contact.");
-            var enemy = SEntMan.SpawnEntity("CMMobHuman", new EntityCoordinates(map.Grid, 12.5f, 4.5f));
+            // A deployed bipod stabilizes the gun without extending its nine-tile range.
+            var enemy = SEntMan.SpawnAtPosition("CMMobHuman", new EntityCoordinates(map.Grid, 11.5f, 4.5f));
             SEntMan.AddComponent<GodmodeComponent>(enemy);
             Server.System<NpcFactionSystem>().AddFaction(enemy, EnemyFaction);
         });
@@ -171,12 +173,14 @@ public sealed class CMUAssaultReadinessTest : GameTest
             SEntMan.GetComponent<CMUExpeditionAgentComponent>(guard).LastFireCheck));
     }
 
-    [Test]
-    public async Task SecuredAssaultKeepsCoveringWhileAnotherMemberAdvances()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task SecuredAssaultKeepsCoveringWhileAnotherMemberAdvances(bool casualties)
     {
         var map = await Pair.CreateTestMap();
         var guards = new List<EntityUid>();
         var guns = new List<EntityUid>();
+        var reserves = new List<EntityUid>();
         await Server.WaitAssertion(() =>
         {
             Floor(map.Grid, map.Tile.Tile);
@@ -191,6 +195,12 @@ public sealed class CMUAssaultReadinessTest : GameTest
                 guns.Add(gun.Owner);
                 Assert.That(Server.System<CMUExpeditionAgentSystem>().OrderAssault(guard,
                     new EntityCoordinates(map.Grid, 5.5f, 2.5f + i * 3)), Is.True);
+                if (casualties)
+                {
+                    var reserve = SEntMan.SpawnAttachedTo("CMUExpeditionScavenger", new EntityCoordinates(map.Grid, 1.5f + 2 * i, 8.5f));
+                    SEntMan.GetComponent<CMUExpeditionAgentComponent>(reserve).Squad = 42;
+                    reserves.Add(reserve);
+                }
             }
         });
         await Pair.RunSeconds(5);
@@ -201,10 +211,15 @@ public sealed class CMUAssaultReadinessTest : GameTest
             {
                 Assert.That(SEntMan.GetComponent<TransformComponent>(guard).Coordinates.X, Is.InRange(5, 6));
                 // Exclude optional cover relocation: this exercises the assault's own bounds.
-                SEntMan.GetComponent<CMUExpeditionAgentComponent>(guard).NextReposition = TimeSpan.MaxValue;
+                var agent = SEntMan.GetComponent<CMUExpeditionAgentComponent>(guard);
+                agent.NextReposition = TimeSpan.MaxValue;
+                // Leave room for an assault bound while the partner can fire from the objective.
+                agent.PreferredFireRange = 5;
             }
             ammunition.AddRange(guns.Select(Ammo));
-            var enemy = SEntMan.SpawnEntity("CMMobHuman", new EntityCoordinates(map.Grid, 16.5f, 4));
+            foreach (var reserve in reserves)
+                Server.System<MobStateSystem>().ChangeMobState(reserve, MobState.Dead);
+            var enemy = SEntMan.SpawnAtPosition("CMMobHuman", new EntityCoordinates(map.Grid, 13.5f, 4));
             SEntMan.AddComponent<GodmodeComponent>(enemy);
             Server.System<NpcFactionSystem>().AddFaction(enemy, EnemyFaction);
         });

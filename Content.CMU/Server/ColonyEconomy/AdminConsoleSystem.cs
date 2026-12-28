@@ -195,6 +195,8 @@ public sealed partial class AdminConsoleSystem : EntitySystem
 
     private void OnCallThirdParty(EntityUid uid, AdminConsoleComponent comp, AdminConsoleCallThirdPartyBuiMsg msg)
     {
+        if (_thirdParty.ReinforcementsBlocked(msg.Actor))
+            return;
         if (!comp.CallableParties.TryGetValue(msg.ThirdPartyId, out var cost))
             return;
         cost = cost * (100 - _government.CallDiscountPercent()) / 100f; // RUMC: the reforms and the treaties of the government of the colony make a call cheaper

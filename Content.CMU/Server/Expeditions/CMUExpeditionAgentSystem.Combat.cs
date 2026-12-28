@@ -32,7 +32,7 @@ public sealed partial class CMUExpeditionAgentSystem
         // target. Flash guesses and radio contacts never authorize an entity-locked shot.
         if (ent.Comp.AimedWeapon == args.Used &&
             (ent.Comp.AimedTarget is not { } aimedTarget || ent.Comp.Target != aimedTarget ||
-                !Visible(ent, aimedTarget, ent.Comp.FireRange) || !AcceptOrderedContact(ent, ent.Comp, aimedTarget) ||
+                !Visible(ent, aimedTarget, EngagementRange(ent, ent.Comp, args.Used)) || !AcceptOrderedContact(ent, ent.Comp, aimedTarget) ||
                 !TryComp<GunComponent>(args.Used, out var aimedGun) || aimedGun.ShootCoordinates is not { } destination ||
                 !HasSteadyAim(ent, ent.Comp, (args.Used, aimedGun)) ||
                 !SafeShot(ent, ent.Comp, (args.Used, aimedGun), destination)))
@@ -85,11 +85,18 @@ public sealed partial class CMUExpeditionAgentSystem
             agent.RocketsFired++;
             agent.RocketDecision = "rocket-fired";
             agent.NextRocket = _timing.CurTime + TimeSpan.FromSeconds(20);
+            // Stagger actual launches, but do not make an AT team wait out the
+            // infantry fire-support cooldown when a vehicle appears.
+            agent.NextVehicleRocket = _timing.CurTime + TimeSpan.FromSeconds(1.5);
+            RequestSquadRefresh(agent);
             agent.NextWeaponChoice = _timing.CurTime;
             var squad = EntityQueryEnumerator<CMUExpeditionAgentComponent>();
             while (squad.MoveNext(out var other, out var buddy))
                 if (SameSquad(args.User, agent, other, buddy))
+                {
                     buddy.NextRocket = agent.NextRocket;
+                    buddy.NextVehicleRocket = agent.NextVehicleRocket;
+                }
         }
         if (agent.MovingFire && CanFireWhileMoving(args.User, agent))
         {
@@ -104,6 +111,8 @@ public sealed partial class CMUExpeditionAgentSystem
                 agent.NextMovingBurst = _timing.CurTime + RecoveryDelay(agent);
             return;
         }
+        if (agent.ExposedStepUntil > _timing.CurTime && Traversing(args.User))
+            agent.TotalMovingShots += args.Ammo.Count;
         // Readiness delays must not consume the volley before the rifle actually fires.
         if (agent.ShotsFired == 0)
         {
@@ -133,7 +142,7 @@ public sealed partial class CMUExpeditionAgentSystem
             agent.State == CMUExpeditionAgentState.Recover && agent.CoverAnchor == null;
         var canResume = resuming &&
             (now >= agent.FireAt || UrgentFire(agent, now)) &&
-            (agent.Target is { } target && CombatTargetAlive(target) && Visible(uid, target, agent.FireRange) ||
+            (agent.Target is { } target && CombatTargetAlive(target) && Visible(uid, target, WeaponFireRange(uid, agent)) ||
                 TryFlashAim(uid, agent, out _) ||
                 _guns.TryGetGun(uid, out var responding) && TryReturnFireAim(uid, agent, responding, out _));
         if (canResume && UrgentFire(agent, now) && agent.FireAt > now + TimeSpan.FromSeconds(0.1))
@@ -262,7 +271,7 @@ public sealed partial class CMUExpeditionAgentSystem
         if (now < agent.SpacingUntil || agent.TrafficNudgeDestination != null && now < agent.TrafficNudgeUntil)
         {
             agent.State = CMUExpeditionAgentState.Recover;
-            agent.FireAt = now + TimeSpan.FromSeconds(0.2);
+            agent.FireAt = now + (agent.ExposedStepUntil > now ? RecoveryDelay(agent) : TimeSpan.FromSeconds(0.2));
             return;
         }
         ValidateCover(uid, agent, false, now);
@@ -308,13 +317,14 @@ public sealed partial class CMUExpeditionAgentSystem
         agent.FiringAtFlash = false;
         agent.FiringAtSuppression = false;
         if (agent.Target is not { } target || !CombatTargetAlive(target) ||
-            !AcceptOrderedContact(uid, agent, target) || !Visible(uid, target, agent.FireRange) ||
+            !AcceptOrderedContact(uid, agent, target) || !Visible(uid, target, EngagementRange(uid, agent, gun)) ||
             agent.ContactFromRadio && !RecognizedContact(agent, target, _timing.CurTime) ||
             !TryComp(target, out TransformComponent? transform))
         {
             // A guessed flash position is unsuitable for blast weapons or homing entity locks.
-            if (TryComp<CMUExpeditionWeaponRoleComponent>(gun.Owner, out var role) && role.Rocket ||
-                !TryFlashAim(uid, agent, out point))
+            if (TryComp<CMUExpeditionWeaponRoleComponent>(gun.Owner, out var role) && role.Rocket)
+                return false;
+            if (!TryFlashAim(uid, agent, out point))
             {
                 if (TryReturnFireAim(uid, agent, gun, out point))
                 {

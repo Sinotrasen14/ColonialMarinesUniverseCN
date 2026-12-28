@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Content.Server.CMU14.Round;
 using Content.Server.GameTicking;
@@ -33,6 +34,32 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
     private static bool IsFighterAircrew(ProtoId<JobPrototype> job)
         => job.Id is "AU14JobGOVFORFighterPilot" or "AU14JobGOVFORFighterSystemsOfficer"
             or "AU14JobOPFORFighterPilot" or "AU14JobOPFORFighterSystemsOfficer";
+
+    private static bool IsCMUMobJob(ProtoId<JobPrototype> job)
+        => job.Id is "AU14JobMobGoon" or "AU14JobMobBoss";
+
+    private static bool IsCMUMobJobMap(string mapId)
+        => mapId.Equals("Sheperds", StringComparison.OrdinalIgnoreCase)
+        || mapId.Equals("StableGarrisonRedux", StringComparison.OrdinalIgnoreCase)
+        || mapId.Equals("hopesretreat", StringComparison.OrdinalIgnoreCase);
+
+    private void AddJobSlot(EntityUid station, StationJobsComponent stationJobs, ProtoId<JobPrototype> job, int amount, string mapId)
+    {
+        if (!IsCMUMobJob(job))
+        {
+            _stationJobs.TryAdjustJobSlot(station, job.Id, amount, true, false, stationJobs);
+            _stationJobs.AdjustRoundStartJobSlot(station, job.Id, amount, stationJobs);
+            return;
+        }
+
+        // Temporary Insurgency-only rollout: Shepherds Pride and Stable Garrison get one boss
+        // and four goons. Other maps intentionally do not receive mob job slots.
+        if (!IsCMUMobJobMap(mapId))
+            return;
+
+        _stationJobs.TrySetJobSlot(station, job.Id, amount, true, stationJobs);
+        _stationJobs.SetRoundStartJobSlot(station, job.Id, amount, stationJobs);
+    }
 
     protected override void Started(EntityUid uid, AddJobsRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -271,18 +298,7 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
 
                     foreach (var entry in component.Jobs)
                     {
-                        var jobId = entry.Key;
-                        var amount = entry.Value;
-                        _stationJobs.TryAdjustJobSlot(stationUid.Value, jobId.ToString(), amount, true, false, stationJobs);
-                        // Also update the round-start setup slots so readied players can spawn on these jobs.
-                        try
-                        {
-                            _stationJobs.AdjustRoundStartJobSlot(stationUid.Value, jobId, amount, stationJobs);
-                        }
-                        catch
-                        {
-                            // If anything goes wrong, fall back to not crashing the rule system.
-                        }
+                        AddJobSlot(stationUid.Value, stationJobs, entry.Key, entry.Value, planet?.MapId ?? string.Empty);
                     }
                     // Only add to the first matching ship's station
                     break;
@@ -302,17 +318,7 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
                     {
                         foreach (var entry in component.Jobs)
                         {
-                            var jobId = entry.Key;
-                            var amount = entry.Value;
-                            _stationJobs.TryAdjustJobSlot(stationUid.Value, jobId.ToString(), amount, true, false, stationJobs);
-                            // Keep round-start setup in sync so readied players see these jobs.
-                            try
-                            {
-                                _stationJobs.AdjustRoundStartJobSlot(stationUid.Value, jobId, amount, stationJobs);
-                            }
-                            catch
-                            {
-                            }
+                            AddJobSlot(stationUid.Value, stationJobs, entry.Key, entry.Value, planet?.MapId ?? string.Empty);
                         }
                     }
                 }
@@ -357,17 +363,7 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
 
                         foreach (var entry in component.Jobs)
                         {
-                            var jobId = entry.Key;
-                            var amount = entry.Value;
-                            _stationJobs.TryAdjustJobSlot(stationUid.Value, jobId.ToString(), amount, true, false, stationJobs);
-                            // Keep round-start setup in sync so readied players see these jobs.
-                            try
-                            {
-                                _stationJobs.AdjustRoundStartJobSlot(stationUid.Value, jobId, amount, stationJobs);
-                            }
-                            catch
-                            {
-                            }
+                            AddJobSlot(stationUid.Value, stationJobs, entry.Key, entry.Value, planet?.MapId ?? string.Empty);
                         }
                     }
                 }

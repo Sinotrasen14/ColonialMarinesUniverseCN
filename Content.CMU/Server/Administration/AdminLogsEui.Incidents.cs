@@ -90,21 +90,25 @@ public sealed partial class AdminLogsEui
                 Math.Min(page.Last, page.Center + RadiusMs));
             var sceneTime = anchor.Date.AddMilliseconds(displayed);
             var origin = ReplayOrigin(anchor.Points[0], frames, sceneTime, follow);
+            CMULogPoint? requested = null;
             if (request.Camera is { } camera && _replayMaps.Contains(camera.Map) &&
                 Math.Abs((long) camera.X) <= 1000000 && Math.Abs((long) camera.Y) <= 1000000)
             {
-                var candidate = new CMULogPoint(camera.Map, camera.X, camera.Y, "", null);
-                if (recorder.HasTerrain(request.Round, candidate, sceneTime))
-                    origin = candidate;
+                requested = new CMULogPoint(camera.Map, camera.X, camera.Y, "", null);
             }
-            var tracks = CMUIncidentSceneSystem.BuildTracks(frames,
-                anchor with { Date = page.At, Points = [origin] }, out var limited, follow, MapRadius,
-                recorder.Outfits, recorder.Portraits);
-            var ground = recorder.GroundAt(request.Round, origin, page.At, out var crowded);
-            var (scene, sceneAt, reference) = await LoadScenery(recorder, manager, request.Round, anchor, origin, page, token, ground != null, sceneTime);
+            var world = await recorder.WorldAt(request.Round, origin, requested, token);
             if (!Valid())
                 return;
-            var levels = recorder.RecordedLevels(request.Round, origin, sceneTime);
+            if (requested is { } candidate && world.HasTerrain(candidate, sceneTime))
+                origin = candidate;
+            var tracks = CMUIncidentSceneSystem.BuildTracks(frames,
+                anchor with { Date = page.At, Points = [origin] }, out var limited, follow, MapRadius,
+                world.Outfits, world.Portraits);
+            var ground = world.GroundAt(origin, page.At, out var crowded);
+            var (scene, sceneAt, reference) = await LoadScenery(world, manager, request.Round, anchor, origin, page, token, ground != null, sceneTime);
+            if (!Valid())
+                return;
+            var levels = world.RecordedLevels(origin, sceneTime);
             var window = new CMUReplayWindow(page.Center, page.First, page.Last, origin, scene, sceneAt, live, reference,
                 levels, follow == 0 || request.Camera != null ? null : MapChanges(frames, page.At, follow));
             var flights = CMUIncidentSceneSystem.BuildFlights(frames, origin, page.At, out var clipped);
@@ -112,7 +116,7 @@ public sealed partial class AdminLogsEui
                 with
                 {
                     Flights = flights,
-                    Flashes = live ? CMUIncidentSceneSystem.BuildFlashes(frames, origin, page.At) : null,
+                    Flashes = CMUIncidentSceneSystem.BuildFlashes(frames, origin, page.At),
                     Listening = CMUIncidentSceneSystem.BuildListening(frames, anchor.Date, window, follow),
                     Ground = ground,
                 };

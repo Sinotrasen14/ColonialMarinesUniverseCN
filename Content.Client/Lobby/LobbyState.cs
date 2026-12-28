@@ -132,6 +132,7 @@ namespace Content.Client.Lobby
             _gameTicker.InfoBlobUpdated += UpdateLobbyUi;
             _gameTicker.LobbyStatusUpdated += LobbyStatusUpdated;
             _gameTicker.LobbyLateJoinStatusUpdated += LobbyLateJoinStatusUpdated;
+            _gameTicker.RoundStatusUpdated += UpdateJoinButton; // CMU14: the mode can arrive after lobby status.
             _jobRequirements.Updated += JobRequirementsUpdated;
 
             // RMC14/CMU: the faction choices used to be three buttons on the lobby panel. They now
@@ -155,6 +156,7 @@ namespace Content.Client.Lobby
             _gameTicker.InfoBlobUpdated -= UpdateLobbyUi;
             _gameTicker.LobbyStatusUpdated -= LobbyStatusUpdated;
             _gameTicker.LobbyLateJoinStatusUpdated -= LobbyLateJoinStatusUpdated;
+            _gameTicker.RoundStatusUpdated -= UpdateJoinButton; // CMU14
             _jobRequirements.Updated -= JobRequirementsUpdated;
             _contentAudioSystem.LobbySoundtrackChanged -= UpdateLobbySoundtrackInfo;
 
@@ -463,6 +465,15 @@ namespace Content.Client.Lobby
         private void LobbyLateJoinStatusUpdated()
         {
             Lobby!.ReadyButton.Disabled = _gameTicker.DisallowedLateJoin;
+            UpdateJoinButton(); // CMU14
+        }
+
+        // CMU14: Gun Game uses the armory instead of faction jobs.
+        private void UpdateJoinButton()
+        {
+            var gunGame = Lobby!.Lineup.IsGunGame;
+            Lobby.JoinRoundButton.Text = Loc.GetString(gunGame ? "cmu-gun-game-join" : "cmu-lobby-join-round");
+            Lobby.JoinRoundButton.Disabled = gunGame && _gameTicker.DisallowedLateJoin;
         }
 
         private void UpdateLobbyUi()
@@ -478,6 +489,7 @@ namespace Content.Client.Lobby
                 // into a join button.
                 Lobby!.ReadyButton.Visible = false;
                 Lobby!.JoinRoundButton.Visible = true;
+                UpdateJoinButton(); // CMU14
                 if (_joinRoundWindow != null) _joinRoundWindow.SetHuntVisible(_huntLobby.CanSeeHuntCard); // CMU14
                 if (_huntReadyButton != null) _huntReadyButton.Visible = false; // CMU14
             }
@@ -589,6 +601,13 @@ namespace Content.Client.Lobby
 
         private void OnJoinRoundPressed(BaseButton.ButtonEventArgs args)
         {
+            // CMU14: submit the final armory selection with the join request.
+            if (Lobby!.Lineup.IsGunGame)
+            {
+                Lobby.Lineup.JoinGunGame();
+                return;
+            }
+
             if (_joinRoundWindow is { Disposed: false })
             {
                 _joinRoundWindow.MoveToFront();
