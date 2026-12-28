@@ -1,5 +1,8 @@
 #pragma warning disable RA0002 // Configure the strike and area fixture directly.
 using System.Linq;
+using System.Collections.Generic;
+using Content.Shared.Damage.Components;
+using Content.Shared._RMC14.Damage;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Atmos.Components;
@@ -77,6 +80,29 @@ public sealed class CMUShipWeaponSpreadTest : GameTest
         }
     }
 
+    [Test]
+    public async Task ToxicCloudDamagesOccupantsWithoutSchedulingBarricadeScans()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid victim = default, drone = default, cloud = default;
+        await Server.WaitAssertion(() =>
+        {
+            var center = new EntityCoordinates(map.Grid, new Vector2(.5f));
+            victim = SSpawnAtPosition("CMMobHuman", center);
+            drone = SSpawnAtPosition("CMXenoDrone", center);
+            cloud = SSpawnAtPosition("CMUShipWeaponGas", center);
+        });
+        await Pair.RunSeconds(1.2f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<DamageableComponent>(victim).Damage.DamageDict.GetValueOrDefault("Poison").Float(),
+                Is.GreaterThan(0));
+            Assert.That(Server.System<StatusEffectsSystem>().TryGetStatusEffect(
+                drone, CMUShipWeaponsSystem.GasHaze, out _), Is.True);
+            Assert.That(SComp<DamageOverTimeComponent>(cloud).NextDamageAt, Is.EqualTo(TimeSpan.Zero));
+        });
+    }
+
     [TestCase("CMUSmokeStrike")]
     [TestCase("CMUGasStrike")]
     [TestCase("CMUEMSStrike")]
@@ -119,6 +145,13 @@ public sealed class CMUShipWeaponSpreadTest : GameTest
                 Assert.That(field.CoveredTiles.Contains(new Vector2i(30, 0)), Is.True,
                     "each deck receives the initial 30-tile footprint despite intervening floors");
             lowerField = fields.Single(f => SComp<TransformComponent>(f.Owner).MapID == map.MapId).Owner;
+            var sparse = fields.Single(f => f.Owner != lowerField);
+            Assert.That(sparse.CoveredTiles, Does.Contain(new Vector2i(0, 25)),
+                "the field still travels across empty space to reach openings");
+            Assert.That(sparse.Clouds.Count, Is.LessThan(110),
+                "only the single row of floor and its immediate edges need cloud entities");
+            Assert.That(sparse.Clouds.Count, Is.GreaterThanOrEqualTo(31),
+                "the entire playable row remains covered");
         });
 
         await Pair.RunSeconds(3.1f);

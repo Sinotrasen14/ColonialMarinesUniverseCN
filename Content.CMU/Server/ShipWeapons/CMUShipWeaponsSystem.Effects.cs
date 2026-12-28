@@ -217,9 +217,10 @@ public sealed partial class CMUShipWeaponsSystem
                CMUZLevelOpeningCache.IsFallThroughTile(tileRef.Tile, _cloudTileDefinitions);
     }
 
-    private bool TryGetCloudCoordinates(MapCoordinates cell, out EntityCoordinates coordinates)
+    private bool TryGetCloudCoordinates(MapCoordinates cell, out EntityCoordinates coordinates, out bool ground)
     {
-        if (TryGetGroundCoordinates(cell, out coordinates))
+        ground = TryGetGroundCoordinates(cell, out coordinates);
+        if (ground)
             return true;
 
         var map = _map.GetMap(cell.MapId);
@@ -250,19 +251,39 @@ public sealed partial class CMUShipWeaponsSystem
             return false;
 
         var cell = impact.Offset(new Vector2(tile.X, tile.Y));
-        if (!TryGetCloudCoordinates(cell, out var coordinates) ||
+        if (!TryGetCloudCoordinates(cell, out var coordinates, out var ground) ||
             !_area.CanOrbitalBombard(coordinates, out _) ||
             !IsCloudTileOpen(cell))
             return false;
 
         ExtendCloudHold(field);
+        field.CoveredTiles.Add(tile);
+        field.VerticalFrontier.Add(tile);
+
+        // A sparse z-level includes empty space beyond the deck. Carry the front through
+        // it for vertical spread, but only create entities on the deck or around its edges.
+        if (!ground && !NearCloudFloor(cell, coordinates.EntityId))
+            return true;
+
         var spawned = Spawn(cloud, coordinates);
         // Spread clouds share the impact's deadline rather than extending it with each generation.
         Comp<TimedDespawnComponent>(spawned).Lifetime = (float) (field.EndsAt - _timing.CurTime).TotalSeconds;
-        field.CoveredTiles.Add(tile);
-        field.VerticalFrontier.Add(tile);
         field.Clouds.Add(spawned);
         return true;
+    }
+
+    private bool NearCloudFloor(MapCoordinates cell, EntityUid gridUid)
+    {
+        var grid = Comp<MapGridComponent>(gridUid);
+        var center = _map.WorldToTile(gridUid, grid, cell.Position);
+        for (var x = -1; x <= 1; x++)
+        for (var y = -1; y <= 1; y++)
+        {
+            if (_map.TryGetTileRef(gridUid, grid, center + new Vector2i(x, y), out var tile) && !tile.Tile.IsEmpty)
+                return true;
+        }
+
+        return false;
     }
 
     private void ExtendCloudHold(CMUShipWeaponCloudSpreadComponent source)
@@ -331,7 +352,7 @@ public sealed partial class CMUShipWeaponsSystem
         var position = _transform.GetMapCoordinates(mob);
         if (position.MapId != center.MapId ||
             Vector2.DistanceSquared(position.Position, center.Position) > field.Radius * field.Radius ||
-            !TryGetCloudCoordinates(position, out var coordinates) ||
+            !TryGetCloudCoordinates(position, out var coordinates, out _) ||
             !_area.CanOrbitalBombard(coordinates, out _))
             return;
 
