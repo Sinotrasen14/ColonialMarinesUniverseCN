@@ -239,19 +239,6 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
         // Each console adds faction-specific entries. Do not mutate the prototype or another
         // console's entries through a shallow copy of its category list.
         comp.Categories = _serialization.CreateCopy(catalogComp.Categories, notNullableOverride: true);
-        // CMU14: combine same-name categories inherited from multiple catalog fragments.
-        for (var i = comp.Categories.Count - 1; i > 0; i--)
-        {
-            var duplicate = comp.Categories[i];
-            var originalIndex = comp.Categories.FindIndex(0, i, category => category.Name == duplicate.Name);
-            if (originalIndex < 0)
-                continue;
-
-            comp.Categories[originalIndex].Entries.AddRange(duplicate.Entries);
-            comp.Categories.RemoveAt(i);
-        }
-        // CMU14: keep per-item price overrides defined by the chosen platoon catalog.
-        comp.ItemOverrides = _serialization.CreateCopy(catalogComp.ItemOverrides, notNullableOverride: true);
         comp.StockEntriesInitialized = false;
 
         Dirty(consoleUid, comp);
