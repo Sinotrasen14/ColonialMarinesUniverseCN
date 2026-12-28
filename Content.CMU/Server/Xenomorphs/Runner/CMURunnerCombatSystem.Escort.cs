@@ -115,7 +115,7 @@ public sealed partial class CMURunnerCombatSystem
                 mate.Strike is { Screen: not null, Broken: false } ||
                 mate.NextPeel > now || mate.BreakApproach || mate.Finish != null || mate.Opening != null ||
                 !_mob.IsAlive(id) || !_coordinationHive.FromSameHive(uid, id) ||
-                HasComp<ActorComponent>(id) || _flames.IsOnFire(id) ||
+                HasComp<ActorComponent>(id) || SevereFire(id) ||
                 HasComp<StunnedComponent>(id) || HasComp<XenoLeapingComponent>(id) ||
                 HasComp<ActiveDoAfterComponent>(id) || !TryComp<CMURunnerCombatComponent>(id, out var other))
                 continue;
@@ -234,7 +234,7 @@ public sealed partial class CMURunnerCombatSystem
         var ally = duty.Wounded;
         var enemy = duty.Pursuer;
         if (withdraw || now >= duty.Until || wounds >= 0.2f ||
-            wounds - duty.InitialWounds >= 0.08f || _flames.IsOnFire(uid) || HasComp<StunnedComponent>(uid) ||
+            wounds - duty.InitialWounds >= 0.08f || SevereFire(uid) || HasComp<StunnedComponent>(uid) ||
             TerminatingOrDeleted(ally) || !_mob.IsAlive(ally) || HasComp<ActorComponent>(ally) ||
             !TryComp<CMUCasteCoordinationComponent>(ally, out var wounded) || wounded.Escort != duty ||
             !wounded.Withdrawing || wounded.ReadyAtNest || !SharedRally(wounded.Nest, a.Nest) ||

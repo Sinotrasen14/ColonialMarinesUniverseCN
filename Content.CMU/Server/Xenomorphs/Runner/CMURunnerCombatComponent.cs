@@ -10,6 +10,11 @@ public sealed partial class CMURunnerCombatComponent : Component
     [DataField] public float ShortPassDamage = 45f;
     [DataField] public TimeSpan BreakContactTime = TimeSpan.FromSeconds(1.5);
     public EntityUid? Target;
+    // A short-lived world-space offset, relative to the marine, shared by all melee castes.
+    public EntityUid? SurroundTarget;
+    public Vector2 SurroundOffset;
+    public TimeSpan SurroundUntil, SurroundReview;
+    public EntityCoordinates SurroundStep;
     public EntityUid? SupportingMarine;
     public bool StartedFrenzy;
     public TimeSpan NextFrenzy;

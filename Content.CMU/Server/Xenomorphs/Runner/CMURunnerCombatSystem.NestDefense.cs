@@ -15,9 +15,10 @@ public sealed partial class CMURunnerCombatSystem
     {
         if (HasBallisticCover(_xform.GetMapCoordinates(id), _xform.GetMapCoordinates(enemy))) return null;
         if (IsRunner(id))
-            return gap <= 7 && ReadyAction(id, "ActionXenoBoneChips") != null ? "ActionXenoBoneChips" : null;
+            return gap <= EffectiveReach(id, "ActionXenoBoneChips", 7) && ReadyAction(id, "ActionXenoBoneChips") != null ? "ActionXenoBoneChips" : null;
         if (!TryComp<CMUCasteCombatComponent>(id, out var kit) || kit.FiringDistance <= 0) return null;
         bool ReadyVolley(string action) => IsVolley(action) && ReadyAction(id, action) != null &&
+            gap <= EffectiveReach(id, action, float.PositiveInfinity) &&
             (action != "ActionXenoAcidBall" || TryComp<CMURunnerCombatComponent>(id, out var brain) &&
              CanChargeBall(id, brain));
         // Follow the caste's configured opener when several shots have

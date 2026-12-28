@@ -421,6 +421,8 @@ public sealed partial class CMURunnerCombatSystem
                  !HeldThrough(partner, now + TimeSpan.FromSeconds(0.4)) &&
                  ShelteredStrike(uid, brain, target, here, threat, reach, now))
             brain.PlanReason = "Stay in claw range behind the wall";
+        else if (clear && TrySurround(uid, brain, target, _physics.GetMapLinearVelocity(target), reach))
+            return true;
         else if (stunned && gap < reach - 0.2f)
             _steering.Unregister(uid);
         else
@@ -456,6 +458,8 @@ public sealed partial class CMURunnerCombatSystem
         {
             brain.Decision = RunnerDecision.Pressing;
             brain.PlanReason = "Strike before the marine gets up";
+            if (TrySurround(uid, brain, target, _physics.GetMapLinearVelocity(target), reach))
+                return true;
             if (gap < reach - 0.18f)
                 _steering.Unregister(uid);
             else
@@ -489,7 +493,8 @@ public sealed partial class CMURunnerCombatSystem
             return false;
         brain.Decision = RunnerDecision.ClosingToStrike;
         brain.PlanReason = clear ? "Close on the survivor" : "Check the last sighting";
-        Move(uid, clear ? _xform.GetMoverCoordinates(target) : brain.LastSeen!.Value, 0.45f, immediate: true);
+        if (!clear || !TrySurround(uid, brain, target, _physics.GetMapLinearVelocity(target), reach))
+            Move(uid, clear ? _xform.GetMoverCoordinates(target) : brain.LastSeen!.Value, 0.45f, immediate: true);
         return true;
     }
 

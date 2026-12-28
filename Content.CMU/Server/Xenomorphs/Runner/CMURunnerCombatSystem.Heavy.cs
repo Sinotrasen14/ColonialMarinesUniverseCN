@@ -100,7 +100,7 @@ public sealed partial class CMURunnerCombatSystem
 
         // The Queen's step needs physical overlap. Stopping at claw
         // range also leaves a knocked-back marine room to escape.
-        if (_mob.IsAlive(target))
+        if (_mob.IsAlive(target) && (queen || !TrySurround(uid, brain, target, _physics.GetMapLinearVelocity(target), reach)))
             Move(uid, _xform.GetMoverCoordinates(target), 0.1f, immediate: true);
     }
 }

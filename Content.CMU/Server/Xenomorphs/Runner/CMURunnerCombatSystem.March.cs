@@ -44,13 +44,17 @@ public sealed partial class CMURunnerCombatSystem
         if (!recall && now - a.LastRifleHit < TimeSpan.FromSeconds(2)) return false;
         if (!recall && brain.Target != null && now - brain.SeenAt < TimeSpan.FromSeconds(6)) return false;
         if (order.District > 0 && WoundFraction(uid) > .13f && _weeds.IsOnFriendlyWeeds(uid)) return false;
-        if (a.Withdrawing && (!a.ReadyAtNest && WoundFraction(uid) > .05f ||
+        if (a.Withdrawing && (!a.ReadyAtNest && (WoundFraction(uid) > .05f ||
+            now - a.Departed < TimeSpan.FromSeconds(1.25)) ||
             now - a.LastRifleHit < TimeSpan.FromSeconds(6))) return false;
         // Contact can interrupt a long waypoint even while steering is still current.
         if (!recall && now >= order.NextContactCheck)
         {
             order.NextContactCheck = now + TimeSpan.FromMilliseconds(100);
-            if (VisibleRifle(uid, order.Frontline ? 6 : 10, out _))
+            var assembling = admin?.Pack.Assembly != null && order.Work == null;
+            if (VisibleRifle(uid, order.Frontline ? 6 : 10, out var contact) &&
+                (!assembling || _xform.GetMapCoordinates(uid).InRange(_xform.GetMapCoordinates(contact), 4) ||
+                 CanPickOff(uid, contact, now)))
             {
                 brain.NextThink = now;
                 return false;
@@ -84,7 +88,8 @@ public sealed partial class CMURunnerCombatSystem
         if (admin != null)
         {
             if (here.EntityId != admin.Pack.Grid) return false;
-            nav = admin.Pack.Construction ?? nav;
+            nav = order.Work != null ? admin.Pack.Construction ?? nav :
+                nav ?? admin.Pack.AssaultTerrain ?? admin.Pack.Zone?.Survey;
         }
         if (nav != null && nav.Gates.Count != 0)
         {
@@ -186,11 +191,20 @@ public sealed partial class CMURunnerCombatSystem
             if ((path[i]-tile).LengthSquared <= (path[nearest]-tile).LengthSquared) nearest=i;
         order.Cursor=nearest;
         var goal = path[Math.Min(order.Cursor+3,path.Count-1)];
-        if (order.Work == null && StageAtRally(uid, brain, order, here, path[^1]))
+        if (order.Work == null && admin is { AssemblyPost: {} post, Pack.Assembly: not null })
+        {
+            if (StageAtRally(uid, brain, order, here, post)) return true;
+            if ((tile - post).LengthSquared <= 49 || path.Count == 1)
+            {
+                Move(uid, At(post), .4f);
+                return true;
+            }
+        }
+        else if (order.Work == null && StageAtRally(uid, brain, order, here, path[^1]))
             return true;
         if ((path[^1]-tile).LengthSquared <= 2)
         {
-            if (admin != null) admin.Arrived = true;
+            if (admin != null && admin.Pack.Assembly == null) admin.Arrived = true;
             brain.Decision = RunnerDecision.WaitingForBackup;
             _steering.Unregister(uid);
             return true;

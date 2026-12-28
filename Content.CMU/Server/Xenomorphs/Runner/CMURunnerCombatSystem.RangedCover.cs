@@ -105,7 +105,7 @@ public sealed partial class CMURunnerCombatSystem
                 var firingRange = 0f;
                 foreach (var (action, range) in kit.Attacks)
                     if (range > Math.Max(3, firingRange) && UsefulAttack(uid, target, action) && ReadyAction(uid, action) != null)
-                        firingRange = range;
+                        firingRange = Math.Max(firingRange, EffectiveReach(uid, action.Id, range));
                 if (firingRange == 0) return true;
                 if (FindRangedPosition(uid, brain, kit, threat, here, firingRange) is {} firingPoint)
                 {
@@ -511,7 +511,7 @@ public sealed partial class CMURunnerCombatSystem
             else if (CoverAt(threat, world) != 0 || !_steering.CanMoveStraightTo(uid, world) ||
                      !_interaction.InRangeUnobstructed(world, threat, firingRange, predicate: e => e == uid || e == brain.Target))
                 continue;
-            var score = cost + Math.Abs(gap - kit.FiringDistance) * 0.15f + Crowding(posts, point.Position);
+            var score = cost + Math.Abs(gap - FiringPostDistance(uid, kit)) * 0.15f + Crowding(posts, point.Position);
             if (firingRange == 0) score += RecoveryRisk(threat, world);
             if (firingRange > 0 && brain.SupportingMarine != null && CoverAt(brain.SupportPosition, world) < 3)
                 continue;

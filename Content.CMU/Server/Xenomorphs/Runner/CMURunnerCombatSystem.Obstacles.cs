@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Server.NPC.Components;
 using Content.Server.CMU14.Xenomorphs.Packs;
 using Content.Shared._RMC14.Entrenching;
 using Content.Shared._RMC14.Xenonids.Acid;
@@ -6,6 +7,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Doors.Components;
 using Content.Shared.Prying.Components;
 using Content.Shared.Prying.Systems;
+using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 
 namespace Content.Server.CMU14.Xenomorphs.Runner;
@@ -33,7 +35,12 @@ public sealed partial class CMURunnerCombatSystem
         if (a.Withdrawing || brain.EscapePoint != null || a.Bombarding || a.BatteryDuty ||
             a.Guarding != null || brain.Disengaging || WoundFraction(uid) > .55f) return false;
         if (HasComp<ActiveDoAfterComponent>(uid)) return a.Clearing != null;
-        if (now < a.CheckPassage) return a.Clearing != null;
+        // Inspect the obstacle before the generic detour replaces a failed
+        // waypoint. A newly locked door needs an explicit rejection even
+        // when the previous passage check was only a tick ago.
+        if (now < a.CheckPassage && (a.Clearing != null ||
+            !TryComp<NPCSteeringComponent>(uid, out var steering) || steering.Status != SteeringStatus.NoPath))
+            return a.Clearing != null;
         a.CheckPassage = now + TimeSpan.FromSeconds(.2);
         var last = a.Clearing;
         a.Clearing = null;
@@ -95,7 +102,7 @@ public sealed partial class CMURunnerCombatSystem
                     if (door.State == DoorState.Closed && door.CanPry && HasComp<PryingComponent>(uid) &&
                         _prying.TryPry(obstacle, uid, out var pry, uid) && pry != null)
                         return Hold(obstacle, "Pry the door on the route");
-                    if (door.State is DoorState.Denying or DoorState.Closing) continue;
+                    if (door.State == DoorState.Closing || door.State == DoorState.Denying && door.CanPry) continue;
                     Reject(cell);
                     continue;
                 }
@@ -162,6 +169,7 @@ public sealed partial class CMURunnerCombatSystem
         void Reject(Vector2i cell)
         {
             if (terrain != null) terrain.DeniedUntil[cell] = now + TimeSpan.FromSeconds(15);
+            ReportFailure(uid, here, new EntityCoordinates(grid, cell.X + .5f, cell.Y + .5f), now);
             if (march == null) return;
             march.NextRoute = march.Check = default;
             if (admin != null && !fighting)

@@ -188,6 +188,9 @@ public sealed partial class CMUXenoPackSystem
         pack.AssaultTerrain = assault;
         pack.Goal = goal;
         pack.Order = order;
+        pack.Assembly = null;
+        pack.AssemblyDeadline = default;
+        pack.Launched = order != CMUXenoOrder.Assault;
         pack.Site = site;
         pack.NextSurvey = default;
         RequestPackUpdate(pack);
@@ -196,7 +199,7 @@ public sealed partial class CMUXenoPackSystem
             if (HasComp<ActorComponent>(uid) || !TryComp<CMUAdminXenoComponent>(uid, out var member) ||
                 member.Pack != pack) continue;
             member.Arrived = false;
-            member.PatrolGoal = null;
+            member.AssemblyPost = member.PatrolGoal = null;
             member.NextPatrol = default;
             var march = Comp<CMUXenoMarchComponent>(uid);
             if (march.Builder && previous != null && previous == pack.Construction) continue;
@@ -267,6 +270,59 @@ public sealed partial class CMUXenoPackSystem
         return best;
     }
 
+    // Pick a reachable approach on the route to the objective. The first
+    // arrivals screen the approach while the rest of the wave catches up.
+    private void AssembleAssault(AdminXenoPack pack, IEnumerable<EntityUid> members, HashSet<Vector2i> danger, TimeSpan now)
+    {
+        var fighters = members.Where(id => Transform(id).GridUid == pack.Grid &&
+            !Comp<CMUCasteCoordinationComponent>(id).Withdrawing &&
+            !(Comp<CMUXenoMarchComponent>(id).Builder && pack.Construction != null)).ToArray();
+        if (fighters.Length >= 2 && pack.Assembly == null)
+        {
+            var start = fighters.Select(PositionOf).OrderBy(p => (p - pack.Goal).LengthSquared).ElementAt(fighters.Length / 2);
+            var nav = CompOrNull<CMUPackTerrainComponent>(pack.Grid) ?? pack.AssaultTerrain ?? pack.Zone?.Survey;
+            if (nav != null && nav.Ground.Contains(pack.Goal))
+            {
+                if (!nav.Ground.Contains(start))
+                    start = nav.Ground.MinBy(tile => (tile - start).LengthSquared);
+                var path = BroodRoute(pack.Grid, start, pack.Goal, danger, nav);
+                if (path.Count > 10)
+                {
+                    foreach (var cell in path.Take(path.Count - 7).Reverse().Take(6))
+                    {
+                        if (danger.Contains(cell) || nav.Gates.ContainsKey(cell) ||
+                            Steps.Count(d => nav.Ground.Contains(cell+d) && !nav.SolidResin.Contains(cell+d)) < 3) continue;
+                        pack.Assembly = cell;
+                        pack.AssemblyDeadline = now + TimeSpan.FromSeconds(12 + path.Count / 2f);
+                        break;
+                    }
+                }
+            }
+        }
+        if (fighters.Length >= 2 && pack.Assembly is {} meet)
+        {
+            var ready = fighters.Count(id => (PositionOf(id) -
+                (Comp<CMUAdminXenoComponent>(id).AssemblyPost ?? meet)).LengthSquared <= 16);
+            if (ready > 0 && pack.AssemblyDeadline > now + TimeSpan.FromSeconds(6))
+                pack.AssemblyDeadline = now + TimeSpan.FromSeconds(6);
+            if (ready < Math.Min(6, (fighters.Length * 2 + 2) / 3) &&
+                (pack.AssemblyDeadline == default || now < pack.AssemblyDeadline) && !danger.Contains(meet))
+                return;
+        }
+        pack.Launched = true;
+        pack.Assembly = null;
+        foreach (var id in members)
+        {
+            var march = Comp<CMUXenoMarchComponent>(id);
+            if (march.Work != null) continue;
+            var fighter = Comp<CMUAdminXenoComponent>(id);
+            fighter.Arrived = false;
+            fighter.AssemblyPost = null;
+            march.NextRoute = march.Check = march.NextContactCheck = default;
+            march.RallyPost = null;
+        }
+    }
+
     // Coalesce new orders and blocked paths without advancing every pack's survey.
     private readonly HashSet<AdminXenoPack> _pendingPacks = new();
 
@@ -277,6 +333,28 @@ public sealed partial class CMUXenoPackSystem
         var scheduled = now >= _nextPackTick;
         if (!scheduled && _pendingPacks.Count == 0) return;
         if (scheduled) _nextPackTick = now + TimeSpan.FromSeconds(1);
+        // Multiple independent packs can share one cave. Read its live
+        // structures once per update and apply that view to each survey.
+        var layouts = new Dictionary<EntityUid, CMUPackTerrainComponent>();
+        void Refresh(EntityUid grid, CMUPackTerrainComponent? terrain)
+        {
+            if (terrain == null) return;
+            if (!layouts.TryGetValue(grid, out var layout))
+            {
+                ObserveConstruction(grid, terrain);
+                layouts[grid] = terrain;
+                return;
+            }
+            if (terrain == layout) return;
+            if (terrain.Breakthroughs.Count > 0) ReclaimBreach(grid, terrain);
+            terrain.Built.Clear();
+            terrain.Built.UnionWith(layout.Built);
+            terrain.SolidResin.Clear();
+            terrain.SolidResin.UnionWith(layout.SolidResin);
+            terrain.Gates.Clear();
+            foreach (var (cell, gate) in layout.Gates) terrain.Gates[cell] = gate;
+        }
+
         foreach (var group in ActivePacks())
         {
             var pack = group.Key;
@@ -286,11 +364,16 @@ public sealed partial class CMUXenoPackSystem
             var grid = pack.Grid;
             var site = pack.Construction;
             var buildCenter = pack.BuildCenter;
+            // Assault and patrol surveys must see structures built by other packs too.
+            var survey = pack.AssaultTerrain ?? pack.Zone?.Survey;
+            var caveMap = CompOrNull<CMUPackTerrainComponent>(grid);
+            Refresh(grid, caveMap);
+            if (survey != site) Refresh(grid, survey);
             var claimed = new HashSet<ResinModule>();
             var threats = new List<Vector2i>();
             if (site != null)
             {
-                ObserveConstruction(grid, site);
+                Refresh(grid, site);
                 foreach (var marine in _lookup.GetEntitiesInRange<MarineComponent>(
                              _transform.ToMapCoordinates(Cell(grid, buildCenter)), site == pack.Zone?.Construction ? pack.Zone!.Radius + 10 : 34))
                     if (Transform(marine.Owner).GridUid == grid && TryComp<MobStateComponent>(marine.Owner, out var mob) &&
@@ -303,6 +386,9 @@ public sealed partial class CMUXenoPackSystem
                 }
             }
             var danger = new HashSet<Vector2i>();
+            if (TryComp<CMUHiveRoutesComponent>(pack.Hive, out var memory))
+                foreach (var (key, until) in memory.Failures)
+                    if (key.Grid == grid && now < until) danger.Add(key.Tile);
             Vector2i? report = null;
             var latest = now - TimeSpan.FromSeconds(5);
             foreach (var id in group)
@@ -324,6 +410,8 @@ public sealed partial class CMUXenoPackSystem
             // A cave with its own district crew already seeds beyond the zone.
             var spread = site == null || TryComp<CMUPackTerrainComponent>(grid, out var terrainCrew) &&
                 terrainCrew.Districts.Count > 0 ? null : AssignWeedCrew(grid, site, group, threats, now);
+            if (!pack.Launched && pack.Order == CMUXenoOrder.Assault)
+                AssembleAssault(pack, group, danger, now);
             var routes = new Dictionary<(int Wing, Vector2i End), List<Vector2i>>();
             var alternate = new HashSet<Vector2i>(danger);
             var contacts = new Dictionary<int, Vector2i>();
@@ -382,7 +470,10 @@ public sealed partial class CMUXenoPackSystem
                     march.Route.Clear();
                     continue;
                 }
-                if (now < march.NextRoute && march.Route.Count > 0) continue;
+                if (now < march.NextRoute && march.Route.Count > 0 &&
+                    !march.Route.Skip(march.Cursor + 1).Take(5).Any(cell => survey?.SolidResin.Contains(cell) == true ||
+                        caveMap?.SolidResin.Contains(cell) == true ||
+                        memory?.Failures.GetValueOrDefault((grid, cell)) > now && march.NextRoute - now < TimeSpan.FromSeconds(2))) continue;
                 if (march.NextRoute == default) march.Check = default;
                 march.NextRoute = now + TimeSpan.FromSeconds(3);
                 var goal = building ? buildCenter : patrol ? member.PatrolGoal!.Value : pack.Goal;
@@ -400,6 +491,7 @@ public sealed partial class CMUXenoPackSystem
                 // must go to native navigation, never snap back to its edge.
                 if (terrain == null || !terrain.Ground.Contains(here) || !terrain.Ground.Contains(goal))
                 {
+                    member.AssemblyPost = building ? null : pack.Assembly;
                     march.Route = [goal];
                     continue;
                 }
@@ -428,6 +520,18 @@ public sealed partial class CMUXenoPackSystem
                         foreach (var tile in path.Skip(3).SkipLast(4)) alternate.Add(tile);
                 }
                 march.Route = path.Count == 0 ? [goal] : new List<Vector2i>(path);
+                // Keep the objective and the full flank route. Each wing
+                // stages on its own approach until the common release.
+                if (!building && pack.Assembly is {} assembly &&
+                    (member.AssemblyPost is not {} prior || terrain.SolidResin.Contains(prior) || danger.Contains(prior)))
+                {
+                    member.AssemblyPost = path.Count > 8
+                        ? path.Take(path.Count - 7).Reverse().Take(5).Where(cell =>
+                            !terrain.Built.Contains(cell) && !danger.Contains(cell) &&
+                            Steps.Count(d => terrain.Ground.Contains(cell + d) && !terrain.SolidResin.Contains(cell + d)) >= 3)
+                            .Select(cell => (Vector2i?) cell).FirstOrDefault() ?? assembly
+                        : assembly;
+                }
             }
         }
         _pendingPacks.Clear();

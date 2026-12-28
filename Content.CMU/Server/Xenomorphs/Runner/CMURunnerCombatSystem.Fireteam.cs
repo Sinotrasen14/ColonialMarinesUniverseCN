@@ -56,6 +56,39 @@ public sealed partial class CMURunnerCombatSystem
             ? _damage.GetTotalDamage(marine).Float() / MathF.Max(1, limit.Value.Float()) : 0;
         var assigned = pressure.GetValueOrDefault(target);
         var current = Injury(target);
+        // A group closing under fire needs a shared point of contact before
+        // splitting to other rifles. Keep the normal handoff for close hits.
+        if (!group.Withdrawing && !group.Builder && group.Strike == null &&
+            (IsFrontliner(uid) || IsRunner(uid)) && current < 1 &&
+            (brain.TookHit || brain.SupportingMarine != null) &&
+            !here.InRange(_xform.GetMapCoordinates(target), 2))
+        {
+            var bestFocus = assigned + current;
+            EntityUid? rally = null;
+            foreach (var (focus, helpers) in pressure)
+            {
+                if (focus == target || helpers >= 4 || !CanHunt(uid, focus) || !_mob.IsAlive(focus) ||
+                    !_interaction.InRangeUnobstructed(uid, focus, 6) ||
+                    !_steering.CanMoveStraightTo(uid, _xform.GetMapCoordinates(focus))) continue;
+                var injury = Injury(focus);
+                if (injury >= 1 || helpers + injury <= bestFocus) continue;
+                bestFocus = helpers + injury;
+                rally = focus;
+            }
+            if (rally is {} join)
+            {
+                group.FocusUntil = now + TimeSpan.FromSeconds(.7);
+                brain.SupportingMarine = join;
+                brain.SupportPosition = _xform.GetMapCoordinates(join);
+                brain.SupportSeenUntil = now + TimeSpan.FromSeconds(1);
+                return true;
+            }
+            if (assigned is >= 1 and <= 3)
+            {
+                keep = true;
+                return false;
+            }
+        }
         // Once a marine is over the critical threshold their grace period
         // keeps them upright briefly. Let one attacker finish that exchange.
         if (assigned < (current >= 1 ? 1 : 2))

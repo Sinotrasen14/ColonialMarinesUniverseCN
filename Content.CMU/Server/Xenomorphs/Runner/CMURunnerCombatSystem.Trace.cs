@@ -30,10 +30,10 @@ public sealed partial class CMURunnerCombatSystem
         Vector2i At, Vector2i? Goal, SteeringStatus? Steering, NetEntity? Target, Vector2i? Seen,
         RunnerDecision Action, string Reason, float Wounds, bool Alive, Vector2i? Shelter, bool Blocked,
         int Options, float Risk, float Cost, bool Withdrawing, bool Resting, string? Ability,
-        float Incoming, float Outgoing, int Attackers, float ExpectedDamage, float Exposure, bool Commit)
+        float Incoming, float Outgoing, int Attackers, float ExpectedDamage, float Exposure, bool Commit, string? Declined)
     {
         public override string ToString() => FormattableString.Invariant(
-            $"[xenotrace] t={Time:F2} id={Id} {Caste} map={Map} at={At} goal={Goal} steer={Steering} target={Target} seen={Seen} alive={Alive} wounds={Wounds:P0} action={Action} ability={Ability} damageIn={Incoming:F1} damageOut={Outgoing:F1} retreat={Withdrawing} rest={Resting} shelter={Shelter} blocked={Blocked} options={Options} risk={Risk:F1} cost={Cost:F1} attackers={Attackers} expected={ExpectedDamage:F1} exposure={Exposure:F2} commit={Commit} reason={Reason}");
+            $"[xenotrace] t={Time:F2} id={Id} {Caste} map={Map} at={At} goal={Goal} steer={Steering} target={Target} seen={Seen} alive={Alive} wounds={Wounds:P0} action={Action} ability={Ability} damageIn={Incoming:F1} damageOut={Outgoing:F1} retreat={Withdrawing} rest={Resting} shelter={Shelter} blocked={Blocked} options={Options} risk={Risk:F1} cost={Cost:F1} attackers={Attackers} expected={ExpectedDamage:F1} exposure={Exposure:F2} commit={Commit} declined={Declined} reason={Reason}");
     }
 
     private void TraceDecision(EntityUid uid, CMURunnerCombatComponent brain, TimeSpan now, bool alive)
@@ -57,12 +57,12 @@ public sealed partial class CMURunnerCombatSystem
         var sample = new DecisionSample(now.TotalSeconds, GetNetEntity(uid), MetaData(uid).EntityPrototype?.ID ?? "?",
             (int) Transform(uid).MapID, here.Position.Floored(), goal, steering?.Status,
             (member?.VehicleTarget ?? brain.Target) is {} target && !TerminatingOrDeleted(target) ? GetNetEntity(target) : null,
-            (member?.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(6) &&
+            (member?.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(9) &&
                 threat.At.MapId == Transform(uid).MapID ? _xform.ToCoordinates(here.EntityId, threat.At) : brain.LastSeen)?.Position.Floored(),
             brain.Decision, brain.PlanReason, WoundFraction(uid), alive, route?.Shelter?.Position.Floored(),
             route?.Blocked == true, route?.RecoveryCandidates ?? 0, route?.RecoveryRisk ?? 0, route?.RouteCost ?? 0,
             member?.Withdrawing == true, brain.RestingInCover, brain.TraceAbility, brain.TraceIncoming, brain.TraceOutgoing,
-            member?.BreachCount ?? 0, member?.BreachDamage ?? 0, member?.BreachCost ?? 0, member?.BreachTarget != null);
+            member?.BreachCount ?? 0, member?.BreachDamage ?? 0, member?.BreachCost ?? 0, member?.BreachTarget != null, member?.BreachRejected);
         brain.TraceAbility = null;
         brain.TraceIncoming = brain.TraceOutgoing = 0;
         if (_history.Count >= 4096) _history.Dequeue();
