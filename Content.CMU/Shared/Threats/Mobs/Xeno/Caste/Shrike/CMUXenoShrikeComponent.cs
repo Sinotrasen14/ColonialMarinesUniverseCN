@@ -11,7 +11,7 @@ public sealed partial class CMUXenoShrikeComponent : Component
 {
     /// <summary>How long after a Shrike dies before its hive can have another.</summary>
     [DataField]
-    public TimeSpan RespawnCooldown = TimeSpan.FromMinutes(3);
+    public TimeSpan RespawnCooldown = TimeSpan.FromMinutes(5);
 
     [DataField]
     public float FlingDistance = 3;

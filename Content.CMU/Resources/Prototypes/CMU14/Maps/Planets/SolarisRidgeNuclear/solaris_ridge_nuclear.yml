@@ -60,7 +60,7 @@
   maxRandomOffset: 0
   randomRotation: false
   stations:
-    solaris:
+    Solaris: # CNCMU: must match BecomesStation in the map, case included
       stationProto: StandardUNMCWarship
       components:
         - type: StationNameSetup

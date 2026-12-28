@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
+using Content.Server._RMC14.Xenonids.Watch;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Xenonids;
@@ -8,6 +9,7 @@ using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.HiveLeader;
 using Content.Shared._RMC14.Xenonids.ManageHive;
+using Content.Shared._RMC14.Xenonids.Watch;
 using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -147,7 +149,27 @@ public sealed class CMUShrikeTest : GameTest
     }
 
     [Test]
-    public async Task HiveWaitsThreeMinutesAfterItsShrikeDies()
+    public async Task WatchesTheHiveWithoutAQueen()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var hives = Server.System<SharedXenoHiveSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var shrike = SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords);
+            var sister = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords);
+            hives.SetHive(shrike, hive);
+            hives.SetHive(sister, hive);
+            Server.PlayerMan.SetAttachedEntity(ServerSession!, shrike);
+
+            Server.System<XenoWatchSystem>().Watch(shrike, sister);
+            Assert.That(SEntMan.TryGetComponent(shrike, out XenoWatchingComponent? watching), Is.True);
+            Assert.That(watching!.Watching, Is.EqualTo(sister));
+        });
+    }
+
+    [Test]
+    public async Task HiveWaitsFiveMinutesAfterItsShrikeDies()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
@@ -161,7 +183,7 @@ public sealed class CMUShrikeTest : GameTest
             Assert.That(shrikes.GetRespawnCooldown(hive), Is.EqualTo(TimeSpan.Zero));
 
             Server.System<MobStateSystem>().ChangeMobState(shrike, MobState.Dead);
-            Assert.That(shrikes.GetRespawnCooldown(hive), Is.EqualTo(TimeSpan.FromMinutes(3)));
+            Assert.That(shrikes.GetRespawnCooldown(hive), Is.EqualTo(TimeSpan.FromMinutes(5)));
             Assert.That(shrikes.GetRespawnCooldown(otherHive), Is.EqualTo(TimeSpan.Zero));
         });
     }

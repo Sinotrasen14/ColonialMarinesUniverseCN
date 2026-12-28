@@ -1,6 +1,7 @@
 using System.Linq; // CMU14
 using Content.Server.Chat.Systems;
 using Content.Server.Popups;
+using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike; // CMU14
 using Content.Shared.CMU14.Xenomorphs.Pathogen; // CMU14
 using Content.Shared._RMC14.TacticalMap; // CMU14
 using Content.Shared._RMC14.Xenonids;
@@ -264,7 +265,10 @@ public sealed partial class XenoWatchSystem : SharedXenoWatchSystem
     {
         // CMU14: pathogens have no queen, their Overmind is the evolution granter that keeps the hivemind up,
         // so watching follows the same rule as hivemind chat.
-        if (_xenoEvolution.HasLiving<XenoEvolutionGranterComponent>(1, null, _hive.GetHive(xeno)))
+        // CNCMU: a living Shrike keeps the hive in touch as well as a Queen does.
+        var hive = _hive.GetHive(xeno);
+        if (_xenoEvolution.HasLiving<XenoEvolutionGranterComponent>(1, null, hive) ||
+            _xenoEvolution.HasLiving<CMUXenoShrikeComponent>(1, null, hive))
             return true;
 
         _popup.PopupEntity(Loc.GetString("rmc-no-queen-hivemind-chat"), xeno, xeno, PopupType.MediumCaution);

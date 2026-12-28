@@ -88,12 +88,13 @@ public sealed class CMUPresetVoteTest : GameTest
     }
 
     [Test]
-    public async Task DefaultVoteOffersCrashAndHidesDistressSignal()
+    public async Task DefaultVoteOffersNuclearWarAndHidesCrashAndDistressSignal()
     {
         await Server.WaitAssertion(() =>
         {
             var vote = CreatePresetVote();
-            Assert.That(vote.VotesPerOption.ContainsKey("Crash"), Is.True);
+            Assert.That(vote.VotesPerOption.ContainsKey("NuclearWar"), Is.True);
+            Assert.That(vote.VotesPerOption.ContainsKey("Crash"), Is.False);
             Assert.That(vote.VotesPerOption.ContainsKey("DistressSignal"), Is.False);
             vote.Cancel();
             Votes.Update();
