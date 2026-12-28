@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client.CMU14.ZLevels.Core;
 using Content.Shared._RMC14.Admin.AdminGhost;
 using Content.Shared.CMU14.Weather;
 using Content.Shared.Ghost.Components;
@@ -52,6 +53,13 @@ public sealed class CMUWeatherFullscreenOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
+        // Lower floors, cameras and other viewports must not draw the vignette or advance its fade.
+        if (!_entity.TryGetComponent(_player.LocalEntity, out EyeComponent? eye) ||
+            !args.Viewport.Eye.IsPlayerView(eye.Eye))
+        {
+            return false;
+        }
+
         var targetAlpha = 0f;
         var hasTarget = TryGetOverlay(args, out var overlay, out var alpha, out var clearHalfSize, out var fullHalfSize);
         if (hasTarget)
@@ -99,16 +107,16 @@ public sealed class CMUWeatherFullscreenOverlay : Overlay
         clearHalfSize = default;
         fullHalfSize = default;
 
-        // Only the local living mob, on its own viewport.
+        // Only the local living mob, and not while its eye is watching another map. The eye's own map is
+        // compared because looking up a floor draws the final pass on the map above.
         if (_player.LocalEntity is not { } player ||
             _entity.HasComponent<GhostComponent>(player) ||
             _entity.HasComponent<RMCAdminGhostComponent>(player) ||
             !_entity.HasComponent<MobStateComponent>(player) ||
             !_entity.TryGetComponent(player, out TransformComponent? xform) ||
             !_entity.TryGetComponent(player, out EyeComponent? eye) ||
-            args.Viewport.Eye != eye.Eye ||
             xform.MapUid is not { } mapUid ||
-            xform.MapID != args.MapId)
+            xform.MapID != eye.Eye.Position.MapId)
         {
             return false;
         }
