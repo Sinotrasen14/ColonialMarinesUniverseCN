@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.NPC.Components;
+using Content.Shared._RMC14.Xenonids.Charge;
 using Content.Shared._RMC14.Xenonids.Construction.Events;
 using Content.Shared._RMC14.Xenonids.Crippling;
 using Content.Shared._RMC14.Xenonids.Empower;
@@ -12,10 +13,12 @@ using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Xenonids.Projectile.Bone;
 using Content.Shared._RMC14.Xenonids.Punch;
 using Content.Shared._RMC14.Xenonids.ScissorCut;
+using Content.Shared._RMC14.Xenonids.Soak;
 using Content.Shared._RMC14.Xenonids.Stab;
 using Content.Shared._RMC14.Xenonids.Stomp;
 using Content.Shared._RMC14.Xenonids.Sweep;
 using Content.Shared._RMC14.Xenonids.Weeds;
+using Content.Shared._RMC14.Shields;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Events;
@@ -76,6 +79,9 @@ public sealed partial class CMUQueenSwarmSystem
                                    leap.Range >= FixedPoint2.New(distance) &&
                                    (!leap.KnockdownRequiresInvisibility || HasComp<XenoActiveInvisibleComponent>(member)),
             XenoTurnInvisibleActionEvent => distance > 2 && !HasComp<XenoActiveInvisibleComponent>(member),
+            XenoChargeActionEvent => distance is > 2.5f and <= 6,
+            XenoDefensiveShieldActionEvent => distance <= 3,
+            XenoSoakActionEvent => distance <= 3,
             XenoLungeActionEvent => distance is > 1.5f and <= 5,
             XenoBoneChipsActionEvent => distance > 1.5f,
             XenoHeadbuttActionEvent => distance <= 3,

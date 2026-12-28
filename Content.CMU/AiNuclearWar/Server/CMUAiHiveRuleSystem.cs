@@ -171,23 +171,28 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
                 return;
 
             rule.Xenos[xeno] = role;
-            foreach (var state in new[] { MobState.Critical, MobState.Dead })
-            {
-                if (_thresholds.TryGetThresholdForState(xeno, state, out var damage))
-                    _thresholds.SetMobStateThreshold(xeno, damage.Value * rule.Health, state);
-            }
+            ScaleHealth(xeno, rule.Health);
         }
     }
 
-    /// <summary>Living human players on the planet.</summary>
-    private List<EntityUid> Humans()
+    private void ScaleHealth(EntityUid xeno, float health)
+    {
+        foreach (var state in new[] { MobState.Critical, MobState.Dead })
+        {
+            if (_thresholds.TryGetThresholdForState(xeno, state, out var damage))
+                _thresholds.SetMobStateThreshold(xeno, damage.Value * health, state);
+        }
+    }
+
+    /// <summary>Living human players, on the planet or anywhere.</summary>
+    private List<EntityUid> Humans(bool planetOnly = true)
     {
         var humans = new List<EntityUid>();
         var query = EntityQueryEnumerator<ActorComponent, MobStateComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var mob, out var xform))
         {
             if (_mobState.IsAlive(uid, mob) && !HasComp<XenoComponent>(uid) && !HasComp<CMUEordFighterComponent>(uid) &&
-                _planet.IsOnPlanetLevel(xform))
+                (!planetOnly || _planet.IsOnPlanetLevel(xform)))
                 humans.Add(uid);
         }
 

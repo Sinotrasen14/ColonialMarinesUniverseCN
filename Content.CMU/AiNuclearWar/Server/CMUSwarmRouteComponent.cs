@@ -1,0 +1,15 @@
+using Robust.Shared.Map;
+
+namespace Content.Server.CMU14.Xenomorphs.Swarm;
+
+/// <summary>The way a hunting swarm member takes to a target too far off for ordinary steering.</summary>
+[RegisterComponent]
+public sealed partial class CMUSwarmRouteComponent : Component
+{
+    public readonly Queue<EntityCoordinates> Points = new();
+
+    /// <summary>Where the target was when the route was planned.</summary>
+    public MapCoordinates Target;
+    public bool Pending;
+    public TimeSpan NextRequest;
+}

@@ -59,6 +59,10 @@ public sealed class AStarPathRequest : PathRequest
     /// </summary>
     public float Distance;
 
+    /// <summary>CNCMU: nodes a long-range request may expand over all ticks, instead of the usual limit.</summary>
+    public int? MaxNodes;
+    public int Expanded;
+
     public AStarPathRequest(
         EntityCoordinates start,
         EntityCoordinates end,

@@ -85,6 +85,16 @@ public sealed partial class CMUQueenSwarmSystem
         SetOrder(member, agent, order);
     }
 
+    /// <summary>Sends a member after a mob on its own, unless it already is.</summary>
+    public void HuntOnly(EntityUid member, EntityUid target)
+    {
+        if (TryComp(member, out CMUSwarmAgentComponent? agent) && agent.Order is { Hunt: true } order &&
+            order.Flags.Contains(target))
+            return;
+
+        GiveHunt(member, HuntMob(target));
+    }
+
     /// <summary>Lets a hunter roam where it is.</summary>
     public void EndHunt(EntityUid member)
     {

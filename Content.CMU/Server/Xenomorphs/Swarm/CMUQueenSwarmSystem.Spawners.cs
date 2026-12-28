@@ -35,10 +35,14 @@ public sealed partial class CMUQueenSwarmSystem
             return null;
 
         var controller = EnsureComp<CMUSwarmControllerComponent>(hive);
-        var member = Spawn(caste, Transform(home).Coordinates);
+        // CNCMU: marked before it initializes, like a caste made for the swarm. Otherwise a playable caste
+        // has already lost its mover for having no player, and never takes a step.
+        // var member = Spawn(caste, Transform(home).Coordinates);
+        var member = EntityManager.CreateEntityUninitialized(caste, Transform(home).Coordinates);
         // The swarm marker turns a playable caste into a swarm NPC: no ghost role, no player input, no death
         // announcement, and no attacking nested or facehugged hosts.
         EnsureComp<CMUSwarmLesserComponent>(member);
+        EntityManager.InitializeAndStartEntity(member);
         Enlist(hive, home, controller, member);
         return member;
     }

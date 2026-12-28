@@ -202,6 +202,13 @@ public sealed partial class CMUQueenSwarmSystem
 
     private void MoveTo(EntityUid member, EntityCoordinates destination, float range)
     {
+        // CNCMU: hunters cross the whole map.
+        if (!TryFollowRoute(member, destination))
+            SteerTo(member, destination, range);
+    }
+
+    private void SteerTo(EntityUid member, EntityCoordinates destination, float range)
+    {
         if (Reached(member, destination, range))
         {
             _steering.Unregister(member);
