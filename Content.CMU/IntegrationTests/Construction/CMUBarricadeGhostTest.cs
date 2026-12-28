@@ -1,4 +1,7 @@
 using Content.IntegrationTests.Tests.Interaction;
+using Content.Shared._RMC14.Construction;
+using Content.Shared._RMC14.Marines.Skills;
+using Content.Shared.Construction;
 using Content.Shared.Construction.Prototypes;
 using Robust.Shared.Maths;
 
@@ -6,6 +9,35 @@ namespace Content.IntegrationTests.CMU14.Construction;
 
 public sealed class CMUBarricadeGhostTest : InteractionTest
 {
+    [TestCase("AU14BarricadeMetal", "RMCMetalBarricadeBuild", "CMSheetMetal", 1)]
+    [TestCase("AU14BarricadeMetalDoor", "RMCMetalBarricadeFoldableBuild", "CMSheetMetal", 0)]
+    [TestCase("AU14BarricadePlasteel", "RMCPlasteelBarricadeBuild", "CMSheetPlasteel", 4)]
+    [TestCase("AU14BarricadePlasteel", "RMCPlasteelBarricadeBuild", "CMSheetPlasteel", 0)]
+    [TestCase("AU14BarricadePlasteelDoor", "RMCPlasteelBarricadeFoldableBuild", "CMSheetPlasteel", 2)]
+    [TestCase("AU14BarricadeWood", "RMCWoodenBarricadeBuild", "RMCPlankWood", 4)]
+    public async Task GhostMatchesInHandBuildTime(string barricade, string recipe, string material, int skill)
+    {
+        await Server.WaitPost(() => Server.System<SkillsSystem>().SetSkill(SPlayer, "RMCSkillConstruction", skill));
+        var stack = await PlaceInHands(material, 10);
+        await UseInHand();
+        await RunTicks(5);
+        await SendBui(RMCConstructionUiKey.Key, new RMCConstructionBuiMsg(recipe, 1), stack);
+        var inHand = ActiveDoAfters.Single().Args;
+        Assert.That(inHand.Event, Is.TypeOf<RMCConstructionBuildDoAfterEvent>());
+        await CancelDoAfters();
+        await CloseBui(RMCConstructionUiKey.Key, stack);
+
+        await StartConstruction(barricade + "Recipe");
+        await Interact(awaitDoAfters: false);
+        var ghost = ActiveDoAfters.Single().Args;
+        Assert.That(ghost.Event, Is.TypeOf<InitialConstructionDoAfterEvent>());
+        Assert.That(ghost.Delay, Is.EqualTo(inHand.Delay));
+
+        await AwaitDoAfters();
+        await CheckTargetChange();
+        ClientAssertPrototype(barricade);
+    }
+
     [Test]
     public async Task BuildBothPlannedEdges()
     {
