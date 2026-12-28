@@ -408,7 +408,7 @@
 
 # Cigarettes
 - type: entity
-  parent: CMVendor
+  parent: CMUCompactVendor # CMU14
   id: CMVendorCigs
   name: Cigarette Machine
   description: If you want to get cancer, might as well do it in style!
@@ -876,7 +876,7 @@
 
 # BODA
 - type: entity
-  parent: CMVendor
+  parent: CMUCompactVendor # CMU14
   id: CMVendorSodaSoviet
   name: BODA
   description: An old sweet water vending machine, how did this end up here?
