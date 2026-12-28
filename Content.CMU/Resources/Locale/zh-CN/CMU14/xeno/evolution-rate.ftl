@@ -7,5 +7,5 @@ cmu-xeno-evolution-source-surge = 劫持飞船
 cmu-xeno-evolution-source-unknown = 其他
 cmu-xeno-evolution-source-count = { $name } ×{ $count }
 cmu-xeno-evolution-source-no-ovipositor = 没有女王产卵
-cmu-xeno-evolution-source-shrike = 没有女王产卵，有伯劳
-cmu-xeno-evolution-source-no-shrike = 没有女王产卵，也没有伯劳
+cmu-xeno-evolution-needs-ovipositor = 时间已到，虫巢需要女王产卵才能继续进化。
+cmu-xeno-evolution-needs-ovipositor-queen = 是时候安顿下来产卵，让孩子们成长了。

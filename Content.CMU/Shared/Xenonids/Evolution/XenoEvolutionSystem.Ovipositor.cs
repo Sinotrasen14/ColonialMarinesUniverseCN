@@ -1,20 +1,11 @@
-using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 using Content.Shared.CMU14.Xenonids.Evolution;
 using Content.Shared.FixedPoint;
-using Content.Shared.GameTicking.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._RMC14.Xenonids.Evolution;
 
 public sealed partial class XenoEvolutionSystem
 {
-    /// <summary>The active rule that lets hives evolve without an ovipositor, if any. Rules only exist on the server.</summary>
-    private CMUOvipositorOptionalRuleComponent? CMUOvipositorOptional()
-    {
-        var rules = EntityQueryEnumerator<ActiveGameRuleComponent, CMUOvipositorOptionalRuleComponent>();
-        return rules.MoveNext(out _, out var rule) ? rule : null;
-    }
-
     /// <summary>The points this xeno gains each second. Both the gain itself and the evolution window use this.</summary>
     public CMUEvolutionRate CMUGetEvolutionRate(Entity<XenoEvolutionComponent> xeno)
     {
@@ -47,20 +38,13 @@ public sealed partial class XenoEvolutionSystem
         foreach (var source in rate.Sources)
             rate.PerSecond += source.Amount;
 
-        rate.BeforeMultiplier = rate.PerSecond;
+        rate.WithOvipositor = rate.PerSecond;
 
         var hive = _xenoHive.GetHive(xeno.Owner)?.Owner;
         if (!ignoresOvipositor && LackingOvipositorForHive(hive) && !HasEvolutionIgnoreGranter(xeno))
         {
             rate.LackingOvipositor = true;
-            rate.Multiplier = 0;
-            if (CMUOvipositorOptional() is { } rule)
-            {
-                rate.Shrike = hive != null && HasLiving<CMUXenoShrikeComponent>(1, hive: hive);
-                rate.Multiplier = rate.Shrike ? rule.ShrikeMultiplier : rule.Multiplier;
-            }
-
-            rate.PerSecond *= rate.Multiplier;
+            rate.PerSecond = FixedPoint2.Zero;
         }
 
         rate.Full = xeno.Comp.Points >= xeno.Comp.Max && _gameTicker.RoundDuration() >= _evolutionAccumulatePointsBefore;
@@ -88,14 +72,13 @@ public sealed partial class XenoEvolutionSystem
         }
     }
 
-    /// <summary>Only the server knows the rules and the far away parts of the hive.</summary>
+    /// <summary>Only the server knows the far away parts of the hive.</summary>
     private void CMUUpdateEvolveUi(EntityUid uid)
     {
         if (_net.IsClient || !TryComp(uid, out XenoEvolutionComponent? xeno))
             return;
 
         var rate = CMUGetEvolutionRate((uid, xeno));
-        var stopped = rate.LackingOvipositor && rate.Multiplier <= 0;
-        _ui.SetUiState(uid, XenoEvolutionUIKey.Key, new XenoEvolveBuiState(stopped, rate));
+        _ui.SetUiState(uid, XenoEvolutionUIKey.Key, new XenoEvolveBuiState(rate.LackingOvipositor, rate));
     }
 }

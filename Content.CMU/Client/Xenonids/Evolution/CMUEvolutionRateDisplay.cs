@@ -53,16 +53,8 @@ public static class CMUEvolutionRateDisplay
             AddSource(grid, name, $"+{Format(source.Amount)}");
         }
 
-        if (!rate.LackingOvipositor)
-            return;
-
-        var reason = "cmu-xeno-evolution-source-no-ovipositor";
-        if (rate.Shrike)
-            reason = "cmu-xeno-evolution-source-shrike";
-        else if (rate.Multiplier > 0)
-            reason = "cmu-xeno-evolution-source-no-shrike";
-
-        AddSource(grid, Loc.GetString(reason), $"×{MathF.Round(rate.Multiplier * 100)}%");
+        if (rate.LackingOvipositor)
+            AddSource(grid, Loc.GetString("cmu-xeno-evolution-source-no-ovipositor"), "×0%");
     }
 
     private static void AddSource(GridContainer grid, string name, string amount)

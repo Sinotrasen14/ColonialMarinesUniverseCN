@@ -10,8 +10,8 @@ public sealed class CMUEvolutionRate
 {
     public FixedPoint2 PerSecond;
 
-    /// <summary>The same before <see cref="Multiplier"/>. Points above the maximum drain this fast.</summary>
-    public FixedPoint2 BeforeMultiplier;
+    /// <summary>The same if an ovipositor were not lacking. Points above the maximum drain this fast.</summary>
+    public FixedPoint2 WithOvipositor;
 
     /// <summary>The caste's own gain, or the hijack surge's when that replaces everything else.</summary>
     public FixedPoint2 Base;
@@ -21,13 +21,8 @@ public sealed class CMUEvolutionRate
     /// <summary>Bonuses from the hive, one entry per kind of source.</summary>
     public List<CMUEvolutionSource> Sources = new();
 
-    /// <summary>The hive needs an ovipositor it does not have. Points then come at <see cref="Multiplier"/>, which may be zero.</summary>
+    /// <summary>The hive needs an ovipositor it does not have, so no points come in.</summary>
     public bool LackingOvipositor;
-
-    public float Multiplier = 1;
-
-    /// <summary>A living Shrike softens the lack of an ovipositor.</summary>
-    public bool Shrike;
 
     /// <summary>The points are full and no longer rise.</summary>
     public bool Full;
