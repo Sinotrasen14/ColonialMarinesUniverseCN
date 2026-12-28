@@ -234,7 +234,7 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     [return: NotNullIfNotNull(nameof(presetId))]
     public static string? GetObjectivePreset(string? presetId)
     {
-        return string.Equals(presetId, AuRoundSystem.NuclearPreset, StringComparison.OrdinalIgnoreCase)
+        return Content.Shared.CMU14.NuclearWar.NuclearRules.IsNuclearWar(presetId)
             ? "DistressSignal"
             : presetId;
     }
@@ -244,7 +244,7 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
     {
         return presetId.Equals("DistressSignal", StringComparison.OrdinalIgnoreCase)
             || presetId.Equals("ForceOnForce", StringComparison.OrdinalIgnoreCase)
-            || presetId.Equals(AuRoundSystem.NuclearPreset, StringComparison.OrdinalIgnoreCase);
+            || Content.Shared.CMU14.NuclearWar.NuclearRules.IsNuclearWar(presetId);
     }
 
     private void ScheduleIntelSpawn(MapId mapId)

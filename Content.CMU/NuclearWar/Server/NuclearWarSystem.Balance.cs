@@ -37,7 +37,8 @@ public sealed partial class NuclearWarSystem
 
     private void UpdateBalance(CMUNuclearWarRuleComponent rule)
     {
-        if (Timing.CurTime < rule.NextBalanceCheck || GetBalanceScore() is not { } score)
+        // The score only counts players, and an AI hive has none.
+        if (_aiHive.Active || Timing.CurTime < rule.NextBalanceCheck || GetBalanceScore() is not { } score)
             return;
 
         var auto = _cfg.GetCVar(AU14CCVars.AutoBalance);

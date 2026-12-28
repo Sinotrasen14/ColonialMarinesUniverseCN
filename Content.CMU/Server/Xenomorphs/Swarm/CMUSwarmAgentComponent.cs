@@ -32,6 +32,8 @@ public sealed class CMUSwarmOrder
     public readonly List<EntityUid> Flags = new();
     public EntityUid? Worker;
     public bool Complete;
+    /// <summary>CNCMU: fights whatever it meets on the way, however far from the flag.</summary>
+    public bool Hunt;
     public int NextSlot;
 }
 

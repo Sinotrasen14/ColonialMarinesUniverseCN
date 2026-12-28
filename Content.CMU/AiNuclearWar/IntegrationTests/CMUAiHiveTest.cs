@@ -1,0 +1,137 @@
+using System.Linq;
+using System.Numerics;
+using Content.IntegrationTests.Fixtures;
+using Content.Server.CMU14.AiNuclearWar;
+using Content.Server.CMU14.Round;
+using Content.Server.CMU14.Xenomorphs.Swarm;
+using Content.Server.GameTicking.Presets;
+using Content.Server.NPC.Components;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared.Actions;
+using Content.Shared.CMU14.NuclearWar;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
+
+namespace Content.IntegrationTests.CMU14.AiNuclearWar;
+
+[TestFixture]
+public sealed class CMUAiHiveTest : GameTest
+{
+    [Test]
+    public async Task ModeIsNuclearWarWithoutXenoPlayers()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var ai = SProtoMan.Index<GamePresetPrototype>(NuclearRules.AiPreset);
+            var war = SProtoMan.Index<GamePresetPrototype>(NuclearRules.Preset);
+            Assert.That(ai.SupportedPlanets, Is.EqualTo(war.SupportedPlanets));
+            var rules = ai.Rules.Select(rule => rule.ToString()).ToList();
+            Assert.That(rules, Does.Contain("CMUNuclearWarRule"));
+            Assert.That(rules, Does.Contain("CMUAiHiveRule"));
+            Assert.That(rules, Does.Not.Contain("CMURequireXenoRule"));
+            Assert.That(AuRoundSystem.IsPostRoundstartThreatVotePreset(NuclearRules.AiPreset), Is.False);
+        });
+    }
+
+    [Test]
+    public async Task WavesGrowWithHumansAndTime()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var rule = SEntMan.GetComponent<CMUAiHiveRuleComponent>(SEntMan.SpawnEntity("CMUAiHiveRule", map.GridCoords));
+            Assert.That(rule.Wanted(CMUAiHiveRole.Raider, 12), Is.EqualTo(9));
+            Assert.That(rule.Wanted(CMUAiHiveRole.Guard, 12), Is.EqualTo(3));
+            Assert.That(rule.Wanted(CMUAiHiveRole.Patrol, 12), Is.EqualTo(3));
+            Assert.That(rule.WantedXenos(0), Is.EqualTo(rule.Weeders));
+            Assert.That(rule.WantedXenos(12), Is.EqualTo(15 + rule.Weeders));
+            Assert.That(rule.WantedXenos(500), Is.EqualTo(50 + rule.Weeders));
+
+            while (rule.NextRole(12) is { } role && rule.Xenos.Count < 100)
+                rule.Xenos[SEntMan.SpawnEntity(null, map.GridCoords)] = role;
+            Assert.That(rule.Xenos, Has.Count.EqualTo(rule.WantedXenos(12)));
+            Assert.That(rule.Xenos.Values.Count(role => role == CMUAiHiveRole.Raider), Is.EqualTo(9));
+            Assert.That(rule.Health, Is.EqualTo(0.3f));
+            Assert.That(rule.WaveSize(20, 0), Is.EqualTo(6));
+            Assert.That(rule.WaveSize(20, 18), Is.EqualTo(2));
+            Assert.That(rule.WaveSize(20, 25), Is.Zero);
+
+            Assert.That(rule.Castes(TimeSpan.Zero, 0), Is.SameAs(rule.TierOne));
+            Assert.That(rule.Castes(TimeSpan.FromMinutes(15), 0), Is.SameAs(rule.TierTwo));
+            Assert.That(rule.Castes(TimeSpan.FromMinutes(40), 0), Is.SameAs(rule.TierThree));
+            Assert.That(rule.Castes(TimeSpan.FromMinutes(40), 0.5f), Is.SameAs(rule.TierTwo));
+            Assert.That(rule.Castes(TimeSpan.FromMinutes(40), 0.9f), Is.SameAs(rule.TierOne));
+
+            Assert.That(SProtoMan.Index(rule.Core).HasComp<HiveCoreComponent>(SEntMan.ComponentFactory), Is.True);
+            foreach (var caste in rule.TierOne.Concat(rule.TierTwo).Concat(rule.TierThree).Append(rule.Weeder))
+                Assert.That(SProtoMan.Index(caste).HasComp<XenoComponent>(SEntMan.ComponentFactory), Is.True, caste);
+        });
+    }
+
+    [Test]
+    public async Task WeederPlantsSpacedNodes()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords);
+            var drone = swarm.SpawnMember(hive, home, "CMXenoDrone")!.Value;
+
+            Assert.That(swarm.HasNodePlasma(drone), Is.True);
+            Assert.That(swarm.PlantNode(hive, drone, 7), Is.Not.Null);
+            Assert.That(swarm.NearbyNode(hive, map.GridCoords, 7), Is.Not.Null);
+            Assert.That(swarm.PlantNode(hive, drone, 7), Is.Null, "A node is too close.");
+        });
+    }
+
+    [Test]
+    public async Task FightersUseTheirAbilities()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var actions = Server.System<SharedActionsSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords);
+            var human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(1, 0)));
+            var warrior = swarm.SpawnMember(hive, home, "CMXenoWarrior")!.Value;
+
+            swarm.UseAbility(warrior);
+            Assert.That(actions.GetActions(warrior).Any(action => actions.IsCooldownActive(action.Comp)), Is.False, "It is not fighting.");
+
+            SEntMan.EnsureComponent<NPCMeleeCombatComponent>(warrior).Target = human;
+            swarm.UseAbility(warrior);
+            Assert.That(actions.GetActions(warrior).Any(action => actions.IsCooldownActive(action.Comp)), Is.True);
+        });
+    }
+
+    [Test]
+    public async Task HuntersShareAnOrderUntilTheHuntEnds()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords);
+            var human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(2, 0)));
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
+            var agent = SEntMan.GetComponent<CMUSwarmAgentComponent>(xeno);
+
+            var order = swarm.HuntMob(human);
+            swarm.GiveHunt(xeno, order);
+            Assert.That(agent.Order, Is.SameAs(order));
+            Assert.That(swarm.IsValidHunt(order), Is.True);
+
+            swarm.EndHunt(xeno);
+            Assert.That(agent.Order!.Kind, Is.EqualTo(Content.Shared.CMU14.Xenomorphs.Swarm.CMUSwarmOrderKind.Idle));
+
+            SEntMan.DeleteEntity(human);
+            Assert.That(swarm.IsValidHunt(order), Is.False);
+        });
+    }
+}

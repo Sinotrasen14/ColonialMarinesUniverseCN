@@ -20,7 +20,7 @@ public sealed partial class DropshipSystem
     private static readonly TimeSpan OmahaRetryTime = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan OmahaRampDelay = TimeSpan.FromSeconds(5);
 
-    private bool IsOmahaAutoShuttleRound => _gameTicker.CurrentPreset?.ID == NuclearRules.Preset;
+    private bool IsOmahaAutoShuttleRound => NuclearRules.IsNuclearWar(_gameTicker.CurrentPreset?.ID);
 
     private bool TryGetOmahaAutoShuttle(EntityUid console, out Entity<DropshipComponent> ship,
         out OmahaAutoShuttleComponent cycle)

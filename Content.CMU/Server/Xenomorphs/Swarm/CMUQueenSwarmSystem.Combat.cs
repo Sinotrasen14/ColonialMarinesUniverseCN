@@ -40,7 +40,8 @@ public sealed partial class CMUQueenSwarmSystem
             if (!Transform(member).Coordinates.TryDistance(EntityManager, _transform, Transform(hostile).Coordinates, out var distance))
                 continue;
             if (distance > leash || agent.Aggression == CMUSwarmAggression.Defensive && distance > 3 ||
-                !Within(anchor, hostile, leash) && agent.Order?.Kind != CMUSwarmOrderKind.Idle)
+                !Within(anchor, hostile, leash) && agent.Order is not { Hunt: true } && // CNCMU
+                agent.Order?.Kind != CMUSwarmOrderKind.Idle)
                 continue;
             if (agent.Order?.Kind == CMUSwarmOrderKind.Idle && agent.Home is { } home && !Reached(hostile, home, leash))
                 continue;

@@ -1,0 +1,340 @@
+using System.Linq;
+using Content.Server._RMC14.Rules;
+using Content.Server.CMU14.Eord;
+using Content.Server.CMU14.NuclearWar;
+using Content.Server.CMU14.Xenomorphs.Swarm;
+using Content.Server.GameTicking.Rules;
+using Content.Server.Ghost.Roles.Components;
+using Content.Server.NPC.Components;
+using Content.Shared._RMC14.Rules;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.CMU14.Threats;
+using Content.Shared.GameTicking.Components;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Mobs.Systems;
+using Robust.Shared.Map;
+using Robust.Shared.Player;
+using Robust.Shared.Random;
+
+namespace Content.Server.CMU14.AiNuclearWar;
+
+public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleComponent>
+{
+    [Dependency] private CMDistressSignalRuleSystem _distress = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
+    [Dependency] private RMCPlanetSystem _planet = default!;
+    [Dependency] private CMUQueenSwarmSystem _swarm = default!;
+    [Dependency] private SharedTransformSystem _xforms = default!;
+
+    /// <summary>Another floor counts as this much farther away.</summary>
+    private const float FloorDistance = 40;
+
+    /// <summary>Whether the hive of this round is run without players.</summary>
+    public bool Active => QueryActiveRules().MoveNext(out _, out _, out _, out _);
+
+    /// <summary>Whether the AI hive can still send xenos, so killing the ones alive does not wipe it out.</summary>
+    public bool HoldsOut()
+    {
+        var query = QueryActiveRules();
+        return query.MoveNext(out _, out _, out var rule, out _) && !rule.Failed && !CoreGone(rule);
+    }
+
+    private bool CoreGone(CMUAiHiveRuleComponent rule) => rule.Grown is { } core && TerminatingOrDeleted(core);
+
+    protected override void ActiveTick(EntityUid uid, CMUAiHiveRuleComponent rule, GameRuleComponent gameRule, float frameTime)
+    {
+        if (rule.Failed)
+            return;
+
+        if (Timing.CurTime >= rule.NextAbilities)
+        {
+            rule.NextAbilities = Timing.CurTime + rule.AbilityInterval;
+            UseAbilities(rule);
+        }
+
+        if (Timing.CurTime < rule.NextOrders)
+            return;
+
+        rule.NextOrders = Timing.CurTime + rule.OrderInterval;
+        // The war picks its sites once the planet is there.
+        var wars = EntityQueryEnumerator<CMUNuclearWarRuleComponent, ActiveGameRuleComponent>();
+        if (!wars.MoveNext(out var war, out _) || war.Finished || war.Target == null)
+            return;
+
+        if (rule.Grown == null && !GrowCore(rule, war))
+            return;
+
+        foreach (var xeno in rule.Xenos.Keys.ToArray())
+        {
+            if (!TerminatingOrDeleted(xeno) && _mobState.IsAlive(xeno))
+                continue;
+
+            rule.Xenos.Remove(xeno);
+            rule.PatrolLegs.Remove(xeno);
+        }
+
+        rule.Nodes.RemoveAll(node => TerminatingOrDeleted(node));
+        var humans = Humans();
+        if (CoreGone(rule))
+        {
+            if (!rule.CoreLost)
+            {
+                rule.CoreLost = true;
+                // Nothing is left to guard, so everyone attacks.
+                foreach (var xeno in rule.Xenos.Keys.ToArray())
+                    rule.Xenos[xeno] = CMUAiHiveRole.Raider;
+                ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-ai-nw-core-lost"));
+            }
+        }
+        else if (Timing.CurTime >= rule.NextWave)
+        {
+            rule.NextWave = Timing.CurTime + rule.WaveInterval;
+            SpawnWave(rule, rule.Grown!.Value, humans.Count);
+        }
+
+        GiveOrders(rule, war, humans);
+    }
+
+    private void UseAbilities(CMUAiHiveRuleComponent rule)
+    {
+        foreach (var (xeno, role) in rule.Xenos)
+        {
+            if (TerminatingOrDeleted(xeno) || !_mobState.IsAlive(xeno))
+                continue;
+
+            _swarm.UseAbility(xeno);
+            if (role == CMUAiHiveRole.Weeder && rule.Nodes.Count < rule.MaxNodes &&
+                _swarm.PlantNode(_distress.TheHive, xeno, rule.NodeSpacing) is { } node)
+                rule.Nodes.Add(node);
+        }
+    }
+
+    private bool GrowCore(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war)
+    {
+        if (!TryComp(_distress.TheHive, out HiveComponent? hive) || FindSite() is not { } site)
+        {
+            rule.Failed = true;
+            Log.Error("The AI hive needs a xeno spawn marker on the planet.");
+            return false;
+        }
+
+        var core = Spawn(rule.Core, site);
+        // Nobody plays for this hive, lesser drones and burrowed larva included.
+        RemComp<HiveLesserSpawnerComponent>(core);
+        RemComp<GhostRoleMobSpawnerComponent>(core);
+        RemComp<GhostRoleComponent>(core);
+        _hive.SetHive(core, _distress.TheHive);
+        _hive.SetBurrowedLarvaEnabled((_distress.TheHive, hive), false);
+        // The King's cocoon waits for a player.
+        war.CocoonSpawned = true;
+        rule.Grown = core;
+        Log.Info($"The AI hive grew its core at {site}.");
+        return true;
+    }
+
+    /// <summary>Where players would have started as xenos.</summary>
+    private EntityCoordinates? FindSite()
+    {
+        var leaders = new List<EntityCoordinates>();
+        var others = new List<EntityCoordinates>();
+        var query = EntityQueryEnumerator<ThreatSpawnMarkerComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var marker, out var xform))
+        {
+            if (marker.ThirdParty || marker.ID != string.Empty || !_planet.IsOnPlanetLevel(xform))
+                continue;
+
+            (marker.ThreatMarkerType == ThreatMarkerType.Leader ? leaders : others).Add(xform.Coordinates);
+        }
+
+        var sites = leaders.Count > 0 ? leaders : others;
+        return sites.Count > 0 ? RobustRandom.Pick(sites) : null;
+    }
+
+    private void SpawnWave(CMUAiHiveRuleComponent rule, EntityUid core, int humans)
+    {
+        var size = rule.WaveSize(rule.WantedXenos(humans), rule.Xenos.Count);
+        for (var i = 0; i < size; i++)
+        {
+            if (rule.NextRole(humans) is not { } role)
+                return;
+
+            var caste = role == CMUAiHiveRole.Weeder
+                ? rule.Weeder
+                : RobustRandom.Pick(rule.Castes(GameTicker.RoundDuration(), RobustRandom.NextFloat()));
+            if (_swarm.SpawnMember(_distress.TheHive, core, caste) is not { } xeno)
+                return;
+
+            rule.Xenos[xeno] = role;
+            foreach (var state in new[] { MobState.Critical, MobState.Dead })
+            {
+                if (_thresholds.TryGetThresholdForState(xeno, state, out var damage))
+                    _thresholds.SetMobStateThreshold(xeno, damage.Value * rule.Health, state);
+            }
+        }
+    }
+
+    /// <summary>Living human players on the planet.</summary>
+    private List<EntityUid> Humans()
+    {
+        var humans = new List<EntityUid>();
+        var query = EntityQueryEnumerator<ActorComponent, MobStateComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var mob, out var xform))
+        {
+            if (_mobState.IsAlive(uid, mob) && !HasComp<XenoComponent>(uid) && !HasComp<CMUEordFighterComponent>(uid) &&
+                _planet.IsOnPlanetLevel(xform))
+                humans.Add(uid);
+        }
+
+        return humans;
+    }
+
+    /// <summary>Raiders go for the armed bomb, then for running disk printers, then for the nearest human.</summary>
+    private void GiveOrders(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, List<EntityUid> humans)
+    {
+        var objectives = new List<EntityUid>();
+        if (war.Deadline != null)
+        {
+            if (war.Target is { } bomb && !TerminatingOrDeleted(bomb))
+                objectives.Add(bomb);
+        }
+        else
+        {
+            objectives.AddRange(war.Printers.Where(printer =>
+                TryComp(printer, out CMUNuclearPrinterComponent? comp) && comp.StageEnd != null));
+        }
+
+        foreach (var target in rule.Hunts.Keys.ToArray())
+        {
+            if (TerminatingOrDeleted(target) || !_swarm.IsValidHunt(rule.Hunts[target]))
+                rule.Hunts.Remove(target);
+        }
+
+        foreach (var (xeno, role) in rule.Xenos)
+        {
+            // Guards keep the idle order they start with, which roams around the core.
+            if (role == CMUAiHiveRole.Guard || role == CMUAiHiveRole.Weeder && OrderWeeder(rule, war, xeno))
+                continue;
+
+            if (role == CMUAiHiveRole.Patrol)
+            {
+                OrderPatrol(rule, war, xeno);
+                continue;
+            }
+
+            var goals = objectives.Count > 0 ? objectives : humans;
+            if (Nearest(xeno, goals) is not { } target)
+            {
+                _swarm.EndHunt(xeno);
+                continue;
+            }
+
+            Send(rule, xeno, target, objectives.Count > 0);
+        }
+
+        foreach (var objective in objectives)
+            _swarm.TryUseObject(rule.Xenos.Keys, objective);
+    }
+
+    /// <returns>Whether there was a target to reach.</returns>
+    private bool Send(CMUAiHiveRuleComponent rule, EntityUid xeno, EntityUid target, bool anchored)
+    {
+        if (!rule.Hunts.TryGetValue(target, out var order))
+        {
+            var made = anchored ? _swarm.HuntObject(_distress.TheHive, target) : _swarm.HuntMob(target);
+            if (made == null)
+                return false;
+
+            rule.Hunts[target] = order = made;
+        }
+
+        _swarm.GiveHunt(xeno, order);
+        return true;
+    }
+
+    /// <summary>Weeders walk to the nearest printer or bomb without a node, planting on the way.</summary>
+    /// <returns>False once there is nothing left to grow towards, when they raid like the others.</returns>
+    private bool OrderWeeder(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, EntityUid xeno)
+    {
+        if (CoreGone(rule) || rule.Nodes.Count >= rule.MaxNodes)
+            return false;
+
+        var goals = war.Printers.ToList();
+        if (war.Target is { } bomb)
+            goals.Add(bomb);
+        goals.RemoveAll(goal => TerminatingOrDeleted(goal) || rule.Unweedable.Contains(goal) ||
+                                _swarm.NearbyNode(_distress.TheHive, Transform(goal).Coordinates, rule.NodeSpacing) != null);
+        if (Nearest(xeno, goals) is not { } target)
+            return false;
+
+        if (!_swarm.HasNodePlasma(xeno))
+        {
+            // Plasma only comes back on weeds.
+            if (!_swarm.OnOwnWeeds(xeno))
+                return Send(rule, xeno, rule.Grown!.Value, true);
+
+            _swarm.HoldStill(xeno, rule.OrderInterval * 2);
+            return true;
+        }
+
+        // It plants as it walks, so being this close without a node nearby means it could not.
+        if (_xforms.InRange(Transform(xeno).Coordinates, Transform(target).Coordinates, 4) &&
+            !HasComp<NPCMeleeCombatComponent>(xeno) ||
+            !Send(rule, xeno, target, true))
+        {
+            rule.Unweedable.Add(target);
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Patrols walk from stop to stop for as long as they live, fighting whoever they meet.</summary>
+    private void OrderPatrol(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, EntityUid xeno)
+    {
+        if (rule.PatrolOrder is not { } order || !_swarm.IsValidHunt(order))
+        {
+            var stops = new List<EntityUid> { rule.Grown!.Value };
+            stops.AddRange(war.Printers);
+            if (war.Target is { } bomb)
+                stops.Add(bomb);
+            stops.RemoveAll(stop => TerminatingOrDeleted(stop));
+            if (_swarm.PatrolObjects(_distress.TheHive, stops) is not { } made)
+                return;
+
+            rule.PatrolOrder = order = made;
+        }
+
+        if (_swarm.GivePatrol(xeno, order, rule.NextPatrolStop))
+            rule.NextPatrolStop++;
+
+        var stopNow = _swarm.PatrolStop(xeno);
+        if (!rule.PatrolLegs.TryGetValue(xeno, out var leg) || leg.Stop != stopNow)
+            rule.PatrolLegs[xeno] = (stopNow, Timing.CurTime);
+        else if (Timing.CurTime >= leg.Since + rule.PatrolTimeout)
+            _swarm.SkipPatrolStop(xeno);
+    }
+
+    private EntityUid? Nearest(EntityUid xeno, List<EntityUid> targets)
+    {
+        EntityUid? nearest = null;
+        var best = float.MaxValue;
+        var from = _xforms.GetMapCoordinates(xeno);
+        foreach (var target in targets)
+        {
+            var to = _xforms.GetMapCoordinates(target);
+            var distance = (to.Position - from.Position).Length() + (to.MapId == from.MapId ? 0 : FloorDistance);
+            if (distance >= best)
+                continue;
+
+            nearest = target;
+            best = distance;
+        }
+
+        return nearest;
+    }
+}

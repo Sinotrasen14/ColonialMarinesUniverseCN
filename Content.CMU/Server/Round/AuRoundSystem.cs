@@ -39,7 +39,8 @@ namespace Content.Server.CMU14.Round
         internal const string DistressSignalPresetId = "DistressSignal";
         internal const string NuclearPreset = Content.Shared.CMU14.NuclearWar.NuclearRules.Preset;
         internal const string CrashPreset = Content.Shared.CMU14.NuclearWar.NuclearRules.CrashPreset;
-        private bool UsesDistressRoster => _selectedPreset?.ID is DistressSignalPresetId or NuclearPreset;
+        private bool UsesDistressRoster => _selectedPreset?.ID == DistressSignalPresetId ||
+            Content.Shared.CMU14.NuclearWar.NuclearRules.IsNuclearWar(_selectedPreset?.ID);
 
         /// <summary>Distress Signal only schedules more than one survivor group above this many players.</summary>
         internal const int DistressSignalMultipleSurvivorGroupsMinPlayers = 100;
@@ -54,6 +55,7 @@ namespace Content.Server.CMU14.Round
         {
             "ForceOnForce",
             "Insurgency",
+            Content.Shared.CMU14.NuclearWar.NuclearRules.AiPreset, // CNCMU: its hive is run by CMUAiHiveRule
         };
 
         private static readonly HashSet<string> PostRoundstartThreatVotePresets = new(StringComparer.OrdinalIgnoreCase)
@@ -486,7 +488,7 @@ namespace Content.Server.CMU14.Round
             if (_state.DistressSignalThirdPartiesLocked &&
                 UsesDistressRoster)
             {
-                if (_selectedPreset?.ID != NuclearPreset)
+                if (!Content.Shared.CMU14.NuclearWar.NuclearRules.IsNuclearWar(_selectedPreset?.ID))
                     FillLockedDistressSignalThirdPartiesForSelectedThreat();
                 _sawmill.Debug(
                     $"[AuRoundSystem] Keeping pre-round Distress Signal third-party selection: selected={
@@ -837,7 +839,7 @@ namespace Content.Server.CMU14.Round
 
             foreach (var threatId in _selectedPlanet.AllowedThreats)
             {
-                if (_selectedPreset?.ID == NuclearPreset && threatId.Id != "XenoThreat")
+                if (Content.Shared.CMU14.NuclearWar.NuclearRules.IsNuclearWar(_selectedPreset?.ID) && threatId.Id != "XenoThreat")
                     continue;
                 if (!_prototypeManager.TryIndex(threatId, out ThreatPrototype? threat) ||
                     !ThreatVoteSelection.IsThreatAllowed(
@@ -919,7 +921,7 @@ namespace Content.Server.CMU14.Round
                 out var additionalBodyCount,
                 DistressSignalRandomThirdPartyShare));
 
-            if (_selectedPreset?.ID != NuclearPreset)
+            if (!Content.Shared.CMU14.NuclearWar.NuclearRules.IsNuclearWar(_selectedPreset?.ID))
                 RollRareThirdPartyArrivals(candidates, selected);
             else
                 selected.RemoveAll(party => !party.RoundStart || !party.AnnounceAsSurvivors);

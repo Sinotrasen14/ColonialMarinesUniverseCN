@@ -130,7 +130,7 @@ namespace Content.Server.GameTicking
 
         private void SendServerMessage(string message)
         {
-            var wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", message));
+            var wrappedMessage = Loc.GetString("chat-manager-server-wrap-message", ("message", Robust.Shared.Utility.FormattedMessage.EscapeText(message))); // CNCMU: a mode title may have brackets
             _chatManager.ChatMessageToAll(ChatChannel.Server, message, wrappedMessage, default, false, true);
         }
 

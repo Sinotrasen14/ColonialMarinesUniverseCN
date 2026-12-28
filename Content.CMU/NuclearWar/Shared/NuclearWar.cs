@@ -6,6 +6,12 @@ namespace Content.Shared.CMU14.NuclearWar;
 public static class NuclearRules
 {
     public const string Preset = "NuclearWar";
+    /// <summary>Nuclear War against a hive without players; see Content.CMU/AiNuclearWar.</summary>
+    public const string AiPreset = "NuclearWarAI";
+    /// <summary>Whether this is Nuclear War, against players or the AI. Crash is not.</summary>
+    public static bool IsNuclearWar(string? preset) =>
+        string.Equals(preset, Preset, StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(preset, AiPreset, StringComparison.OrdinalIgnoreCase);
     public const string CrashPreset = "Crash";
     public const string CrashShipMap = "CMUOmahaCrash";
     public const int CrashArrivalSeconds = 600;

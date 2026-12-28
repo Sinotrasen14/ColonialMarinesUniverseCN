@@ -1,0 +1,69 @@
+# Nuclear War against a hive without players. The code is in Content.CMU/AiNuclearWar.
+- type: gamePreset
+  id: NuclearWarAI
+  alias: [nuclearwarai, nwai]
+  name: cmu-ai-nw-title
+  description: cmu-ai-nw-description
+  showInVote: true
+  allowDiggingDown: false
+  requiresGovforVote: true
+  dropshipFabricatorStartingPoints: 12000
+  supportedPlanets:
+  - CMUPlanetFortMcNeilNuclear
+  - CMUPlanetSolarisRidgeNuclear
+  - CMUPlanetChancesClaimNuclear
+  - CMUPlanetPortNereidNuclear
+  - CMUPlanetLV624Nuclear
+  rules:
+  - PlatoonSpawn
+  - RemoveAllJobs
+  - AddGovfor
+  - AddGovforAuxiliaryStaffDistress
+  - CMUNuclearWarRule
+  - CMUAiHiveRule
+  - CMUEordRule
+
+- type: entity
+  parent: BaseGameRule
+  id: CMUAiHiveRule
+  components:
+  - type: CMUAiHiveRule
+    core: CMUAiHiveCore
+    # Per living human player on the planet, up to maxHumans. The weeders come on top.
+    raidersPerHuman: 0.75
+    guardsPerHuman: 0.25
+    patrolsPerHuman: 0.25
+    maxHumans: 40
+    health: 0.3
+    waveInterval: 60
+    tierTwoAfter: 720
+    tierThreeAfter: 1800
+    weeder: CMXenoDrone
+    weeders: 2
+    nodeSpacing: 7
+    maxNodes: 60
+    # The AI always closes in, so these are the castes that fight up close.
+    tierOne:
+    - CMXenoDrone
+    - CMXenoRunner
+    - CMXenoDefender
+    tierTwo:
+    - CMXenoWarrior
+    - CMXenoLurker
+    tierThree:
+    - CMXenoRavager
+    - CMXenoCrusher
+
+- type: entity
+  parent: HiveCoreXeno
+  id: CMUAiHiveCore
+  suffix: AI hive
+  components:
+  # Nobody repairs it or grows a new one, so it takes more than a player's core.
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 4000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

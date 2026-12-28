@@ -5,6 +5,7 @@ using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.ManageHive.Boons;
 using Content.Shared._RMC14.Xenonids.Parasite;
+using Content.Server.CMU14.AiNuclearWar;
 using Content.Server.CMU14.RoundStatistics;
 using Content.Server.CMU14.Threats;
 using Content.Server.CMU14.Threats.Rules;
@@ -47,6 +48,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
     [Dependency] private BioscanSystem _bioscan = default!;
     [Dependency] private RMCPlanetSystem _planet = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
+    [Dependency] private CMUAiHiveRuleSystem _aiHive = default!;
     /// <summary>Game maps whose surface grid hosts the war; markers on it pick the sites.</summary>
     private static readonly HashSet<string> SurfaceMaps = ["SolarisRidgeNuclear", "ChancesClaimNuclear", "FortMcNeilNuclear", "PortNereidNuclear", "LV624Nuclear"];
     private EntityUid? _surface;
@@ -433,7 +435,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
             }
         }
 
-        var livingXeno = livingXenos > 0;
+        var livingXeno = livingXenos > 0 || _aiHive.HoldsOut();
         if (!rule.HadXenos && livingXeno)
             ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-hive"));
         if (rule.CheckElimination(livingMarine, livingXeno) is { } winner)

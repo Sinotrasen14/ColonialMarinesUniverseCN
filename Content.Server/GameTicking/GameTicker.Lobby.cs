@@ -140,7 +140,7 @@ namespace Content.Server.GameTicking
                 ("govforPlatoon", govforPlatoonDisplay),
                 ("opforPlatoon", opforPlatoonDisplay),
                 ("mapName", GetPlanetMapName()),
-                ("gmTitle", gmTitle),
+                ("gmTitle", Robust.Shared.Utility.FormattedMessage.EscapeText(gmTitle)), // CNCMU: a title may have brackets
                 ("desc", desc));
         }
 

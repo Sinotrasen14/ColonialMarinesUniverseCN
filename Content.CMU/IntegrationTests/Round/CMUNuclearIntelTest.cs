@@ -9,6 +9,7 @@ public sealed class CMUNuclearIntelTest : GameTest
     [TestCase("DistressSignal", true)]
     [TestCase("ForceOnForce", true)]
     [TestCase("NuclearWar", true)]
+    [TestCase("NuclearWarAI", true)]
     [TestCase("Crash", false)]
     public void OnlySomeModesGetIntel(string preset, bool intel)
     {
@@ -16,6 +17,7 @@ public sealed class CMUNuclearIntelTest : GameTest
     }
 
     [TestCase("NuclearWar", "DistressSignal")]
+    [TestCase("NuclearWarAI", "DistressSignal")]
     [TestCase("DistressSignal", "DistressSignal")]
     [TestCase("ForceOnForce", "ForceOnForce")]
     [TestCase("Crash", "Crash")]
