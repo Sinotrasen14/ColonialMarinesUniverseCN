@@ -7,12 +7,12 @@ namespace Content.IntegrationTests.CMU.ShipWeapons;
 
 public sealed class CMUShipImpactTest : GameTest
 {
-    [TestCase("CMU120mmHEBarrage", "Plating", 1)]
-    [TestCase("CMU120mmHEBarrage", null, 0)]
-    [TestCase("CMU120mmHEBarrage", "CMURoofDestroyable", 1)]
-    [TestCase("CMUPrecisionStrike", "CMURoofDestroyable", 0)]
-    [TestCase("CMUPrecisionStrike", "Plating", 1)]
-    public async Task StrikeMarksFirstBlockingSurface(string weapon, string? roof, int expectedDepth)
+    [TestCase("CMU120mmHEBarrage", "Plating")]
+    [TestCase("CMU120mmHEBarrage", null)]
+    [TestCase("CMU120mmHEBarrage", "CMURoofDestroyable")]
+    [TestCase("CMUPrecisionStrike", "CMURoofDestroyable")]
+    [TestCase("CMUPrecisionStrike", "Plating")]
+    public async Task ExplosiveStrikeMarksLowestSurface(string weapon, string? roof)
     {
         var surface = await Pair.CreateTestMap();
         var cave = await Pair.CreateTestMap();
@@ -51,7 +51,7 @@ public sealed class CMUShipImpactTest : GameTest
                     if (meta.EntityPrototype?.ID == "RMCLaserDropshipTarget")
                         markers.Add(xform.MapUid);
                 }
-                Assert.That(markers, Is.EqualTo(new[] { expectedDepth == 1 ? upper.MapUid : surface.MapUid }));
+                Assert.That(markers, Is.EqualTo(new[] { cave.MapUid }));
             }
             finally
             {
@@ -96,7 +96,11 @@ public sealed class CMUShipImpactTest : GameTest
                     if (meta.EntityPrototype?.ID == "RMCExplosionEffectClusterOB")
                         effects.Add(Server.System<SharedTransformSystem>().GetMapCoordinates(uid));
                 }
-                Assert.That(effects, Is.EqualTo(new[] { maps.GridTileToWorld(upper.Grid.Owner, upper.Grid.Comp, firstShell) }));
+                Assert.That(effects, Is.EquivalentTo(new[]
+                {
+                    maps.GridTileToWorld(upper.Grid.Owner, upper.Grid.Comp, firstShell),
+                    maps.GridTileToWorld(surface.Grid.Owner, surface.Grid.Comp, firstShell),
+                }));
             }
             finally
             {
