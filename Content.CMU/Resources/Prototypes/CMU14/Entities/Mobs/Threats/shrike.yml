@@ -38,6 +38,9 @@
     - ActionXenoPheromones
     - CMUActionXenoWordShrike
     - ActionXenoPsychicWhisper
+    - ActionXenoGiveOrder
+    - ActionXenoLeader
+    - ActionXenoManageHive
     - ActionXenoTransferPlasma
     - ActionXenoOrderConstruction
     - ActionXenoPlantWeeds
@@ -76,6 +79,10 @@
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
+  # CNCMU: leads the hive while there is no Queen
+  - type: DropshipHijacker
+  - type: ManageHive
+  - type: HiveLeaderGranter
   - type: XenoAcid
   - type: XenoDevour
   - type: XenoPheromones

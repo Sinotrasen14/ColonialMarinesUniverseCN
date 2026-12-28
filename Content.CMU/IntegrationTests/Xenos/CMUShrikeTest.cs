@@ -1,10 +1,13 @@
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
+using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared._RMC14.Xenonids.HiveLeader;
+using Content.Shared._RMC14.Xenonids.ManageHive;
 using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -111,6 +114,20 @@ public sealed class CMUShrikeTest : GameTest
             Assert.That(xeno.DisplayTier, Is.EqualTo(4));
             Assert.That(xeno.Tier, Is.Zero, "takes no tier 3 slot");
             Assert.That(xeno.BypassTierCount, Is.True);
+        });
+    }
+
+    [Test]
+    public async Task LeadsTheHiveLikeAQueen()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var shrike = SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords);
+            Assert.That(SEntMan.GetComponent<DropshipHijackerComponent>(shrike).IsHumanHijacker, Is.False);
+            Assert.That(SEntMan.HasComponent<ManageHiveComponent>(shrike), Is.True);
+            Assert.That(SEntMan.HasComponent<HiveLeaderGranterComponent>(shrike), Is.True);
+            Assert.That(SEntMan.HasComponent<XenoEvolutionGranterComponent>(shrike), Is.False, "she is no Queen");
         });
     }
 
