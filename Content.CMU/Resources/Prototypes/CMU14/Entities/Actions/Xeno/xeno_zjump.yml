@@ -2,7 +2,7 @@
   parent: ActionXenoBase
   id: CMUActionXenoZJump
   name: Z-Jump
-  description: Leap upward and forward, crossing to the Z level above if the path is clear.
+  description: Leap up and forward to the next level if clear. Xenos can ram a gunship to damage its hull.
   components:
   - type: Action
     itemIconStyle: NoItem

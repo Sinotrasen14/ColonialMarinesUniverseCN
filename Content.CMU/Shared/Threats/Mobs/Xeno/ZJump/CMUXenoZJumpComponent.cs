@@ -10,6 +10,9 @@ public sealed partial class CMUXenoZJumpComponent : Component
     [AutoNetworkedField]
     public EntityUid? TakeoffMap;
 
+    // Server only. One jump can touch multiple fixtures before the xeno lands.
+    public bool HitGunship;
+
     [DataField, AutoNetworkedField]
     public EntityUid? Action;
 

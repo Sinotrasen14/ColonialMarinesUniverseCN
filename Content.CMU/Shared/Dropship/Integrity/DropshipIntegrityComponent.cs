@@ -70,6 +70,10 @@ public sealed partial class DropshipIntegrityComponent : Component
     [DataField]
     public float XenoAcidProjectileDamageMultiplier = 4f;
 
+    /// <summary>Hull damage per Z-jump impact, keyed by xeno tier.</summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<int, float> XenoJumpDamage = new() { [1] = 30f, [2] = 60f, [3] = 100f };
+
     [DataField]
     public SoundSpecifier ImpactSound = new SoundPathSpecifier("/Audio/_RMC14/Effects/metal_crash.ogg",
         AudioParams.Default.WithVolume(-2));
@@ -147,8 +151,12 @@ public sealed partial class DropshipIntegrityComponent : Component
 /// Keeping the damage subscription on this marker avoids claiming the global
 /// DamageableComponent event pair used by other systems.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class DropshipHullComponent : Component;
+
+/// <summary>Damage to the shared hull from a physical hit that bypasses individual part health.</summary>
+[ByRefEvent]
+public readonly record struct CMUXenoHullDamageEvent(float Damage);
 
 /// <summary>
 /// Stores the damage components that are added to an otherwise invincible
