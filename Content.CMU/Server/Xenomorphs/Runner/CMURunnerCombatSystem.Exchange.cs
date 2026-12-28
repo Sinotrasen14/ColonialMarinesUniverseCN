@@ -146,7 +146,7 @@ public sealed partial class CMURunnerCombatSystem
             {
                 if (range <= availableRange || !UsefulAttack(uid, target, action) || ReadyAction(uid, action) == null)
                     continue;
-                availableRange = range;
+                availableRange = Math.Max(availableRange, EffectiveReach(uid, action.Id, range));
             }
             contact = MathF.Min(contact, MathF.Max(0, gap - availableRange) / approachSpeed);
             if (ranged && availableRange >= gap && measured > 0)
@@ -1386,7 +1386,7 @@ public sealed partial class CMURunnerCombatSystem
         // point, even if it entered the pass with a distant firing position.
         var closeForClaws = closePass || followSpread || followAcid || afterSpray || readyToFinish && availableRange < gap;
         if (!TerminatingOrDeleted(target) && _mob.IsAlive(target))
-            PositionForContact(uid, brain, target, velocity, reach, ranged && !closeForClaws ? kit!.FiringDistance : 0, now,
+            PositionForContact(uid, brain, target, velocity, reach, ranged && !closeForClaws ? FiringPostDistance(uid, kit!) : 0, now,
                 (pair || brain.BrokePair) && (!press || crossfire || brain.BrokePair || fraction < 0.6f));
         return true;
     }

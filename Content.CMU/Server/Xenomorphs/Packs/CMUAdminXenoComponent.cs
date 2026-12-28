@@ -9,7 +9,7 @@ public sealed partial class CMUAdminXenoComponent : Component
     public AdminXenoPack Pack = default!;
     public bool Arrived;
     public int Wing;
-    public Vector2i? PatrolGoal;
+    public Vector2i? PatrolGoal, AssemblyPost;
     public TimeSpan NextPatrol;
     public TimeSpan NextRecoveryCheck;
 }
@@ -21,6 +21,9 @@ public sealed class AdminXenoPack(int number, EntityUid grid, EntityUid hive)
     public readonly EntityUid Hive = hive;
     public CMUXenoOrder Order = CMUXenoOrder.Release;
     public Vector2i Goal;
+    public Vector2i? Assembly;
+    public TimeSpan AssemblyDeadline;
+    public bool Launched;
     public CMUPackTerrainComponent? Site;
     public TimeSpan NextSurvey;
     public AdminXenoZone? Zone;

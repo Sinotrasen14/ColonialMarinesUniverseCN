@@ -63,8 +63,10 @@ public sealed partial class WeedKillerSystem : EntitySystem
             return;
 
         var coordinates = destination.ToCoordinates();
-        if (!_area.TryGetArea(coordinates, out var lzArea, out _) ||
-            string.IsNullOrWhiteSpace(lzArea.Value.Comp.LinkedLz))
+        // CMU14: a mapped radius works independently of the area underneath the landing point.
+        if (!UsesRadius(coordinates) &&
+            (!_area.TryGetArea(coordinates, out var lzArea, out _) ||
+             string.IsNullOrWhiteSpace(lzArea.Value.Comp.LinkedLz)))
         {
             return;
         }
@@ -85,6 +87,9 @@ public sealed partial class WeedKillerSystem : EntitySystem
         comp.DisableAt = _timing.CurTime + _dropshipDelay + _disableDuration;
         comp.Dropship = dropship;
         Dirty(id, comp);
+
+        if (TryPlanCircle(comp, coordinates)) // CMU14
+            return;
 
         if (!_area.TryGetArea(coordinates, out var lzArea, out _))
             return;
@@ -145,6 +150,7 @@ public sealed partial class WeedKillerSystem : EntitySystem
 
     private void KillWeeds(Entity<WeedKillerComponent> killer)
     {
+        SetCircleActive(killer.Comp, true); // CMU14
         foreach (var areaId in killer.Comp.LinkedAreas)
         {
             if (!TryComp(areaId, out AreaComponent? area))
@@ -213,6 +219,7 @@ public sealed partial class WeedKillerSystem : EntitySystem
                 comp.Disabled = true;
                 Dirty(uid, comp);
 
+                SetCircleActive(comp, false); // CMU14
                 foreach (var areaId in comp.LinkedAreas)
                 {
                     if (!TryComp(areaId, out AreaComponent? area))

@@ -99811,6 +99811,8 @@ entities:
       - anchor: 56435
         tier: Far
         approach: East
+    - type: CMUWeedKillerRadius
+      radius: 26
     - type: DropshipDestination
       forceOnForceFaction: govfor
     - type: MetaData
@@ -99863,6 +99865,8 @@ entities:
       - anchor: 56432
         tier: Far
         approach: West
+    - type: CMUWeedKillerRadius
+      radius: 26
     - type: DropshipDestination
       forceOnForceFaction: thirdparty
     - type: MetaData
@@ -99878,6 +99882,8 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 154.5,206.5
+    - type: CMUWeedKillerRadius
+      radius: 26
     - type: DropshipDestination
       forceOnForceFaction: opfor
       canBePrimary: False

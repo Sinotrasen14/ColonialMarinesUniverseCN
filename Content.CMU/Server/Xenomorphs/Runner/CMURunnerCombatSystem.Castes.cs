@@ -52,7 +52,10 @@ public sealed partial class CMURunnerCombatSystem
         {
             foreach (var (action, maxRange) in kit.Attacks)
             {
-                if (distance > maxRange || !UsefulAttack(uid, target, action) || !TryCasteAction(uid, brain, target, action))
+                var reach = action.Id == "ActionXenoLunge" &&
+                    TryComp<Content.Shared._RMC14.Xenonids.Lunge.XenoLungeComponent>(uid, out var lunge)
+                    ? lunge.Range : maxRange;
+                if (distance > reach || !UsefulAttack(uid, target, action) || !TryCasteAction(uid, brain, target, action))
                     continue;
 
                 StartAttackManeuver(uid, brain, RunnerDecision.UsingCasteAbility);
@@ -130,20 +133,22 @@ public sealed partial class CMURunnerCombatSystem
                 }
                 // Lead free-flying spit only. Native entity selection and action validation still apply.
                 if (ev is Content.Shared._RMC14.Xenonids.Venator.XenoVenatorSpitActionEvent ||
-                    id is "ActionXenoSpit" or "ActionXenoSlowingSpit" or "ActionXenoScatteredSpit" or "ActionXenoBoneChips" or
+                    id is "ActionXenoSpit" or "ActionXenoSpitPraetorian" or "ActionXenoSlowingSpit" or "ActionXenoScatteredSpit" or "ActionXenoBoneChips" or
                         "ActionXenoToxicSpit" or "ActionXenoVenatorCorrosiveSpit" or "ActionXenoQueenSpit")
                 {
                     var victim = _xform.GetMapCoordinates(target);
-                    var distance = Vector2.Distance(_xform.GetWorldPosition(uid), victim.Position);
+                    var shooter = _xform.GetMapCoordinates(uid);
                     var speed = ev is Content.Shared._RMC14.Xenonids.Venator.XenoVenatorSpitActionEvent venator
                         ? MathF.Max(1, venator.Speed)
                         : id switch { "ActionXenoQueenSpit" => 40f, "ActionXenoBoneChips" => 20f, _ => 30f };
-                    var travel = MathF.Min(distance / speed, 0.3f);
-                    var aim = victim.Offset(_physics.GetMapLinearVelocity(target) * travel);
+                    var range = SpitRange(uid, id, ref speed);
+                    if (!Intercept(victim.Position - shooter.Position, _physics.GetMapLinearVelocity(target),
+                        speed, range, out var advance)) return false;
+                    var aim = victim.Offset(advance);
                     var lead = _xform.ToCoordinates(coordinates.EntityId, aim);
-                    if (_actions.ValidateWorldTarget(uid, lead, (action.Owner, targeting)) &&
-                        !HasBallisticCover(_xform.GetMapCoordinates(uid), aim))
-                        coordinates = lead;
+                    if (!_actions.ValidateWorldTarget(uid, lead, (action.Owner, targeting)) ||
+                        HasBallisticCover(shooter, aim)) return false;
+                    coordinates = lead;
                 }
                 world.Entity = null;
                 if (TryComp<EntityTargetActionComponent>(action.Owner, out var entityTarget))
@@ -200,6 +205,8 @@ public sealed partial class CMURunnerCombatSystem
         if (cast)
         {
             CountAbility(brain, id);
+            if (destination != null && ev is XenoSprayAcidActionEvent && _coordinationHive.FromSameHive(uid, target))
+                return true;
             CallPartner(uid, target, id);
             if (id == "ActionXenoDeployTraps" && ev is WorldTargetActionEvent traps &&
                 TryComp<CMUCasteCombatComponent>(uid, out var sapper))

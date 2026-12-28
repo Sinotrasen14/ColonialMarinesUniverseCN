@@ -28,6 +28,8 @@ public sealed class CMU3DWashbasinTest : GameTest
                 Assert.That(match.Exact, Is.True);
                 var sprite = CEntMan.GetComponent<SpriteComponent>(uid);
                 var liquid = catalog.WashbasinFill()!;
+                // A stocked sink can still have the supply tank selected at startup.
+                appearance.SetData(uid, SolutionContainerVisuals.SolutionName, "drainBuffer");
                 foreach (var fraction in new[] { 0f, 1f, 0f })
                 {
                     appearance.SetData(uid, SolutionContainerVisuals.Color, Color.Blue);

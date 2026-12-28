@@ -75,6 +75,9 @@ public sealed partial class CMUShipWeaponCloudSpreadComponent : Component
 
     public HashSet<Vector2i> Frontier = new();
 
+    // A covered cell can stop checking vertical spread once all adjacent fields contain it.
+    public readonly List<Vector2i> VerticalFrontier = new();
+
     public Dictionary<MapId, EntityUid> LevelFields = new();
 
     public readonly List<EntityUid> Clouds = new();

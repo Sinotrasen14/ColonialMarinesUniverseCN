@@ -21,6 +21,36 @@ public sealed class CMUSlingAttachmentTest : GameTest
     private const string Underbarrel = "rmc-aslot-underbarrel";
 
     [Test]
+    public async Task IncineratorUsesFreeBeltAndRespectsSubsequentPickup()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid user = default, gun = default, recipient = default;
+        var inventory = Server.System<InventorySystem>();
+        var hands = Server.System<SharedHandsSystem>();
+        await Server.WaitAssertion(() =>
+        {
+            user = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+            recipient = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+            gun = SEntMan.SpawnEntity("RMCWeaponFL3Flamer", map.GridCoords);
+            var other = SEntMan.SpawnEntity("RMCWeaponFL3Flamer", map.GridCoords);
+            Assert.That(inventory.TryEquip(user, other, "suitstorage", force: true), Is.True);
+            Assert.That(hands.TryPickup(user, gun), Is.True);
+            Assert.That(hands.TryDrop(user, gun), Is.True);
+        });
+        await Pair.RunUntilSynced();
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(inventory.TryGetSlotEntity(user, "belt", out var equipped), Is.True);
+            Assert.That(equipped, Is.EqualTo(gun));
+            Assert.That(hands.TryPickup(user, gun), Is.True);
+            Assert.That(hands.TryDrop(user, gun), Is.True);
+            Assert.That(hands.TryPickup(recipient, gun), Is.True);
+        });
+        await Pair.RunUntilSynced();
+        await Server.WaitAssertion(() => Assert.That(hands.IsHolding(recipient, gun), Is.True));
+    }
+
+    [Test]
     public async Task ReplicaHasOnlyADedicatedCarrySlot()
     {
         var map = await Pair.CreateTestMap();
@@ -78,6 +108,29 @@ public sealed class CMUSlingAttachmentTest : GameTest
         {
             Assert.That(Server.System<InventorySystem>().TryGetSlotEntity(recipient, "suitstorage", out var slung), Is.True);
             Assert.That(slung, Is.EqualTo(rifle));
+        });
+    }
+
+    [Test]
+    public async Task SlingCannotStackAcrossMounts()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var user = SEntMan.SpawnAttachedTo("CMMobHuman", map.GridCoords);
+            var gun = SEntMan.SpawnAttachedTo("CMUWeaponShotgunOlympiets", map.GridCoords);
+            var holder = SEntMan.GetComponent<AttachableHolderComponent>(gun);
+            var attachments = Server.System<AttachableHolderSystem>();
+            var slings = Server.System<CMUSlingSystem>();
+            var first = SEntMan.SpawnAttachedTo("AU14AttachmentTwoPointSling", map.GridCoords);
+            var second = SEntMan.SpawnAttachedTo("AU14AttachmentTwoPointSling", map.GridCoords);
+            slings.ToggleMount((second, SEntMan.GetComponent<CMUSlingComponent>(second)), user);
+
+            Assert.That(attachments.Attach((gun, holder), first, user), Is.True);
+            Assert.That(attachments.Attach((gun, holder), second, user), Is.False);
+            Assert.That(attachments.Detach((gun, holder), first, user), Is.True);
+            Assert.That(attachments.Attach((gun, holder), second, user), Is.True);
+            Assert.That(attachments.Attach((gun, holder), first, user), Is.False);
         });
     }
 

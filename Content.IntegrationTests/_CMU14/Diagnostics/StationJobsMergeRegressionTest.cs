@@ -189,6 +189,39 @@ public sealed class StationJobsMergeRegressionTest : GameTest
     [TestCase("ColonyFall")]
     [TestCase("DistressSignal")]
     [TestCase("ForceOnForce")]
+    public async Task StayInLobbySkipsUnselectedRiflemanInBothAssignmentPasses(string presetId)
+    {
+        var jobs = Server.System<StationJobsSystem>();
+        var ticker = Server.System<GameTicker>();
+        var map = SProtoMan.Index<GameMapPrototype>(MapId);
+        var original = ticker.CurrentPreset;
+        var player = (await Server.AddDummySessions(1))[0].UserId;
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                SetCurrentPreset(ticker, SProtoMan.Index<GamePresetPrototype>(presetId));
+                var station = Server.System<StationSystem>().InitializeNewStation(map.Stations["Merge"], null, "Merge", map);
+                var profiles = new Dictionary<NetUserId, HumanoidCharacterProfile>
+                {
+                    [player] = new HumanoidCharacterProfile()
+                        .WithJobPriorities(Array.Empty<KeyValuePair<ProtoId<JobPrototype>, JobPriority>>())
+                        .WithPreferenceUnavailable(PreferenceUnavailableMode.StayInLobby),
+                };
+                var assigned = jobs.AssignJobs(profiles, [station]);
+                jobs.AssignOverflowJobs(ref assigned, profiles.Keys, profiles, [station]);
+                Assert.That(assigned.GetValueOrDefault(player).Item1, Is.Null);
+            });
+        }
+        finally
+        {
+            await Server.WaitPost(() => SetCurrentPreset(ticker, original));
+        }
+    }
+
+    [TestCase("ColonyFall")]
+    [TestCase("DistressSignal")]
+    [TestCase("ForceOnForce")]
     public async Task NeverBlocksGamemodeOverflow(string presetId)
     {
         var jobs = Server.System<StationJobsSystem>();

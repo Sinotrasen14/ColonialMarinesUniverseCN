@@ -9,6 +9,7 @@
     canMakeAlliances: true
     corrupted: false
     burrowedLarvaId: CMU14XenoBloodburster
+    kingPrototype: CMUPathogenKing
     tierLimits:
       2: 0.5
       3: 0.4
@@ -28,3 +29,27 @@
       CMU14PathogenPlasmaTree: 3
       CMU14PathogenRecoveryNode: 6
       CMU14PathogenSporecaster: 6
+
+- type: entity
+  parent: RMCXenoKing
+  id: CMUPathogenKing
+  suffix: Pathogen
+  components:
+  - type: CMUXenoSpecies
+    species: Neomorph
+  - type: CMUPathogenHiveMember
+  - type: HiveTracker
+    mode: Overmind
+    trackerModes:
+    - Overmind
+    - HiveLeader
+    - Tunnel
+    - HiveCore
+  - type: NpcFactionMember
+    factions:
+    - CMU14PathogenWalker
+  - type: Language
+    spokenLanguages: [ Pathogen ]
+    understoodLanguages: [ Pathogen ]
+    currentLanguage: Pathogen
+    defaultLanguage: Pathogen

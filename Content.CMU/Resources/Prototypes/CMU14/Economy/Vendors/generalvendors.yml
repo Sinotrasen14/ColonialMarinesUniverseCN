@@ -1,5 +1,25 @@
+# Adjacent BODA and cigarette machines must leave room for a half-tile Sprinter
+# after the physics engine adds 0.01 tile of padding to each side.
 - type: entity
+  abstract: true
   parent: CMVendor
+  id: CMUCompactVendor
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.23,-0.45,0.23,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+        - BulletImpassable
+
+- type: entity
+  parent: CMUCompactVendor
   id: AU14VendorKoorCigs
   name: Koorlander Cigarette Machine
   description: Manufactured by the Koorlander Corporation as part of their "Worker Morale Suite," these vending units were once standard issue for deep-bore miners, orbital rig crews and indentured work colonies. When Koorlander realized it was more profitable to sell cigarettes than drill oil or move rock, they laid off 32000 workers overnight and pivoted entirely to tobacco production. The machines stayed behind, now full of the only thing they still make.

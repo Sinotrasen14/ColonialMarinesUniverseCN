@@ -6,6 +6,9 @@ using Content.Shared._RMC14.Xenonids.Strain;
 using Content.Shared.CMU14.Xenonids.Strain;
 using Content.Shared.CMU14.Yautja;
 using Content.Shared.Mind;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Actions;
 
 namespace Content.IntegrationTests.CMU.Xenomorphs;
 
@@ -112,10 +115,20 @@ public sealed class CMUXenoDestrainTest : GameTest
                 return SComp<MindComponent>(mind).OwnedEntity!.Value;
             }
 
+            var damage = Server.System<DamageableSystem>();
+            var injury = new DamageSpecifier();
+            injury.DamageDict["Blunt"] = 15;
+            damage.SetDamage(gardener, injury);
+            var actions = Server.System<SharedActionsSystem>();
+            foreach (var action in actions.GetActions(gardener))
+                actions.SetCooldown((action.Owner, action.Comp), TimeSpan.FromSeconds(20));
             var startedAt = SGameTiming.CurTime;
             var drone = Choose("CMXenoDrone");
             Assert.That(SComp<MetaDataComponent>(drone).EntityPrototype!.ID, Is.EqualTo("CMXenoDrone"),
                 "The first destrain must be immediately available.");
+            Assert.That(damage.GetTotalDamage(drone).Float(), Is.Positive, "Changing strain must not erase injuries.");
+            Assert.That(actions.GetActions(drone).Any(a => a.Comp.Cooldown?.End >= startedAt + TimeSpan.FromSeconds(20)),
+                Is.True, "A shared action must keep its running cooldown.");
             var readyAt = SComp<CMUXenoDestrainCooldownComponent>(drone).NextDestrainAt;
             Assert.That(readyAt - startedAt, Is.EqualTo(TimeSpan.FromMinutes(30)));
 

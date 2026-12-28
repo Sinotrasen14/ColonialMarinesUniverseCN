@@ -84,7 +84,7 @@ public sealed partial class CMURunnerCombatSystem
             member.Guarding != null || member.Escort != null || member.Finish != null ||
             member.Opening != null || member.ArtilleryStep || member.Bombarding ||
             wounds >= 0.68f || HasComp<XenoLeapingComponent>(uid) || HasComp<ActiveDoAfterComponent>(uid) ||
-            HasComp<StunnedComponent>(uid) || HasComp<XenoRestingComponent>(uid) || _flames.IsOnFire(uid))
+            HasComp<StunnedComponent>(uid) || HasComp<XenoRestingComponent>(uid) || SevereFire(uid))
             return false;
 
         var landed = member.PassContacts > 0 && now - member.LastContact < TimeSpan.FromSeconds(1.85);

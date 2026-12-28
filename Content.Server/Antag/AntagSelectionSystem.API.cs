@@ -4,6 +4,7 @@ using Content.Server.Antag.Components;
 using Content.Server.Antag.Selectors;
 using Content.Shared.CMU14.Threats;
 using Content.Shared.Antag;
+using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost.Components;

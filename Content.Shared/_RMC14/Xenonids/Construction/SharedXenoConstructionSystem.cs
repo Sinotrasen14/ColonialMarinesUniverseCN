@@ -1017,6 +1017,9 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
                 !limited.Unlimited &&
                 limited.Id is { } limitedId)
             {
+                // CMU14: OnLimitedRemove needs the builder to release the slot on destruction.
+                limited.Xeno = xeno.Owner;
+                Dirty(structure, limited);
                 var list = EnsureComp<XenoSecretionListComponent>(xeno);
                 list.Built.GetOrNew(limitedId).Add(GetNetEntity(structure));
                 Dirty(xeno, list);

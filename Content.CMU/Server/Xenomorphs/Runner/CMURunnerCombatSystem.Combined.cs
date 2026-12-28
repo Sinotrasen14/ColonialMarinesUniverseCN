@@ -81,7 +81,8 @@ public sealed partial class CMURunnerCombatSystem
         if (_melee.TryGetWeapon(uid, out _, out var weapon) && weapon.NextAttack <= now &&
             gap <= _range.GetUserLightAttackRange(uid, target, weapon)) return true;
         return kit.Opener is {} opener && kit.Attacks.TryGetValue(opener, out var reach) &&
-               gap <= reach && ReadyAction(uid, opener.Id) != null && HasPounceLane(uid, target) ||
+               gap <= (opener.Id == "ActionXenoLunge" && TryComp<Content.Shared._RMC14.Xenonids.Lunge.XenoLungeComponent>(uid, out var lunge)
+                   ? lunge.Range : reach) && ReadyAction(uid, opener.Id) != null && HasPounceLane(uid, target) ||
                kit.Opener?.Id == "ActionXenoScissorCut" && ReadyAssault(uid, target, gap);
     }
 
@@ -164,7 +165,18 @@ public sealed partial class CMURunnerCombatSystem
               HasPounceLane(uid, target)
             : gap > 2.5f && ReadyAssault(uid, target, gap);
         var guns = EstimateOpposition(uid, brain, now);
-        if (guns < 2 && a.Strike == null) return false;
+        if (guns < 2 && a.Strike == null)
+        {
+            // A Warrior already in native Lunge range can intercept a
+            // single shooter now, even on a tick that also registered a hit.
+            if (!warrior || !inReach || a.BreakApproach || a.RefusedEntry && now - a.PreviewAt < TimeSpan.FromSeconds(1) ||
+                WoundFraction(uid) >= .25f || !_thresholds.TryGetIncapThreshold(uid, out var health) ||
+                IncomingRate(brain.IncomingHits, now) >= health.Value.Float() * .22f ||
+                !TryCasteAction(uid, brain, target, "ActionXenoLunge")) return false;
+            StartAttackManeuver(uid, brain, RunnerDecision.UsingCasteAbility);
+            brain.PlanReason = "Lunge at the isolated rifle before it can pull away";
+            return true;
+        }
         a.EntrySupport = null;
         var melee = false;
         var approaching = false;

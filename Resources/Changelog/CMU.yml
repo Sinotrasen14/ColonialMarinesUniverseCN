@@ -22447,5 +22447,386 @@
   id: 1255
   time: '2026-12-26T17:39:56.0000000+00:00'
   url: https://github.com/cmss13-devs/ColonialMarines14/pull/2900
+- author: TheHellFireo
+  changes:
+  - message: Give xeno packs a fallback zone, patrols and independent construction
+      orders. Inspect individual AI decisions with xenotrace.
+    type: Admin
+  - message: Drone crews spread weeds while other builders connect resin defenses.
+      Xeno packs spread out under fire and handle blocked routes.
+    type: Fix
+  - message: AI xenos no longer appear as player reinforcements.
+    type: Fix
+  id: 1256
+  time: '2026-12-26T21:50:15.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2905
+- author: TheHellFireo
+  changes:
+  - message: Give xeno packs a fallback zone, patrols and independent construction
+      orders. Inspect individual AI decisions with xenotrace.
+    type: Admin
+  - message: Drone crews spread weeds while other builders connect resin defenses.
+      Xeno packs spread out under fire and handle blocked routes.
+    type: Fix
+  - message: AI xenos no longer appear as player reinforcements.
+    type: Fix
+  id: 1257
+  time: '2026-12-26T21:50:20.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2904
+- author: TheHellFireo
+  changes:
+  - message: Fighter pilots and rear-seat operators can guide missiles with their
+      own aircraft's laser again. The visible warning, two-second lock, roof checks
+      and cooldown still apply.
+    type: Fix
+  - message: Both fighter models require pilot training to take off. Passengers can
+      still board.
+    type: Fix
+  - message: Fighter taxi help and clearance warnings explain how to reverse onto
+      the center of a Mohawk ramp.
+    type: Tweak
+  - message: Gunners mounting or rotating a gun on a moving ship stay on the deck.
+      Turning the ship no longer rotates the gunner a second time.
+    type: Fix
+  - message: A rappel rope can take you back up to its clear, linked landing on the
+      same hovering dropship.
+    type: Fix
+  - message: The dropship fabricator no longer offers ground-only Bangalore boxes
+      or Mini-Minny pods for the M4332. Flare boxes remain available.
+    type: Remove
+  - message: Trying to fire a ground-only box in hover explains the restriction and
+      keeps the ammunition.
+    type: Fix
+  - message: The Fogo missile seeker ignores weeds.
+    type: Fix
+  - message: The Vigilance travel sound plays on each deck without repeatedly looking
+      for physics on the map.
+    type: Fix
+  - message: Blue EMS clouds do less work as they spread across levels. Their radius,
+      duration and effects are unchanged.
+    type: Fix
+  - message: Occupied trade shuttles stay in place when navigation fails or a route
+      times out.
+    type: Fix
+  - message: The armed M2420 JTMV draws its turret above the hull. Tank barrels display
+      the mounted weapon even when its item has yet to load.
+    type: Fix
+  - message: Humvee grenade launchers fire an arcing shot from the muzzle along the
+      barrel. Loading, switching and unloading preserve the round variant and refill
+      box.
+    type: Fix
+  - message: A disabled Humvee gun or destroyed hull no longer shows a local shot
+      the server refuses.
+    type: Fix
+  - message: Detached turrets can be picked up with an empty hand.
+    type: Fix
+  - message: Recalling and reissuing vehicles respects the fleet limit and no longer
+      creates extra spare parts.
+    type: Fix
+  - message: Construction robots protect their stored materials from direct blast
+      damage. The chassis can still take damage.
+    type: Fix
+  - message: A facehugger that lands on an adjacent target stays attached when the
+      leap ends.
+    type: Fix
+  - message: An accepted larva claim gets a final check at automatic burst if the
+      original infector regained ghost control during the animation.
+    type: Fix
+  - message: Watchers stay in their idle pose while zoom prevents movement.
+    type: Fix
+  - message: A Warrior bouncing off a window frame can still grab the selected marine
+      within reach. A bystander cannot replace the target.
+    type: Fix
+  - message: Oppressor Tail Lash warnings and hits follow the deck as it moves and
+      turns.
+    type: Fix
+  - message: Switching strains directly respects the change cooldown and carries over
+      proportional injuries and shared ability cooldowns.
+    type: Fix
+  - message: A hive assigned by infection survives a later default Pathogen assignment
+      attempt.
+    type: Fix
+  - message: A Pathogen hive hatches a king with its faction, language and Overmind
+      tracker.
+    type: Fix
+  - message: Wendigos and the Overmind are immune to flashes.
+    type: Fix
+  - message: Hostile NPC Working Joes no longer charge Acid Runner generation.
+    type: Fix
+  - message: A broken tower can become a pylon when a valid cluster occupies any of
+      its four tiles, including after the takeover timer expires.
+    type: Fix
+  - message: Each Hivelord or Queen can maintain up to five active Acid Pillars. The
+      existing spacing rule still applies across builders.
+    type: Tweak
+  - message: Nesting and releasing a host clear leftover momentum. The nest only moves
+      a host on release if they are still attached.
+    type: Fix
+  - message: Destroying an occupied tunnel moves its occupants to a surviving grid.
+    type: Fix
+  - message: The faint roof preview hides standing characters upstairs. Look Up still
+      shows them.
+    type: Fix
+  - message: Restored missing charge and lunge messages.
+    type: Fix
+  - message: Hunter traps ignore bloodhounds and deployed falcons. Terrain footstep
+      volume is applied once.
+    type: Fix
+  - message: A hunter's self-destruct also cleans up their detached body parts and
+      gear.
+    type: Fix
+  - message: Returning from mentor or admin ghost mode reattaches a detached session
+      to its body so melee and interaction range work again.
+    type: Fix
+  - message: Observer outfits no longer spill pocket and belt equipment during setup.
+      Observer appearance bodies are protected from shuttle impacts.
+    type: Fix
+  - message: Interrupted transfer effects no longer leave the flamer drone's hull
+      displaced.
+    type: Fix
+  - message: A Vulture's incoming shot warning remains visible over the targeted player's
+      night vision.
+    type: Fix
+  - message: Working Joe victories now appear in the round summary and in chat when
+      the round ends.
+    type: Fix
+  - message: GOVFOR Working Joes receive brig access without full military police
+      armory access.
+    type: Fix
+  - message: A covert CLF recruit keeps the employer badge on the public HUD.
+    type: Fix
+  - message: Colony criminal records use the cover ID worn by MOB members.
+    type: Fix
+  - message: Faction language selection rejects restricted nonhuman languages and
+      invalid choices.
+    type: Fix
+  - message: UPP engineers speak Russian, Mandarin and English. The engineering and
+      medical teams arrive on the SPP response shuttle.
+    type: Fix
+  - message: Built-in headset channels work on first equip.
+    type: Fix
+  - message: Squad titles no longer repeat the squad name.
+    type: Fix
+  - message: CLF veterans, arbiters and saboteurs recover missing kit items when their
+      regular job equipment fills a slot.
+    type: Fix
+  - message: Repeated influence orders for personnel respect the call-in cooldown
+      before spending more funds.
+    type: Fix
+  - message: Shotgun chokes now shorten the firing delay by a tenth of a second, preventing
+      runaway fire rates.
+    type: Fix
+  - message: Weapons accept only one sling across all attachment slots. The L23 Breacher
+      accepts a sling, and the MK-45 and HG-45 keep magnetic harness support without
+      slings.
+    type: Fix
+  - message: The heavy incinerator can return to an empty belt when suit storage is
+      full. Magnetic returns stop when a vendor, container or another player takes
+      the weapon.
+    type: Fix
+  - message: Shopkeepers check that an item can be withdrawn before charging the buyer.
+    type: Fix
+  - message: "The M20A, M75 and M54C share standard 10\xD724 mm ball rounds. Armor-piercing\
+      \ ammunition stays separate."
+    type: Fix
+  - message: The Vector-X shows the correct stock overlay in hand.
+    type: Fix
+  - message: Sniper specialists can no longer consume a Spotter pamphlet.
+    type: Fix
+  - message: The firearm suicide action checks the safety and ammunition before and
+      during use.
+    type: Fix
+  - message: An adjacent shield no longer prevents you from raising a riot shield
+      on your own tile.
+    type: Fix
+  - message: Timed Bangalore charges no longer detonate early when caught in another
+      blast.
+    type: Fix
+  - message: Demolition charges recognize plain and reinforced concrete walls.
+    type: Fix
+  - message: Breaching mineable LV-376 rock or carved Charon stone no longer leaves
+      metal girders.
+    type: Fix
+  - message: Traffic signs can be corroded and break at 150 damage.
+    type: Tweak
+  - message: Deployed FOB sensors can be struck in melee and remain passable.
+    type: Fix
+  - message: Open a marine APC and remove the battery before dismantling it.
+    type: Fix
+  - message: Wall-mounted pod door buttons can be used through the supporting wall
+      only from the front.
+    type: Fix
+  - message: Door electronics show the full access grid and keep the selection when
+      reloading access levels.
+    type: Fix
+  - message: Pit spikes no longer count an injury twice in limb readouts or leave
+      phantom damage after healing.
+    type: Fix
+  - message: Splints come in stacks of four that can be split, recombined and used
+      one at a time.
+    type: Fix
+  - message: Folded roller beds and portable IV stands use normal item collision until
+      deployed.
+    type: Fix
+  - message: Sealed hemostatic gauze fits the same medical storage as the opened gauze.
+    type: Fix
+  - message: Supply drops protect the delivery container and nested cargo from their
+      own landing impact.
+    type: Fix
+  - message: The requisitions lift accepts completed loose order slips on later trips
+      as well as the first payout.
+    type: Fix
+  - message: The firearms registry includes guns delivered directly, inside containers
+      or attached to overflow shipments.
+    type: Fix
+  - message: LACN requisitions offers five Blackfoot avionics parts.
+    type: Add
+  - message: The CMB vendor stocks regular Glock 75 magazines alongside rubber ammunition.
+    type: Add
+  - message: Sapper benches accept only the four usable materials and check the operator's
+      training on insertion.
+    type: Fix
+  - message: Photocopies retain supported stationery, text and stamps.
+    type: Fix
+  - message: Beer and ale bottles with single-use caps can be used for firebombs when
+      their contents qualify.
+    type: Fix
+  - message: Reduced standard slot machine payouts. Owner settings and progressive
+      jackpots are unchanged.
+    type: Tweak
+  - message: Bosenmori clears weeds and temporarily prevents resin growth within 26
+      tiles of the selected landing point. Other landing sites keep their weeds.
+    type: Map
+  - message: Chance's Claim has four objective drop locations for Force on Force.
+    type: Map
+  - message: The two Bush sickbay dispensers draw from medical energy. The laboratory
+      pair still draws from research.
+    type: Map
+  - message: The commanding officer's M48A5 accepts only standard M48A4 and M48A5
+      Super magazines. It still starts with a standard magazine.
+    type: Fix
+  - message: Aimed shots calculate windup from the actual distance between shooter
+      and target, even when they stand on different moving decks.
+    type: Fix
+  - message: Switching away from a gun while raising its attached scope cancels the
+      attempt to scope in.
+    type: Fix
+  - message: Changing helmet goggles while using a powered scope closes the scope
+      first so it cannot leave the wrong night vision active.
+    type: Fix
+  - message: Radios no longer transmit sign language when using the speaker's current
+      language.
+    type: Fix
+  - message: Jeep turrets can shoot past their own driver and passengers. Incoming
+      fire and rounds that return to the vehicle can still hit them.
+    type: Fix
+  - message: Gunships ignore obstacles with collision disabled during flight. Solid
+      walls still block the hull.
+    type: Fix
+  - message: Gunship flight checks calculate each obstacle's bounds once per hull
+      check to reduce repeated work over dense terrain.
+    type: Code
+  - message: Marked prey stay visible on the Yautja tactical map when other tracking
+      ends. Marks return when the next level's map loads, even if the prey stands
+      still.
+    type: Fix
+  - message: The Yautja bracer's Big self-destruct now uses the stronger blast and
+      can damage flooring. Small uses the weaker blast and leaves floors intact.
+    type: Fix
+  - message: Larva Surge warns the Queen when her hive cannot bank larvae and preserves
+      both the royal resin and the one-use boon.
+    type: Fix
+  - message: Military requisitions and random deliveries can no longer use the wrong
+      faction's lift when it is the only one available.
+    type: Fix
+  - message: Admin ghosts and their PDA cards can use the full access configurator,
+      including WY, ambassador, staff officer and orbital access.
+    type: Admin
+  - message: Televisions reconnect to the selected channel if the camera view disappears
+      and returns.
+    type: Fix
+  - message: Reopening the tactical map after a change in resolution or UI scale keeps
+      the window and close button on screen.
+    type: Fix
+  - message: A fallback game mode now lasts only for the round that needed it. Invalid
+      fallback names are skipped and the announcement names the mode that started.
+    type: Fix
+  - message: "Corrected the synthetic mission rules to read \u201Csole task\u201D."
+    type: Fix
+  - message: Neomorph Sprinters can walk between adjacent BODA and cigarette machines
+      and back out without pouncing.
+    type: Fix
+  - message: The PMC M41A/2 MK1 now fires its advertised two-round burst.
+    type: Fix
+  - message: Camera microphones no longer broadcast private imaginary friend speech
+      or emotes.
+    type: Fix
+  - message: The M68 cloak comes off when you swap out scout armor. Holding the armor
+      no longer lets you equip the cloak.
+    type: Fix
+  - message: Overwatch and personal tactical maps show tracked squadmates aboard the
+      ship on the correct deck.
+    type: Fix
+  - message: Orbital gas, smoke and EMS strikes create fewer clouds in empty space
+      on linked decks. Toxic gas also skips unnecessary barricade checks.
+    type: Fix
+  - message: Garden weeds stay darker than regular weeds while retaining their hive
+      color.
+    type: Fix
+  - message: M35 pyrotechnician armor prevents ignition from direct fire hits within
+      its resistance rating. Wearers still take heat damage without Firewalk.
+    type: Fix
+  id: 1258
+  time: '2026-12-28T13:44:06.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2909
+- author: sunsetxyz
+  changes:
+  - message: Block antag ghost roles and fill missing mob slots.
+    type: Code
+  - message: Scope CMU mob jobs to Insurgency maps.
+    type: Tweak
+  - message: Scope mob spawning to Stable Garrison, Hope's Retreat, Shepherd's Pride;
+      mob boss fallback item.
+    type: Tweak
+  - message: Scope antag rolling disable to Insurgency only.
+    type: Tweak
+  - message: Reduce Insurgency antag rule enable chances.
+    type: Tweak
+  - message: Remove antag rolling disable, keep percentage changes.
+    type: Code
+  - message: Mob jobs and antag rolling rework.
+    type: Tweak
+  - message: Lower corporate antag enable chance to 20%.
+    type: Tweak
+  - message: Remove mob job map restrictions, keep on all maps and gamemodes.
+    type: Tweak
+  - message: Mob Goon also falls back to colonist spawn points.
+    type: Tweak
+  - message: Duplicate prototype IDs in game rules YAML.
+    type: Fix
+  - message: Mob fallback spawns pistol case; mob boss also gets drug satchel and
+      medical pamphlet.
+    type: Tweak
+  - message: True antag coinflip odds, remove demand boost.
+    type: Code
+  - message: Arsonist antag coinflip odds 0.20 -> 0.33.
+    type: Tweak
+  - message: Corporate Spy antag coinflip odds 0.33 -> 0.50.
+    type: Tweak
+  - message: Drug Dealer antag coinflip odds 0.33 -> 0.50.
+    type: Tweak
+  - message: Runaway Synth antag coinflip odds 0.10 -> 0.20.
+    type: Tweak
+  - message: Serial Killer antag coinflip odds 0.10 -> 0.20.
+    type: Tweak
+  - message: Strike Organizer antag coinflip odds 0.35 -> 0.50.
+    type: Tweak
+  - message: Fugitive antag coinflip odds 0.33 -> 0.50.
+    type: Tweak
+  - message: Weyland-Yutani Agent antag coinflip odds 0.33 -> 0.50.
+    type: Tweak
+  id: 1259
+  time: '2026-12-28T17:24:10.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2915
 Name: CMU
 Order: -1

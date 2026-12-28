@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Client.Access.UI;
+using Content.Shared.Access;
 using Content.Client.Doors.Electronics;
 using Content.Shared.CMU14.Threats.Mobs.CLF;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
@@ -273,16 +274,32 @@ public sealed class CMUFieldOperationsTest : GameTest
         await Client.WaitAssertion(() =>
         {
             using var menu = new DoorElectronicsConfigurationMenu();
-            menu.Reset(Client.ResolveDependency<IPrototypeManager>(), ["CMAccessColonyBrig", "CMAccessColonyArmory"]);
+            var prototypes = Client.ResolveDependency<IPrototypeManager>();
+            var access = prototypes.EnumeratePrototypes<AccessLevelPrototype>()
+                .Where(level => level.Name != null)
+                .Select(level => new ProtoId<AccessLevelPrototype>(level.ID))
+                .Order()
+                .ToList();
+            menu.Reset(prototypes, access);
+            menu.Measure(new Vector2(1280, 720));
+            menu.Arrange(Robust.Shared.Maths.UIBox2.FromDimensions(Vector2.Zero, menu.DesiredSize));
             var search = menu.FindControl<LineEdit>("AccessSearch");
             var levels = menu.FindControl<Control>("AccessLevelControlContainer").Children.OfType<AccessLevelControl>().Single();
             var brig = levels.ButtonsList["CMAccessColonyBrig"];
+            Assert.That(levels.ButtonsList.Count, Is.EqualTo(access.Count));
+            var viewport = menu.FindControl<ScrollContainer>("AccessScroll");
+            Assert.That(viewport.Size.Y, Is.GreaterThan(0), "The button grid can have size while clipped by an empty viewport.");
+            Assert.That(brig.Size.Y, Is.GreaterThan(0));
+            Assert.That(levels.ButtonsList.Values.First().Position.Y, Is.GreaterThanOrEqualTo(0));
             brig.Pressed = true;
             search.SetText("unmatched", invokeEvent: true);
             Assert.That(brig.Visible, Is.False);
             search.SetText("cmb warden", invokeEvent: true);
             Assert.That(brig.Visible, Is.True);
             Assert.That(brig.Pressed, Is.True);
+            menu.Reset(prototypes, access);
+            Assert.That(levels.ButtonsList["CMAccessColonyBrig"].Pressed, Is.True);
+            Assert.That(levels.ChildCount, Is.EqualTo(access.Count));
         });
     }
 

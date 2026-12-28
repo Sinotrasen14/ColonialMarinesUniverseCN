@@ -156,6 +156,12 @@ public sealed partial class SpawnPointSystem : EntitySystem
             }
         }
 
+        // CMU14: on Shepherds Pride, Stable Garrison, and Hope's Retreat, a Mob Boss with no
+        // dedicated mob boss spawn point defaults to a civilian colonist spawn point and starts
+        // with CMUDrugDealerDrugBackpack.
+        if (TrySpawnCMUMobBossFallback(args))
+            return;
+
         // --- Generic (non-faction / planet fallback) spawn logic ---
         var possiblePositions  = new List<EntityCoordinates>();
         var preferredPositions = new List<EntityCoordinates>();
@@ -212,15 +218,6 @@ public sealed partial class SpawnPointSystem : EntitySystem
         args.SpawnResult = _stationSpawning.SpawnPlayerMob(
             spawnLoc, args.Job, args.HumanoidCharacterProfile, args.Station);
     }
-
-    // cmu edit start: a spawn point can take jobs besides its own, like detectives at the deputy spawns
-    private bool CMUTakesJob(EntityUid spawnPoint, Robust.Shared.Prototypes.ProtoId<Content.Shared.Roles.JobPrototype>? job)
-    {
-        return job != null &&
-               TryComp(spawnPoint, out Content.Shared.CMU14.Spawners.CMUSpawnPointExtraJobsComponent? extra) &&
-               extra.Jobs.Contains(job.Value);
-    }
-    // cmu edit end
 
     // CMU14 method: last ditch spawn for stations with no spawn points. Walks outward from
     // the middle of the largest grid's bounding box to the first tile nothing blocks.

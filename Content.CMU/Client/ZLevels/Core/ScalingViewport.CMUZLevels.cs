@@ -457,7 +457,7 @@ public sealed partial class ScalingViewport
             LastZRenderDebugStats.TotalRenderMs = GetElapsedMilliseconds(totalStart);
     }
 
-    private void RenderZSpritePass(IClydeViewport viewport, CMUZVisibilityMask? mask = null)
+    private void RenderZSpritePass(IClydeViewport viewport, CMUZVisibilityMask? mask = null, bool faintUpper = false)
     {
         if (!_entityManager.EntitySysManager.TryGetEntitySystem<CMUClientZLevelsSystem>(out _))
         {
@@ -465,7 +465,7 @@ public sealed partial class ScalingViewport
             return;
         }
 
-        _zLevels.RenderViewport(viewport, mask);
+        _zLevels.RenderViewport(viewport, mask, faintUpper);
         if (mask is null || !_zRenderDiagnostics)
             return;
 
@@ -912,7 +912,7 @@ public sealed partial class ScalingViewport
             DrawStairPreviewComposite(handle.DrawingHandleScreen, drawBox);
 
         // AU14 (building overhaul): the faint upper-level ghost is just the offscreen upper pass drawn at
-        // low alpha over the frame - no stencil/LOS masking, that's the point (see everything above you).
+        // low alpha over the frame - keep the terrain preview separate from full Look Up.
         if (_drawFaintUpperComposite && _stairPreviewViewport is not null)
         {
             handle.DrawingHandleScreen.DrawTextureRect(
@@ -974,7 +974,7 @@ public sealed partial class ScalingViewport
         _zEye.ConfigureVisibleEntityIndicators(false, _zOpeningBounds);
 
         _previewRegion = CMUZRenderRegion.Full(viewport.Size, _secondaryScale);
-        RenderZSpritePass(PreparePreviewTarget(viewport, _zEye));
+        RenderZSpritePass(PreparePreviewTarget(viewport, _zEye), faintUpper: true);
 
         _faintUpperAlpha = Math.Clamp(_cfg.GetCVar(CMUZLevelsCVars.FaintUpperAlpha), 0.05f, 0.80f);
         _drawFaintUpperComposite = true;

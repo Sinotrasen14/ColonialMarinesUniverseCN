@@ -108,8 +108,9 @@ public abstract partial class SharedSupplyDropSystem : EntitySystem
             _entityLookup.GetEntitiesInRange(ent, 0.33f, _intersecting);
             foreach (var intersecting in _intersecting)
             {
-                if (_container.TryGetContainingContainer(intersecting, out var container) && (container.Owner == ent.Owner || HasComp<ParaDroppingComponent>(container.Owner) || HasComp<CrashLandingComponent>(container.Owner)))
-                        continue;
+                // CMU14: protect the crate and its cargo at every nesting depth.
+                if (CMUIsDropCargo(intersecting, ent.Owner))
+                    continue;
 
                 _damageable.TryChangeDamage(intersecting, landingDamage, true);
             }

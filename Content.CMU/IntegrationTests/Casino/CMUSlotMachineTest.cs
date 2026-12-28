@@ -87,7 +87,7 @@ public sealed class CMUSlotMachineTest : InteractionTest
             void Configure(int divisor, int percent) => SEntMan.EventBus.RaiseLocalEvent(uid,
                 (object) new CMUSlotMachineSetPayoutMessage(divisor, percent) { Actor = SPlayer, UiKey = CMUSlotMachineUiKey.Key });
             Configure(20, 50);
-            Assert.That(machine.ScoreDivisor, Is.EqualTo(10));
+            Assert.That(machine.ScoreDivisor, Is.EqualTo(22));
             SEntMan.EnsureComponent<CMUMobMemberComponent>(SPlayer);
             Configure(20, 50);
             Configure(0, 101);

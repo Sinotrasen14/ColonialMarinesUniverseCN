@@ -260,10 +260,17 @@ public sealed partial class BulletBoxSystem : EntitySystem
     ///     Finds the ammo box prototype that chambers <paramref name="ammoProto"/>, so unloading a
     ///     vehicle chamber hands back the same shell variant that was loaded.
     /// </summary>
-    public EntProtoId? GetBoxForAmmo(EntProtoId? ammoProto)
+    public EntProtoId? GetBoxForAmmo(EntProtoId? ammoProto, EntProtoId? bulletType = null) // CMU14
     {
         if (ammoProto is not { } proto)
             return null;
+
+        // Several vehicles can use the same round. Prefer the actual refill box over a
+        // specialized variant that happens to be enumerated first.
+        if (bulletType is { } id && _prototypes.TryIndex(id, out var standard) &&
+            !standard.Abstract && standard.TryComp(out BulletBoxComponent? standardBox, _compFactory) &&
+            standardBox.AmmoProto == proto)
+            return id;
 
         foreach (var prototype in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
@@ -273,7 +280,7 @@ public sealed partial class BulletBoxSystem : EntitySystem
             if (!prototype.TryComp(out BulletBoxComponent? box, _compFactory))
                 continue;
 
-            if (box.AmmoProto == proto)
+            if (box.AmmoProto == proto && (bulletType == null || box.BulletType == bulletType)) // CMU14
                 return prototype.ID;
         }
 

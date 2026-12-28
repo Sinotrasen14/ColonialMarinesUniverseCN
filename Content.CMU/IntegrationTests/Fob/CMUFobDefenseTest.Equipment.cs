@@ -99,6 +99,9 @@ public sealed partial class CMUFobDefenseTest
         var generator = await DeployEquipment("CMUFobGenerator", new Vector2(0, 4));
         await Server.WaitAssertion(() =>
         {
+            var body = SComp<Robust.Shared.Physics.Components.PhysicsComponent>(sensor);
+            Assert.That(body.CollisionLayer & (int)Content.Shared.Physics.CollisionGroup.Opaque, Is.Not.Zero);
+            Assert.That(body.CollisionLayer & (int)Content.Shared.Physics.CollisionGroup.MobMask, Is.Zero);
             Assert.That(Equipment.IsPowered(light), Is.False);
             Assert.That(Reserve.TryActivate(_network), Is.True);
         });

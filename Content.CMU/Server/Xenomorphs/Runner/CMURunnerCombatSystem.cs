@@ -6,6 +6,7 @@ using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
 using Content.Server.NPC.Systems;
 using Content.Server._RMC14.Weapons.Melee;
+using Content.Shared._RMC14.Atmos;
 using Content.Shared._RMC14.Input;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Xenonids.AcidSlash;
@@ -59,6 +60,7 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
     {
         SubscribeLocalEvent<CMURunnerCombatComponent, RefreshMovementSpeedModifiersEvent>(OnSpeed);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => ClearTraces());
+        SubscribeLocalEvent<OnFireComponent, ComponentShutdown>(OnBurnEnded);
         SubscribeLocalEvent<CMURunnerCombatComponent, ComponentInit>(OnNpcInit);
         SubscribeLocalEvent<CMUCasteCombatComponent, MapInitEvent>(OnCasteMapInit);
         SubscribeLocalEvent<CMURunnerCombatComponent, DamageChangedEvent>(OnInjured);
@@ -103,8 +105,10 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
 
     private void OnInjured(Entity<CMURunnerCombatComponent> ent, ref DamageChangedEvent args)
     {
-        if (!args.DamageIncreased || args.Origin is not {} attacker || !HasComp<MarineComponent>(attacker))
-            return;
+        if (!args.DamageIncreased) return;
+        var amount = args.DamageDelta?.GetTotal().Float() ?? 0;
+        ent.Comp.TraceIncoming += amount;
+        if (args.Origin is not {} attacker || !HasComp<MarineComponent>(attacker)) return;
         if (ent.Comp.Target == null && CanHunt(ent, attacker))
         {
             ent.Comp.Target = attacker;
@@ -117,8 +121,6 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
             ent.Comp.SupportPosition = _xform.GetMapCoordinates(attacker);
             ent.Comp.SupportSeenUntil = _time.CurTime + TimeSpan.FromSeconds(2.5);
         }
-        var amount = args.DamageDelta?.GetTotal().Float() ?? 0;
-        ent.Comp.TraceIncoming += amount;
         RecordDamage(ent.Comp.IncomingHits, _time.CurTime, amount);
         if (!ent.Comp.IncomingByMarine.TryGetValue(attacker, out var source))
             ent.Comp.IncomingByMarine[attacker] = source = new();
@@ -219,6 +221,7 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
                 }
                 continue;
             }
+            if (RespondToFire(uid, brain, now)) continue;
             if (brain.SupportingMarine != null || brain.BrokePair)
             {
                 while (brain.RecentMovement.TryPeek(out var sample) && now - sample.Time > TimeSpan.FromSeconds(0.35))
@@ -236,7 +239,10 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
             {
                 if (TryComp<Xenomorphs.Packs.CMUAdminXenoComponent>(uid, out var admin) && admin.Pack.Zone is {} zone)
                     ChooseZoneRecovery(uid, brain, ally, admin, zone, now);
-                if (ClearPassage(uid, brain, ally, now)) continue;
+                if (now < ally.YieldUntil && !ally.Withdrawing && !brain.TookHit &&
+                    TryComp<NPCSteeringComponent>(uid, out var yieldStep) && yieldStep.Status == SteeringStatus.Moving)
+                    continue;
+                if (ClearPassage(uid, brain, ally, now) || RecoverAdvance(uid, brain, ally, now)) continue;
                 if (admin?.Pack.Order != Content.Shared.CMU14.Expeditions.CMUXenoOrder.FallBack &&
                     EngageVehicle(uid, brain, ally, now)) continue;
                 if (ally.ScatterStep == null && (ally.Burst is not {} burst || now - burst.Time > TimeSpan.FromSeconds(.7)) &&
@@ -319,6 +325,7 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
         brain.IncomingHits.Clear();
         brain.IncomingByMarine.Clear();
         brain.Target = null;
+        brain.SurroundTarget = null;
         brain.SupportingMarine = null;
         brain.ScreenedExit = null;
         if (TryComp<CMUCasteCombatComponent>(uid, out var kit))
@@ -695,10 +702,11 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
         if (_melee.TryGetWeapon(uid, out var weaponUid, out var weapon) &&
             offset.Length() <= _range.GetUserLightAttackRange(uid, target, weapon))
         {
-            _steering.Unregister(uid);
             brain.Decision = RunnerDecision.Pressing;
-            if (weapon.NextAttack > now) return;
-            Slash(uid, brain, target, weaponUid, weapon);
+            if (weapon.NextAttack <= now)
+                Slash(uid, brain, target, weaponUid, weapon);
+            if (!TrySurround(uid, brain, target, marineVelocity, _range.GetUserLightAttackRange(uid, target, weapon)))
+                _steering.Unregister(uid);
             return;
         }
         if (TryComp<XenoLeapComponent>(uid, out var leap) && offset.Length() <= (float) leap.Range &&

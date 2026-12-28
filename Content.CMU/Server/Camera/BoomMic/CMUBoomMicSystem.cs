@@ -12,6 +12,7 @@ using Content.Shared.Item.ItemToggle;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Speech;
+using Content.Shared._RMC14.Mentor.ImaginaryFriend;
 using Content.Shared.Speech.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
@@ -143,7 +144,7 @@ public sealed partial class CMUBoomMicSystem : EntitySystem
 
         _emotedThisTick.Add(args.Source);
 
-        if (HasComp<CameraNetworkReceiverComponent>(args.Source))
+        if (HasComp<CameraNetworkReceiverComponent>(args.Source) || HasComp<ImaginaryFriendComponent>(args.Source))
             return;
 
         var name = Name(Identity.Entity(args.Source, EntityManager));

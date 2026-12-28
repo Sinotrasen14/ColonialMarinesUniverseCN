@@ -1119,8 +1119,10 @@ public sealed class CMUCasteCombatTest : GameTest
                 var brain = SEntMan.GetComponent<CMURunnerCombatComponent>(xeno);
                 brain.Target = marine;
                 brain.Decision = RunnerDecision.Pressing;
-                brain.NextThink = timing.CurTime + TimeSpan.FromSeconds(5);
                 Hurt(xeno, chipDamage ? 1 : 25, marine);
+                // Damage wakes the NPC immediately. Hold the first decision until the
+                // splash resolves and the test has set the marine's health.
+                brain.NextThink = timing.CurTime + TimeSpan.FromSeconds(5);
             });
             await Pair.RunTicksSync(12);
             await Server.WaitAssertion(() =>
@@ -1134,7 +1136,7 @@ public sealed class CMUCasteCombatTest : GameTest
                     Hurt(marine, (int) (limit!.Value.Float() - damage.GetTotalDamage(marine).Float()) - 6);
                     Assert.That(Server.System<MobStateSystem>().IsAlive(marine), Is.True);
                 }
-                SEntMan.GetComponent<CMURunnerCombatComponent>(xeno).NextThink = timing.CurTime;
+                Assert.That(SEntMan.GetComponent<CMURunnerCombatComponent>(xeno).LandedSlashes, Is.Zero);
                 if (nearFinish) combat.MarineDamaged += ObserveStrike;
             });
             await Pair.RunTicksSync(1);

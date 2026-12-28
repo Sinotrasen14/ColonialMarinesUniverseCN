@@ -13,13 +13,7 @@
   - type: Damageable
   - type: Injurable
     damageContainer: Inorganic
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:TriggerBehavior
+  # Nearby blasts must not bypass the placement action and fuse.
   - type: CMUBangalore
     placementDelay: 4.3
   - type: RMCExplosiveDelete

@@ -39,7 +39,13 @@ public sealed class CMUAntagGearRecoverySystem : EntitySystem
             .SelectMany(Contents)
             .Select(uid => MetaData(uid).EntityPrototype?.ID)
             .ToList();
-        foreach (var item in gear.Equipment.Values)
+        // These kits are loose backpack contents, not equipment slots. Recover the
+        // missing case only, never a second copy of one already inside another bag.
+        var required = gear.Equipment.Values.AsEnumerable();
+        if (gear.ID is "AU14GearCLFVeteran" or "CMUGearCLFSaboteur")
+            required = required.Concat(gear.Storage.Values.SelectMany(items => items));
+
+        foreach (var item in required)
         {
             if (carried.Remove(item.Id))
                 continue;

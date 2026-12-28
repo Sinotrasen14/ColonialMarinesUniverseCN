@@ -9,6 +9,7 @@ namespace Content.Server.CMU14.Xenomorphs.Runner;
 public sealed partial class CMUCasteCoordinationComponent
 {
     public EntityUid? BreachTarget;
+    public string? BreachRejected;
     public TimeSpan NextBreachCheck;
     public int BreachCount;
     public float BreachDamage, BreachCost;
@@ -23,6 +24,7 @@ public sealed partial class CMURunnerCombatSystem
         if (now < a.NextBreachCheck && (a.BreachTarget == null || brain.Target == a.BreachTarget)) return;
         a.NextBreachCheck = now + TimeSpan.FromSeconds(.18);
         a.BreachTarget = null;
+        a.BreachRejected = null;
         a.BreachCount = 0;
         a.BreachCost = a.BreachDamage = 0;
         if (brain.Target is not {} target || TerminatingOrDeleted(target) || !_mob.IsAlive(target) || !CanHunt(uid, target) ||
@@ -47,7 +49,7 @@ public sealed partial class CMURunnerCombatSystem
             if (uid == id || mate.Withdrawing || mate.BreakApproach || mate.Escort != null ||
                 !AvailableFighter(id, mate, a.Nest) || !_coordinationHive.FromSameHive(uid, id) ||
                 !TryComp<CMURunnerCombatComponent>(id, out var other) || other.Disengaging ||
-                other.EscapePoint != null || _flames.IsOnFire(id) || HasComp<XenoRestingComponent>(id) ||
+                other.EscapePoint != null || SevereFire(id) || HasComp<XenoRestingComponent>(id) ||
                 WoundFraction(id) >= .45f) continue;
             if (mate.VolleyTarget == target && mate.VolleyUntil > now && mate.VolleyHit) support++;
             if (other.Target != target && mate.Strike?.Focus != target ||
@@ -56,7 +58,11 @@ public sealed partial class CMURunnerCombatSystem
             damage += hit;
             if (++count == 5) break;
         }
-        if (count < 2) return;
+        if (count < 2)
+        {
+            a.BreachRejected = "no-synchronized-partner";
+            return;
+        }
         var remaining = Math.Max(1, critical.Value.Float() - _damage.GetTotalDamage(target).Float());
         // Estimate a second swing only for a group that can tie up the
         // shooters. Never discount fire that is actually hitting this xeno.
@@ -69,10 +75,21 @@ public sealed partial class CMURunnerCombatSystem
         a.BreachCount = count;
         a.BreachDamage = output;
         a.BreachCost = cost;
-        if (cost >= .80f || count == 2 && output < remaining || force + 1 < rifles ||
-            output < remaining * .75f || a.RefusedEntry && now - a.PreviewAt < TimeSpan.FromSeconds(1.5))
-            return;
+        // Price the time for a second hit when a pair can tie up the line.
+        // Never turn a lethal initial crossing into a speculative commitment.
+        if (count == 2 && force >= rifles && output < remaining && damage * 2 >= remaining &&
+            cost + rate * .7f / health.Value.Float() < .70f)
+        {
+            a.BreachCost = cost += rate * .7f / health.Value.Float();
+            a.BreachDamage = output = damage * 2;
+        }
+        a.BreachRejected = cost >= .80f ? "exposure" :
+            force + 1 < rifles ? "outnumbered" :
+            count == 2 && output < remaining || output < remaining * .75f ? "damage" :
+            a.RefusedEntry && now - a.PreviewAt < TimeSpan.FromSeconds(1.5) ? "exit" : null;
+        if (a.BreachRejected != null) return;
         a.BreachTarget = target;
+        a.FocusUntil = now + TimeSpan.FromSeconds(.4);
 
         bool Contribution(EntityUid fighter, CMURunnerCombatComponent plan, out float eta, out float hit)
         {
@@ -85,7 +102,7 @@ public sealed partial class CMURunnerCombatSystem
             if (here.EntityId != end.EntityId) return false;
             var delta = end.Position - here.Position;
             var gap = delta.Length();
-            var walk = Math.Max(0, gap - 1.1f);
+            var walk = Math.Max(0, gap - _range.GetUserLightAttackRange(fighter, target, weapon));
             var (layer, mask) = _physics.GetHardCollision(fighter);
             if (walk > 0 && !ClearReturnStep(fighter, here, here.Offset(Bearing(delta) * walk), layer, mask))
                 return false;

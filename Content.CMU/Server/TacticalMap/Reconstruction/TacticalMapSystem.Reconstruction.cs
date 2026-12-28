@@ -3,6 +3,8 @@ using Content.Shared._RMC14.TacticalMap;
 using Content.Shared._RMC14.Marines.Squads;
 using Content.Shared._RMC14.Overwatch;
 using Robust.Shared.Audio;
+using Content.Shared.Cuffs.Components;
+using Content.Shared.CMU14.Weapons.Ranged.IFF;
 
 namespace Content.Server._RMC14.TacticalMap;
 
@@ -47,6 +49,55 @@ public sealed partial class TacticalMapSystem
     public EntityUid? ReconstructionViewerSquad(EntityUid source) =>
         TryComp<TacticalMapUserComponent>(source, out var user) && user.HasSquad &&
         _squad.TryGetMemberSquad(source, out var squad) ? squad.Owner : null;
+
+    // Ship decks have no battlefield TacticalMapComponent. Limit lookups to the current
+    // squad on this ship. Never publish ship coordinates into the planet's faction feeds.
+    public Dictionary<int, TacticalMapBlip>? GetShipSquadBlips(EntityUid source, EntityUid?[] decks)
+    {
+        if (HasComp<TacticalMapUserComponent>(source) && _squad.TryGetMemberSquad(source, out var member))
+            return BuildSquadBlips(member.Comp, Lookup);
+
+        if (TryComp<OverwatchConsoleComponent>(source, out var console) &&
+            console.Squad is { } selected && _squadTeamQuery.TryComp(GetEntity(selected), out var team))
+            return BuildSquadBlips(team, Lookup);
+
+        return null;
+
+        TacticalMapBlip? Lookup(EntityUid uid)
+        {
+            if (!TryComp<ActiveTacticalMapTrackedComponent>(uid, out var tracked) || tracked.Icon is not { } icon ||
+                !tracked.Running || MetaData(uid).EntityPaused || HasComp<CMUIFFRemovedComponent>(uid) ||
+                _vehicleOccupantQuery.HasComp(uid) ||
+                TryComp<CuffableComponent>(uid, out var cuffs) && cuffs.CuffedHandCount > 0 ||
+                !_transformQuery.TryComp(uid, out var transform) || transform.MapUid is not { } deck ||
+                Array.IndexOf(decks, deck) < 0 || transform.GridUid is not { } grid ||
+                !_mapGridQuery.TryComp(grid, out var gridComp) ||
+                !_transform.TryGetGridTilePosition((uid, transform), out var tile, gridComp))
+                return null;
+
+            return new TacticalMapBlip(tile, icon, tracked.Color, GetTrackedStatus((uid, tracked)), tracked.Background, tracked.HiveLeader);
+        }
+    }
+
+    private TacticalMapBlipStatus GetTrackedStatus(Entity<ActiveTacticalMapTrackedComponent> ent)
+    {
+        var status = TacticalMapBlipStatus.Alive;
+        if (_mobState.IsDead(ent))
+        {
+            var stage = _unrevivableSystem.GetUnrevivableStage(ent.Owner, 5);
+            if (_rottingQuery.HasComp(ent) || _unrevivableSystem.IsUnrevivable(ent))
+                status = TacticalMapBlipStatus.Undefibabble;
+            else if (stage <= 1)
+                status = TacticalMapBlipStatus.Defibabble;
+            else if (stage == 2)
+                status = TacticalMapBlipStatus.Defibabble2;
+            else if (stage == 3)
+                status = TacticalMapBlipStatus.Defibabble3;
+            else if (stage == 4)
+                status = TacticalMapBlipStatus.Defibabble4;
+        }
+        return status;
+    }
 
     public bool TryReconstructionCanvas(EntityUid scope, string faction,
         out List<TacticalMapLine> lines, out Dictionary<Vector2i, string> labels)

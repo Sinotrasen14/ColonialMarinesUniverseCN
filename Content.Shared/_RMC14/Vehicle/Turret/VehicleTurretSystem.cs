@@ -179,6 +179,12 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         var visual = Spawn("VehicleTurretVisual", new EntityCoordinates(vehicle, Vector2.Zero));
         var visualComp = EnsureComp<VehicleTurretVisualComponent>(visual);
         visualComp.Turret = GetNetEntity(turretUid);
+        // CMU14: send the mounted art with its visual, independent of item replication.
+        visualComp.OverlayRsi = turret.OverlayRsi;
+        visualComp.OverlayState = turret.OverlayState;
+        visualComp.EnclosedHull = HasComp<VehicleEnterComponent>(vehicle);
+        visualComp.Attachment = HasComp<VehicleTurretAttachmentComponent>(turretUid);
+        // CMU14 End
         Dirty(visual, visualComp);
         var zFollower = EnsureComp<CMUZVisualFollowerComponent>(visual);
         zFollower.Target = vehicle;

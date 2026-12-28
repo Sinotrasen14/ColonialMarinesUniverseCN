@@ -691,7 +691,8 @@ public sealed partial class VehicleSupplySystem : EntitySystem
         if (comp.PendingSupplyConsole is not { } consoleUid ||
             !TryComp(consoleUid, out VehicleSupplyConsoleComponent? console) ||
             GetSupplySide(consoleUid) != comp.PendingSupplySide ||
-            !TryGetEntry(consoleUid, console, pending, out var entry))
+            !TryGetEntry(consoleUid, console, pending, out var entry) ||
+            !CanIssueVehicle(comp.PendingSupplySide, entry, lift.Owner)) // CMU14: recheck both new and stored vehicles.
         {
             CancelPendingVehicle(lift);
             return;
@@ -714,8 +715,7 @@ public sealed partial class VehicleSupplySystem : EntitySystem
             CancelPendingVehicle(lift);
             return;
         }
-        if (!CanIssueVehicle(comp.PendingSupplySide, entry, lift.Owner) ||
-            !_prototypes.TryIndex<EntityPrototype>(pending, out _))
+        if (!_prototypes.TryIndex<EntityPrototype>(pending, out _)) // CMU14: both paths checked above.
         {
             CancelPendingVehicle(lift);
             return;
@@ -998,10 +998,7 @@ public sealed partial class VehicleSupplySystem : EntitySystem
 
                 var count = GetStoredCount(lift.Comp, key);
                 // CMU14: once the allowance is spent, list only actual stored hulls.
-                if (!CanIssueVehicle(GetSupplySide(uid), entry))
-                    count = lift.Comp.StoredEntities.TryGetValue(key, out var storedVehicles)
-                        ? storedVehicles.Count(vehicle => !Deleted(vehicle))
-                        : 0;
+                // CMU14: CanSelectVehicle already checks capacity for every copy.
                 if (count <= 0)
                     continue;
 
@@ -1063,6 +1060,9 @@ public sealed partial class VehicleSupplySystem : EntitySystem
             var side = GetSupplySide(uid);
             var count = side == null ? 0 : Math.Max(1, GetIssued(side).Count(v => Normalize(v.Prototype.Id) == vehicleKey));
             var lastCount = previousCounts.TryGetValue(vehicleKey, out var prev) ? prev : 0;
+            // CMU14: lowering and raising the same hull must not mint another set of hardpoints.
+            if (side != null)
+                count = Math.Max(count, lastCount);
             var delta = count - lastCount;
 
             var hardpoints = GetHardpointsForVehicle(entry.Vehicle.Id, catalog);

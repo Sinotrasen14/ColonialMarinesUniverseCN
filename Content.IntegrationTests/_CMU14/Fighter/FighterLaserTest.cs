@@ -94,6 +94,42 @@ public sealed class FighterLaserTest : GameTest
         SEntMan.DeleteEntity(Server.Transform(_aircraft).MapUid!.Value);
     }
 
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task EitherSeatCanLockAndReleaseOneMissileOnItsOwnLaser(bool pilot)
+    {
+        await CreateWorld(pilot);
+        await Server.WaitAssertion(() =>
+        {
+            _aircraft.Comp.GroundState = FighterGroundState.Airborne;
+            var position = Server.System<SharedTransformSystem>().GetWorldPosition(_flare);
+            _aircraft.Comp.Position = position - Vector2.UnitY * 10;
+            _aircraft.Comp.Entry = position;
+            _aircraft.Comp.Exit = position + Vector2.UnitY * 100;
+            Assert.That(FighterFlight.Launch(_aircraft.Comp), Is.True);
+            Assert.That(System.TrySelectWeapon(_user, 0), Is.True);
+            Assert.That(System.TryLase(_user, out var status), Is.True, status.ToString());
+            Assert.That(_seat.Target, Is.EqualTo(SEntMan.GetNetEntity(_seat.Laser!.Value)));
+            Assert.That(System.TryFire(_user, out status), Is.True, status.ToString());
+            Assert.That(status, Is.EqualTo(FighterFireStatus.Locking));
+            Assert.That(SEntMan.QueryEntities<AmmoInFlightComponent>(), Is.Empty);
+        });
+
+        await Advance(2.2);
+        await Server.WaitAssertion(() =>
+        {
+            var mark = _seat.Laser!.Value;
+            Assert.That(SEntMan.GetComponent<FighterLaserComponent>(mark).Incoming, Is.True);
+            Assert.That(SEntMan.HasComponent<CMUCommittedCasMarkComponent>(mark), Is.True);
+            Assert.That(SEntMan.GetComponent<CMUCasPassComponent>(_aircraft).ReadyAt,
+                Is.GreaterThan(Server.ResolveDependency<IGameTiming>().CurTime));
+            var flight = SEntMan.QueryEntities<AmmoInFlightComponent>().Single();
+            var transform = Server.System<SharedTransformSystem>();
+            Assert.That(transform.ToMapCoordinates(flight.Comp.Target), Is.EqualTo(transform.GetMapCoordinates(_flare)));
+            CleanWorld();
+        });
+    }
+
     [Test]
     public async Task UnprogrammedGpsRoundPreservesManualSensorLock()
     {

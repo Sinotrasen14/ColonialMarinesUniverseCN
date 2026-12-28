@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Server._RMC14.Dropship;
 using Content.Server.Chat.Managers;
 using Content.Shared._RMC14.Dropship;
@@ -20,7 +19,6 @@ using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
 using Robust.Server.Audio;
 using Robust.Shared.Audio;
-using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -226,16 +224,10 @@ public sealed partial class CMUVigilanceSystem : EntitySystem
         if (comp.TravelLoopSound is not { } sound || Transform(console).MapUid is not { } map)
             return;
 
-        var decks = _zLevels.GetAllNetworkMaps(map).ToHashSet();
-        var grids = EntityQueryEnumerator<MapGridComponent, TransformComponent>();
-        while (grids.MoveNext(out var grid, out _, out var xform))
-        {
-            if (xform.MapUid is not { } gridMap || !decks.Contains(gridMap))
-                continue;
-
-            // Grid audio covers the whole deck evenly rather than fading from one spot.
-            _audio.SetGridAudio(_audio.PlayPvs(sound, grid));
-        }
+        // Decks can be map grids without a physics body. One map-local loop
+        // covers the deck, including late arrivals, without following each grid.
+        foreach (var deck in _zLevels.GetAllNetworkMaps(map))
+            _audio.SetMapAudio(_audio.PlayPvs(sound, deck));
     }
 
     /// <summary>Every deck of the console's ship shows the hyperspace backdrop, streaming past like a dropship in flight.</summary>

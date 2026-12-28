@@ -55,7 +55,7 @@
   # name: M4332 Signal Flare Launcher
   # description: A pilot-controlled forward signal-flare launcher with a limited gimbal. It can only be installed on a direct-fire attach point.
   name: M4332 Munition Launcher
-  description: A pilot-controlled forward munition launcher with a limited gimbal. It accepts signal flares, Bangalore charges, and Mini-Minny rockets and can only be installed on a direct-fire attach point.
+  description: A pilot-controlled forward munition launcher with a limited gimbal. Mount it on a direct-fire point and load M4332 signal flares for use in hover.
   components:
   - type: Sprite
     sprite: CMU14/Objects/Dropship/m4332_flare_launcher.rsi
@@ -87,7 +87,7 @@
   - type: GunshipDirectFireWeapon
     projectile: RMCFlareCASBullet
     ammoPrototype: CMUDropshipAttachmentAmmoM4332Flares
-    # CMU14: alternate pilot-operated munitions.
+    # CMU14: recognize legacy ground-only boxes so the pilot gets the restriction warning.
     additionalAmmoPrototypes:
     - CMUDropshipAttachmentAmmoBangalore
     - CMUDropshipAttachmentAmmoRocketMiniMikeGunship

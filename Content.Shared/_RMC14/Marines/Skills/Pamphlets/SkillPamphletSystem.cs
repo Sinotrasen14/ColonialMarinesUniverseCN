@@ -44,6 +44,13 @@ public sealed partial class SkillPamphletSystem : EntitySystem
         }
 
         // Next go through the EntityWhitelist that's attached, if any, and deny them for the attached reason
+        // CMU14: a sniper cannot also take the spotter role.
+        if (ent.Comp.Blacklist != null && _whitelist.IsWhitelistPass(ent.Comp.Blacklist, args.User))
+        {
+            _popup.PopupEntity(Loc.GetString("rmc-pamphlets-already-know"), ent, args.User);
+            return;
+        }
+
         foreach (var whitelist in ent.Comp.Whitelists)
         {
             if (_whitelist.IsWhitelistFail(whitelist.Restrictions, args.User))

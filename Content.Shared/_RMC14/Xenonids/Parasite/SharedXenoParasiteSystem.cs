@@ -1151,6 +1151,11 @@ public abstract partial class SharedXenoParasiteSystem : EntitySystem
             var larvae = container.ContainedEntities.ToArray();
             foreach (var larva in larvae)
             {
+                // CMU14: the auto-burst path skips the normal claim retry during the do-after.
+                // Give the original infector one last chance before the host loses its claim data.
+                if (ent.Comp.InfectorWantsLarva && ent.Comp.SpawnedLarva == larva)
+                    LarvaLinked(ent, larva);
+
                 // CMU14: the host still bursts normally if its larva is banked.
                 var bank = new CMULarvaBurstEvent();
                 RaiseLocalEvent(larva, ref bank);

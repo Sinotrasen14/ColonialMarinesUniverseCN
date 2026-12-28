@@ -8,6 +8,7 @@ using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared._RMC14.Xenonids.Movement;
 using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared._RMC14.Xenonids.Rest;
+using Content.Shared._RMC14.Xenonids.Zoom; // CMU14
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -178,6 +179,8 @@ public sealed partial class XenoVisualizerSystem : VisualizerSystem<XenoComponen
 
                 if (input?.HeldMoveButtons > MoveButtons.None &&
                     input.HeldMoveButtons != MoveButtons.Walk &&
+                    // CMU14: a stationary Watcher can pan its sight without running in place.
+                    !(TryComp(entity.Owner, out XenoZoomComponent? zoom) && zoom.Enabled && zoom.Speed <= 0f) &&
                     rsi.TryGetState("running", out _))
                 {
                     SpriteSystem.LayerSetRsiState((entity.Owner, sprite), layer, "running");

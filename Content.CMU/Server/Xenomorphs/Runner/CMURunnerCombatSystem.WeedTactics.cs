@@ -43,7 +43,7 @@ public sealed partial class CMURunnerCombatSystem
             foreach (var (_, gun, seen) in a.RecentRifles)
                 if (now - seen < TimeSpan.FromSeconds(3))
                     danger = Math.Max(danger, RecoveryRisk(gun, world));
-            if (a.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(6))
+            if (a.RecoveryThreat is {} threat && now - threat.Time < TimeSpan.FromSeconds(9))
                 danger = Math.Max(danger, RecoveryRisk(threat.At, world));
             var score = Vector2.Distance(here.Position, point.Position) + danger + (node == a.Nest ? -3 : 0);
             if (score >= best) continue;
@@ -239,6 +239,16 @@ public sealed partial class CMURunnerCombatSystem
         var lostSupport = a.Strike is {} strike && !HasBackup(uid, strike) ||
             !a.Withdrawing && !a.Builder && (IsLastAttacker(uid, a, brain, now) ||
                 RecallIdleFighter(uid, a, brain, home, now));
+        // Losing a partner during a cheap approach is not itself a reason
+        // to run back for a few points of healing in a one-on-one fight.
+        if (!a.Withdrawing && !a.Builder && lostSupport && !withdraw && wounds < .12f &&
+            brain.Target is {} duel && !TerminatingOrDeleted(duel) && _mob.IsAlive(duel) &&
+            _interaction.InRangeUnobstructed(uid, duel, 5) && EstimateOpposition(uid, brain, now) <= 1 &&
+            IncomingRate(brain.IncomingHits, now) < 40)
+        {
+            EndStrike(a);
+            return false;
+        }
         if (!a.Withdrawing && !a.Builder && !withdraw && lostSupport && brain.Target is {} pick &&
             CanPickOff(uid, pick, now))
         {
@@ -386,7 +396,7 @@ public sealed partial class CMURunnerCombatSystem
             // A failed route is not permission for an injured gun to
             // switch back to pursuit. Keep pathfinding to the rear.
             if (!arrived && (now - a.LastProgress < TimeSpan.FromSeconds(3) ||
-                pinned || a.ReturnRoute?.TakingCover == true || artillery && (wounds >= 0.2f || cooling)))
+                wounds >= .24f || pinned || a.ReturnRoute?.TakingCover == true || artillery && (wounds >= 0.2f || cooling)))
             {
                 if (brain.RestingInCover) LeaveRest(uid, brain);
                 brain.Decision = RunnerDecision.ReturningToWeeds;

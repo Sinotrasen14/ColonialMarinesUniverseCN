@@ -133,4 +133,8 @@ public sealed partial class HiveComponent : Component
 
     [DataField, AutoNetworkedField]
     public EntProtoId BurrowedLarvaId = "CMXenoLarva";
+
+    // CMU14 - optional hive-specific variant for the king boon.
+    [DataField]
+    public EntProtoId? KingPrototype;
 }

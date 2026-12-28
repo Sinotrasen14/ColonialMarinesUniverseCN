@@ -77,7 +77,31 @@
     base: solaris_interior_r
 
 - type: entity
-  parent: CMWallMetal
+  abstract: true
+  parent: CMBaseWall
+  id: CMUWallEngineerRuinsBase
+  components:
+  - type: Tag
+    tags: [ Wall ]
+  - type: XenoAcidHoleWall
+    leavesGirder: false
+  - type: ReceiverXenoClaws
+    maxHealth: 3000
+  - type: XenoCrusherChargable
+    setDamage:
+      types:
+        Structural: 750
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: CMUWallEngineerRuinsBase
   id: CMUWallEngineerRuins
   name: "Ancient Stone Wall"
   description: "Ancient carved stone walls, it's marked with strange patterns, like it was cut by some sort of advanced technology, rather then primitive tools."
@@ -117,7 +141,7 @@
     base: engineer_stone
 
 - type: entity
-  parent: CMWallMetal
+  parent: CMUWallEngineerRuinsBase
   id: CMUWallEngineerRuinsSmooth
   name: "Ancient Stone Wall"
   description: "Ancient carved stone walls, it's marked with strange patterns, like it was cut by some sort of advanced technology, rather then primitive tools."
@@ -157,7 +181,7 @@
     base: engineer_stone
 
 - type: entity
-  parent: CMWallMetal
+  parent: CMUWallEngineerRuinsBase
   id: CMUWallEngineerRuinsSmoothAlt
   name: "Ancient Stone Wall"
   description: "Ancient carved stone walls, it's marked with strange patterns, like it was cut by some sort of advanced technology, rather then primitive tools."
@@ -197,7 +221,7 @@
     base: engineer_stone
 
 - type: entity
-  parent: CMWallMetal
+  parent: CMUWallEngineerRuinsBase
   id: CMUWallEngineerRuinsCarved
   name: "Ancient Stone Wall"
   description: "Ancient carved stone walls, it's marked with strange patterns, like it was cut by some sort of advanced technology, rather then primitive tools."

@@ -511,7 +511,8 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
 
     private void OnStrapAttempt(Entity<WeaponMountComponent> ent, ref StrapAttemptEvent args)
     {
-        if (!HasHandsFreePopup(args.Buckle, ent, args.Popup))
+        if (!HasHandsFreePopup(args.Buckle, ent, args.Popup) ||
+            !OperatorOnDeck(ent, args.Buckle, Transform(ent).LocalRotation)) // CMU14
         {
             args.Cancelled = true;
             return;
@@ -802,7 +803,12 @@ public abstract partial class SharedWeaponMountSystem : EntitySystem
         if (ent.Comp.RotationLocked)
             return;
 
-        _transform.SetLocalRotation(ent, _transform.GetWorldRotation(ent) + Angle.FromDegrees(rotationDegrees));
+        // CMU14 - adding the ship's heading again swings a strapped operator off the deck.
+        var rotation = Transform(ent).LocalRotation + Angle.FromDegrees(rotationDegrees);
+        if (ent.Comp.User is { } operatorUid && !OperatorOnDeck(ent, operatorUid, rotation))
+            return;
+
+        _transform.SetLocalRotation(ent, rotation);
         _audio.PlayPredicted(ent.Comp.RotateSound, ent, user);
 
         if (ent.Comp.User == null || !TryComp(ent.Comp.MountedEntity, out ScopeComponent? scope))

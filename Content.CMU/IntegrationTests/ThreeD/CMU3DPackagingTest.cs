@@ -17,7 +17,8 @@ namespace Content.IntegrationTests.CMU14.ThreeD;
 [TestFixture]
 public sealed class CMU3DPackagingTest : GameTest
 {
-    public override PoolSettings PoolSettings => new() { Connected = true, Fresh = true, Dirty = true };
+    // The test mounts a partial atlas page and loads temporary prototypes into this client.
+    public override PoolSettings PoolSettings => new() { Connected = true, Fresh = true, Destructive = true };
 
     [Test]
     public async Task PackedModelNeedsNeitherLooseRsiStatesNorIndividualModelPngs()

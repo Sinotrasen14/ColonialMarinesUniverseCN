@@ -300,6 +300,58 @@ public sealed class XenoParasiteLarvaClaimTest
         await CleanReturnDisconnected(pair);
     }
 
+    // CMU14: the infector may regain control of their ghost during the automatic burst.
+    [Test]
+    public async Task AcceptedClaimSurvivesMissingAttachmentAtStartOfAutoBurst()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+        {
+            Connected = true,
+            Dirty = true,
+            DummyTicker = false,
+        });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var player = server.PlayerMan.Sessions.Single();
+        EntityUid victim = default;
+        EntityUid larva = default;
+
+        await server.WaitAssertion(() =>
+        {
+            victim = entMan.SpawnEntity("RMCTestLarvaBurstHost", map.GridCoords);
+            var infected = entMan.GetComponent<VictimInfectedComponent>(victim);
+#pragma warning disable RA0002
+            infected.InfectorUser = player.UserId;
+            infected.InfectorWantsLarva = true;
+            infected.AutoBurstTime = TimeSpan.Zero;
+#pragma warning restore RA0002
+            var parasite = entMan.System<SharedXenoParasiteSystem>();
+            parasite.SetHive((victim, infected), entMan.SpawnEntity("CMXenoHive", map.GridCoords));
+            parasite.SetBurstDelay((victim, infected), TimeSpan.Zero);
+        });
+        await pair.RunTicksSync(5);
+        await server.WaitAssertion(() =>
+        {
+            var infected = entMan.GetComponent<VictimInfectedComponent>(victim);
+            Assert.That(infected.IsBursting, Is.True);
+            larva = infected.SpawnedLarva!.Value;
+            var ghost = entMan.SpawnEntity("MobObserver", map.GridCoords);
+            var mind = entMan.System<MindSystem>();
+            var mindId = mind.CreateMind(player.UserId, "Infector");
+            mind.TransferTo(mindId, ghost);
+            mind.SetUserId(mindId, player.UserId);
+            Assert.That(player.AttachedEntity, Is.EqualTo(ghost));
+        });
+        await pair.RunSeconds(4);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.HasComponent<BursterComponent>(larva), Is.False);
+            Assert.That(player.AttachedEntity, Is.EqualTo(larva));
+        });
+        await CleanReturnDisconnected(pair);
+    }
+
     [Test]
     public async Task QueuedPlayerCanBurstFromHostOutsideGhostVisibility()
     {

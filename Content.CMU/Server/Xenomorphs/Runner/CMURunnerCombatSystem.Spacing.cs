@@ -35,6 +35,9 @@ public sealed partial class CMURunnerCombatSystem
             if (at.EntityId != here.EntityId) continue;
             (posts ??= new()).Add(at.Position);
             if (HasComp<ActorComponent>(id)) continue;
+            if (ally.Comp.Withdrawing && ally.Comp.ReturnRoute is {} exit)
+                for (var i = exit.Next; i < Math.Min(exit.Next + 3, exit.Steps.Count); i++)
+                    posts.Add(exit.Steps[i].Position);
             if (TryComp<NPCSteeringComponent>(id, out var steering) && steering.Status == SteeringStatus.Moving &&
                 steering.Coordinates.EntityId == here.EntityId)
                 posts.Add(steering.Coordinates.Position);
@@ -67,6 +70,7 @@ public sealed partial class CMURunnerCombatSystem
             if (ally.Owner == uid || !_mob.IsAlive(ally.Owner) || !_coordinationHive.FromSameHive(uid, ally.Owner))
                 continue;
             ally.Comp.Burst = a.Burst;
+            ally.Comp.RecoveryThreat = (rifle, now);
         }
     }
 
@@ -218,7 +222,11 @@ public sealed partial class CMURunnerCombatSystem
         {
             brain.Decision = RunnerDecision.WaitingForBackup;
             _steering.Unregister(uid);
-            if (TryComp<CMUAdminXenoComponent>(uid, out var admin)) admin.Arrived = true;
+            if (TryComp<CMUAdminXenoComponent>(uid, out var admin))
+            {
+                if (admin.Pack.Assembly == null) admin.Arrived = true;
+                else brain.PlanReason = "Wait for the assault wave near the objective";
+            }
         }
         return true;
     }

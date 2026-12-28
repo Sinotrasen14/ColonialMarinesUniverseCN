@@ -1,5 +1,8 @@
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
+using Content.Shared.Blocking;
+using Content.Shared.Blocking.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Physics;
 using Content.Shared.Wall;
@@ -124,6 +127,61 @@ public sealed class CMUInteractionRangeTest : GameTest
         await Pair.RunUntilSynced();
         await Server.WaitAssertion(() => Check(SEntMan, false));
         await Client.WaitAssertion(() => Check(CEntMan, false));
+    }
+
+    [Test]
+    public async Task AdjacentRiotShieldsCanFormALineWithoutStacking()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            var hands = Server.System<SharedHandsSystem>();
+            var blocking = Server.System<BlockingSystem>();
+            var users = new EntityUid[3];
+            var shields = new EntityUid[3];
+            for (var i = 0; i < 3; i++)
+            {
+                var at = map.GridCoords.Offset(new Vector2(i + 0.5f, 0.5f));
+                maps.SetTile(map.Grid.Owner, map.Grid.Comp, at, map.Tile.Tile);
+                users[i] = SEntMan.SpawnEntity("CMMobHuman", at);
+                shields[i] = SEntMan.SpawnEntity("RiotShield", at);
+                Assert.That(hands.TryPickup(users[i], shields[i]), Is.True);
+            }
+
+            bool Raise(int index) => blocking.RaiseShield(
+                (shields[index], SEntMan.GetComponent<BlockingComponent>(shields[index])), users[index]);
+
+            Assert.That(Raise(0), Is.True);
+            Assert.That(Raise(2), Is.True);
+            var middle = SEntMan.GetComponent<TransformComponent>(users[1]).Coordinates;
+            var crowd = SEntMan.SpawnEntity("CMMobHuman", middle);
+            Assert.That(Raise(1), Is.False);
+            SEntMan.DeleteEntity(crowd);
+            Assert.That(Raise(1), Is.True);
+        });
+    }
+
+    [Test]
+    public async Task PodDoorButtonIsOnlyReachableFromTheFrontOfItsWall()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid button = default, front = default, rear = default;
+        await Server.WaitAssertion(() =>
+        {
+            var wall = SEntMan.SpawnEntity("CMURangeWall", map.GridCoords.Offset(new Vector2(0.5f)));
+            var at = SEntMan.GetComponent<TransformComponent>(wall).Coordinates;
+            button = SEntMan.SpawnEntity("RMCPodDoorButton", at);
+            front = SEntMan.SpawnEntity(null, at.Offset(-Vector2.UnitY));
+            rear = SEntMan.SpawnEntity(null, at.Offset(Vector2.UnitY));
+        });
+        await Pair.RunUntilSynced();
+        await Server.WaitAssertion(() =>
+        {
+            var interaction = Server.System<SharedInteractionSystem>();
+            Assert.That(interaction.InRangeUnobstructed(front, button, 2, lagCompensate: false), Is.True);
+            Assert.That(interaction.InRangeUnobstructed(rear, button, 2, lagCompensate: false), Is.False);
+        });
     }
 
     [Test]

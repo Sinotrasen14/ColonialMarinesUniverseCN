@@ -368,21 +368,19 @@ public sealed partial class MarineOverlay : Overlay
         if (!_npcFactionMemberQuery.TryComp(uid, out var factionMember))
             return;
 
+        // CMU14: covert CLF membership must not hide the public employer of a converted Joe.
         ProtoId<NpcFactionPrototype>? primaryFaction = null;
-        var isClf = false;
-
         foreach (var faction in factionMember.Factions)
         {
-            primaryFaction ??= faction;
-            isClf |= string.Equals(faction.ToString(), "CLF", StringComparison.InvariantCultureIgnoreCase);
+            if (!isSpectator && string.Equals(faction.ToString(), "CLF", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            primaryFaction = faction;
+            break;
         }
 
-        if ((isClf && !isSpectator) ||
-            primaryFaction is not { } primary ||
-            !factionIcons.TryGetValue(primary, out var newIcon))
-        {
+        if (primaryFaction is not { } primary || !factionIcons.TryGetValue(primary, out var newIcon))
             return;
-        }
 
         icon.Background = null;
         icon.Icon = newIcon;

@@ -719,10 +719,13 @@ public sealed partial class SquadSystem : EntitySystem
         var ev = new GetMarineSquadNameEvent();
         RaiseLocalEvent(marine, ref ev);
 
-        // cmu edit start: trim so a hidden squad name leaves no leading space
-        // MarineSetTitle(marine, $"{ev.SquadName} {ev.RoleName}");
-        MarineSetTitle(marine, $"{ev.SquadName} {ev.RoleName}".Trim());
-        // cmu edit end
+        // CMU14: avoid repeating a squad already named by the role (Security Officer).
+        var squad = ev.SquadName?.Trim();
+        var role = ev.RoleName?.Trim() ?? string.Empty;
+        var includesSquad = string.IsNullOrEmpty(squad) ||
+                            role.Equals(squad, StringComparison.OrdinalIgnoreCase) ||
+                            role.StartsWith(squad + " ", StringComparison.OrdinalIgnoreCase);
+        MarineSetTitle(marine, includesSquad ? role : $"{squad} {role}".Trim());
     }
 
     public void MarineSetTitle(EntityUid marine, string title)

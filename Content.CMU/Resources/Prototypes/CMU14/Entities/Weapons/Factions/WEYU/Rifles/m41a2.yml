@@ -5,6 +5,8 @@
   id: CMU14WeaponRifleM41AMK1PMC
   description: A modified version M41A pulse rifle re-engineered for better weight and handling, and an high degree of accuracy brought about by a precise two-round burst system.
   components:
+  - type: Gun
+    shotsPerBurst: 2
   - type: Sprite
     sprite: CMU14/Weapons/Guns/WY/m41a2mk1.rsi
     layers:

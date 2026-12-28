@@ -716,6 +716,11 @@ public sealed partial class XenoLeapSystem : EntitySystem
         var leaping = EntityQueryEnumerator<XenoLeapingComponent>();
         while (leaping.MoveNext(out var uid, out var comp))
         {
+            // CMU14: StopLeap defers removal. Snapping a stopped leaper to the destination
+            // can pull a parasite back out of the mask slot it just entered on impact.
+            if (!comp.Running)
+                continue;
+
             var coordinates = _transform.GetMapCoordinates(uid);
             if (coordinates.MapId == comp.Destination.MapId &&
                 Vector2.Dot(coordinates.Position - comp.Destination.Position, comp.Direction) >= 0)

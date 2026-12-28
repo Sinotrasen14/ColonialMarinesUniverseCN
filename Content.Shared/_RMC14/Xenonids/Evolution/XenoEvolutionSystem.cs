@@ -259,7 +259,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             return;
         }
 
-        if (destraining && !DestrainCooldownCheckPopup(xeno)) // CMU14
+        if (strain != null && !DestrainCooldownCheckPopup(xeno)) // CMU14: leaving a strain includes direct switches.
             return;
 
         if (!HivebrokenCheckPopup(xeno))
@@ -272,8 +272,10 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             return;
 
         var newXeno = TransferXeno(xeno, args.Choice);
-        if (destraining) // CMU14: only a successful destrain starts the timer.
+        // CMU14: switching specializations cannot reset combat state or bypass the destrain timer.
+        if (strain != null)
             StartDestrainCooldown(newXeno);
+        TransferStrainCombatState(xeno, newXeno);
         var ev = new NewXenoEvolvedEvent(xeno, newXeno, false);
         RaiseLocalEvent(newXeno, ref ev, true);
 

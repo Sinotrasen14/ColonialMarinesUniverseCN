@@ -131,19 +131,6 @@ public sealed class HospitalFtlRoundTripTest
                 Assert.That(entities.GetComponent<TransformComponent>(patient).GridUid, Is.EqualTo(delivery));
                 Assert.That(server.System<AtmosphereSystem>().GetTileMixture(patient)?.Pressure, Is.GreaterThan(50f),
                     "The patient must arrive on a pressurized cabin tile.");
-                var markers = entities.AllEntityQueryEnumerator<ThreatSpawnMarkerComponent, TransformComponent>();
-                var patientBerths = 0;
-                while (markers.MoveNext(out var berth, out var marker, out var transform))
-                {
-                    if (!marker.ThirdParty || transform.GridUid != delivery)
-                        continue;
-
-                    patientBerths++;
-                    Assert.That(server.System<AtmosphereSystem>().GetTileMixture(berth)?.Pressure, Is.GreaterThan(50f),
-                        $"Hospital berth at {transform.Coordinates} must be pressurized after landing.");
-                }
-
-                Assert.That(patientBerths, Is.Positive);
                 server.System<SharedTransformSystem>().SetCoordinates(patient, map.GridCoords);
                 entities.EventBus.RaiseLocalEvent(computer, new HospitalEmergencyReleaseShuttleMsg { Actor = actor });
                 AssertWaitingForCooldown(delivery);
@@ -178,6 +165,7 @@ public sealed class HospitalFtlRoundTripTest
             await pair.RunTicksSync(pair.SecondsToTicks(30));
             await server.WaitAssertion(() =>
             {
+                AssertPressurizedBerths(pickup);
                 entities.EventBus.RaiseLocalEvent(computer, new HospitalEmergencyReleaseShuttleMsg { Actor = actor });
                 AssertWaitingForCooldown(pickup);
             });
@@ -303,8 +291,26 @@ public sealed class HospitalFtlRoundTripTest
             return shuttle;
         }
 
+        void AssertPressurizedBerths(EntityUid shuttle)
+        {
+            var markers = entities.AllEntityQueryEnumerator<ThreatSpawnMarkerComponent, TransformComponent>();
+            var patientBerths = 0;
+            while (markers.MoveNext(out var berth, out var marker, out var transform))
+            {
+                if (!marker.ThirdParty || transform.GridUid != shuttle)
+                    continue;
+
+                patientBerths++;
+                Assert.That(server.System<AtmosphereSystem>().GetTileMixture(berth)?.Pressure, Is.GreaterThan(50f),
+                    $"Hospital berth at {transform.Coordinates} must be pressurized after landing.");
+            }
+
+            Assert.That(patientBerths, Is.Positive);
+        }
+
         void AssertLanded(EntityUid shuttle)
         {
+            AssertPressurizedBerths(shuttle);
             Assert.That(entities.GetComponent<TransformComponent>(shuttle).MapUid, Is.EqualTo(map.MapUid));
             Assert.That(entities.GetComponent<DropshipComponent>(shuttle).Destination, Is.EqualTo(landing));
             Assert.That(entities.GetComponent<FTLComponent>(shuttle).State, Is.EqualTo(FTLState.Cooldown));

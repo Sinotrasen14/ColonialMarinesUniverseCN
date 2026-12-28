@@ -1,6 +1,7 @@
 #pragma warning disable RA0002 // Arrange equivalent shot origins to test coordinate conversion.
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._RMC14.Projectiles;
+using Content.Shared._RMC14.Weapons.Ranged.AimedShot;
 using Content.Shared.Projectiles;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -12,6 +13,23 @@ namespace Content.IntegrationTests.CMU14;
 [TestFixture]
 public sealed class CMUProjectileGridAccuracyTest : GameTest
 {
+    [Test]
+    public async Task AimedShotUsesDistanceAcrossGridOrigins()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var transform = Server.System<SharedTransformSystem>();
+            transform.SetWorldPosition(map.Grid, new Vector2(10, 0));
+            var user = SEntMan.SpawnEntity(null, map.GridCoords);
+            var target = SEntMan.SpawnEntity(null, new EntityCoordinates(map.MapUid, Vector2.Zero));
+            var gun = SSpawnAtPosition("RMCXM43E1AntiMaterielRifle", map.GridCoords);
+            var shot = SComp<AimedShotComponent>(gun);
+            var duration = Server.System<SharedRMCAimedShotSystem>().CMUBaseAimDuration(shot, user, target);
+            Assert.That(duration, Is.EqualTo(shot.AimDuration + 10 * shot.AimDistanceDifficulty).Within(0.001));
+        });
+    }
+
     [Test]
     public async Task MinigunAccuracyIsIndependentOfShotCoordinateParent()
     {

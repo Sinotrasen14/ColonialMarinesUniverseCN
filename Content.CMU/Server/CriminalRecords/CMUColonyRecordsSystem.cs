@@ -52,15 +52,16 @@ public sealed partial class CMUColonyRecordsSystem : EntitySystem
         if (EnsureCharacterRecord(args.Profile.Name, args.Profile.Age, args.Profile.Gender) is { } key)
         {
             FillArrival(key, args.Mob, args.Profile);
-            ApplyClfCover(key, args.Mob, args.JobId);
+            ApplyJobCover(key, args.Mob, args.JobId);
         }
     }
 
-    // the record took the real job name, so the personal file outed every CLF member. show the card's cover job instead
-    private void ApplyClfCover(StationRecordKey key, EntityUid mob, string jobId)
+    // Undercover roles must appear under the job on their worn ID, even if they hold another card.
+    private void ApplyJobCover(StationRecordKey key, EntityUid mob, string jobId)
     {
         if (!ProtoMan.TryIndex<JobPrototype>(jobId, out var job) ||
-            !string.Equals(job.RoundForce, "CLF", StringComparison.OrdinalIgnoreCase) ||
+            (!string.Equals(job.RoundForce, "CLF", StringComparison.OrdinalIgnoreCase) &&
+             !string.Equals(job.RoundForce, "MOB", StringComparison.OrdinalIgnoreCase)) ||
             !_records.TryGetRecord<GeneralStationRecord>(key, out var general) ||
             !_inventory.TryGetSlotEntity(mob, "id", out var worn) ||
             !_idCard.TryGetIdCard(worn.Value, out var card))
