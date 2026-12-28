@@ -29,7 +29,7 @@
   components:
   - type: CMUAiHiveRule
     core: CMUAiHiveCore
-    # Per living human player on the planet, up to maxHumans. The weeders come on top.
+    # Per living human player on the planet, up to maxHumans. The weeders and builders come on top.
     raidersPerHuman: 0.75
     guardsPerHuman: 0.25
     patrolsPerHuman: 0.25
@@ -40,19 +40,29 @@
     tierThreeAfter: 1800
     weeder: CMXenoDrone
     weeders: 2
+    # Walls, doors and traps around the core and the nodes. The hivelord takes over with tier two.
+    builder: CMXenoDrone
+    masterBuilder: CMXenoHivelord
+    builders: 1
+    maxBlocks: 400
+    maxTraps: 150
     nodeSpacing: 7
-    maxNodes: 60
-    # The AI always closes in, so these are the castes that fight up close.
+    maxNodes: 100
+    # Spitters, praetorians and boilers keep their distance. Everyone else closes in.
     tierOne:
     - CMXenoDrone
     - CMXenoRunner
     - CMXenoDefender
+    - CMXenoSentinel
     tierTwo:
     - CMXenoWarrior
     - CMXenoLurker
+    - CMXenoSpitter
     tierThree:
     - CMXenoRavager
     - RMCXenoCrusher
+    - CMXenoPraetorian
+    - RMCXenoBoiler
 
 - type: entity
   parent: HiveCoreXeno

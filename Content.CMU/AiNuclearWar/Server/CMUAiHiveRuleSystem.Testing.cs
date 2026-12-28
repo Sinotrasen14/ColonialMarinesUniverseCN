@@ -1,4 +1,8 @@
+using System.Linq;
+using Content.Server.CMU14.NuclearWar;
+using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.GameTicking.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.CMU14.AiNuclearWar;
@@ -8,7 +12,18 @@ public sealed partial class CMUAiHiveRuleSystem
 {
     private const float TestHealth = 0.3f;
 
+    private static readonly EntProtoId TestBuilder = "CMXenoDrone";
+
+    /// <summary>Weeds of a node reach 4 tiles, those of a core 6, so the wall is closer than a core's.</summary>
+    private const int TestWallRadius = 3;
+
+    /// <summary>What admins set by command, for this and later rounds until the server restarts.</summary>
+    public int? BlockLimit;
+    public int? TrapLimit;
+
     private readonly List<EntityUid> _testXenos = new();
+    private readonly Dictionary<EntityUid, TestSite> _testBuilders = new();
+    private readonly List<TestSite> _testSites = new();
     private TimeSpan _nextTestAbilities;
     private TimeSpan _nextTestOrders;
 
@@ -33,6 +48,33 @@ public sealed partial class CMUAiHiveRuleSystem
         return spawned;
     }
 
+    /// <summary>Spawns drones that plant a weed node where the admin is and build around it, then ever further out.</summary>
+    public int SpawnTestBuilders(EntityUid admin, int count)
+    {
+        var first = _testXenos.Count;
+        var spawned = SpawnTestXenos(admin, TestBuilder, count);
+        if (spawned == 0)
+            return 0;
+
+        var site = new TestSite();
+        _testSites.Add(site);
+        foreach (var xeno in _testXenos.GetRange(first, spawned))
+            _testBuilders[xeno] = site;
+        return spawned;
+    }
+
+    /// <summary>The most walls with doors, and the most traps, the AI hive keeps standing.</summary>
+    public (int Blocks, int Traps) BuildLimits()
+    {
+        var blocks = CMUAiHiveRuleComponent.DefaultMaxBlocks;
+        var traps = CMUAiHiveRuleComponent.DefaultMaxTraps;
+        var rules = EntityQueryEnumerator<CMUAiHiveRuleComponent, ActiveGameRuleComponent>();
+        if (rules.MoveNext(out var rule, out _))
+            (blocks, traps) = (rule.MaxBlocks, rule.MaxTraps);
+        return (BlockLimit ?? blocks, TrapLimit ?? traps);
+    }
+
+    /// <summary>Removes the test xenos and what the builders among them made.</summary>
     public int ClearTestXenos()
     {
         var cleared = 0;
@@ -46,6 +88,18 @@ public sealed partial class CMUAiHiveRuleSystem
         }
 
         _testXenos.Clear();
+        _testBuilders.Clear();
+        foreach (var site in _testSites)
+        {
+            foreach (var built in site.Buildings.Blocks.Concat(site.Buildings.Traps))
+                QueueDel(built);
+            foreach (var planted in site.Expansion)
+                QueueDel(planted);
+            if (site.Planted)
+                QueueDel(site.Node);
+        }
+
+        _testSites.Clear();
         return cleared;
     }
 
@@ -69,6 +123,14 @@ public sealed partial class CMUAiHiveRuleSystem
                 continue;
 
             _swarm.UseAbility(xeno);
+            if (_testBuilders.TryGetValue(xeno, out var site))
+            {
+                PlantTestNode(xeno, site);
+                if (order)
+                    OrderTestBuilder(xeno, site);
+                continue;
+            }
+
             if (!order)
                 continue;
 
@@ -78,5 +140,62 @@ public sealed partial class CMUAiHiveRuleSystem
             else
                 _swarm.EndHunt(xeno);
         }
+    }
+
+    private void PlantTestNode(EntityUid xeno, TestSite site)
+    {
+        if (site.Node is { } old && !TerminatingOrDeleted(old))
+            return;
+
+        site.Node = _swarm.PlantNode(_distress.TheHive, xeno, TestWallRadius);
+        site.Planted = site.Node != null;
+        // It may stand on weeds of the hive already.
+        site.Node ??= _swarm.NearbyNode(_distress.TheHive, Transform(xeno).Coordinates, TestWallRadius);
+    }
+
+    private void OrderTestBuilder(EntityUid xeno, TestSite site)
+    {
+        // Without a node it roams, and tries to plant one wherever it is.
+        if (site.Node is not { } node || TerminatingOrDeleted(node))
+            return;
+
+        var keepClear = new List<EntityUid>();
+        var wars = EntityQueryEnumerator<CMUNuclearWarRuleComponent, ActiveGameRuleComponent>();
+        while (wars.MoveNext(out var war, out _))
+            keepClear.AddRange(KeepClear(war));
+
+        var (blocks, traps) = BuildLimits();
+        site.Expansion.RemoveAll(other => TerminatingOrDeleted(other));
+        var nodes = new List<EntityUid> { node };
+        nodes.AddRange(site.Expansion);
+        var result = _swarm.Build(_distress.TheHive, xeno, nodes, keepClear, site.Buildings, blocks, traps, TestWallRadius);
+        if (result == CMUBuildResult.Busy)
+            return;
+
+        var goals = keepClear.FindAll(goal => !TerminatingOrDeleted(goal) &&
+            _swarm.NearbyNode(_distress.TheHive, Transform(goal).Coordinates, 7) == null);
+        if (result == CMUBuildResult.Idle && nodes.Count < CMUAiHiveRuleComponent.DefaultMaxNodes &&
+            _swarm.Expand(_distress.TheHive, xeno, nodes, goals, site.Buildings, out var planted))
+        {
+            if (planted is { } added)
+                site.Expansion.Add(added);
+            return;
+        }
+
+        if (_swarm.OnOwnWeeds(xeno))
+            _swarm.HoldStill(xeno, TimeSpan.FromSeconds(6));
+        else
+            _swarm.HuntOnly(xeno, node);
+    }
+
+    private sealed class TestSite
+    {
+        public EntityUid? Node;
+
+        /// <summary>The node is the builders' own, not one that was there.</summary>
+        public bool Planted;
+        /// <summary>Nodes they planted beyond the first.</summary>
+        public readonly List<EntityUid> Expansion = new();
+        public readonly CMUHiveBuildings Buildings = new();
     }
 }

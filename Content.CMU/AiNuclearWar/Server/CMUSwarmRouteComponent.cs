@@ -12,4 +12,7 @@ public sealed partial class CMUSwarmRouteComponent : Component
     public MapCoordinates Target;
     public bool Pending;
     public TimeSpan NextRequest;
+
+    /// <summary>Searches in a row that found no way.</summary>
+    public int Failures;
 }

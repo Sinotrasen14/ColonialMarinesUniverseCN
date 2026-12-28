@@ -8,6 +8,7 @@ namespace Content.Server.CMU14.AiNuclearWar;
 public enum CMUAiHiveRole : byte
 {
     Weeder,
+    Builder,
     Raider,
     Guard,
     Patrol,
@@ -81,13 +82,36 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     [DataField]
     public int Weeders = 2;
 
+    /// <summary>Builds walls, doors and traps around the core and the nodes. Weeders help once they are done.</summary>
+    [DataField(required: true)]
+    public EntProtoId Builder;
+
+    /// <summary>Takes over from the builder when tier two joins.</summary>
+    [DataField(required: true)]
+    public EntProtoId MasterBuilder;
+
+    [DataField]
+    public int Builders = 1;
+
+    public const int DefaultMaxBlocks = 400;
+    public const int DefaultMaxTraps = 150;
+    public const int DefaultMaxNodes = 100;
+
+    /// <summary>Standing walls and doors at which building stops. Admins can change it by command.</summary>
+    [DataField]
+    public int MaxBlocks = DefaultMaxBlocks;
+
+    /// <summary>The same for sticky resin and spikes.</summary>
+    [DataField]
+    public int MaxTraps = DefaultMaxTraps;
+
     /// <summary>Tiles between weed nodes.</summary>
     [DataField]
     public float NodeSpacing = 7;
 
     /// <summary>Living nodes at which the weeders stop planting.</summary>
     [DataField]
-    public int MaxNodes = 60;
+    public int MaxNodes = DefaultMaxNodes;
 
     [DataField]
     public TimeSpan OrderInterval = TimeSpan.FromSeconds(3);
@@ -114,6 +138,8 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     public TimeSpan NextAbilities;
     public readonly List<EntityUid> Nodes = new();
 
+    public readonly CMUHiveBuildings Buildings = new();
+
     /// <summary>Objectives a weeder reached without being able to plant there.</summary>
     public readonly HashSet<EntityUid> Unweedable = new();
     public readonly Dictionary<EntityUid, CMUAiHiveRole> Xenos = new();
@@ -133,19 +159,21 @@ public sealed partial class CMUAiHiveRuleComponent : Component
 
     public int Wanted(CMUAiHiveRole role, int humans)
     {
+        if (role == CMUAiHiveRole.Weeder)
+            return Weeders;
+        if (role == CMUAiHiveRole.Builder)
+            return Builders;
+
         var perHuman = role switch
         {
-            CMUAiHiveRole.Weeder => 0,
             CMUAiHiveRole.Raider => RaidersPerHuman,
             CMUAiHiveRole.Guard => GuardsPerHuman,
             _ => PatrolsPerHuman,
         };
-        return role == CMUAiHiveRole.Weeder
-            ? Weeders
-            : (int) MathF.Round(Math.Min(humans, MaxHumans) * perHuman, MidpointRounding.AwayFromZero);
+        return (int) MathF.Round(Math.Min(humans, MaxHumans) * perHuman, MidpointRounding.AwayFromZero);
     }
 
-    /// <summary>The role that lacks the largest share of its xenos, weeders first. Null when none lacks any.</summary>
+    /// <summary>The role that lacks the largest share of its xenos, weeders and builders first. Null when none lacks any.</summary>
     public CMUAiHiveRole? NextRole(int humans)
     {
         CMUAiHiveRole? next = null;
@@ -156,7 +184,7 @@ public sealed partial class CMUAiHiveRuleComponent : Component
             var living = Xenos.Values.Count(other => other == role);
             if (living >= wanted)
                 continue;
-            if (role == CMUAiHiveRole.Weeder)
+            if (role is CMUAiHiveRole.Weeder or CMUAiHiveRole.Builder)
                 return role;
             if ((float) living / wanted >= lowest)
                 continue;

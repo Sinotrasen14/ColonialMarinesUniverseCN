@@ -23,7 +23,8 @@ public sealed partial class CMUQueenSwarmSystem
     private const int MaxPendingRoutes = 4;
 
     private static readonly TimeSpan RouteInterval = TimeSpan.FromSeconds(6);
-    private static readonly TimeSpan RouteRetry = TimeSpan.FromSeconds(20);
+    private static readonly TimeSpan RouteRetry = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan MaxRouteRetry = TimeSpan.FromSeconds(20);
 
     private int _pendingRoutes;
 
@@ -92,11 +93,14 @@ public sealed partial class CMUQueenSwarmSystem
 
         if (result.Result != PathResult.Path)
         {
-            // Searching for a way that is not there is the costliest search of all.
-            route.NextRequest = _timing.CurTime + RouteRetry;
+            // The navmesh may only be rebuilding, so try again soon. But searching for a way that is not there
+            // is the costliest search of all, so wait longer each time.
+            var wait = RouteRetry * Math.Pow(2, Math.Min(route.Failures++, 5));
+            route.NextRequest = _timing.CurTime + (wait < MaxRouteRetry ? wait : MaxRouteRetry);
             return;
         }
 
+        route.Failures = 0;
         route.Points.Clear();
         EntityCoordinates? last = null;
         for (var i = 0; i < result.Path.Count; i++)

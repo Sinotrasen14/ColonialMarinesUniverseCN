@@ -24,6 +24,9 @@ public sealed partial class CMUSwarmAgentComponent : Component
     public bool Slow;
     /// <summary>CNCMU: attacks humans of any faction, not just hostile ones.</summary>
     public bool AttacksAllHumans;
+    /// <summary>CNCMU: who a member that keeps its distance is fighting.</summary>
+    public EntityUid? RangedTarget;
+    public TimeSpan RangedUntil;
 }
 
 public sealed class CMUSwarmOrder

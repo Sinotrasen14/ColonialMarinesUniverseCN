@@ -165,9 +165,12 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             if (rule.NextRole(humans) is not { } role)
                 return;
 
-            var caste = role == CMUAiHiveRole.Weeder
-                ? rule.Weeder
-                : RobustRandom.Pick(rule.Castes(GameTicker.RoundDuration(), RobustRandom.NextFloat()));
+            var caste = role switch
+            {
+                CMUAiHiveRole.Weeder => rule.Weeder,
+                CMUAiHiveRole.Builder => GameTicker.RoundDuration() < rule.TierTwoAfter ? rule.Builder : rule.MasterBuilder,
+                _ => RobustRandom.Pick(rule.Castes(GameTicker.RoundDuration(), RobustRandom.NextFloat())),
+            };
             if (_swarm.SpawnMember(_distress.TheHive, core, caste) is not { } xeno)
                 return;
 
@@ -240,8 +243,14 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         foreach (var (xeno, role) in rule.Xenos)
         {
             // Guards keep the idle order they start with, which roams around the core.
-            if (role == CMUAiHiveRole.Guard || role == CMUAiHiveRole.Weeder && OrderWeeder(rule, war, xeno))
+            if (role == CMUAiHiveRole.Guard || role == CMUAiHiveRole.Weeder && !_swarm.IsBuilding(xeno) && OrderWeeder(rule, war, xeno))
                 continue;
+
+            if (role is CMUAiHiveRole.Weeder or CMUAiHiveRole.Builder && !CoreGone(rule))
+            {
+                OrderBuilder(rule, war, xeno, role == CMUAiHiveRole.Builder);
+                continue;
+            }
 
             if (role == CMUAiHiveRole.Patrol)
             {
@@ -279,6 +288,49 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         return true;
     }
 
+    private void OrderBuilder(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, EntityUid xeno, bool expand)
+    {
+        var core = rule.Grown!.Value;
+        var anchors = new List<EntityUid> { core };
+        anchors.AddRange(rule.Nodes);
+        var result = _swarm.Build(_distress.TheHive, xeno, anchors, KeepClear(war), rule.Buildings,
+            BlockLimit ?? rule.MaxBlocks, TrapLimit ?? rule.MaxTraps);
+        if (result == CMUBuildResult.Busy)
+            return;
+
+        if (result == CMUBuildResult.Idle && expand && rule.Nodes.Count < rule.MaxNodes &&
+            _swarm.Expand(_distress.TheHive, xeno, anchors, Unweeded(rule, war), rule.Buildings, out var planted))
+        {
+            if (planted is { } node)
+                rule.Nodes.Add(node);
+            return;
+        }
+
+        // Nothing to build or to pay with. Plasma comes back on weeds.
+        if (_swarm.OnOwnWeeds(xeno))
+            _swarm.HoldStill(xeno, rule.OrderInterval * 2);
+        else
+            Send(rule, xeno, core, true);
+    }
+
+    /// <summary>Objectives without a weed node near them that one may still get to.</summary>
+    private List<EntityUid> Unweeded(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war)
+    {
+        var goals = KeepClear(war);
+        goals.RemoveAll(goal => TerminatingOrDeleted(goal) || rule.Unweedable.Contains(goal) ||
+                                _swarm.NearbyNode(_distress.TheHive, Transform(goal).Coordinates, rule.NodeSpacing) != null);
+        return goals;
+    }
+
+    /// <summary>Objectives xenos need a free side of.</summary>
+    private static List<EntityUid> KeepClear(CMUNuclearWarRuleComponent war)
+    {
+        var keepClear = war.Printers.ToList();
+        if (war.Target is { } bomb)
+            keepClear.Add(bomb);
+        return keepClear;
+    }
+
     /// <summary>Weeders walk to the nearest printer or bomb without a node, planting on the way.</summary>
     /// <returns>False once there is nothing left to grow towards, when they raid like the others.</returns>
     private bool OrderWeeder(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, EntityUid xeno)
@@ -286,12 +338,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         if (CoreGone(rule) || rule.Nodes.Count >= rule.MaxNodes)
             return false;
 
-        var goals = war.Printers.ToList();
-        if (war.Target is { } bomb)
-            goals.Add(bomb);
-        goals.RemoveAll(goal => TerminatingOrDeleted(goal) || rule.Unweedable.Contains(goal) ||
-                                _swarm.NearbyNode(_distress.TheHive, Transform(goal).Coordinates, rule.NodeSpacing) != null);
-        if (Nearest(xeno, goals) is not { } target)
+        if (Nearest(xeno, Unweeded(rule, war)) is not { } target)
             return false;
 
         if (!_swarm.HasNodePlasma(xeno))

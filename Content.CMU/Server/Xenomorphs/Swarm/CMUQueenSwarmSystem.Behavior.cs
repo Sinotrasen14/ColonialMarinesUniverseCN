@@ -98,6 +98,12 @@ public sealed partial class CMUQueenSwarmSystem
         }
 
         WakeIfResting(member, agent);
+        // CNCMU: moving would interrupt what the AI hive's builders secrete.
+        if (IsSecreting(member))
+        {
+            _steering.Unregister(member);
+            return;
+        }
         if (TraverseToAnchor(member, anchor))
             return;
         if (kind is CMUSwarmOrderKind.Build or CMUSwarmOrderKind.Weed && agent.Order is { } work)
@@ -126,7 +132,8 @@ public sealed partial class CMUQueenSwarmSystem
         var radius = controller.FormationRadius * MathF.Sqrt((slot + 0.5f) / 15f);
         var offset = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
         var destination = new EntityCoordinates(anchor, offset);
-        if (kind == CMUSwarmOrderKind.Patrol ||
+        // CNCMU: builders stand exactly where they are sent.
+        if (kind == CMUSwarmOrderKind.Patrol || IsBuilding(member) ||
             !_interaction.InRangeUnobstructed(_transform.GetMapCoordinates(anchor), _transform.ToMapCoordinates(destination), radius + 0.1f))
             destination = new EntityCoordinates(anchor, Vector2.Zero);
         MoveTo(member, destination, 0.35f);

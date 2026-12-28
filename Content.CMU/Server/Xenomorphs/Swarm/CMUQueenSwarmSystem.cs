@@ -293,12 +293,13 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     continue;
                 agent.NextSense = _timing.CurTime + TimeSpan.FromSeconds(1);
                 var candidates = 0;
+                var sight = SightRange(member, agent, controller.SightRange); // CNCMU
                 // CNCMU: foreach (var hostile in _factions.GetNearbyHostiles(member, controller.SightRange))
-                foreach (var hostile in NearbyEnemies(member, agent, controller.SightRange))
+                foreach (var hostile in NearbyEnemies(member, agent, sight))
                 {
                     if (candidates++ == 8 || sightBudget-- <= 0)
                         break;
-                    if (!CanAttack(hostile, hive) || !_interaction.InRangeUnobstructed(member, hostile, controller.SightRange))
+                    if (!CanAttack(hostile, hive) || !_interaction.InRangeUnobstructed(member, hostile, sight))
                         continue;
                     if (sightings.Count < 32 || sightings.ContainsKey(hostile))
                         sightings[hostile] = _timing.CurTime + controller.TargetMemory;
@@ -335,6 +336,9 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                         ClearTraversal(member, traversal);
                     controller.AssignedTargets[hostile] = controller.AssignedTargets.GetValueOrDefault(hostile) + 1;
                     var target = BlockingBarricade(member, hostile) ?? hostile;
+                    // CNCMU: ranged castes of the AI hive stay back.
+                    if (target == hostile && TryKeepDistance(member, agent, hostile))
+                        continue;
                     MoveTo(member, new EntityCoordinates(target, Vector2.Zero), target == hostile ? 0.2f : 0.6f);
                     EnsureComp<NPCMeleeCombatComponent>(member).Target = target;
                     continue;
