@@ -622,11 +622,13 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             return false;
         }
 
-        if (!CMUShrikeCooldownPopup(xeno, prototype, hive, doPopup)) // CMU14
+        if (!CMUShrikeCooldownPopup(xeno, prototype, hive, doPopup) || // CMU14
+            !CMUQueenLockedPopup(xeno, prototype, hive, doPopup))
             return false;
 
         // TODO RMC14 only allow evolving towards Queen if none is alive
         if (!xeno.Comp.CanEvolveWithoutGranter &&
+            !CMUQueenLocked(hive) && // CMU14
             !HasLiving<XenoEvolutionGranterComponent>(1, hive: hive))
         {
             if (doPopup)

@@ -6,6 +6,7 @@ using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.ManageHive.Boons;
 using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Server.CMU14.RoundStatistics;
+using Content.Server.CMU14.Threats;
 using Content.Server.CMU14.Threats.Rules;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.GameTicking;
@@ -80,6 +81,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         InitializeIncome();
         InitializePersonal();
         InitializeEvolution();
+        SubscribeLocalEvent<ThreatLeaderBodyEvent>(OnLeaderBody);
     }
 
     private void OnMap(PostGameMapLoad ev)
@@ -320,7 +322,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         if (rule.Finished)
             return;
 
-        UpdateQuota();
+        UpdateQuota(rule);
         UpdateBalance(rule);
         if (!rule.Crash)
             UpdateEconomy(rule);

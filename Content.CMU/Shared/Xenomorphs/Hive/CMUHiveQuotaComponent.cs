@@ -16,4 +16,10 @@ public sealed partial class CMUHiveQuotaComponent : Component
     /// <summary>Living xenos the hive may have before nobody else can join it. AI minions are not counted.</summary>
     [DataField, AutoNetworkedField]
     public int? XenoSlots;
+
+    /// <summary>
+    ///     The force the hive faces is still too small for a Queen: nobody can become one, and evolution does not need one.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool QueenLocked;
 }

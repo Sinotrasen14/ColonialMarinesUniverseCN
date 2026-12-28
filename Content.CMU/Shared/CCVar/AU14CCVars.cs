@@ -70,6 +70,10 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<int> GovforPerXenoSlot =
         CVarDef.Create("cmu.govfor_per_xeno_slot", 5, CVar.SERVERONLY);
 
+    /// <summary>A hive in Nuclear War and Crash can have a Queen once more than this many govfor were alive at once. 0 for always.</summary>
+    public static readonly CVarDef<int> GovforForQueen =
+        CVarDef.Create("cmu.govfor_for_queen", 18, CVar.SERVERONLY);
+
     /// <summary>Whether Nuclear War and Crash shift the xeno multipliers against the side that is ahead.</summary>
     public static readonly CVarDef<bool> AutoBalance =
         CVarDef.Create("cmu.auto_balance", true, CVar.SERVERONLY);

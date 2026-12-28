@@ -1,4 +1,5 @@
 using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
+using Content.Shared.CMU14.Xenomorphs.Hive;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 
@@ -16,6 +17,20 @@ public sealed partial class XenoEvolutionSystem
 
         xeno.Comp.EvolvesToWithoutPoints.Add(caste);
         Dirty(xeno, xeno.Comp);
+    }
+
+    /// <summary>The game mode keeps this hive from having a Queen for now.</summary>
+    private bool CMUQueenLocked(EntityUid? hive) => TryComp(hive, out CMUHiveQuotaComponent? quota) && quota.QueenLocked;
+
+    private bool CMUQueenLockedPopup(EntityUid xeno, EntityPrototype caste, EntityUid? hive, bool doPopup)
+    {
+        if (!caste.HasComp<XenoEvolutionGranterComponent>(_compFactory) || !CMUQueenLocked(hive))
+            return true;
+
+        if (doPopup)
+            _popup.PopupEntity(Loc.GetString("cmu-xeno-evolution-failed-queen-locked"), xeno, xeno, PopupType.MediumCaution);
+
+        return false;
     }
 
     /// <summary>A hive has to wait a while after its Shrike dies.</summary>

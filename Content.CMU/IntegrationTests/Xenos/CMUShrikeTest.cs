@@ -102,15 +102,15 @@ public sealed class CMUShrikeTest : GameTest
     }
 
     [Test]
-    public async Task TakesATierThreeSlot()
+    public async Task CountsAsTierFour()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var xeno = SEntMan.GetComponent<XenoComponent>(SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords));
-            Assert.That(xeno.Tier, Is.EqualTo(3));
-            Assert.That(xeno.CountedInSlots, Is.True);
-            Assert.That(xeno.BypassTierCount, Is.False);
+            Assert.That(xeno.DisplayTier, Is.EqualTo(4));
+            Assert.That(xeno.Tier, Is.Zero, "takes no tier 3 slot");
+            Assert.That(xeno.BypassTierCount, Is.True);
         });
     }
 

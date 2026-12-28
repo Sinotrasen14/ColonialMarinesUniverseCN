@@ -46,6 +46,14 @@ public sealed class NuclearWarTest
         Assert.That(NuclearRules.QuotaSlots(govfor, perSlot), Is.EqualTo(slots));
     }
 
+    [TestCase(18, 18, false)]
+    [TestCase(19, 18, true)]
+    [TestCase(0, 0, true)]
+    public void QueenNeedsMoreGovforThanTheLimit(int govfor, int needed, bool allowed)
+    {
+        Assert.That(NuclearRules.AllowsQueen(govfor, needed), Is.EqualTo(allowed));
+    }
+
     [TestCase(10, 0, 400, CMUBalanceVerdict.Even)] // a tier 1 and a tier 2
     [TestCase(0, 10, 160, CMUBalanceVerdict.Even)] // aboard ship they count for 40%
     [TestCase(10, 0, 320, CMUBalanceVerdict.Even)]

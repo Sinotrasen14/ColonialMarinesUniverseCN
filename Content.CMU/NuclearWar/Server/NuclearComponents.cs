@@ -11,6 +11,8 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     [DataField] public bool Crash;
     /// <summary>Given at spawn to everyone with a govfor job.</summary>
     [DataField] public EntProtoId? StarterTablet;
+    /// <summary>Enough govfor were alive at once for the hive to have a Queen. Never goes back.</summary>
+    public bool QueenUnlocked;
     public EntityUid? CrashShip;
     public TimeSpan CrashNextLarvaCheck;
     public bool CrashHivePrepared;
