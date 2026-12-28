@@ -13,6 +13,8 @@ using Robust.Shared.Map;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._RMC14.Atmos;
+using Content.Shared._RMC14.OnCollide;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.CMU14.Yautja;
@@ -70,7 +72,7 @@ public sealed class CMUInboxFollowupTest : GameTest
 
             var fire = Server.System<SharedRMCFlammableSystem>();
             Assert.That(fire.CanBeIgnited(mob, mob, 1), Is.EqualTo(!protectedWearer));
-            Assert.That(fire.CanBeIgnited(mob, mob, 1, true), Is.True);
+            Assert.That(fire.CanBeIgnited(mob, mob, 1, true), Is.EqualTo(!protectedWearer));
             var heat = new TileFireEvent(2000f, 100f);
             SEntMan.EventBus.RaiseLocalEvent(mob, ref heat);
         });
@@ -78,6 +80,41 @@ public sealed class CMUInboxFollowupTest : GameTest
         await Server.WaitRunTicks(3);
         await Server.WaitAssertion(() =>
             Assert.That(SEntMan.GetComponent<FlammableComponent>(mob).OnFire, Is.EqualTo(!protectedWearer)));
+    }
+
+    [Test]
+    public async Task M35StopsDirectIgnitionButStillTakesHeatWithoutFirewalk()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid mob = default, flame = default;
+        await Server.WaitAssertion(() =>
+        {
+            var center = map.GridCoords.Offset(new System.Numerics.Vector2(0.5f));
+            mob = SSpawnAtPosition("CMMobHuman", center);
+            var armor = SSpawnAtPosition("CMArmorM35", center);
+            Assert.That(Server.System<InventorySystem>().TryEquip(mob, armor, "outerClothing", force: true), Is.True);
+            Assert.That(SEntMan.HasComponent<RMCImmuneToFireTileDamageComponent>(mob), Is.False);
+            flame = SSpawnAtPosition("RMCTileFire", center);
+            var hit = new DamageCollideEvent(mob);
+            SEntMan.EventBus.RaiseLocalEvent(flame, ref hit);
+            Assert.That(SComp<FlammableComponent>(mob).OnFire, Is.False);
+        });
+
+        await Pair.RunTicksSync(6);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Server.System<DamageableSystem>().GetTotalDamage(mob).Float(), Is.GreaterThan(0));
+            Assert.That(SComp<FlammableComponent>(mob).OnFire, Is.False);
+            Assert.That(Server.System<InventorySystem>().TryUnequip(mob, "outerClothing", force: true), Is.True);
+        });
+
+        await Pair.RunTicksSync(2);
+        await Server.WaitAssertion(() =>
+        {
+            var hit = new DamageCollideEvent(mob);
+            SEntMan.EventBus.RaiseLocalEvent(flame, ref hit);
+            Assert.That(SComp<FlammableComponent>(mob).OnFire, Is.True);
+        });
     }
 
     private IEnumerable<EntityUid> Contents(EntityUid uid)
