@@ -22,6 +22,9 @@ public sealed record CMUHivePheromoneChosenEvent(NetEntity Tower, XenoPheromones
 public sealed partial class CMUReactorCorruptDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
+public sealed partial class CMUDrainDoAfterEvent : SimpleDoAfterEvent;
+
+[Serializable, NetSerializable]
 public enum CMUHivePheromoneTowerVisuals : byte
 {
     Pheromones,
