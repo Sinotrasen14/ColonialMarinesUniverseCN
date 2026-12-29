@@ -88,6 +88,7 @@
   name: metal barricade
   description: A military-grade metal barricade.
   graph: AU14BarricadeMetalGraph
+  cmuBuildTimeFrom: RMCMetalBarricadeBuild
   startNode: start
   targetNode: built
   category: construction-category-structures
@@ -182,6 +183,7 @@
   name: folding metal barricade
   description: A barricade that can be folded or opened to allow marines through.
   graph: AU14BarricadeMetalDoorGraph
+  cmuBuildTimeFrom: RMCMetalBarricadeFoldableBuild
   startNode: start
   targetNode: built
   category: construction-category-structures
@@ -276,6 +278,7 @@
   name: plasteel barricade
   description: A military-grade hardened plasteel barricade.
   graph: AU14BarricadePlasteelGraph
+  cmuBuildTimeFrom: RMCPlasteelBarricadeBuild
   startNode: start
   targetNode: built
   category: construction-category-structures
@@ -370,6 +373,7 @@
   name: folding plasteel barricade
   description: A barricade that can be folded or opened to allow marines through. Made from hardened plasteel.
   graph: AU14BarricadePlasteelDoorGraph
+  cmuBuildTimeFrom: RMCPlasteelBarricadeFoldableBuild
   startNode: start
   targetNode: built
   category: construction-category-structures
@@ -464,6 +468,7 @@
   name: wooden barricade
   description: A makeshift wooden barricade.
   graph: AU14BarricadeWoodGraph
+  cmuBuildTimeFrom: RMCWoodenBarricadeBuild
   startNode: start
   targetNode: built
   category: construction-category-structures
