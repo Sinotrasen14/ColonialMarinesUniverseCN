@@ -382,6 +382,27 @@ public sealed class CMUAiHiveTest : GameTest
         });
     }
 
+    [Test]
+    public async Task BuildersSpreadOut()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-12, -12), new Vector2i(12, 12));
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var builders = Enumerable.Range(0, 3).Select(_ => swarm.SpawnMember(hive, home, "CMXenoDrone")!.Value).ToList();
+            var nodes = new List<EntityUid> { swarm.PlantNode(hive, builders[0], 7)!.Value };
+            var buildings = new CMUHiveBuildings();
+            foreach (var builder in builders.Skip(1))
+                Assert.That(swarm.Expand(hive, builder, nodes, new List<EntityUid>(), buildings, out _), Is.True);
+
+            var plots = builders.Skip(1).Select(builder => SEntMan.GetComponent<CMUSwarmBuilderComponent>(builder).Tile).ToList();
+            Assert.That((plots[0] - plots[1]).Length, Is.GreaterThan(6), "They head for different ground.");
+        });
+    }
+
     private void LayFloor(Entity<MapGridComponent> grid, Tile tile, Vector2i from, Vector2i to)
     {
         var maps = Server.System<SharedMapSystem>();

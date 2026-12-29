@@ -310,6 +310,15 @@ public sealed partial class CMUQueenSwarmSystem
         if (taken.Count == 0)
             return null;
 
+        // Where others are about to plant counts as taken, so that builders spread out.
+        var builders = EntityQueryEnumerator<CMUSwarmBuilderComponent>();
+        while (builders.MoveNext(out var uid, out var other))
+        {
+            if (other.Planting && _mobState.IsAlive(uid) && _timing.CurTime < other.Deadline &&
+                TryComp(other.Grid, out MapGridComponent? otherGrid))
+                taken.Add(_transform.ToMapCoordinates(_map.GridTileToLocal(other.Grid, otherGrid, other.Tile)));
+        }
+
         var targets = new List<MapCoordinates>();
         foreach (var goal in goals)
         {
@@ -335,8 +344,8 @@ public sealed partial class CMUQueenSwarmSystem
                         continue;
 
                     var position = _transform.ToMapCoordinates(_map.GridTileToLocal(gridUid, gridComp, tile));
-                    if (!taken.Exists(other => other.MapId == position.MapId &&
-                            (other.Position - position.Position).Length() < ExpandSpacing - 0.5f))
+                    if (!taken.Exists(near => near.MapId == position.MapId &&
+                            (near.Position - position.Position).Length() < ExpandSpacing - 0.5f))
                         plots.Add(((gridUid, gridComp), tile, Score(position)));
                 }
             }
