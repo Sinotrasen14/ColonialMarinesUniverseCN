@@ -87,7 +87,7 @@ public sealed partial class CMUAiHiveRuleSystem
         return true;
     }
 
-    /// <summary>What a role melts with acid. Builders and weeders need their plasma for the hive.</summary>
+    /// <summary>What a role melts with acid. Builders need their plasma for the hive, so they only clear their way.</summary>
     private CMUMeltTargets MeltTargets(CMUAiHiveRole role)
     {
         var targets = role switch
@@ -95,6 +95,7 @@ public sealed partial class CMUAiHiveRuleSystem
             CMUAiHiveRole.Raider => CMUMeltTargets.Barricades | CMUMeltTargets.Weapons | CMUMeltTargets.Climbed | CMUMeltTargets.Blocking,
             CMUAiHiveRole.Patrol => CMUMeltTargets.All,
             CMUAiHiveRole.Guard => CMUMeltTargets.Barricades | CMUMeltTargets.Items | CMUMeltTargets.Climbed | CMUMeltTargets.Blocking,
+            CMUAiHiveRole.Builder => CMUMeltTargets.Climbed | CMUMeltTargets.Blocking,
             _ => CMUMeltTargets.None,
         };
         return _meltItems ? targets : targets & ~CMUMeltTargets.Items;

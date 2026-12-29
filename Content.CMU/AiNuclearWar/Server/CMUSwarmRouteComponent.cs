@@ -15,4 +15,8 @@ public sealed partial class CMUSwarmRouteComponent : Component
 
     /// <summary>Searches in a row that found no way.</summary>
     public int Failures;
+
+    /// <summary>What it has to break at the end of the way, and whether it looks for ways like that.</summary>
+    public EntityCoordinates? Obstacle;
+    public bool Breach;
 }

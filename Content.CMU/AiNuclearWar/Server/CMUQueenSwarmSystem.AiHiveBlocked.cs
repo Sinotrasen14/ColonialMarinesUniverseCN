@@ -39,7 +39,14 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
 
         agent.NextBlockedLook = _timing.CurTime + BlockedRetry;
-        return HasAcidPlasma(member) && FindBlocking(member, anchor) is { } obstacle && Melt(member, agent, obstacle, true);
+        if (HasAcidPlasma(member) && FindBlocking(member, anchor, other => CanMelt(member, other)) is { } obstacle &&
+            Melt(member, agent, obstacle, true))
+            return true;
+
+        // Someone else may be able to.
+        if (FindBlocking(member, anchor, IsMeltable) is { } closed)
+            CallForAcid(member, agent, closed);
+        return false;
     }
 
     private bool IsBlocked(EntityUid member, CMUSwarmAgentComponent agent, EntityUid anchor)
@@ -64,8 +71,8 @@ public sealed partial class CMUQueenSwarmSystem
         return now - agent.ProgressSince >= BlockedTime;
     }
 
-    /// <summary>The first thing in the way it is headed, if that can be melted.</summary>
-    private EntityUid? FindBlocking(EntityUid member, EntityUid anchor)
+    /// <summary>The first thing in the way it is headed, if that may be melted.</summary>
+    private EntityUid? FindBlocking(EntityUid member, EntityUid anchor, Func<EntityUid, bool> meltable)
     {
         var from = _transform.GetMapCoordinates(member);
         if (Heading(member, from, anchor) is not { } heading)
@@ -77,7 +84,7 @@ public sealed partial class CMUQueenSwarmSystem
             foreach (var hit in _physics.IntersectRayWithPredicate(from.MapId, ray, BlockedReach,
                          other => other == member || HasComp<MobStateComponent>(other), returnOnFirstHit: true))
             {
-                if (MayMeltBlocking(hit.HitEntity) && CanMelt(member, hit.HitEntity))
+                if (MayMeltBlocking(hit.HitEntity) && meltable(hit.HitEntity))
                     return hit.HitEntity;
             }
         }

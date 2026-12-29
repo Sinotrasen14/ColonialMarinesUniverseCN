@@ -32,4 +32,7 @@ public enum PathFlags : byte
 
     // CMU14: treat hazard tiles (uncovered lava) as impassable.
     AvoidHazards = 1 << 5,
+
+    // CNCMU: go through what the AI hive can break, if there is no better way.
+    Breaching = 1 << 6,
 }

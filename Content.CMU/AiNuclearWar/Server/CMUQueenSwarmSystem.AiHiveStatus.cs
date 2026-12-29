@@ -40,6 +40,12 @@ public sealed partial class CMUQueenSwarmSystem
             return Loc.GetString("cmu-ai-xeno-doing-go-melt", ("target", Name(next)));
         }
 
+        if (agent.AcidCall is { } call && !TerminatingOrDeleted(call.Flags[0]))
+        {
+            goal = _transform.GetMapCoordinates(call.Flags[0]);
+            return Loc.GetString("cmu-ai-xeno-doing-call", ("target", Name(call.Flags[0])));
+        }
+
         if (TryComp(member, out CMUSwarmBuilderComponent? builder))
         {
             if ((builder.Busy || builder.Planting) && TryComp(builder.Grid, out Robust.Shared.Map.Components.MapGridComponent? grid))

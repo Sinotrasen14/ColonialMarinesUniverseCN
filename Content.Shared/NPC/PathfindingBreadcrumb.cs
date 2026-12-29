@@ -123,4 +123,7 @@ public enum PathfindingBreadcrumbFlag : ushort
 
     // CMU14: tiles that hurt to stand on (uncovered lava), for NPCs that steer around them.
     Hazard = 1 << 5,
+
+    // CNCMU: everything in the way here can be broken by the AI hive.
+    Breach = 1 << 6,
 }

@@ -509,6 +509,91 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(Server.System<SharedXenoAcidSystem>().IsMelted(target), Is.EqualTo(melts)));
     }
 
+    [Test]
+    public async Task ThoseWithAcidComeToHelp()
+    {
+        var map = await Pair.CreateTestMap();
+        var windows = new List<EntityUid>();
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-12, -2), new Vector2i(9, 2));
+            for (var y = -2; y <= 2; y++)
+            {
+                var window = SEntMan.SpawnEntity("RMCWindowCorsatReinforced", map.GridCoords.Offset(new Vector2(2.5f, y + 0.5f)));
+                Server.System<SharedTransformSystem>().AnchorEntity(window);
+                windows.Add(window);
+            }
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            var away = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-10.5f, 0.5f)));
+            var runner = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
+            swarm.AttackAllHumans(runner);
+            swarm.SetMelting(runner, CMUMeltTargets.Blocking);
+            swarm.GiveHunt(runner, swarm.HuntMob(SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(8.5f, 0.5f)))));
+            // A builder with acid, which has nothing to do with that target.
+            var drone = swarm.SpawnMember(hive, away, "CMXenoDrone")!.Value;
+            swarm.AttackAllHumans(drone);
+            swarm.AvoidCombat(drone, true);
+            swarm.SetMelting(drone, CMUMeltTargets.Climbed | CMUMeltTargets.Blocking);
+        });
+
+        var melted = false;
+        for (var i = 0; i < 20 && !melted; i++)
+        {
+            await Pair.RunSeconds(3);
+            await Server.WaitPost(() => melted = windows.Any(window => Server.System<SharedXenoAcidSystem>().IsMelted(window)));
+        }
+
+        Assert.That(melted, Is.True);
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task BreaksThroughWhenNoWayIsLeft(bool breach)
+    {
+        var map = await Pair.CreateTestMap();
+        var windows = new List<EntityUid>();
+        CMUSwarmOrder order = default!;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -2), new Vector2i(9, 2));
+            for (var y = -2; y <= 2; y++)
+            {
+                var window = SEntMan.SpawnEntity("RMCWindowCorsatReinforced", map.GridCoords.Offset(new Vector2(3.5f, y + 0.5f)));
+                Server.System<SharedTransformSystem>().AnchorEntity(window);
+                windows.Add(window);
+            }
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-1.5f, 0.5f)));
+            // A runner has no acid, so it has to claw.
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
+            swarm.AttackAllHumans(xeno);
+            order = swarm.HuntMob(SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(8.5f, 0.5f))));
+            swarm.GiveHunt(xeno, order);
+        });
+
+        for (var i = 0; i < 20 && !Server.System<CMUQueenSwarmSystem>().IsUnreachable(order); i++)
+            await Pair.RunSeconds(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            Assert.That(swarm.IsUnreachable(order), Is.True);
+            swarm.SetBreach(order, breach);
+        });
+        await Pair.RunSeconds(20);
+        await Server.WaitAssertion(() =>
+        {
+            var hurt = windows.Any(window => !SEntMan.EntityExists(window) ||
+                                             Server.System<DamageableSystem>().GetTotalDamage(window) > FixedPoint2.Zero);
+            Assert.That(hurt, Is.EqualTo(breach));
+        });
+    }
+
     [TestCase(CMUMeltTargets.Blocking, true)]
     [TestCase(CMUMeltTargets.Climbed, false)]
     public async Task MeltsWhatBlocksItForLong(CMUMeltTargets targets, bool melts)

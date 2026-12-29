@@ -98,6 +98,11 @@ public sealed partial class PathfindingSystem
             {
                 modifier += 0.5f;
             }
+            // CNCMU: the AI hive breaks through where that is the only way.
+            else if ((request.Flags & PathFlags.Breaching) != 0x0 && (end.Data.Flags & PathfindingBreadcrumbFlag.Breach) != 0x0)
+            {
+                modifier += 15f + Math.Clamp(end.Data.Damage, 0f, 2000f) / 100f;
+            }
             else
             {
                 return 0f;

@@ -36,19 +36,31 @@ public sealed partial class CMUQueenSwarmSystem
     /// <returns>Whether the member is on its way, or waiting for a route. False to steer there directly.</returns>
     private bool TryFollowRoute(EntityUid member, EntityCoordinates destination)
     {
-        if (!TryComp(member, out CMUSwarmAgentComponent? agent) || agent.Order is not { Hunt: true })
+        if (!TryComp(member, out CMUSwarmAgentComponent? agent) || (agent.AcidCall ?? agent.Order) is not { Hunt: true } order)
             return false;
 
         var from = _transform.GetMapCoordinates(member);
         var to = _transform.ToMapCoordinates(destination);
         var distance = (to.Position - from.Position).Length();
-        if (from.MapId != to.MapId || distance <= ShortDistance)
+        var breach = order.Breach && !agent.AvoidsCombat;
+        if (from.MapId != to.MapId || distance <= ShortDistance && !breach)
         {
+            if (from.MapId == to.MapId)
+                NoteSteering(member, order);
             RemComp<CMUSwarmRouteComponent>(member);
             return false;
         }
 
         var route = EnsureComp<CMUSwarmRouteComponent>(member);
+        if (route.Breach != breach)
+        {
+            route.Breach = breach;
+            route.Obstacle = null;
+            route.Points.Clear();
+            route.Failures = 0;
+            route.NextRequest = _timing.CurTime;
+        }
+
         while (route.Points.TryPeek(out var reached) && (TerminatingOrDeleted(reached.EntityId) || Reached(member, reached, 2)))
             route.Points.Dequeue();
 
@@ -57,15 +69,16 @@ public sealed partial class CMUQueenSwarmSystem
             steering.Status == SteeringStatus.NoPath)
         {
             route.Points.Clear();
+            route.Obstacle = null;
             // Or it would get the same route again.
-            if (agent.Order.Route is { Pending: false })
-                agent.Order.Route = null;
+            if (order.Route is { Pending: false })
+                order.Route = null;
         }
 
         var moved = route.Target.MapId != to.MapId || (to.Position - route.Target.Position).Length() > 10 + distance / 4;
-        if ((route.Points.Count == 0 || moved) && !route.Pending && _pendingRoutes < MaxPendingRoutes &&
-            _timing.CurTime >= route.NextRequest && !TryShareRoute(agent.Order, route, from, to))
-            PlanRoute(member, route, to, agent.Order);
+        if ((route.Points.Count == 0 && route.Obstacle == null || moved) && !route.Pending && _pendingRoutes < MaxPendingRoutes &&
+            _timing.CurTime >= route.NextRequest && !TryShareRoute(order, route, from, to))
+            PlanRoute(member, route, to, order);
 
         if (route.Points.TryPeek(out var next))
             SteerTo(member, next, 1);
@@ -79,7 +92,7 @@ public sealed partial class CMUQueenSwarmSystem
     /// <returns>Whether there is one, or will be soon.</returns>
     private bool TryShareRoute(CMUSwarmOrder order, CMUSwarmRouteComponent route, MapCoordinates from, MapCoordinates to)
     {
-        if (order.Route is not { } shared || shared.PlannedAt + SharedRouteTime <= _timing.CurTime ||
+        if (order.Route is not { } shared || shared.Breach != route.Breach || shared.PlannedAt + SharedRouteTime <= _timing.CurTime ||
             shared.Start.MapId != from.MapId || (shared.Start.Position - from.Position).Length() > SharedRouteStart ||
             shared.Target.MapId != to.MapId || (shared.Target.Position - to.Position).Length() > SharedRouteTarget ||
             !_interaction.InRangeUnobstructed(from, shared.Start, SharedRouteStart + 0.5f))
@@ -88,12 +101,13 @@ public sealed partial class CMUQueenSwarmSystem
         if (shared.Pending)
             return true;
 
-        if (shared.Points.Count == 0)
+        if (shared.Points.Count == 0 && shared.Obstacle == null)
             return false;
 
         route.Failures = 0;
         route.Target = to;
         route.NextRequest = _timing.CurTime + RouteInterval;
+        route.Obstacle = shared.Obstacle;
         route.Points.Clear();
         foreach (var point in shared.Points)
             route.Points.Enqueue(point);
@@ -117,12 +131,15 @@ public sealed partial class CMUQueenSwarmSystem
             Target = target,
             PlannedAt = _timing.CurTime,
             Pending = true,
+            Breach = route.Breach,
         };
+        var breach = shared.Breach;
         PathResultEvent result;
         try
         {
             result = await _pathfinding.GetLongPath(member, _transform.ToCoordinates(grid, _transform.GetMapCoordinates(member)),
-                _transform.ToCoordinates(grid, target), PathFlags.Climbing | PathFlags.Prying | PathFlags.Interact, RouteMaxNodes);
+                _transform.ToCoordinates(grid, target), PathFlags.Climbing | PathFlags.Prying | PathFlags.Interact |
+                (breach ? PathFlags.Breaching : PathFlags.None), RouteMaxNodes);
         }
         finally
         {
@@ -133,8 +150,14 @@ public sealed partial class CMUQueenSwarmSystem
 
         if (result.Result == PathResult.Path)
         {
-            order.RouteFailures = 0;
-            shared.Points.AddRange(RoutePoints(result.Path));
+            var path = result.Path;
+            if (breach && !TerminatingOrDeleted(member))
+                (path, shared.Obstacle) = UntilObstacle(member, path);
+            if (shared.Obstacle == null)
+                NoteWay(order);
+            else
+                order.UnreachableUntil = _timing.CurTime + UnreachableTime;
+            shared.Points.AddRange(RoutePoints(path));
             var last = shared.Start.Position;
             foreach (var point in shared.Points)
             {
@@ -145,7 +168,7 @@ public sealed partial class CMUQueenSwarmSystem
         }
         else
         {
-            order.RouteFailures++;
+            NoteNoWay(order);
         }
 
         if (TerminatingOrDeleted(member))
@@ -160,7 +183,12 @@ public sealed partial class CMUQueenSwarmSystem
             return;
         }
 
+        // Its orders have changed meanwhile.
+        if (route.Breach != breach)
+            return;
+
         route.Failures = 0;
+        route.Obstacle = shared.Obstacle;
         route.Points.Clear();
         foreach (var point in shared.Points)
             route.Points.Enqueue(point);

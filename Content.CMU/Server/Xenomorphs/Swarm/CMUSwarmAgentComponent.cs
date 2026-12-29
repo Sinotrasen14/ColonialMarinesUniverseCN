@@ -41,6 +41,9 @@ public sealed partial class CMUSwarmAgentComponent : Component
     public TimeSpan ProgressSince;
     public TimeSpan LastProgressLook;
     public TimeSpan NextBlockedLook;
+    /// <summary>CNCMU: the way to something it was called to melt, because others are stuck there.</summary>
+    public CMUSwarmOrder? AcidCall;
+    public TimeSpan AcidCallUntil;
     /// <summary>CNCMU: the sentry or mounted gun it claws at.</summary>
     public EntityUid? WeaponTarget;
     public TimeSpan WeaponUntil;
@@ -74,6 +77,13 @@ public sealed class CMUSwarmOrder
     public CMUSwarmSharedRoute? Route;
     /// <summary>CNCMU: searches in a row that found no way to where this order leads.</summary>
     public int RouteFailures;
+    public TimeSpan NextRouteFailure;
+    /// <summary>CNCMU: until then others are preferred, as no way leads there.</summary>
+    public TimeSpan UnreachableUntil;
+    /// <summary>CNCMU: the same, as nobody could open what is in the way there.</summary>
+    public TimeSpan BlockedUntil;
+    /// <summary>CNCMU: those with this order break what is in their way.</summary>
+    public bool Breach;
 }
 
 public sealed class CMUSwarmSharedRoute
@@ -84,6 +94,10 @@ public sealed class CMUSwarmSharedRoute
     /// <summary>Empty while it is being planned, or when there was no way.</summary>
     public readonly List<EntityCoordinates> Points = new();
     public float Length;
+    /// <summary>What has to be broken at the end of the way.</summary>
+    public EntityCoordinates? Obstacle;
+    /// <summary>It was planned by someone who breaks what is in the way.</summary>
+    public bool Breach;
     public bool Pending;
 }
 

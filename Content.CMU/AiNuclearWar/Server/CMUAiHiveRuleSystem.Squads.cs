@@ -53,9 +53,6 @@ public sealed partial class CMUAiHiveRuleSystem
     private const float ArrivedDistance = 5;
     private const int Sides = 8;
 
-    /// <summary>One failed search may only mean that the navmesh is rebuilding.</summary>
-    private const int MaxRouteFailures = 3;
-
     private static readonly TimeSpan AttackTime = TimeSpan.FromSeconds(90);
     private static readonly TimeSpan StagingTime = TimeSpan.FromSeconds(60);
 
@@ -64,6 +61,14 @@ public sealed partial class CMUAiHiveRuleSystem
     private void OrderRaiders(CMUAiHiveRuleComponent rule, List<EntityUid> raiders, List<EntityUid> goals, List<EntityUid> humans,
         bool objectives, bool hurry)
     {
+        // Those that can be reached come first. If there are none, raiders break through to the nearest one.
+        var reachable = goals.FindAll(goal => !rule.Hunts.TryGetValue(goal, out var hunt) || !_swarm.IsUnreachable(hunt));
+        var breach = reachable.Count == 0;
+        if (!breach)
+            goals = reachable;
+        foreach (var (hunted, hunt) in rule.Hunts)
+            _swarm.SetBreach(hunt, breach && goals.Contains(hunted));
+
         var targets = new Dictionary<EntityUid, EntityUid>();
         foreach (var raider in raiders)
         {
@@ -170,7 +175,7 @@ public sealed partial class CMUAiHiveRuleSystem
             return;
         }
 
-        if (squad.Staging is { } way && (way.RouteFailures >= MaxRouteFailures || way.Route is { } route && route.Length > squad.MaxWay))
+        if (squad.Staging is { } way && (way.RouteFailures >= CMUQueenSwarmSystem.MaxRouteFailures || way.Route is { } route && route.Length > squad.MaxWay))
         {
             Disband(rule, squad);
             return;
