@@ -585,6 +585,7 @@ public sealed partial class TacticalMapControl : TextureRect
         DrawPreviewLine(handle, overlayScale, actualTopLeft);
         DrawLabels(handle, overlayScale, actualTopLeft);
         _entityManager.System<CMU14.NuclearWar.NuclearHudSystem>().DrawMapStatus(handle, PixelSizeBox, UIScale); // CMU14
+        _entityManager.System<CMU14.AiNuclearWar.CMUAiHiveMapSystem>().DrawMap(handle, PixelSizeBox, UIScale); // CNCMU
     }
 
     private void DrawModeBorder(DrawingHandleScreen handle, Vector2 actualTopLeft, Vector2 actualSize, float overlayScale)

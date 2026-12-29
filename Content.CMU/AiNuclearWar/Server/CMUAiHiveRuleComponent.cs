@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.CMU14.Xenomorphs.Swarm;
+using Content.Shared.CMU14.AiNuclearWar;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.CMU14.AiNuclearWar;
@@ -24,6 +25,10 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     [DataField(required: true)]
     public EntProtoId Core;
 
+    /// <summary>Sent before tier one joins.</summary>
+    [DataField(required: true)]
+    public List<EntProtoId> Starters = new();
+
     [DataField(required: true)]
     public List<EntProtoId> TierOne = new();
 
@@ -33,12 +38,23 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     [DataField(required: true)]
     public List<EntProtoId> TierThree = new();
 
-    /// <summary>Round time from which each tier joins the waves.</summary>
+    /// <summary>From 0 to 100. Decides which castes the waves are made of.</summary>
     [DataField]
-    public TimeSpan TierTwoAfter = TimeSpan.FromMinutes(12);
+    public float Progress;
 
+    /// <summary>Progress per minute from the first death of an AI xeno, for as long as the core stands.</summary>
     [DataField]
-    public TimeSpan TierThreeAfter = TimeSpan.FromMinutes(30);
+    public float ProgressRate = 0.5f;
+
+    /// <summary>Progress for each stage a disk printer completes. There are 15 in all.</summary>
+    [DataField]
+    public float ProgressPerStage = 1;
+
+    /// <summary>One of the hive's xenos has died.</summary>
+    public bool Growing;
+
+    /// <summary>The stages of each printer that have added progress.</summary>
+    public readonly Dictionary<EntityUid, int> Stages = new();
 
     /// <summary>Chance of each xeno in a wave to be of that tier, once it joined.</summary>
     [DataField]
@@ -46,6 +62,10 @@ public sealed partial class CMUAiHiveRuleComponent : Component
 
     [DataField]
     public float TierThreeChance = 0.2f;
+
+    /// <summary>The same in the last stage.</summary>
+    [DataField]
+    public float LateTierThreeChance = 0.4f;
 
     [DataField]
     public TimeSpan WaveInterval = TimeSpan.FromSeconds(60);
@@ -135,6 +155,7 @@ public sealed partial class CMUAiHiveRuleComponent : Component
 
     public TimeSpan NextWave;
     public TimeSpan NextOrders;
+    public TimeSpan NextBuild;
     public TimeSpan NextAbilities;
     public readonly List<EntityUid> Nodes = new();
 
@@ -153,6 +174,77 @@ public sealed partial class CMUAiHiveRuleComponent : Component
 
     /// <summary>The shared order of everyone sent after the same target.</summary>
     public readonly Dictionary<EntityUid, CMUSwarmOrder> Hunts = new();
+
+    /// <summary>Adds the progress for stages a printer completed since the last time.</summary>
+    public void CountStages(EntityUid printer, int completed)
+    {
+        // Admins can take stages back, which must not make them count twice.
+        var counted = Stages.GetValueOrDefault(printer);
+        if (completed <= counted)
+            return;
+
+        Stages[printer] = completed;
+        AddProgress((completed - counted) * ProgressPerStage);
+    }
+
+    public void AddProgress(float amount) => Progress = Math.Clamp(Progress + amount, 0, CMUAiHiveProgress.Max);
+
+    /// <summary>What the admin panel shows, except for the building speed, which test xenos share.</summary>
+    public float Get(CMUAiHiveSetting setting) => setting switch
+    {
+        CMUAiHiveSetting.Progress => Progress,
+        CMUAiHiveSetting.ProgressRate => ProgressRate,
+        CMUAiHiveSetting.ProgressPerStage => ProgressPerStage,
+        CMUAiHiveSetting.TierTwoChance => TierTwoChance,
+        CMUAiHiveSetting.TierThreeChance => TierThreeChance,
+        CMUAiHiveSetting.LateTierThreeChance => LateTierThreeChance,
+        CMUAiHiveSetting.RaidersPerHuman => RaidersPerHuman,
+        CMUAiHiveSetting.GuardsPerHuman => GuardsPerHuman,
+        CMUAiHiveSetting.PatrolsPerHuman => PatrolsPerHuman,
+        CMUAiHiveSetting.Health => Health,
+        CMUAiHiveSetting.WaveShare => WaveShare,
+        _ => 0,
+    };
+
+    public void Set(CMUAiHiveSetting setting, float value)
+    {
+        switch (setting)
+        {
+            case CMUAiHiveSetting.Progress:
+                Progress = value;
+                break;
+            case CMUAiHiveSetting.ProgressRate:
+                ProgressRate = value;
+                break;
+            case CMUAiHiveSetting.ProgressPerStage:
+                ProgressPerStage = value;
+                break;
+            case CMUAiHiveSetting.TierTwoChance:
+                TierTwoChance = value;
+                break;
+            case CMUAiHiveSetting.TierThreeChance:
+                TierThreeChance = value;
+                break;
+            case CMUAiHiveSetting.LateTierThreeChance:
+                LateTierThreeChance = value;
+                break;
+            case CMUAiHiveSetting.RaidersPerHuman:
+                RaidersPerHuman = value;
+                break;
+            case CMUAiHiveSetting.GuardsPerHuman:
+                GuardsPerHuman = value;
+                break;
+            case CMUAiHiveSetting.PatrolsPerHuman:
+                PatrolsPerHuman = value;
+                break;
+            case CMUAiHiveSetting.Health:
+                Health = value;
+                break;
+            case CMUAiHiveSetting.WaveShare:
+                WaveShare = value;
+                break;
+        }
+    }
 
     /// <summary>How many xenos the hive wants alive with so many human players on the planet.</summary>
     public int WantedXenos(int humans) => Enum.GetValues<CMUAiHiveRole>().Sum(role => Wanted(role, humans));
@@ -200,15 +292,21 @@ public sealed partial class CMUAiHiveRuleComponent : Component
         Math.Clamp(wanted - living, 0, Math.Max(1, (int) MathF.Ceiling(wanted * WaveShare)));
 
     /// <summary>The castes one xeno is picked from, for a <paramref name="roll"/> from 0 to 1.</summary>
-    public List<EntProtoId> Castes(TimeSpan round, float roll)
+    public List<EntProtoId> Castes(float progress, float roll)
     {
-        if (round >= TierThreeAfter)
-        {
-            if (roll < TierThreeChance)
-                return TierThree;
-            roll -= TierThreeChance;
-        }
+        var stage = CMUAiHiveProgress.Stage(progress);
+        if (stage == CMUAiHiveStage.Drones)
+            return Starters;
 
-        return round >= TierTwoAfter && roll < TierTwoChance ? TierTwo : TierOne;
+        var tierThree = stage switch
+        {
+            CMUAiHiveStage.TierThree => TierThreeChance,
+            CMUAiHiveStage.MoreTierThree => LateTierThreeChance,
+            _ => 0,
+        };
+        if (roll < tierThree)
+            return TierThree;
+
+        return stage >= CMUAiHiveStage.TierTwo && roll < tierThree + TierTwoChance ? TierTwo : TierOne;
     }
 }

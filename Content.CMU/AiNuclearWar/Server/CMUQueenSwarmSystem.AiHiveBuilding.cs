@@ -11,6 +11,7 @@ using Content.Shared.Tag;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
 
@@ -46,6 +47,12 @@ public sealed partial class CMUQueenSwarmSystem
     /// <summary>Tiles between weed nodes that builders plant. Weeds reach 4 to each side.</summary>
     private const int ExpandSpacing = 7;
 
+    /// <summary>Tiles a worse place may be chosen by, so that hives do not all grow alike.</summary>
+    private const float PlotJitter = 8;
+
+    /// <summary>Share of its plasma a builder regains per second for each time it is faster than usual.</summary>
+    private const float BuilderPlasmaRegen = 0.01f;
+
     private static readonly Vector2i[] Directions =
         [new(1, 0), new(-1, 0), new(0, 1), new(0, -1), new(1, 1), new(-1, 1), new(1, -1), new(-1, -1)];
 
@@ -53,6 +60,7 @@ public sealed partial class CMUQueenSwarmSystem
     private const int MaxTileChecks = 40;
 
     private static readonly TimeSpan TileRetry = TimeSpan.FromSeconds(45);
+    private static readonly TimeSpan BuildRest = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan PlantRetry = TimeSpan.FromMinutes(5);
     private static readonly TimeSpan WeedGrowTime = TimeSpan.FromSeconds(30);
 
@@ -72,7 +80,9 @@ public sealed partial class CMUQueenSwarmSystem
 
         var builder = EnsureComp<CMUSwarmBuilderComponent>(member);
         // Enemies come first. Fighting them has cancelled its work.
-        if (HasComp<NPCMeleeCombatComponent>(member))
+        if (anchors.Count > 0)
+            builder.Base = anchors[0];
+        if (HasComp<NPCMeleeCombatComponent>(member) || IsFleeing(member))
             return CMUBuildResult.Busy;
 
         ReserveTiles(member);
@@ -86,6 +96,25 @@ public sealed partial class CMUQueenSwarmSystem
         buildings.Traps.RemoveAll(uid => TerminatingOrDeleted(uid));
         return FindWork((member, construction), builder, hive, anchors, keepClear, buildings,
             buildings.Blocks.Count < maxBlocks, buildings.Traps.Count < maxTraps, coreRadius);
+    }
+
+    /// <summary>Makes a member build so many times as fast as usual.</summary>
+    public void SetBuildSpeed(EntityUid member, float speed)
+    {
+        var builder = EnsureComp<CMUSwarmBuilderComponent>(member);
+        if (builder.Speed.Equals(speed))
+            return;
+
+        builder.Speed = speed;
+        _construction.SetSwarmBuildSpeed(member, speed);
+    }
+
+    private void RegenBuilderPlasma(EntityUid member)
+    {
+        // This runs with the abilities, twice a second.
+        if (TryComp(member, out CMUSwarmBuilderComponent? builder) && builder.Speed > 1 && OnOwnWeeds(member) &&
+            TryComp(member, out XenoPlasmaComponent? plasma))
+            _plasma.RegenPlasma((member, plasma), plasma.MaxPlasma * BuilderPlasmaRegen * (builder.Speed - 1) / 2);
     }
 
     /// <summary>Whether a member has a piece of building work to finish.</summary>
@@ -119,7 +148,7 @@ public sealed partial class CMUQueenSwarmSystem
             if (FindConstruct(grid, builder.Tile) is not { } built)
             {
                 buildings.Retry[(grid, builder.Tile)] = _timing.CurTime + TileRetry;
-                builder.RestUntil = _timing.CurTime + TimeSpan.FromSeconds(10);
+                builder.RestUntil = _timing.CurTime + BuildRest / Math.Max(1, builder.Speed);
                 return false;
             }
 
@@ -191,7 +220,8 @@ public sealed partial class CMUQueenSwarmSystem
                 !(IsBarrier(plot.Block) ? blocks : traps) || _reservedTiles.Contains((gridUid, plot.Tile)) ||
                 buildings.Retry.TryGetValue((gridUid, plot.Tile), out var retry) && retry > _timing.CurTime ||
                 !_weeds.IsOnWeeds(grid, _map.GridTileToLocal(gridUid, gridComp, plot.Tile)) ||
-                FindConstruct(grid, plot.Tile) != null;
+                FindConstruct(grid, plot.Tile) != null ||
+                IsDangerous(builder, _transform.ToMapCoordinates(_map.GridTileToLocal(gridUid, gridComp, plot.Tile)));
 
             foreach (var (tile, planned) in plan)
             {
@@ -219,7 +249,7 @@ public sealed partial class CMUQueenSwarmSystem
                 if (TryComp(member, out XenoPlasmaComponent? plasma) &&
                     !_plasma.HasPlasma((member.Owner, plasma), _construction.GetStructurePlasmaCost(choice) ?? FixedPoint2.Zero))
                 {
-                    builder.RestUntil = _timing.CurTime + TimeSpan.FromSeconds(10);
+                    builder.RestUntil = _timing.CurTime + BuildRest / Math.Max(1, builder.Speed);
                     builder.Planting = false;
                     return CMUBuildResult.Waiting;
                 }
@@ -264,7 +294,7 @@ public sealed partial class CMUQueenSwarmSystem
     {
         planted = null;
         var builder = EnsureComp<CMUSwarmBuilderComponent>(member);
-        if (HasComp<NPCMeleeCombatComponent>(member))
+        if (HasComp<NPCMeleeCombatComponent>(member) || IsFleeing(member))
             return true;
 
         if (builder.Planting)
@@ -287,7 +317,7 @@ public sealed partial class CMUQueenSwarmSystem
 
         if (_timing.CurTime < buildings.GrowUntil || !HasNodePlasma(member) ||
             !TryComp(hive, out CMUSwarmControllerComponent? controller) ||
-            FindPlot(hive, nodes, goals, buildings) is not { } plot)
+            FindPlot(hive, builder, nodes, goals, buildings) is not { } plot)
             return false;
 
         builder.Planting = true;
@@ -297,7 +327,7 @@ public sealed partial class CMUQueenSwarmSystem
         return true;
     }
 
-    private (Entity<MapGridComponent> Grid, Vector2i Tile)? FindPlot(EntityUid hive, List<EntityUid> nodes,
+    private (Entity<MapGridComponent> Grid, Vector2i Tile)? FindPlot(EntityUid hive, CMUSwarmBuilderComponent builder, List<EntityUid> nodes,
         List<EntityUid> goals, CMUHiveBuildings buildings)
     {
         var taken = new List<MapCoordinates>();
@@ -344,9 +374,9 @@ public sealed partial class CMUQueenSwarmSystem
                         continue;
 
                     var position = _transform.ToMapCoordinates(_map.GridTileToLocal(gridUid, gridComp, tile));
-                    if (!taken.Exists(near => near.MapId == position.MapId &&
+                    if (!IsDangerous(builder, position) && !taken.Exists(near => near.MapId == position.MapId &&
                             (near.Position - position.Position).Length() < ExpandSpacing - 0.5f))
-                        plots.Add(((gridUid, gridComp), tile, Score(position)));
+                        plots.Add(((gridUid, gridComp), tile, Score(position) + _random.NextFloat(0, PlotJitter)));
                 }
             }
         }

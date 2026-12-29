@@ -1,3 +1,5 @@
+using Robust.Shared.Map;
+
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
 
 /// <summary>What a swarm member of the AI hive is building.</summary>
@@ -5,6 +7,9 @@ namespace Content.Server.CMU14.Xenomorphs.Swarm;
 public sealed partial class CMUSwarmBuilderComponent : Component
 {
     public bool Busy;
+
+    /// <summary>Times as fast as usual. Above 1 it also regains more plasma on weeds, which it mostly waits for.</summary>
+    public float Speed = 1;
     public EntityUid Grid;
     public Vector2i Tile;
     public Vector2i Stand;
@@ -19,6 +24,13 @@ public sealed partial class CMUSwarmBuilderComponent : Component
 
     /// <summary>It could not pay, so it regains plasma until then.</summary>
     public TimeSpan RestUntil;
+
+    /// <summary>The core or first node of what it builds, where it runs to.</summary>
+    public EntityUid? Base;
+
+    /// <summary>Where it last saw an enemy, and until when it stays away from there.</summary>
+    public MapCoordinates Danger;
+    public TimeSpan DangerUntil;
 }
 
 public enum CMUBuildResult : byte

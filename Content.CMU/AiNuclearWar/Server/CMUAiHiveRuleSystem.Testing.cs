@@ -26,6 +26,7 @@ public sealed partial class CMUAiHiveRuleSystem
     private readonly List<TestSite> _testSites = new();
     private TimeSpan _nextTestAbilities;
     private TimeSpan _nextTestOrders;
+    private TimeSpan _nextTestBuild;
 
     public int SpawnTestXenos(EntityUid admin, EntProtoId caste, int count)
     {
@@ -60,6 +61,8 @@ public sealed partial class CMUAiHiveRuleSystem
         _testSites.Add(site);
         foreach (var xeno in _testXenos.GetRange(first, spawned))
             _testBuilders[xeno] = site;
+        foreach (var xeno in _testBuilders.Keys)
+            _swarm.AvoidCombat(xeno, true);
         return spawned;
     }
 
@@ -116,6 +119,10 @@ public sealed partial class CMUAiHiveRuleSystem
         if (order)
             _nextTestOrders = Timing.CurTime + TimeSpan.FromSeconds(3);
 
+        var build = Timing.CurTime >= _nextTestBuild;
+        if (build)
+            _nextTestBuild = Timing.CurTime + BuildInterval(TimeSpan.FromSeconds(3));
+
         var humans = order ? Prey(planetOnly: false) : new List<EntityUid>();
         foreach (var xeno in _testXenos)
         {
@@ -126,7 +133,7 @@ public sealed partial class CMUAiHiveRuleSystem
             if (_testBuilders.TryGetValue(xeno, out var site))
             {
                 PlantTestNode(xeno, site);
-                if (order)
+                if (build)
                     OrderTestBuilder(xeno, site);
                 continue;
             }
@@ -159,6 +166,7 @@ public sealed partial class CMUAiHiveRuleSystem
         if (site.Node is not { } node || TerminatingOrDeleted(node))
             return;
 
+        _swarm.SetBuildSpeed(xeno, _buildSpeed);
         var keepClear = new List<EntityUid>();
         var wars = EntityQueryEnumerator<CMUNuclearWarRuleComponent, ActiveGameRuleComponent>();
         while (wars.MoveNext(out var war, out _))

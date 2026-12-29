@@ -325,7 +325,10 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                 if (TryComp<CMUSwarmTraversalComponent>(member, out var traversal) && traversal.Crossing &&
                     TraverseToAnchor(member, targetAnchor))
                     continue;
-                var enemy = controller.Passive || agent.Aggression == CMUSwarmAggression.Passive ? null :
+                // CNCMU: builders of the AI hive run instead of fighting.
+                if (agent.AvoidsCombat && TryFlee(member, agent, sightings))
+                    continue;
+                var enemy = controller.Passive || agent.AvoidsCombat || agent.Aggression == CMUSwarmAggression.Passive ? null :
                     SelectEnemy(member, sightings, controller.AssignedTargets, agent, targetAnchor, controller.LeashRange);
                 if (enemy is { } hostile)
                 {

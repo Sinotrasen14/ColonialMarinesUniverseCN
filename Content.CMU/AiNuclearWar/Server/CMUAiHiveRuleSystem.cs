@@ -10,6 +10,7 @@ using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.CMU14.Threats;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost.Roles.Components;
@@ -59,6 +60,13 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             UseAbilities(rule);
         }
 
+        if (rule.Grown != null && !CoreGone(rule))
+        {
+            if (rule.Growing)
+                rule.AddProgress(rule.ProgressRate * frameTime / 60);
+            OrderFastBuilders(rule);
+        }
+
         if (Timing.CurTime < rule.NextOrders)
             return;
 
@@ -78,7 +86,17 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
 
             rule.Xenos.Remove(xeno);
             rule.PatrolLegs.Remove(xeno);
+            rule.Growing = true;
         }
+
+        foreach (var printer in war.Printers)
+        {
+            if (TryComp(printer, out CMUNuclearPrinterComponent? disk))
+                rule.CountStages(printer, disk.Completed);
+        }
+
+        if (rule.Growing && !CoreGone(rule))
+            RaiseNetworkEvent(new CMUAiHiveProgressEvent(rule.Progress));
 
         rule.Nodes.RemoveAll(node => TerminatingOrDeleted(node));
         var humans = Humans();
@@ -89,7 +107,11 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
                 rule.CoreLost = true;
                 // Nothing is left to guard, so everyone attacks.
                 foreach (var xeno in rule.Xenos.Keys.ToArray())
+                {
                     rule.Xenos[xeno] = CMUAiHiveRole.Raider;
+                    _swarm.AvoidCombat(xeno, false);
+                }
+
                 ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-ai-nw-core-lost"));
             }
         }
@@ -168,14 +190,15 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             var caste = role switch
             {
                 CMUAiHiveRole.Weeder => rule.Weeder,
-                CMUAiHiveRole.Builder => GameTicker.RoundDuration() < rule.TierTwoAfter ? rule.Builder : rule.MasterBuilder,
-                _ => RobustRandom.Pick(rule.Castes(GameTicker.RoundDuration(), RobustRandom.NextFloat())),
+                CMUAiHiveRole.Builder => rule.Progress < CMUAiHiveProgress.Starts[(int) CMUAiHiveStage.TierTwo] ? rule.Builder : rule.MasterBuilder,
+                _ => RobustRandom.Pick(rule.Castes(rule.Progress, RobustRandom.NextFloat())),
             };
             if (_swarm.SpawnMember(_distress.TheHive, core, caste) is not { } xeno)
                 return;
 
             rule.Xenos[xeno] = role;
             _swarm.AttackAllHumans(xeno);
+            _swarm.AvoidCombat(xeno, role == CMUAiHiveRole.Builder);
             ScaleHealth(xeno, rule.Health);
         }
     }
@@ -288,8 +311,30 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         return true;
     }
 
+    /// <summary>Builders faster than usual get their next piece of work before everyone's next orders.</summary>
+    private void OrderFastBuilders(CMUAiHiveRuleComponent rule)
+    {
+        if (_buildSpeed <= 1 || Timing.CurTime < rule.NextBuild)
+            return;
+
+        rule.NextBuild = Timing.CurTime + BuildInterval(rule.OrderInterval);
+        var wars = EntityQueryEnumerator<CMUNuclearWarRuleComponent, ActiveGameRuleComponent>();
+        if (!wars.MoveNext(out var war, out _) || war.Finished || war.Target == null)
+            return;
+
+        foreach (var (xeno, role) in rule.Xenos)
+        {
+            if (TerminatingOrDeleted(xeno) || !_mobState.IsAlive(xeno))
+                continue;
+
+            if (role == CMUAiHiveRole.Builder || role == CMUAiHiveRole.Weeder && _swarm.IsBuilding(xeno))
+                OrderBuilder(rule, war, xeno, role == CMUAiHiveRole.Builder);
+        }
+    }
+
     private void OrderBuilder(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, EntityUid xeno, bool expand)
     {
+        _swarm.SetBuildSpeed(xeno, _buildSpeed);
         var core = rule.Grown!.Value;
         var anchors = new List<EntityUid> { core };
         anchors.AddRange(rule.Nodes);

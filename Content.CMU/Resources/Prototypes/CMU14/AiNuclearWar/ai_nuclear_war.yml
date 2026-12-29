@@ -36,8 +36,13 @@
     maxHumans: 40
     health: 0.3
     waveInterval: 60
-    tierTwoAfter: 720
-    tierThreeAfter: 1800
+    # Progress goes from 0 to 100: each minute from the first death of an AI xeno, and for each disk stage.
+    # Up to 5 only starters come, from 5 tier one, from 20 tier two, from 50 tier three and from 80 more of it.
+    progressRate: 0.5
+    progressPerStage: 1
+    tierTwoChance: 0.4
+    tierThreeChance: 0.2
+    lateTierThreeChance: 0.4
     weeder: CMXenoDrone
     weeders: 2
     # Walls, doors and traps around the core and the nodes. The hivelord takes over with tier two.
@@ -49,6 +54,8 @@
     nodeSpacing: 7
     maxNodes: 100
     # Spitters, praetorians and boilers keep their distance. Everyone else closes in.
+    starters:
+    - CMXenoDrone
     tierOne:
     - CMXenoDrone
     - CMXenoRunner

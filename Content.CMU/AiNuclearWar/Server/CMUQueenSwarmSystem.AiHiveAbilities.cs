@@ -52,6 +52,7 @@ public sealed partial class CMUQueenSwarmSystem
     public void UseAbility(EntityUid member)
     {
         RegenRangedPlasma(member);
+        RegenBuilderPlasma(member);
         EntityUid target;
         if (TryComp(member, out NPCMeleeCombatComponent? combat))
             target = combat.Target;

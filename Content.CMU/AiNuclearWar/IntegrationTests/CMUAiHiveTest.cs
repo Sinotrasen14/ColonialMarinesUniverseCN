@@ -12,6 +12,7 @@ using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared.Actions;
+using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
@@ -69,14 +70,17 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(rule.WaveSize(20, 18), Is.EqualTo(2));
             Assert.That(rule.WaveSize(20, 25), Is.Zero);
 
-            Assert.That(rule.Castes(TimeSpan.Zero, 0), Is.SameAs(rule.TierOne));
-            Assert.That(rule.Castes(TimeSpan.FromMinutes(15), 0), Is.SameAs(rule.TierTwo));
-            Assert.That(rule.Castes(TimeSpan.FromMinutes(40), 0), Is.SameAs(rule.TierThree));
-            Assert.That(rule.Castes(TimeSpan.FromMinutes(40), 0.5f), Is.SameAs(rule.TierTwo));
-            Assert.That(rule.Castes(TimeSpan.FromMinutes(40), 0.9f), Is.SameAs(rule.TierOne));
+            Assert.That(rule.Castes(0, 0), Is.SameAs(rule.Starters));
+            Assert.That(rule.Castes(5, 0), Is.SameAs(rule.TierOne));
+            Assert.That(rule.Castes(20, 0), Is.SameAs(rule.TierTwo));
+            Assert.That(rule.Castes(20, 0.5f), Is.SameAs(rule.TierOne));
+            Assert.That(rule.Castes(50, 0), Is.SameAs(rule.TierThree));
+            Assert.That(rule.Castes(50, 0.3f), Is.SameAs(rule.TierTwo));
+            Assert.That(rule.Castes(80, 0.3f), Is.SameAs(rule.TierThree));
+            Assert.That(rule.Castes(100, 0.9f), Is.SameAs(rule.TierOne));
 
             Assert.That(SProtoMan.Index(rule.Core).HasComp<HiveCoreComponent>(SEntMan.ComponentFactory), Is.True);
-            foreach (var caste in rule.TierOne.Concat(rule.TierTwo).Concat(rule.TierThree).Append(rule.Weeder).Append(rule.Builder).Append(rule.MasterBuilder))
+            foreach (var caste in rule.Starters.Concat(rule.TierOne).Concat(rule.TierTwo).Concat(rule.TierThree).Append(rule.Weeder).Append(rule.Builder).Append(rule.MasterBuilder))
                 Assert.That(SProtoMan.Index(caste).HasComp<XenoComponent>(SEntMan.ComponentFactory), Is.True, caste.Id);
         });
     }
@@ -379,6 +383,79 @@ public sealed class CMUAiHiveTest : GameTest
         {
             Assert.That(nodes, Has.Count.EqualTo(2));
             Assert.That(SEntMan.GetComponent<TransformComponent>(nodes[1]).LocalPosition.X, Is.GreaterThan(6), "It grows towards the goal.");
+        });
+    }
+
+    [Test]
+    public async Task BuildersRunInsteadOfFighting()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid builder = default;
+        EntityUid human = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-14, -4), new Vector2i(4, 4));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(3.5f, 0.5f)));
+            builder = swarm.SpawnMember(hive, home, "CMXenoDrone")!.Value;
+            swarm.AttackAllHumans(builder);
+            swarm.AvoidCombat(builder, true);
+        });
+        for (var i = 0; i < 6; i++)
+        {
+            await Pair.RunSeconds(1);
+            await Server.WaitAssertion(() =>
+                Assert.That(SEntMan.HasComponent<NPCMeleeCombatComponent>(builder), Is.False, "It must not attack."));
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            var distance = SEntMan.GetComponent<TransformComponent>(human).LocalPosition.X -
+                           SEntMan.GetComponent<TransformComponent>(builder).LocalPosition.X;
+            Assert.That(distance, Is.GreaterThan(5), "It must run away.");
+        });
+    }
+
+    [Test]
+    public void DiskStagesAddProgressOnce()
+    {
+        var rule = new CMUAiHiveRuleComponent();
+        var printer = new EntityUid(1);
+        rule.CountStages(printer, 2);
+        rule.CountStages(printer, 2);
+        rule.CountStages(printer, 1);
+        rule.CountStages(printer, 3);
+        rule.CountStages(new EntityUid(2), 5);
+        Assert.That(rule.Progress, Is.EqualTo(8));
+        rule.AddProgress(1000);
+        Assert.That(rule.Progress, Is.EqualTo(CMUAiHiveProgress.Max));
+
+        foreach (var setting in CMUAiHiveSettings.All.Where(setting => setting != CMUAiHiveSetting.BuildSpeed))
+        {
+            var value = CMUAiHiveSettings.Range(setting).Max;
+            rule.Set(setting, value);
+            Assert.That(rule.Get(setting), Is.EqualTo(value), setting.ToString());
+        }
+    }
+
+    [Test]
+    public async Task FastBuildersSecreteSooner()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords);
+            var drone = swarm.SpawnMember(hive, home, "CMXenoDrone")!.Value;
+            var construction = SEntMan.GetComponent<XenoConstructionComponent>(drone);
+            var normal = construction.BuildDelay;
+            swarm.SetBuildSpeed(drone, 4);
+            Assert.That(construction.BuildDelay.TotalSeconds, Is.EqualTo(normal.TotalSeconds / 4).Within(0.01));
+            swarm.SetBuildSpeed(drone, 1);
+            Assert.That(construction.BuildDelay, Is.EqualTo(normal));
         });
     }
 
