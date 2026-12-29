@@ -70,6 +70,15 @@ namespace Content.Server.GameTicking.Commands
                 return; // CMU14
             }
 
+            // CMU14: same answer whether or not there's a hunt this round.
+            var hunt = _entManager.System<Content.Server.CMU14.Yautja.YautjaPredatorRoundSystem>();
+            if (!hunt.MayAskForHunterJob(player, id))
+            {
+                shell.WriteError(Loc.GetString("cmu-yautja-hunt-ready-not-whitelisted"));
+                return;
+            }
+            // CMU14 end
+
             // CMU14: A lobby selection can outlive its station.
             // var station = _entManager.GetEntity(new NetEntity(sid));
             // var jobPrototype = _prototypeManager.Index<JobPrototype>(id);
@@ -82,7 +91,7 @@ namespace Content.Server.GameTicking.Commands
             }
 
             var station = stationUid.Value;
-            _entManager.System<Content.Server.CMU14.Yautja.YautjaPredatorRoundSystem>().PrepareLateJoinSlot(player, jobPrototype.ID); // CMU14: clan leaders don't use a hunter slot
+            hunt.PrepareLateJoinSlot(player, jobPrototype.ID); // CMU14: clan leaders don't use a hunter slot
             if (stationJobs.TryGetJobSlot(station, jobPrototype, out var slots) == false || slots == 0)
             {
                 shell.WriteLine($"{jobPrototype.LocalizedName} has no available slots.");

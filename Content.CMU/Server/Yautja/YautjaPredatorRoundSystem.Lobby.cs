@@ -184,6 +184,13 @@ public sealed partial class YautjaPredatorRoundSystem
 
     public bool TrySetHuntReady(ICommonSession session, bool ready, out string message)
     {
+        // always first. any other answer tells people without the whitelist whether this is a hunt round
+        if (!CanUseHuntWhitelist(session))
+        {
+            message = Loc.GetString("cmu-yautja-hunt-ready-not-whitelisted");
+            return false;
+        }
+
         if (GameTicker.RunLevel != GameRunLevel.PreRoundLobby)
         {
             message = Loc.GetString("cmu-yautja-hunt-ready-not-lobby");
@@ -193,12 +200,6 @@ public sealed partial class YautjaPredatorRoundSystem
         if (ready && !IsHuntActive())
         {
             message = Loc.GetString("cmu-yautja-hunt-ready-no-hunt");
-            return false;
-        }
-
-        if (ready && !CanUseHuntWhitelist(session))
-        {
-            message = Loc.GetString("cmu-yautja-hunt-ready-not-whitelisted");
             return false;
         }
 
@@ -294,13 +295,15 @@ public sealed partial class YautjaPredatorRoundSystem
 
     private void SendLobbyStatus(ICommonSession session)
     {
+        // don't even send the hunt to clients that can't take part, it would sit there for anyone who looks
+        var whitelisted = CanUseHuntWhitelist(session);
         RaiseNetworkEvent(new YautjaHuntLobbyStatusEvent(
-                IsHuntActive(),
+                whitelisted && IsHuntActive(),
                 _huntReady.Contains(session.UserId),
                 IsAncientSlotEligible(session),
-                CanUseHuntWhitelist(session),
-                _stranded.StrandedSlotOpen,
-                CanUseHuntWhitelist(session) && GetRankSpawnPolicy(ResolveRankForSession(session)).BypassSlotCap),
+                whitelisted,
+                whitelisted && _stranded.StrandedSlotOpen,
+                whitelisted && GetRankSpawnPolicy(ResolveRankForSession(session)).BypassSlotCap),
             session);
     }
 

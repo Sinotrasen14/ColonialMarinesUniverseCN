@@ -35,6 +35,18 @@ public sealed partial class YautjaPredatorRoundSystem
 
     public bool WasHunterThisRound(NetUserId user) => _huntersThisRound.Contains(user);
 
+    // joingame asks this before it looks at stations or slots. "no available slots" vs actually getting in told
+    // people without the whitelist whether a hunt was on
+    public bool MayAskForHunterJob(ICommonSession session, string job)
+    {
+        if (job == AncientJob.Id)
+            return IsAncientSlotEligible(session);
+
+        // the stranded slot goes by the hunter whitelist too
+        return job != YautjaStrandedSystem.HunterJob.Id && job != YautjaStrandedSystem.StrandedJob.Id ||
+               _jobWhitelist.IsAllowed(session, YautjaStrandedSystem.HunterJob);
+    }
+
     // the lobby's joingame refuses a job at 0 slots before the spawn checks run. leaders and council don't take a
     // slot, so open one for them first, same as the ghost join and the spawn already do (bug 1526)
     public void PrepareLateJoinSlot(ICommonSession session, string job)
