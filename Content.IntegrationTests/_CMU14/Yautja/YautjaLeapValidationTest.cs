@@ -1,5 +1,6 @@
 #pragma warning disable RA0002 // Integration regression intentionally inspects restricted component state.
 
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Server.CMU14.ZLevels.Core;
@@ -8,11 +9,14 @@ using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
+using Content.Shared.Climbing.Components;
+using Content.Shared.Climbing.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Throwing;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics;
 
 namespace Content.IntegrationTests.CMU14.Yautja;
 
@@ -292,6 +296,134 @@ public sealed class YautjaLeapValidationTest
             entMan.DeleteEntity(action);
         });
 
+        await pair.CleanReturnAsync();
+    }
+
+    private static Dictionary<string, int> Masks(IEntityManager entMan, EntityUid uid)
+    {
+        return entMan.GetComponent<FixturesComponent>(uid).Fixtures
+            .ToDictionary(pair => pair.Key, pair => pair.Value.CollisionMask);
+    }
+
+    // bug 1880: no throw ever started, so nothing ended the leap and the hunter walked through doors and tables
+    [Test]
+    public async Task LeavingTheOpeningDuringTheWindupStillEndsTheLeap()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        EntityUid lower = default;
+        EntityUid upper = default;
+        EntityUid hunter = default;
+        Dictionary<string, int> before = new();
+
+        await server.WaitAssertion(() =>
+        {
+            SetUpZNetwork(entMan, server.ResolveDependency<ITileDefinitionManager>(),
+                out lower, out upper, holeAboveHunter: true);
+            hunter = SpawnHunter(entMan, new EntityCoordinates(lower, 0.5f, 0.5f), 0.3f);
+            before = Masks(entMan, hunter);
+            entMan.EnsureComponent<CMUZLevelViewerComponent>(hunter).LookUp = true;
+            var action = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            Assert.That(Leap(entMan, hunter, action, new EntityCoordinates(upper, new Vector2(4.5f, 0.5f))), Is.True);
+
+            // moving doesn't cancel the wind-up, so this is just a hunter walking under solid deck
+            entMan.System<SharedTransformSystem>().SetCoordinates(hunter, new EntityCoordinates(lower, 5.5f, 0.5f));
+        });
+
+        var leapt = false;
+        for (var i = 0; i < 60; i++)
+        {
+            await pair.RunTicksSync(2);
+            await server.WaitPost(() => leapt |= entMan.HasComponent<YautjaLeapingComponent>(hunter));
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(leapt, Is.True, "the wind-up has to finish or this proves nothing");
+            Assert.That(entMan.GetComponent<TransformComponent>(hunter).MapUid, Is.EqualTo(lower));
+            Assert.That(entMan.HasComponent<YautjaLeapingComponent>(hunter), Is.False);
+            Assert.That(Masks(entMan, hunter), Is.EqualTo(before));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task ASecondLeapInTheAirKeepsTheRealCollisionMasks()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        EntityUid lower = default;
+        EntityUid hunter = default;
+        EntityUid action = default;
+        Dictionary<string, int> before = new();
+
+        await server.WaitAssertion(() =>
+        {
+            SetUpZNetwork(entMan, server.ResolveDependency<ITileDefinitionManager>(),
+                out lower, out _, holeAboveHunter: false);
+            hunter = SpawnHunter(entMan, new EntityCoordinates(lower, -2.5f, 0.5f), 0.05f);
+            entMan.GetComponent<YautjaComponent>(hunter).LeapThrowSpeed = 2f;
+            before = Masks(entMan, hunter);
+            action = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            Assert.That(Leap(entMan, hunter, action, new EntityCoordinates(lower, 3.5f, 0.5f)), Is.True);
+        });
+        await pair.RunTicksSync(10);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.HasComponent<YautjaLeapingComponent>(hunter), Is.True);
+            Assert.That(Leap(entMan, hunter, action, new EntityCoordinates(lower, 4.5f, 0.5f)), Is.True);
+        });
+        await pair.RunTicksSync(pair.SecondsToTicks(5f));
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.HasComponent<YautjaLeapingComponent>(hunter), Is.False);
+            Assert.That(Masks(entMan, hunter), Is.EqualTo(before));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    // climbing takes bits off the same mask and hands them back when it ends, which can be mid leap
+    [Test]
+    public async Task LeapingOffATableKeepsTheBitsTheClimbGivesBack()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        EntityUid lower = default;
+        EntityUid hunter = default;
+        EntityUid table = default;
+        Dictionary<string, int> before = new();
+
+        await server.WaitAssertion(() =>
+        {
+            SetUpZNetwork(entMan, server.ResolveDependency<ITileDefinitionManager>(),
+                out lower, out _, holeAboveHunter: false);
+            table = entMan.SpawnEntity("CMTable", new EntityCoordinates(lower, 0.5f, 0.5f));
+            hunter = SpawnHunter(entMan, new EntityCoordinates(lower, 0.5f, 0.5f), 0.05f);
+            before = Masks(entMan, hunter);
+            entMan.System<ClimbSystem>().Climb(hunter, hunter, table, silent: true);
+            Assert.That(entMan.GetComponent<ClimbingComponent>(hunter).IsClimbing, Is.True);
+            Assert.That(Masks(entMan, hunter), Is.Not.EqualTo(before), "the climb has to change the mask");
+        });
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            var action = entMan.SpawnEntity(null, MapCoordinates.Nullspace);
+            Assert.That(Leap(entMan, hunter, action, new EntityCoordinates(lower, 5.5f, 0.5f)), Is.True);
+        });
+        await pair.RunTicksSync(pair.SecondsToTicks(4f));
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.HasComponent<YautjaLeapingComponent>(hunter), Is.False);
+            Assert.That(entMan.GetComponent<ClimbingComponent>(hunter).IsClimbing, Is.False);
+            Assert.That(Masks(entMan, hunter), Is.EqualTo(before));
+        });
         await pair.CleanReturnAsync();
     }
 
