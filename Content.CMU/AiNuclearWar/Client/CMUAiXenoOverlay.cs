@@ -1,0 +1,93 @@
+using System.Numerics;
+using Content.Shared.CMU14.AiNuclearWar;
+using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
+using Robust.Shared.Enums;
+
+namespace Content.Client.CMU14.AiNuclearWar;
+
+public sealed partial class CMUAiXenoOverlaySystem : EntitySystem
+{
+    [Dependency] private IOverlayManager _overlays = default!;
+    [Dependency] private IResourceCache _resources = default!;
+
+    private CMUAiXenoOverlay? _overlay;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeNetworkEvent<CMUAiXenoOverlayEvent>(OnOverlay);
+    }
+
+    public override void Shutdown()
+    {
+        Remove();
+        base.Shutdown();
+    }
+
+    private void OnOverlay(CMUAiXenoOverlayEvent ev)
+    {
+        if (!ev.Shown)
+        {
+            Remove();
+            return;
+        }
+
+        if (_overlay == null)
+        {
+            _overlay = new CMUAiXenoOverlay(EntityManager, _resources);
+            _overlays.AddOverlay(_overlay);
+        }
+
+        _overlay.Xenos = ev.Xenos;
+    }
+
+    private void Remove()
+    {
+        if (_overlay == null)
+            return;
+
+        _overlays.RemoveOverlay(_overlay);
+        _overlay = null;
+    }
+}
+
+/// <summary>Writes what each AI xeno does below it, with a line to where it is headed.</summary>
+public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache resources) : Overlay
+{
+    private static readonly Color LineColor = Color.Yellow.WithAlpha(0.35f);
+
+    private readonly SharedTransformSystem _transform = entities.System<SharedTransformSystem>();
+    private readonly Font _font = new VectorFont(resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 10);
+
+    public List<CMUAiXenoStatus> Xenos = new();
+
+    public override OverlaySpace Space => OverlaySpace.ScreenSpace;
+
+    protected override void Draw(in OverlayDrawArgs args)
+    {
+        if (args.ViewportControl == null)
+            return;
+
+        foreach (var status in Xenos)
+        {
+            // Those out of view are not known here.
+            if (!entities.TryGetEntity(status.Xeno, out var uid) ||
+                !entities.TryGetComponent(uid, out TransformComponent? xform) || xform.MapID != args.MapId)
+                continue;
+
+            var position = _transform.GetWorldPosition(xform);
+            if (!args.WorldAABB.Contains(position))
+                continue;
+
+            var screen = args.ViewportControl.WorldToScreen(position);
+            if (status.HasGoal)
+                args.ScreenHandle.DrawLine(screen, args.ViewportControl.WorldToScreen(status.Goal), LineColor);
+
+            var size = args.ScreenHandle.GetDimensions(_font, status.Text, 1f);
+            var topLeft = screen + new Vector2(-size.X / 2, 14);
+            args.ScreenHandle.DrawRect(UIBox2.FromDimensions(topLeft - new Vector2(2), size + new Vector2(4)), Color.Black.WithAlpha(0.5f));
+            args.ScreenHandle.DrawString(_font, topLeft, status.Text, Color.White);
+        }
+    }
+}

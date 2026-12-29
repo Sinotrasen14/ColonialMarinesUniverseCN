@@ -68,7 +68,7 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     public float LateTierThreeChance = 0.4f;
 
     [DataField]
-    public TimeSpan WaveInterval = TimeSpan.FromSeconds(60);
+    public TimeSpan WaveInterval = TimeSpan.FromSeconds(30);
 
     /// <summary>Living xenos of each kind the hive grows towards, for each living human player on the planet.</summary>
     [DataField]
@@ -81,6 +81,13 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     /// <summary>These walk between the core, the disk printers and the bomb.</summary>
     [DataField]
     public float PatrolsPerHuman = 0.25f;
+
+    /// <summary>
+    ///     Living xenos the hive grows towards however many humans there are, weeders and builders included.
+    ///     Raiders, guards and patrols share what is left in the proportions above. Zero to go by the humans.
+    /// </summary>
+    [DataField]
+    public int TotalXenos;
 
     /// <summary>Humans past this many do not add xenos.</summary>
     [DataField]
@@ -111,9 +118,9 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     public EntProtoId MasterBuilder;
 
     [DataField]
-    public int Builders = 1;
+    public int Builders = 4;
 
-    public const int DefaultMaxBlocks = 400;
+    public const int DefaultMaxBlocks = 3000;
     public const int DefaultMaxTraps = 150;
     public const int DefaultMaxNodes = 100;
 
@@ -198,6 +205,7 @@ public sealed partial class CMUAiHiveRuleComponent : Component
         CMUAiHiveSetting.TierTwoChance => TierTwoChance,
         CMUAiHiveSetting.TierThreeChance => TierThreeChance,
         CMUAiHiveSetting.LateTierThreeChance => LateTierThreeChance,
+        CMUAiHiveSetting.TotalXenos => TotalXenos,
         CMUAiHiveSetting.RaidersPerHuman => RaidersPerHuman,
         CMUAiHiveSetting.GuardsPerHuman => GuardsPerHuman,
         CMUAiHiveSetting.PatrolsPerHuman => PatrolsPerHuman,
@@ -228,6 +236,9 @@ public sealed partial class CMUAiHiveRuleComponent : Component
             case CMUAiHiveSetting.LateTierThreeChance:
                 LateTierThreeChance = value;
                 break;
+            case CMUAiHiveSetting.TotalXenos:
+                TotalXenos = (int) MathF.Round(value);
+                break;
             case CMUAiHiveSetting.RaidersPerHuman:
                 RaidersPerHuman = value;
                 break;
@@ -256,6 +267,9 @@ public sealed partial class CMUAiHiveRuleComponent : Component
         if (role == CMUAiHiveRole.Builder)
             return Builders;
 
+        if (TotalXenos > 0)
+            return FixedShare(role);
+
         var perHuman = role switch
         {
             CMUAiHiveRole.Raider => RaidersPerHuman,
@@ -263,6 +277,23 @@ public sealed partial class CMUAiHiveRuleComponent : Component
             _ => PatrolsPerHuman,
         };
         return (int) MathF.Round(Math.Min(humans, MaxHumans) * perHuman, MidpointRounding.AwayFromZero);
+    }
+
+    private int FixedShare(CMUAiHiveRole role)
+    {
+        var fighters = Math.Max(0, TotalXenos - Weeders - Builders);
+        var sum = RaidersPerHuman + GuardsPerHuman + PatrolsPerHuman;
+        if (sum <= 0)
+            return 0;
+
+        var guards = (int) (fighters * GuardsPerHuman / sum);
+        var patrols = (int) (fighters * PatrolsPerHuman / sum);
+        return role switch
+        {
+            CMUAiHiveRole.Guard => guards,
+            CMUAiHiveRole.Patrol => patrols,
+            _ => fighters - guards - patrols,
+        };
     }
 
     /// <summary>The role that lacks the largest share of its xenos, weeders and builders first. Null when none lacks any.</summary>

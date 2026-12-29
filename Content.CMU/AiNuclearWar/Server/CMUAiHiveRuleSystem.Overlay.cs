@@ -1,0 +1,104 @@
+using System.Linq;
+using System.Numerics;
+using Content.Server.Administration.Managers;
+using Content.Server.CMU14.Xenomorphs.Swarm;
+using Content.Shared.Administration;
+using Content.Shared.CMU14.AiNuclearWar;
+using Robust.Shared.Enums;
+using Robust.Shared.Player;
+
+namespace Content.Server.CMU14.AiNuclearWar;
+
+/// <summary>Tells admins who ask what every AI xeno is doing.</summary>
+public sealed partial class CMUAiHiveRuleSystem
+{
+    [Dependency] private IAdminManager _admins = default!;
+
+    private static readonly TimeSpan OverlayInterval = TimeSpan.FromSeconds(1);
+
+    private readonly HashSet<ICommonSession> _viewers = new();
+    private TimeSpan _nextOverlay;
+
+    /// <returns>Whether the player sees the overlay now.</returns>
+    public bool ToggleOverlay(ICommonSession player)
+    {
+        if (_viewers.Remove(player))
+        {
+            RaiseNetworkEvent(new CMUAiXenoOverlayEvent(false, new List<CMUAiXenoStatus>()), player);
+            return false;
+        }
+
+        _viewers.Add(player);
+        _nextOverlay = TimeSpan.Zero;
+        return true;
+    }
+
+    private void UpdateOverlay()
+    {
+        if (_viewers.Count == 0 || Timing.CurTime < _nextOverlay)
+            return;
+
+        _nextOverlay = Timing.CurTime + OverlayInterval;
+        foreach (var viewer in _viewers.ToArray())
+        {
+            if (viewer.Status == SessionStatus.Disconnected)
+                _viewers.Remove(viewer);
+            else if (!_admins.HasAdminFlag(viewer, AdminFlags.Spawn))
+                ToggleOverlay(viewer);
+        }
+
+        if (_viewers.Count == 0)
+            return;
+
+        var xenos = new List<CMUAiXenoStatus>();
+        var query = QueryActiveRules();
+        while (query.MoveNext(out _, out _, out var rule, out _))
+        {
+            var targets = new Dictionary<CMUSwarmOrder, EntityUid>();
+            foreach (var (target, order) in rule.Hunts)
+                targets[order] = target;
+
+            foreach (var (xeno, role) in rule.Xenos)
+            {
+                string? name = null;
+                if (!TerminatingOrDeleted(xeno) && _swarm.CurrentOrder(xeno) is { } order &&
+                    targets.TryGetValue(order, out var target) && !TerminatingOrDeleted(target))
+                    name = Name(target);
+                Add(xeno, role.ToString().ToLowerInvariant(), name);
+            }
+        }
+
+        foreach (var xeno in _testXenos)
+            Add(xeno, _testBuilders.ContainsKey(xeno) ? "builder" : "test", null);
+
+        var ev = new CMUAiXenoOverlayEvent(true, xenos);
+        foreach (var viewer in _viewers)
+            RaiseNetworkEvent(ev, viewer);
+
+        void Add(EntityUid xeno, string role, string? goalName)
+        {
+            if (TerminatingOrDeleted(xeno) || !_mobState.IsAlive(xeno))
+                return;
+
+            var text = Loc.GetString("cmu-ai-xeno-role-" + role) + " · " + _swarm.DescribeWork(xeno, goalName, out var goal);
+            var at = _xforms.GetMapCoordinates(xeno);
+            var shown = false;
+            var position = Vector2.Zero;
+            if (goal is { } to)
+            {
+                if (to.MapId == at.MapId)
+                {
+                    shown = true;
+                    position = to.Position;
+                    text += Loc.GetString("cmu-ai-xeno-distance", ("tiles", (int) (to.Position - at.Position).Length()));
+                }
+                else
+                {
+                    text += Loc.GetString("cmu-ai-xeno-other-floor");
+                }
+            }
+
+            xenos.Add(new CMUAiXenoStatus(GetNetEntity(xeno), text, shown, position));
+        }
+    }
+}

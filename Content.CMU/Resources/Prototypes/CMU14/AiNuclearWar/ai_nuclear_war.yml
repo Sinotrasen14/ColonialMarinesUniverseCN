@@ -35,7 +35,7 @@
     patrolsPerHuman: 0.25
     maxHumans: 40
     health: 0.3
-    waveInterval: 60
+    waveInterval: 30
     # Progress goes from 0 to 100: each minute from the first death of an AI xeno, and for each disk stage.
     # Up to 5 only starters come, from 5 tier one, from 20 tier two, from 50 tier three and from 80 more of it.
     progressRate: 0.5
@@ -48,8 +48,8 @@
     # Walls, doors and traps around the core and the nodes. The hivelord takes over with tier two.
     builder: CMXenoDrone
     masterBuilder: CMXenoHivelord
-    builders: 1
-    maxBlocks: 400
+    builders: 4
+    maxBlocks: 3000
     maxTraps: 150
     nodeSpacing: 7
     maxNodes: 100

@@ -1,3 +1,4 @@
+using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.GameTicking.Components;
 
@@ -10,6 +11,9 @@ public sealed partial class CMUAiHiveRuleSystem
 
     /// <summary>How many times as fast as usual AI xenos build.</summary>
     private float _buildSpeed = 1;
+
+    /// <summary>AI xenos melt guns, ammunition and medical supplies that lie on the ground.</summary>
+    private bool _meltItems = true;
 
     protected override void Started(EntityUid uid, CMUAiHiveRuleComponent rule, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -27,9 +31,12 @@ public sealed partial class CMUAiHiveRuleSystem
         var values = new float[CMUAiHiveSettings.All.Length];
         foreach (var setting in CMUAiHiveSettings.All)
         {
-            values[(int) setting] = setting == CMUAiHiveSetting.BuildSpeed
-                ? _buildSpeed
-                : active ? rule.Get(setting) : _changed.GetValueOrDefault(setting, rule.Get(setting));
+            values[(int) setting] = setting switch
+            {
+                CMUAiHiveSetting.BuildSpeed => _buildSpeed,
+                CMUAiHiveSetting.MeltItems => _meltItems ? 1 : 0,
+                _ => active ? rule.Get(setting) : _changed.GetValueOrDefault(setting, rule.Get(setting)),
+            };
         }
 
         return new CMUAiHiveState(active, active && rule.Growing, values);
@@ -47,6 +54,12 @@ public sealed partial class CMUAiHiveRuleSystem
             return true;
         }
 
+        if (setting == CMUAiHiveSetting.MeltItems)
+        {
+            _meltItems = value >= 0.5f;
+            return true;
+        }
+
         var query = QueryActiveRules();
         var active = query.MoveNext(out _, out _, out var rule, out _);
         if (active)
@@ -56,6 +69,19 @@ public sealed partial class CMUAiHiveRuleSystem
 
         _changed[setting] = value;
         return true;
+    }
+
+    /// <summary>What a role melts with acid. Builders and weeders need their plasma for the hive.</summary>
+    private CMUMeltTargets MeltTargets(CMUAiHiveRole role)
+    {
+        var targets = role switch
+        {
+            CMUAiHiveRole.Raider => CMUMeltTargets.Barricades | CMUMeltTargets.Weapons,
+            CMUAiHiveRole.Patrol => CMUMeltTargets.All,
+            CMUAiHiveRole.Guard => CMUMeltTargets.Barricades | CMUMeltTargets.Items,
+            _ => CMUMeltTargets.None,
+        };
+        return _meltItems ? targets : targets & ~CMUMeltTargets.Items;
     }
 
     /// <summary>The time between two looks at what a builder does. Fast ones would mostly wait for the next order.</summary>

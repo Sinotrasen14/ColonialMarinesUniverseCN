@@ -131,8 +131,9 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             if (TerminatingOrDeleted(xeno) || !_mobState.IsAlive(xeno))
                 continue;
 
+            _swarm.SetMelting(xeno, MeltTargets(role));
             _swarm.UseAbility(xeno);
-            if (role == CMUAiHiveRole.Weeder && rule.Nodes.Count < rule.MaxNodes &&
+            if (role == CMUAiHiveRole.Weeder && rule.Nodes.Count < (NodeLimit ?? rule.MaxNodes) &&
                 _swarm.PlantNode(_distress.TheHive, xeno, rule.NodeSpacing) is { } node)
                 rule.Nodes.Add(node);
         }
@@ -343,7 +344,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         if (result == CMUBuildResult.Busy)
             return;
 
-        if (result == CMUBuildResult.Idle && expand && rule.Nodes.Count < rule.MaxNodes &&
+        if (result == CMUBuildResult.Idle && expand && rule.Nodes.Count < (NodeLimit ?? rule.MaxNodes) &&
             _swarm.Expand(_distress.TheHive, xeno, anchors, Unweeded(rule, war), rule.Buildings, out var planted))
         {
             if (planted is { } node)
@@ -380,7 +381,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
     /// <returns>False once there is nothing left to grow towards, when they raid like the others.</returns>
     private bool OrderWeeder(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, EntityUid xeno)
     {
-        if (CoreGone(rule) || rule.Nodes.Count >= rule.MaxNodes)
+        if (CoreGone(rule) || rule.Nodes.Count >= (NodeLimit ?? rule.MaxNodes))
             return false;
 
         if (Nearest(xeno, Unweeded(rule, war)) is not { } target)

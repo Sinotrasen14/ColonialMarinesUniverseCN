@@ -30,6 +30,15 @@ public sealed partial class CMUSwarmAgentComponent : Component
     /// <summary>CNCMU: runs from enemies and never attacks.</summary>
     public bool AvoidsCombat;
     public TimeSpan FleeUntil;
+    /// <summary>CNCMU: what it melts with acid.</summary>
+    public CMUMeltTargets Melts;
+    public EntityUid? MeltTarget;
+    public TimeSpan MeltUntil;
+    public TimeSpan NextMelt;
+    /// <summary>CNCMU: the sentry or mounted gun it claws at.</summary>
+    public EntityUid? WeaponTarget;
+    public TimeSpan WeaponUntil;
+    public TimeSpan NextWeapon;
 }
 
 public sealed class CMUSwarmOrder

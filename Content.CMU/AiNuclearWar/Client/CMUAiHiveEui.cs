@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Numerics;
+using Content.Client.Administration.UI.CustomControls;
 using Content.Client.Eui;
 using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.Eui;
@@ -95,6 +96,7 @@ public sealed class CMUAiHiveWindow : DefaultWindow
             {
                 new ScrollContainer { VerticalExpand = true, HorizontalExpand = true, HScrollEnabled = false, Children = { root } },
                 _feedback,
+                new CommandButton { Command = "cmu-ai-xeno show", Text = Loc.GetString("cmu-ai-hive-show") },
             },
         });
     }

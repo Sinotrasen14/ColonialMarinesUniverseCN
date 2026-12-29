@@ -13,7 +13,7 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
     [Dependency] private CMUAiHiveRuleSystem _hive = default!;
 
     private const int MaxCount = 30;
-    private const int MaxLimit = 1000;
+    private const int MaxLimit = 3000;
     private const string Builder = "builder";
 
     private static readonly Dictionary<string, EntProtoId> Castes = new()
@@ -36,9 +36,10 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args) => args.Length switch
     {
-        1 => CompletionResult.FromHintOptions(Castes.Keys.Append(Builder).Append("limit").Append("clear"), Loc.GetString("cmd-cmu-ai-xeno-hint-caste")),
+        1 => CompletionResult.FromHintOptions(Castes.Keys.Append(Builder).Append("limit").Append("show").Append("clear"), Loc.GetString("cmd-cmu-ai-xeno-hint-caste")),
         2 when args[0] == "limit" => CompletionResult.FromHint(Loc.GetString("cmd-cmu-ai-xeno-hint-walls", ("max", MaxLimit))),
         3 when args[0] == "limit" => CompletionResult.FromHint(Loc.GetString("cmd-cmu-ai-xeno-hint-traps", ("max", MaxLimit))),
+        4 when args[0] == "limit" => CompletionResult.FromHint(Loc.GetString("cmd-cmu-ai-xeno-hint-nodes", ("max", MaxLimit))),
         2 => CompletionResult.FromHint(Loc.GetString("cmd-cmu-ai-xeno-hint-count", ("max", MaxCount))),
         _ => CompletionResult.Empty,
     };
@@ -48,6 +49,15 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
         if (args is ["clear"])
         {
             shell.WriteLine(Loc.GetString("cmd-cmu-ai-xeno-cleared", ("count", _hive.ClearTestXenos())));
+            return;
+        }
+
+        if (args is ["show"])
+        {
+            if (shell.Player is not { } viewer)
+                shell.WriteError(Loc.GetString("shell-cannot-run-command-from-server"));
+            else
+                shell.WriteLine(Loc.GetString(_hive.ToggleOverlay(viewer) ? "cmd-cmu-ai-xeno-shown" : "cmd-cmu-ai-xeno-hidden"));
             return;
         }
 
@@ -85,7 +95,8 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
     {
         int? walls = null;
         int? traps = null;
-        if (args.Length > 3 || !TryLimit(1, ref walls) || !TryLimit(2, ref traps))
+        int? nodes = null;
+        if (args.Length > 4 || !TryLimit(1, ref walls) || !TryLimit(2, ref traps) || !TryLimit(3, ref nodes))
         {
             shell.WriteError(Help);
             return;
@@ -93,8 +104,9 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
 
         _hive.BlockLimit = walls ?? _hive.BlockLimit;
         _hive.TrapLimit = traps ?? _hive.TrapLimit;
+        _hive.NodeLimit = nodes ?? _hive.NodeLimit;
         var limits = _hive.BuildLimits();
-        shell.WriteLine(Loc.GetString("cmd-cmu-ai-xeno-limits", ("walls", limits.Blocks), ("traps", limits.Traps)));
+        shell.WriteLine(Loc.GetString("cmd-cmu-ai-xeno-limits", ("walls", limits.Blocks), ("traps", limits.Traps), ("nodes", limits.Nodes)));
 
         bool TryLimit(int index, ref int? limit)
         {

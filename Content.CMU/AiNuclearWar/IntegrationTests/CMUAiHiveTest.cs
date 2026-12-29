@@ -8,6 +8,7 @@ using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Server.GameTicking.Presets;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Plasma;
@@ -416,6 +417,95 @@ public sealed class CMUAiHiveTest : GameTest
                            SEntMan.GetComponent<TransformComponent>(builder).LocalPosition.X;
             Assert.That(distance, Is.GreaterThan(5), "It must run away.");
         });
+    }
+
+    [TestCase("CMMagazineRifleM54C", CMUMeltTargets.All, true)]
+    [TestCase("CMMagazineRifleM54C", CMUMeltTargets.Weapons, false)]
+    [TestCase("CMCrowbar", CMUMeltTargets.All, false)]
+    public async Task MeltsOnlySuppliesItMay(string item, CMUMeltTargets targets, bool melts)
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid target = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-5, -5), new Vector2i(5, 5));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            target = SEntMan.SpawnEntity(item, map.GridCoords.Offset(new Vector2(3.5f, 0.5f)));
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoSpitter")!.Value;
+            swarm.AttackAllHumans(xeno);
+            swarm.SetMelting(xeno, targets);
+        });
+
+        await Pair.RunSeconds(12);
+        await Server.WaitAssertion(() =>
+            Assert.That(Server.System<SharedXenoAcidSystem>().IsMelted(target), Is.EqualTo(melts)));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ClawsAtMountedGunsUnlessItAvoidsCombat(bool avoids)
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid gun = default;
+        EntityUid xeno = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-5, -5), new Vector2i(5, 5));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            gun = SEntMan.SpawnEntity("RMCML66DNestSandbag", map.GridCoords.Offset(new Vector2(3.5f, 0.5f)));
+            Server.System<SharedTransformSystem>().AnchorEntity(gun);
+            xeno = swarm.SpawnMember(hive, home, "CMXenoWarrior")!.Value;
+            swarm.AttackAllHumans(xeno);
+            swarm.AvoidCombat(xeno, avoids);
+        });
+
+        await Pair.RunSeconds(4);
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.GetComponent<CMUSwarmAgentComponent>(xeno).WeaponTarget == gun, Is.EqualTo(!avoids)));
+
+        await Pair.RunSeconds(40);
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.Deleted(gun), Is.EqualTo(!avoids)));
+    }
+
+    [Test]
+    public async Task OverlayTellsWhatXenosDo()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords);
+            var human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(3, 0)));
+            var drone = swarm.SpawnMember(hive, home, "CMXenoDrone")!.Value;
+            var idle = swarm.DescribeWork(drone, null, out var nowhere);
+            Assert.That(nowhere, Is.Null);
+
+            swarm.GiveHunt(drone, swarm.HuntMob(human));
+            Assert.That(swarm.DescribeWork(drone, "Target", out var goal), Does.Contain("Target").And.Not.EqualTo(idle));
+            Assert.That(goal, Is.Not.Null);
+        });
+    }
+
+    [Test]
+    public void FixedTotalReplacesTheHumanCount()
+    {
+        var rule = new CMUAiHiveRuleComponent { TotalXenos = 56 };
+        Assert.That(rule.WantedXenos(0), Is.EqualTo(56));
+        Assert.That(rule.WantedXenos(40), Is.EqualTo(56));
+        Assert.That(rule.Wanted(CMUAiHiveRole.Weeder, 0), Is.EqualTo(2));
+        Assert.That(rule.Wanted(CMUAiHiveRole.Builder, 0), Is.EqualTo(4));
+        Assert.That(rule.Wanted(CMUAiHiveRole.Raider, 0), Is.EqualTo(30));
+        Assert.That(rule.Wanted(CMUAiHiveRole.Guard, 0), Is.EqualTo(10));
+        Assert.That(rule.Wanted(CMUAiHiveRole.Patrol, 0), Is.EqualTo(10));
+
+        rule.TotalXenos = 1;
+        Assert.That(rule.WantedXenos(40), Is.EqualTo(rule.Weeders + rule.Builders));
     }
 
     [Test]

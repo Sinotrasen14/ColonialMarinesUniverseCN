@@ -342,10 +342,15 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     // CNCMU: ranged castes of the AI hive stay back.
                     if (target == hostile && TryKeepDistance(member, agent, hostile))
                         continue;
+                    if (target != hostile && TryMeltBarricade(member, agent, target))
+                        continue;
                     MoveTo(member, new EntityCoordinates(target, Vector2.Zero), target == hostile ? 0.2f : 0.6f);
                     EnsureComp<NPCMeleeCombatComponent>(member).Target = target;
                     continue;
                 }
+                // CNCMU: the AI hive melts what it passes, and breaks sentries and mounted guns.
+                if (TryMeltNearby(member, agent, targetAnchor) || TryAttackWeapon(member, agent, controller))
+                    continue;
                 ThinkOrder(member, agent, targetAnchor, controller, i);
             }
             controller.Cursor = end;

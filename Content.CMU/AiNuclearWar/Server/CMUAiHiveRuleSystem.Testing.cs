@@ -20,6 +20,7 @@ public sealed partial class CMUAiHiveRuleSystem
     /// <summary>What admins set by command, for this and later rounds until the server restarts.</summary>
     public int? BlockLimit;
     public int? TrapLimit;
+    public int? NodeLimit;
 
     private readonly List<EntityUid> _testXenos = new();
     private readonly Dictionary<EntityUid, TestSite> _testBuilders = new();
@@ -66,15 +67,16 @@ public sealed partial class CMUAiHiveRuleSystem
         return spawned;
     }
 
-    /// <summary>The most walls with doors, and the most traps, the AI hive keeps standing.</summary>
-    public (int Blocks, int Traps) BuildLimits()
+    /// <summary>The most walls with doors, the most traps and the most weed nodes the AI hive keeps standing.</summary>
+    public (int Blocks, int Traps, int Nodes) BuildLimits()
     {
         var blocks = CMUAiHiveRuleComponent.DefaultMaxBlocks;
         var traps = CMUAiHiveRuleComponent.DefaultMaxTraps;
+        var nodes = CMUAiHiveRuleComponent.DefaultMaxNodes;
         var rules = EntityQueryEnumerator<CMUAiHiveRuleComponent, ActiveGameRuleComponent>();
         if (rules.MoveNext(out var rule, out _))
-            (blocks, traps) = (rule.MaxBlocks, rule.MaxTraps);
-        return (BlockLimit ?? blocks, TrapLimit ?? traps);
+            (blocks, traps, nodes) = (rule.MaxBlocks, rule.MaxTraps, rule.MaxNodes);
+        return (BlockLimit ?? blocks, TrapLimit ?? traps, NodeLimit ?? nodes);
     }
 
     /// <summary>Removes the test xenos and what the builders among them made.</summary>
@@ -109,6 +111,7 @@ public sealed partial class CMUAiHiveRuleSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdateOverlay();
         if (_testXenos.Count == 0 || Timing.CurTime < _nextTestAbilities)
             return;
 
@@ -129,6 +132,8 @@ public sealed partial class CMUAiHiveRuleSystem
             if (!_mobState.IsAlive(xeno))
                 continue;
 
+            // Test xenos do what patrols do.
+            _swarm.SetMelting(xeno, MeltTargets(_testBuilders.ContainsKey(xeno) ? CMUAiHiveRole.Builder : CMUAiHiveRole.Patrol));
             _swarm.UseAbility(xeno);
             if (_testBuilders.TryGetValue(xeno, out var site))
             {
@@ -172,7 +177,7 @@ public sealed partial class CMUAiHiveRuleSystem
         while (wars.MoveNext(out var war, out _))
             keepClear.AddRange(KeepClear(war));
 
-        var (blocks, traps) = BuildLimits();
+        var (blocks, traps, maxNodes) = BuildLimits();
         site.Expansion.RemoveAll(other => TerminatingOrDeleted(other));
         var nodes = new List<EntityUid> { node };
         nodes.AddRange(site.Expansion);
@@ -182,7 +187,7 @@ public sealed partial class CMUAiHiveRuleSystem
 
         var goals = keepClear.FindAll(goal => !TerminatingOrDeleted(goal) &&
             _swarm.NearbyNode(_distress.TheHive, Transform(goal).Coordinates, 7) == null);
-        if (result == CMUBuildResult.Idle && nodes.Count < CMUAiHiveRuleComponent.DefaultMaxNodes &&
+        if (result == CMUBuildResult.Idle && nodes.Count < maxNodes &&
             _swarm.Expand(_distress.TheHive, xeno, nodes, goals, site.Buildings, out var planted))
         {
             if (planted is { } added)
