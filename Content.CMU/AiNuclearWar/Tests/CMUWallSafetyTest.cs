@@ -61,6 +61,23 @@ public sealed class CMUWallSafetyTest
         }
     }
 
+    [Test]
+    public void NarrowWaysAreFound()
+    {
+        // Two rooms with a way of three tiles between them.
+        CMUBuildTile Rooms(Vector2i tile) => tile.X != 0 || Math.Abs(tile.Y) <= 1 ? CMUBuildTile.Open : CMUBuildTile.Closed;
+        var ways = CMUChokePoints.Find(new Vector2i(2, 0), 4, Array.Empty<Vector2i>(), Rooms);
+        Assert.That(ways, Has.Count.EqualTo(1));
+        Assert.That(ways[0], Is.EquivalentTo(new Vector2i[] { new(0, -1), new(0, 0), new(0, 1) }));
+        Assert.That(CMUChokePoints.Middle(ways[0]), Is.EqualTo(Vector2i.Zero));
+        Assert.That(CMUChokePoints.Find(new Vector2i(2, 0), 4, new[] { new Vector2i(0, 1) }, Rooms), Is.Empty);
+
+        // Open ground has none, and a long corridor is not filled up.
+        Assert.That(CMUChokePoints.Find(Vector2i.Zero, 4, Array.Empty<Vector2i>(), _ => CMUBuildTile.Open), Is.Empty);
+        CMUBuildTile Corridor(Vector2i tile) => Math.Abs(tile.Y) <= 1 ? CMUBuildTile.Open : CMUBuildTile.Closed;
+        Assert.That(CMUChokePoints.Find(Vector2i.Zero, 4, Array.Empty<Vector2i>(), Corridor), Has.Count.EqualTo(2));
+    }
+
     private static Dictionary<Vector2i, int> Regions(Dictionary<Vector2i, CMUBuildTile> map)
     {
         var regions = new Dictionary<Vector2i, int>();

@@ -24,7 +24,7 @@ public sealed partial class CMUAiHiveRuleSystem
     {
         if (_viewers.Remove(player))
         {
-            RaiseNetworkEvent(new CMUAiXenoOverlayEvent(false, new List<CMUAiXenoStatus>()), player);
+            RaiseNetworkEvent(new CMUAiXenoOverlayEvent(false, new List<CMUAiXenoStatus>(), new List<CMUAiSquadStatus>()), player);
             return false;
         }
 
@@ -51,6 +51,7 @@ public sealed partial class CMUAiHiveRuleSystem
             return;
 
         var xenos = new List<CMUAiXenoStatus>();
+        var squads = new List<CMUAiSquadStatus>();
         var query = QueryActiveRules();
         while (query.MoveNext(out _, out _, out var rule, out _))
         {
@@ -58,29 +59,39 @@ public sealed partial class CMUAiHiveRuleSystem
             foreach (var (target, order) in rule.Hunts)
                 targets[order] = target;
 
+            foreach (var squad in rule.Squads)
+            {
+                if (squad.Staging != null)
+                    squads.Add(new CMUAiSquadStatus(squad.Number, DescribeSquad(rule, squad), squad.StagingAt.MapId,
+                        squad.StagingAt.Position, squad.TargetAt.Position));
+            }
+
             foreach (var (xeno, role) in rule.Xenos)
             {
                 string? name = null;
                 if (!TerminatingOrDeleted(xeno) && _swarm.CurrentOrder(xeno) is { } order &&
                     targets.TryGetValue(order, out var target) && !TerminatingOrDeleted(target))
                     name = Name(target);
-                Add(xeno, role.ToString().ToLowerInvariant(), name);
+                var squad = rule.Squads.Find(other => other.Members.Contains(xeno));
+                Add(xeno, rule.DiskBuilders.ContainsKey(xeno) ? "diskbuilder" : role.ToString().ToLowerInvariant(), squad == null ? name : Loc.GetString("cmu-ai-xeno-staging"), squad?.Number);
             }
         }
 
         foreach (var xeno in _testXenos)
             Add(xeno, _testBuilders.ContainsKey(xeno) ? "builder" : "test", null);
 
-        var ev = new CMUAiXenoOverlayEvent(true, xenos);
+        var ev = new CMUAiXenoOverlayEvent(true, xenos, squads);
         foreach (var viewer in _viewers)
             RaiseNetworkEvent(ev, viewer);
 
-        void Add(EntityUid xeno, string role, string? goalName)
+        void Add(EntityUid xeno, string role, string? goalName, int? squad = null)
         {
             if (TerminatingOrDeleted(xeno) || !_mobState.IsAlive(xeno))
                 return;
 
-            var text = Loc.GetString("cmu-ai-xeno-role-" + role) + " · " + _swarm.DescribeWork(xeno, goalName, out var goal);
+            var text = Loc.GetString("cmu-ai-xeno-role-" + role) +
+                       (squad is { } number ? " · " + Loc.GetString("cmu-ai-xeno-squad", ("number", number)) : string.Empty) +
+                       " · " + _swarm.DescribeWork(xeno, goalName, out var goal);
             var at = _xforms.GetMapCoordinates(xeno);
             var shown = false;
             var position = Vector2.Zero;

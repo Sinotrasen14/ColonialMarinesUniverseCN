@@ -56,6 +56,15 @@ public sealed partial class CMUQueenSwarmSystem
                 return Loc.GetString("cmu-ai-xeno-doing-plasma");
         }
 
+        if ((agent.Refuge == null || agent.RefugeToRecharge) && IsRecharging(member, agent))
+            return Loc.GetString("cmu-ai-xeno-doing-recharge");
+
+        if (agent.Refuge is { } refuge && !TerminatingOrDeleted(refuge))
+        {
+            goal = _transform.GetMapCoordinates(refuge);
+            return Loc.GetString(HasComp<XenoRestingComponent>(member) ? "cmu-ai-xeno-doing-heal" : "cmu-ai-xeno-doing-retreat");
+        }
+
         if (HasComp<XenoRestingComponent>(member))
             return Loc.GetString("cmu-ai-xeno-doing-rest");
 

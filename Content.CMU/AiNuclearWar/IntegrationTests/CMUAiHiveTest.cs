@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -9,15 +10,18 @@ using Content.Server.GameTicking.Presets;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
+using Content.Shared._RMC14.Xenonids.Bombard;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared.Actions;
 using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.CMU14.NuclearWar;
+using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Gravity;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.NPC;
 using Content.Shared.NPC.Systems;
@@ -70,15 +74,35 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(rule.WaveSize(20, 0), Is.EqualTo(6));
             Assert.That(rule.WaveSize(20, 18), Is.EqualTo(2));
             Assert.That(rule.WaveSize(20, 25), Is.Zero);
+            Assert.That(rule.Swing(TimeSpan.Zero), Is.EqualTo(1).Within(0.001));
+            Assert.That(rule.Swing(TimeSpan.FromSeconds(75)), Is.EqualTo(1.5).Within(0.001));
+            Assert.That(rule.Swing(TimeSpan.FromSeconds(225)), Is.EqualTo(0.5).Within(0.001));
+            Assert.That(rule.Swing(TimeSpan.FromSeconds(300)), Is.EqualTo(1).Within(0.001));
+            Assert.That(rule.WaveSize(20, 0, 1.5f), Is.EqualTo(9));
+            Assert.That(rule.WaveSize(20, 0, 0.5f), Is.EqualTo(3));
 
-            Assert.That(rule.Castes(0, 0), Is.SameAs(rule.Starters));
-            Assert.That(rule.Castes(5, 0), Is.SameAs(rule.TierOne));
-            Assert.That(rule.Castes(20, 0), Is.SameAs(rule.TierTwo));
-            Assert.That(rule.Castes(20, 0.5f), Is.SameAs(rule.TierOne));
-            Assert.That(rule.Castes(50, 0), Is.SameAs(rule.TierThree));
-            Assert.That(rule.Castes(50, 0.3f), Is.SameAs(rule.TierTwo));
-            Assert.That(rule.Castes(80, 0.3f), Is.SameAs(rule.TierThree));
-            Assert.That(rule.Castes(100, 0.9f), Is.SameAs(rule.TierOne));
+            Assert.That(rule.Castes(0, 0, 0, 0), Is.SameAs(rule.Starters));
+            Assert.That(rule.Castes(5, 30, 0, 0), Is.SameAs(rule.TierOne));
+            // The tier that is furthest below its share comes next.
+            Assert.That(rule.Castes(50, 8, 8, 3), Is.SameAs(rule.TierThree));
+            Assert.That(rule.Castes(50, 8, 7, 4), Is.SameAs(rule.TierTwo));
+            Assert.That(rule.Castes(50, 2, 8, 9), Is.SameAs(rule.TierOne));
+            foreach (var (progress, shares) in new[] { (5f, (20, 0, 0)), (20f, (12, 8, 0)), (50f, (8, 8, 4)), (80f, (4, 8, 8)) })
+            {
+                var (ones, twos, threes) = (0, 0, 0);
+                for (var i = 0; i < 20; i++)
+                {
+                    var castes = rule.Castes(progress, ones, twos, threes);
+                    if (castes == rule.TierThree)
+                        threes++;
+                    else if (castes == rule.TierTwo)
+                        twos++;
+                    else
+                        ones++;
+                }
+
+                Assert.That((ones, twos, threes), Is.EqualTo(shares), $"At {progress}");
+            }
 
             Assert.That(SProtoMan.Index(rule.Core).HasComp<HiveCoreComponent>(SEntMan.ComponentFactory), Is.True);
             foreach (var caste in rule.Starters.Concat(rule.TierOne).Concat(rule.TierTwo).Concat(rule.TierThree).Append(rule.Weeder).Append(rule.Builder).Append(rule.MasterBuilder))
@@ -350,6 +374,48 @@ public sealed class CMUAiHiveTest : GameTest
     }
 
     [Test]
+    public async Task BuildersCloseNarrowWaysFirst()
+    {
+        var map = await Pair.CreateTestMap();
+        var buildings = new CMUHiveBuildings();
+        EntityUid hive = default;
+        EntityUid builder = default;
+        var nodes = new List<EntityUid>();
+        await Server.WaitPost(() =>
+        {
+            // A corridor three tiles wide, with nothing beside it.
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-9, -1), new Vector2i(9, 1));
+            for (var x = -5; x <= 5; x++)
+            {
+                for (var y = -1; y <= 1; y++)
+                    SEntMan.SpawnEntity("XenoWeeds", map.GridCoords.Offset(new Vector2(x + 0.5f, y + 0.5f)));
+            }
+
+            hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            nodes.Add(SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f))));
+            builder = Server.System<CMUQueenSwarmSystem>().SpawnMember(hive, nodes[0], "CMXenoHivelord")!.Value;
+        });
+        for (var i = 0; i < 20; i++)
+        {
+            await Server.WaitPost(() => Server.System<CMUQueenSwarmSystem>()
+                .Build(hive, builder, nodes, new List<EntityUid>(), buildings, 80, 0, around: Server.System<SharedTransformSystem>().GetMapCoordinates(nodes[0])));
+            await Pair.RunSeconds(3);
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(buildings.Narrow[nodes[0]].Middles, Is.Not.Empty);
+            var planned = buildings.Narrow[nodes[0]].Plan.Select(plot => plot.Tile).ToList();
+            Assert.That(buildings.Blocks, Is.Not.Empty);
+            foreach (var block in buildings.Blocks)
+            {
+                var at = SEntMan.GetComponent<TransformComponent>(block).LocalPosition;
+                Assert.That(planned, Does.Contain(new Vector2i((int) MathF.Floor(at.X), (int) MathF.Floor(at.Y))));
+            }
+        });
+    }
+
+    [Test]
     public async Task BuildersPlantFurtherNodes()
     {
         var map = await Pair.CreateTestMap();
@@ -443,9 +509,79 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(Server.System<SharedXenoAcidSystem>().IsMelted(target), Is.EqualTo(melts)));
     }
 
-    [TestCase(false)]
-    [TestCase(true)]
-    public async Task ClawsAtMountedGunsUnlessItAvoidsCombat(bool avoids)
+    [TestCase(CMUMeltTargets.Blocking, true)]
+    [TestCase(CMUMeltTargets.Climbed, false)]
+    public async Task MeltsWhatBlocksItForLong(CMUMeltTargets targets, bool melts)
+    {
+        var map = await Pair.CreateTestMap();
+        var windows = new List<EntityUid>();
+        int Melted() => windows.Count(window => Server.System<SharedXenoAcidSystem>().IsMelted(window));
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -2), new Vector2i(9, 2));
+            var transform = Server.System<SharedTransformSystem>();
+            for (var y = -2; y <= 2; y++)
+            {
+                var window = SEntMan.SpawnEntity("RMCWindowCorsatReinforced", map.GridCoords.Offset(new Vector2(2.5f, y + 0.5f)));
+                transform.AnchorEntity(window);
+                windows.Add(window);
+            }
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            var goal = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(8.5f, 0.5f)));
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoSpitter")!.Value;
+            swarm.AttackAllHumans(xeno);
+            swarm.SetMelting(xeno, targets);
+            swarm.GiveHunt(xeno, swarm.HuntMob(goal));
+        });
+
+        await Pair.RunSeconds(8);
+        await Server.WaitAssertion(() => Assert.That(Melted(), Is.Zero, "It has not been stuck for long."));
+        await Pair.RunSeconds(22);
+        await Server.WaitAssertion(() => Assert.That(Melted() > 0, Is.EqualTo(melts)));
+    }
+
+    [TestCase(CMUMeltTargets.Climbed, true)]
+    [TestCase(CMUMeltTargets.Items, false)]
+    public async Task MeltsWhatItClimbsOver(CMUMeltTargets targets, bool melts)
+    {
+        var map = await Pair.CreateTestMap();
+        var frames = new List<EntityUid>();
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-5, -3), new Vector2i(6, 3));
+            var transform = Server.System<SharedTransformSystem>();
+            for (var y = -3; y <= 3; y++)
+            {
+                var frame = SEntMan.SpawnEntity("RMCWindowFrameWhite", map.GridCoords.Offset(new Vector2(2.5f, y + 0.5f)));
+                transform.AnchorEntity(frame);
+                frames.Add(frame);
+            }
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            var goal = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(5.5f, 0.5f)));
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoSpitter")!.Value;
+            swarm.AttackAllHumans(xeno);
+            swarm.SetMelting(xeno, targets);
+            swarm.GiveHunt(xeno, swarm.HuntMob(goal));
+        });
+
+        await Pair.RunSeconds(15);
+        await Server.WaitAssertion(() =>
+        {
+            var acid = Server.System<SharedXenoAcidSystem>();
+            Assert.That(frames.Count(frame => acid.IsMelted(frame)), Is.EqualTo(melts ? 1 : 0));
+        });
+    }
+
+    [TestCase(false, false)]
+    [TestCase(true, false)]
+    [TestCase(false, true)]
+    public async Task ClawsAtMountedGunsUnlessItMayNot(bool avoids, bool elsewhere)
     {
         var map = await Pair.CreateTestMap();
         EntityUid gun = default;
@@ -461,15 +597,99 @@ public sealed class CMUAiHiveTest : GameTest
             xeno = swarm.SpawnMember(hive, home, "CMXenoWarrior")!.Value;
             swarm.AttackAllHumans(xeno);
             swarm.AvoidCombat(xeno, avoids);
+            // As when it is needed at the bomb, far from this gun.
+            if (elsewhere)
+                swarm.SetWeaponArea(xeno, SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-15, 0))));
         });
 
         await Pair.RunSeconds(4);
         await Server.WaitAssertion(() =>
-            Assert.That(SEntMan.GetComponent<CMUSwarmAgentComponent>(xeno).WeaponTarget == gun, Is.EqualTo(!avoids)));
+            Assert.That(SEntMan.GetComponent<CMUSwarmAgentComponent>(xeno).WeaponTarget == gun, Is.EqualTo(!avoids && !elsewhere)));
 
         await Pair.RunSeconds(40);
         await Server.WaitAssertion(() =>
-            Assert.That(SEntMan.Deleted(gun), Is.EqualTo(!avoids)));
+            Assert.That(SEntMan.Deleted(gun), Is.EqualTo(!avoids && !elsewhere)));
+    }
+
+    [Test]
+    public async Task HurtXenosHealOnWeedsBeforeTheyReturn()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid node = default;
+        EntityUid xeno = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-14, -3), new Vector2i(6, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var far = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-9.5f, 0.5f)));
+            var drone = swarm.SpawnMember(hive, far, "CMXenoDrone")!.Value;
+            node = swarm.PlantNode(hive, drone, 7)!.Value;
+            SEntMan.DeleteEntity(drone);
+
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            xeno = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
+            swarm.AttackAllHumans(xeno);
+            Assert.That(swarm.NeedsRefuge(xeno, 0.3f), Is.False);
+
+            Server.System<MobThresholdSystem>().TryGetIncapThreshold(xeno, out var limit);
+            var hurt = new DamageSpecifier { DamageDict = { ["Blunt"] = limit!.Value * 0.75f } };
+            Server.System<DamageableSystem>().TryChangeDamage(xeno, hurt, ignoreResistances: true);
+            Assert.That(swarm.NeedsRefuge(xeno, 0.3f), Is.True);
+            swarm.Retreat(xeno, node);
+        });
+
+        await Pair.RunSeconds(12);
+        await Server.WaitAssertion(() =>
+        {
+            var transform = Server.System<SharedTransformSystem>();
+            Assert.That((transform.GetWorldPosition(xeno) - transform.GetWorldPosition(node)).Length(), Is.LessThan(4));
+            Assert.That(Server.System<CMUQueenSwarmSystem>().IsRetreating(xeno), Is.True);
+
+            Server.System<DamageableSystem>().ClearAllDamage(xeno);
+        });
+
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+            Assert.That(Server.System<CMUQueenSwarmSystem>().IsRetreating(xeno), Is.False));
+    }
+
+    [Test]
+    public async Task BoilersKeepAwayUntilTheyCanBombard()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid human = default;
+        EntityUid boiler = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-16, -3), new Vector2i(6, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-4.5f, 0.5f)));
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(3.5f, 0.5f)));
+            boiler = swarm.SpawnMember(hive, home, "RMCXenoBoiler")!.Value;
+            swarm.AttackAllHumans(boiler);
+            swarm.SetRecharge(boiler, true);
+            swarm.GiveHunt(boiler, swarm.HuntMob(human));
+
+            var actions = Server.System<SharedActionsSystem>();
+            foreach (var action in actions.GetActions(boiler).ToArray())
+            {
+                if (actions.GetEvent(action) is XenoBombardActionEvent)
+                    actions.SetCooldown(action.Owner, TimeSpan.FromSeconds(30));
+            }
+
+            Assert.That(swarm.NeedsRechargeRefuge(boiler), Is.True);
+        });
+
+        // Usually it stays 7 to 9.5 tiles away.
+        await Pair.RunSeconds(10);
+        await Server.WaitAssertion(() =>
+        {
+            var transform = Server.System<SharedTransformSystem>();
+            var distance = (transform.GetWorldPosition(boiler) - transform.GetWorldPosition(human)).Length();
+            Assert.That(distance, Is.GreaterThan(10.5f));
+        });
     }
 
     [Test]
@@ -506,6 +726,56 @@ public sealed class CMUAiHiveTest : GameTest
 
         rule.TotalXenos = 1;
         Assert.That(rule.WantedXenos(40), Is.EqualTo(rule.Weeders + rule.Builders));
+
+        // A tenth of the builders for each printer, but at least one.
+        Assert.That(rule.BuildersPerDisk, Is.EqualTo(1));
+        rule.Set(CMUAiHiveSetting.Builders, 20);
+        Assert.That(rule.BuildersPerDisk, Is.EqualTo(2));
+        rule.Set(CMUAiHiveSetting.DiskBuilderShare, 0);
+        Assert.That(rule.BuildersPerDisk, Is.Zero);
+
+        rule.Set(CMUAiHiveSetting.Builders, 7);
+        Assert.That(rule.Wanted(CMUAiHiveRole.Builder, 0), Is.EqualTo(7));
+        rule.Set(CMUAiHiveSetting.Builders, 0);
+        Assert.That(rule.WantedXenos(0), Is.EqualTo(rule.Weeders));
+    }
+
+    [Test]
+    public void SquadsAttackFromDifferentSides()
+    {
+        Assert.That(CMUAttackAngles.Squads(2, 3, 3), Is.EqualTo(1));
+        Assert.That(CMUAttackAngles.Squads(7, 3, 3), Is.EqualTo(2));
+        Assert.That(CMUAttackAngles.Squads(40, 3, 3), Is.EqualTo(3));
+        Assert.That(CMUAttackAngles.Between(0.1f, MathF.Tau - 0.1f), Is.EqualTo(0.2f).Within(0.001f));
+
+        const float front = 1;
+        var sides = Enumerable.Range(0, 8).Select(i => front + i * MathF.Tau / 8).ToList();
+        var used = new List<float>();
+        for (var i = 0; i < 3; i++)
+            used.Add(CMUAttackAngles.Pick(used, sides, front)!.Value);
+
+        Assert.That(CMUAttackAngles.Between(used[0], front), Is.EqualTo(0).Within(0.001f));
+        Assert.That(CMUAttackAngles.Between(used[1], front), Is.EqualTo(MathF.PI).Within(0.001f));
+        Assert.That(CMUAttackAngles.Between(used[2], front), Is.EqualTo(MathF.PI / 2).Within(0.001f));
+        Assert.That(CMUAttackAngles.Pick(used, new List<float>(), front), Is.Null);
+    }
+
+    [Test]
+    public void HopelessTilesAreTriedEverMoreRarely()
+    {
+        var buildings = new CMUHiveBuildings();
+        var plot = (new EntityUid(1), new Vector2i(3, 3));
+        foreach (var seconds in new[] { 45, 90, 180, 360, 720, 720 })
+        {
+            buildings.Postpone(plot, TimeSpan.Zero);
+            Assert.That(buildings.Retry[plot], Is.EqualTo(TimeSpan.FromSeconds(seconds)));
+        }
+
+        // A wall next to it may be what a door waited for.
+        buildings.Built((new EntityUid(1), new Vector2i(3, 4)));
+        Assert.That(buildings.Retry, Is.Empty);
+        buildings.Postpone(plot, TimeSpan.Zero);
+        Assert.That(buildings.Retry[plot], Is.EqualTo(TimeSpan.FromSeconds(45)));
     }
 
     [Test]
@@ -522,7 +792,8 @@ public sealed class CMUAiHiveTest : GameTest
         rule.AddProgress(1000);
         Assert.That(rule.Progress, Is.EqualTo(CMUAiHiveProgress.Max));
 
-        foreach (var setting in CMUAiHiveSettings.All.Where(setting => setting != CMUAiHiveSetting.BuildSpeed))
+        foreach (var setting in CMUAiHiveSettings.All.Where(setting =>
+                     setting is not (CMUAiHiveSetting.BuildSpeed or CMUAiHiveSetting.MeltItems or CMUAiHiveSetting.RetreatHealth)))
         {
             var value = CMUAiHiveSettings.Range(setting).Max;
             rule.Set(setting, value);

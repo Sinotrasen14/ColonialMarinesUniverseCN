@@ -40,6 +40,7 @@ public sealed partial class CMUAiXenoOverlaySystem : EntitySystem
         }
 
         _overlay.Xenos = ev.Xenos;
+        _overlay.Squads = ev.Squads;
     }
 
     private void Remove()
@@ -52,7 +53,10 @@ public sealed partial class CMUAiXenoOverlaySystem : EntitySystem
     }
 }
 
-/// <summary>Writes what each AI xeno does below it, with a line to where it is headed.</summary>
+/// <summary>
+///     Writes what each AI xeno does below it, with a line to where it is headed. Squads have a flag where they gather
+///     and a line to their target.
+/// </summary>
 public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache resources) : Overlay
 {
     private static readonly Color LineColor = Color.Yellow.WithAlpha(0.35f);
@@ -61,6 +65,7 @@ public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache res
     private readonly Font _font = new VectorFont(resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 10);
 
     public List<CMUAiXenoStatus> Xenos = new();
+    public List<CMUAiSquadStatus> Squads = new();
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 
@@ -84,10 +89,32 @@ public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache res
             if (status.HasGoal)
                 args.ScreenHandle.DrawLine(screen, args.ViewportControl.WorldToScreen(status.Goal), LineColor);
 
-            var size = args.ScreenHandle.GetDimensions(_font, status.Text, 1f);
-            var topLeft = screen + new Vector2(-size.X / 2, 14);
-            args.ScreenHandle.DrawRect(UIBox2.FromDimensions(topLeft - new Vector2(2), size + new Vector2(4)), Color.Black.WithAlpha(0.5f));
-            args.ScreenHandle.DrawString(_font, topLeft, status.Text, Color.White);
+            Write(args.ScreenHandle, screen, status.Text, Color.White);
         }
+
+        foreach (var squad in Squads)
+        {
+            if (squad.Map != args.MapId)
+                continue;
+
+            var color = CMUAiSquadColors.Get(squad.Number);
+            var foot = args.ViewportControl.WorldToScreen(squad.Position);
+            args.ScreenHandle.DrawLine(foot, args.ViewportControl.WorldToScreen(squad.Target), color.WithAlpha(0.6f));
+            if (!args.WorldAABB.Enlarged(2).Contains(squad.Position))
+                continue;
+
+            var tile = (args.ViewportControl.WorldToScreen(squad.Position + Vector2.UnitX) - foot).Length();
+            args.ScreenHandle.DrawLine(foot, foot - new Vector2(0, tile * 1.5f), color);
+            args.ScreenHandle.DrawRect(UIBox2.FromDimensions(foot - new Vector2(0, tile * 1.5f), new Vector2(tile, tile * 0.7f)), color);
+            Write(args.ScreenHandle, foot, squad.Text, color);
+        }
+    }
+
+    private void Write(DrawingHandleScreen handle, Vector2 above, string text, Color color)
+    {
+        var size = handle.GetDimensions(_font, text, 1f);
+        var topLeft = above + new Vector2(-size.X / 2, 14);
+        handle.DrawRect(UIBox2.FromDimensions(topLeft - new Vector2(2), size + new Vector2(4)), Color.Black.WithAlpha(0.5f));
+        handle.DrawString(_font, topLeft, text, color);
     }
 }

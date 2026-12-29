@@ -55,6 +55,16 @@ public sealed partial class CMUQueenSwarmSystem
         !TerminatingOrDeleted(weapon) && IsDeployed(weapon) && HasComp<DamageableComponent>(weapon) &&
         HasComp<DestructibleComponent>(weapon) && !HasComp<GodmodeComponent>(weapon);
 
+    /// <summary>Limits the weapons a member goes for to those that can shoot at something, or lifts the limit.</summary>
+    public void SetWeaponArea(EntityUid member, EntityUid? center)
+    {
+        if (TryComp(member, out CMUSwarmAgentComponent? agent))
+            agent.WeaponArea = center;
+    }
+
+    private bool InWeaponArea(CMUSwarmAgentComponent agent, EntityUid weapon) =>
+        agent.WeaponArea is not { } center || !TerminatingOrDeleted(center) && Within(center, weapon, WeaponSearchRange);
+
     /// <returns>False when it should carry on with its orders.</returns>
     private bool TryAttackWeapon(EntityUid member, CMUSwarmAgentComponent agent, CMUSwarmControllerComponent controller)
     {
@@ -62,7 +72,7 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
 
         if (agent.WeaponTarget is { } current &&
-            (!CanBreak(current) || Transform(current).MapUid != Transform(member).MapUid))
+            (!CanBreak(current) || !InWeaponArea(agent, current) || Transform(current).MapUid != Transform(member).MapUid))
             agent.WeaponTarget = null;
 
         if (agent.WeaponTarget == null)
@@ -71,7 +81,7 @@ public sealed partial class CMUQueenSwarmSystem
                 return false;
 
             agent.NextWeapon = _timing.CurTime + TimeSpan.FromSeconds(_random.NextFloat(1, 2));
-            if (FindWeapon(member, controller) is not { } found)
+            if (FindWeapon(member, agent, controller) is not { } found)
                 return false;
 
             agent.WeaponTarget = found;
@@ -104,13 +114,13 @@ public sealed partial class CMUQueenSwarmSystem
         return true;
     }
 
-    private EntityUid? FindWeapon(EntityUid member, CMUSwarmControllerComponent controller)
+    private EntityUid? FindWeapon(EntityUid member, CMUSwarmAgentComponent agent, CMUSwarmControllerComponent controller)
     {
         var from = _transform.GetWorldPosition(member);
         foreach (var weapon in NearbyWeapons(member, WeaponSearchRange).Where(CanBreak)
                      .OrderBy(weapon => (_transform.GetWorldPosition(weapon) - from).LengthSquared()))
         {
-            if (_interaction.InRangeUnobstructed(member, weapon, WeaponSearchRange) &&
+            if (InWeaponArea(agent, weapon) && _interaction.InRangeUnobstructed(member, weapon, WeaponSearchRange) &&
                 controller.Members.Count(other => IsAttacking(other, weapon)) < MaxWeaponAttackers)
                 return weapon;
         }

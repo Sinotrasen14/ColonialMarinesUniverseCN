@@ -15,6 +15,15 @@ public sealed partial class CMUAiHiveRuleSystem
     /// <summary>AI xenos melt guns, ammunition and medical supplies that lie on the ground.</summary>
     private bool _meltItems = true;
 
+    /// <summary>AI xenos with less than this share of their health fall back to heal.</summary>
+    private float _retreatHealth = 0.3f;
+
+    /// <summary>Humans this close to a weed node keep hurt xenos from it.</summary>
+    private const float RefugeDistance = 12;
+
+    /// <summary>Boilers wait at a weed node this close, and otherwise only back off.</summary>
+    private const float RechargeRefugeRange = 20;
+
     protected override void Started(EntityUid uid, CMUAiHiveRuleComponent rule, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
         base.Started(uid, rule, gameRule, args);
@@ -35,6 +44,7 @@ public sealed partial class CMUAiHiveRuleSystem
             {
                 CMUAiHiveSetting.BuildSpeed => _buildSpeed,
                 CMUAiHiveSetting.MeltItems => _meltItems ? 1 : 0,
+                CMUAiHiveSetting.RetreatHealth => _retreatHealth,
                 _ => active ? rule.Get(setting) : _changed.GetValueOrDefault(setting, rule.Get(setting)),
             };
         }
@@ -51,6 +61,12 @@ public sealed partial class CMUAiHiveRuleSystem
         if (setting == CMUAiHiveSetting.BuildSpeed)
         {
             _buildSpeed = value;
+            return true;
+        }
+
+        if (setting == CMUAiHiveSetting.RetreatHealth)
+        {
+            _retreatHealth = value;
             return true;
         }
 
@@ -76,9 +92,9 @@ public sealed partial class CMUAiHiveRuleSystem
     {
         var targets = role switch
         {
-            CMUAiHiveRole.Raider => CMUMeltTargets.Barricades | CMUMeltTargets.Weapons,
+            CMUAiHiveRole.Raider => CMUMeltTargets.Barricades | CMUMeltTargets.Weapons | CMUMeltTargets.Climbed | CMUMeltTargets.Blocking,
             CMUAiHiveRole.Patrol => CMUMeltTargets.All,
-            CMUAiHiveRole.Guard => CMUMeltTargets.Barricades | CMUMeltTargets.Items,
+            CMUAiHiveRole.Guard => CMUMeltTargets.Barricades | CMUMeltTargets.Items | CMUMeltTargets.Climbed | CMUMeltTargets.Blocking,
             _ => CMUMeltTargets.None,
         };
         return _meltItems ? targets : targets & ~CMUMeltTargets.Items;

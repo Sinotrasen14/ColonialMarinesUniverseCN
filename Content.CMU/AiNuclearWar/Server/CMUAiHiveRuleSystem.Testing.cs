@@ -132,6 +132,10 @@ public sealed partial class CMUAiHiveRuleSystem
             if (!_mobState.IsAlive(xeno))
                 continue;
 
+            if (!_testBuilders.ContainsKey(xeno) && _swarm.NeedsRefuge(xeno, _retreatHealth) &&
+                _swarm.NearbyNode(_distress.TheHive, Transform(xeno).Coordinates, 20) is { } refuge)
+                _swarm.Retreat(xeno, refuge);
+            _swarm.SetRecharge(xeno, true);
             // Test xenos do what patrols do.
             _swarm.SetMelting(xeno, MeltTargets(_testBuilders.ContainsKey(xeno) ? CMUAiHiveRole.Builder : CMUAiHiveRole.Patrol));
             _swarm.UseAbility(xeno);

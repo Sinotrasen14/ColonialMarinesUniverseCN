@@ -56,7 +56,7 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     /// <summary>The stages of each printer that have added progress.</summary>
     public readonly Dictionary<EntityUid, int> Stages = new();
 
-    /// <summary>Chance of each xeno in a wave to be of that tier, once it joined.</summary>
+    /// <summary>The share of that tier among living xenos that fight, once it joined. The rest are of the first one.</summary>
     [DataField]
     public float TierTwoChance = 0.4f;
 
@@ -68,7 +68,7 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     public float LateTierThreeChance = 0.4f;
 
     [DataField]
-    public TimeSpan WaveInterval = TimeSpan.FromSeconds(30);
+    public TimeSpan WaveInterval = TimeSpan.FromSeconds(60);
 
     /// <summary>Living xenos of each kind the hive grows towards, for each living human player on the planet.</summary>
     [DataField]
@@ -101,6 +101,17 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     [DataField]
     public float WaveShare = 0.3f;
 
+    /// <summary>How far waves swing above and below that share over time, as a sine. 0.5 is from half to one and a half times.</summary>
+    [DataField]
+    public float WaveSwing = 0.5f;
+
+    /// <summary>How long one swing up and down takes.</summary>
+    [DataField]
+    public TimeSpan WaveSwingPeriod = TimeSpan.FromMinutes(5);
+
+    /// <summary>When the first wave came, at which the swing starts.</summary>
+    public TimeSpan? FirstWave;
+
     /// <summary>Grows a line of weed nodes from the core to the disk printers and the bomb.</summary>
     [DataField(required: true)]
     public EntProtoId Weeder;
@@ -119,6 +130,17 @@ public sealed partial class CMUAiHiveRuleComponent : Component
 
     [DataField]
     public int Builders = 4;
+
+    /// <summary>The share of the builders that each disk printer gets, but at least one. None for zero.</summary>
+    [DataField]
+    public float DiskBuilderShare = 0.1f;
+
+    public int BuildersPerDisk => DiskBuilderShare <= 0
+        ? 0
+        : Math.Max(1, (int) MathF.Round(Builders * DiskBuilderShare, MidpointRounding.AwayFromZero));
+
+    /// <summary>The printer each of those fortifies.</summary>
+    public readonly Dictionary<EntityUid, EntityUid> DiskBuilders = new();
 
     public const int DefaultMaxBlocks = 3000;
     public const int DefaultMaxTraps = 150;
@@ -182,6 +204,19 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     /// <summary>The shared order of everyone sent after the same target.</summary>
     public readonly Dictionary<EntityUid, CMUSwarmOrder> Hunts = new();
 
+    /// <summary>Most squads that gather at a time to attack from different sides. One for no squads at all.</summary>
+    [DataField]
+    public int MaxSquads = 3;
+
+    /// <summary>Seconds the first squad in place waits for the others.</summary>
+    [DataField]
+    public float SquadWait = 30;
+
+    public readonly List<CMUAiSquad> Squads = new();
+
+    /// <summary>Raiders that attack on their own, and until when they do so however far they have to go.</summary>
+    public readonly Dictionary<EntityUid, TimeSpan> Attacking = new();
+
     /// <summary>Adds the progress for stages a printer completed since the last time.</summary>
     public void CountStages(EntityUid printer, int completed)
     {
@@ -206,11 +241,16 @@ public sealed partial class CMUAiHiveRuleComponent : Component
         CMUAiHiveSetting.TierThreeChance => TierThreeChance,
         CMUAiHiveSetting.LateTierThreeChance => LateTierThreeChance,
         CMUAiHiveSetting.TotalXenos => TotalXenos,
+        CMUAiHiveSetting.Builders => Builders,
+        CMUAiHiveSetting.DiskBuilderShare => DiskBuilderShare,
         CMUAiHiveSetting.RaidersPerHuman => RaidersPerHuman,
         CMUAiHiveSetting.GuardsPerHuman => GuardsPerHuman,
         CMUAiHiveSetting.PatrolsPerHuman => PatrolsPerHuman,
         CMUAiHiveSetting.Health => Health,
         CMUAiHiveSetting.WaveShare => WaveShare,
+        CMUAiHiveSetting.WaveSwing => WaveSwing,
+        CMUAiHiveSetting.MaxSquads => MaxSquads,
+        CMUAiHiveSetting.SquadWait => SquadWait,
         _ => 0,
     };
 
@@ -236,6 +276,12 @@ public sealed partial class CMUAiHiveRuleComponent : Component
             case CMUAiHiveSetting.LateTierThreeChance:
                 LateTierThreeChance = value;
                 break;
+            case CMUAiHiveSetting.Builders:
+                Builders = (int) MathF.Round(value);
+                break;
+            case CMUAiHiveSetting.DiskBuilderShare:
+                DiskBuilderShare = value;
+                break;
             case CMUAiHiveSetting.TotalXenos:
                 TotalXenos = (int) MathF.Round(value);
                 break;
@@ -253,6 +299,15 @@ public sealed partial class CMUAiHiveRuleComponent : Component
                 break;
             case CMUAiHiveSetting.WaveShare:
                 WaveShare = value;
+                break;
+            case CMUAiHiveSetting.WaveSwing:
+                WaveSwing = value;
+                break;
+            case CMUAiHiveSetting.MaxSquads:
+                MaxSquads = (int) MathF.Round(value);
+                break;
+            case CMUAiHiveSetting.SquadWait:
+                SquadWait = value;
                 break;
         }
     }
@@ -319,25 +374,40 @@ public sealed partial class CMUAiHiveRuleComponent : Component
         return next;
     }
 
-    public int WaveSize(int wanted, int living) =>
-        Math.Clamp(wanted - living, 0, Math.Max(1, (int) MathF.Ceiling(wanted * WaveShare)));
+    /// <param name="swing">What <see cref="Swing"/> gives for the time of the wave.</param>
+    public int WaveSize(int wanted, int living, float swing = 1) =>
+        Math.Clamp(wanted - living, 0, Math.Max(1, (int) MathF.Ceiling(wanted * WaveShare * swing)));
 
-    /// <summary>The castes one xeno is picked from, for a <paramref name="roll"/> from 0 to 1.</summary>
-    public List<EntProtoId> Castes(float progress, float roll)
+    /// <summary>What a wave so long after the first one is multiplied by.</summary>
+    public float Swing(TimeSpan elapsed) => WaveSwingPeriod <= TimeSpan.Zero
+        ? 1
+        : 1 + WaveSwing * (float) Math.Sin(Math.Tau * (elapsed / WaveSwingPeriod));
+
+    /// <summary>
+    ///     The castes the next xeno is picked from: those of the tier that is furthest below its share, so that shares
+    ///     hold for the living however long each tier survives.
+    /// </summary>
+    /// <param name="ones">Living xenos of each tier that fight.</param>
+    public List<EntProtoId> Castes(float progress, int ones, int twos, int threes)
     {
         var stage = CMUAiHiveProgress.Stage(progress);
         if (stage == CMUAiHiveStage.Drones)
             return Starters;
 
-        var tierThree = stage switch
+        var threeShare = stage switch
         {
             CMUAiHiveStage.TierThree => TierThreeChance,
             CMUAiHiveStage.MoreTierThree => LateTierThreeChance,
             _ => 0,
         };
-        if (roll < tierThree)
+        var twoShare = stage >= CMUAiHiveStage.TierTwo ? Math.Min(TierTwoChance, 1 - threeShare) : 0;
+        var total = ones + twos + threes + 1;
+        var one = (1 - twoShare - threeShare) * total - ones;
+        var two = twoShare * total - twos;
+        var three = threeShare * total - threes;
+        if (three > one && three > two)
             return TierThree;
 
-        return stage >= CMUAiHiveStage.TierTwo && roll < tierThree + TierTwoChance ? TierTwo : TierOne;
+        return two > one ? TierTwo : TierOne;
     }
 }

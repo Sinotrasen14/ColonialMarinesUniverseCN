@@ -19,7 +19,7 @@ public sealed partial class CMUQueenSwarmSystem
             agent.AvoidsCombat = avoid;
     }
 
-    private bool IsFleeing(EntityUid member) =>
+    public bool IsFleeing(EntityUid member) =>
         TryComp(member, out CMUSwarmAgentComponent? agent) && agent.AvoidsCombat && agent.FleeUntil > _timing.CurTime;
 
     /// <returns>False when nothing is close enough to run from.</returns>

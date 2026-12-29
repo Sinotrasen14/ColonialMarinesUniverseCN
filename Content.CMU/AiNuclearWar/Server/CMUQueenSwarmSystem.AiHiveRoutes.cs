@@ -26,6 +26,11 @@ public sealed partial class CMUQueenSwarmSystem
     private static readonly TimeSpan RouteRetry = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan MaxRouteRetry = TimeSpan.FromSeconds(20);
 
+    /// <summary>How close to where someone planned a route others can use it, and for how long.</summary>
+    private const float SharedRouteStart = 6;
+    private const float SharedRouteTarget = 5;
+    private static readonly TimeSpan SharedRouteTime = TimeSpan.FromSeconds(20);
+
     private int _pendingRoutes;
 
     /// <returns>Whether the member is on its way, or waiting for a route. False to steer there directly.</returns>
@@ -50,12 +55,17 @@ public sealed partial class CMUQueenSwarmSystem
         // It got stuck on the way to this point.
         if (route.Points.Count > 0 && TryComp(member, out NPCSteeringComponent? steering) &&
             steering.Status == SteeringStatus.NoPath)
+        {
             route.Points.Clear();
+            // Or it would get the same route again.
+            if (agent.Order.Route is { Pending: false })
+                agent.Order.Route = null;
+        }
 
         var moved = route.Target.MapId != to.MapId || (to.Position - route.Target.Position).Length() > 10 + distance / 4;
         if ((route.Points.Count == 0 || moved) && !route.Pending && _pendingRoutes < MaxPendingRoutes &&
-            _timing.CurTime >= route.NextRequest)
-            PlanRoute(member, route, to);
+            _timing.CurTime >= route.NextRequest && !TryShareRoute(agent.Order, route, from, to))
+            PlanRoute(member, route, to, agent.Order);
 
         if (route.Points.TryPeek(out var next))
             SteerTo(member, next, 1);
@@ -65,7 +75,32 @@ public sealed partial class CMUQueenSwarmSystem
         return true;
     }
 
-    private async void PlanRoute(EntityUid member, CMUSwarmRouteComponent route, MapCoordinates target)
+    /// <summary>Uses the route of someone nearby who has the same order, so that a squad plans its way once.</summary>
+    /// <returns>Whether there is one, or will be soon.</returns>
+    private bool TryShareRoute(CMUSwarmOrder order, CMUSwarmRouteComponent route, MapCoordinates from, MapCoordinates to)
+    {
+        if (order.Route is not { } shared || shared.PlannedAt + SharedRouteTime <= _timing.CurTime ||
+            shared.Start.MapId != from.MapId || (shared.Start.Position - from.Position).Length() > SharedRouteStart ||
+            shared.Target.MapId != to.MapId || (shared.Target.Position - to.Position).Length() > SharedRouteTarget ||
+            !_interaction.InRangeUnobstructed(from, shared.Start, SharedRouteStart + 0.5f))
+            return false;
+
+        if (shared.Pending)
+            return true;
+
+        if (shared.Points.Count == 0)
+            return false;
+
+        route.Failures = 0;
+        route.Target = to;
+        route.NextRequest = _timing.CurTime + RouteInterval;
+        route.Points.Clear();
+        foreach (var point in shared.Points)
+            route.Points.Enqueue(point);
+        return true;
+    }
+
+    private async void PlanRoute(EntityUid member, CMUSwarmRouteComponent route, MapCoordinates target, CMUSwarmOrder order)
     {
         var xform = Transform(member);
         // A target on a landed ship has its own navmesh, so head for the ground there.
@@ -76,6 +111,13 @@ public sealed partial class CMUQueenSwarmSystem
         route.Target = target;
         route.NextRequest = _timing.CurTime + RouteInterval;
         _pendingRoutes++;
+        var shared = order.Route = new CMUSwarmSharedRoute
+        {
+            Start = _transform.GetMapCoordinates(member),
+            Target = target,
+            PlannedAt = _timing.CurTime,
+            Pending = true,
+        };
         PathResultEvent result;
         try
         {
@@ -85,7 +127,25 @@ public sealed partial class CMUQueenSwarmSystem
         finally
         {
             _pendingRoutes--;
+            shared.Pending = false;
             route.Pending = false;
+        }
+
+        if (result.Result == PathResult.Path)
+        {
+            order.RouteFailures = 0;
+            shared.Points.AddRange(RoutePoints(result.Path));
+            var last = shared.Start.Position;
+            foreach (var point in shared.Points)
+            {
+                var position = _transform.ToMapCoordinates(point).Position;
+                shared.Length += (position - last).Length();
+                last = position;
+            }
+        }
+        else
+        {
+            order.RouteFailures++;
         }
 
         if (TerminatingOrDeleted(member))
@@ -102,16 +162,25 @@ public sealed partial class CMUQueenSwarmSystem
 
         route.Failures = 0;
         route.Points.Clear();
+        foreach (var point in shared.Points)
+            route.Points.Enqueue(point);
+    }
+
+    private static List<EntityCoordinates> RoutePoints(List<PathPoly> path)
+    {
+        var points = new List<EntityCoordinates>();
         EntityCoordinates? last = null;
-        for (var i = 0; i < result.Path.Count; i++)
+        for (var i = 0; i < path.Count; i++)
         {
-            var point = result.Path[i].Coordinates;
-            if (i < result.Path.Count - 1 && last is { } previous &&
+            var point = path[i].Coordinates;
+            if (i < path.Count - 1 && last is { } previous &&
                 (point.Position - previous.Position).Length() < RoutePointSpacing)
                 continue;
 
             last = point;
-            route.Points.Enqueue(point);
+            points.Add(point);
         }
+
+        return points;
     }
 }

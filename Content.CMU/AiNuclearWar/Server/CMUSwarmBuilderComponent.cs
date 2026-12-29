@@ -58,11 +58,42 @@ public sealed class CMUHiveBuildings
 {
     public readonly List<EntityUid> Blocks = new();
     public readonly List<EntityUid> Traps = new();
+
+    private static readonly TimeSpan FirstRetry = TimeSpan.FromSeconds(45);
+    private static readonly TimeSpan LastRetry = TimeSpan.FromMinutes(12);
+    private readonly Dictionary<(EntityUid Grid, Vector2i Tile), int> _failures = new();
+
+    /// <summary>
+    ///     Leaves a tile alone for a while, twice as long each time. Otherwise builders keep trying the same hopeless
+    ///     tiles and never get to new ground.
+    /// </summary>
+    public void Postpone((EntityUid Grid, Vector2i Tile) plot, TimeSpan now)
+    {
+        var failures = _failures.GetValueOrDefault(plot);
+        Retry[plot] = now + FirstRetry * (1 << failures);
+        if (FirstRetry * (1 << (failures + 1)) <= LastRetry)
+            _failures[plot] = failures + 1;
+    }
+
+    /// <summary>Doors beside something new have the support they waited for.</summary>
+    public void Built((EntityUid Grid, Vector2i Tile) plot)
+    {
+        _failures.Remove(plot);
+        foreach (var side in new Vector2i[] { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) })
+        {
+            var next = (plot.Grid, plot.Tile + side);
+            Retry.Remove(next);
+            _failures.Remove(next);
+        }
+    }
     public readonly Dictionary<(EntityUid Grid, Vector2i Tile), TimeSpan> Retry = new();
 
     /// <summary>Where a weed node could not go, until when.</summary>
     public readonly Dictionary<(EntityUid Grid, Vector2i Tile), TimeSpan> NoPlant = new();
 
-    /// <summary>No further node before the last one has had time to spread.</summary>
-    public TimeSpan GrowUntil;
+    /// <summary>No further node before the last one has had time to spread, by the first node or core of the place.</summary>
+    public readonly Dictionary<EntityUid, TimeSpan> GrowUntil = new();
+
+    /// <summary>What closes the narrow ways around each anchor, and the middles of those.</summary>
+    public readonly Dictionary<EntityUid, (EntityUid Grid, List<Vector2i> Middles, List<(Vector2i Tile, CMUHiveBlock Block)> Plan)> Narrow = new();
 }

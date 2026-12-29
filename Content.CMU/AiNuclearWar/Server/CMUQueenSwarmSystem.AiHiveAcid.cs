@@ -13,6 +13,7 @@ using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared.Actions.Components;
 using Content.Shared.Actions.Events;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Climbing.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Item;
 using Content.Shared.Tag;
@@ -32,7 +33,11 @@ public enum CMUMeltTargets : byte
     Weapons = 2,
     /// <summary>Guns, ammunition and medical supplies on the ground.</summary>
     Items = 4,
-    All = Barricades | Weapons | Items,
+    /// <summary>What it is about to climb over: window frames, tables and the like.</summary>
+    Climbed = 8,
+    /// <summary>What it has long been stuck at.</summary>
+    Blocking = 16,
+    All = Barricades | Weapons | Items | Climbed | Blocking,
 }
 
 /// <summary>
@@ -64,8 +69,11 @@ public sealed partial class CMUQueenSwarmSystem
 
     public void SetMelting(EntityUid member, CMUMeltTargets targets)
     {
-        if (TryComp(member, out CMUSwarmAgentComponent? agent))
-            agent.Melts = targets;
+        if (!TryComp(member, out CMUSwarmAgentComponent? agent) || agent.Melts == targets)
+            return;
+
+        agent.Melts = targets;
+        agent.MeltTarget = null;
     }
 
     private bool IsMelting(EntityUid member) =>
@@ -91,11 +99,34 @@ public sealed partial class CMUQueenSwarmSystem
             StopMelting(agent);
         }
 
+        if (agent.Melts.HasFlag(CMUMeltTargets.Blocking) && TryMeltBlocking(member, agent, anchor))
+            return true;
+
         if (agent.NextMelt > _timing.CurTime)
             return false;
 
-        agent.NextMelt = _timing.CurTime + TimeSpan.FromSeconds(_random.Next(2, 5));
+        if (agent.Melts.HasFlag(CMUMeltTargets.Climbed) && TryMeltClimbed(member, agent))
+            return true;
+
+        if (agent.NextMeltSearch > _timing.CurTime)
+            return false;
+
+        agent.NextMeltSearch = _timing.CurTime + TimeSpan.FromSeconds(_random.Next(2, 5));
         return HasAcidPlasma(member) && FindMeltTarget(member, agent, anchor) is { } target && Melt(member, agent, target, true);
+    }
+
+    /// <summary>Has a member that starts to climb over something melt it first. It climbs on afterwards.</summary>
+    private bool TryMeltClimbed(EntityUid member, CMUSwarmAgentComponent agent)
+    {
+        if (!TryComp(member, out ClimbingComponent? climbing) || climbing.DoAfter is not { } climb ||
+            !_doAfter.IsRunning(climb) || !TryComp(member, out DoAfterComponent? afters) ||
+            !afters.DoAfters.TryGetValue(climb.Index, out var running) || running.Args.Target is not { } obstacle ||
+            _hive.GetHive(obstacle) != null || !HasAcidPlasma(member) || !CanMelt(member, obstacle))
+            return false;
+
+        // Climbing moves it, which would interrupt the acid.
+        _doAfter.Cancel(climb);
+        return Melt(member, agent, obstacle, true);
     }
 
     private EntityUid? FindMeltTarget(EntityUid member, CMUSwarmAgentComponent agent, EntityUid anchor)

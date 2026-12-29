@@ -35,10 +35,28 @@ public sealed partial class CMUSwarmAgentComponent : Component
     public EntityUid? MeltTarget;
     public TimeSpan MeltUntil;
     public TimeSpan NextMelt;
+    public TimeSpan NextMeltSearch;
+    /// <summary>CNCMU: where it last got ahead, to notice when something blocks it.</summary>
+    public MapCoordinates ProgressAt;
+    public TimeSpan ProgressSince;
+    public TimeSpan LastProgressLook;
+    public TimeSpan NextBlockedLook;
     /// <summary>CNCMU: the sentry or mounted gun it claws at.</summary>
     public EntityUid? WeaponTarget;
     public TimeSpan WeaponUntil;
     public TimeSpan NextWeapon;
+    /// <summary>CNCMU: it only goes for weapons near this, such as the armed bomb. Null for any.</summary>
+    public EntityUid? WeaponArea;
+    /// <summary>CNCMU: the object it was last told to use, such as the armed bomb.</summary>
+    public EntityUid? UsedObject;
+    /// <summary>CNCMU: where a badly hurt member heals. Null when it is not falling back.</summary>
+    public EntityUid? Refuge;
+    public TimeSpan RetreatUntil;
+    public TimeSpan NextRetreat;
+    /// <summary>CNCMU: a boiler that keeps away until it can bombard again.</summary>
+    public bool Recharges;
+    /// <summary>CNCMU: it is at its refuge for that, not to heal.</summary>
+    public bool RefugeToRecharge;
 }
 
 public sealed class CMUSwarmOrder
@@ -52,6 +70,21 @@ public sealed class CMUSwarmOrder
     /// <summary>CNCMU: fights whatever it meets on the way, however far from the flag.</summary>
     public bool Hunt;
     public int NextSlot;
+    /// <summary>CNCMU: the last route across the map someone with this order planned, for others who start nearby.</summary>
+    public CMUSwarmSharedRoute? Route;
+    /// <summary>CNCMU: searches in a row that found no way to where this order leads.</summary>
+    public int RouteFailures;
+}
+
+public sealed class CMUSwarmSharedRoute
+{
+    public MapCoordinates Start;
+    public MapCoordinates Target;
+    public TimeSpan PlannedAt;
+    /// <summary>Empty while it is being planned, or when there was no way.</summary>
+    public readonly List<EntityCoordinates> Points = new();
+    public float Length;
+    public bool Pending;
 }
 
 [RegisterComponent]

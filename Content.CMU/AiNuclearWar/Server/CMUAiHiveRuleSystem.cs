@@ -20,6 +20,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server.CMU14.AiNuclearWar;
@@ -126,17 +127,65 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
 
     private void UseAbilities(CMUAiHiveRuleComponent rule)
     {
+        var bomb = ArmedBomb();
+        List<EntityUid>? prey = null;
         foreach (var (xeno, role) in rule.Xenos)
         {
             if (TerminatingOrDeleted(xeno) || !_mobState.IsAlive(xeno))
                 continue;
 
-            _swarm.SetMelting(xeno, MeltTargets(role));
+            var rushes = bomb != null && Rushes(role);
+            var mayRetreat = !rushes && !CoreGone(rule) && role != CMUAiHiveRole.Builder;
+            _swarm.SetRecharge(xeno, mayRetreat);
+            if (!mayRetreat)
+                _swarm.StopRetreat(xeno);
+            else if (_swarm.NeedsRefuge(xeno, _retreatHealth) && Refuge(rule, xeno, prey ??= Prey()) is { } refuge)
+                _swarm.Retreat(xeno, refuge);
+            else if (_swarm.NeedsRechargeRefuge(xeno) && Refuge(rule, xeno, prey ??= Prey()) is { } wait && IsClose(xeno, wait))
+                _swarm.Retreat(xeno, wait, true);
+
+            _swarm.SetMelting(xeno, rushes ? CMUMeltTargets.Barricades | CMUMeltTargets.Blocking : MeltTargets(role));
+            // Weapons near the bomb would keep interrupting whoever defuses it.
+            _swarm.SetWeaponArea(xeno, rushes ? bomb : null);
             _swarm.UseAbility(xeno);
             if (role == CMUAiHiveRole.Weeder && rule.Nodes.Count < (NodeLimit ?? rule.MaxNodes) &&
                 _swarm.PlantNode(_distress.TheHive, xeno, rule.NodeSpacing) is { } node)
                 rule.Nodes.Add(node);
         }
+    }
+
+    /// <summary>Those who drop everything for an armed bomb. Guards stay with the core.</summary>
+    private static bool Rushes(CMUAiHiveRole role) => role is CMUAiHiveRole.Raider or CMUAiHiveRole.Patrol;
+
+    private EntityUid? ArmedBomb()
+    {
+        var wars = EntityQueryEnumerator<CMUNuclearWarRuleComponent, ActiveGameRuleComponent>();
+        return wars.MoveNext(out var war, out _) && war.Deadline != null && war.Target is { } bomb && !TerminatingOrDeleted(bomb)
+            ? bomb
+            : null;
+    }
+
+    /// <summary>Whether a boiler gets there and back while it cannot bombard anyway.</summary>
+    private bool IsClose(EntityUid xeno, EntityUid refuge)
+    {
+        var from = _xforms.GetMapCoordinates(xeno);
+        var to = _xforms.GetMapCoordinates(refuge);
+        return from.MapId == to.MapId && (to.Position - from.Position).Length() <= RechargeRefugeRange;
+    }
+
+    /// <summary>The closest weed node without humans around, or else the core.</summary>
+    private EntityUid? Refuge(CMUAiHiveRuleComponent rule, EntityUid xeno, List<EntityUid> prey)
+    {
+        var enemies = prey.ConvertAll(human => _xforms.GetMapCoordinates(human));
+        var safe = rule.Nodes.FindAll(node =>
+        {
+            if (TerminatingOrDeleted(node))
+                return false;
+
+            var at = _xforms.GetMapCoordinates(node);
+            return !enemies.Exists(enemy => enemy.MapId == at.MapId && (enemy.Position - at.Position).Length() < RefugeDistance);
+        });
+        return Nearest(xeno, safe) ?? rule.Grown;
     }
 
     private bool GrowCore(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war)
@@ -182,7 +231,9 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
 
     private void SpawnWave(CMUAiHiveRuleComponent rule, EntityUid core, int humans)
     {
-        var size = rule.WaveSize(rule.WantedXenos(humans), rule.Xenos.Count);
+        rule.FirstWave ??= Timing.CurTime;
+        var swing = rule.Swing(Timing.CurTime - rule.FirstWave.Value);
+        var size = rule.WaveSize(rule.WantedXenos(humans), rule.Xenos.Count, swing);
         for (var i = 0; i < size; i++)
         {
             if (rule.NextRole(humans) is not { } role)
@@ -192,7 +243,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             {
                 CMUAiHiveRole.Weeder => rule.Weeder,
                 CMUAiHiveRole.Builder => rule.Progress < CMUAiHiveProgress.Starts[(int) CMUAiHiveStage.TierTwo] ? rule.Builder : rule.MasterBuilder,
-                _ => RobustRandom.Pick(rule.Castes(rule.Progress, RobustRandom.NextFloat())),
+                _ => RobustRandom.Pick(NextCastes(rule)),
             };
             if (_swarm.SpawnMember(_distress.TheHive, core, caste) is not { } xeno)
                 return;
@@ -202,6 +253,27 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             _swarm.AvoidCombat(xeno, role == CMUAiHiveRole.Builder);
             ScaleHealth(xeno, rule.Health);
         }
+    }
+
+    private List<EntProtoId> NextCastes(CMUAiHiveRuleComponent rule)
+    {
+        var (ones, twos, threes) = (0, 0, 0);
+        foreach (var (xeno, role) in rule.Xenos)
+        {
+            // Those have castes of their own.
+            if (role is CMUAiHiveRole.Weeder or CMUAiHiveRole.Builder || TerminatingOrDeleted(xeno) || !_mobState.IsAlive(xeno))
+                continue;
+
+            var caste = Prototype(xeno)?.ID;
+            if (rule.TierThree.Exists(id => id.Id == caste))
+                threes++;
+            else if (rule.TierTwo.Exists(id => id.Id == caste))
+                twos++;
+            else
+                ones++;
+        }
+
+        return rule.Castes(rule.Progress, ones, twos, threes);
     }
 
     private void ScaleHealth(EntityUid xeno, float health)
@@ -264,6 +336,8 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
                 rule.Hunts.Remove(target);
         }
 
+        AssignDiskBuilders(rule, war);
+        var raiders = new List<EntityUid>();
         foreach (var (xeno, role) in rule.Xenos)
         {
             // Guards keep the idle order they start with, which roams around the core.
@@ -276,22 +350,18 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
                 continue;
             }
 
-            if (role == CMUAiHiveRole.Patrol)
+            if (role == CMUAiHiveRole.Patrol && war.Deadline == null)
             {
                 OrderPatrol(rule, war, xeno);
                 continue;
             }
 
-            var goals = objectives.Count > 0 ? objectives : humans;
-            if (Nearest(xeno, goals) is not { } target)
-            {
-                _swarm.EndHunt(xeno);
-                continue;
-            }
-
-            Send(rule, xeno, target, objectives.Count > 0);
+            // Patrols start over once the bomb is defused.
+            rule.PatrolLegs.Remove(xeno);
+            raiders.Add(xeno);
         }
 
+        OrderRaiders(rule, raiders, objectives.Count > 0 ? objectives : humans, humans, objectives.Count > 0, war.Deadline != null);
         foreach (var objective in objectives)
             _swarm.TryUseObject(rule.Xenos.Keys, objective);
     }
@@ -336,9 +406,11 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
     private void OrderBuilder(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, EntityUid xeno, bool expand)
     {
         _swarm.SetBuildSpeed(xeno, _buildSpeed);
+        if (rule.DiskBuilders.TryGetValue(xeno, out var printer) && OrderDiskBuilder(rule, war, xeno, printer))
+            return;
+
         var core = rule.Grown!.Value;
-        var anchors = new List<EntityUid> { core };
-        anchors.AddRange(rule.Nodes);
+        var anchors = CoreAnchors(rule);
         var result = _swarm.Build(_distress.TheHive, xeno, anchors, KeepClear(war), rule.Buildings,
             BlockLimit ?? rule.MaxBlocks, TrapLimit ?? rule.MaxTraps);
         if (result == CMUBuildResult.Busy)

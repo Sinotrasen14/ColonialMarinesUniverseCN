@@ -4,6 +4,8 @@ using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
 
@@ -38,6 +40,28 @@ public sealed partial class CMUQueenSwarmSystem
         }
 
         return null;
+    }
+
+    /// <summary>An order for a squad to go to a place on the ground.</summary>
+    public CMUSwarmOrder HuntPlace(EntityUid hive, EntityCoordinates place, int squad)
+    {
+        var order = new CMUSwarmOrder { Kind = CMUSwarmOrderKind.Attack, Hunt = true };
+        var flag = CreateFlag(hive, EnsureComp<CMUSwarmControllerComponent>(hive), CMUSwarmOrderKind.Guard, place);
+        var data = Comp<CMUSwarmOrderFlagComponent>(flag);
+        data.Squad = squad;
+        Dirty(flag, data);
+        order.Flags.Add(flag);
+        return order;
+    }
+
+    /// <summary>Whether xenos can stand at a place.</summary>
+    public bool IsOpenGround(EntityUid hive, EntityUid grid, MapCoordinates place)
+    {
+        if (!TryComp(grid, out MapGridComponent? gridComp))
+            return false;
+
+        var tile = _map.CoordinatesToTile(grid, gridComp, _transform.ToCoordinates(grid, place));
+        return BuildTile(hive, (grid, gridComp), tile) == CMUBuildTile.Open;
     }
 
     /// <summary>An order to walk between anchored objects, or null when fewer than two can be stood next to.</summary>
@@ -119,7 +143,15 @@ public sealed partial class CMUQueenSwarmSystem
                 user ??= member;
         }
 
-        if (user is { } worker)
-            RaiseLocalEvent(target, new InteractHandEvent(worker, target));
+        if (user is not { } worker)
+            return;
+
+        if (TryComp(worker, out CMUSwarmAgentComponent? agent))
+            agent.UsedObject = target;
+        RaiseLocalEvent(target, new InteractHandEvent(worker, target));
     }
+
+    private bool IsUsingObject(EntityUid member, CMUSwarmAgentComponent agent) =>
+        agent.UsedObject is { } used && TryComp(member, out DoAfterComponent? afters) &&
+        afters.DoAfters.Values.Any(after => after.Args.Target == used && _doAfter.IsRunning(after.Id));
 }

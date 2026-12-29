@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Xenonids.Construction;
@@ -38,6 +39,9 @@ public sealed partial class CMUQueenSwarmSystem
     private const int NodeWallDistance = 2;
     private const int NodeWallReach = 3;
 
+    /// <summary>How far from a node narrow ways are closed, which is as far as its weeds reach.</summary>
+    private const int NodeReach = 4;
+
     /// <summary>Every so many tiles of a wall are a door, so xenos need not queue at one.</summary>
     private const int DoorSpacing = 4;
 
@@ -59,7 +63,6 @@ public sealed partial class CMUQueenSwarmSystem
     /// <summary>Most tiles looked at for one builder at a time.</summary>
     private const int MaxTileChecks = 40;
 
-    private static readonly TimeSpan TileRetry = TimeSpan.FromSeconds(45);
     private static readonly TimeSpan BuildRest = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan PlantRetry = TimeSpan.FromMinutes(5);
     private static readonly TimeSpan WeedGrowTime = TimeSpan.FromSeconds(30);
@@ -72,8 +75,10 @@ public sealed partial class CMUQueenSwarmSystem
     /// <summary>Goes on with what a member builds, or gives it the next thing to build.</summary>
     /// <param name="anchors">The core first, then the weed nodes.</param>
     /// <param name="coreRadius">Tiles from the core to the wall around it. Traps go one further, so weeds must reach that.</param>
+    /// <param name="around">What to protect when that is not the first anchor. Then all anchors are nodes.</param>
     public CMUBuildResult Build(EntityUid hive, EntityUid member, List<EntityUid> anchors, List<EntityUid> keepClear,
-        CMUHiveBuildings buildings, int maxBlocks, int maxTraps, int coreRadius = CoreWallRadius)
+        CMUHiveBuildings buildings, int maxBlocks, int maxTraps, int coreRadius = CoreWallRadius,
+        MapCoordinates? around = null)
     {
         if (!TryComp(member, out XenoConstructionComponent? construction))
             return CMUBuildResult.Waiting;
@@ -95,7 +100,7 @@ public sealed partial class CMUQueenSwarmSystem
         buildings.Blocks.RemoveAll(uid => TerminatingOrDeleted(uid));
         buildings.Traps.RemoveAll(uid => TerminatingOrDeleted(uid));
         return FindWork((member, construction), builder, hive, anchors, keepClear, buildings,
-            buildings.Blocks.Count < maxBlocks, buildings.Traps.Count < maxTraps, coreRadius);
+            buildings.Blocks.Count < maxBlocks, buildings.Traps.Count < maxTraps, coreRadius, around);
     }
 
     /// <summary>Makes a member build so many times as fast as usual.</summary>
@@ -147,7 +152,7 @@ public sealed partial class CMUQueenSwarmSystem
             builder.Busy = false;
             if (FindConstruct(grid, builder.Tile) is not { } built)
             {
-                buildings.Retry[(grid, builder.Tile)] = _timing.CurTime + TileRetry;
+                buildings.Postpone((grid, builder.Tile), _timing.CurTime);
                 builder.RestUntil = _timing.CurTime + BuildRest / Math.Max(1, builder.Speed);
                 return false;
             }
@@ -156,11 +161,12 @@ public sealed partial class CMUQueenSwarmSystem
             {
                 // Something else closed the way around it in the meantime.
                 QueueDel(built);
-                buildings.Retry[(grid, builder.Tile)] = _timing.CurTime + TileRetry;
+                buildings.Postpone((grid, builder.Tile), _timing.CurTime);
                 return false;
             }
 
             (IsBarrier(builder.Block) ? buildings.Blocks : buildings.Traps).Add(built);
+            buildings.Built((grid, builder.Tile));
             return false;
         }
 
@@ -185,12 +191,13 @@ public sealed partial class CMUQueenSwarmSystem
         }
 
         builder.Busy = false;
-        buildings.Retry[(grid, builder.Tile)] = _timing.CurTime + TileRetry;
+        buildings.Postpone((grid, builder.Tile), _timing.CurTime);
         return false;
     }
 
     private CMUBuildResult FindWork(Entity<XenoConstructionComponent> member, CMUSwarmBuilderComponent builder, EntityUid hive,
-        List<EntityUid> anchors, List<EntityUid> keepClear, CMUHiveBuildings buildings, bool blocks, bool traps, int coreRadius)
+        List<EntityUid> anchors, List<EntityUid> keepClear, CMUHiveBuildings buildings, bool blocks, bool traps, int coreRadius,
+        MapCoordinates? around)
     {
         if (!blocks && !traps)
             builder.Planting = false;
@@ -200,7 +207,8 @@ public sealed partial class CMUQueenSwarmSystem
         RefreshStairRoutes();
         var checks = 0;
         var from = _transform.GetMapCoordinates(member).Position;
-        foreach (var anchor in anchors)
+        // Narrow ways come before anything else.
+        foreach (var (anchor, narrow) in anchors.ConvertAll(anchor => (anchor, true)).Concat(anchors.ConvertAll(anchor => (anchor, false))))
         {
             if (TerminatingOrDeleted(anchor) || Transform(anchor) is not { GridUid: { } gridUid } xform ||
                 !TryComp(gridUid, out MapGridComponent? gridComp))
@@ -208,9 +216,20 @@ public sealed partial class CMUQueenSwarmSystem
 
             var grid = new Entity<MapGridComponent>(gridUid, gridComp);
             var center = _map.TileIndicesFor(gridUid, gridComp, xform.Coordinates);
-            var plan = anchor == anchors[0]
-                ? PlanCore(center, coreRadius)
-                : PlanNode(center, _transform.GetMapCoordinates(anchor).Position - _transform.GetMapCoordinates(anchors[0]).Position);
+            var isCore = around == null && anchor == anchors[0];
+            var plan = PlanNarrow(hive, grid, anchor, center, isCore ? coreRadius : NodeReach, buildings).ToList();
+            if (!narrow)
+            {
+                // Where a node has narrow ways, a wall in the open is of no use.
+                if (plan.Count > 0 && !isCore)
+                    continue;
+
+                plan = isCore
+                    ? PlanCore(center, coreRadius)
+                    : PlanNode(center, _transform.GetMapCoordinates(anchor).Position -
+                                       (around ?? _transform.GetMapCoordinates(anchors[0])).Position);
+            }
+
             plan.RemoveAll(Skipped);
             plan.Sort((a, b) => Distance(a.Tile).CompareTo(Distance(b.Tile)));
             float Distance(Vector2i tile) =>
@@ -231,7 +250,7 @@ public sealed partial class CMUQueenSwarmSystem
 
                 if (!IsBuildSite(hive, grid, tile, keepClear) || FindStand(hive, grid, tile, from) is not { } stand)
                 {
-                    buildings.Retry[(gridUid, tile)] = _timing.CurTime + TileRetry;
+                    buildings.Postpone((gridUid, tile), _timing.CurTime);
                     continue;
                 }
 
@@ -244,7 +263,11 @@ public sealed partial class CMUQueenSwarmSystem
                 // Its turn comes once a wall stands beside it.
                 if (block == CMUHiveBlock.Door && !IsSupported(grid, tile) ||
                     _construction.GetBuildableVariant(member, Structure(block)) is not { } choice)
+                {
+                    // Left in the plan, these would use up the checks above and the builders would never move on.
+                    buildings.Postpone((gridUid, tile), _timing.CurTime);
                     continue;
+                }
 
                 if (TryComp(member, out XenoPlasmaComponent? plasma) &&
                     !_plasma.HasPlasma((member.Owner, plasma), _construction.GetStructurePlasmaCost(choice) ?? FixedPoint2.Zero))
@@ -309,13 +332,13 @@ public sealed partial class CMUQueenSwarmSystem
 
             builder.Planting = false;
             if (planted != null)
-                buildings.GrowUntil = _timing.CurTime + WeedGrowTime;
+                buildings.GrowUntil[nodes[0]] = _timing.CurTime + WeedGrowTime;
             else
                 buildings.NoPlant[(builder.Grid, builder.Tile)] = _timing.CurTime + PlantRetry;
             return planted != null;
         }
 
-        if (_timing.CurTime < buildings.GrowUntil || !HasNodePlasma(member) ||
+        if (buildings.GrowUntil.TryGetValue(nodes[0], out var grown) && _timing.CurTime < grown || !HasNodePlasma(member) ||
             !TryComp(hive, out CMUSwarmControllerComponent? controller) ||
             FindPlot(hive, builder, nodes, goals, buildings) is not { } plot)
             return false;
@@ -409,6 +432,31 @@ public sealed partial class CMUQueenSwarmSystem
 
             return best;
         }
+    }
+
+    /// <summary>Closes the narrow ways around an anchor. That is planned once, as walls change what is narrow.</summary>
+    private List<(Vector2i Tile, CMUHiveBlock Block)> PlanNarrow(EntityUid hive, Entity<MapGridComponent> grid, EntityUid anchor,
+        Vector2i center, int reach, CMUHiveBuildings buildings)
+    {
+        if (buildings.Narrow.TryGetValue(anchor, out var known))
+            return known.Plan;
+
+        foreach (var gone in buildings.Narrow.Keys.Where(other => TerminatingOrDeleted(other)).ToArray())
+            buildings.Narrow.Remove(gone);
+
+        var taken = buildings.Narrow.Values.Where(other => other.Grid == grid.Owner).SelectMany(other => other.Middles).ToList();
+        // What the hive built is no part of the terrain.
+        var rows = CMUChokePoints.Find(center, reach, taken, tile =>
+            _reservedTiles.Contains((grid, tile)) || FindConstruct(grid, tile) != null ? CMUBuildTile.Open : BuildTile(hive, grid, tile));
+        var plan = new List<(Vector2i Tile, CMUHiveBlock Block)>();
+        foreach (var row in rows)
+        {
+            foreach (var tile in row)
+                plan.Add((tile, tile == CMUChokePoints.Middle(row) ? CMUHiveBlock.Door : CMUHiveBlock.Wall));
+        }
+
+        buildings.Narrow[anchor] = (grid, rows.ConvertAll(CMUChokePoints.Middle), plan);
+        return plan;
     }
 
     /// <summary>A wall all around the core, with traps before it.</summary>

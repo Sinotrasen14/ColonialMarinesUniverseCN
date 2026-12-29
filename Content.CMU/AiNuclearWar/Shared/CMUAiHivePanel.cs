@@ -48,13 +48,19 @@ public enum CMUAiHiveSetting : byte
     TierThreeChance,
     LateTierThreeChance,
     TotalXenos,
+    Builders,
+    DiskBuilderShare,
     RaidersPerHuman,
     GuardsPerHuman,
     PatrolsPerHuman,
     Health,
     WaveShare,
+    WaveSwing,
+    MaxSquads,
+    SquadWait,
     BuildSpeed,
     MeltItems,
+    RetreatHealth,
 }
 
 public static class CMUAiHiveSettings
@@ -68,8 +74,13 @@ public static class CMUAiHiveSettings
         // Forty humans count at most, so this is up to 120 xenos of each role.
         CMUAiHiveSetting.RaidersPerHuman or CMUAiHiveSetting.GuardsPerHuman or CMUAiHiveSetting.PatrolsPerHuman => (0, 3),
         CMUAiHiveSetting.TotalXenos => (0, 200),
+        CMUAiHiveSetting.Builders => (0, 20),
+        CMUAiHiveSetting.MaxSquads => (1, 6),
+        CMUAiHiveSetting.SquadWait => (0, 120),
         CMUAiHiveSetting.Health => (0.05f, 5),
         CMUAiHiveSetting.BuildSpeed => (0.1f, 10),
+        // They return with 80%.
+        CMUAiHiveSetting.RetreatHealth => (0, 0.7f),
         _ => (0, 1),
     };
 

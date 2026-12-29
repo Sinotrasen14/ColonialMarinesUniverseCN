@@ -328,6 +328,9 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                 // CNCMU: builders of the AI hive run instead of fighting.
                 if (agent.AvoidsCombat && TryFlee(member, agent, sightings))
                     continue;
+                // CNCMU: badly hurt members of the AI hive heal first.
+                if (TryRetreat(member, agent, sightings) || TryRecharge(member, agent, sightings))
+                    continue;
                 var enemy = controller.Passive || agent.AvoidsCombat || agent.Aggression == CMUSwarmAggression.Passive ? null :
                     SelectEnemy(member, sightings, controller.AssignedTargets, agent, targetAnchor, controller.LeashRange);
                 if (enemy is { } hostile)
@@ -346,6 +349,12 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                         continue;
                     MoveTo(member, new EntityCoordinates(target, Vector2.Zero), target == hostile ? 0.2f : 0.6f);
                     EnsureComp<NPCMeleeCombatComponent>(member).Target = target;
+                    continue;
+                }
+                // CNCMU: moving would interrupt defusing the bomb or stopping a printer.
+                if (IsUsingObject(member, agent))
+                {
+                    _steering.Unregister(member);
                     continue;
                 }
                 // CNCMU: the AI hive melts what it passes, and breaks sentries and mounted guns.
