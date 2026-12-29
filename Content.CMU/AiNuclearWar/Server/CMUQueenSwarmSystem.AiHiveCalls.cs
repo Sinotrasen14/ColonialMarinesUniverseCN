@@ -1,11 +1,11 @@
 using System.Linq;
-using System.Numerics;
 using Content.Server.NPC.Components;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared.Chat;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
+using Content.Shared.Coordinates.Helpers;
 using Robust.Shared.Map;
 
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
@@ -79,6 +79,7 @@ public sealed partial class CMUQueenSwarmSystem
             call.Helper = helper;
             call.Tried.Add(helper);
             helper.Comp.AcidCall = HuntMob(obstacle);
+            helper.Comp.AcidCallStand = StandBefore(caller, obstacle);
             helper.Comp.AcidCallUntil = now + MeltPatience + TimeSpan.FromSeconds(distance / 2);
             RemComp<CMUSwarmRouteComponent>(helper);
             return;
@@ -91,6 +92,32 @@ public sealed partial class CMUQueenSwarmSystem
         _acidCalls.Remove(obstacle);
         if (agent.Order is { } order)
             order.BlockedUntil = now + UnreachableTime;
+    }
+
+    /// <summary>
+    ///     A place next to an obstacle on the caller's side. There is no way to the obstacle itself, as nobody can stand
+    ///     where it is.
+    /// </summary>
+    private EntityCoordinates StandBefore(EntityUid caller, EntityUid obstacle)
+    {
+        var at = Transform(caller).Coordinates;
+        var from = _transform.GetWorldPosition(caller);
+        var center = Transform(obstacle).Coordinates.SnapToGrid(EntityManager);
+        EntityCoordinates? best = null;
+        var closest = float.MaxValue;
+        foreach (var side in WorkSides)
+        {
+            var stand = center.Offset(side);
+            var distance = (_transform.ToMapCoordinates(stand).Position - from).Length();
+            if (distance >= closest || !HasFloor(stand) ||
+                !_interaction.InRangeUnobstructed(caller, stand, BlockedReach + 1))
+                continue;
+
+            best = stand;
+            closest = distance;
+        }
+
+        return best ?? at;
     }
 
     /// <summary>Asks for acid on the hive's channel.</summary>
@@ -145,9 +172,11 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
 
         var obstacle = call.Flags[0];
-        if (agent.AcidCallUntil > _timing.CurTime && !TerminatingOrDeleted(obstacle) && !_acid.IsMelted(obstacle))
+        if (agent.AcidCallUntil > _timing.CurTime && !TerminatingOrDeleted(obstacle) &&
+            !TerminatingOrDeleted(agent.AcidCallStand.EntityId) && !_acid.IsMelted(obstacle))
         {
-            if (IsMelting(member) || Within(member, obstacle, MeltSearchRange))
+            if (IsMelting(member) || _interaction.InRangeUnobstructed(member, obstacle) ||
+                Reached(member, agent.AcidCallStand, 0.5f))
             {
                 if (Melt(member, agent, obstacle, true))
                     return true;
@@ -157,7 +186,7 @@ public sealed partial class CMUQueenSwarmSystem
                 Wake(member, agent);
                 SetSlow(member, agent, false);
                 RemComp<NPCMeleeCombatComponent>(member);
-                MoveTo(member, new EntityCoordinates(obstacle, Vector2.Zero), 1.2f);
+                MoveTo(member, agent.AcidCallStand, 0.4f);
                 return true;
             }
         }

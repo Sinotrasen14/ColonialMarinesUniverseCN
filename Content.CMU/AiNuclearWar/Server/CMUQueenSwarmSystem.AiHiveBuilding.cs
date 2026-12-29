@@ -75,7 +75,7 @@ public sealed partial class CMUQueenSwarmSystem
     /// <summary>Goes on with what a member builds, or gives it the next thing to build.</summary>
     /// <param name="anchors">The core first, then the weed nodes.</param>
     /// <param name="coreRadius">Tiles from the core to the wall around it. Traps go one further, so weeds must reach that.</param>
-    /// <param name="around">What to protect when that is not the first anchor. Then all anchors are nodes.</param>
+    /// <param name="around">What to wall in when that is not the first anchor. Then all anchors are nodes.</param>
     public CMUBuildResult Build(EntityUid hive, EntityUid member, List<EntityUid> anchors, List<EntityUid> keepClear,
         CMUHiveBuildings buildings, int maxBlocks, int maxTraps, int coreRadius = CoreWallRadius,
         MapCoordinates? around = null)
@@ -207,8 +207,12 @@ public sealed partial class CMUQueenSwarmSystem
         RefreshStairRoutes();
         var checks = 0;
         var from = _transform.GetMapCoordinates(member).Position;
-        // Narrow ways come before anything else.
-        foreach (var (anchor, narrow) in anchors.ConvertAll(anchor => (anchor, true)).Concat(anchors.ConvertAll(anchor => (anchor, false))))
+        // Narrow ways come before anything else, then the wall around what they protect.
+        var sites = anchors.ConvertAll(anchor => (Anchor: anchor, Narrow: true, Ring: false));
+        if (around != null)
+            sites.Add((anchors[0], false, true));
+        sites.AddRange(anchors.ConvertAll(anchor => (anchor, false, false)));
+        foreach (var (anchor, narrow, ring) in sites)
         {
             if (TerminatingOrDeleted(anchor) || Transform(anchor) is not { GridUid: { } gridUid } xform ||
                 !TryComp(gridUid, out MapGridComponent? gridComp))
@@ -218,7 +222,14 @@ public sealed partial class CMUQueenSwarmSystem
             var center = _map.TileIndicesFor(gridUid, gridComp, xform.Coordinates);
             var isCore = around == null && anchor == anchors[0];
             var plan = PlanNarrow(hive, grid, anchor, center, isCore ? coreRadius : NodeReach, buildings).ToList();
-            if (!narrow)
+            if (ring && around is { } middle)
+            {
+                if (middle.MapId != xform.MapID)
+                    continue;
+
+                plan = PlanCore(_map.CoordinatesToTile(gridUid, gridComp, _transform.ToCoordinates(gridUid, middle)), coreRadius);
+            }
+            else if (!narrow)
             {
                 // Where a node has narrow ways, a wall in the open is of no use.
                 if (plan.Count > 0 && !isCore)
@@ -311,9 +322,10 @@ public sealed partial class CMUQueenSwarmSystem
     /// <param name="nodes">Not empty. New ground is found next to these, near the first one if there are no goals.</param>
     /// <param name="goals">Objectives to grow towards.</param>
     /// <param name="planted">The new node, once it is there.</param>
+    /// <param name="area">Where it has to stay, if not anywhere.</param>
     /// <returns>False when it has nowhere to go or nothing to pay with, or the last node is still growing.</returns>
     public bool Expand(EntityUid hive, EntityUid member, List<EntityUid> nodes, List<EntityUid> goals,
-        CMUHiveBuildings buildings, out EntityUid? planted)
+        CMUHiveBuildings buildings, out EntityUid? planted, (MapCoordinates Center, float Range)? area = null)
     {
         planted = null;
         var builder = EnsureComp<CMUSwarmBuilderComponent>(member);
@@ -340,7 +352,7 @@ public sealed partial class CMUQueenSwarmSystem
 
         if (buildings.GrowUntil.TryGetValue(nodes[0], out var grown) && _timing.CurTime < grown || !HasNodePlasma(member) ||
             !TryComp(hive, out CMUSwarmControllerComponent? controller) ||
-            FindPlot(hive, builder, nodes, goals, buildings) is not { } plot)
+            FindPlot(hive, builder, nodes, goals, buildings, area) is not { } plot)
             return false;
 
         builder.Planting = true;
@@ -351,7 +363,7 @@ public sealed partial class CMUQueenSwarmSystem
     }
 
     private (Entity<MapGridComponent> Grid, Vector2i Tile)? FindPlot(EntityUid hive, CMUSwarmBuilderComponent builder, List<EntityUid> nodes,
-        List<EntityUid> goals, CMUHiveBuildings buildings)
+        List<EntityUid> goals, CMUHiveBuildings buildings, (MapCoordinates Center, float Range)? area)
     {
         var taken = new List<MapCoordinates>();
         foreach (var node in nodes)
@@ -397,6 +409,15 @@ public sealed partial class CMUQueenSwarmSystem
                         continue;
 
                     var position = _transform.ToMapCoordinates(_map.GridTileToLocal(gridUid, gridComp, tile));
+                    if (area is { } within)
+                    {
+                        // Not where the wall around the center goes either.
+                        var offset = Vector2.Abs(position.Position - within.Center.Position);
+                        if (position.MapId != within.Center.MapId || offset.Length() > within.Range ||
+                            MathF.Abs(MathF.Max(offset.X, offset.Y) - CoreWallRadius) < 0.6f)
+                            continue;
+                    }
+
                     if (!IsDangerous(builder, position) && !taken.Exists(near => near.MapId == position.MapId &&
                             (near.Position - position.Position).Length() < ExpandSpacing - 0.5f))
                         plots.Add(((gridUid, gridComp), tile, Score(position) + _random.NextFloat(0, PlotJitter)));

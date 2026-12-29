@@ -33,6 +33,9 @@ public sealed partial class CMUSwarmAgentComponent : Component
     /// <summary>CNCMU: what it melts with acid.</summary>
     public CMUMeltTargets Melts;
     public EntityUid? MeltTarget;
+    /// <summary>CNCMU: what it claws at after it was stuck there for long, and when it gives up on reaching that.</summary>
+    public EntityUid? SmashTarget;
+    public TimeSpan SmashUntil;
     public TimeSpan MeltUntil;
     public TimeSpan NextMelt;
     public TimeSpan NextMeltSearch;
@@ -44,6 +47,7 @@ public sealed partial class CMUSwarmAgentComponent : Component
     /// <summary>CNCMU: the way to something it was called to melt, because others are stuck there.</summary>
     public CMUSwarmOrder? AcidCall;
     public TimeSpan AcidCallUntil;
+    public EntityCoordinates AcidCallStand;
     /// <summary>CNCMU: the sentry or mounted gun it claws at.</summary>
     public EntityUid? WeaponTarget;
     public TimeSpan WeaponUntil;

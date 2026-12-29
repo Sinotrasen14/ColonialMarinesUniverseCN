@@ -7,17 +7,20 @@ namespace Content.Server.CMU14.AiNuclearWar;
 /// <summary>Has some builders fortify the disk printers instead of the core.</summary>
 public sealed partial class CMUAiHiveRuleSystem
 {
-    /// <summary>Nodes this close to a printer belong to its builders.</summary>
-    private const float DiskArea = 14;
+    /// <summary>Nodes this close to a printer belong to its builders, who plant none beyond that.</summary>
+    private const float DiskArea = 24;
+
+    /// <summary>With no node this close to a printer, its builders plant one next to it first.</summary>
+    private const float DiskStartArea = 14;
 
     /// <summary>Nodes around a printer at which its builders stop to expand.</summary>
-    private const int DiskNodes = 5;
+    private const int DiskNodes = 15;
 
-    /// <summary>Close enough to a printer to plant the first node.</summary>
-    private const float DiskPlantDistance = 6;
+    /// <summary>Close enough to a printer to plant the first node, inside the wall that goes up around it.</summary>
+    private const float DiskPlantDistance = 4.4f;
 
     /// <summary>Close enough to give up when that fails.</summary>
-    private const float DiskReachedDistance = 4;
+    private const float DiskReachedDistance = 3.5f;
 
     private void AssignDiskBuilders(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war)
     {
@@ -60,9 +63,12 @@ public sealed partial class CMUAiHiveRuleSystem
             return true;
 
         var place = _xforms.GetMapCoordinates(printer);
-        var nodes = rule.Nodes.FindAll(node => IsAt(node, place, DiskArea));
-        if (nodes.Count == 0)
+        if (!rule.Nodes.Exists(node => IsAt(node, place, DiskStartArea)))
             return StartDiskNode(rule, xeno, printer);
+
+        // It grows around the closest one.
+        var nodes = rule.Nodes.Where(node => IsAt(node, place, DiskArea))
+            .OrderBy(node => (_xforms.GetMapCoordinates(node).Position - place.Position).LengthSquared()).ToList();
 
         // It may still be at the core.
         if (!IsAt(xeno, place, DiskArea * 2))
@@ -74,7 +80,8 @@ public sealed partial class CMUAiHiveRuleSystem
             return true;
 
         if (result == CMUBuildResult.Idle && nodes.Count < DiskNodes && rule.Nodes.Count < (NodeLimit ?? rule.MaxNodes) &&
-            _swarm.Expand(_distress.TheHive, xeno, nodes, new List<EntityUid>(), rule.Buildings, out var planted))
+            _swarm.Expand(_distress.TheHive, xeno, nodes, new List<EntityUid>(), rule.Buildings, out var planted,
+                (place, DiskArea)))
         {
             if (planted is { } node)
                 rule.Nodes.Add(node);

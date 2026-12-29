@@ -36,6 +36,9 @@ public sealed partial class CMUQueenSwarmSystem
 
     private const float BreachReach = 1.3f;
 
+    /// <summary>How long one tries to get to what it wants to break.</summary>
+    private static readonly TimeSpan SmashPatience = TimeSpan.FromSeconds(15);
+
     /// <summary>Whether no way was found lately to where an order leads.</summary>
     public bool IsUnreachable(CMUSwarmOrder order) =>
         order.UnreachableUntil > _timing.CurTime || order.BlockedUntil > _timing.CurTime;
@@ -105,16 +108,47 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
         }
 
+        // Claws are faster than acid, and cost no plasma.
+        if (CanClaw(member, obstacle))
+        {
+            Claw(member, agent, obstacle);
+            return true;
+        }
+
         if (agent.Melts.HasFlag(CMUMeltTargets.Blocking) && !_acid.IsMelted(obstacle) && Melt(member, agent, obstacle, true))
             return true;
 
-        if (!CanClaw(member, obstacle))
+        if (IsMeltable(obstacle))
+            CallForAcid(member, agent, obstacle);
+        return false;
+    }
+
+    /// <summary>Carries on with what it was stuck at for long, until that is broken.</summary>
+    private bool TrySmash(EntityUid member, CMUSwarmAgentComponent agent)
+    {
+        if (agent.SmashTarget is not { } obstacle)
+            return false;
+
+        if (!TerminatingOrDeleted(obstacle) && Within(member, obstacle, BreachReach))
+            agent.SmashUntil = _timing.CurTime + SmashPatience;
+
+        if (agent.AvoidsCombat || agent.SmashUntil <= _timing.CurTime || !MaySmash(member, obstacle))
         {
-            if (IsMeltable(obstacle))
-                CallForAcid(member, agent, obstacle);
+            agent.SmashTarget = null;
+            RemComp<NPCMeleeCombatComponent>(member);
             return false;
         }
 
+        Claw(member, agent, obstacle);
+        return true;
+    }
+
+    private bool MaySmash(EntityUid member, EntityUid obstacle) =>
+        !TerminatingOrDeleted(obstacle) && !HasComp<ItemComponent>(obstacle) && _pathfinding.IsBreachable(obstacle) &&
+        CanClaw(member, obstacle);
+
+    private void Claw(EntityUid member, CMUSwarmAgentComponent agent, EntityUid obstacle)
+    {
         Wake(member, agent);
         SetSlow(member, agent, false);
         if (!Within(member, obstacle, BreachReach))
@@ -122,7 +156,6 @@ public sealed partial class CMUQueenSwarmSystem
         else
             _steering.Unregister(member);
         EnsureComp<NPCMeleeCombatComponent>(member).Target = obstacle;
-        return true;
     }
 
     private EntityUid? FindObstacle(EntityUid member, EntityCoordinates place)

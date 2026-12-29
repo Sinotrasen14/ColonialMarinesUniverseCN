@@ -18,6 +18,7 @@ using Content.Shared.Actions;
 using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Gravity;
@@ -407,12 +408,65 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(buildings.Narrow[nodes[0]].Middles, Is.Not.Empty);
             var planned = buildings.Narrow[nodes[0]].Plan.Select(plot => plot.Tile).ToList();
             Assert.That(buildings.Blocks, Is.Not.Empty);
-            foreach (var block in buildings.Blocks)
+            // The wall around the node only follows after these.
+            foreach (var block in buildings.Blocks.Take(2))
             {
                 var at = SEntMan.GetComponent<TransformComponent>(block).LocalPosition;
                 Assert.That(planned, Does.Contain(new Vector2i((int) MathF.Floor(at.X), (int) MathF.Floor(at.Y))));
             }
         });
+    }
+
+    [Test]
+    public async Task BuildersWallInAPrinterAndStillGetThrough()
+    {
+        var map = await Pair.CreateTestMap();
+        var buildings = new CMUHiveBuildings();
+        EntityUid hive = default;
+        EntityUid builder = default;
+        EntityUid printer = default;
+        EntityUid walker = default;
+        var nodes = new List<EntityUid>();
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-12, -12), new Vector2i(12, 12));
+            for (var x = -7; x <= 7; x++)
+            {
+                for (var y = -7; y <= 7; y++)
+                    SEntMan.SpawnEntity("XenoWeeds", map.GridCoords.Offset(new Vector2(x + 0.5f, y + 0.5f)));
+            }
+
+            hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            printer = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            // The node is beside what they protect.
+            nodes.Add(SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(2.5f, 0.5f))));
+            builder = Server.System<CMUQueenSwarmSystem>().SpawnMember(hive, nodes[0], "CMXenoHivelord")!.Value;
+        });
+        for (var i = 0; i < 150; i++)
+        {
+            await Server.WaitPost(() =>
+            {
+                Server.System<XenoPlasmaSystem>().RegenPlasma(builder, 1000);
+                Server.System<CMUQueenSwarmSystem>().Build(hive, builder, nodes, new List<EntityUid>(), buildings, 80, 0,
+                    around: Server.System<SharedTransformSystem>().GetMapCoordinates(printer));
+            });
+            await Pair.RunSeconds(1.5f);
+        }
+
+        await Server.WaitAssertion(() =>
+        {
+            var ring = buildings.Blocks.Select(block => SEntMan.GetComponent<TransformComponent>(block).LocalPosition)
+                .Count(at => Math.Max(Math.Abs(MathF.Floor(at.X)), Math.Abs(MathF.Floor(at.Y))) == CMUQueenSwarmSystem.CoreWallRadius);
+            Assert.That(ring, Is.GreaterThan(30), "Most of the 40 tiles around it.");
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var outside = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-10.5f, 0.5f)));
+            walker = swarm.SpawnMember(hive, outside, "CMXenoWarrior")!.Value;
+            swarm.GiveHunt(walker, swarm.HuntMob(printer));
+        });
+        await Pair.RunSeconds(20);
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.GetComponent<TransformComponent>(walker).LocalPosition.Length(), Is.LessThan(4)));
     }
 
     [Test]
@@ -514,6 +568,7 @@ public sealed class CMUAiHiveTest : GameTest
     {
         var map = await Pair.CreateTestMap();
         var windows = new List<EntityUid>();
+        EntityUid drone = default;
         await Server.WaitPost(() =>
         {
             LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-12, -2), new Vector2i(9, 2));
@@ -521,6 +576,8 @@ public sealed class CMUAiHiveTest : GameTest
             {
                 var window = SEntMan.SpawnEntity("RMCWindowCorsatReinforced", map.GridCoords.Offset(new Vector2(2.5f, y + 0.5f)));
                 Server.System<SharedTransformSystem>().AnchorEntity(window);
+                // Too tough for claws.
+                SEntMan.EnsureComponent<GodmodeComponent>(window);
                 windows.Add(window);
             }
 
@@ -533,20 +590,26 @@ public sealed class CMUAiHiveTest : GameTest
             swarm.SetMelting(runner, CMUMeltTargets.Blocking);
             swarm.GiveHunt(runner, swarm.HuntMob(SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(8.5f, 0.5f)))));
             // A builder with acid, which has nothing to do with that target.
-            var drone = swarm.SpawnMember(hive, away, "CMXenoDrone")!.Value;
+            drone = swarm.SpawnMember(hive, away, "CMXenoDrone")!.Value;
             swarm.AttackAllHumans(drone);
             swarm.AvoidCombat(drone, true);
             swarm.SetMelting(drone, CMUMeltTargets.Climbed | CMUMeltTargets.Blocking);
         });
 
+        var called = false;
         var melted = false;
-        for (var i = 0; i < 20 && !melted; i++)
+        for (var i = 0; i < 40 && !melted; i++)
         {
-            await Pair.RunSeconds(3);
-            await Server.WaitPost(() => melted = windows.Any(window => Server.System<SharedXenoAcidSystem>().IsMelted(window)));
+            await Pair.RunSeconds(1.5f);
+            await Server.WaitPost(() =>
+            {
+                called |= SEntMan.GetComponent<CMUSwarmAgentComponent>(drone).AcidCall != null;
+                melted = windows.Any(window => Server.System<SharedXenoAcidSystem>().IsMelted(window));
+            });
         }
 
-        Assert.That(melted, Is.True);
+        Assert.That(called, Is.True, "Nobody was called.");
+        Assert.That(melted, Is.True, "The one that was called did not melt anything.");
     }
 
     [TestCase(true)]
@@ -594,6 +657,44 @@ public sealed class CMUAiHiveTest : GameTest
         });
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ClawsBeforeItUsesAcidOnWhatBlocksIt(bool avoids)
+    {
+        var map = await Pair.CreateTestMap();
+        var windows = new List<EntityUid>();
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -2), new Vector2i(9, 2));
+            for (var y = -2; y <= 2; y++)
+            {
+                var window = SEntMan.SpawnEntity("RMCWindowCorsatReinforced", map.GridCoords.Offset(new Vector2(2.5f, y + 0.5f)));
+                Server.System<SharedTransformSystem>().AnchorEntity(window);
+                windows.Add(window);
+            }
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoSpitter")!.Value;
+            swarm.AttackAllHumans(xeno);
+            swarm.AvoidCombat(xeno, avoids);
+            swarm.SetMelting(xeno, CMUMeltTargets.Blocking);
+            swarm.GiveHunt(xeno, swarm.HuntMob(SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(8.5f, 0.5f)))));
+        });
+
+        await Pair.RunSeconds(25);
+        await Server.WaitAssertion(() =>
+        {
+            var melted = windows.Any(window => SEntMan.EntityExists(window) && Server.System<SharedXenoAcidSystem>().IsMelted(window));
+            var clawed = windows.Any(window => !SEntMan.EntityExists(window) ||
+                                               Server.System<DamageableSystem>().GetTotalDamage(window) > FixedPoint2.Zero);
+            Assert.That(melted, Is.EqualTo(avoids), "Those that avoid combat only use acid.");
+            if (!avoids)
+                Assert.That(clawed, Is.True);
+        });
+    }
+
     [TestCase(CMUMeltTargets.Blocking, true)]
     [TestCase(CMUMeltTargets.Climbed, false)]
     public async Task MeltsWhatBlocksItForLong(CMUMeltTargets targets, bool melts)
@@ -609,6 +710,8 @@ public sealed class CMUAiHiveTest : GameTest
             {
                 var window = SEntMan.SpawnEntity("RMCWindowCorsatReinforced", map.GridCoords.Offset(new Vector2(2.5f, y + 0.5f)));
                 transform.AnchorEntity(window);
+                // Too tough for claws.
+                SEntMan.EnsureComponent<GodmodeComponent>(window);
                 windows.Add(window);
             }
 

@@ -12,12 +12,15 @@ using Robust.Shared.Physics;
 
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
 
-/// <summary>Has members of the AI hive that got nowhere for long melt what stands in their way.</summary>
+/// <summary>Has members of the AI hive that got nowhere for long break or melt what stands in their way.</summary>
 public sealed partial class CMUQueenSwarmSystem
 {
     /// <summary>Without moving this far for this long, a member counts as blocked.</summary>
     private const float ProgressDistance = 1.5f;
-    private static readonly TimeSpan BlockedTime = TimeSpan.FromSeconds(12);
+
+    /// <summary>Claws cost nothing, so they are used sooner than acid.</summary>
+    private static readonly TimeSpan SmashTime = TimeSpan.FromSeconds(4);
+    private static readonly TimeSpan AcidTime = TimeSpan.FromSeconds(12);
 
     /// <summary>After that, how often it looks for something to melt.</summary>
     private static readonly TimeSpan BlockedRetry = TimeSpan.FromSeconds(5);
@@ -35,10 +38,26 @@ public sealed partial class CMUQueenSwarmSystem
 
     private bool TryMeltBlocking(EntityUid member, CMUSwarmAgentComponent agent, EntityUid anchor)
     {
-        if (!IsBlocked(member, agent, anchor) || agent.NextBlockedLook > _timing.CurTime)
+        var now = _timing.CurTime;
+        var blocked = BlockedFor(member, agent, anchor);
+        if (blocked < SmashTime || agent.NextBlockedLook > now)
             return false;
 
-        agent.NextBlockedLook = _timing.CurTime + BlockedRetry;
+        var acid = blocked >= AcidTime;
+        var retry = now + BlockedRetry;
+        var acidAt = agent.ProgressSince + AcidTime;
+        agent.NextBlockedLook = !acid && acidAt < retry ? acidAt : retry;
+        // Claws are faster than acid, and cost no plasma.
+        if (!agent.AvoidsCombat && FindBlocking(member, anchor, other => MaySmash(member, other)) is { } breakable)
+        {
+            agent.SmashTarget = breakable;
+            agent.SmashUntil = now + SmashPatience;
+            return TrySmash(member, agent);
+        }
+
+        if (!acid)
+            return false;
+
         if (HasAcidPlasma(member) && FindBlocking(member, anchor, other => CanMelt(member, other)) is { } obstacle &&
             Melt(member, agent, obstacle, true))
             return true;
@@ -49,7 +68,8 @@ public sealed partial class CMUQueenSwarmSystem
         return false;
     }
 
-    private bool IsBlocked(EntityUid member, CMUSwarmAgentComponent agent, EntityUid anchor)
+    /// <summary>For how long it got nowhere.</summary>
+    private TimeSpan BlockedFor(EntityUid member, CMUSwarmAgentComponent agent, EntityUid anchor)
     {
         var now = _timing.CurTime;
         var at = _transform.GetMapCoordinates(member);
@@ -65,10 +85,10 @@ public sealed partial class CMUQueenSwarmSystem
         {
             agent.ProgressAt = at;
             agent.ProgressSince = now;
-            return false;
+            return TimeSpan.Zero;
         }
 
-        return now - agent.ProgressSince >= BlockedTime;
+        return now - agent.ProgressSince;
     }
 
     /// <summary>The first thing in the way it is headed, if that may be melted.</summary>
