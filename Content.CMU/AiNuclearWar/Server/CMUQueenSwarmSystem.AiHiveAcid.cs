@@ -120,7 +120,7 @@ public sealed partial class CMUQueenSwarmSystem
     {
         if (!TryComp(member, out ClimbingComponent? climbing) || climbing.DoAfter is not { } climb ||
             !_doAfter.IsRunning(climb) || !TryComp(member, out DoAfterComponent? afters) ||
-            !afters.DoAfters.TryGetValue(climb.Index, out var running) || running.Args.Target is not { } obstacle ||
+            afters.DoAfters.Values.FirstOrDefault(after => after.Id == climb)?.Args.Target is not { } obstacle ||
             _hive.GetHive(obstacle) != null || !HasAcidPlasma(member) || !CanMelt(member, obstacle))
             return false;
 
