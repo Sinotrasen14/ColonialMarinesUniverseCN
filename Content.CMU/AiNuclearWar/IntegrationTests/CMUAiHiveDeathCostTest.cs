@@ -65,6 +65,7 @@ public sealed class CMUAiHiveDeathCostTest : GameTest
                 swarm.NoteDeath(xeno);
             swarm.DeathCost = 6;
             Assert.That(CostAt(map, 0), Is.EqualTo(60).Within(0.01f));
+            Assert.That(swarm.DeathPiles().Count(pile => pile.Grid == map.Grid.Owner), Is.EqualTo(1));
         });
         await Pair.RunSeconds((float) CMUQueenSwarmSystem.DeathTime.TotalSeconds + 3);
         await Server.WaitAssertion(() => Assert.That(CostAt(map, 0), Is.EqualTo(54).Within(0.01f)));

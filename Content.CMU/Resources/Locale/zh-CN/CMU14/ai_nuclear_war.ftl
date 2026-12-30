@@ -84,6 +84,7 @@ cmu-ai-squad-status = 第 { $number } 队集合点 { $there }/{ $members } · { 
 cmu-ai-squad-gathering = 前往中
 cmu-ai-squad-waiting = 等待其他队（剩 { $seconds } 秒）
 cmu-ai-squad-attacking = 进攻中
+cmu-ai-xeno-deaths = 死亡 { $deaths }/{ $max } 层 · 寻路代价 +{ $cost } · { $seconds } 秒后消 1 层
 cmu-ai-xeno-staging = 中转点
 cmu-ai-xeno-doing-plasma = 等待，刚造失败或等离子不足
 cmu-ai-xeno-doing-rest = 休息

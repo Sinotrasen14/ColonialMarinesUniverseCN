@@ -5,6 +5,7 @@ using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Shared.Administration;
 using Content.Shared.CMU14.AiNuclearWar;
 using Robust.Shared.Enums;
+using Robust.Shared.Map;
 using Robust.Shared.Player;
 
 namespace Content.Server.CMU14.AiNuclearWar;
@@ -24,7 +25,7 @@ public sealed partial class CMUAiHiveRuleSystem
     {
         if (_viewers.Remove(player))
         {
-            RaiseNetworkEvent(new CMUAiXenoOverlayEvent(false, new List<CMUAiXenoStatus>(), new List<CMUAiSquadStatus>()), player);
+            RaiseNetworkEvent(new CMUAiXenoOverlayEvent(false, new List<CMUAiXenoStatus>(), new List<CMUAiSquadStatus>(), new List<CMUAiDeathStatus>()), player);
             return false;
         }
 
@@ -80,7 +81,17 @@ public sealed partial class CMUAiHiveRuleSystem
         foreach (var xeno in _testXenos)
             Add(xeno, _testBuilders.ContainsKey(xeno) ? "builder" : "test", null);
 
-        var ev = new CMUAiXenoOverlayEvent(true, xenos, squads);
+        var deaths = new List<CMUAiDeathStatus>();
+        foreach (var pile in _swarm.DeathPiles())
+        {
+            var at = _xforms.ToMapCoordinates(new EntityCoordinates(pile.Grid, pile.Position));
+            var left = Math.Max(0, (int) Math.Ceiling((pile.NextFade - Timing.CurTime).TotalSeconds));
+            deaths.Add(new CMUAiDeathStatus(Loc.GetString("cmu-ai-xeno-deaths", ("deaths", pile.Deaths),
+                ("max", CMUQueenSwarmSystem.MostDeaths), ("cost", MathF.Round(pile.Deaths * _swarm.DeathCost, 1)), ("seconds", left)),
+                (float) pile.Deaths / CMUQueenSwarmSystem.MostDeaths, at.MapId, at.Position));
+        }
+
+        var ev = new CMUAiXenoOverlayEvent(true, xenos, squads, deaths);
         foreach (var viewer in _viewers)
             RaiseNetworkEvent(ev, viewer);
 

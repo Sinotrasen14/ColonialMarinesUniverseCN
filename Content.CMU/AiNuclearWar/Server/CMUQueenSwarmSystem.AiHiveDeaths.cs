@@ -65,6 +65,13 @@ public sealed partial class CMUQueenSwarmSystem
         pile.Deaths = Math.Min(pile.Deaths + 1, MostDeaths);
     }
 
+    /// <summary>Where xenos of the AI hive have lately died.</summary>
+    public IReadOnlyList<CMUDeathPile> DeathPiles()
+    {
+        FadeDeaths();
+        return _deaths;
+    }
+
     private void FadeDeaths()
     {
         foreach (var pile in _deaths)

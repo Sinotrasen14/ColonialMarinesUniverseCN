@@ -84,6 +84,7 @@ cmu-ai-squad-status = Squad { $number } gathers here { $there }/{ $members } · 
 cmu-ai-squad-gathering = on the way
 cmu-ai-squad-waiting = waiting for other squads ({ $seconds } s left)
 cmu-ai-squad-attacking = attacking
+cmu-ai-xeno-deaths = { $deaths }/{ $max } deaths · path cost +{ $cost } · { $seconds } s until one is forgotten
 cmu-ai-xeno-staging = its gathering point
 cmu-ai-xeno-doing-plasma = waiting after a failed build or for plasma
 cmu-ai-xeno-doing-rest = resting

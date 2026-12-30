@@ -41,6 +41,7 @@ public sealed partial class CMUAiXenoOverlaySystem : EntitySystem
 
         _overlay.Xenos = ev.Xenos;
         _overlay.Squads = ev.Squads;
+        _overlay.Deaths = ev.Deaths;
     }
 
     private void Remove()
@@ -55,17 +56,33 @@ public sealed partial class CMUAiXenoOverlaySystem : EntitySystem
 
 /// <summary>
 ///     Writes what each AI xeno does below it, with a line to where it is headed. Squads have a flag where they gather
-///     and a line to their target.
+///     and a line to their target. Skulls are where xenos lately died, which others go around.
 /// </summary>
 public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache resources) : Overlay
 {
     private static readonly Color LineColor = Color.Yellow.WithAlpha(0.35f);
 
+    private const string Marks = "/Textures/CMU14/Interface/ai_hive_marks.rsi";
+
+    /// <summary>Tiles the skull is wide and high.</summary>
+    private const float SkullSize = 1;
+
+    /// <summary>Tiles the flag is wide and high.</summary>
+    private const float FlagSize = 1.5f;
+
+    /// <summary>Where the foot of the pole is in the sprite, as a share of its size.</summary>
+    private static readonly Vector2 FlagFoot = new(4.5f / 16, 15f / 16);
+
     private readonly SharedTransformSystem _transform = entities.System<SharedTransformSystem>();
     private readonly Font _font = new VectorFont(resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 10);
 
+    // Both are grey, to be colored.
+    private readonly Texture _flag = resources.GetResource<RSIResource>(Marks).RSI["flag"].Frame0;
+    private readonly Texture _skull = resources.GetResource<RSIResource>(Marks).RSI["death"].Frame0;
+
     public List<CMUAiXenoStatus> Xenos = new();
     public List<CMUAiSquadStatus> Squads = new();
+    public List<CMUAiDeathStatus> Deaths = new();
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 
@@ -73,6 +90,20 @@ public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache res
     {
         if (args.ViewportControl == null)
             return;
+
+        // Below everything else.
+        foreach (var death in Deaths)
+        {
+            if (death.Map != args.MapId || !args.WorldAABB.Enlarged(2).Contains(death.Position))
+                continue;
+
+            var center = args.ViewportControl.WorldToScreen(death.Position);
+            var tile = (args.ViewportControl.WorldToScreen(death.Position + Vector2.UnitX) - center).Length();
+            var size = new Vector2(tile * SkullSize);
+            var color = Color.InterpolateBetween(Color.Yellow, Color.Red, death.Share);
+            args.ScreenHandle.DrawTextureRect(_skull, UIBox2.FromDimensions(center - size / 2, size), color);
+            Write(args.ScreenHandle, center + new Vector2(0, size.Y / 2 - 10), death.Text, color);
+        }
 
         foreach (var status in Xenos)
         {
@@ -104,8 +135,8 @@ public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache res
                 continue;
 
             var tile = (args.ViewportControl.WorldToScreen(squad.Position + Vector2.UnitX) - foot).Length();
-            args.ScreenHandle.DrawLine(foot, foot - new Vector2(0, tile * 1.5f), color);
-            args.ScreenHandle.DrawRect(UIBox2.FromDimensions(foot - new Vector2(0, tile * 1.5f), new Vector2(tile, tile * 0.7f)), color);
+            var size = new Vector2(tile * FlagSize);
+            args.ScreenHandle.DrawTextureRect(_flag, UIBox2.FromDimensions(foot - size * FlagFoot, size), color);
             Write(args.ScreenHandle, foot, squad.Text, color);
         }
     }

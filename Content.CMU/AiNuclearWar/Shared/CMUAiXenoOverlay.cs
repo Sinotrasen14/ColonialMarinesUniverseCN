@@ -12,6 +12,11 @@ public readonly record struct CMUAiXenoStatus(NetEntity Xeno, string Text, bool 
 [Serializable, NetSerializable]
 public readonly record struct CMUAiSquadStatus(int Number, string Text, MapId Map, Vector2 Position, Vector2 Target);
 
+/// <summary>Where AI xenos have lately died, which others go around.</summary>
+/// <param name="Share">Deaths there, as a share of the most that count.</param>
+[Serializable, NetSerializable]
+public readonly record struct CMUAiDeathStatus(string Text, float Share, MapId Map, Vector2 Position);
+
 /// <summary>Colors that no order of a queen has.</summary>
 public static class CMUAiSquadColors
 {
@@ -24,9 +29,11 @@ public static class CMUAiSquadColors
 
 /// <summary>Sent every second to admins who show the overlay. Not shown, it takes the overlay away.</summary>
 [Serializable, NetSerializable]
-public sealed class CMUAiXenoOverlayEvent(bool shown, List<CMUAiXenoStatus> xenos, List<CMUAiSquadStatus> squads) : EntityEventArgs
+public sealed class CMUAiXenoOverlayEvent(bool shown, List<CMUAiXenoStatus> xenos, List<CMUAiSquadStatus> squads,
+    List<CMUAiDeathStatus> deaths) : EntityEventArgs
 {
     public readonly bool Shown = shown;
     public readonly List<CMUAiXenoStatus> Xenos = xenos;
     public readonly List<CMUAiSquadStatus> Squads = squads;
+    public readonly List<CMUAiDeathStatus> Deaths = deaths;
 }
