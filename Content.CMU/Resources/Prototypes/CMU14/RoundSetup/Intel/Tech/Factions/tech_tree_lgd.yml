@@ -1,0 +1,72 @@
+- type: entity
+  parent: RMCIntelTechTree
+  id: CMUIntelTechTree_lgd
+  name: intel tech tree (LGD)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: IntelTechTree
+    tree:
+      options:
+      -
+        - name: cmu-tech-tier-one
+          description: cmu-tech-tier-unlock-desc
+          cost: 0
+          events:
+          - !type:TechUnlockTierEvent
+            tier: 1
+          icon:
+            sprite: _RMC14/Interface/tech_tree.rsi
+            state: upgrade
+      -
+        - name: Declare Heavenly War
+          description: THE HEAVENS DEMAND YOU DECLARE WAR! Be warned, this will alert everyone in the colony.
+          cost: 0
+          events:
+          - !type:TechAnnounceEvent
+            author: cmu-tech-author-lgd-heavenly-emperor
+            message: cmu-tech-lgd-declare-heavenly-war-announce
+            overlay: CMUAnnouncementLGDDeclaration
+            broadcast: true
+          - !type:TechUnlockTierEvent
+            tier: 2
+          icon:
+            sprite: _RMC14/Interface/tech_tree.rsi
+            state: upgrade
+      -
+        - name: Heavy Martyr Squad
+          description: Calls in a Heavy Martyr Squad.
+          cost: 25
+          repurchasable: true
+          maxPurchases: 1
+          events:
+          - !type:TechPartySpawnEvent
+            thirdPartyId: CMULGDHeavyInfantrySquad
+          - !type:TechUnlockTierEvent
+            tier: 3
+          icon:
+            sprite: _RMC14/Interface/tech_tree.rsi
+            state: beacon
+        - name: Azure Dragon Commandos
+          description: Calls in the Azure Dragon Commandos.
+          cost: 35
+          repurchasable: true
+          maxPurchases: 2
+          events:
+          - !type:TechPartySpawnEvent
+            thirdPartyId: CMULGDAzureDragonCommandos
+          - !type:TechUnlockTierEvent
+            tier: 3
+          icon:
+            sprite: _RMC14/Interface/tech_tree.rsi
+            state: beacon
+      -
+        - name: Volunteer Infantry Platoon
+          description: Calls in a Volunteer Infantry Platoon.
+          cost: 75
+          timeLock: 90m
+          events:
+          - !type:TechPartySpawnEvent
+            thirdPartyId: CMULGDLightInfantryPlatoon
+          icon:
+            sprite: _RMC14/Interface/tech_tree.rsi
+            state: beacon

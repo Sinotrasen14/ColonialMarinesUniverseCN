@@ -24,6 +24,9 @@ cmu-tech-author-intel-operations = INTEL OPERATIONS
 cmu-tech-author-special-assets = SPECIAL ASSETS AUTHORIZED
 cmu-tech-author-govfor-high-command = GOVFOR HIGH COMMAND
 cmu-tech-author-aegis-rnd = AEGIS R&D DIVISION
+cmu-tech-author-lgd-heavenly-emperor = HEAVENLY EMPEROR
+
+cmu-tech-lgd-declare-heavenly-war-announce = By Heaven's Decree I, The Heavenly Emperor, decree that the imperialist scum have driven us to the brink of extinction. Rather than to linger in shame we will confront them in open battle. I hereby solemnly swear to; declare war on the Three World Empire, The Independant Core System Colonies, The United Americas, and the Union Of Progressive Peoples. Thus is it decreed. War.
 
 ## GOVFOR
 cmu-tech-govfor-req-budget = Requisition Budget Increase
@@ -84,14 +87,14 @@ cmu-tech-opfor-req-budget-announce = Additional supply budget has been authorise
 ## CLF
 cmu-tech-clf-req-budget = Requisition Budget Increase
 cmu-tech-clf-req-budget-desc = Distributes resources to requisitions for spending.
-cmu-tech-clf-reinforcements = Insurgent Reinforcements
-cmu-tech-clf-reinforcements-desc = Summon reinforcements from a neighboring cell.
+cmu-tech-clf-reinforcements = Hammer Down Platoon
+cmu-tech-clf-reinforcements-desc = Deploy the Legion of the Golden Dragon's Hammer Down Platoon.
 cmu-tech-clf-machine-gunner = Machine Gunner
 cmu-tech-clf-machine-gunner-desc = Summon a machine gunner from a neighboring cell.
 cmu-tech-clf-jeep = Call HMG Jeep Crew
 cmu-tech-clf-jeep-desc = Summon two civilian CLF fighters and an HMG jeep aboard a dropship. CLF jeep support is limited to two deliveries per round, with thirty minutes between call-ins. Jeep drop flares share this limit and cooldown.
 cmu-tech-clf-lasalle-strike-team = Call Lasalle Bionational Strike Team Delta-9
-cmu-tech-clf-lasalle-strike-team-desc = Share actionable intelligence with Lasalle Bionational to call in a seven-person strike team. They are contracted to extract WY intel and leave
+cmu-tech-clf-lasalle-strike-team-desc = Share actionable intelligence with Lasalle Bionational to call in a six-person strike team. They are either take over the WY facility or steal research.
 cmu-tech-clf-commandos = Call CLF Commandos
 cmu-tech-clf-commandos-desc = Sends intel to CLF High command, summoning a team of CLF commandos to aid the cell
 cmu-tech-clf-prodigy-yankee = Call Prodigy Armed Repair Team Yankee

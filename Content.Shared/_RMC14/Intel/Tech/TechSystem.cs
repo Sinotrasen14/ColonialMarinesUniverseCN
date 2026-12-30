@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.CMU14.Announce.Overlay;
 using Content.Shared.CMU14.Round.Objectives;
 using Content.Shared.CMU14.Threats;
 using Content.Shared._RMC14.ARES;
@@ -15,9 +16,10 @@ using Content.Shared.GameTicking;
 using Content.Shared.UserInterface;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared._RMC14.Intel.Tech;
 
@@ -71,8 +73,21 @@ public sealed partial class TechSystem : EntitySystem
         var message = LocOrRaw(ev.Message);
 
         var msg = Loc.GetString("rmc-announcement-message-raw", ("author", author), ("message", message));
+        var overlay = ev.Overlay is { } preset ? new CMUAnnouncementOverlay(preset, message) : null;
         // CMU14-end
-        _marineAnnounce.AnnounceToMarines(msg, ev.Sound, faction: ev.Team);
+        if (ev.Broadcast)
+        {
+            _marineAnnounce.AnnounceToMarines(
+                msg,
+                ev.Sound,
+                filter: Filter.Broadcast(),
+                excludeSurvivors: false,
+                overlay: overlay);
+        }
+        else
+        {
+            _marineAnnounce.AnnounceToMarines(msg, ev.Sound, faction: ev.Team, overlay: overlay);
+        }
     }
 
     private void OnTechUnlockTier(TechUnlockTierEvent ev)

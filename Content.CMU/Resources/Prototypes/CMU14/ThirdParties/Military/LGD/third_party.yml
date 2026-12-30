@@ -68,14 +68,14 @@
 - type: thirdParty
   id: CMULGDLightInfantryPlatoon
   announceAsSurvivors: true
-  displayName: Legion of the Golden Dragon Light Infantry Platoon
+  displayName: Volunteer Infantry Platoon
   partyspawn: CMULGDLightInfantryPlatoonSpawn
   whitelistedGamemodes:
   - insurgency
   whitelistedInsurgencyFactions:
-  - CMUInsforNeroidKuomintang
+  - CMUInsforHeavenlyKingdom
   entrymethod: shuttle
-  dropshippath: /Maps/CMU14/Dropships/rmc_ert_clf_shuttle.yml
+  dropshippath: /Maps/_RMC14/Shuttles/dropship_alamo_pve.yml
   weight: 0
   minplayers: 0
   maxplayers: 400
@@ -127,21 +127,23 @@
     ears: AU14CLFHeadset
     belt: CMBeltMarine
     pocket1: AU14PouchIFAKFill
-    back: RMCSatchelLightpackWelder
+    back: RuMCUPPNavalInfantrySatchel
   inhand:
   - CMUWeaponRifleLW317
 
 - type: startingGear
   parent: CMUGearLGDInfantryCommon
   id: CMUGearLGDLightInfantryBase
+  equipment:
+    belt: RuMCUPPNavalInfantryBeltAmmo
   storage:
     belt:
     - CMUMagazineSMGLW317
     - CMUMagazineSMGLW317
     - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
     back:
-    - CMUMagazineSMGLW317
-    - CMUMagazineSMGLW317
     - CMUMagazineSMGLW317
     - RMCMRECLF
 
@@ -166,14 +168,16 @@
   description: Lead your unit to victory, glory to the jade throne!
   playTimeTracker: CMUJobLGDLightInfantrySquadLeader
   ranks:
-    CMURankLGDCaptain: []
+    CMURankLGDSergeant: []
   chevrons:
-    LGD_Captain:
-      entity: CMUChevronLGDCaptain
+    LGD_Sergeant:
+      entity: CMUChevronLGDSergeant
       requirements: []
   spawnMenuRoleName: Heavenly Martyr Platoon leader
   startingGear: CMUGearLGDLightInfantrySquadLeader
   joinNotifyCrew: false
+  accessGroups:
+  - AU14OpforPilot
   hidden: false
 
 - type: entity
@@ -204,19 +208,19 @@
     head: CMUCANCGk77Helmet
     gloves: CMHandsInsulated
     ears: AU14CLFHeadset
-    belt: CMBeltMarine
+    belt: RuMCUPPNavalInfantryBeltAmmo
     pocket1: AU14PouchIFAKFill
     pocket2: AU14PouchIFAKFill
-    back: RMCSatchelLightpackWelder
+    back: RuMCUPPNavalInfantrySatchel
     suitstorage: CM14WeaponRifleType45
   storage:
     belt:
     - RMCMagazineRifleAK40476x38Poison
     - RMCMagazineRifleAK40476x38Poison
     - RMCMagazineRifleAK40476x38Poison
+    - RMCMagazineRifleAK40476x38Poison
+    - RMCMagazineRifleAK40476x38Poison
     back:
-    - RMCMagazineRifleAK40476x38Poison
-    - RMCMagazineRifleAK40476x38Poison
     - RMCMagazineRifleAK40476x38Poison
     - RMCMRECLF
 
@@ -240,14 +244,16 @@
   description: Assist your Squad Leader, fight and die with your comrades in the AO.
   playTimeTracker: CMUJobLGDLightInfantryFireteamLeader
   ranks:
-    CMURankLGDSergeant: []
+    CMURankLGDPrivate: []
   chevrons:
-    LGD_Sergeant:
-      entity: CMUChevronLGDSergeant
+    LGD_Private:
+      entity: CMUChevronLGDPrivate
       requirements: []
   spawnMenuRoleName: Legion of the Golden Dragon Fireteam Leader
   startingGear: CMUGearLGDLightInfantryFireteamLeader
   joinNotifyCrew: false
+  accessGroups:
+  - AU14OpforPilot
   hidden: false
 
 - type: entity
@@ -293,14 +299,16 @@
   description: Your comrades are requesting assistance. Fight and die with them.
   playTimeTracker: CMUJobLGDLightInfantryRifleman
   ranks:
-    CMURankLGDPrivate: []
+    CMURankLGDRecruit: []
   chevrons:
-    LGD_Private:
-      entity: CMUChevronLGDPrivate
+    LGD_Recruit:
+      entity: CMUChevronLGDRecruit
       requirements: []
   spawnMenuRoleName: Legion of the Golden Dragon Rifleman
   startingGear: CMUGearLGDLightInfantryRifleman
   joinNotifyCrew: false
+  accessGroups:
+  - AU14OpforPilot
   hidden: false
 
 - type: entity
@@ -346,14 +354,16 @@
   description: Keep your comrades alive, preserve them while extinguishing the unionists.
   playTimeTracker: CMUJobLGDLightInfantryMedicalSpecialist
   ranks:
-    CMURankLGDPrivateTrained: []
+    CMURankLGDPrivate: []
   chevrons:
-    LGD_TrainedPrivate:
-      entity: CMUChevronLGDPrivateTrained
+    LGD_Private:
+      entity: CMUChevronLGDPrivate
       requirements: []
   spawnMenuRoleName: Legion of the Golden Dragon Medical Specialist
   startingGear: CMUGearLGDLightInfantryMedicalSpecialist
   joinNotifyCrew: false
+  accessGroups:
+  - AU14OpforPilot
   hidden: false
 
 - type: entity
@@ -381,12 +391,24 @@
     id: CMUIDCardLGDLightInfantryMedicalSpecialist
     eyes: RMCGlassesMedicalHUDGlasses
     gloves: CMHandsLatex
-    belt: CMBeltMedicBagFilled
+    belt: AU14BeltMedicBagUPP
     back: RMCSatchelSPPMedic
-    pocket1: RMCPouchMedkitFillSPP
-    pocket2: AU14PouchMedicalFilled
+    pocket1: RuMCUPPPouchIFAKFill
+    pocket2: RuMCUPPPouchIFAKFill
   # The medic belt accepts medical supplies only. Keep all six spare magazines in the satchel.
   storage:
+    belt:
+    - CMBurnKit10
+    - CMBurnKit10
+    - CMTraumaKit10
+    - CMTraumaKit10
+    - CMEpinephrineAutoInjector
+    - CMDexalinPlusAutoInjector
+    - CMPillCanisterBicaridine
+    - CMPillCanisterDexalin
+    - CMPillCanisterDylovene
+    - CMPillCanisterKelotane
+    - CMPillCanisterInaprovaline
     back:
     - CMUMagazineSMGLW317
     - CMUMagazineSMGLW317
@@ -414,14 +436,16 @@
   description: Support your platoon, use your Machinegun to fill the unionists with lead.
   playTimeTracker: CMUJobLGDLightInfantryMachinegunner
   ranks:
-    CMURankLGDPrivateTrained: []
+    CMURankLGDPrivate: []
   chevrons:
-    LGD_TrainedPrivate:
-      entity: CMUChevronLGDPrivateTrained
+    LGD_Private:
+      entity: CMUChevronLGDPrivate
       requirements: []
   spawnMenuRoleName: Legion of the Golden Dragon Machine Gunner
   startingGear: CMUGearLGDLightInfantryMachinegunner
   joinNotifyCrew: false
+  accessGroups:
+  - AU14OpforPilot
   hidden: false
 
 - type: entity
@@ -452,19 +476,20 @@
     head: CMUCANCGk77Helmet
     gloves: CMHandsInsulated
     ears: AU14CLFHeadset
-    belt: CMBeltMarine
-    pocket1: AU14PouchIFAKFill
-    back: RMCSatchelLightpackWelder
+    belt: RuMCUPPNavalInfantryBeltMachinegunner
+    pocket1: RuMCUPPPouchIFAKFill
+    back: RuMCUPPNavalInfantrySatchel
     suitstorage: RMCWeaponLMGQYJ72
   storage:
     belt:
     - RMCMagazineLMGQYJ72
     - RMCMagazineLMGQYJ72
+    - RMCMagazineLMGQYJ72
+    - RMCMagazineLMGQYJ72
+    - RMCMagazineLMGQYJ72
+    - RMCMagazineLMGQYJ72
+    - RMCMagazineLMGQYJ72
     back:
-    - RMCMagazineLMGQYJ72
-    - RMCMagazineLMGQYJ72
-    - RMCMagazineLMGQYJ72
-    - RMCMagazineLMGQYJ72
     - RMCMRECLF
 
 - type: job
@@ -529,7 +554,7 @@
     belt: CMBeltMarine
     pocket1: AU14PouchIFAKFill
     pocket2: AU14PouchIFAKFill
-    back: RMCSatchelLightpackWelder
+    back: RuMCUPPNavalInfantrySatchel
     suitstorage: CM14WeaponRifleType45
   storage:
     belt:
@@ -653,7 +678,7 @@
     belt: CMBeltMarine
     pocket1: AU14PouchIFAKFill
     pocket2: AU14PouchIFAKFill
-    back: RMCSatchelLightpackWelder
+    back: RuMCUPPNavalInfantrySatchel
     suitstorage: RMCWeaponLauncherHJRA12
   storage:
     back:
@@ -724,7 +749,7 @@
     belt: CMBeltMarine
     pocket1: AU14PouchIFAKFill
     pocket2: AU14PouchIFAKFill
-    back: RMCSatchelLightpackWelder
+    back: RuMCUPPNavalInfantrySatchel
     suitstorage: RMCType88SniperRifle
   storage:
     belt:
@@ -738,85 +763,112 @@
     - RMCMRECLF
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDLightInfantrySquadLeader
-  name: Legion of the Golden Dragon squad leader ID card
+  name: Legion of the Golden Dragon squad leader dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDLightInfantrySquadLeader
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDLightInfantryFireteamLeader
-  name: Legion of the Golden Dragon fireteam leader ID card
+  name: Legion of the Golden Dragon fireteam leader dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDLightInfantryFireteamLeader
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDLightInfantryRifleman
-  name: Legion of the Golden Dragon rifleman ID card
+  name: Legion of the Golden Dragon rifleman dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDLightInfantryRifleman
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDLightInfantryMedicalSpecialist
-  name: Legion of the Golden Dragon medical specialist ID card
+  name: Legion of the Golden Dragon medical specialist dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDLightInfantryMedicalSpecialist
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDLightInfantryMachinegunner
-  name: Legion of the Golden Dragon machine gunner ID card
+  name: Legion of the Golden Dragon machine gunner dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDLightInfantryMachinegunner
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDHeavyInfantrySquadLeader
-  name: Legion of the Golden Dragon heavy infantry squad leader ID card
+  name: Legion of the Golden Dragon heavy infantry squad leader dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDHeavyInfantrySquadLeader
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDHeavyInfantryMedic
-  name: Legion of the Golden Dragon heavy infantry medic ID card
+  name: Legion of the Golden Dragon heavy infantry medic dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDHeavyInfantryMedic
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDHeavyInfantryAntiTankSpecialist
-  name: Legion of the Golden Dragon heavy infantry anti-tank specialist ID card
+  name: Legion of the Golden Dragon heavy infantry anti-tank specialist dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDHeavyInfantryAntiTankSpecialist
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: entity
-  parent: CMIDCardBase
+  parent: CMIDCardStandardDogtag
   id: CMUIDCardLGDHeavyInfantrySniper
-  name: Legion of the Golden Dragon heavy infantry sniper ID card
+  name: Legion of the Golden Dragon heavy infantry sniper dog tags
   categories: [ HideSpawnMenu ]
   components:
   - type: PresetIdCard
     job: CMUJobLGDHeavyInfantrySniper
+  - type: ItemIFF
+    factions:
+    - LGD
 
 - type: playTimeTracker
   id: CMUJobLGDLightInfantrySquadLeader
@@ -844,3 +896,273 @@
 
 - type: playTimeTracker
   id: CMUJobLGDHeavyInfantrySniper
+
+- type: entity
+  parent: SquadBase
+  id: CMUSquadLGDAzureDragonCommandos
+  name: Azure Dragon Commandos
+  components:
+  - type: SquadTeam
+    color: "#a84a3a"
+    blacklistedSquadArmor:
+    - Helmet
+    - Goggles
+    - Armor
+    - Gloves
+    radio: Colony
+    minimapBackground:
+      sprite: /Textures/_RMC14/Interface/map_blips.rsi
+      state: background_spp
+    canSupplyDrop: false
+    group: LGD
+  - type: Tag
+    tags:
+    - CMUSquadLGDAzureDragonCommandos
+
+- type: Tag
+  id: CMUSquadLGDAzureDragonCommandos
+
+- type: job
+  parent: CMJobBase
+  id: CMUJobLGDAzureDragonCaptain
+  roundSide: ThirdParty
+  roundForce: LGD
+  roundRole: CMUJobLGDAzureDragonCaptain
+  roundComponents:
+  - type: AssignSquad
+    whitelist:
+      tags:
+      - CMUSquadLGDAzureDragonCommandos
+  - type: Skills
+    preset: AU14SkillPresetPlatoonSeniorSergeant
+  - type: MarineOrders
+  - type: RMCTrackable
+  - type: SquadLeader
+  - type: RMCPointing
+  name: Azure Dragon Captain
+  description: Lead the Azure Dragon Commandos.
+  playTimeTracker: CMUJobLGDAzureDragonCaptain
+  ranks:
+    CMURankLGDSergeant: []
+  chevrons:
+    LGD_Sergeant:
+      entity: CMUChevronLGDSergeant
+      requirements: []
+  spawnMenuRoleName: Azure Dragon Captain
+  startingGear: CMUGearLGDAzureDragonCaptain
+  joinNotifyCrew: false
+  accessGroups:
+  - AU14OpforPilot
+  hidden: false
+
+- type: entity
+  parent: CMUBaseMobSpeciesLGDLightInfantry
+  id: CMUJobLGDAzureDragonCaptain
+  name: Azure Dragon Captain
+  components:
+  - type: GhostRoleApplySpecial
+    squad: CMUSquadLGDAzureDragonCommandos
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: Azure Dragon Captain
+    description: Lead the Azure Dragon Commandos.
+    reregister: false
+    job: CMUJobLGDAzureDragonCaptain
+    raffle:
+      settings: short
+
+- type: startingGear
+  parent: CMUGearLGDLightInfantrySquadLeader
+  id: CMUGearLGDAzureDragonCaptain
+  equipment:
+    id: CMUIDCardLGDAzureDragonCaptain
+    outerClothing: CMUCANCArmorT62Commando
+    head: CMUCANCGk77HelmetCommando
+    eyes: CMUGlassesJingtiLongType23NightVision
+
+- type: entity
+  parent: CMIDCardStandardDogtag
+  id: CMUIDCardLGDAzureDragonCaptain
+  name: Azure Dragon captain dog tags
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PresetIdCard
+    job: CMUJobLGDAzureDragonCaptain
+  - type: ItemIFF
+    factions:
+    - LGD
+
+- type: playTimeTracker
+  id: CMUJobLGDAzureDragonCaptain
+
+- type: job
+  parent: CMJobBase
+  id: CMUJobLGDAzureDragonCombatLifesaver
+  roundSide: ThirdParty
+  roundForce: LGD
+  roundRole: CMUJobLGDAzureDragonCombatLifesaver
+  roundComponents:
+  - type: AssignSquad
+    whitelist:
+      tags:
+      - CMUSquadLGDAzureDragonCommandos
+  - type: Skills
+    preset: AU14SkillPresetPlatoonHospitalCorpsman
+  - type: RMCPointing
+  name: Azure Dragon Combat Lifesaver
+  description: Keep the Azure Dragon Commandos alive in the field.
+  playTimeTracker: CMUJobLGDAzureDragonCombatLifesaver
+  ranks:
+    CMURankLGDPrivate: []
+  chevrons:
+    LGD_Private:
+      entity: CMUChevronLGDPrivate
+      requirements: []
+  spawnMenuRoleName: Azure Dragon Combat Lifesaver
+  startingGear: CMUGearLGDAzureDragonCombatLifesaver
+  joinNotifyCrew: false
+  accessGroups:
+  - AU14OpforPilot
+  hidden: false
+
+- type: entity
+  parent: CMUBaseMobSpeciesLGDLightInfantry
+  id: CMUJobLGDAzureDragonCombatLifesaver
+  name: Azure Dragon Combat Lifesaver
+  components:
+  - type: GhostRoleApplySpecial
+    squad: CMUSquadLGDAzureDragonCommandos
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: Azure Dragon Combat Lifesaver
+    description: Keep the Azure Dragon Commandos alive in the field.
+    reregister: false
+    job: CMUJobLGDAzureDragonCombatLifesaver
+    raffle:
+      settings: short
+
+- type: startingGear
+  parent: CMUGearLGDLightInfantryMedicalSpecialist
+  id: CMUGearLGDAzureDragonCombatLifesaver
+  equipment:
+    id: CMUIDCardLGDAzureDragonCombatLifesaver
+    outerClothing: CMUCANCArmorT62Commando
+    head: CMUCANCGk77HelmetCommando
+
+- type: entity
+  parent: CMIDCardStandardDogtag
+  id: CMUIDCardLGDAzureDragonCombatLifesaver
+  name: Azure Dragon combat lifesaver dog tags
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PresetIdCard
+    job: CMUJobLGDAzureDragonCombatLifesaver
+  - type: ItemIFF
+    factions:
+    - LGD
+
+- type: playTimeTracker
+  id: CMUJobLGDAzureDragonCombatLifesaver
+
+- type: job
+  parent: CMJobBase
+  id: CMUJobLGDAzureDragonCommando
+  roundSide: ThirdParty
+  roundForce: LGD
+  roundRole: CMUJobLGDAzureDragonCommando
+  roundComponents:
+  - type: AssignSquad
+    whitelist:
+      tags:
+      - CMUSquadLGDAzureDragonCommandos
+  - type: Skills
+    preset: AU14SkillPresetPlatoonRifleman
+  - type: RMCPointing
+  name: Azure Dragon Commando
+  description: Fight alongside the Azure Dragon Commandos.
+  playTimeTracker: CMUJobLGDAzureDragonCommando
+  ranks:
+    CMURankLGDRecruit: []
+  chevrons:
+    LGD_Recruit:
+      entity: CMUChevronLGDRecruit
+      requirements: []
+  spawnMenuRoleName: Azure Dragon Commando
+  startingGear: CMUGearLGDAzureDragonCommando
+  joinNotifyCrew: false
+  accessGroups:
+  - AU14OpforPilot
+  hidden: false
+
+- type: entity
+  parent: CMUBaseMobSpeciesLGDLightInfantry
+  id: CMUJobLGDAzureDragonCommando
+  name: Azure Dragon Commando
+  components:
+  - type: GhostRoleApplySpecial
+    squad: CMUSquadLGDAzureDragonCommandos
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: Azure Dragon Commando
+    description: Fight alongside the Azure Dragon Commandos.
+    reregister: false
+    job: CMUJobLGDAzureDragonCommando
+    raffle:
+      settings: short
+
+- type: startingGear
+  parent: CMUGearLGDLightInfantryRifleman
+  id: CMUGearLGDAzureDragonCommando
+  equipment:
+    id: CMUIDCardLGDAzureDragonCommando
+    outerClothing: CMUCANCArmorT62Commando
+    head: CMUCANCGk77HelmetCommando
+    eyes: CMUGlassesJingtiLongType23NightVision
+
+- type: entity
+  parent: CMIDCardStandardDogtag
+  id: CMUIDCardLGDAzureDragonCommando
+  name: Azure Dragon commando dog tags
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PresetIdCard
+    job: CMUJobLGDAzureDragonCommando
+  - type: ItemIFF
+    factions:
+    - LGD
+
+- type: playTimeTracker
+  id: CMUJobLGDAzureDragonCommando
+
+- type: partySpawn
+  id: CMULGDAzureDragonCommandosSpawn
+  leadersToSpawn:
+    CMUJobLGDAzureDragonCaptain: 1
+  gruntsToSpawn:
+    CMUJobLGDAzureDragonCombatLifesaver: 1
+    CMUJobLGDAzureDragonCommando: 3
+  scalewithpop: false
+  spawnTogether: true
+
+- type: thirdParty
+  id: CMULGDAzureDragonCommandos
+  announceAsSurvivors: true
+  displayName: Azure Dragon Commandos
+  partyspawn: CMULGDAzureDragonCommandosSpawn
+  whitelistedGamemodes:
+  - insurgency
+  whitelistedInsurgencyFactions:
+  - CMUInsforHeavenlyKingdom
+  entrymethod: shuttle
+  dropshippath: /Maps/CMU14/Dropships/rmc_ert_clf_shuttle.yml
+  weight: 0
+  minplayers: 0
+  maxplayers: 400
+  ghostsNeeded: 5
+  roundstart: false
