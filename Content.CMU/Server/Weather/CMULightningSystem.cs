@@ -43,15 +43,21 @@ public sealed partial class CMULightningSystem : EntitySystem
     private static readonly EntProtoId Strike = "CMUWeatherLightningStrike";
 
     /// <summary>
-    ///     How far from an exposed player lightning is aimed, so it strikes where someone can see it.
+    ///     Chance that lightning is aimed right at an exposed player. It does not follow them, so they can step away.
     /// </summary>
-    private const int AimRange = 12;
-    private const int AimTries = 6;
+    private const float TargetChance = 0.05f;
 
     /// <summary>
-    ///     Chance that lightning is aimed right at that player instead. It does not follow them, so they can step away.
+    ///     Chance that it lands within <see cref="NearRange"/> tiles of an exposed player.
+    ///     The rest lands anywhere on the map.
     /// </summary>
-    private const float TargetChance = 0.1f;
+    private const float NearChance = 0.15f;
+    private const int NearRange = 12;
+
+    /// <summary>
+    ///     How many random tiles to try. Most of a map can be roofed.
+    /// </summary>
+    private const int AimTries = 100;
 
     /// <summary>
     ///     Distant thunder goes out in rings this many tiles wide. Everyone in a ring hears it at once.
@@ -59,6 +65,7 @@ public sealed partial class CMULightningSystem : EntitySystem
     private const float ThunderRing = 10;
 
     private readonly List<EntityUid> _exposed = new();
+    private readonly List<(Entity<MapGridComponent> Grid, Vector2i Tile)> _tiles = new();
     private TimeSpan _nextUpdate;
 
     public override void Initialize()
@@ -95,9 +102,7 @@ public sealed partial class CMULightningSystem : EntitySystem
                 continue;
             }
 
-            GetExposedPlayers(_weather.GetCycleMapIds(uid));
-            if (_exposed.Count > 0)
-                TryAim(_random.Pick(_exposed));
+            Aim(_weather.GetCycleMapIds(uid));
         }
     }
 
@@ -112,29 +117,74 @@ public sealed partial class CMULightningSystem : EntitySystem
         }
     }
 
-    private void TryAim(EntityUid near)
+    private void Aim(HashSet<MapId> maps)
     {
-        var xform = Transform(near);
+        var roll = _random.NextFloat();
+        if (roll < TargetChance + NearChance)
+        {
+            GetExposedPlayers(maps);
+            if (_exposed.Count > 0)
+            {
+                AimAtPlayer(_random.Pick(_exposed), roll < TargetChance ? 0 : NearRange);
+                return;
+            }
+        }
+
+        AimAnywhere(maps);
+    }
+
+    private void AimAtPlayer(EntityUid player, int range)
+    {
+        var xform = Transform(player);
         if (!TryComp(xform.GridUid, out MapGridComponent? grid))
             return;
 
         var gridEnt = new Entity<MapGridComponent>(xform.GridUid.Value, grid);
         var center = _map.LocalToTile(gridEnt, grid, xform.Coordinates);
-        if (_random.Prob(TargetChance))
-        {
-            Spawn(Strike, _map.GridTileToLocal(gridEnt, grid, center));
-            return;
-        }
-
         for (var i = 0; i < AimTries; i++)
         {
-            var tile = center + new Vector2i(_random.Next(-AimRange, AimRange + 1), _random.Next(-AimRange, AimRange + 1));
-            if (!_weather.IsWeatherExposed(gridEnt, tile))
-                continue;
-
-            Spawn(Strike, _map.GridTileToLocal(gridEnt, grid, tile));
-            return;
+            var offset = new Vector2i(_random.Next(-range, range + 1), _random.Next(-range, range + 1));
+            if (TryStrike(gridEnt, center + offset))
+                return;
         }
+    }
+
+    /// <summary>
+    ///     Strikes a random open tile on any floor. Every open tile is as likely as the next.
+    /// </summary>
+    private void AimAnywhere(HashSet<MapId> maps)
+    {
+        // Listed, because a planet's own grid has no bounds to pick from.
+        _tiles.Clear();
+        foreach (var map in maps)
+        {
+            foreach (var grid in _map.GetAllGrids(map))
+            {
+                foreach (var tile in _map.GetAllTiles(grid, grid.Comp))
+                    _tiles.Add((grid, tile.GridIndices));
+            }
+        }
+
+        for (var i = 0; i < AimTries && _tiles.Count > 0; i++)
+        {
+            var (grid, tile) = _random.Pick(_tiles);
+            if (TryStrike(grid, tile))
+                return;
+        }
+    }
+
+    private bool TryStrike(Entity<MapGridComponent> grid, Vector2i tile)
+    {
+        if (!_weather.IsWeatherExposed(grid, tile))
+            return false;
+
+        // A landed dropship covers the open ground below it.
+        var coords = _map.GridTileToLocal(grid, grid.Comp, tile);
+        if (!_map.TryFindGridAt(_transform.ToMapCoordinates(coords), out var top, out _) || top != grid.Owner)
+            return false;
+
+        Spawn(Strike, coords);
+        return true;
     }
 
     private void OnStrikeMapInit(Entity<CMULightningStrikeComponent> ent, ref MapInitEvent args)

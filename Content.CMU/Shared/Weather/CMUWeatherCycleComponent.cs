@@ -214,7 +214,7 @@ public sealed partial class CMUWeatherEvent
     public TimeSpan BuildUpTime;
 
     /// <summary>
-    ///     Chance each second that lightning strikes the ground near someone exposed.
+    ///     Chance each second that lightning strikes the ground somewhere open.
     /// </summary>
     [DataField]
     public float StrikeChance;

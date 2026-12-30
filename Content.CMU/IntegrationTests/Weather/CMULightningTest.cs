@@ -30,6 +30,7 @@ using Robust.Shared.Audio.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.CMU14.Weather;
@@ -286,25 +287,50 @@ public sealed class CMULightningTest : CMUWeatherTestBase
     }
 
     [Test]
-    public async Task StormsStrikeNearPlayersOutside()
+    public async Task StormsStrikeOnlyOpenGround([Values] bool playerOutside)
     {
+        EntityCoordinates open = default;
         await Server.WaitAssertion(() =>
         {
-            AddTile(9);
-            var player = SEntMan.SpawnEntity("CMMobHuman", _map.GridCoords);
-            Server.PlayerMan.SetAttachedEntity(Server.PlayerMan.Sessions.Single(), player);
+            // Like a planet, the map itself is the ground. A landed ship, closed to weather, covers all but the last tile.
+            var maps = Server.System<SharedMapSystem>();
+            var ground = new Entity<MapGridComponent>(_map.MapUid, SEntMan.EnsureComponent<MapGridComponent>(_map.MapUid));
+            var ship = _map.Grid;
+            var plating = new Tile(Server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId);
+            for (var x = 0; x < 10; x++)
+            {
+                maps.SetTile(ground, new Vector2i(x, 0), _map.Tile.Tile);
+                if (x < 9)
+                    maps.SetTile(ship, new Vector2i(x, 0), plating);
+            }
+
+            open = maps.GridTileToLocal(ground, ground.Comp, new Vector2i(9, 0));
+
+            if (playerOutside)
+            {
+                var player = SEntMan.SpawnEntity("CMMobHuman", open);
+                Server.PlayerMan.SetAttachedEntity(Server.PlayerMan.Sessions.Single(), player);
+            }
+
             Start(new CMUWeatherEvent { WeatherType = Rain, Duration = TimeSpan.FromMinutes(10), StrikeChance = 1 });
         });
 
-        // Strikes are aimed at random tiles around the player, and only one row of them exists.
-        var struck = false;
-        for (var i = 0; i < 90 && !struck; i++)
+        var strikes = 0;
+        for (var i = 0; i < 15; i++)
         {
             await RunSeconds(1);
-            await Server.WaitPost(() => struck = SEntMan.Count<CMULightningStrikeComponent>() > 0);
+            await Server.WaitAssertion(() =>
+            {
+                var query = SEntMan.EntityQueryEnumerator<CMULightningStrikeComponent, TransformComponent>();
+                while (query.MoveNext(out _, out var xform))
+                {
+                    strikes++;
+                    Assert.That(xform.Coordinates, Is.EqualTo(open));
+                }
+            });
         }
 
-        Assert.That(struck, Is.True);
+        Assert.That(strikes, Is.GreaterThan(0));
         await RunSeconds(2);
     }
 
