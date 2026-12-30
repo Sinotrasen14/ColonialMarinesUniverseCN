@@ -18,6 +18,8 @@
   </ItemGroup>
   <Import Project="..\RobustToolbox\Imports\Lidgren.props" />
   <Import Project="..\RobustToolbox\Imports\Client.props" />
+  <!-- CMU14: plays the lobby's tutorial videos. Also listed in Resources/manifest.yml, for the launcher. -->
+  <Import Project="..\RobustToolbox\Imports\WebView.props" />
   <Import Project="..\RobustToolbox\Imports\Shared.props" />
   <ItemGroup>
     <ProjectReference Include="..\Content.Shared\Content.Shared.csproj" />

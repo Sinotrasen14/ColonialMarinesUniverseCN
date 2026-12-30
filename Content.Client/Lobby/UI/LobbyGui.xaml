@@ -96,6 +96,8 @@
                         <!-- Voting Popups -->
                         <BoxContainer Orientation="Vertical" SeparationOverride="4" Name="VoteContainer"
                                       Access="Public" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0 8" />
+                        <!-- CMU14: below the votes, so that a running vote is never pushed off the screen. -->
+                        <lineup:CMUTutorialVideoPanel Name="TutorialVideos" HorizontalAlignment="Left" />
                         <lineup:LobbyLineupPanel Name="Lineup" Access="Public" VerticalExpand="True"
                                                  HorizontalExpand="True" Margin="0 4 8 110" />
                     </BoxContainer>

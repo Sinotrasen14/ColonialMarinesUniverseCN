@@ -59,6 +59,9 @@ namespace Content.Client.Lobby.UI
             CollapseButton.OnPressed += _ => TogglePanel(false);
             ExpandButton.OnPressed += _ => TogglePanel(true);
 
+            // CMU14: the lineup fills the rest of the column.
+            Lineup.OnVisibilityChanged += _ => TutorialVideos.Suppressed = Lineup.Visible;
+
             SetUpLobbyCrt();
         }
 

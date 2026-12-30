@@ -119,6 +119,12 @@
       <BuildType Solution="Tools|*" Project="Release" />
     </Project>
   </Folder>
+  <Folder Name="/RobustToolbox/cefglue/">
+    <Project Path="RobustToolbox/cefglue/CefGlue/CefGlue.csproj">
+      <BuildType Solution="DebugOpt|*" Project="Debug" />
+      <BuildType Solution="Tools|*" Project="Release" />
+    </Project>
+  </Folder>
   <Folder Name="/RobustToolbox/XamlX/">
     <Project Path="RobustToolbox/XamlX/src/XamlX.IL.Cecil/XamlX.IL.Cecil.csproj">
       <BuildType Solution="DebugOpt|*" Project="Debug" />
@@ -146,6 +152,7 @@
     </Project>
     <Project Path="RobustToolbox/Robust.Client.IntegrationTests/Robust.Client.IntegrationTests.csproj" />
     <Project Path="RobustToolbox/Robust.Client.Tests/Robust.Client.Tests.csproj" />
+    <Project Path="RobustToolbox/Robust.Client.WebView/Robust.Client.WebView.csproj" />
     <Project Path="RobustToolbox/Robust.Client/Robust.Client.csproj" />
     <Project Path="RobustToolbox/Robust.Packaging.Tests/Robust.Packaging.Tests.csproj" />
     <Project Path="RobustToolbox/Robust.Packaging/Robust.Packaging.csproj" />
