@@ -62,13 +62,13 @@
       cell_slot: !type:ContainerSlot
       anprc_handset: !type:ContainerSlot
       storagebase: !type:Container
-  # same bag space as the old AN/PRC-55 pack. the fill card, antenna and cell slots are
+  # same bag space as a satchel (CMSatchel). the fill card, antenna and cell slots are
   # tried before the bag, so loading the set never loses a card into the pockets. the bag
   # stays open to anyone at a planted set, same as any dropped pack
   - type: Storage
     maxItemSize: Large
     grid:
-    - 0,0,4,1
+    - 0,0,14,1
   - type: ItemSlots
     slots:
       fill_card:
