@@ -44,6 +44,7 @@ public sealed partial class CMUAiHiveRuleSystem
 
             _swarm.AttackAllHumans(xeno);
             ScaleHealth(xeno, TestHealth);
+            MarkAiXeno(xeno);
             _testXenos.Add(xeno);
         }
 
@@ -112,6 +113,7 @@ public sealed partial class CMUAiHiveRuleSystem
     {
         base.Update(frameTime);
         UpdateOverlay();
+        UpdateCorpses();
         if (_testXenos.Count == 0 || Timing.CurTime < _nextTestAbilities)
             return;
 

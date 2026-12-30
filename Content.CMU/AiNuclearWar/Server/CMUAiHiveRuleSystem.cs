@@ -252,6 +252,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             _swarm.AttackAllHumans(xeno);
             _swarm.AvoidCombat(xeno, role == CMUAiHiveRole.Builder);
             ScaleHealth(xeno, rule.Health);
+            MarkAiXeno(xeno);
         }
     }
 

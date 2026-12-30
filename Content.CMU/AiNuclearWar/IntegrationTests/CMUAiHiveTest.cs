@@ -8,6 +8,7 @@ using Content.Server.CMU14.Round;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Server.GameTicking.Presets;
 using Content.Server.NPC.Components;
+using Content.Shared._RMC14.Gibbing;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared._RMC14.Xenonids.Bombard;
@@ -22,6 +23,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Gravity;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.NPC;
@@ -247,6 +249,42 @@ public sealed class CMUAiHiveTest : GameTest
         await Pair.RunSeconds(8);
         await Server.WaitAssertion(() =>
             Assert.That(Server.System<DamageableSystem>().GetTotalDamage(human).Float(), Is.Positive));
+    }
+
+    [Test]
+    public async Task BodiesOfTheAiHiveGoAway()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid body = default;
+        EntityUid other = default;
+        await Server.WaitAssertion(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-2, -2), new Vector2i(6, 2));
+            body = SEntMan.SpawnEntity("CMXenoRunner", map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            other = SEntMan.SpawnEntity("CMXenoRunner", map.GridCoords.Offset(new Vector2(4.5f, 0.5f)));
+            var boiler = SEntMan.SpawnEntity("RMCXenoBoiler", map.GridCoords.Offset(new Vector2(2.5f, 0.5f)));
+            var hive = Server.System<CMUAiHiveRuleSystem>();
+            hive.MarkAiXeno(body);
+            hive.MarkAiXeno(boiler);
+            Assert.That(SEntMan.GetComponent<RMCGibOnDeathComponent>(body).GibChance, Is.EqualTo(CMUAiHiveRuleSystem.CorpseGibChance));
+            Assert.That(SEntMan.GetComponent<RMCGibOnDeathComponent>(boiler).GibChance, Is.EqualTo(1));
+
+            // Not left to chance here.
+            foreach (var xeno in new[] { body, other })
+            {
+                SEntMan.RemoveComponent<RMCGibOnDeathComponent>(xeno);
+                Server.System<MobStateSystem>().ChangeMobState(xeno, MobState.Dead);
+            }
+        });
+        var time = (float) CMUAiHiveRuleSystem.CorpseTime.TotalSeconds;
+        await Pair.RunSeconds(time - 20);
+        await Server.WaitAssertion(() => Assert.That(SEntMan.EntityExists(body), Is.True));
+        await Pair.RunSeconds(30);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.EntityExists(body), Is.False);
+            Assert.That(SEntMan.EntityExists(other), Is.True, "Other xenos stay.");
+        });
     }
 
     [TestCase("CMXenoSpitter", 3)]
