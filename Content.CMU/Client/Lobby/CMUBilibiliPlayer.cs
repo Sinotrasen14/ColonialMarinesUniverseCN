@@ -27,10 +27,23 @@ public static class CMUBilibiliPlayer
     /// </summary>
     private static void OnBeforeBrowse(IBeforeBrowseContext context)
     {
-        if (!Uri.TryCreate(context.Url, UriKind.Absolute, out var uri) ||
-            uri.Scheme != Uri.UriSchemeHttps ||
-            !uri.Host.EndsWith(SiteSuffix, StringComparison.OrdinalIgnoreCase) ||
-            context.UserGesture && !uri.Host.Equals(PlayerHost, StringComparison.OrdinalIgnoreCase))
+        if (!IsAllowed(context.Url, context.UserGesture))
             context.DoCancel();
+    }
+
+    private static bool IsAllowed(string url, bool pressed)
+    {
+        try
+        {
+            // Not Uri.TryCreate: the client's sandbox does not allow UriKind.
+            var uri = new Uri(url);
+            return uri.Scheme == Uri.UriSchemeHttps &&
+                   uri.Host.EndsWith(SiteSuffix, StringComparison.OrdinalIgnoreCase) &&
+                   (!pressed || uri.Host.Equals(PlayerHost, StringComparison.OrdinalIgnoreCase));
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 }
