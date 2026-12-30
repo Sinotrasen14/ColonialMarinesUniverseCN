@@ -22,3 +22,4 @@ cmu-lobby-clock-docked-paused = 回合开始已暂停
 cmu-lobby-clock-docked-soon = 回合即将开始
 cmu-lobby-clock-docked-now = 回合现在开始
 cmu-lobby-clock-loading-map = 正在加载地图…
+cmu-lobby-qq-group = QQ群:133324041

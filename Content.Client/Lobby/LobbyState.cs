@@ -411,7 +411,9 @@ namespace Content.Client.Lobby
             // non-zero size is not the frame the layout has settled on, and latching there put the
             // clock up beside the action panel instead of in the gap. Recomputing also means the
             // default follows a window resize and the right-hand panel being collapsed.
-            var left = CmuPanelMetrics.LobbyActionColumnWidth;
+            // CMU14: the QQ group panel sits beside the action column, so the gap starts after it.
+            var qqPanel = Lobby!.QQGroupPanel;
+            var left = Math.Max(CmuPanelMetrics.LobbyActionColumnWidth, qqPanel.GlobalPosition.X + qqPanel.Size.X);
 
             // The right-hand screen's own edge, so the clock centres in the space actually left
             // rather than in a guess at it. Collapsed, there is no edge and the window is the limit.

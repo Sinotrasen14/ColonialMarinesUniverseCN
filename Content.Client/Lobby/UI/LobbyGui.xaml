@@ -26,62 +26,73 @@
                              It no longer matches the popup's 620 width: with the factions behind
                              JoinRoundWindow there are only four buttons left, and stretching them to
                              a vote popup's width would put back the empty space that move removed. -->
-                        <PanelContainer StyleClasses="CrtPanelTicked" HorizontalAlignment="Left" Name="LeftSideTop"
-                                        VerticalAlignment="Top">
-                            <BoxContainer Orientation="Vertical" SeparationOverride="5" MaxWidth="1040"
-                                          MinWidth="{x:Static cmu:CmuPanelMetrics.LobbyActionColumnWidth}">
-                                <!-- Ranked, not a grid of equals. Only one of Ready/Join is ever
-                                     visible - whichever it is, it is the thing you came here to do,
-                                     so it gets the full width and the taller box. Observe sits under
-                                     it at a smaller height: a real action, but not the one being
-                                     offered. Side by side at identical size they read as a choice
-                                     between two equivalent things, which they are not.
-                                     The four faction choices moved into JoinRoundWindow - they are
-                                     one decision taken once, not four permanent slots. -->
-                                <BoxContainer Name="ActionButtons" Orientation="Vertical" HorizontalExpand="True"
-                                              SeparationOverride="{x:Static cmu:CmuPanelMetrics.GroupSeparation}">
-                                    <!-- The clock, folded. The countdown is the button's own label so
-                                         this stays one control, not a panel inside the panel. -->
-                                    <Button Name="DockedClockButton" Access="Public"
-                                            ToolTip="{Loc 'cmu-lobby-clock-restore-tooltip'}"
-                                            HorizontalExpand="True" Visible="False"
-                                            MinHeight="{x:Static cmu:CmuPanelMetrics.Row}" />
-                                    <!-- CrtReadyToggle, not ButtonBig: this control's job is to say
-                                         which of two states you are in, and the shared button box
-                                         says only that it is pressable. CrtLobbyTheme withholds the
-                                         standard CRT button class from anything wearing this. -->
-                                    <Button Name="ReadyButton" Access="Public" ToggleMode="True"
-                                            Text="{Loc 'ui-lobby-ready-up-button'}"
-                                            StyleClasses="CrtReadyToggle" HorizontalExpand="True"
-                                            MinHeight="{x:Static cmu:CmuPanelMetrics.RowTall}" />
-                                    <!-- RMC14/AU -->
-                                    <Button Name="JoinRoundButton" Access="Public"
-                                            Text="{Loc 'cmu-lobby-join-round'}"
-                                            StyleClasses="ButtonBig" HorizontalExpand="True"
-                                            MinHeight="{x:Static cmu:CmuPanelMetrics.Row}"
-                                            Visible="False" />
-                                    <!-- CMU14: available before readying and during late join. -->
-                                    <lineup:CMUEventLobbyButtons />
-                                    <mentorship:CMUMentorLobbyButtons />
-                                    <!-- A rule, not just a gap. Ready/Join and Observe are ranked
-                                         rather than equal, and off-theme two stacked buttons of the
-                                         same fill read as one control without something between
-                                         them. -->
-                                    <PanelContainer StyleClasses="CrtDivider" />
-                                    <cc:UICommandButton Command="observe" Name="ObserveButton" Access="Public"
-                                                        Text="{Loc 'ui-lobby-observe-button'}"
-                                                        StyleClasses="ButtonBig" HorizontalExpand="True"
-                                                        MinHeight="{x:Static cmu:CmuPanelMetrics.RowCompact}"
-                                                        WindowType="{x:Type lobbyUi:ObserveWarningWindow}" />
-                                </BoxContainer>
+                        <BoxContainer Orientation="Horizontal" HorizontalAlignment="Left"
+                                      SeparationOverride="{x:Static cmu:CmuPanelMetrics.RowSeparation}">
+                            <PanelContainer StyleClasses="CrtPanelTicked" HorizontalAlignment="Left" Name="LeftSideTop"
+                                            VerticalAlignment="Top">
+                                <BoxContainer Orientation="Vertical" SeparationOverride="5" MaxWidth="1040"
+                                              MinWidth="{x:Static cmu:CmuPanelMetrics.LobbyActionColumnWidth}">
+                                    <!-- Ranked, not a grid of equals. Only one of Ready/Join is ever
+                                         visible - whichever it is, it is the thing you came here to do,
+                                         so it gets the full width and the taller box. Observe sits under
+                                         it at a smaller height: a real action, but not the one being
+                                         offered. Side by side at identical size they read as a choice
+                                         between two equivalent things, which they are not.
+                                         The four faction choices moved into JoinRoundWindow - they are
+                                         one decision taken once, not four permanent slots. -->
+                                    <BoxContainer Name="ActionButtons" Orientation="Vertical" HorizontalExpand="True"
+                                                  SeparationOverride="{x:Static cmu:CmuPanelMetrics.GroupSeparation}">
+                                        <!-- The clock, folded. The countdown is the button's own label so
+                                             this stays one control, not a panel inside the panel. -->
+                                        <Button Name="DockedClockButton" Access="Public"
+                                                ToolTip="{Loc 'cmu-lobby-clock-restore-tooltip'}"
+                                                HorizontalExpand="True" Visible="False"
+                                                MinHeight="{x:Static cmu:CmuPanelMetrics.Row}" />
+                                        <!-- CrtReadyToggle, not ButtonBig: this control's job is to say
+                                             which of two states you are in, and the shared button box
+                                             says only that it is pressable. CrtLobbyTheme withholds the
+                                             standard CRT button class from anything wearing this. -->
+                                        <Button Name="ReadyButton" Access="Public" ToggleMode="True"
+                                                Text="{Loc 'ui-lobby-ready-up-button'}"
+                                                StyleClasses="CrtReadyToggle" HorizontalExpand="True"
+                                                MinHeight="{x:Static cmu:CmuPanelMetrics.RowTall}" />
+                                        <!-- RMC14/AU -->
+                                        <Button Name="JoinRoundButton" Access="Public"
+                                                Text="{Loc 'cmu-lobby-join-round'}"
+                                                StyleClasses="ButtonBig" HorizontalExpand="True"
+                                                MinHeight="{x:Static cmu:CmuPanelMetrics.Row}"
+                                                Visible="False" />
+                                        <!-- CMU14: available before readying and during late join. -->
+                                        <lineup:CMUEventLobbyButtons />
+                                        <mentorship:CMUMentorLobbyButtons />
+                                        <!-- A rule, not just a gap. Ready/Join and Observe are ranked
+                                             rather than equal, and off-theme two stacked buttons of the
+                                             same fill read as one control without something between
+                                             them. -->
+                                        <PanelContainer StyleClasses="CrtDivider" />
+                                        <cc:UICommandButton Command="observe" Name="ObserveButton" Access="Public"
+                                                            Text="{Loc 'ui-lobby-observe-button'}"
+                                                            StyleClasses="ButtonBig" HorizontalExpand="True"
+                                                            MinHeight="{x:Static cmu:CmuPanelMetrics.RowCompact}"
+                                                            WindowType="{x:Type lobbyUi:ObserveWarningWindow}" />
+                                    </BoxContainer>
 
-                                <!-- Reference links share the action grid's metrics but sit under a
-                                     rule, so Rules doesn't read as another faction choice. -->
-                                <PanelContainer StyleClasses="CrtDivider" />
-                                <info:LinkBanner Name="LinkBanner" VerticalExpand="false" HorizontalExpand="True" />
-                                <RichTextLabel Name="PlaytimeComment" Visible="False" Access="Public" HorizontalAlignment="Center" />
-                            </BoxContainer>
-                        </PanelContainer>
+                                    <!-- Reference links share the action grid's metrics but sit under a
+                                         rule, so Rules doesn't read as another faction choice. -->
+                                    <PanelContainer StyleClasses="CrtDivider" />
+                                    <info:LinkBanner Name="LinkBanner" VerticalExpand="false" HorizontalExpand="True" />
+                                    <RichTextLabel Name="PlaytimeComment" Visible="False" Access="Public" HorizontalAlignment="Center" />
+                                </BoxContainer>
+                            </PanelContainer>
+                            <!-- CMU14: community QQ group, in its own panel beside the actions. The label
+                                 wears the same font as the action buttons, see SetUpLobbyCrt. -->
+                            <PanelContainer Name="QQGroupPanel" Access="Public" StyleClasses="CrtPanelTicked"
+                                            VerticalAlignment="Top">
+                                <Label Name="QQGroupLabel" Text="{Loc 'cmu-lobby-qq-group'}"
+                                       StyleClasses="CrtButtonLabel" VAlign="Center"
+                                       MinHeight="{x:Static cmu:CmuPanelMetrics.RowCompact}" />
+                            </PanelContainer>
+                        </BoxContainer>
                         <!-- Voting Popups -->
                         <BoxContainer Orientation="Vertical" SeparationOverride="4" Name="VoteContainer"
                                       Access="Public" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0 8" />
