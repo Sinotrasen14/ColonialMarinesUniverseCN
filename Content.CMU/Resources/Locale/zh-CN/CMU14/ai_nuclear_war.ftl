@@ -1,6 +1,7 @@
 cmu-ai-nw-title = 核战 · Nuclear War [AI异形]
 cmu-ai-nw-description = 所有玩家加入 GOVFOR，对抗由 AI 控制的虫巢。争夺三台磁盘打印机并引爆核弹，或者摧毁巢穴核心并清除剩余的异形。
 cmu-ai-nw-core-lost = 巢穴核心已被摧毁，虫巢不会再有增援。清除剩余的异形！
+cmu-ai-nw-core-regrown = 虫巢长出了新的核心，增援将再次到来！
 
 cmd-cmu-ai-xeno-desc = 在你的位置刷出 AI 异形，用于测试。它们会追杀同一地图上最近的玩家。
 cmd-cmu-ai-xeno-help = 用法：cmu-ai-xeno <drone|runner|defender|sentinel|warrior|lurker|spitter|hivelord|ravager|crusher|praetorian|boiler|builder> [数量 1-30]，cmu-ai-xeno limit [墙和门上限] [陷阱上限] [菌毯节点上限]，cmu-ai-xeno show 显示或隐藏它们在做什么，或 cmu-ai-xeno clear 清除
@@ -54,6 +55,8 @@ cmu-ai-hive-set-squadwait = 先到的队最多等几秒（{ $min }–{ $max }）
 cmu-ai-hive-apply = 应用
 cmu-ai-hive-invalid = 请输入 { $min } 到 { $max } 之间的数字。
 cmu-ai-hive-show = 显示/隐藏异形正在做什么
+cmu-ai-hive-regrow = 重建巢穴核心（核心被摧毁后可用）
+cmu-ai-hive-regrow-failed = 没有重建核心：原来的核心还在，或者星球上找不到异形出生点。
 cmu-ai-xeno-role-weeder = 铺毯
 cmu-ai-xeno-role-builder = 建造
 cmu-ai-xeno-role-diskbuilder = 磁盘建造

@@ -25,7 +25,7 @@ public sealed partial class NuclearWarSystem
 
     private void OnBombAdmin(Entity<CMUNuclearTargetComponent> ent, ref CMUNuclearAdminMsg args)
     {
-        if (!IsNuclearAdmin(args.Actor) || Objective() is not { } rule || rule.Target != ent.Owner)
+        if (!IsNuclearAdmin(args.Actor) || BombRule() is not { } rule || rule.Target != ent.Owner)
             return;
 
         switch (args.Action)

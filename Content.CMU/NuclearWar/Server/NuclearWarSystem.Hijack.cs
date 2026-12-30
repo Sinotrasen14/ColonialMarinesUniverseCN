@@ -1,3 +1,4 @@
+using Content.Server.GameTicking;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared.CMU14.Dropship;
 using Content.Shared.CMU14.NuclearWar;
@@ -19,6 +20,18 @@ public sealed partial class NuclearWarSystem
 
     /// <summary>The rule while its nuclear objectives are still in play.</summary>
     private CMUNuclearWarRuleComponent? Objective() => Active() is { Hijacked: false, BombDetonated: false } rule ? rule : null;
+
+    /// <summary>The rule while the bomb still works, which it also does once the round has been decided.</summary>
+    private CMUNuclearWarRuleComponent? BombRule()
+    {
+        if (GameTicker.RunLevel is not (GameRunLevel.InRound or GameRunLevel.PostRound))
+            return null;
+
+        var query = QueryActiveRules();
+        return query.MoveNext(out _, out _, out var rule, out _) && rule is { Hijacked: false, BombDetonated: false }
+            ? rule
+            : null;
+    }
 
     private void OnHijackAttempt(ref CMUDropshipHijackAttemptEvent ev)
     {

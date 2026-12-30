@@ -163,6 +163,7 @@ public sealed partial class NuclearWarSystem
 
     private void FinishCrashDetonation(CMUNuclearWarRuleComponent rule)
     {
+        rule.BombDetonated = true;
         if (rule.Target is not { } bomb || !Exists(bomb) || !_planet.IsOnPlanetLevel(Transform(bomb)))
         {
             Detonate(rule);

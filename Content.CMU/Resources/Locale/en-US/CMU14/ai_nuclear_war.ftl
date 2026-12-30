@@ -1,6 +1,7 @@
 cmu-ai-nw-title = Nuclear War [AI xenos]
 cmu-ai-nw-description = Every player joins GOVFOR against a hive run by AI. Fight over the three disk printers and set off the bomb, or destroy the hive core and clear out the remaining xenos.
 cmu-ai-nw-core-lost = The hive core has been destroyed, and the hive will get no more reinforcements. Clear out the remaining xenos!
+cmu-ai-nw-core-regrown = The hive has grown a new core and will get reinforcements again!
 
 cmd-cmu-ai-xeno-desc = Spawns AI xenos where you are, for testing. They hunt the nearest player on the same map.
 cmd-cmu-ai-xeno-help = Usage: cmu-ai-xeno <drone|runner|defender|sentinel|warrior|lurker|spitter|hivelord|ravager|crusher|praetorian|boiler|builder> [count 1-30], cmu-ai-xeno limit [walls and doors] [traps] [weed nodes], cmu-ai-xeno show to show or hide what they do, or cmu-ai-xeno clear
@@ -54,6 +55,8 @@ cmu-ai-hive-set-squadwait = Seconds the first squad waits for the others ({ $min
 cmu-ai-hive-apply = Apply
 cmu-ai-hive-invalid = Enter a number from { $min } to { $max }.
 cmu-ai-hive-show = Show or hide what the xenos do
+cmu-ai-hive-regrow = Grow a new core (once the old one is destroyed)
+cmu-ai-hive-regrow-failed = No new core: the old one still stands, or the planet has no xeno spawn marker.
 cmu-ai-xeno-role-weeder = Weeder
 cmu-ai-xeno-role-builder = Builder
 cmu-ai-xeno-role-diskbuilder = Disk builder

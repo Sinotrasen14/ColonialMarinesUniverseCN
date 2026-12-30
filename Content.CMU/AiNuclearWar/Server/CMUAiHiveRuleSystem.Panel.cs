@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using Content.Server.CMU14.NuclearWar;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.GameTicking.Components;
@@ -49,7 +51,47 @@ public sealed partial class CMUAiHiveRuleSystem
             };
         }
 
-        return new CMUAiHiveState(active, active && rule.Growing, values);
+        return new CMUAiHiveState(active, active && rule.Growing, FallenHive(out _, out _), values);
+    }
+
+    /// <summary>The hive that has lost its core, or never found a place for one.</summary>
+    private bool FallenHive([NotNullWhen(true)] out CMUAiHiveRuleComponent? rule, [NotNullWhen(true)] out CMUNuclearWarRuleComponent? war)
+    {
+        war = null;
+        var query = QueryActiveRules();
+        if (!query.MoveNext(out _, out _, out rule, out _) || !rule.Failed && !CoreGone(rule))
+            return false;
+
+        var wars = EntityQueryEnumerator<CMUNuclearWarRuleComponent, ActiveGameRuleComponent>();
+        return wars.MoveNext(out war, out _) && war.Target != null;
+    }
+
+    /// <summary>
+    ///     Grows a new core in place of the destroyed one, with the progress kept. A war that has been decided goes on
+    ///     for as long as the round lasts.
+    /// </summary>
+    public bool TryRegrow()
+    {
+        if (!FallenHive(out var rule, out var war))
+            return false;
+
+        var failed = rule.Failed;
+        if (!GrowCore(rule, war))
+        {
+            // Without a new core the xenos left still get their orders.
+            rule.Failed = failed;
+            return false;
+        }
+
+        rule.Failed = false;
+        rule.CoreLost = false;
+        rule.NextWave = TimeSpan.Zero;
+        // The round led past the old core.
+        rule.PatrolOrder = null;
+        rule.PatrolLegs.Clear();
+        war.Finished = false;
+        ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-ai-nw-core-regrown"));
+        return true;
     }
 
     /// <returns>False when the value is out of range, or there is no AI hive to change the progress of.</returns>

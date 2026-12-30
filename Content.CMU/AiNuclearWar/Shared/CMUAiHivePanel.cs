@@ -92,7 +92,7 @@ public static class CMUAiHiveSettings
 }
 
 [Serializable, NetSerializable]
-public sealed class CMUAiHiveState(bool active, bool growing, float[] values) : EuiStateBase
+public sealed class CMUAiHiveState(bool active, bool growing, bool fallen, float[] values) : EuiStateBase
 {
     /// <summary>An AI hive is in this round, so there is progress to change.</summary>
     public readonly bool Active = active;
@@ -100,9 +100,15 @@ public sealed class CMUAiHiveState(bool active, bool growing, float[] values) : 
     /// <summary>An AI xeno has died, so progress grows with time.</summary>
     public readonly bool Growing = growing;
 
+    /// <summary>The core is gone, so the hive can grow a new one.</summary>
+    public readonly bool Fallen = fallen;
+
     /// <summary>One for each <see cref="CMUAiHiveSetting"/>, in order.</summary>
     public readonly float[] Values = values;
 }
+
+[Serializable, NetSerializable]
+public sealed class CMUAiHiveRegrowMsg : EuiMessageBase;
 
 [Serializable, NetSerializable]
 public sealed class CMUAiHiveSetMsg(CMUAiHiveSetting setting, float value) : EuiMessageBase

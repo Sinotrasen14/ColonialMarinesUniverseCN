@@ -17,7 +17,8 @@ public enum CMUAiHiveRole : byte
 
 /// <summary>
 ///     Runs the hive of Nuclear War without players: grows a core at the xenos' spawn point, sends out waves of AI
-///     xenos sized by the humans on the planet, and stops for good once the core is destroyed.
+///     xenos sized by the humans on the planet, and stops once the core is destroyed, unless an admin
+///     has it grow a new one.
 /// </summary>
 [RegisterComponent]
 public sealed partial class CMUAiHiveRuleComponent : Component

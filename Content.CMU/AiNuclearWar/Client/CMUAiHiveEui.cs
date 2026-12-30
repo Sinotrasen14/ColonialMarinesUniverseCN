@@ -20,6 +20,7 @@ public sealed class CMUAiHiveEui : BaseEui
         _window = new CMUAiHiveWindow();
         _window.OnClose += OnWindowClosed;
         _window.OnSet += OnSet;
+        _window.Regrow.OnPressed += OnRegrow;
         _window.OpenCentered();
     }
 
@@ -36,17 +37,22 @@ public sealed class CMUAiHiveEui : BaseEui
 
         _window.OnClose -= OnWindowClosed;
         _window.OnSet -= OnSet;
+        _window.Regrow.OnPressed -= OnRegrow;
         _window.Close();
         _window = null;
     }
 
     private void OnWindowClosed() => SendMessage(new CloseEuiMessage());
+    private void OnRegrow(BaseButton.ButtonEventArgs args) => SendMessage(new CMUAiHiveRegrowMsg());
     private void OnSet(CMUAiHiveSetting setting, float value) => SendMessage(new CMUAiHiveSetMsg(setting, value));
 }
 
 public sealed class CMUAiHiveWindow : DefaultWindow
 {
     public event Action<CMUAiHiveSetting, float>? OnSet;
+
+    /// <summary>Only works once the core is gone.</summary>
+    public readonly Button Regrow = new() { Text = Loc.GetString("cmu-ai-hive-regrow"), Disabled = true };
 
     private readonly ProgressBar _bar = new() { MinValue = 0, MaxValue = CMUAiHiveProgress.Max, MinHeight = 28, HorizontalExpand = true };
     private readonly Label _barText = new() { HorizontalAlignment = HAlignment.Center, VerticalAlignment = VAlignment.Center };
@@ -96,6 +102,7 @@ public sealed class CMUAiHiveWindow : DefaultWindow
             {
                 new ScrollContainer { VerticalExpand = true, HorizontalExpand = true, HScrollEnabled = false, Children = { root } },
                 _feedback,
+                Regrow,
                 new CommandButton { Command = "cmu-ai-xeno show", Text = Loc.GetString("cmu-ai-hive-show") },
             },
         });
@@ -151,6 +158,7 @@ public sealed class CMUAiHiveWindow : DefaultWindow
             : Loc.GetString("cmu-ai-hive-inactive");
         _growth.Text = Loc.GetString(state.Growing ? "cmu-ai-hive-growing" : "cmu-ai-hive-not-growing");
         _growth.Visible = state.Active;
+        Regrow.Disabled = !state.Fallen;
         _buttons[(int) CMUAiHiveSetting.Progress].Disabled = !state.Active;
         var current = (int) CMUAiHiveProgress.Stage(progress);
         for (var i = 0; i < _stages.Length; i++)

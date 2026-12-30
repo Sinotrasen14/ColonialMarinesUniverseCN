@@ -221,7 +221,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
     private void OnInsert(Entity<CMUNuclearTargetComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !BombUser(args.User) || Objective() is not { Deadline: null } rule || rule.Target != ent.Owner)
+        if (args.Handled || !BombUser(args.User) || BombRule() is not { Deadline: null } rule || rule.Target != ent.Owner)
             return;
 
         var slot = DiskSlotOf(args.Used);
@@ -234,7 +234,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
     private void OnActivate(Entity<CMUNuclearTargetComponent> ent, ref InteractHandEvent args)
     {
-        if (args.Handled || Objective() is not { } rule || rule.Target != ent.Owner)
+        if (args.Handled || BombRule() is not { } rule || rule.Target != ent.Owner)
             return;
 
         // During the countdown the hive defuses, while everyone else can still watch the locked panel.
@@ -263,7 +263,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
 
     private void OnDisrupt(Entity<CMUNuclearTargetComponent> ent, ref NuclearWorkEvent args)
     {
-        if (args.Cancelled || args.Handled || Objective() is not { } rule || rule.Target != ent.Owner ||
+        if (args.Cancelled || args.Handled || BombRule() is not { } rule || rule.Target != ent.Owner ||
             !IsHiveFighter(args.User) || !rule.TryReverse(Timing.CurTime, args.Revision))
             return;
 
@@ -296,7 +296,13 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        if (Active(out var id) is not { } rule || Timing.CurTime < rule.NextUpdate)
+        if (Active(out var id) is not { } rule)
+        {
+            UpdateDecidedRound();
+            return;
+        }
+
+        if (Timing.CurTime < rule.NextUpdate)
             return;
 
         rule.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds(1);
@@ -347,18 +353,7 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         var collapse = rule.Cycle.SecondsLeft(Timing.CurTime);
         if (rule.Deadline != null)
         {
-            if (TickCountdown(rule))
-            {
-                RaiseNetworkEvent(new NuclearStatusEvent([], 0, true));
-                if (rule.Crash)
-                    FinishCrashDetonation(rule);
-                else
-                    DetonateAndContinue(rule);
-                return;
-            }
-
-            var left = (int) Math.Ceiling((rule.Deadline.Value - Timing.CurTime).TotalSeconds);
-            RaiseNetworkEvent(new NuclearStatusEvent([], Math.Max(left, 1), false) { CollapseSeconds = collapse });
+            RunCountdown(rule, collapse, rule.Crash);
             return;
         }
 
@@ -390,6 +385,35 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
         }
         RaiseNetworkEvent(status, ProgressViewers());
         UpdateOpenUis(rule);
+    }
+
+    /// <summary>Only the bomb still runs once the round has been decided.</summary>
+    private void UpdateDecidedRound()
+    {
+        if (BombRule() is not { Deadline: not null } rule || Timing.CurTime < rule.NextUpdate)
+            return;
+
+        rule.NextUpdate = Timing.CurTime + TimeSpan.FromSeconds(1);
+        RunCountdown(rule, 0, false);
+    }
+
+    private void RunCountdown(CMUNuclearWarRuleComponent rule, int collapse, bool decidesCrash)
+    {
+        if (TickCountdown(rule))
+        {
+            RaiseNetworkEvent(new NuclearStatusEvent([], 0, true));
+            if (decidesCrash)
+                FinishCrashDetonation(rule);
+            else
+                DetonateAndContinue(rule);
+            return;
+        }
+
+        if (rule.Deadline is not { } deadline)
+            return;
+
+        var left = (int) Math.Ceiling((deadline - Timing.CurTime).TotalSeconds);
+        RaiseNetworkEvent(new NuclearStatusEvent([], Math.Max(left, 1), false) { CollapseSeconds = collapse });
     }
 
     private void GrantStageReward(EntityUid uid, CMUNuclearPrinterComponent printer, int reward)
@@ -522,6 +546,16 @@ public sealed partial class NuclearWarSystem : GameRuleSystem<CMUNuclearWarRuleC
     private void Finish(CMUNuclearWarRuleComponent rule, CMURoundStatisticsWinner winner, string message)
     {
         rule.Finished = true;
+        // The bomb still works afterwards, but only counts down again if someone starts it again.
+        if (rule.Deadline != null)
+        {
+            rule.Deadline = null;
+            rule.FinalRevision++;
+            ResetCountdownEffects(rule);
+            if (!rule.BombDetonated)
+                RaiseNetworkEvent(new NuclearStatusEvent([], 0, false));
+        }
+
         _stats.RecordNuclearWar(winner, message);
         GameTicker.EndRound(Loc.GetString(message));
     }
