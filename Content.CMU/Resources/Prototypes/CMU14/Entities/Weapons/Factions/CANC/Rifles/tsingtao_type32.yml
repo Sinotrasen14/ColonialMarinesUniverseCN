@@ -1,0 +1,171 @@
+- type: entity
+  parent: [ CMBaseWeaponRifle, RMCBaseWeaponMagazineVisuals ]
+  id: CMUWeaponSMGTsingtaoType32
+  name: Tsingtao Type-32
+  description: A cheap pulse action submachinegun, chambered in 7.63x25 Mauser. Popular with Law Enforcement in the ICSC Colony of New China.
+  components:
+  - type: Sprite
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/TsingtaoT16.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/TsingtaoT16.rsi
+  - type: Gun
+    shotsPerBurst: 3
+    soundGunshot:
+      collection: AU14M41FireSound
+  - type: RMCSelectiveFire
+    baseFireModes:
+    - SemiAuto
+    - Burst
+    - FullAuto
+    recoilWielded: 1
+    recoilUnwielded: 1
+    scatterWielded: 5
+    scatterUnwielded: 14
+    baseFireRate: 5.7
+    burstScatterMult: 7
+    modifiers:
+      Burst:
+        fireDelay: 0.0999
+        maxScatterModifier: 1.75
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 6
+      FullAuto:
+        maxScatterModifier: 1.85
+        useBurstScatterMult: true
+        unwieldedScatterMultiplier: 2
+        shotsToMaxScatter: 4
+  - type: RMCWeaponAccuracy
+    accuracyMultiplier: 1.35
+    accuracyMultiplierUnwielded: 0.75
+  - type: MagazineAmmoProvider
+    autoEject: false
+    soundAutoEject: null
+  - type: WieldableSpeedModifiers
+    base: 0.725
+    light: 1
+    medium: 1
+    heavy: 1
+  - type: GunDamageModifier
+    multiplier: 1
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: CMUMagazineTsingtaoType32
+        insertSound: /Audio/_RMC14/Weapons/Guns/Reload/smg_reload.ogg
+        ejectSound: /Audio/_RMC14/Weapons/Guns/Reload/smg_unload.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - CMUMagazineTsingtaoType32
+          - CMUMagazineTsingtaoType32Poison
+
+- type: entity
+  parent: RMCMagazineSMGType19
+  id: CMUMagazineTsingtaoType32
+  name: Tsingtao Type-32 magazine (7.63x25mm Mauser)
+  description: A 50-round magazine for the Tsingtao Type-32.
+  components:
+  - type: Tag
+    tags:
+    - CMMagazineSmg
+    - CMUMagazineTsingtaoType32
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - CMUCartridgeTsingtaoType32
+    proto: CMUCartridgeTsingtaoType32
+    capacity: 50
+  - type: Sprite
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/TsingtaoT16.rsi
+    layers:
+    - state: magazine-0
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: RefillableByBulletBox
+    bulletType: null
+
+- type: entity
+  parent: CMUMagazineTsingtaoType32
+  id: CMUMagazineTsingtaoType32Poison
+  name: Tsingtao Type-32 poison magazine (7.63x25mm Mauser)
+  description: A 50-round magazine filled with poison-coated ammunition.
+  suffix: Poison
+  components:
+  - type: Tag
+    tags:
+    - CMMagazineSmg
+    - CMUMagazineTsingtaoType32Poison
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - CMUCartridgeTsingtaoType32Poison
+    proto: CMUCartridgeTsingtaoType32Poison
+    capacity: 50
+  - type: Sprite
+    sprite: CMU14/Weapons/Guns/CANC/Rifle/TsingtaoT16.rsi
+    layers:
+    - state: magazine-1
+      map: [ "enum.GunVisualLayers.Base" ]
+
+- type: entity
+  parent: CMCartridge10x20mm
+  id: CMUCartridgeTsingtaoType32
+  name: cartridge (7.63x25mm Mauser)
+  description: A 7.63x25mm Mauser cartridge for the Tsingtao Type-32.
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - CMUCartridgeTsingtaoType32
+  - type: CartridgeAmmo
+    proto: CMUBulletTsingtaoType32
+
+- type: entity
+  parent: CMCartridge10x20mm
+  id: CMUCartridgeTsingtaoType32Poison
+  name: poison cartridge (7.63x25mm Mauser)
+  description: A 7.63x25mm Mauser cartridge dipped in rat poison, don't get caught with this.
+  components:
+  - type: Tag
+    tags:
+    - Cartridge
+    - CMUCartridgeTsingtaoType32Poison
+  - type: CartridgeAmmo
+    proto: CMUBulletTsingtaoType32Poison
+
+- type: entity
+  parent: RMCBullet762x25mm
+  id: CMUBulletTsingtaoType32
+  name: bullet (7.63x25mm Mauser)
+
+- type: entity
+  parent: RMCBaseBullet
+  id: CMUBulletTsingtaoType32Poison
+  name: poison bullet (7.63x25mm Mauser)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 20
+        Poison: 15
+
+- type: Tag
+  id: CMUMagazineTsingtaoType32
+
+- type: Tag
+  id: CMUMagazineTsingtaoType32Poison
+
+- type: Tag
+  id: CMUCartridgeTsingtaoType32
+
+- type: Tag
+  id: CMUCartridgeTsingtaoType32Poison

@@ -9,3 +9,15 @@
     sprite: CMU14/Clothing/CANC/Helmets/Gk77.rsi
   - type: Clothing
     sprite: CMU14/Clothing/CANC/Helmets/Gk77.rsi
+
+- type: entity
+  parent: CMUCANCGk77Helmet
+  id: CMUCANCGk77HelmetCommando
+  name: Gk-92 Enhanced Combat Helmet
+  description: A redesigned version of the Gk-77, it features an integrated comms system and a night vision mount. Produced by the Jiangti Long Corporation.
+  components:
+  - type: CMArmor
+    melee: 30
+    bullet: 30
+    bio: 5
+    explosionArmor: 10

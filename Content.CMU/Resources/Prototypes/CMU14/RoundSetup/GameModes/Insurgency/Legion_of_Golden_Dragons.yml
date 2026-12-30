@@ -8,8 +8,17 @@
       roleplayText: cmu-insfor-faction-heavenly-kingdom-roleplay
       recruitedMessage: cmu-insfor-faction-heavenly-kingdom-recruited
       opposedGovforFactions:
+      - WEYU
+      - VAIPO
+      - HAZOPS
+      - USCM
       - UPP
       - RMC
+      - BEAR
+      - LACN
+      - CMBCIU
+      - ProdigySF
+      - WYPMC
       flagEntity: OrganSkeletonPersonHead
       statusIcon: RevolutionaryFaction
       jobStatusIcons:
@@ -20,7 +29,7 @@
       - AU14AnalyzerMachineCLF
       - CMUComputerIntelCLFClaimable
       - ComputerObjectivesCLF
-      - RMCTechTreeConsoleCLF
+      - CMUTechTreeConsoleLGD
       - CMFaxCLF
       - CMAutolathe
       - CrayonBox
@@ -30,27 +39,55 @@
         sections:
         - name: Field Armor
           entries:
+          - id: AU14ArmorArmyUPP
+            points: 5 
           - id: CMUCANCArmorT62
             max: 25
+            points: 10
           - id: AU14UPPArmorMinimalisticNRA
+            max: 25
+            points: 15
           - id: CMUCANCGk77Helmet
           - id: RMCHeadCapSPPPolBlack
         - name: Biological Warfare Protection
           entries:
-          - id: AU146B79
-            max: 25
           - id: AU14NRAT79
+            points: 25
+          - id: AU146B79
+            max: 10
+            points: 15
+          - id: CMUMaskGas
+          - id: CMUMaskGasBlack
+          - id: CMUGasMaskFilterUPP
           - id: RMCMaskGasSPP
         - name: Field Equipment
           entries:
-          - id: AU14BeltMarineUPP
-          - id: AU14BeltUtilityGeneralUPP
+          - id: RuMCUPPNavalInfantryBeltAmmo
+          - id: RuMCUPPNavalInfantryBeltGeneral
           - id: AU14WebbingDropPouchUPP
           - id: AU14WebbingMagazine
           - id: CMAdvFirstAidKitFilled
+            points: 15
           - id: CMFirstAidKitFilled
+            points: 15
           - id: RMCFlashlight
           - id: AU14CLFHeadset
+          - id: RuMCUPPNavalInfantrySatchel
+            points: 5
+          - id: AU14UPPAmmoPouch
+            points: 5
+          - id: ANPRCFillCardCLF
+            amount: 3
+            points: 0
+            max: 3
+          - id: ANPRC117GRadioCLFFilled
+            amount: 2
+            points: 10
+            max: 2
+          - id: AU14TattooGun
+            amount: 2
+          - id: AU14TattooInkCartridge
+            points: 3
       - name: Legionary Uniform Vendor
         baseModel: AU14CivilianClothingVendor
         sections:
@@ -62,8 +99,11 @@
           - id: AU14GogglesM60
           - id: CMBootsBlackFilled
           - id: CMBootsBrownFilled
-          - id: CMBootsGreyFilled
-      - name: Legion of the Golden Dragon CANC Armory Vendor
+        - name: Rank Pins
+          entries:
+          - id: CMUChevronLGDRecruit
+          - id: CMUChevronLGDPrivate
+      - name: Legionionary Armory Vendor
         baseModel: AU14AircrewWeaponsVendor
         sections:
         - name: Main Arms
@@ -71,20 +111,25 @@
           - id: CMUWeaponRifleLW317
             points: 5
           - id: CMUWeaponRifleLW317DMR
-            points: 5
-            max: 15
+            points: 25
+            max: 2
           - id: CMUMagazineSMGLW317
             points: 2
-          - id: CMUMagazineSMGLW317AP
-            points: 3
-            max: 30
+          - id: CMUMagazineSMGLW317Poison
+            points: 4
+            max: 10
           - id: CM14WeaponRifleType45
             points: 5
+            max: 4
           - id: RMCMagazineRifleAK40476x38
             points: 2
+            max: 10
           - id: RMCMagazineRifleAK40476x38Poison
+            points: 4
+            max: 2
+          - id: RMCMagazineRifleAK40476x38AP
             points: 3
-            max: 35
+            max: 15
           - id: RMCWeaponLMGQYJ72
             points: 45
           - id: RMCMagazineLMGQYJ72
@@ -102,18 +147,41 @@
             points: 20
           - id: RMCRocketHJRA12AT
             amount: 15
-            points: 9
+            points: 5
           - id: RMCRocketHJRA12HE
             amount: 15
-            points: 15
+            points: 5
           - id: RMCRocketHJRA12Incen
             amount: 15
             points: 15
+        - name: Long Range Artillery
+          entries:
+          - id: RMCMortarEquipmentCase
+            amount: 1
+            points: 25
+            max: 1
+          - id: CMUMortarShellWP
+            amount: 30
+            points: 30
+            max: 30
         - name: Explosives
           entries:
           - id: AU14PacketGrenadeNeuroRMCFilled
             points: 30
           - id: AU14PacketGrenadeSmokePoisonUPPFilled
             points: 15
-          - id: AU14GrenadeHighExplosiveUPP
-            points: 25
+          - id: AU14PacketGrenadeHiExplosiveUPPFilled
+            points: 25  
+      roleLoadouts:
+      - role: AU14JobCLFCellLeader
+        contents:
+        - CMUChevronLGDCaptain
+      - role: AU14JobCLFPhysician
+        contents:
+        - CMUChevronLGDLieutenant
+      - role: AU14JobCLFSapper
+        contents:
+        - CMUChevronLGDMasterCorporal
+      - role: AU14JobCLFRadioOperator
+        contents:
+        - CMUChevronLGDSergeant

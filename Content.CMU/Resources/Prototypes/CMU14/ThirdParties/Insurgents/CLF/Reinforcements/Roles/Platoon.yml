@@ -36,7 +36,7 @@
   setPreference: true
   ignoreAllegiance: true
   ranks:
-    RMCRankCivilian: []
+    UPP_SeniorLieutenant: []
   startingGear: CMUGearCLFPlatoonKommissar
   spawnMenuRoleName: CLF Reinforcement Platoon Kommissar
   icon: "CMJobIconEmpty"
@@ -73,10 +73,18 @@
     gloves: RMCHandsVeteranSPP
     shoes: RMCBootsSPPFilled
     belt: RMCBeltHolsterRevolverZHNK72Fill
-    back: CMSatchel
+    back: RuMCUPPNavalInfantrySatchel
     suitstorage: CMUWeaponRifleType317
     id: AU14IDCardColonyColonist
-    pocket1: RMCPouchAutoinjectorFill
+    pocket1: RuMCUPPPouchMagazineFill
+    pocket2: RuMCUPPPouchIFAKFill
+  storage:
+    back:
+    - CMFirstAidKitFilled
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
+    - CMUMagazineSMGLW317
 
 - type: job
   parent: CMUJobCLFPlatoonKommissar
@@ -147,7 +155,7 @@
   setPreference: true
   ignoreAllegiance: true
   ranks:
-    RMCRankCivilian: []
+    UPP_Private: []
   startingGear: CMUGearCLFPlatoonCombatLifesaver
   spawnMenuRoleName: CLF Reinforcement Platoon Combat Lifesaver
   icon: "CMJobIconEmpty"
@@ -186,9 +194,13 @@
     shoes: RMCBootsSPPFilled
     suitstorage: CMUWeaponRifleType317
     belt: CMBeltMedicBagFilled
-    back: RMCSatchelSPPMedic
-    pocket1: RMCPouchMedkitFillSPP
+    back: RuMCUPPNavalInfantrySatchel
+    pocket1: RuMCUPPPouchMagazineFill
+    pocket2: RuMCUPPPouchIFAKFill
     id: AU14IDCardColonyColonist
+  storage:
+    back:
+    - CMFirstAidKitFilled
 
 - type: job
   parent: CMJobBase
@@ -224,7 +236,7 @@
   setPreference: true
   ignoreAllegiance: true
   ranks:
-    RMCRankCivilian: []
+    UPP_Private: []
   startingGear: CMUGearCLFPlatoonRifleman
   spawnMenuRoleName: CLF Reinforcement Platoon Rifleman
   icon: "CMJobIconEmpty"
@@ -261,12 +273,15 @@
     gloves: RMCHandsVeteranSPP
     shoes: RMCBootsSPPFilled
     suitstorage: CMUWeaponRifleType317
-    belt: RMCType71BeltFilled
-    back: RMCSatchelSPPRifleman
+    belt: RuMCUPPNavalInfantryBeltAmmoGrenade
+    back: RuMCUPPNavalInfantrySatchel
     id: AU14IDCardColonyColonist
-    pocket1: RMCPouchAutoinjectorFill
+    pocket1: RuMCUPPPouchMagazineFill
+    pocket2: RuMCUPPPouchIFAKFill
   storage:
     back:
+    - CMFirstAidKitFilled
+    belt:
     - CMUMagazineSMGLW317
     - CMUMagazineSMGLW317
     - CMUMagazineSMGLW317
