@@ -19,6 +19,7 @@ SQLite continues to use the standalone save path.
 ```sql
 GRANT SELECT, INSERT, UPDATE ON TABLE cmu_tracker_coverage TO cm14_pve;
 GRANT SELECT, INSERT, DELETE ON TABLE cmu_playtime_receipt TO cm14_pve;
+GRANT SELECT, INSERT, UPDATE ON TABLE cmu_saved_loadouts TO cm14_pve;
 GRANT EXECUTE ON FUNCTION cmu_credit_playtime(uuid, jsonb) TO cm14_pve;
 ```
 
@@ -40,6 +41,9 @@ Independent character slots and action bars can save separately. When two sessio
 slot, including its loadout, or the same action bar, the stale session receives a warning.
 Copy unsaved edits before reconnecting. Construction favorites merge additions and removals.
 This does not recover historical overwrites.
+
+Loadouts saved at the automated loadout vendors are one row per player, read when they open a vendor.
+The latest change wins, so a server that writes late after an outage never replaces newer loadouts.
 
 ## Verification
 

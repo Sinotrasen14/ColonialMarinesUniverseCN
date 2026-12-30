@@ -68,6 +68,15 @@ namespace Content.Server.Database
                             CONSTRAINT "PK_cmu_antag_pity" PRIMARY KEY (player_user_id)
                         );
                         """);
+                    // CMU14: same for the raw cmu_saved_loadouts table, mirrors 20261226120000_CmuSavedLoadouts.
+                    prefsCtx.Database.ExecuteSqlRaw("""
+                        CREATE TABLE IF NOT EXISTS cmu_saved_loadouts (
+                            player_user_id TEXT NOT NULL,
+                            data BLOB NOT NULL,
+                            modified bigint NOT NULL DEFAULT 0,
+                            CONSTRAINT "PK_cmu_saved_loadouts" PRIMARY KEY (player_user_id)
+                        );
+                        """);
                 }
                 else
                     prefsCtx.Database.Migrate();

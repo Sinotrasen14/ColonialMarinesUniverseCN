@@ -16,6 +16,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Configuration;
 using Robust.Shared.IoC;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Client.CMU14.Interface;
@@ -41,6 +42,7 @@ public sealed partial class CmuPanelPreviewSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
 
     /// <summary>
     ///     Wait before opening: the UI root exists well before the lobby has finished building
@@ -109,7 +111,8 @@ public sealed partial class CmuPanelPreviewSystem : EntitySystem
                     _atm.Open();
                     break;
                 default:
-                    OpenYautjaPreview(part.ToLowerInvariant(), ref opened);
+                    if (!OpenLoadoutPreview(part.ToLowerInvariant(), ref opened))
+                        OpenYautjaPreview(part.ToLowerInvariant(), ref opened);
                     break;
             }
         }

@@ -541,5 +541,10 @@ public enum LogType
     /// A third party was called in from a console.
     /// </summary>
     CMUThirdPartyCall = 20000,
+
+    /// <summary>
+    /// A kit was printed, saved, changed, shared or imported at an automated loadout vendor, or an admin used the loadout window.
+    /// </summary>
+    CMULoadoutVendor = 20001,
     // cmu edit end
 }

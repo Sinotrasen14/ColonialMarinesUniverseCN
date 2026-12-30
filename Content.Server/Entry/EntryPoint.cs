@@ -216,6 +216,9 @@ namespace Content.Server.Entry
             {
                 _playTimeTracking.Shutdown();
                 _performanceDiagnostics.Shutdown();
+                // CMU14: saved loadouts still being written.
+                if (_entSys.TryGetEntitySystem(out Content.Server.CMU14.Vendors.Loadouts.CMULoadoutStorageSystem? loadouts))
+                    loadouts.Flush();
                 _dbManager.Shutdown();
             }
 

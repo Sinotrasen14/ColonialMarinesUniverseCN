@@ -5,6 +5,17 @@ namespace Content.Shared.Storage.EntitySystems;
 
 public abstract partial class SharedStorageSystem
 {
+    /// <summary>Resizes a storage at runtime. What it already holds keeps its place, so only grow one in use.</summary>
+    public void CMUSetGrid(Entity<StorageComponent?> storage, Box2i grid)
+    {
+        if (!Resolve(storage, ref storage.Comp))
+            return;
+
+        storage.Comp.Grid.Clear();
+        storage.Comp.Grid.Add(grid);
+        UpdateOccupied((storage, storage.Comp));
+    }
+
     /// <summary>
     /// A short-lived placement snapshot for checking multiple saved positions.
     /// Rebuild for each UI update so moves and storage-specific shapes stay live.

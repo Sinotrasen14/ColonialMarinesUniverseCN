@@ -6,8 +6,8 @@ namespace Content.Shared._RMC14.Attachable.Systems;
 
 public sealed partial class AttachableHolderSystem
 {
-    private const string CMUSlingRailSlot = "rmc-aslot-rail";
-    private const string CMUSlingUnderbarrelSlot = "rmc-aslot-underbarrel";
+    public const string CMUSlingRailSlot = "rmc-aslot-rail";
+    public const string CMUSlingUnderbarrelSlot = "rmc-aslot-underbarrel";
     public const string CMUSlingSlot = "cmu-aslot-sling";
 
     public bool HasCMUSling(EntityUid item)

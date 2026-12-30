@@ -1,0 +1,209 @@
+# Automated loadout vendors.
+# Players save what they wear under a role and print it later as a kit case. With economy: Vendors it is bought
+# from the gear vendors on the same grid (inside linkRange when set) exactly as if vended by hand;
+# with economy: Free it is spawned. Vendors with restrictToCategoryJobs only open for the jobs of their roles.
+# They list both sides' roles unless they set their own categories.
+
+- type: entity
+  abstract: true
+  id: CMULoadoutVendorMachineBase
+  name: automated loadout vendor
+  description: An automated rack hooked up to the nearby gear vendors. Save what you are wearing, then have it packed into a kit case from their stock.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+        - BulletImpassable
+  - type: Tag
+    tags:
+    - Structure
+  - type: Sprite
+    # Stands in until the vendor has its own.
+    sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
+    layers:
+    - state: base
+      map: [ "enum.CMULoadoutVendorVisuals.State" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMULoadoutVendorVisuals.State:
+        enum.CMULoadoutVendorVisuals.State:
+          On: { state: base }
+          Off: { state: "off" }
+  - type: ApcPowerReceiver
+    powerLoad: 300
+  - type: RMCPowerReceiver
+    idleLoad: 300
+    activeLoad: 300
+    channel: Equipment
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.CMULoadoutVendorUi.Key:
+        type: CMULoadoutVendorBui
+        interactionRange: 2.5
+  - type: ActivatableUI
+    key: enum.CMULoadoutVendorUi.Key
+  - type: ActivatableUIRequiresAccess
+  - type: WallMount
+    arc: 360
+  - type: InteractedBlacklist
+    blacklist:
+      components:
+      - Xeno
+  - type: RMCMesonsNonviewable
+  - type: CMULoadoutVendor
+    restrictToCategoryJobs: true
+    categories:
+    - CMULoadoutPlatCo
+    - CMULoadoutAdjutant
+    - CMULoadoutPlatOp
+    - CMULoadoutAdvisor
+    - CMULoadoutOfficerIntel
+    - CMULoadoutOfficerMedical
+    - CMULoadoutOfficerMP
+    - CMULoadoutOfficerEngi
+    - CMULoadoutOfficerLogistics
+    - CMULoadoutDSPilot
+    - CMULoadoutGunshipPilot
+    - CMULoadoutFighterPilot
+    - CMULoadoutFighterSystemsOfficer
+    - CMULoadoutDCC
+    - CMULoadoutVehicleCommander
+    - CMULoadoutVehicleCrewman
+    - CMULoadoutMilitaryDoctor
+    - CMULoadoutNurse
+    - CMULoadoutMilitaryPoliceMan
+    - CMULoadoutEngineeringTech
+    - CMULoadoutAuxTech
+    - CMULoadoutMortarOperator
+    - CMULoadoutDroneOperator
+    - CMULoadoutAuxSupportSynth
+    - CMULoadoutWorkingJoe
+    - CMULoadoutCombatCorrespondent
+    - CMULoadoutSectionSergeant
+    - CMULoadoutSquadSergeant
+    - CMULoadoutRadioTelephoneOperator
+    - CMULoadoutSquadRifleman
+    - CMULoadoutSquadAutomaticRifleman
+    - CMULoadoutWeaponsSpecialist
+    - CMULoadoutSquadCombatTech
+    - CMULoadoutPlatoonCorpsman
+
+- type: entity
+  parent: CMULoadoutVendorMachineBase
+  id: CMULoadoutVendorGOVFOR
+  name: GOVFOR automated loadout vendor
+  components:
+  - type: AccessReader
+    access: [ [ "AU14AccessGovfor" ], [ "AU14AccessGovforSquad" ] ]
+  - type: CMULoadoutVendor
+    network: cmu-loadout-network-govfor
+
+- type: entity
+  parent: CMULoadoutVendorMachineBase
+  id: CMULoadoutVendorOPFOR
+  name: OPFOR automated loadout vendor
+  components:
+  - type: AccessReader
+    access: [ [ "AU14AccessOpfor" ], [ "AU14AccessOpforSquad" ] ]
+  - type: CMULoadoutVendor
+    network: cmu-loadout-network-opfor
+    accentColor: "#A14949"
+
+# General use: every role, any job. For sandbox, events and generic game modes.
+- type: entity
+  parent: CMULoadoutVendorMachineBase
+  id: CMULoadoutVendorGeneral
+  components:
+  - type: CMULoadoutVendor
+    network: cmu-loadout-network-general
+    restrictToCategoryJobs: false
+    categories:
+    - CMULoadoutGeneral
+    - CMULoadoutPlatCo
+    - CMULoadoutAdjutant
+    - CMULoadoutPlatOp
+    - CMULoadoutAdvisor
+    - CMULoadoutOfficerIntel
+    - CMULoadoutOfficerMedical
+    - CMULoadoutOfficerMP
+    - CMULoadoutOfficerEngi
+    - CMULoadoutOfficerLogistics
+    - CMULoadoutDSPilot
+    - CMULoadoutGunshipPilot
+    - CMULoadoutFighterPilot
+    - CMULoadoutFighterSystemsOfficer
+    - CMULoadoutDCC
+    - CMULoadoutVehicleCommander
+    - CMULoadoutVehicleCrewman
+    - CMULoadoutMilitaryDoctor
+    - CMULoadoutNurse
+    - CMULoadoutMilitaryPoliceMan
+    - CMULoadoutEngineeringTech
+    - CMULoadoutAuxTech
+    - CMULoadoutMortarOperator
+    - CMULoadoutDroneOperator
+    - CMULoadoutAuxSupportSynth
+    - CMULoadoutWorkingJoe
+    - CMULoadoutCombatCorrespondent
+    - CMULoadoutSectionSergeant
+    - CMULoadoutSquadSergeant
+    - CMULoadoutRadioTelephoneOperator
+    - CMULoadoutSquadRifleman
+    - CMULoadoutSquadAutomaticRifleman
+    - CMULoadoutWeaponsSpecialist
+    - CMULoadoutSquadCombatTech
+    - CMULoadoutPlatoonCorpsman
+
+- type: entity
+  parent: CMULoadoutVendorGeneral
+  id: CMULoadoutVendorGeneralFree
+  suffix: Free
+  description: An automated rack with its own unlimited stock. Save what you are wearing, then have it rebuilt for you.
+  components:
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: CMULoadoutVendor
+    economy: Free
+    requireOwnId: false
+
+# What a loadout vendor prints. Filled, named and sized to its kit by CMULoadoutBuilderSystem, so one spawned by hand is empty.
+- type: entity
+  parent: RMCCaseBase
+  id: CMULoadoutKitCase
+  name: loadout kit
+  description: "A large case packed by an automated loadout vendor.\n\nNOTE: You cannot put items back inside this case."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/loadout_kits.rsi
+  - type: Icon
+    sprite: _RMC14/Objects/loadout_kits.rsi
+  - type: Item
+    size: Ginormous
+    sprite: _RMC14/Objects/Storage/guncase.rsi
+  # A burden carried or dragged.
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: Storage
+    maxItemSize: Colossal
+  - type: RemoveOnlyStorage
