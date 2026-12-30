@@ -232,8 +232,8 @@ public sealed class NuclearWarTest
             printer.Disks.Clear();
             Assert.That(printer.CompleteStageAndGetReward(TimeSpan.FromHours(1)), Is.Zero);
         }
-        // Three printers of five stages: 4 x 375 + 1875 each, before scaling with the players online.
-        Assert.That(total, Is.EqualTo(10125));
+        // Three printers of five stages: 4 x 500 + 1000 each.
+        Assert.That(total, Is.EqualTo(9000));
     }
 
     [Test]
@@ -311,17 +311,6 @@ public sealed class NuclearWarTest
         Assert.That(drill.Revision, Is.Not.EqualTo(revision));
         Assert.That(drill.CollectIncome(At(1000)), Is.Zero);
         Assert.That(drill.Repair.RequiredTool.Id, Is.EqualTo("Welding"));
-    }
-
-    [TestCase(0, 0, 0)]
-    [TestCase(1, 18, 93)]
-    [TestCase(20, 375, 1875)]
-    [TestCase(37, 693, 3468)]
-    [TestCase(100, 1875, 9375)]
-    public void StageRewardsFollowPlayersOnline(int players, int stage, int final)
-    {
-        Assert.That(NuclearRules.ScaledReward(NuclearRules.StageReward, players), Is.EqualTo(stage));
-        Assert.That(NuclearRules.ScaledReward(NuclearRules.FinalStageReward, players), Is.EqualTo(final));
     }
 
     [Test]

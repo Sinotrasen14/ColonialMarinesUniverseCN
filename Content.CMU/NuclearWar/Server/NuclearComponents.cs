@@ -128,7 +128,7 @@ public sealed partial class CMUNuclearPrinterComponent : Component
         return (float) ((Completed + fraction) / Total);
     }
 
-    /// <summary>Returns the reward before <see cref="NuclearRules.ScaledReward"/>, or 0 if no stage finished.</summary>
+    /// <summary>Returns the reward, or 0 if no stage finished.</summary>
     public int CompleteStageAndGetReward(TimeSpan now)
     {
         if (StageEnd is not { } end || now < end || Completed >= Total)

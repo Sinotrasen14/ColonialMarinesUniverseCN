@@ -30,12 +30,10 @@ public static class NuclearRules
     public const int TowerTakeoverMinutes = 30;
     /// <summary>Govfor's requisitions budget when Crash starts. After that only the printers and drills pay.</summary>
     public const int CrashStartingFunds = 1000;
-    /// <summary>What finishing a printer stage pays with <see cref="RewardPlayers"/> online; see <see cref="ScaledReward"/>.</summary>
-    public const int StageReward = 375;
-    public const int FinalStageReward = 1875;
-    public const int RewardPlayers = 20;
-    /// <summary>A stage reward in proportion to the players online.</summary>
-    public static int ScaledReward(int reward, int players) => reward * players / RewardPlayers;
+    /// <summary>What finishing a printer stage pays, however many players are online.</summary>
+    public const int StageReward = 500;
+    /// <summary>What the printer's last stage pays instead.</summary>
+    public const int FinalStageReward = 1000;
     /// <summary>One slot per <paramref name="perSlot"/> govfor and never less than one; null when that is 0, for no quota.</summary>
     public static int? QuotaSlots(int govfor, int perSlot) => perSlot <= 0 ? null : Math.Max(1, govfor / perSlot);
     /// <summary>Whether so many living govfor call for a Queen: more than <paramref name="needed"/>, or any number when that is 0.</summary>
