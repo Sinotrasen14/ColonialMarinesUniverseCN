@@ -358,7 +358,7 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     continue;
                 }
                 // CNCMU: the AI hive melts what it passes, and breaks sentries and mounted guns.
-                if (TryAnswerCall(member, agent) || TryBreach(member, agent) || TrySmash(member, agent) || TryMeltNearby(member, agent, targetAnchor) || TryAttackWeapon(member, agent, controller))
+                if (TryAnswerCall(member, agent) || TryMakeRoom(member, agent) || TryBreach(member, agent) || TrySmash(member, agent) || TryMeltNearby(member, agent, targetAnchor) || TryAttackWeapon(member, agent, controller))
                     continue;
                 ThinkOrder(member, agent, targetAnchor, controller, i);
             }

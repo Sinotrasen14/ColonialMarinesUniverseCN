@@ -406,6 +406,7 @@ public sealed partial class CMUReconstructionControl : Control
             Project(new Vector3(point - (Vector2) scene.Origin, floor)));
         DrawContacts(handle);
         _entities.System<NuclearWar.NuclearHudSystem>().DrawMapStatus(handle, PixelSizeBox, UIScale);
+        _entities.System<AiNuclearWar.CMUAiHiveMapSystem>().DrawMap(handle, PixelSizeBox, UIScale); // CNCMU
     }
     private void DrawMarker(DrawingHandleScreen handle, Vector2i tile, Color color, string text)
     {

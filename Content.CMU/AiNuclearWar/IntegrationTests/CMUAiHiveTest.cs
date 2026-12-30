@@ -569,6 +569,7 @@ public sealed class CMUAiHiveTest : GameTest
         var map = await Pair.CreateTestMap();
         var windows = new List<EntityUid>();
         EntityUid drone = default;
+        EntityUid runner = default;
         await Server.WaitPost(() =>
         {
             LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-12, -2), new Vector2i(9, 2));
@@ -585,7 +586,7 @@ public sealed class CMUAiHiveTest : GameTest
             var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
             var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
             var away = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-10.5f, 0.5f)));
-            var runner = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
+            runner = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
             swarm.AttackAllHumans(runner);
             swarm.SetMelting(runner, CMUMeltTargets.Blocking);
             swarm.GiveHunt(runner, swarm.HuntMob(SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(8.5f, 0.5f)))));
@@ -598,18 +599,24 @@ public sealed class CMUAiHiveTest : GameTest
 
         var called = false;
         var melted = false;
+        var trace = new List<string>();
         for (var i = 0; i < 40 && !melted; i++)
         {
             await Pair.RunSeconds(1.5f);
             await Server.WaitPost(() =>
             {
-                called |= SEntMan.GetComponent<CMUSwarmAgentComponent>(drone).AcidCall != null;
+                var agent = SEntMan.GetComponent<CMUSwarmAgentComponent>(drone);
+                called |= agent.AcidCall != null;
+                trace.Add($"drone {SEntMan.GetComponent<TransformComponent>(drone).LocalPosition} called {agent.AcidCall != null} " +
+                          $"stand {agent.AcidCallStand.Position} melts {agent.MeltTarget != null} " +
+                          $"plasma {SEntMan.GetComponent<XenoPlasmaComponent>(drone).Plasma} " +
+                          $"runner {SEntMan.GetComponent<TransformComponent>(runner).LocalPosition}");
                 melted = windows.Any(window => Server.System<SharedXenoAcidSystem>().IsMelted(window));
             });
         }
 
         Assert.That(called, Is.True, "Nobody was called.");
-        Assert.That(melted, Is.True, "The one that was called did not melt anything.");
+        Assert.That(melted, Is.True, "The one that was called did not melt anything.\n" + string.Join("\n", trace));
     }
 
     [TestCase(true)]
