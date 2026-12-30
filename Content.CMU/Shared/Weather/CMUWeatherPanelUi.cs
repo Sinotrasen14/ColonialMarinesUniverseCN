@@ -1,4 +1,3 @@
-using Content.Shared.CMU14.Weather;
 using Content.Shared.Eui;
 using Robust.Shared.Serialization;
 
@@ -15,9 +14,7 @@ public sealed record CMUWeatherPanelEvent(
     string Name,
     string Weather,
     int DurationSeconds,
-    CMUWeatherScreenOverlay Overlay,
     CMUWeatherWarningMode WarningMode,
-    CMUWeatherSirenKind? Siren,
     bool Damaging);
 
 [Serializable, NetSerializable]
@@ -28,7 +25,6 @@ public sealed record CMUWeatherPanelCycle(
     CMUWeatherCycleState State,
     string? CurrentEvent,
     int SecondsLeft,
-    CMUWeatherScreenOverlay Overlay,
     bool FirstDropComplete,
     bool Paused,
     int WarnSeconds,
@@ -37,8 +33,7 @@ public sealed record CMUWeatherPanelCycle(
     int CheckVarianceSeconds,
     float StartChance,
     List<CMUWeatherPanelEvent> Events,
-    int WeatherSirens,
-    int StormSirens);
+    int Sirens);
 
 [Serializable, NetSerializable]
 public sealed class CMUWeatherPanelState(
@@ -63,16 +58,17 @@ public sealed record CMUWeatherPanelCustomEvent(
     string Weather,
     string Name,
     int DurationSeconds,
-    CMUWeatherScreenOverlay Overlay,
     CMUWeatherWarningMode WarningMode,
-    CMUWeatherSirenKind? Siren,
     float LightningChance,
     int FireSmothering,
     bool CleansDecals,
     string? DamageType,
     float DamagePerSecond,
     float XenoDamageMultiplier,
-    string? EffectMessage);
+    string? EffectMessage,
+    string? BuildUpWeather,
+    int BuildUpSeconds,
+    float StrikeChance);
 
 [Serializable, NetSerializable]
 public abstract class CMUWeatherPanelMessage : EuiMessageBase;
@@ -116,10 +112,7 @@ public sealed class CMUWeatherPanelSetFirstDrop(bool complete) : CMUWeatherPanel
 }
 
 [Serializable, NetSerializable]
-public sealed class CMUWeatherPanelTestSiren(CMUWeatherSirenKind kind) : CMUWeatherPanelMessage
-{
-    public CMUWeatherSirenKind Kind { get; } = kind;
-}
+public sealed class CMUWeatherPanelTestSirens : CMUWeatherPanelMessage;
 
 [Serializable, NetSerializable]
 public sealed class CMUWeatherPanelSaveSettings(
@@ -139,7 +132,7 @@ public sealed class CMUWeatherPanelSaveSettings(
 }
 
 /// <summary>
-///     Sets plain weather on the whole z-network, outside the cycle, like <c>znetwork-weather</c>.
+///     Sets plain weather on the whole z-network, outside the cycle.
 ///     A null weather clears it.
 /// </summary>
 [Serializable, NetSerializable]

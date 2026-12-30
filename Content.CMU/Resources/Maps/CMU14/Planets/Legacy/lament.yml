@@ -14082,6 +14082,7 @@ entities:
         weatherType: CMUWeatherStrataStormVeryLight
         duration: 300
         name: Light Rain
+        fireSmotheringStrength: 1
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
@@ -14091,6 +14092,7 @@ entities:
         weatherType: CMUWeatherStrataStormVeryLight
         duration: 300
         name: Tropical Storm
+        fireSmotheringStrength: 1
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
@@ -14100,6 +14102,10 @@ entities:
         weatherType: CMUWeatherStrataStormLight
         duration: 300
         name: Monsoon
+        fireSmotheringStrength: 4
+        buildUpWeather: CMUWeatherStrataStormVeryLight
+        buildUpTime: 35
+        strikeChance: 0.025
     - type: AreaGrid
       labels: {}
       areaEntities: {}

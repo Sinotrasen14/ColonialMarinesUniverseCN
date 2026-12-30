@@ -1,14 +1,16 @@
+using System.Linq;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Light;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
-using Content.Shared.Light.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Examine;
 using Content.Shared.Light.EntitySystems;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Weather;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
-using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -19,10 +21,12 @@ namespace Content.Shared.CMU14.Weather;
 ///     CMU weather, layered on the status-effect weather in <see cref="SharedWeatherSystem"/>.
 ///     <list type="bullet">
 ///         <item>Weather is set across a whole z-network at once, so every floor of a map shares it.</item>
-///         <item>Map weather cycles roll warned weather events (CMUWeatherSystem.Cycle.cs).</item>
-///         <item>Running events smother fires, dilute acid, wash decals and hurt the exposed (CMUWeatherSystem.Effects.cs).</item>
+///         <item>Map weather cycles roll warned weather events (.Cycle.cs, .Warnings.cs).</item>
+///         <item>The panel and command start, end and tune cycles (.Admin.cs).</item>
+///         <item>One check decides what weather reaches: roofs, areas and tents (.Exposure.cs).</item>
+///         <item>Running events smother fires, dilute acid, wash decals and hurt the exposed (.Effects.cs).</item>
 ///     </list>
-///     The weather cycle, its overlays and its sirens were first ported from RMC-14.
+///     The weather cycle and its sirens were first ported from RMC-14 (RMC-14#9907).
 /// </summary>
 public sealed partial class CMUWeatherSystem : EntitySystem
 {
@@ -35,6 +39,7 @@ public sealed partial class CMUWeatherSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private RMCAmbientLightSystem _ambientLight = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private CMUSharedZLevelsSystem _zLevels = default!;
 
     private EntityQuery<BlockWeatherComponent> _blockQuery;
@@ -45,12 +50,15 @@ public sealed partial class CMUWeatherSystem : EntitySystem
         _blockQuery = GetEntityQuery<BlockWeatherComponent>();
 
         SubscribeLocalEvent<CMUWeatherCycleComponent, MapInitEvent>(OnCycleMapInit);
+        SubscribeLocalEvent<CMUWeatherSirenComponent, DamageChangedEvent>(OnSirenDamaged);
+        SubscribeLocalEvent<CMUWeatherSirenComponent, ExaminedEvent>(OnSirenExamined);
         InitializeCycle();
     }
 
     public override void Update(float frameTime)
     {
-        UpdateCycles(frameTime);
+        if (_net.IsServer)
+            UpdateCycles(frameTime);
     }
 
     private void OnCycleMapInit(Entity<CMUWeatherCycleComponent> ent, ref MapInitEvent args)
@@ -58,30 +66,33 @@ public sealed partial class CMUWeatherSystem : EntitySystem
         if (ent.Comp.WeatherEvents.Count <= 0)
             return;
 
-        ResetCycle(ent);
+        EnsureComp<RMCAmbientLightComponent>(ent);
+        EnsureComp<RMCAmbientLightEffectsComponent>(ent);
+
+        // The first storm can come at any point in the usual gap between storms.
+        if (ent.Comp.MinTimeBetweenEvents > TimeSpan.Zero)
+            ent.Comp.CheckCooldown = _random.Next(ent.Comp.MinTimeBetweenEvents);
     }
 
     /// <summary>
-    ///     Whether weather can reach this tile: no roof, the area allows weather and nothing anchored blocks it.
-    ///     Renderers can pass a roof result they already resolved for the batch.
+    ///     Whether this is the id of a weather prototype.
     /// </summary>
-    public bool CanWeatherAffectArea(EntityUid uid, MapGridComponent grid, TileRef tileRef,
-        RoofComponent? roofComp = null, bool? roofed = null)
+    public bool IsWeather(string id)
     {
-        if (roofed ?? (Resolve(uid, ref roofComp, false) && _roof.IsRooved((uid, grid, roofComp), tileRef.GridIndices)))
-            return false;
+        return _proto.TryIndex<EntityPrototype>(id, out var proto) && IsWeather(proto);
+    }
 
-        if (!_area.IsWeatherEnabled((uid, grid), tileRef.GridIndices))
-            return false;
+    private bool IsWeather(EntityPrototype proto)
+    {
+        return !proto.Abstract && proto.HasComp<WeatherStatusEffectComponent>(EntityManager.ComponentFactory);
+    }
 
-        var anchoredEntities = _mapSystem.GetAnchoredEntities(uid, grid, tileRef.GridIndices);
-        while (anchoredEntities.MoveNext(out var ent))
-        {
-            if (_blockQuery.HasComponent(ent.Value))
-                return false;
-        }
-
-        return true;
+    /// <summary>
+    ///     Every weather prototype, for admin lists.
+    /// </summary>
+    public IEnumerable<EntityPrototype> GetWeatherPrototypes()
+    {
+        return _proto.EnumeratePrototypes<EntityPrototype>().Where(IsWeather).OrderBy(proto => proto.ID);
     }
 
     /// <summary>
@@ -107,12 +118,12 @@ public sealed partial class CMUWeatherSystem : EntitySystem
     /// <summary>
     ///     Rolls the running event's lightning: a flash on the cycle's map and thunder on every floor of the network.
     /// </summary>
-    public void HandleLightning(Entity<CMUWeatherCycleComponent> ent, CMUWeatherEvent weatherEvent)
+    private void HandleLightning(Entity<CMUWeatherCycleComponent> ent, CMUWeatherEvent weatherEvent)
     {
         if (weatherEvent.LightningChance <= 0 || weatherEvent.LightningEffects.Count <= 0)
             return;
 
-        if (!_random.Prob(weatherEvent.LightningChance))
+        if (!_random.Prob(Math.Clamp(weatherEvent.LightningChance, 0, 1)))
             return;
 
         EnsureComp<RMCAmbientLightComponent>(ent, out var lightComp);
@@ -125,13 +136,6 @@ public sealed partial class CMUWeatherSystem : EntitySystem
         var lightningEffect = _ambientLight.ProcessPrototype(_random.Pick(weatherEvent.LightningEffects));
         _ambientLight.SetColor((ent, lightComp), lightningEffect, weatherEvent.LightningDuration);
 
-        var thunderFilter = Filter.Empty();
-        foreach (var zMap in _zLevels.GetAllNetworkMaps(Transform(ent).MapUid ?? ent))
-        {
-            if (TryComp<MapComponent>(zMap, out var zMapComp))
-                thunderFilter.AddInMap(zMapComp.MapId);
-        }
-
-        _audio.PlayGlobal(_audio.ResolveSound(weatherEvent.LightningSound), thunderFilter, true);
+        _audio.PlayGlobal(_audio.ResolveSound(weatherEvent.LightningSound), NetworkFilter(GetCycleMapIds(ent)), true);
     }
 }

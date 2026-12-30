@@ -1,7 +1,6 @@
 using Content.Shared.Damage;
 using Content.Shared.Weather;
 using Robust.Shared.Audio;
-using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -12,9 +11,9 @@ namespace Content.Shared.CMU14.Weather;
 ///     A map's weather cycle. It rolls events from <see cref="WeatherEvents"/>, warns before each one, runs it across
 ///     the map's z-network, then cools down: idle -> warning -> running -> cooldown.
 ///     Config fields are DataFields; the running state is not, so map saves don't pick up timers.
+///     The server runs the cycle; clients only see the weather itself.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-[Access(typeof(CMUWeatherSystem))]
+[RegisterComponent, Access(typeof(CMUWeatherSystem))]
 public sealed partial class CMUWeatherCycleComponent : Component
 {
     [DataField]
@@ -23,50 +22,44 @@ public sealed partial class CMUWeatherCycleComponent : Component
     /// <summary>
     ///     Cooldown after an event ends before random checks can resume.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public TimeSpan MinTimeBetweenEvents;
 
     /// <summary>
     ///     Warning window for sirens and faction announcements before the weather starts.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public TimeSpan WarnTime = TimeSpan.FromSeconds(30);
 
     /// <summary>
     ///     Base delay between idle random weather rolls. Only used after a roll fails.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public TimeSpan MinTimeBetweenChecks = TimeSpan.FromMinutes(15);
 
     /// <summary>
     ///     Random jitter applied around the check delay so weather does not feel clockwork.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public TimeSpan MinCheckVariance = TimeSpan.FromMinutes(10);
 
     /// <summary>
     ///     Chance that an idle check starts a configured weather event.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public float StartChance = 1;
 
     /// <summary>
-    ///     CMU14: admins can hold the random cycle. Running or forced weather still plays out.
+    ///     Admins can hold the random cycle. Running or forced weather still plays out.
     /// </summary>
-    [DataField, AutoNetworkedField]
+    [DataField]
     public bool CyclePaused;
 
     /// <summary>
     ///     Current lifecycle stage: idle, warning, running, or cooldown.
     /// </summary>
-    [ViewVariables, AutoNetworkedField]
+    [ViewVariables]
     public CMUWeatherCycleState State = CMUWeatherCycleState.Idle;
-
-    /// <summary>
-    ///     Active fullscreen obstruction level; the client overlay and examine range both read it.
-    /// </summary>
-    [ViewVariables, AutoNetworkedField]
-    public CMUWeatherScreenOverlay CurrentScreenOverlay = CMUWeatherScreenOverlay.None;
 
     /// <summary>
     ///     Index into WeatherEvents for events the cycle rolled.
@@ -95,6 +88,18 @@ public sealed partial class CMUWeatherCycleComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan EventRemaining;
 
+    /// <summary>
+    ///     How long the running event has lasted. Kept apart from the time left, which permanent weather has none of.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan EventElapsed;
+
+    /// <summary>
+    ///     The running event's part of the storm. See <see cref="CMUWeatherEvent.GetPhase"/>.
+    /// </summary>
+    [ViewVariables]
+    public CMUWeatherPhase Phase;
+
     [ViewVariables]
     public TimeSpan LightningCooldown;
 
@@ -105,13 +110,10 @@ public sealed partial class CMUWeatherCycleComponent : Component
     public TimeSpan CleanCooldown;
 
     /// <summary>
-    ///     Stops rain cleaning decals before the first dropship lands.
+    ///     Stops rain washing away decals and puddles before the first dropship lands.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
     public bool FirstDropComplete;
-
-    [ViewVariables]
-    public TimeSpan EventStartedAt;
 
     /// <summary>
     ///     Goes up whenever an event starts, so one-shot effects can mark entities once per storm.
@@ -172,7 +174,7 @@ public sealed partial class CMUWeatherEvent
     public bool CleansDecals = true;
 
     /// <summary>
-    ///     Damage applied every second to exposed living mobs. CMU14: weather prototypes can also carry
+    ///     Damage applied every second to exposed living mobs. Weather prototypes can also carry
     ///     a <c>WeatherHazard</c>, which works for admin-set weather too; use one or the other.
     /// </summary>
     [DataField]
@@ -197,26 +199,44 @@ public sealed partial class CMUWeatherEvent
     public CMUWeatherWarningMode WarningMode = CMUWeatherWarningMode.Default;
 
     /// <summary>
-    ///     CMU14: which alarm the map's weather sirens sound. Unset means the sirens stay quiet,
-    ///     except in <see cref="CMUWeatherWarningMode.SirenOnly"/>, which uses the weather alarm.
-    /// </summary>
-    [DataField]
-    public CMUWeatherSirenKind? WarningSirenKind;
-
-    /// <summary>
     ///     Sound played to the whole z-network when the warning goes out, or when siren-only weather finds no sirens.
     /// </summary>
     [DataField]
     public SoundSpecifier? WarningSound;
 
     /// <summary>
-    ///     CM fullscreen obstruction severity, for the local overlay, examine range and click-through checks.
+    ///     Lighter weather the storm grows out of, and fades back into, over <see cref="BuildUpTime"/> each.
     /// </summary>
     [DataField]
-    public CMUWeatherScreenOverlay ScreenOverlay = CMUWeatherScreenOverlay.None;
+    public EntProtoId<WeatherStatusEffectComponent>? BuildUpWeather;
+
+    [DataField]
+    public TimeSpan BuildUpTime;
 
     /// <summary>
-    ///     CMU14: a copy for an admin-forced event, so admin edits never touch the map's own list.
+    ///     Chance each second that lightning strikes the ground near someone exposed.
+    /// </summary>
+    [DataField]
+    public float StrikeChance;
+
+    /// <summary>
+    ///     Which part of the storm this far into the event is. A storm too short for its build-up and fade
+    ///     is all build-up, then fade.
+    /// </summary>
+    public CMUWeatherPhase GetPhase(TimeSpan elapsed)
+    {
+        var buildUp = BuildUpWeather == null ? TimeSpan.Zero : BuildUpTime;
+        if (Duration <= TimeSpan.Zero)
+            return elapsed < buildUp ? CMUWeatherPhase.BuildUp : CMUWeatherPhase.Full;
+
+        if (elapsed >= Duration - buildUp && buildUp > TimeSpan.Zero)
+            return CMUWeatherPhase.Fade;
+
+        return elapsed < buildUp ? CMUWeatherPhase.BuildUp : CMUWeatherPhase.Full;
+    }
+
+    /// <summary>
+    ///     A copy for an admin-forced event, so admin edits never touch the map's own list.
     /// </summary>
     public CMUWeatherEvent Clone()
     {
@@ -258,6 +278,16 @@ public enum CMUWeatherCycleState : byte
     Cooldown,
 }
 
+/// <summary>
+///     The parts of a storm. Lightning, acid and damage only happen while it is <see cref="Full"/>.
+/// </summary>
+public enum CMUWeatherPhase : byte
+{
+    BuildUp,
+    Full,
+    Fade,
+}
+
 [Serializable, NetSerializable]
 public enum CMUWeatherWarningMode : byte
 {
@@ -271,50 +301,13 @@ public enum CMUWeatherWarningMode : byte
     /// </summary>
     SirenOnly,
 
-    None,
-}
-
-[Serializable, NetSerializable]
-public enum CMUWeatherScreenOverlay : byte
-{
-    None,
-    Low,
-    Medium,
-    High,
-}
-
-/// <summary>
-///     Turns weather severity into the clear/full radii used by drawing and examine checks.
-/// </summary>
-public static class CMUWeatherScreenOverlayData
-{
-    public const float FullscreenTiles = 15f;
-
     /// <summary>
-    ///     Tiny lookup box used for point-in-sprite checks against <see cref="CMUBlockWeatherComponent"/>.
+    ///     The map's sirens as well as the announcements.
     /// </summary>
-    public const float BlockerLookupRadius = 0.05f;
+    SirenAndAnnouncement,
 
-    public static CMUWeatherScreenOverlayRadii GetRadii(CMUWeatherScreenOverlay overlay)
-    {
-        return overlay switch
-        {
-            // CM uses 15x15 fullscreen states stretched to the view; the vertical frame is a little
-            // stronger for widescreen clients.
-            CMUWeatherScreenOverlay.Low => new(13f, 11f, 13.4f, 11.6f),
-            CMUWeatherScreenOverlay.Medium => new(11f, 9f, 11.5f, 9.6f),
-            CMUWeatherScreenOverlay.High => new(9f, 7.5f, 9.5f, 8.1f),
-            _ => new(FullscreenTiles, FullscreenTiles, FullscreenTiles, FullscreenTiles),
-        };
-    }
-
-    public static float GetClearRange(CMUWeatherScreenOverlay overlay)
-    {
-        return GetRadii(overlay).ClearY;
-    }
+    None,
 }
-
-public readonly record struct CMUWeatherScreenOverlayRadii(float ClearX, float ClearY, float FullX, float FullY);
 
 /// <summary>
 ///     Raised when a cycle's weather starts. <see cref="AdminForced"/> marks events an admin started.
@@ -332,8 +325,11 @@ public readonly record struct CMUWeatherEndedEvent(
     EntityUid Cycle,
     MapId MapId,
     string Name,
-    TimeSpan? Elapsed,
+    TimeSpan Elapsed,
     bool AdminForced);
 
+/// <summary>
+///     Raised when a warning goes out, by siren or announcement.
+/// </summary>
 [ByRefEvent]
-public readonly record struct CMUWeatherFactionWarningEvent(EntityUid Cycle, MapId MapId, string WeatherName);
+public readonly record struct CMUWeatherWarningEvent(MapId MapId, string WeatherName);

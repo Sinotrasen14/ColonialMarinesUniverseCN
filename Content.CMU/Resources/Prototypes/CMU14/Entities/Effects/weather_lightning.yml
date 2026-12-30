@@ -1,0 +1,61 @@
+# Sparks crackle over the spot, then the bolt lands. Clients draw the bolt themselves.
+# Storms spawn this, and so can admins from the entity menu, like the mortar explosions.
+- type: entity
+  parent: MarkerBase
+  id: CMUWeatherLightningStrike
+  name: Lightning Strike
+  suffix: Strikes when placed.
+  save: false
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - state: blue
+  # A small light on the spot until the bolt lands.
+  - type: PointLight
+    radius: 2.5
+    energy: 1.5
+    color: "#A8D0FF"
+    castShadows: false
+  - type: CMULightningStrike
+    damage:
+      types:
+        Shock: 25
+        Heat: 25
+    rogueSynthChance: 0.05
+    flash: CMUWeatherLightningFlash
+    chargeSound:
+      collection: sparks
+    sound:
+      path: /Audio/CMU14/Weather/lightning_strike.ogg
+      params:
+        maxDistance: 40
+        referenceDistance: 10
+        variation: 0.08 # each strike sounds a little higher or lower
+    # Heard instead of the strike from 15 to 80 tiles away, later the further away it is.
+    farSound:
+      collection: RMCThunder
+    chargeParticles:
+    - CMULightningCharge
+    particles:
+    - CMULightningImpact
+    - CMULightningSmoke
+  # A synthetic that the strike turns rogue becomes a runaway synth. A reset key undoes it.
+  - type: SynthSubverter
+    faction: null
+    role: MindRoleRunawaySynthLightning
+    briefing: runawaysynth-role-greeting
+
+- type: entity
+  id: CMUWeatherLightningFlash
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: PointLight
+    radius: 12
+    energy: 8
+    color: "#C8DCFF"
+    castShadows: false
+  - type: TimedDespawn
+    lifetime: 0.35

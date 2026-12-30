@@ -314,15 +314,12 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.03
+        strikeChance: 0.008
         weatherType: CMUWeatherHybrisaRainVeryLight
         duration: 750
         name: Heavy Rain
         fireSmotheringStrength: 4
-        screenOverlay: Medium
         displayName: cmu-weather-name-heavy-rain
-      minTimeBetweenChecks: 0
-      minCheckVariance: 0
-      startChance: 1
     - type: RMCAmbientLightEffects
     - type: MapGrid
       chunks:

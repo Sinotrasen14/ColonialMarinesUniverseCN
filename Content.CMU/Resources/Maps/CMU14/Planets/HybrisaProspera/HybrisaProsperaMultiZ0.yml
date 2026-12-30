@@ -2400,6 +2400,7 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.04
         duration: 900
+        fireSmotheringStrength: 1
       - weatherType: CMUWeatherHybrisaRainVeryLight
         name: Hybrisa Very Light Rain
         lightningSound: !type:SoundCollectionSpecifier

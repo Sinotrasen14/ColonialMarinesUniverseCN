@@ -103,6 +103,13 @@
       sprite: /Textures/CMU14/Interface/au14colonyjobicons.rsi
       state: synth
 
+# A synthetic that lightning turned into a runaway. See weather_lightning.yml. A reset key takes this role away again.
+- type: entity
+  parent: MindRoleRunawaySynth
+  id: MindRoleRunawaySynthLightning
+  components:
+  - type: SubvertedSynthRole
+
 - type: antag
   parent: CMUAntagColonyBase
   id: RunawaySynthRole

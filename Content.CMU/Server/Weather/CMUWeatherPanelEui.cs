@@ -27,16 +27,13 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
 {
     [Dependency] private IAdminManager _admins = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
-    [Dependency] private IComponentFactory _components = default!;
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
 
     private readonly CMUWeatherSystem _weather;
-    private readonly SharedWeatherSystem _plainWeather;
     private readonly CMUSharedZLevelsSystem _zLevels;
     private readonly StatusEffectsSystem _statusEffects;
-    private readonly SharedMapSystem _maps;
 
     private EntityUid? _selected;
     private string _feedback = string.Empty;
@@ -45,10 +42,8 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
     {
         IoCManager.InjectDependencies(this);
         _weather = _entities.System<CMUWeatherSystem>();
-        _plainWeather = _entities.System<SharedWeatherSystem>();
         _zLevels = _entities.System<CMUSharedZLevelsSystem>();
         _statusEffects = _entities.System<StatusEffectsSystem>();
-        _maps = _entities.System<SharedMapSystem>();
     }
 
     private bool IsAllowed => _admins.HasAdminFlag(Player, AdminFlags.Fun);
@@ -157,31 +152,22 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
                 _weather.GetEventDisplayName(e),
                 e.WeatherType.Id,
                 (int) e.Duration.TotalSeconds,
-                e.ScreenOverlay,
                 e.WarningMode,
-                e.WarningSirenKind,
-                !e.ExposureDamage.Empty || IsHazardous(e.WeatherType.Id)))
+                !e.ExposureDamage.Empty || IsHazardous(e.WeatherType)))
             .ToList();
 
         var mapIds = _weather.GetCycleMapIds(cycle);
-        var weatherSirens = 0;
-        var stormSirens = 0;
+        var sirenCount = 0;
         var sirens = _entities.EntityQueryEnumerator<CMUWeatherSirenComponent, TransformComponent>();
-        while (sirens.MoveNext(out _, out var siren, out var xform))
+        while (sirens.MoveNext(out _, out _, out var xform))
         {
-            if (!mapIds.Contains(xform.MapID))
-                continue;
-
-            if (siren.Alarms.ContainsKey(CMUWeatherSirenKind.Weather))
-                weatherSirens++;
-            if (siren.Alarms.ContainsKey(CMUWeatherSirenKind.Storm))
-                stormSirens++;
+            if (mapIds.Contains(xform.MapID))
+                sirenCount++;
         }
 
         return new CMUWeatherPanelCycle(comp.State,
             current,
             (int) Math.Max(0, secondsLeft.TotalSeconds),
-            comp.CurrentScreenOverlay,
             comp.FirstDropComplete,
             comp.CyclePaused,
             (int) comp.WarnTime.TotalSeconds,
@@ -190,14 +176,13 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
             (int) comp.MinCheckVariance.TotalSeconds,
             comp.StartChance,
             events,
-            weatherSirens,
-            stormSirens);
+            sirenCount);
     }
 
-    private bool IsHazardous(string weather)
+    private bool IsHazardous(EntProtoId weather)
     {
-        return _prototypes.TryIndex<EntityPrototype>(weather, out var proto) &&
-               proto.Components.ContainsKey(_components.GetComponentName<Content.Shared.CMU14.Weather.WeatherHazardComponent>());
+        return _prototypes.TryIndex(weather, out var proto) &&
+               proto.HasComp<WeatherHazardComponent>(_entities.ComponentFactory);
     }
 
     private List<CMUWeatherPanelActiveWeather> GetActiveWeather(EntityUid map)
@@ -233,28 +218,29 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
         if (msg is not CMUWeatherPanelMessage)
             return;
 
+        HandlePanelMessage(msg);
+        StateDirty();
+    }
+
+    private void HandlePanelMessage(EuiMessageBase msg)
+    {
         if (msg is CMUWeatherPanelSelectMap select)
         {
             if (_entities.TryGetEntity(select.Map, out var map) && _entities.HasComponent<MapComponent>(map))
                 _selected = map;
 
             _feedback = string.Empty;
-            StateDirty();
             return;
         }
 
         if (msg is CMUWeatherPanelRefresh)
-        {
-            StateDirty();
             return;
-        }
 
         if (_selected is not { } selected ||
             !_entities.EntityExists(selected) ||
             !_entities.TryGetComponent(selected, out MapComponent? mapComp))
         {
             _feedback = Loc.GetString("cmu-weather-panel-no-map");
-            StateDirty();
             return;
         }
 
@@ -262,7 +248,6 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
         if (msg is CMUWeatherPanelSetDirect direct)
         {
             SetDirectWeather(selected, mapId, direct);
-            StateDirty();
             return;
         }
 
@@ -271,14 +256,12 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
             var added = _weather.EnsureCycle(selected);
             _feedback = Loc.GetString("cmu-weather-panel-cycle-added", ("map", mapId));
             Log($"added a weather cycle to map {mapId} ({_entities.ToPrettyString(added.Owner)})");
-            StateDirty();
             return;
         }
 
         if (!_weather.TryGetCycle(mapId, out var cycle))
         {
             _feedback = Loc.GetString("cmu-weather-command-no-cycle", ("map", mapId));
-            StateDirty();
             return;
         }
 
@@ -299,7 +282,7 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
                 if (_weather.TryStartWeatherEvent(cycle, weatherEvent, custom.SkipWarning, out _feedback))
                 {
                     var e = custom.Event;
-                    Log($"started custom weather {e.Name} ({e.Weather}, {e.DurationSeconds}s, overlay {e.Overlay}, warning {e.WarningMode}, siren {e.Siren?.ToString() ?? "none"}, lightning {e.LightningChance}, smothering {e.FireSmothering}, damage {e.DamagePerSecond} {e.DamageType ?? "none"}) on map {mapId}{(custom.SkipWarning ? " without a warning" : "")}");
+                    Log($"started custom weather {e.Name} ({e.Weather}, {e.DurationSeconds}s, warning {e.WarningMode}, lightning {e.LightningChance}, smothering {e.FireSmothering}, damage {e.DamagePerSecond} {e.DamageType ?? "none"}) on map {mapId}{(custom.SkipWarning ? " without a warning" : "")}");
                 }
 
                 break;
@@ -310,9 +293,8 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
                 break;
 
             case CMUWeatherPanelRollNow:
-                _weather.RollNow(cycle);
-                _feedback = Loc.GetString("cmu-weather-panel-rolled");
-                Log($"made the weather cycle on map {mapId} roll now");
+                if (_weather.TryRollNow(cycle, out _feedback))
+                    Log($"made the weather cycle on map {mapId} roll now");
                 break;
 
             case CMUWeatherPanelSetFirstDrop firstDrop:
@@ -321,10 +303,10 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
                 Log($"set first drop complete to {firstDrop.Complete} for the weather on map {mapId}");
                 break;
 
-            case CMUWeatherPanelTestSiren siren:
-                var count = _weather.TestSirens(cycle, siren.Kind);
+            case CMUWeatherPanelTestSirens:
+                var count = _weather.TestSirens(cycle);
                 _feedback = Loc.GetString("cmu-weather-panel-sirens-tested", ("count", count));
-                Log($"tested {count} {siren.Kind} weather sirens on map {mapId}");
+                Log($"tested {count} weather sirens on map {mapId}");
                 break;
 
             case CMUWeatherPanelSaveSettings settings:
@@ -339,53 +321,33 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
                 Log($"set the weather cycle on map {mapId} to paused {settings.Paused}, warning {settings.WarnSeconds}s, between events {settings.MinSecondsBetweenEvents}s, between checks {settings.MinSecondsBetweenChecks}s, variance {settings.CheckVarianceSeconds}s, start chance {settings.StartChance}");
                 break;
         }
-
-        StateDirty();
     }
 
     private void SetDirectWeather(EntityUid map, MapId mapId, CMUWeatherPanelSetDirect direct)
     {
-        EntProtoId? weather = null;
-        if (direct.Weather != null)
-        {
-            if (!IsWeather(direct.Weather))
-            {
-                _feedback = Loc.GetString("cmu-weather-admin-unknown-weather", ("weather", direct.Weather));
-                return;
-            }
-
-            weather = direct.Weather;
-        }
-
-        TimeSpan? duration = direct.DurationSeconds is > 0 ? TimeSpan.FromSeconds(direct.DurationSeconds.Value) : null;
-        foreach (var floor in _zLevels.GetAllNetworkMaps(map))
-        {
-            if (_entities.TryGetComponent(floor, out MapComponent? floorMap))
-                _plainWeather.TrySetWeather(floorMap.MapId, weather, out _, duration);
-        }
-
-        _feedback = Loc.GetString(weather == null ? "cmu-weather-panel-direct-cleared" : "cmu-weather-panel-direct-set",
-            ("weather", direct.Weather ?? string.Empty));
-        Log($"set plain weather on map {mapId} and its floors to {direct.Weather ?? "clear"} for {(duration is { } time ? $"{time.TotalSeconds}s" : "ever")}");
-    }
-
-    private bool IsWeather(string id)
-    {
-        return _prototypes.TryIndex<EntityPrototype>(id, out var proto) &&
-               proto.Components.ContainsKey(_components.GetComponentName<WeatherStatusEffectComponent>());
+        TimeSpan? duration = direct.DurationSeconds is > 0 and var seconds ? TimeSpan.FromSeconds(seconds) : null;
+        if (_weather.TrySetPlainWeather(map, direct.Weather, duration, out _feedback))
+            Log($"set plain weather on map {mapId} and its floors to {direct.Weather ?? "clear"} for {(duration is { } time ? $"{time.TotalSeconds}s" : "ever")}");
     }
 
     private bool TryBuildEvent(CMUWeatherPanelCustomEvent custom, out CMUWeatherEvent weatherEvent, out string feedback)
     {
         weatherEvent = default!;
-        if (!IsWeather(custom.Weather))
+        if (!_weather.IsWeather(custom.Weather))
         {
             feedback = Loc.GetString("cmu-weather-admin-unknown-weather", ("weather", custom.Weather));
             return false;
         }
 
+        if (custom.BuildUpWeather is { } buildUp && !_weather.IsWeather(buildUp))
+        {
+            feedback = Loc.GetString("cmu-weather-admin-unknown-weather", ("weather", buildUp));
+            return false;
+        }
+
+        var damagePerSecond = Limit(custom.DamagePerSecond, 1000);
         var damage = new DamageSpecifier();
-        if (!string.IsNullOrWhiteSpace(custom.DamageType) && custom.DamagePerSecond > 0)
+        if (!string.IsNullOrWhiteSpace(custom.DamageType) && damagePerSecond > 0)
         {
             if (!_prototypes.TryIndex<DamageTypePrototype>(custom.DamageType, out var damageType))
             {
@@ -393,7 +355,7 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
                 return false;
             }
 
-            damage = new DamageSpecifier(damageType, custom.DamagePerSecond);
+            damage = new DamageSpecifier(damageType, damagePerSecond);
         }
 
         var name = string.IsNullOrWhiteSpace(custom.Name) ? custom.Weather : custom.Name.Trim();
@@ -403,19 +365,26 @@ public sealed partial class CMUWeatherPanelEui : BaseEui
             DisplayName = name,
             Duration = TimeSpan.FromSeconds(Math.Max(0, custom.DurationSeconds)),
             WeatherType = custom.Weather,
-            LightningChance = Math.Clamp(custom.LightningChance, 0, 1),
+            LightningChance = Limit(custom.LightningChance, 1),
             FireSmotheringStrength = Math.Clamp(custom.FireSmothering, 0, 10),
             CleansDecals = custom.CleansDecals,
             ExposureDamage = damage,
-            XenoExposureDamageMultiplier = Math.Max(0, custom.XenoDamageMultiplier),
+            XenoExposureDamageMultiplier = Limit(custom.XenoDamageMultiplier, 100),
             EffectMessage = string.IsNullOrWhiteSpace(custom.EffectMessage) ? null : custom.EffectMessage.Trim(),
             WarningMode = custom.WarningMode,
-            WarningSirenKind = custom.Siren,
-            ScreenOverlay = custom.Overlay,
+            BuildUpWeather = custom.BuildUpWeather,
+            BuildUpTime = TimeSpan.FromSeconds(Math.Max(0, custom.BuildUpSeconds)),
+            StrikeChance = Limit(custom.StrikeChance, 1),
         };
 
         feedback = string.Empty;
         return true;
+    }
+
+    /// <summary>Keeps a typed number between zero and a sane limit. NaN counts as zero.</summary>
+    private static float Limit(float value, float max)
+    {
+        return float.IsNaN(value) ? 0 : Math.Clamp(value, 0, max);
     }
 
     private void Log(string action)

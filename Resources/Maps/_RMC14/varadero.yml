@@ -161,10 +161,8 @@ entities:
         name: Tropical Storm
         fireSmotheringStrength: 1
         warningMode: SirenOnly
-        warningSirenKind: Storm
         warningSound: !type:SoundPathSpecifier
-          path: /Audio/CMU14/Weather/weather_warning_varadero.wav
-        screenOverlay: Low
+          path: /Audio/CMU14/Weather/weather_warning_varadero.ogg
         displayName: cmu-weather-name-tropical-storm
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -177,14 +175,9 @@ entities:
         name: Monsoon
         fireSmotheringStrength: 4
         warningMode: SirenOnly
-        warningSirenKind: Storm
         warningSound: !type:SoundPathSpecifier
-          path: /Audio/CMU14/Weather/weather_warning_varadero.wav
-        screenOverlay: High
-        displayName: cmu-weather-name-monsoon-warning
-      minTimeBetweenChecks: 900
-      minCheckVariance: 600
-      startChance: 1
+          path: /Audio/CMU14/Weather/weather_warning_varadero.ogg
+        displayName: cmu-weather-name-monsoon
     - type: RMCAmbientLightEffects
     - type: MapGrid
       chunks:

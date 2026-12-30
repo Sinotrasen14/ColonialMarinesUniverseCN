@@ -742,7 +742,6 @@ entities:
         - RMCColorSequenceLightningFlicker
         duration: 480
         fireSmotheringStrength: 1
-        screenOverlay: Low
         displayName: cmu-weather-name-light-rain
       - weatherType: CMUWeatherStrataStormLight
         name: Heavy Rain
@@ -754,11 +753,10 @@ entities:
         lightningChance: 0.02
         duration: 720
         fireSmotheringStrength: 4
-        screenOverlay: Medium
         displayName: cmu-weather-name-heavy-rain
+        buildUpWeather: CMUWeatherStrataStormVeryLight
+        buildUpTime: 45
       minTimeBetweenEvents: 1200
-      minTimeBetweenChecks: 900
-      minCheckVariance: 600
       startChance: 0.3
     - type: RMCAmbientLightEffects
     - type: MapGrid

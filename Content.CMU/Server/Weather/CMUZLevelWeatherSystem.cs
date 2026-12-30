@@ -1,6 +1,5 @@
 using Content.Shared.CMU14.Weather;
 using Content.Shared.StatusEffectNew;
-using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Weather;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;

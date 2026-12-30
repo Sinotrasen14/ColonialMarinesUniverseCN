@@ -646,10 +646,8 @@ entities:
         duration: 240
         fireSmotheringStrength: 1
         warningMode: SirenOnly
-        warningSirenKind: Storm
         warningSound: !type:SoundPathSpecifier
-          path: /Audio/CMU14/Weather/weather_warning_varadero.wav
-        screenOverlay: Low
+          path: /Audio/CMU14/Weather/weather_warning_varadero.ogg
         displayName: cmu-weather-name-tropical-storm
       - weatherType: CMUWeatherStrataStormVaradero
         name: Monsoon
@@ -662,15 +660,13 @@ entities:
         duration: 360
         fireSmotheringStrength: 4
         warningMode: SirenOnly
-        warningSirenKind: Storm
         warningSound: !type:SoundPathSpecifier
-          path: /Audio/CMU14/Weather/weather_warning_varadero.wav
-        screenOverlay: High
-        displayName: cmu-weather-name-monsoon-warning
+          path: /Audio/CMU14/Weather/weather_warning_varadero.ogg
+        displayName: cmu-weather-name-monsoon
+        buildUpWeather: CMUWeatherStrataStormVeryLightVaradero
+        buildUpTime: 45
+        strikeChance: 0.025
       minTimeBetweenEvents: 900
-      minTimeBetweenChecks: 900
-      minCheckVariance: 600
-      startChance: 1
     - type: RMCAmbientLightEffects
     - type: MapGrid
       chunks:

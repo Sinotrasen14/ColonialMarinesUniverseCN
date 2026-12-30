@@ -141,9 +141,7 @@ entities:
         weatherType: CMUWeatherStrataClearsky
         duration: 600
         name: Snow
-        fireSmotheringStrength: 0
         cleansDecals: false
-        screenOverlay: Low
         displayName: cmu-weather-name-snow
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -155,7 +153,6 @@ entities:
         name: Snowstorm
         fireSmotheringStrength: 1
         cleansDecals: false
-        screenOverlay: Medium
         displayName: cmu-weather-name-snowstorm
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -165,9 +162,8 @@ entities:
         weatherType: CMUWeatherStrataBlizzard
         duration: 240
         name: Blizzard
-      minTimeBetweenChecks: 0
-      minCheckVariance: 0
-      startChance: 1
+        fireSmotheringStrength: 2
+        cleansDecals: false
     - type: RMCAmbientLightEffects
       sunset: RMCColorSequenceSunsetCold
     - type: MapGrid

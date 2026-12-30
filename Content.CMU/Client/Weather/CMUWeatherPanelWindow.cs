@@ -33,14 +33,14 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
     public event Action? OnRefreshTick;
 
     // These outlive a theme rebuild: the EUI holds them, and they keep whatever an admin has typed.
-    public readonly ItemList Maps = new() { VerticalExpand = true, MinWidth = 230 };
+    public readonly ItemList Maps = new() { VerticalExpand = true, MinWidth = 370 };
     public readonly Button Refresh = new() { Text = Loc.GetString("cmu-weather-panel-refresh") };
     public readonly Button AddCycle = new() { Text = Loc.GetString("cmu-weather-panel-add-cycle") };
 
     public readonly Button End = new() { Text = Loc.GetString("cmu-weather-panel-end") };
     public readonly Button RollNow = new() { Text = Loc.GetString("cmu-weather-panel-roll-now") };
     public readonly CheckBox FirstDrop = new() { Text = Loc.GetString("cmu-weather-panel-first-drop") };
-    public readonly Button TestWeatherSiren = new() { Text = Loc.GetString("cmu-weather-panel-test-weather-siren") };
+    public readonly Button TestSirens = new() { Text = Loc.GetString("cmu-weather-panel-test-sirens") };
 
     public readonly ItemList Events = new() { VerticalExpand = true };
     public readonly Button StartEvent = new() { Text = Loc.GetString("cmu-weather-panel-start"), Disabled = true };
@@ -49,9 +49,7 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
     public readonly OptionButton CustomWeather = new() { HorizontalExpand = true };
     public readonly LineEdit CustomName = new() { HorizontalExpand = true };
     public readonly LineEdit CustomDuration = new() { HorizontalExpand = true, Text = "180" };
-    public readonly OptionButton CustomOverlay = new() { HorizontalExpand = true };
     public readonly OptionButton CustomWarning = new() { HorizontalExpand = true };
-    public readonly OptionButton CustomSiren = new() { HorizontalExpand = true };
     public readonly LineEdit CustomLightning = new() { HorizontalExpand = true, Text = "0" };
     public readonly LineEdit CustomSmothering = new() { HorizontalExpand = true, Text = "0" };
     public readonly CheckBox CustomCleans = new() { Text = Loc.GetString("cmu-weather-panel-cleans-decals") };
@@ -59,6 +57,9 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
     public readonly LineEdit CustomDamage = new() { HorizontalExpand = true, Text = "0" };
     public readonly LineEdit CustomXenoMultiplier = new() { HorizontalExpand = true, Text = "3" };
     public readonly LineEdit CustomMessage = new() { HorizontalExpand = true };
+    public readonly OptionButton CustomBuildUp = new() { HorizontalExpand = true };
+    public readonly LineEdit CustomBuildUpTime = new() { HorizontalExpand = true, Text = "30" };
+    public readonly LineEdit CustomStrikes = new() { HorizontalExpand = true, Text = "0" };
     public readonly Button StartCustom = new() { Text = Loc.GetString("cmu-weather-panel-start") };
     public readonly Button StartCustomNow = new() { Text = Loc.GetString("cmu-weather-panel-start-now") };
 
@@ -88,7 +89,6 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
     private Label _stateText = default!;
     private Label _eventValue = default!;
     private Label _timeValue = default!;
-    private Label _overlayValue = default!;
     private Label _sirenValue = default!;
     private BoxContainer _flags = default!;
     private Label _footer = default!;
@@ -103,13 +103,12 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
         CMUWeatherCycleState? State,
         string Event,
         string TimeLeft,
-        string Overlay,
         string Sirens,
         bool Paused,
         bool FirstDropComplete,
         string Notice)
     {
-        public static readonly PanelView Empty = new(string.Empty, null, "-", "-", "-", "-", false, false, string.Empty);
+        public static readonly PanelView Empty = new(string.Empty, null, "-", "-", "-", false, false, string.Empty);
     }
 
     public CMUWeatherPanelWindow()
@@ -117,24 +116,18 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
         IoCManager.InjectDependencies(this);
 
         Title = Loc.GetString("cmu-weather-panel-title");
-        MinSize = new(980, 700);
-        SetSize = new(1060, 760);
+        MinSize = new(1120, 700);
+        SetSize = new(1240, 760);
 
-        foreach (var overlay in Enum.GetValues<CMUWeatherScreenOverlay>())
-            CustomOverlay.AddItem(overlay.ToString(), (int) overlay);
         foreach (var mode in Enum.GetValues<CMUWeatherWarningMode>())
             CustomWarning.AddItem(mode.ToString(), (int) mode);
-        CustomSiren.AddItem(Loc.GetString("cmu-weather-panel-siren-none"), -1);
-        foreach (var kind in Enum.GetValues<CMUWeatherSirenKind>())
-            CustomSiren.AddItem(kind.ToString(), (int) kind);
 
-        foreach (var option in new[] { CustomOverlay, CustomWarning, CustomSiren, CustomWeather, CustomDamageType, DirectWeather })
+        foreach (var option in new[] { CustomWarning, CustomWeather, CustomDamageType, CustomBuildUp, DirectWeather })
         {
             var button = option;
             button.OnItemSelected += args => button.SelectId(args.Id);
         }
 
-        CustomCleans.Pressed = false;
         _tabs.OnTabChanged += tab => _selectedTab = tab;
 
         Build();
@@ -237,7 +230,6 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
         var readouts = CrtConsoleKit.Row(6);
         readouts.AddChild(kit.Readout(Loc.GetString("cmu-weather-panel-readout-event"), "-", out _eventValue));
         readouts.AddChild(kit.Readout(Loc.GetString("cmu-weather-panel-readout-time"), "-", out _timeValue));
-        readouts.AddChild(kit.Readout(Loc.GetString("cmu-weather-panel-readout-overlay"), "-", out _overlayValue));
         readouts.AddChild(kit.Readout(Loc.GetString("cmu-weather-panel-readout-sirens"), "-", out _sirenValue));
         right.AddChild(readouts);
 
@@ -248,7 +240,7 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
         controlsColumn.AddChild(ButtonRow(
             Styled(End, CmuButtonStyles.Variant.Danger),
             Styled(RollNow, CmuButtonStyles.Variant.Caution),
-            Styled(TestWeatherSiren, CmuButtonStyles.Variant.Neutral)));
+            Styled(TestSirens, CmuButtonStyles.Variant.Neutral)));
         controlsColumn.AddChild(Take(FirstDrop));
         right.AddChild(controls);
 
@@ -271,10 +263,11 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
                     Field("cmu-weather-panel-weather", CustomWeather),
                     Field("cmu-weather-panel-name", CustomName),
                     Field("cmu-weather-panel-duration", CustomDuration),
-                    Field("cmu-weather-panel-overlay", CustomOverlay),
                     Field("cmu-weather-panel-warning", CustomWarning),
-                    Field("cmu-weather-panel-siren", CustomSiren),
+                    Field("cmu-weather-panel-build-up", CustomBuildUp),
+                    Field("cmu-weather-panel-build-up-time", CustomBuildUpTime),
                     Field("cmu-weather-panel-lightning", CustomLightning),
+                    Field("cmu-weather-panel-strikes", CustomStrikes),
                     Field("cmu-weather-panel-smothering", CustomSmothering),
                     Take(CustomCleans),
                     Field("cmu-weather-panel-damage-type", CustomDamageType),
@@ -339,7 +332,6 @@ public sealed class CMUWeatherPanelWindow : DefaultWindow
         _subheading.Text = view.Subheading.ToUpperInvariant();
         _eventValue.Text = view.Event;
         _timeValue.Text = view.TimeLeft;
-        _overlayValue.Text = view.Overlay;
         _sirenValue.Text = view.Sirens;
 
         var (state, color) = view.State switch

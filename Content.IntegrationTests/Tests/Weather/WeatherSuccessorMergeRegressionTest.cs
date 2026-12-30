@@ -140,6 +140,8 @@ public sealed class WeatherSuccessorMergeRegressionTest : GameTest
             SEntMan.RemoveComponent<CMUZLevelMapComponent>(lower.MapUid);
             SEntMan.RemoveComponent<CMUZLevelMapComponent>(upper.MapUid);
             SEntMan.DeleteEntity(networkUid);
+            // CMU14: Only the last test map is cleaned up, and this one's cycle would start storms in later tests.
+            SEntMan.DeleteEntity(lower.MapUid);
         });
         await Pair.RunUntilSynced();
     }

@@ -54,9 +54,49 @@
       types:
         Slash: 0.35
 
-# Colony planet weather
+# Colony planet weather. The abstract parents hold the sound, so each weather below only picks a sprite and,
+# for rain, how fast it washes puddles away.
 
-# Solaris
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherBaseRain
+  abstract: true
+  components:
+  - type: CMURainWash
+  - type: WeatherStatusEffect
+    sound:
+      path: /Audio/CMU14/Weather/rainforest.ogg
+      params:
+        loop: true
+        volume: -6
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherBaseThunderstorm
+  abstract: true
+  components:
+  - type: CMURainWash
+  - type: WeatherStatusEffect
+    sound:
+      path: /Audio/CMU14/Weather/rainandthunderlong.ogg
+      params:
+        loop: true
+        volume: -6
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherBaseMonsoon
+  abstract: true
+  components:
+  - type: CMURainWash
+  - type: WeatherStatusEffect
+    sound:
+      path: /Audio/CMU14/Weather/varadero_storm.ogg
+      params:
+        loop: true
+        volume: -6
+
+# Dust and sand
 
 - type: entity
   parent: WeatherBase
@@ -100,7 +140,7 @@
         loop: true
         volume: -6
 
-# Strata
+# Snow
 
 - type: entity
   parent: WeatherBase
@@ -144,233 +184,162 @@
         loop: true
         volume: -6
 
+# Rain
+
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseRain
   id: CMUWeatherStrataStorm
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 6
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm
-    sound:
-      path: /Audio/CMU14/Weather/rainforest.ogg
-      params:
-        loop: true
-        volume: -6
 
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseRain
   id: CMUWeatherStrataStormLight
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 3
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm_light
-    sound:
-      path: /Audio/CMU14/Weather/rainforest.ogg
-      params:
-        loop: true
-        volume: -6
 
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseRain
   id: CMUWeatherStrataStormVeryLight
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 1
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm_very_light
-    sound:
-      path: /Audio/CMU14/Weather/rainforest.ogg
-      params:
-        loop: true
-        volume: -6
-
-# Hybrisa
 
 - type: entity
-  parent: WeatherBase
-  id: CMUWeatherHybrisaRain
-  components:
-  - type: CMURainWash # CMU14
-    unitsPerTick: 6
-  - type: WeatherStatusEffect
-    sprite:
-      sprite: /Textures/_RMC14/Effects/weather.rsi
-      state: hybrisa_rain
-    sound:
-      path: /Audio/CMU14/Weather/rainandthunderlong.ogg
-      params:
-        loop: true
-        volume: -6
-
-- type: entity
-  parent: WeatherBase
-  id: CMUWeatherHybrisaRainLight
-  components:
-  - type: CMURainWash # CMU14
-    unitsPerTick: 3
-  - type: WeatherStatusEffect
-    sprite:
-      sprite: /Textures/_RMC14/Effects/weather.rsi
-      state: hybrisa_rain_light
-    sound:
-      path: /Audio/CMU14/Weather/rainandthunderlong.ogg
-      params:
-        loop: true
-        volume: -6
-
-- type: entity
-  parent: WeatherBase
-  id: CMUWeatherHybrisaRainVeryLight
-  components:
-  - type: CMURainWash # CMU14
-    unitsPerTick: 1
-  - type: WeatherStatusEffect
-    sprite:
-      sprite: /Textures/_RMC14/Effects/weather.rsi
-      state: hybrisa_rain_very_light
-    sound:
-      path: /Audio/CMU14/Weather/rainandthunderlong.ogg
-      params:
-        loop: true
-        volume: -6
-
-# Trijent
-- type: entity
-  parent: WeatherBase
-  id: CMUWeatherTrijentRainLight
-  components:
-  - type: CMURainWash # CMU14
-    unitsPerTick: 3
-  - type: WeatherStatusEffect
-    sprite:
-      sprite: /Textures/_RMC14/Effects/weather.rsi
-      state: trijent_rain_light
-    sound:
-      path: /Audio/CMU14/Weather/rainforest.ogg
-      params:
-        loop: true
-        volume: -6
-
-- type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseRain
   id: CMUWeatherStrataStormTropical
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 1
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm_tropical
-    sound:
-      path: /Audio/CMU14/Weather/rainforest.ogg
-      params:
-        loop: true
-        volume: -6
-
-# Sorokyne / Hybrisa rain-and-thunder ambience
 
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseRain
+  id: CMUWeatherTrijentRainLight
+  components:
+  - type: CMURainWash
+    unitsPerTick: 3
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: trijent_rain_light
+
+# Rain and thunder
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherHybrisaRain
+  components:
+  - type: CMURainWash
+    unitsPerTick: 6
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: hybrisa_rain
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherHybrisaRainLight
+  components:
+  - type: CMURainWash
+    unitsPerTick: 3
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: hybrisa_rain_light
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherHybrisaRainVeryLight
+  components:
+  - type: CMURainWash
+    unitsPerTick: 1
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: hybrisa_rain_very_light
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
   id: CMUWeatherStrataStormRainAndThunder
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 6
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm
-    sound:
-      path: /Audio/CMU14/Weather/rainandthunderlong.ogg
-      params:
-        loop: true
-        volume: -6
 
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseThunderstorm
   id: CMUWeatherStrataStormLightRainAndThunder
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 3
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm_light
-    sound:
-      path: /Audio/CMU14/Weather/rainandthunderlong.ogg
-      params:
-        loop: true
-        volume: -6
 
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseThunderstorm
   id: CMUWeatherStrataStormVeryLightRainAndThunder
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 1
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm_sorokyne_light
-    sound:
-      path: /Audio/CMU14/Weather/rainandthunderlong.ogg
-      params:
-        loop: true
-        volume: -6
 
-# Varadero monsoon ambience
+# Monsoon
 
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseMonsoon
   id: CMUWeatherStrataStormVaradero
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 3
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm_monsoon
-    sound:
-      path: /Audio/CMU14/Weather/varadero_storm.ogg
-      params:
-        loop: true
-        volume: -6
 
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseMonsoon
   id: CMUWeatherStrataStormLightVaradero
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 3
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm_light
-    sound:
-      path: /Audio/CMU14/Weather/varadero_storm.ogg
-      params:
-        loop: true
-        volume: -6
 
 - type: entity
-  parent: WeatherBase
+  parent: CMUWeatherBaseMonsoon
   id: CMUWeatherStrataStormVeryLightVaradero
   components:
-  - type: CMURainWash # CMU14
+  - type: CMURainWash
     unitsPerTick: 1
   - type: WeatherStatusEffect
     sprite:
       sprite: /Textures/_RMC14/Effects/weather.rsi
       state: strata_storm_very_light
-    sound:
-      path: /Audio/CMU14/Weather/varadero_storm.ogg
-      params:
-        loop: true
-        volume: -6

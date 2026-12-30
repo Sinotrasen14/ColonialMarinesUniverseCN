@@ -108,6 +108,28 @@ public sealed partial class SubvertedSynthRuleSystem : GameRuleSystem<SubvertedS
         }
     }
 
+    /// <summary>
+    ///     Subverts a synthetic without a key. Leaves alone anyone who already is an antagonist.
+    /// </summary>
+    public bool TrySubvert(EntityUid target, SynthSubverterComponent comp)
+    {
+        if (!IsSubversionRole(comp.Role) || HasComp<SubvertedSynthComponent>(target) ||
+            !_mind.TryGetMind(target, out var mind, out _) || _role.MindIsAntagonist(mind) ||
+            _joeConversion.IsProtected(target) || !_changingSubversion.Add(target))
+            return false;
+
+        try
+        {
+            ApplySubversion(comp, target);
+        }
+        finally
+        {
+            _changingSubversion.Remove(target);
+        }
+
+        return HasComp<SubvertedSynthComponent>(target);
+    }
+
     private void ApplySubversion(SynthSubverterComponent comp, EntityUid target)
     {
         if (TerminatingOrDeleted(target) || EntityManager.IsQueuedForDeletion(target)
@@ -124,12 +146,16 @@ public sealed partial class SubvertedSynthRuleSystem : GameRuleSystem<SubvertedS
         if (!RestoreSubversionOverlay((target, subvertedComp)))
             return;
 
-        var alreadyMember = _npcFaction.IsMember(target, comp.Faction);
-        _npcFaction.AddFaction(target, comp.Faction);
-        if (!IsCurrentSubversion((target, subvertedComp)))
-            return;
-        subvertedComp.Faction = comp.Faction;
-        subvertedComp.AddedFactionTo = alreadyMember ? null : Comp<NpcFactionMemberComponent>(target);
+        if (comp.Faction is { } faction)
+        {
+            var alreadyMember = _npcFaction.IsMember(target, faction);
+            _npcFaction.AddFaction(target, faction);
+            if (!IsCurrentSubversion((target, subvertedComp)))
+                return;
+            subvertedComp.Faction = faction;
+            subvertedComp.AddedFactionTo = alreadyMember ? null : Comp<NpcFactionMemberComponent>(target);
+        }
+
         subvertedComp.AdditionalComponents = comp.AdditionalComponents;
         if (!ApplySubversionOverlay((target, subvertedComp), comp.AdditionalComponents))
             return;
@@ -145,7 +171,7 @@ public sealed partial class SubvertedSynthRuleSystem : GameRuleSystem<SubvertedS
 
         _adminLogManager.Add(LogType.Mind,
             LogImpact.Medium,
-            $"{ToPrettyString(target)} had a {comp.Faction} synth subverter used on them");
+            $"{ToPrettyString(target)} was subverted to {comp.Faction?.Id ?? "no faction"} ({comp.Role})");
 
         var markedRoles = 0;
         var matchingRole = false;

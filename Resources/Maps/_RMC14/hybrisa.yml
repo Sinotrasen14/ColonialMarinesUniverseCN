@@ -13974,7 +13974,6 @@ entities:
         duration: 900
         name: Hybrisa Light Rain
         fireSmotheringStrength: 1
-        screenOverlay: Low
         displayName: cmu-weather-name-light-rain
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -13985,13 +13984,8 @@ entities:
         weatherType: CMUWeatherHybrisaRainVeryLight
         duration: 900
         name: Hybrisa Very Light Rain
-        fireSmotheringStrength: 0
-        screenOverlay: Low
         displayName: cmu-weather-name-very-light-rain
       warnTime: 60
-      minTimeBetweenChecks: 0
-      minCheckVariance: 0
-      startChance: 1
     - type: AreaGrid
       labels: {}
       areaEntities: {}

@@ -10,12 +10,6 @@
   params:
     stainColor: 0.5, 0.0, 0.0, 1.0
 
-# Weather obstruction vignette, RMC-14/RMC-14#9907.
-- type: shader
-  id: CMUWeatherPersonalOverlay
-  kind: source
-  path: "/Textures/CMU14/Shaders/weather_personal_overlay.swsl"
-
 # Gun heat glow, ported from Starlight (https://github.com/ss14Starlight/space-station-14).
 - type: shader
   id: CMUGunHeat

@@ -155,13 +155,9 @@ entities:
         weatherType: CMUWeatherStrataStormVeryLight
         duration: 180
         name: Light Rain
-        fireSmotheringStrength: 2
-        screenOverlay: Low
+        fireSmotheringStrength: 1
         displayName: cmu-weather-name-light-rain
       warnTime: 60
-      minTimeBetweenChecks: 0
-      minCheckVariance: 0
-      startChance: 1
     - type: RMCAmbientLightEffects
       sunset: RMCColorSequenceSunsetCold
     - type: Broadphase

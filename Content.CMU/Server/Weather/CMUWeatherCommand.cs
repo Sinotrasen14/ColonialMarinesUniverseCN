@@ -5,10 +5,8 @@ using Content.Server.EUI;
 using Content.Shared.Administration;
 using Content.Shared.CMU14.Weather;
 using Content.Shared.Database;
-using Content.Shared.Weather;
 using Robust.Shared.Console;
 using Robust.Shared.Map;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.CMU14.Weather;
 
@@ -21,7 +19,6 @@ public sealed partial class CMUWeatherCommand : LocalizedEntityCommands
 {
     [Dependency] private EuiManager _euis = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
-    [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private CMUWeatherSystem _weather = default!;
     [Dependency] private SharedMapSystem _map = default!;
 
@@ -98,21 +95,26 @@ public sealed partial class CMUWeatherCommand : LocalizedEntityCommands
                 shell.WriteLine(endMessage);
                 return;
             case "roll":
-                _weather.RollNow(cycle);
+                if (!_weather.TryRollNow(cycle, out var rollMessage))
+                {
+                    shell.WriteError(rollMessage);
+                    return;
+                }
+
                 Log(shell, $"rolled the weather cycle on map {mapId}");
-                shell.WriteLine(Loc.GetString("cmu-weather-panel-rolled"));
+                shell.WriteLine(rollMessage);
                 return;
             case "pause":
             case "resume":
                 var paused = action == "pause";
-                var comp = cycle.Comp;
-                _weather.SetCycleSettings(cycle, paused, comp.WarnTime, comp.MinTimeBetweenEvents,
-                    comp.MinTimeBetweenChecks, comp.MinCheckVariance, comp.StartChance);
+                _weather.SetPaused(cycle, paused);
                 Log(shell, $"{(paused ? "paused" : "resumed")} the weather cycle on map {mapId}");
                 shell.WriteLine(Loc.GetString(paused ? "cmd-cmuweather-paused" : "cmd-cmuweather-resumed", ("map", mapId)));
                 return;
             case "siren":
-                TestSirens(shell, cycle, mapId, args);
+                var count = _weather.TestSirens(cycle);
+                Log(shell, $"tested the weather sirens on map {mapId} ({count} sounded)");
+                shell.WriteLine(Loc.GetString("cmu-weather-panel-sirens-tested", ("count", count)));
                 return;
         }
     }
@@ -139,7 +141,8 @@ public sealed partial class CMUWeatherCommand : LocalizedEntityCommands
 
     private void SetWeather(IConsoleShell shell, string action, MapId mapId, EntityUid mapUid, string[] args)
     {
-        EntProtoId? weather = null;
+        string? weather = null;
+        TimeSpan? duration = null;
         if (action == "set")
         {
             if (args.Length < 3)
@@ -148,19 +151,12 @@ public sealed partial class CMUWeatherCommand : LocalizedEntityCommands
                 return;
             }
 
-            if (!IsWeather(args[2]))
-            {
-                shell.WriteError(Loc.GetString("cmu-weather-admin-unknown-weather", ("weather", args[2])));
-                return;
-            }
-
             weather = args[2];
         }
 
-        TimeSpan? duration = null;
-        if (action == "set" && args.Length > 3)
+        if (weather != null && args.Length > 3)
         {
-            if (!float.TryParse(args[3], out var seconds) || seconds <= 0)
+            if (!int.TryParse(args[3], out var seconds) || seconds <= 0)
             {
                 shell.WriteError(Loc.GetString("cmd-cmuweather-bad-duration"));
                 return;
@@ -169,32 +165,17 @@ public sealed partial class CMUWeatherCommand : LocalizedEntityCommands
             duration = TimeSpan.FromSeconds(seconds);
         }
 
-        if (!_weather.SetNetworkWeather(mapUid, weather, duration) && weather != null)
+        if (!_weather.TrySetPlainWeather(mapUid, weather, duration, out var message))
         {
-            shell.WriteError(Loc.GetString("cmd-cmuweather-set-failed", ("map", mapId)));
+            shell.WriteError(message);
             return;
         }
 
         var length = duration is { } time ? CMUWeatherSystem.FormatWeatherDuration(time) : "until cleared";
-        Log(shell, weather is { } id
-            ? $"set the weather on map {mapId} and its z-network to {id.Id} ({length})"
+        Log(shell, weather != null
+            ? $"set the weather on map {mapId} and its z-network to {weather} ({length})"
             : $"cleared the weather on map {mapId} and its z-network");
-        shell.WriteLine(weather is { } set
-            ? Loc.GetString("cmu-weather-panel-direct-set", ("weather", set.Id))
-            : Loc.GetString("cmu-weather-panel-direct-cleared"));
-    }
-
-    private void TestSirens(IConsoleShell shell, Entity<CMUWeatherCycleComponent> cycle, MapId mapId, string[] args)
-    {
-        if (args.Length < 3 || !Enum.TryParse<CMUWeatherSirenKind>(args[2], true, out var kind))
-        {
-            shell.WriteError(Loc.GetString("cmd-cmuweather-bad-siren"));
-            return;
-        }
-
-        var count = _weather.TestSirens(cycle, kind);
-        Log(shell, $"tested the {kind} sirens on map {mapId} ({count} sounded)");
-        shell.WriteLine(Loc.GetString("cmu-weather-panel-sirens-tested", ("count", count)));
+        shell.WriteLine(message);
     }
 
     private bool TryParseMap(IConsoleShell shell, string arg, out MapId mapId, out EntityUid mapUid)
@@ -216,12 +197,6 @@ public sealed partial class CMUWeatherCommand : LocalizedEntityCommands
 
         mapUid = uid.Value;
         return true;
-    }
-
-    private bool IsWeather(string id)
-    {
-        return _prototypes.TryIndex<EntityPrototype>(id, out var proto) &&
-               proto.Components.ContainsKey(EntityManager.ComponentFactory.GetComponentName<WeatherStatusEffectComponent>());
     }
 
     private void Log(IConsoleShell shell, string action)
@@ -248,15 +223,11 @@ public sealed partial class CMUWeatherCommand : LocalizedEntityCommands
 
                     // Each option shows the event behind the index.
                     var events = cycle.Comp.WeatherEvents.Select((weatherEvent, i) => new CompletionOption(i.ToString(),
-                        $"{_weather.GetEventDisplayName(weatherEvent)} - {weatherEvent.ScreenOverlay}, {CMUWeatherSystem.FormatWeatherDuration(weatherEvent.Duration)}"));
+                        $"{_weather.GetEventDisplayName(weatherEvent)} - {CMUWeatherSystem.FormatWeatherDuration(weatherEvent.Duration)}"));
                     return CompletionResult.FromHintOptions(events, Loc.GetString("cmd-cmuweather-hint-event"));
                 case "set":
-                    var weather = _prototypes.EnumeratePrototypes<EntityPrototype>()
-                        .Where(p => !p.Abstract && IsWeather(p.ID))
-                        .Select(p => new CompletionOption(p.ID, p.Name));
+                    var weather = _weather.GetWeatherPrototypes().Select(p => new CompletionOption(p.ID, p.Name));
                     return CompletionResult.FromHintOptions(weather, Loc.GetString("cmd-cmuweather-hint-weather"));
-                case "siren":
-                    return CompletionResult.FromHintOptions(Enum.GetNames<CMUWeatherSirenKind>(), Loc.GetString("cmd-cmuweather-hint-siren"));
             }
         }
 

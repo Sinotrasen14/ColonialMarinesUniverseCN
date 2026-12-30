@@ -2901,7 +2901,6 @@ entities:
         duration: 180
         name: Tropical Storm
         fireSmotheringStrength: 1
-        screenOverlay: Low
         displayName: cmu-weather-name-tropical-storm
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -2914,14 +2913,9 @@ entities:
         name: Monsoon
         fireSmotheringStrength: 4
         warningMode: SirenOnly
-        warningSirenKind: Weather
         warningSound: !type:SoundPathSpecifier
-          path: /Audio/CMU14/Weather/weather_warning.wav
-        screenOverlay: High
-        displayName: cmu-weather-name-monsoon-warning
-      minTimeBetweenChecks: 900
-      minCheckVariance: 600
-      startChance: 1
+          path: /Audio/CMU14/Weather/weather_warning.ogg
+        displayName: cmu-weather-name-monsoon
     - type: RMCAmbientLightEffects
     - type: BecomesStation
       id: Sorokyne

@@ -375,7 +375,6 @@ entities:
         fireSmotheringStrength: 1
         cleansDecals: false
         effectMessage: cmu-weather-effect-dust
-        screenOverlay: Low
         displayName: cmu-weather-name-duststorm
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -388,10 +387,9 @@ entities:
         fireSmotheringStrength: 2
         cleansDecals: false
         effectMessage: cmu-weather-effect-sand
-        screenOverlay: Medium
         displayName: cmu-weather-name-sandstorm
-      minTimeBetweenChecks: 900
-      minCheckVariance: 600
+        buildUpWeather: CMUWeatherSolarisDust
+        buildUpTime: 45
       startChance: 0.3
     - type: RMCAmbientLightEffects
     - type: MapGrid

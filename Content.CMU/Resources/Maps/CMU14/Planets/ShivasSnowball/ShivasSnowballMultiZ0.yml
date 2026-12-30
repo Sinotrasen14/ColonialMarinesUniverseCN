@@ -677,9 +677,7 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 600
-        fireSmotheringStrength: 0
         cleansDecals: false
-        screenOverlay: Low
         displayName: cmu-weather-name-snow
       - weatherType: CMUWeatherStrataSnowing
         name: Snowstorm
@@ -691,8 +689,9 @@ entities:
         duration: 360
         fireSmotheringStrength: 1
         cleansDecals: false
-        screenOverlay: Medium
         displayName: cmu-weather-name-snowstorm
+        buildUpWeather: CMUWeatherStrataClearsky
+        buildUpTime: 45
       - weatherType: CMUWeatherStrataBlizzard
         name: Blizzard
         lightningSound: !type:SoundCollectionSpecifier
@@ -701,10 +700,11 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 240
+        fireSmotheringStrength: 2
+        cleansDecals: false
+        buildUpWeather: CMUWeatherStrataSnowing
+        buildUpTime: 30
       minTimeBetweenEvents: 1200
-      minTimeBetweenChecks: 0
-      minCheckVariance: 0
-      startChance: 1
     - type: RMCAmbientLightEffects
       sunset: RMCColorSequenceSunsetCold
     - type: MapGrid

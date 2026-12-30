@@ -11532,6 +11532,7 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.04
         duration: 300
+        fireSmotheringStrength: 1
       - weatherType: CMUWeatherStrataStormVeryLight
         name: Tropical Storm
         lightningSound: !type:SoundCollectionSpecifier
@@ -11541,6 +11542,7 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.01
         duration: 300
+        fireSmotheringStrength: 1
       - weatherType: CMUWeatherStrataStormLight
         name: Monsoon
         lightningSound: !type:SoundCollectionSpecifier
@@ -11550,6 +11552,10 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.09
         duration: 300
+        fireSmotheringStrength: 4
+        buildUpWeather: CMUWeatherStrataStormVeryLight
+        buildUpTime: 35
+        strikeChance: 0.025
       minTimeBetweenEvents: 900
     - type: AreaGrid
       labels: {}

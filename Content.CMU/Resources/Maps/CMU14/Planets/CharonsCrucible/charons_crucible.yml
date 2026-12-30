@@ -956,35 +956,35 @@ entities:
         effectMessage: cmu-weather-effect-ash
       - weatherType: CMUCharonsCrucibleAshStormLight
         name: Ash Storm
-        displayName: cmu-weather-name-ash-storm-warning
+        displayName: cmu-weather-name-ash-storm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.04
+        strikeChance: 0.025
         duration: 180
         cleansDecals: false
         warningMode: SirenOnly
-        warningSirenKind: Weather
-        screenOverlay: Low
         effectMessage: cmu-weather-effect-ash
       - weatherType: CMUCharonsCrucibleAshStormHeavy
         name: Heavy Ash Storm
-        displayName: cmu-weather-name-ash-storm-warning
+        displayName: cmu-weather-name-ash-storm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.06
+        strikeChance: 0.025
         duration: 180
         cleansDecals: false
         warningMode: SirenOnly
-        warningSirenKind: Weather
-        screenOverlay: High
         effectMessage: cmu-weather-effect-fire-storm
         effectMessageChance: 0.1
+        buildUpWeather: CMUCharonsCrucibleAshStormLight
+        buildUpTime: 20
       minTimeBetweenEvents: 720
     - type: RMCAmbientLightEffects
     - type: Broadphase

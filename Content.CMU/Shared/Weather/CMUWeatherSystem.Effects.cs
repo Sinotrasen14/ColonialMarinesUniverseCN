@@ -3,7 +3,6 @@ using Content.Shared._RMC14.Campfire;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared.CCVar;
-using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Decals;
 using Content.Shared.Damage.Components;
@@ -44,6 +43,15 @@ public sealed partial class CMUWeatherSystem
         _weatherWork.Remove(ent);
     }
 
+    /// <summary>
+    ///     The once-per-storm mark belongs to the acid, not the item, so new acid on the same target is diluted too.
+    /// </summary>
+    private void OnAcidRemoved<T>(Entity<T> ent, ref ComponentShutdown args) where T : IComponent
+    {
+        if (!TerminatingOrDeleted(ent))
+            RemComp<CMUWeatherDilutedAcidComponent>(ent);
+    }
+
     private void UpdateWeatherWork(Entity<CMUWeatherCycleComponent> ent, CMUWeatherEvent weather, TimeSpan delta)
     {
         if (!_weatherWork.TryGetValue(ent, out var work))
@@ -56,7 +64,10 @@ public sealed partial class CMUWeatherSystem
         if (ent.Comp.EffectCooldown <= TimeSpan.Zero && work.Gameplay.Count == 0)
         {
             work.MapIds = GetCycleMapIds(ent);
-            QueueGameplayEffects(work, weather);
+            var full = ent.Comp.Phase == CMUWeatherPhase.Full;
+            // While it builds up or fades, a storm smothers no more than light rain does.
+            work.Smothering = full ? weather.FireSmotheringStrength : Math.Min(1, weather.FireSmotheringStrength);
+            QueueGameplayEffects(work, weather, full);
             ent.Comp.EffectCooldown = WeatherEffectInterval;
         }
 
@@ -74,15 +85,15 @@ public sealed partial class CMUWeatherSystem
             switch (effect)
             {
                 case WeatherEffect.SmotherMob:
-                    _flammable.AdjustStacks(uid, -weather.FireSmotheringStrength);
+                    _flammable.AdjustStacks(uid, -work.Smothering);
                     break;
                 case WeatherEffect.SmotherTile:
-                    _flammable.WeatherSmotherTileFire(uid, TimeSpan.FromSeconds(weather.FireSmotheringStrength));
+                    _flammable.WeatherSmotherTileFire(uid, TimeSpan.FromSeconds(work.Smothering));
                     break;
                 case WeatherEffect.SmotherCampfire:
                     // Campfires only exist on the server; the client has no campfire system.
                     if (EntityManager.TrySystem(out SharedCampfireSystem? campfire))
-                        campfire.WeatherSmother(uid, TimeSpan.FromSeconds(weather.FireSmotheringStrength));
+                        campfire.WeatherSmother(uid, TimeSpan.FromSeconds(work.Smothering));
                     break;
                 case WeatherEffect.DiluteAcid:
                     if (TryMarkAcidDiluted(uid, ent.Comp.EventSequence))
@@ -100,7 +111,7 @@ public sealed partial class CMUWeatherSystem
         ent.Comp.CleanCooldown -= delta;
         if (ent.Comp.CleanCooldown <= TimeSpan.Zero && work.Chunks.Count == 0 && work.Decals.Count == 0)
         {
-            // CMU14: decals live on chunk entities under each grid rather than in one grid dictionary.
+            // Decals live on chunk entities under each grid rather than in one grid dictionary.
             var mapIds = GetCycleMapIds(ent);
             var chunks = EntityQueryEnumerator<ChunkEntityComponent, DecalChunkComponent>();
             while (chunks.MoveNext(out var chunkUid, out var chunk, out var decals))
@@ -121,7 +132,7 @@ public sealed partial class CMUWeatherSystem
         CleanDecalBatch(work);
     }
 
-    private void QueueGameplayEffects(WeatherWork work, CMUWeatherEvent weather)
+    private void QueueGameplayEffects(WeatherWork work, CMUWeatherEvent weather, bool full)
     {
         if (weather.FireSmotheringStrength > 0)
         {
@@ -129,14 +140,15 @@ public sealed partial class CMUWeatherSystem
             QueueGameplayEffects<TileFireComponent>(work.Gameplay, WeatherEffect.SmotherTile);
             QueueGameplayEffects<CampfireComponent>(work.Gameplay, WeatherEffect.SmotherCampfire);
             work.AcidMultiplier = Math.Clamp(1 - weather.FireSmotheringStrength * weather.AcidDilutionPerFireSmotheringStrength, 0, 1);
-            if (work.AcidMultiplier < 1)
+            // Acid is diluted once per storm, so it waits for the storm's full strength.
+            if (full && work.AcidMultiplier < 1)
             {
                 QueueGameplayEffects<TimedCorrodingComponent>(work.Gameplay, WeatherEffect.DiluteAcid);
                 QueueGameplayEffects<DamageableCorrodingComponent>(work.Gameplay, WeatherEffect.DiluteAcid);
             }
         }
 
-        if (!weather.ExposureDamage.Empty || weather.EffectMessage != null)
+        if (full && (!weather.ExposureDamage.Empty || weather.EffectMessage != null))
             QueueGameplayEffects<MobStateComponent>(work.Gameplay, WeatherEffect.ExposeMob);
     }
 
@@ -160,7 +172,7 @@ public sealed partial class CMUWeatherSystem
             return;
         }
 
-        // CMU14: the same switch as weather hazards turns off weather damage, but not the visuals or popups.
+        // The same switch as weather hazards turns off weather damage, but not the visuals or popups.
         if (!weatherEvent.ExposureDamage.Empty && _cfg.GetCVar(CCVars.CMUWeatherHazards))
         {
             var damage = HasComp<XenoComponent>(uid)
@@ -261,6 +273,7 @@ public sealed partial class CMUWeatherSystem
         public readonly Queue<ushort> Decals = new();
         public EntityUid CurrentChunk;
         public float AcidMultiplier;
+        public int Smothering;
         public HashSet<MapId> MapIds = new();
     }
 

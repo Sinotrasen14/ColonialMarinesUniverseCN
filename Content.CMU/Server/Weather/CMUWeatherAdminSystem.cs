@@ -20,10 +20,10 @@ public sealed partial class CMUWeatherAdminSystem : EntitySystem
 
         SubscribeLocalEvent<CMUWeatherStartedEvent>(OnWeatherStarted);
         SubscribeLocalEvent<CMUWeatherEndedEvent>(OnWeatherEnded);
-        SubscribeLocalEvent<CMUWeatherFactionWarningEvent>(OnWeatherWarning);
+        SubscribeLocalEvent<CMUWeatherWarningEvent>(OnWeatherWarning);
     }
 
-    private void OnWeatherWarning(ref CMUWeatherFactionWarningEvent ev)
+    private void OnWeatherWarning(ref CMUWeatherWarningEvent ev)
     {
         _adminLog.Add(LogType.CMUWeather, LogImpact.Low,
             $"Weather warning for {ev.WeatherName} sent on map {ev.MapId}");
@@ -31,48 +31,23 @@ public sealed partial class CMUWeatherAdminSystem : EntitySystem
 
     private void OnWeatherStarted(ref CMUWeatherStartedEvent ev)
     {
-        if (ev.Duration is { } value)
-        {
-            _chat.SendAdminAnnouncement(Loc.GetString(ev.AdminForced
-                    ? "cmu-weather-admin-started-forced"
-                    : "cmu-weather-admin-started",
-                ("weather", ev.Name),
-                ("map", ev.MapId),
-                ("seconds", (int) value.TotalSeconds)));
-        }
-        else
-        {
-            _chat.SendAdminAnnouncement(Loc.GetString(ev.AdminForced
-                    ? "cmu-weather-admin-started-forced-permanent"
-                    : "cmu-weather-admin-started-permanent",
-                ("weather", ev.Name),
-                ("map", ev.MapId)));
-        }
-
-        var length = ev.Duration is { } duration ? CMUWeatherSystem.FormatWeatherDuration(duration) : "permanent";
+        var length = CMUWeatherSystem.FormatWeatherDuration(ev.Duration ?? TimeSpan.Zero);
+        _chat.SendAdminAnnouncement(Loc.GetString("cmu-weather-admin-started",
+            ("forced", ev.AdminForced ? "yes" : "no"),
+            ("weather", ev.Name),
+            ("map", ev.MapId),
+            ("duration", length)));
         _adminLog.Add(LogType.CMUWeather, LogImpact.Medium,
             $"{(ev.AdminForced ? "Admin-forced weather" : "Weather")} {ev.Name} started on map {ev.MapId} ({ToPrettyString(ev.Cycle):cycle}), lasting {length}");
     }
 
     private void OnWeatherEnded(ref CMUWeatherEndedEvent ev)
     {
-        if (ev.Elapsed is { } value)
-        {
-            _chat.SendAdminAnnouncement(Loc.GetString(ev.AdminForced
-                    ? "cmu-weather-admin-ended-forced-after"
-                    : "cmu-weather-admin-ended-after",
-                ("weather", ev.Name),
-                ("map", ev.MapId),
-                ("seconds", (int) value.TotalSeconds)));
-        }
-        else
-        {
-            _chat.SendAdminAnnouncement(Loc.GetString(ev.AdminForced
-                    ? "cmu-weather-admin-ended-forced"
-                    : "cmu-weather-admin-ended",
-                ("weather", ev.Name),
-                ("map", ev.MapId)));
-        }
+        _chat.SendAdminAnnouncement(Loc.GetString("cmu-weather-admin-ended",
+            ("forced", ev.AdminForced ? "yes" : "no"),
+            ("weather", ev.Name),
+            ("map", ev.MapId),
+            ("seconds", (int) ev.Elapsed.TotalSeconds)));
 
         _adminLog.Add(LogType.CMUWeather, LogImpact.Medium,
             $"{(ev.AdminForced ? "Admin-forced weather" : "Weather")} {ev.Name} ended on map {ev.MapId} ({ToPrettyString(ev.Cycle):cycle})");
