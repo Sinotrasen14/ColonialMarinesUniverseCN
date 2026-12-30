@@ -61,7 +61,7 @@ public sealed partial class CMUAiHiveRuleSystem
     private void OrderRaiders(CMUAiHiveRuleComponent rule, List<EntityUid> raiders, List<EntityUid> goals, List<EntityUid> humans,
         bool objectives, bool hurry)
     {
-        // Those that can be reached come first. If there are none, raiders break through to the nearest one.
+        // Those that can be reached come first. If there are none, raiders help each other to break through to the nearest one.
         var reachable = goals.FindAll(goal => !rule.Hunts.TryGetValue(goal, out var hunt) || !_swarm.IsUnreachable(hunt));
         var breach = reachable.Count == 0;
         if (!breach)

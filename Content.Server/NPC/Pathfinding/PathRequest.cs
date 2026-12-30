@@ -38,6 +38,9 @@ public abstract class PathRequest
     public readonly int CollisionMask;
     public NPCPathAvoidanceArea[] AvoidanceAreas = []; // CMU14
 
+    /// <summary>CMU14: what tiles cost on top for this request alone. Read on other threads, so it must not change.</summary>
+    public IReadOnlyDictionary<(EntityUid Grid, Vector2i Tile), float>? TileCosts;
+
     #endregion
 
     public PathRequest(EntityCoordinates start, PathFlags flags, int layer, int mask, CancellationToken cancelToken)

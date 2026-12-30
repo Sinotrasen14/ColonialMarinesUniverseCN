@@ -42,11 +42,18 @@ public sealed partial class CMUQueenSwarmSystem
         var from = _transform.GetMapCoordinates(member);
         var to = _transform.ToMapCoordinates(destination);
         var distance = (to.Position - from.Position).Length();
-        var breach = order.Breach && !agent.AvoidsCombat;
-        if (from.MapId != to.MapId || distance <= ShortDistance && !breach)
+        var breach = !agent.AvoidsCombat && (order.Breach || agent.BreachLook == _timing.CurTime);
+        if (from.MapId != to.MapId || distance <= ShortDistance && !(breach && PlansClose()))
         {
             if (from.MapId == to.MapId)
-                NoteSteering(member, order);
+            {
+                // Steering does not know what can be broken.
+                if (breach && TryComp(member, out NPCSteeringComponent? close) && close.Status == SteeringStatus.NoPath)
+                    agent.CloseBreachUntil = _timing.CurTime + CloseBreachTime;
+                else
+                    NoteSteering(member, order);
+            }
+
             RemComp<CMUSwarmRouteComponent>(member);
             return false;
         }
@@ -75,10 +82,10 @@ public sealed partial class CMUQueenSwarmSystem
                 order.Route = null;
         }
 
-        var moved = route.Target.MapId != to.MapId || (to.Position - route.Target.Position).Length() > 10 + distance / 4;
+        var moved = HasMoved(route);
         if ((route.Points.Count == 0 && route.Obstacle == null || moved) && !route.Pending && _pendingRoutes < MaxPendingRoutes &&
-            _timing.CurTime >= route.NextRequest && !TryShareRoute(order, route, from, to))
-            PlanRoute(member, route, to, order);
+            _timing.CurTime >= route.NextRequest && !TryShareRoute(member, agent, order, route, from, to))
+            PlanRoute(member, agent, route, to, order);
 
         if (route.Points.TryPeek(out var next))
             SteerTo(member, next, 1);
@@ -86,11 +93,18 @@ public sealed partial class CMUQueenSwarmSystem
             _steering.Unregister(member);
 
         return true;
+
+        // Or it would turn back from something it was about to break as soon as it got close to the target.
+        bool PlansClose() => order.Breach || agent.CloseBreachUntil > _timing.CurTime ||
+                             TryComp(member, out CMUSwarmRouteComponent? old) && old is { Breach: true, Obstacle: not null } && !HasMoved(old);
+
+        bool HasMoved(CMUSwarmRouteComponent planned) =>
+            planned.Target.MapId != to.MapId || (to.Position - planned.Target.Position).Length() > 10 + distance / 4;
     }
 
     /// <summary>Uses the route of someone nearby who has the same order, so that a squad plans its way once.</summary>
     /// <returns>Whether there is one, or will be soon.</returns>
-    private bool TryShareRoute(CMUSwarmOrder order, CMUSwarmRouteComponent route, MapCoordinates from, MapCoordinates to)
+    private bool TryShareRoute(EntityUid member, CMUSwarmAgentComponent agent, CMUSwarmOrder order, CMUSwarmRouteComponent route, MapCoordinates from, MapCoordinates to)
     {
         if (order.Route is not { } shared || shared.Breach != route.Breach || shared.PlannedAt + SharedRouteTime <= _timing.CurTime ||
             shared.Start.MapId != from.MapId || (shared.Start.Position - from.Position).Length() > SharedRouteStart ||
@@ -104,6 +118,9 @@ public sealed partial class CMUQueenSwarmSystem
         if (shared.Points.Count == 0 && shared.Obstacle == null)
             return false;
 
+        if (MustDetour(member, agent, order, shared.Obstacle))
+            return true;
+
         route.Failures = 0;
         route.Target = to;
         route.NextRequest = _timing.CurTime + RouteInterval;
@@ -114,7 +131,17 @@ public sealed partial class CMUQueenSwarmSystem
         return true;
     }
 
-    private async void PlanRoute(EntityUid member, CMUSwarmRouteComponent route, MapCoordinates target, CMUSwarmOrder order)
+    /// <summary>Has a member look for a way around something that it cannot break, unless there is none.</summary>
+    private bool MustDetour(EntityUid member, CMUSwarmAgentComponent agent, CMUSwarmOrder order, EntityCoordinates? obstacle)
+    {
+        if (order.Breach || obstacle is not { } place || CanOpen(member, agent, place))
+            return false;
+
+        agent.DetourUntil = _timing.CurTime + DetourTime;
+        return true;
+    }
+
+    private async void PlanRoute(EntityUid member, CMUSwarmAgentComponent agent, CMUSwarmRouteComponent route, MapCoordinates target, CMUSwarmOrder order)
     {
         var xform = Transform(member);
         // A target on a landed ship has its own navmesh, so head for the ground there.
@@ -139,7 +166,7 @@ public sealed partial class CMUQueenSwarmSystem
         {
             result = await _pathfinding.GetLongPath(member, _transform.ToCoordinates(grid, _transform.GetMapCoordinates(member)),
                 _transform.ToCoordinates(grid, target), PathFlags.Climbing | PathFlags.Prying | PathFlags.Interact |
-                (breach ? PathFlags.Breaching : PathFlags.None), RouteMaxNodes);
+                (breach ? PathFlags.Breaching : PathFlags.None), RouteMaxNodes, DeathCosts());
         }
         finally
         {
@@ -153,7 +180,8 @@ public sealed partial class CMUQueenSwarmSystem
             var path = result.Path;
             if (breach && !TerminatingOrDeleted(member))
                 (path, shared.Obstacle) = UntilObstacle(member, path);
-            if (shared.Obstacle == null)
+            // With something to break that they can break, it is a way like any other.
+            if (shared.Obstacle == null || !order.Breach)
                 NoteWay(order);
             else
                 order.UnreachableUntil = _timing.CurTime + UnreachableTime;
@@ -185,6 +213,9 @@ public sealed partial class CMUQueenSwarmSystem
 
         // Its orders have changed meanwhile.
         if (route.Breach != breach)
+            return;
+
+        if (MustDetour(member, agent, order, shared.Obstacle))
             return;
 
         route.Failures = 0;

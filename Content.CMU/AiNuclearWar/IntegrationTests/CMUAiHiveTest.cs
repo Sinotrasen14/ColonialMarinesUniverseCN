@@ -659,7 +659,7 @@ public sealed class CMUAiHiveTest : GameTest
 
     [TestCase(true)]
     [TestCase(false)]
-    public async Task BreaksThroughWhenNoWayIsLeft(bool breach)
+    public async Task BreaksThroughWhenNoWayIsLeft(bool avoids)
     {
         var map = await Pair.CreateTestMap();
         var windows = new List<EntityUid>();
@@ -681,25 +681,21 @@ public sealed class CMUAiHiveTest : GameTest
             var xeno = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
             swarm.AttackAllHumans(xeno);
             order = swarm.HuntMob(SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(8.5f, 0.5f))));
+            swarm.AvoidCombat(xeno, avoids);
             swarm.GiveHunt(xeno, order);
         });
 
-        for (var i = 0; i < 20 && !Server.System<CMUQueenSwarmSystem>().IsUnreachable(order); i++)
+        for (var i = 0; i < 20 && !Hurt(); i++)
             await Pair.RunSeconds(2);
 
         await Server.WaitAssertion(() =>
         {
-            var swarm = Server.System<CMUQueenSwarmSystem>();
-            Assert.That(swarm.IsUnreachable(order), Is.True);
-            swarm.SetBreach(order, breach);
+            Assert.That(Hurt(), Is.EqualTo(!avoids));
+            Assert.That(Server.System<CMUQueenSwarmSystem>().IsUnreachable(order), Is.EqualTo(avoids));
         });
-        await Pair.RunSeconds(20);
-        await Server.WaitAssertion(() =>
-        {
-            var hurt = windows.Any(window => !SEntMan.EntityExists(window) ||
+
+        bool Hurt() => windows.Any(window => !SEntMan.EntityExists(window) ||
                                              Server.System<DamageableSystem>().GetTotalDamage(window) > FixedPoint2.Zero);
-            Assert.That(hurt, Is.EqualTo(breach));
-        });
     }
 
     [TestCase(false)]
@@ -1024,7 +1020,8 @@ public sealed class CMUAiHiveTest : GameTest
         Assert.That(rule.Progress, Is.EqualTo(CMUAiHiveProgress.Max));
 
         foreach (var setting in CMUAiHiveSettings.All.Where(setting =>
-                     setting is not (CMUAiHiveSetting.BuildSpeed or CMUAiHiveSetting.MeltItems or CMUAiHiveSetting.RetreatHealth)))
+                     setting is not (CMUAiHiveSetting.BuildSpeed or CMUAiHiveSetting.MeltItems or CMUAiHiveSetting.RetreatHealth or
+                         CMUAiHiveSetting.DeathCost)))
         {
             var value = CMUAiHiveSettings.Range(setting).Max;
             rule.Set(setting, value);

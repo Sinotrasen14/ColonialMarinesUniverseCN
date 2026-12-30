@@ -6,6 +6,7 @@ using Content.Server.NPC.Pathfinding;
 using Content.Shared._RMC14.Weapons.Melee;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.ClawSharpness;
+using Content.Shared.Climbing.Components;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
@@ -19,8 +20,8 @@ using Robust.Shared.Map;
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
 
 /// <summary>
-///     Notices targets that no way leads to. If there are no others, members of the AI hive take the way with the least
-///     to break, and break through.
+///     Members of the AI hive break through where that is shorter than the way around. Where no way leads that they can
+///     clear on their own, they prefer other targets, and call for help if there are none.
 /// </summary>
 public sealed partial class CMUQueenSwarmSystem
 {
@@ -41,6 +42,12 @@ public sealed partial class CMUQueenSwarmSystem
 
     private const float BreachReach = 1.3f;
 
+    /// <summary>How long one looks for ways with something to break to a target close by, once steering found none.</summary>
+    private static readonly TimeSpan CloseBreachTime = TimeSpan.FromSeconds(30);
+
+    /// <summary>How long one goes around after it met something it cannot break.</summary>
+    private static readonly TimeSpan DetourTime = TimeSpan.FromMinutes(1);
+
     /// <summary>How long one tries to get to what it wants to break.</summary>
     private static readonly TimeSpan SmashPatience = TimeSpan.FromSeconds(15);
 
@@ -48,7 +55,7 @@ public sealed partial class CMUQueenSwarmSystem
     public bool IsUnreachable(CMUSwarmOrder order) =>
         order.UnreachableUntil > _timing.CurTime || order.BlockedUntil > _timing.CurTime;
 
-    /// <summary>Lets those with an order break what is in their way, or no longer.</summary>
+    /// <summary>Has those with an order call for help with what they cannot break, or no longer.</summary>
     public void SetBreach(CMUSwarmOrder order, bool breach)
     {
         if (order.Breach == breach)
@@ -98,8 +105,12 @@ public sealed partial class CMUQueenSwarmSystem
     /// <returns>False when it should carry on with its orders.</returns>
     private bool TryBreach(EntityUid member, CMUSwarmAgentComponent agent)
     {
-        if (agent.Order is not { Hunt: true, Breach: true } order || agent.AvoidsCombat ||
-            !TryComp(member, out CMUSwarmRouteComponent? route) || route.Obstacle is not { } place ||
+        if (agent.Order is not { Hunt: true } order || agent.AvoidsCombat || !order.Breach && agent.DetourUntil > _timing.CurTime)
+            return false;
+
+        // It gets here only when it follows its order.
+        agent.BreachLook = _timing.CurTime;
+        if (!TryComp(member, out CMUSwarmRouteComponent? route) || route.Obstacle is not { } place ||
             !Reached(member, place, BreachRange))
             return false;
 
@@ -123,10 +134,22 @@ public sealed partial class CMUQueenSwarmSystem
         if (agent.Melts.HasFlag(CMUMeltTargets.Blocking) && !_acid.IsMelted(obstacle) && Melt(member, agent, obstacle, true))
             return true;
 
+        if (!order.Breach)
+        {
+            if (!_acid.IsMelted(obstacle))
+                agent.DetourUntil = _timing.CurTime + DetourTime;
+            return false;
+        }
+
         if (IsMeltable(obstacle))
             CallForAcid(member, agent, obstacle);
         return false;
     }
+
+    /// <summary>Whether a member gets through there without help.</summary>
+    private bool CanOpen(EntityUid member, CMUSwarmAgentComponent agent, EntityCoordinates place) =>
+        FindObstacle(member, place) is not { } obstacle || CanClaw(member, obstacle) || _acid.IsMelted(obstacle) ||
+        agent.Melts.HasFlag(CMUMeltTargets.Blocking) && HasAcidPlasma(member) && CanMelt(member, obstacle);
 
     /// <summary>Carries on with what it was stuck at for long, until that is broken.</summary>
     private bool TrySmash(EntityUid member, CMUSwarmAgentComponent agent)
@@ -213,7 +236,8 @@ public sealed partial class CMUQueenSwarmSystem
         foreach (var uid in _lookup.GetEntitiesInRange(place, 0.4f, LookupFlags.Static | LookupFlags.Dynamic | LookupFlags.Sundries)
                      .OrderBy(uid => uid.Id))
         {
-            if (uid != member && !HasComp<ItemComponent>(uid) && _pathfinding.IsBreachable(uid) &&
+            // Window frames are left behind by windows, and can be climbed.
+            if (uid != member && !HasComp<ItemComponent>(uid) && !HasComp<ClimbableComponent>(uid) && _pathfinding.IsBreachable(uid) &&
                 _physics.IsCurrentlyHardCollidable(member, uid))
                 return uid;
         }

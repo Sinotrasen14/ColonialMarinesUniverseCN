@@ -45,6 +45,8 @@ public sealed partial class CMUAiHiveRuleSystem
     private void OnAiXenoState(Entity<CMUAiXenoComponent> xeno, ref MobStateChangedEvent args)
     {
         xeno.Comp.GoneAt = args.NewMobState == MobState.Dead ? Timing.CurTime + CorpseTime : null;
+        if (args.NewMobState == MobState.Dead)
+            _swarm.NoteDeath(xeno);
     }
 
     private void UpdateCorpses()

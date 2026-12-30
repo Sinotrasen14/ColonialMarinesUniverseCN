@@ -61,6 +61,7 @@ public enum CMUAiHiveSetting : byte
     BuildSpeed,
     MeltItems,
     RetreatHealth,
+    DeathCost,
 }
 
 public static class CMUAiHiveSettings
@@ -81,6 +82,7 @@ public static class CMUAiHiveSettings
         CMUAiHiveSetting.BuildSpeed => (0.1f, 10),
         // They return with 80%.
         CMUAiHiveSetting.RetreatHealth => (0, 0.7f),
+        CMUAiHiveSetting.DeathCost => (0, 20),
         _ => (0, 1),
     };
 

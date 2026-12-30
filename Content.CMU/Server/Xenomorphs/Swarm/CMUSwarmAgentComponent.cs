@@ -36,6 +36,12 @@ public sealed partial class CMUSwarmAgentComponent : Component
     /// <summary>CNCMU: what it claws at after it was stuck there for long, and when it gives up on reaching that.</summary>
     public EntityUid? SmashTarget;
     public TimeSpan SmashUntil;
+    /// <summary>CNCMU: when it was last free to break its way through. Never while it fights, retreats or answers a call.</summary>
+    public TimeSpan BreachLook;
+    /// <summary>CNCMU: until then it looks for a way with something to break to a target close by.</summary>
+    public TimeSpan CloseBreachUntil;
+    /// <summary>CNCMU: until then it goes around, as it met something it cannot break.</summary>
+    public TimeSpan DetourUntil;
     public TimeSpan MeltUntil;
     public TimeSpan NextMelt;
     public TimeSpan NextMeltSearch;
@@ -88,7 +94,7 @@ public sealed class CMUSwarmOrder
     public TimeSpan UnreachableUntil;
     /// <summary>CNCMU: the same, as nobody could open what is in the way there.</summary>
     public TimeSpan BlockedUntil;
-    /// <summary>CNCMU: those with this order break what is in their way.</summary>
+    /// <summary>CNCMU: those with this order break what is in their way even if they need help with it, as there is no other way.</summary>
     public bool Breach;
 }
 

@@ -109,6 +109,11 @@ public sealed partial class PathfindingSystem
             }
         }
 
+        // CMU14 Begin: places this NPC would rather go around.
+        if (request.TileCosts is { } costs && costs.TryGetValue((end.GraphUid, end.Box.Center.Floored()), out var extra))
+            modifier += extra;
+        // CMU14 End
+
         return modifier * OctileDistance(end, start);
     }
 

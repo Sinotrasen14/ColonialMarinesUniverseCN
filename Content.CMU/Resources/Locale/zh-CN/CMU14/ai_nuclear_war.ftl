@@ -52,6 +52,7 @@ cmu-ai-hive-set-waveswing = 每波补充量的正弦波动幅度，5 分钟一�
 cmu-ai-hive-set-retreathealth = 残血撤退的血量比例，0 为不撤退（{ $min }–{ $max }）
 cmu-ai-hive-set-maxsquads = 同时最多几队分路进攻，1 为不分队（{ $min }–{ $max }）
 cmu-ai-hive-set-squadwait = 先到的队最多等几秒（{ $min }–{ $max }）
+cmu-ai-hive-set-deathcost = 每只异形死亡给该处增加的寻路代价，最多叠 10 层，每分钟消 1 层，0 为不绕（{ $min }–{ $max }）
 cmu-ai-hive-apply = 应用
 cmu-ai-hive-invalid = 请输入 { $min } 到 { $max } 之间的数字。
 cmu-ai-hive-show = 显示/隐藏异形正在做什么

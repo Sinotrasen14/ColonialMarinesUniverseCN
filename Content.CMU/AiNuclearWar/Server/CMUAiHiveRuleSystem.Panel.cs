@@ -47,6 +47,7 @@ public sealed partial class CMUAiHiveRuleSystem
                 CMUAiHiveSetting.BuildSpeed => _buildSpeed,
                 CMUAiHiveSetting.MeltItems => _meltItems ? 1 : 0,
                 CMUAiHiveSetting.RetreatHealth => _retreatHealth,
+                CMUAiHiveSetting.DeathCost => _swarm.DeathCost,
                 _ => active ? rule.Get(setting) : _changed.GetValueOrDefault(setting, rule.Get(setting)),
             };
         }
@@ -109,6 +110,12 @@ public sealed partial class CMUAiHiveRuleSystem
         if (setting == CMUAiHiveSetting.RetreatHealth)
         {
             _retreatHealth = value;
+            return true;
+        }
+
+        if (setting == CMUAiHiveSetting.DeathCost)
+        {
+            _swarm.DeathCost = value;
             return true;
         }
 
