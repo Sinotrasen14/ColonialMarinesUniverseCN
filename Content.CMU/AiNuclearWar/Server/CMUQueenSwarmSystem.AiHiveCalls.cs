@@ -1,5 +1,4 @@
 using System.Linq;
-using System.Numerics;
 using Content.Server.NPC.Components;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared._RMC14.Areas;
@@ -27,9 +26,6 @@ public sealed partial class CMUQueenSwarmSystem
     [Dependency] private RadioSystem _callRadio = default!;
 
     private const float AcidCallRange = 40;
-
-    /// <summary>Others keep this far from what someone comes to melt. Being pushed would interrupt the acid.</summary>
-    private const float RoomDistance = 4;
 
     /// <summary>With nobody to come for this long, the way counts as closed.</summary>
     private static readonly TimeSpan AcidCallPatience = TimeSpan.FromSeconds(30);
@@ -197,40 +193,6 @@ public sealed partial class CMUQueenSwarmSystem
 
         agent.AcidCall = null;
         RemComp<CMUSwarmRouteComponent>(member);
-        return false;
-    }
-
-    /// <summary>Has those who are stuck step back while someone comes to melt what is in their way.</summary>
-    private bool TryMakeRoom(EntityUid member, CMUSwarmAgentComponent agent)
-    {
-        if (_acidCalls.Count == 0 || agent.Order is not { Hunt: true } || IsMelting(member))
-            return false;
-
-        foreach (var (obstacle, call) in _acidCalls)
-        {
-            if (call.Helper is not { } helper || helper == member || TerminatingOrDeleted(obstacle) || TerminatingOrDeleted(helper) ||
-                !_mobState.IsAlive(helper) || !TryComp(helper, out CMUSwarmAgentComponent? helping) ||
-                helping.AcidCall?.Flags.Contains(obstacle) != true || helping.AcidCallUntil <= _timing.CurTime ||
-                !Within(member, obstacle, RoomDistance + 0.5f) || !Within(helper, obstacle, RoomDistance * 2))
-                continue;
-
-            RemComp<NPCMeleeCombatComponent>(member);
-            var center = _transform.GetMapCoordinates(obstacle);
-            var away = _transform.GetMapCoordinates(member).Position - center.Position;
-            if (away.Length() is > 0.1f and < RoomDistance - 0.7f && Transform(member).GridUid is { } grid)
-            {
-                var place = _transform.ToCoordinates(grid, center.Offset(Vector2.Normalize(away) * RoomDistance)).SnapToGrid(EntityManager);
-                if (HasFloor(place) && _interaction.InRangeUnobstructed(member, place, RoomDistance + 1))
-                {
-                    SteerTo(member, place, 0.5f);
-                    return true;
-                }
-            }
-
-            _steering.Unregister(member);
-            return true;
-        }
-
         return false;
     }
 

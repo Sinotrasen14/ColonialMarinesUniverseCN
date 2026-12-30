@@ -77,6 +77,8 @@ public sealed class CMUSwarmOrder
     /// <summary>CNCMU: fights whatever it meets on the way, however far from the flag.</summary>
     public bool Hunt;
     public int NextSlot;
+    /// <summary>CNCMU: the object each flag stands next to.</summary>
+    public readonly Dictionary<EntityUid, EntityUid> Beside = new();
     /// <summary>CNCMU: the last route across the map someone with this order planned, for others who start nearby.</summary>
     public CMUSwarmSharedRoute? Route;
     /// <summary>CNCMU: searches in a row that found no way to where this order leads.</summary>

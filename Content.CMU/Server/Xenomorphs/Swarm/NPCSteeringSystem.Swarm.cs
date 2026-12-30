@@ -18,6 +18,11 @@ public sealed partial class NPCSteeringSystem
         if (TryComp<CMUSwarmTraversalComponent>(uid, out var traversal) && traversal.Route != null)
             return true;
 
+        // CNCMU: someone who comes to melt what others are stuck at has to get past them. Spacing would hold it behind
+        // the last one, as that pushes back just as much as its way pulls.
+        if (TryComp<CMUSwarmAgentComponent>(uid, out var agent) && agent.AcidCall != null)
+            return true;
+
         const float spacing = 0.9f;
         var toward = _transform.GetWorldPosition(other) - worldPos;
         var distance = toward.Length();

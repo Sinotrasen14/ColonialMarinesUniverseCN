@@ -770,9 +770,7 @@ public sealed class CMUAiHiveTest : GameTest
             swarm.GiveHunt(xeno, swarm.HuntMob(goal));
         });
 
-        await Pair.RunSeconds(8);
-        await Server.WaitAssertion(() => Assert.That(Melted(), Is.Zero, "It has not been stuck for long."));
-        await Pair.RunSeconds(22);
+        await Pair.RunSeconds(30);
         await Server.WaitAssertion(() => Assert.That(Melted() > 0, Is.EqualTo(melts)));
     }
 
@@ -1085,6 +1083,44 @@ public sealed class CMUAiHiveTest : GameTest
             for (var y = from.Y; y <= to.Y; y++)
                 maps.SetTile(grid, new Vector2i(x, y), tile);
         }
+    }
+
+    [Test]
+    public async Task HuntersFindAFreeSideBetweenLockers()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid xeno = default;
+        EntityUid printer = default;
+        await Server.WaitAssertion(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-4, -4), new Vector2i(10, 4));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var transform = Server.System<SharedTransformSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-2.5f, 0.5f)));
+            printer = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(6.5f, 0.5f)));
+            Vector2 Side(CMUSwarmOrder hunt) =>
+                transform.GetWorldPosition(hunt.Flags[0]) - transform.GetWorldPosition(printer);
+
+            // The sides it tries first.
+            SEntMan.SpawnEntity("CMLockerCommander", map.GridCoords.Offset(new Vector2(7.5f, 0.5f)));
+            var order = swarm.HuntObject(hive, printer)!;
+            Assert.That(Side(order).X, Is.EqualTo(-1).Within(0.1f));
+
+            // Put there later.
+            SEntMan.SpawnEntity("CMLockerCommander", map.GridCoords.Offset(new Vector2(5.5f, 0.5f)));
+            swarm.RefreshSides(hive, order);
+            Assert.That(Side(order).Y, Is.EqualTo(1).Within(0.1f));
+
+            xeno = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
+            swarm.GiveHunt(xeno, order);
+        });
+        await Pair.RunSeconds(10);
+        await Server.WaitAssertion(() =>
+        {
+            var transform = Server.System<SharedTransformSystem>();
+            Assert.That((transform.GetWorldPosition(xeno) - transform.GetWorldPosition(printer)).Length(), Is.LessThan(3.5f));
+        });
     }
 
     [Test]

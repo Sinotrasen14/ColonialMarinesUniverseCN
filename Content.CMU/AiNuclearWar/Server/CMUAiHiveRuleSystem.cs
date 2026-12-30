@@ -335,7 +335,12 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         {
             if (TerminatingOrDeleted(target) || !_swarm.IsValidHunt(rule.Hunts[target]))
                 rule.Hunts.Remove(target);
+            else
+                _swarm.RefreshSides(_distress.TheHive, rule.Hunts[target]);
         }
+
+        if (rule.PatrolOrder is { } patrol)
+            _swarm.RefreshSides(_distress.TheHive, patrol);
 
         AssignDiskBuilders(rule, war);
         var raiders = new List<EntityUid>();

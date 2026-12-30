@@ -134,7 +134,9 @@ public sealed partial class CMUQueenSwarmSystem
         var destination = new EntityCoordinates(anchor, offset);
         // CNCMU: builders stand exactly where they are sent.
         if (kind == CMUSwarmOrderKind.Patrol || IsBuilding(member) ||
-            !_interaction.InRangeUnobstructed(_transform.GetMapCoordinates(anchor), _transform.ToMapCoordinates(destination), radius + 0.1f))
+            !_interaction.InRangeUnobstructed(_transform.GetMapCoordinates(anchor), _transform.ToMapCoordinates(destination), radius + 0.1f) ||
+            // Nor on a crate or a locker, which can be reached over.
+            agent.Order?.Hunt == true && Within(member, anchor, 15) && _hive.GetHive(member)?.Owner is { } hive && !IsFree(hive, destination))
             destination = new EntityCoordinates(anchor, Vector2.Zero);
         MoveTo(member, destination, 0.35f);
     }

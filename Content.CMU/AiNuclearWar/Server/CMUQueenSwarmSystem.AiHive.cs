@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics;
 using Content.Server.NPC.Components;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Content.Shared.Coordinates.Helpers;
@@ -26,21 +27,62 @@ public sealed partial class CMUQueenSwarmSystem
     /// <summary>An order to go to an anchored object, or null when it has no free side to stand at.</summary>
     public CMUSwarmOrder? HuntObject(EntityUid hive, EntityUid target)
     {
-        var center = Transform(target).Coordinates.SnapToGrid(EntityManager);
-        foreach (var side in WorkSides)
+        if ((FindFreeSide(hive, target) ?? FindSide(target)) is not { } stand)
+            return null;
+
+        var order = new CMUSwarmOrder { Kind = CMUSwarmOrderKind.Attack, Hunt = true };
+        // Not a kind of player marker, so it goes away with the last hunter.
+        var flag = CreateFlag(hive, EnsureComp<CMUSwarmControllerComponent>(hive), CMUSwarmOrderKind.Guard, stand);
+        order.Flags.Add(flag);
+        order.Beside[flag] = target;
+        return order;
+    }
+
+    /// <summary>Moves the flags of an order away from where something was put since, such as a crate.</summary>
+    public void RefreshSides(EntityUid hive, CMUSwarmOrder order)
+    {
+        foreach (var (flag, target) in order.Beside)
         {
-            var stand = center.Offset(side);
-            if (!HasFloor(stand) || !_interaction.InRangeUnobstructed(target, stand))
+            if (TerminatingOrDeleted(flag) || TerminatingOrDeleted(target) || IsFree(hive, Transform(flag).Coordinates) ||
+                FindFreeSide(hive, target) is not { } stand)
                 continue;
 
-            var order = new CMUSwarmOrder { Kind = CMUSwarmOrderKind.Attack, Hunt = true };
-            // Not a kind of player marker, so it goes away with the last hunter.
-            order.Flags.Add(CreateFlag(hive, EnsureComp<CMUSwarmControllerComponent>(hive), CMUSwarmOrderKind.Guard, stand));
-            return order;
+            _transform.SetCoordinates(flag, stand);
+            order.Route = null;
+        }
+    }
+
+    /// <summary>A place next to an object with nothing on it.</summary>
+    private EntityCoordinates? FindFreeSide(EntityUid hive, EntityUid target)
+    {
+        var center = Transform(target).Coordinates.SnapToGrid(EntityManager);
+        // Straight sides first, as corners are at the end of its reach.
+        foreach (var side in Directions)
+        {
+            var stand = center.Offset(new Vector2(side.X, side.Y));
+            if (IsFree(hive, stand) && _interaction.InRangeUnobstructed(target, stand))
+                return stand;
         }
 
         return null;
     }
+
+    /// <summary>A place next to an object where something has to be cleared away first.</summary>
+    private EntityCoordinates? FindSide(EntityUid target)
+    {
+        var center = Transform(target).Coordinates.SnapToGrid(EntityManager);
+        foreach (var side in WorkSides)
+        {
+            var stand = center.Offset(side);
+            if (HasFloor(stand) && _interaction.InRangeUnobstructed(target, stand))
+                return stand;
+        }
+
+        return null;
+    }
+
+    private bool IsFree(EntityUid hive, EntityCoordinates place) =>
+        _transform.GetGrid(place) is { } grid && IsOpenGround(hive, grid, _transform.ToMapCoordinates(place));
 
     /// <summary>An order for a squad to go to a place on the ground.</summary>
     public CMUSwarmOrder HuntPlace(EntityUid hive, EntityCoordinates place, int squad)
@@ -71,7 +113,11 @@ public sealed partial class CMUQueenSwarmSystem
         foreach (var target in objects)
         {
             if (HuntObject(hive, target) is { } visit)
+            {
                 order.Flags.AddRange(visit.Flags);
+                foreach (var (flag, beside) in visit.Beside)
+                    order.Beside[flag] = beside;
+            }
         }
 
         return order.Flags.Count > 1 ? order : null;

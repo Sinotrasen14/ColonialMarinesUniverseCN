@@ -8,8 +8,12 @@ using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.ClawSharpness;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Content.Shared.Damage.Components;
+using Content.Shared.DoAfter;
+using Content.Shared.Doors.Components;
 using Content.Shared.Item;
 using Content.Shared.NPC;
+using Content.Shared.Prying.Components;
+using Content.Shared.Prying.Systems;
 using Robust.Shared.Map;
 
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
@@ -20,6 +24,7 @@ namespace Content.Server.CMU14.Xenomorphs.Swarm;
 /// </summary>
 public sealed partial class CMUQueenSwarmSystem
 {
+    [Dependency] private PryingSystem _prying = default!;
     [Dependency] private XenoClawsSystem _claws = default!;
 
     /// <summary>One failed search may only mean that the navmesh is rebuilding.</summary>
@@ -129,6 +134,9 @@ public sealed partial class CMUQueenSwarmSystem
         if (agent.SmashTarget is not { } obstacle)
             return false;
 
+        if (TryPry(member, agent, obstacle))
+            return true;
+
         if (!TerminatingOrDeleted(obstacle) && Within(member, obstacle, BreachReach))
             agent.SmashUntil = _timing.CurTime + SmashPatience;
 
@@ -141,6 +149,45 @@ public sealed partial class CMUQueenSwarmSystem
 
         Claw(member, agent, obstacle);
         return true;
+    }
+
+    /// <summary>Goes to a door and pries it open.</summary>
+    private bool TryPry(EntityUid member, CMUSwarmAgentComponent agent, EntityUid door)
+    {
+        if (agent.SmashUntil <= _timing.CurTime || !MayPry(member, door))
+            return false;
+
+        Wake(member, agent);
+        SetSlow(member, agent, false);
+        RemComp<NPCMeleeCombatComponent>(member);
+        if (TryComp(member, out DoAfterComponent? afters) &&
+            afters.DoAfters.Values.Any(after => after.Args.Event is DoorPryDoAfterEvent && _doAfter.IsRunning(after.Id)))
+        {
+            _steering.Unregister(member);
+            return true;
+        }
+
+        if (!_interaction.InRangeUnobstructed(member, door))
+        {
+            SteerTo(member, new EntityCoordinates(door, Vector2.Zero), 1.2f);
+            return true;
+        }
+
+        _steering.Unregister(member);
+        _prying.TryPry(door, member, out _, member);
+        return true;
+    }
+
+    /// <summary>Not shutters with power, for one.</summary>
+    private bool MayPry(EntityUid member, EntityUid door)
+    {
+        if (TerminatingOrDeleted(door) || !TryComp(door, out DoorComponent? doorComp) ||
+            doorComp.State is not (DoorState.Closed or DoorState.Denying) || !TryComp(member, out PryingComponent? pry) || !pry.Enabled)
+            return false;
+
+        var attempt = new BeforePryEvent(member, pry.PryPowered, pry.Force, true);
+        RaiseLocalEvent(door, ref attempt);
+        return !attempt.Cancelled;
     }
 
     private bool MaySmash(EntityUid member, EntityUid obstacle) =>
