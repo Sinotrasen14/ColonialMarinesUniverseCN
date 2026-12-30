@@ -127,13 +127,13 @@ public sealed partial class SpawnPointSystem
             return false;
 
         // Every mob member who falls back to a colonist spawn point gets a pistol case.
-        var pistolCase = Spawn("rmcguncasepistolm44custom", Transform(mob).Coordinates);
+        var pistolCase = Spawn("RMCGunCasePistolM44Custom", Transform(mob).Coordinates);
 
         // Mob boss also starts with the drug dealer's drug backpack and an admin medical pamphlet.
         if (args.Job.Value.Id == "AU14JobMobBoss")
         {
             Spawn("CMUDrugDealerDrugBackpack", Transform(mob).Coordinates);
-            Spawn("rmcpamphletadminmedical3", Transform(mob).Coordinates);
+            Spawn("RMCPamphletAdminMedical3", Transform(mob).Coordinates);
         }
 
         Log.Warning($"[SpawnPointSystem] No CMU mob spawn point on station {ToPrettyString(station)}; " +
