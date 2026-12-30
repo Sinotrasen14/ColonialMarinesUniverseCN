@@ -13,7 +13,7 @@ public sealed partial class CMUTutorialVideoCommand : LocalizedEntityCommands
 
     public override string Command => "cmuvideo";
 
-    public override async void Execute(IConsoleShell shell, string argStr, string[] args)
+    public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         switch (args)
         {
@@ -23,7 +23,7 @@ public sealed partial class CMUTutorialVideoCommand : LocalizedEntityCommands
             case ["remove", var target]:
                 Remove(shell, target);
                 return;
-            case ["add", _, ..] when args.Length <= 4:
+            case ["add", _]:
                 break;
             default:
                 shell.WriteError(Help);
@@ -36,16 +36,7 @@ public sealed partial class CMUTutorialVideoCommand : LocalizedEntityCommands
             return;
         }
 
-        var coverUrl = args.ElementAtOrDefault(3);
-        if (!string.IsNullOrWhiteSpace(coverUrl) &&
-            (!Uri.TryCreate(coverUrl, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps))
-        {
-            shell.WriteError(Loc.GetString("cmu-tutorial-video-bad-cover"));
-            return;
-        }
-
-        shell.WriteLine(Loc.GetString("cmu-tutorial-video-fetching", ("id", id)));
-        var video = await _videos.Add(id, args.ElementAtOrDefault(2), coverUrl);
+        var video = _videos.Add(id);
         if (video == null)
         {
             shell.WriteError(Loc.GetString("cmu-tutorial-video-full", ("max", CMUTutorialVideoSystem.MaxVideos)));
@@ -54,7 +45,7 @@ public sealed partial class CMUTutorialVideoCommand : LocalizedEntityCommands
 
         shell.WriteLine(Loc.GetString("cmu-tutorial-video-added", ("id", id), ("title", video.Title)));
         if (video.Cover.Length == 0)
-            shell.WriteError(Loc.GetString("cmu-tutorial-video-no-cover"));
+            shell.WriteError(Loc.GetString("cmu-tutorial-video-no-cover", ("folder", _videos.CoverFolder), ("id", id)));
     }
 
     private void List(IConsoleShell shell)
@@ -90,8 +81,6 @@ public sealed partial class CMUTutorialVideoCommand : LocalizedEntityCommands
         2 when args[0] == "add" => CompletionResult.FromHint(Loc.GetString("cmu-tutorial-video-hint-link")),
         2 when args[0] == "remove" => CompletionResult.FromOptions(
             _videos.Videos.Select(v => new CompletionOption(v.Id, v.Title))),
-        3 when args[0] == "add" => CompletionResult.FromHint(Loc.GetString("cmu-tutorial-video-hint-title")),
-        4 when args[0] == "add" => CompletionResult.FromHint(Loc.GetString("cmu-tutorial-video-hint-cover")),
         _ => CompletionResult.Empty,
     };
 }
