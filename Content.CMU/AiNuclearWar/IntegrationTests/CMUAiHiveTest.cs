@@ -942,7 +942,7 @@ public sealed class CMUAiHiveTest : GameTest
     [Test]
     public void FixedTotalReplacesTheHumanCount()
     {
-        var rule = new CMUAiHiveRuleComponent { TotalXenos = 56 };
+        var rule = new CMUAiHiveRuleComponent { TotalXenos = 50 };
         Assert.That(rule.WantedXenos(0), Is.EqualTo(56));
         Assert.That(rule.WantedXenos(40), Is.EqualTo(56));
         Assert.That(rule.Wanted(CMUAiHiveRole.Weeder, 0), Is.EqualTo(2));
@@ -952,7 +952,7 @@ public sealed class CMUAiHiveTest : GameTest
         Assert.That(rule.Wanted(CMUAiHiveRole.Patrol, 0), Is.EqualTo(10));
 
         rule.TotalXenos = 1;
-        Assert.That(rule.WantedXenos(40), Is.EqualTo(rule.Weeders + rule.Builders));
+        Assert.That(rule.WantedXenos(40), Is.EqualTo(1 + rule.Weeders + rule.Builders));
 
         // A tenth of the builders for each printer, but at least one.
         Assert.That(rule.BuildersPerDisk, Is.EqualTo(1));
@@ -964,7 +964,7 @@ public sealed class CMUAiHiveTest : GameTest
         rule.Set(CMUAiHiveSetting.Builders, 7);
         Assert.That(rule.Wanted(CMUAiHiveRole.Builder, 0), Is.EqualTo(7));
         rule.Set(CMUAiHiveSetting.Builders, 0);
-        Assert.That(rule.WantedXenos(0), Is.EqualTo(rule.Weeders));
+        Assert.That(rule.WantedXenos(0), Is.EqualTo(1 + rule.Weeders));
     }
 
     [Test]

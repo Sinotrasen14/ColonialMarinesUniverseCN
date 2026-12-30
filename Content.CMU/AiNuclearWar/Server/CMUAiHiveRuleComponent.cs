@@ -84,8 +84,8 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     public float PatrolsPerHuman = 0.25f;
 
     /// <summary>
-    ///     Living xenos the hive grows towards however many humans there are, weeders and builders included.
-    ///     Raiders, guards and patrols share what is left in the proportions above. Zero to go by the humans.
+    ///     Living raiders, guards and patrols the hive grows towards however many humans there are, in the proportions
+    ///     above. Weeders and builders come on top. Zero to go by the humans.
     /// </summary>
     [DataField]
     public int TotalXenos;
@@ -337,18 +337,17 @@ public sealed partial class CMUAiHiveRuleComponent : Component
 
     private int FixedShare(CMUAiHiveRole role)
     {
-        var fighters = Math.Max(0, TotalXenos - Weeders - Builders);
         var sum = RaidersPerHuman + GuardsPerHuman + PatrolsPerHuman;
         if (sum <= 0)
             return 0;
 
-        var guards = (int) (fighters * GuardsPerHuman / sum);
-        var patrols = (int) (fighters * PatrolsPerHuman / sum);
+        var guards = (int) (TotalXenos * GuardsPerHuman / sum);
+        var patrols = (int) (TotalXenos * PatrolsPerHuman / sum);
         return role switch
         {
             CMUAiHiveRole.Guard => guards,
             CMUAiHiveRole.Patrol => patrols,
-            _ => fighters - guards - patrols,
+            _ => TotalXenos - guards - patrols,
         };
     }
 
