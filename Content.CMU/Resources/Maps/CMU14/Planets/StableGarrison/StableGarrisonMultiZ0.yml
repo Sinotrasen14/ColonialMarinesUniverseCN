@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/26/2026 12:01:44
-  entityCount: 61958
+  entityCount: 61959
 maps:
 - 1
 grids:
@@ -130547,6 +130547,13 @@ entities:
     - type: VendorMarker
       ship: false
       govfor: true
+- proto: CMUVMarkerGovforLoadoutVendor
+  entities:
+  - uid: 140613
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-23.5
 - proto: CMUWallMineableLV376Steel
   entities:
   - uid: 7245

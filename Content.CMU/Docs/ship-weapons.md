@@ -101,12 +101,16 @@ its ammunition.
 | Gas Strike | A 30-tile-radius toxic cloud inflicts poison damage for 30 seconds on everyone, including xenos; filters and sealed internals provide their normal protection. |
 | EMS Strike | A 30-tile-radius field lasts 15 seconds and forcibly stuns everyone, including xenos and ordinarily stun-immune targets. Initial and late entrants remain stunned until 25 seconds after the field ends; leaving early does not shorten the stun. |
 | Smoke Strike | A non-damaging, opaque 30-tile-radius screen lasts 30 seconds. |
-| Airburst Strike | 6 anti-personnel bursts, 0.8 seconds apart, with 8-tile scatter and a 12-tile blast radius, without terrain breaking. |
+| Airburst Strike | 6 anti-personnel bursts, 0.8 seconds apart, with 8-tile scatter and a 12-tile blast radius. Only the roof directly in each shell's path is breached. |
 | Precision Strike | One 120mm-strength HE impact at the exact coordinates, with a 12-tile blast radius and no scatter. |
 | Railcannon Strike | Devastating area trauma (base 2,000 piercing and 2,000 structural, bypassing resistances) in a 5x5 square on every Z-level of the target's network. Uses the existing whole-body blast-injury handling without a radial explosion or damage outside the square. |
 
 Definitions are in
 [ship_weapons.yml](../Resources/Prototypes/CMU14/Entities/Structures/Machines/ship_weapons.yml).
+Each explosive shell applies its full blast on every connected Z-level at its own impact coordinates. It opens roof
+tiles directly in its path, including cave roofs and otherwise indestructible roof tiles. Airburst still does not break
+terrain outside that penetration tile. Orbital protection continues to apply, and unconnected maps are unaffected.
+
 The expanded damaging patterns intentionally no longer have the original
 12-tile footprint cap. Scatter plus blast reaches 28 tiles for 120mm, 22 for
 380mm, 20 for Airburst, and 17.5 for Gatling. Walking reaches 14 tiles along its

@@ -1,6 +1,7 @@
 using Content.Shared.CMU14.Roles.Ranks;
 using System.Linq;
 using Content.Server.Players.PlayTimeTracking;
+using Content.Server.Preferences.Managers;
 using Content.Shared.GameTicking;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -33,6 +34,7 @@ public sealed partial class ChevronSystem : EntitySystem
     [Dependency] private SharedUniformAccessorySystem _uniformAccessory = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedRankSystem _rankSystem = default!;
 
@@ -242,6 +244,30 @@ public sealed partial class ChevronSystem : EntitySystem
         }
 
         return _rankSystem.GetSpeakerRankName(mob) ?? Name(mob);
+    }
+
+    /// <summary>
+    /// The chevron the mob's job, platoon and playtime entitle it to now, by its player's rank preference
+    /// </summary>
+    public EntProtoId? GetIssuedChevron(EntityUid mob, string jobId)
+    {
+        if (!_prototypes.TryIndex<JobPrototype>(jobId, out var job) || job.Chevrons is not { Count: > 0 })
+            return null;
+
+        HumanoidCharacterProfile? profile = null;
+        var playTimes = new Dictionary<string, TimeSpan>();
+        if (_playerManager.TryGetSessionByEntity(mob, out var session))
+        {
+            profile = _preferences.GetPreferencesOrNull(session.UserId)?.SelectedCharacter as HumanoidCharacterProfile;
+            if (_tracking.TryGetTrackerTimes(session, out var tracked))
+                playTimes = tracked;
+        }
+
+        return ResolveIntendedRank(mob, jobId, profile, playTimes) is { } rank &&
+               ResolveChevronMapForPlatoon(job, ResolvePlatoonFromMobFaction(mob)) is { } map &&
+               map.TryGetValue(rank.ID, out var definition)
+            ? (EntProtoId?) definition.Entity
+            : null;
     }
 
     /// Checks the mob's NpcFactionMemberComponent to determine if they are govfor or opfor, then returns the corresponding platoon from PlatoonSpawnRuleSystem

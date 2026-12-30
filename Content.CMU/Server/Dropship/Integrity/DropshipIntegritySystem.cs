@@ -104,6 +104,7 @@ public sealed partial class DropshipIntegritySystem : EntitySystem
         SubscribeLocalEvent<GunshipControlsComponent, ComponentStartup>(OnGunshipControlsStartup);
         SubscribeLocalEvent<GunshipPilotSeatComponent, ComponentStartup>(OnGunshipPilotSeatStartup);
         SubscribeLocalEvent<StationMemberComponent, ComponentStartup>(OnStationMemberStartup);
+        SubscribeLocalEvent<DropshipIntegrityComponent, CMUXenoHullDamageEvent>(OnXenoHullDamage);
         SubscribeLocalEvent<DropshipHullComponent, ProjectileHitTargetEvent>(OnProjectileHit);
         SubscribeLocalEvent<DropshipHullComponent, BeforeDamageChangedEvent>(OnBeforeHullDamageChanged);
         SubscribeLocalEvent<DropshipHullComponent, ExplosionReceivedEvent>(OnExplosionReceived);
@@ -206,6 +207,9 @@ public sealed partial class DropshipIntegritySystem : EntitySystem
 
         RemComp<DropshipIntegrityComponent>(grid);
     }
+
+    private void OnXenoHullDamage(Entity<DropshipIntegrityComponent> ship, ref CMUXenoHullDamageEvent args)
+        => DamageIntegrity(ship, args.Damage);
 
     private void OnStructuralDamageChanged(Entity<DropshipHullComponent> ent, ref DamageChangedEvent args)
     {

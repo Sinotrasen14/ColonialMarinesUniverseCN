@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/22/2026 04:58:34
-  entityCount: 7203
+  entityCount: 7204
 maps:
 - 1
 grids:
@@ -27841,6 +27841,13 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,67.5
+- proto: CMUVMarkerShipLoadoutVendor
+  entities:
+  - uid: 12355
+    components:
+    - type: Transform
+      parent: 1
+      pos: 7.5,-10.5
 - proto: CMUVMarkerShipMessDrink
   entities:
   - uid: 41

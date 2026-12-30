@@ -206,7 +206,7 @@
           - RMCMagazineRifleAK40476x38Drum
           - RMCMagazineRifleAK40476x38Poison
   - type: RMCSelectiveFire
-    baseFireRate: 7.5
+    baseFireRate: 4.5
   - type: AttachableHolder
     slots:
       rmc-aslot-barrel:
@@ -538,8 +538,8 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 25.5
-        Poison: 30
+        Piercing: 35
+        Poison: 15
 
 - type: Tag
   id: RMCWeaponRifleAK40476x38

@@ -1,5 +1,26 @@
 - type: entity
   parent: RMCKitBase
+  id: CMUKitWeaponType317
+  name: Type-317 assault carbine kit
+  components:
+  - type: Item
+    size: Ginormous
+  - type: Storage
+    maxItemSize: Ginormous
+    grid:
+    - 0,0,9,3
+  - type: Sprite
+    sprite: _RMC14/Objects/Storage/procase_mini.rsi
+  - type: Icon
+    sprite: _RMC14/Objects/Storage/procase_mini.rsi
+  - type: StorageFill
+    contents:
+    - id: CMUWeaponRifleType317
+    - id: CMUMagazineSMGLW317
+      amount: 6
+
+- type: entity
+  parent: RMCKitBase
   id: AU14KitWeaponMar30
   name: MAR-30 carbine case
   components:

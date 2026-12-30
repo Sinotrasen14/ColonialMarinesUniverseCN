@@ -17,6 +17,9 @@
     - CMULasalle
   - type: Skills
     preset: CMUSkillPresetLasalleHIGTeamLeader
+    skills:
+      RMCSkillCqc: 4
+      RMCSkillPolice: 2
   - type: TacticalMapIcon
     icon:
       sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
@@ -50,8 +53,8 @@
 
 - type: job
   parent: CMUJobLasalleSurvivorBase
-  id: CMUJobLasalleStrikeTeamMedic
-  roundRole: LasalleStrikeTeamMedic
+  id: CMUJobLasalleStrikeTeamXenobiologist
+  roundRole: LasalleStrikeTeamXenobiologist
   roundComponents:
   - type: AssignSquad
     whitelist:
@@ -64,11 +67,17 @@
     factions:
     - CMULasalle
   - type: Skills
-    preset: RMCSkillPresetSurvivorWeYaPMCMedic
+    preset: RMCSkillPresetSurvivorWeYaPMCStandard
+    skills:
+      RMCSkillFirearms: 1
+      RMCSkillCqc: 4
+      RMCSkillPolice: 2
+      RMCSkillMedical: 3
+      RMCSkillResearch: 1
   - type: TacticalMapIcon
     icon:
       sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
-      state: ls_med
+      state: ls_merc
     background:
       sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
       state: background_lasalle
@@ -83,62 +92,16 @@
     - TacticalSignLanguage
     currentLanguage: English
     defaultLanguage: English
-  name: cmu-job-name-lasalle-strike-team-medic
+  name: cmu-job-name-lasalle-strike-team-xenobiologist
   description: cmu-lasalle-strike-team-description
   greeting: cmu-lasalle-strike-team-greeting
   supervisors: cmu-job-supervisors-lasalle
   playTimeTracker: CMUJobLasalleStrikeTeam
   ranks:
-    RMCRankWeYaMedicalSpecialist: []
-  spawnMenuRoleName: Lasalle Strike Team Medical Specialist
-  startingGear: CMUGearLasalleStrikeTeamMedicalSpecialist
-  icon: "CMUJobIconLasalleMedic"
-
-- type: job
-  parent: CMUJobLasalleSurvivorBase
-  id: CMUJobLasalleStrikeTeamEngineer
-  roundRole: LasalleStrikeTeamEngineer
-  roundComponents:
-  - type: AssignSquad
-    whitelist:
-      tags:
-      - CMUSquadLasalleStrikeTeam
-  - type: ShowMarineIcons
-    factions:
-    - CMULasalle
-  - type: NpcFactionMember
-    factions:
-    - CMULasalle
-  - type: Skills
-    preset: RMCSkillPresetSurvivorWeYaPMCEngineer
-  - type: TacticalMapIcon
-    icon:
-      sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
-      state: ls_engi
-    background:
-      sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
-      state: background_lasalle
-  - type: MotionDetectorTracked
-  - type: RMCAllowSuitStorage
-  - type: Language
-    spokenLanguages:
-    - English
-    - TacticalSignLanguage
-    understoodLanguages:
-    - English
-    - TacticalSignLanguage
-    currentLanguage: English
-    defaultLanguage: English
-  name: cmu-job-name-lasalle-strike-team-engineer
-  description: cmu-lasalle-strike-team-description
-  greeting: cmu-lasalle-strike-team-greeting
-  supervisors: cmu-job-supervisors-lasalle
-  playTimeTracker: CMUJobLasalleStrikeTeam
-  ranks:
-    RMCRankWeYaCorporateTechnician: []
-  spawnMenuRoleName: Lasalle Strike Team Engineer
-  startingGear: CMUGearLasalleStrikeTeamEngineer
-  icon: "CMUJobIconLasalleEngi"
+    RMCRankCivilianScientist: []
+  spawnMenuRoleName: Lasalle Strike Team Xenobiologist
+  startingGear: CMUGearLasalleStrikeTeamXenobiologist
+  icon: "CMUJobIconLasalleMerc"
 
 - type: job
   parent: CMUJobLasalleSurvivorBase
@@ -157,6 +120,10 @@
     - CMULasalle
   - type: Skills
     preset: RMCSkillPresetSurvivorWeYaPMCStandard
+    skills:
+      RMCSkillFirearms: 1
+      RMCSkillCqc: 4
+      RMCSkillPolice: 2
   - type: TacticalMapIcon
     icon:
       sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
@@ -186,6 +153,112 @@
   startingGear: CMUGearLasalleStrikeTeamOperator
   icon: "CMUJobIconLasalleMerc"
 
+- type: job
+  parent: CMUJobLasalleSurvivorBase
+  id: CMUJobLasalleStrikeTeamBreacher
+  roundRole: LasalleStrikeTeamBreacher
+  roundComponents:
+  - type: AssignSquad
+    whitelist:
+      tags:
+      - CMUSquadLasalleStrikeTeam
+  - type: ShowMarineIcons
+    factions:
+    - CMULasalle
+  - type: NpcFactionMember
+    factions:
+    - CMULasalle
+  - type: Skills
+    preset: RMCSkillPresetSurvivorWeYaPMCStandard
+    skills:
+      RMCSkillFirearms: 2
+      RMCSkillCqc: 4
+      RMCSkillPolice: 2
+      RMCSkillConstruction: 2
+      RMCSkillEngineer: 2
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
+      state: ls_merc
+    background:
+      sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
+      state: background_lasalle
+  - type: MotionDetectorTracked
+  - type: RMCAllowSuitStorage
+  - type: Language
+    spokenLanguages:
+    - English
+    - TacticalSignLanguage
+    understoodLanguages:
+    - English
+    - TacticalSignLanguage
+    currentLanguage: English
+    defaultLanguage: English
+  name: cmu-job-name-lasalle-strike-team-breacher
+  description: cmu-lasalle-strike-team-description
+  greeting: cmu-lasalle-strike-team-greeting
+  supervisors: cmu-job-supervisors-lasalle
+  playTimeTracker: CMUJobLasalleStrikeTeam
+  ranks:
+    RMCRankWeYaOperator: []
+  spawnMenuRoleName: Lasalle Strike Team Breacher
+  startingGear: CMUGearLasalleStrikeTeamBreacher
+  icon: "CMUJobIconLasalleMerc"
+
+- type: job
+  parent: CMUJobLasalleSurvivorBase
+  id: CMUJobLasalleStrikeTeamLiaison
+  roundRole: LasalleStrikeTeamLiaison
+  roundComponents:
+  - type: AssignSquad
+    whitelist:
+      tags:
+      - CMUSquadLasalleStrikeTeam
+  - type: ShowMarineIcons
+    factions:
+    - CMULasalle
+  - type: NpcFactionMember
+    factions:
+    - CMULasalle
+  - type: Skills
+    preset: CMUSkillPresetLasalleHIGOperationsCommander
+    skills:
+      CMUSkillRadio: 1
+      RMCSkillFirearms: 1
+      RMCSkillCqc: 4
+      RMCSkillPolice: 2
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
+      state: ls_cl
+    background:
+      sprite: /Textures/CMU14/Interface/Lasalle/lasalle_map_blips.rsi
+      state: background_lasalle_management
+  - type: MotionDetectorTracked
+  - type: RMCAllowSuitStorage
+  - type: CMVendorUser
+    id: CMUJobLasalleStrikeTeamLiaison
+    points: 0
+  - type: Language
+    spokenLanguages:
+    - English
+    - TacticalSignLanguage
+    understoodLanguages:
+    - English
+    - TacticalSignLanguage
+    currentLanguage: English
+    defaultLanguage: English
+  name: cmu-job-name-lasalle-strike-team-liaison
+  description: cmu-lasalle-strike-team-description
+  greeting: cmu-lasalle-strike-team-greeting
+  supervisors: cmu-job-supervisors-lasalle
+  playTimeTracker: CMUJobLasalleStrikeTeam
+  ranks:
+    AU14RankLBJuniorExecutive: []
+  spawnMenuRoleName: Lasalle Strike Team Liaison
+  startingGear: CMUGearLasalleStrikeTeamLiaison
+  icon: "CMUJobIconLasalleLiaison"
+
 - type: playTimeTracker
   id: CMUJobLasalleStrikeTeam
   isHumanoid: true
@@ -211,8 +284,8 @@
 
 - type: entity
   parent: CMUBaseMobSpeciesOrganicLasalle
-  id: CMUJobLasalleStrikeTeamMedic
-  name: Lasalle Strike Team Medical Specialist
+  id: CMUJobLasalleStrikeTeamXenobiologist
+  name: Lasalle Strike Team Xenobiologist
   components:
   - type: GhostTakeoverAvailable
   - type: GhostRoleApplySpecial
@@ -221,29 +294,10 @@
     makeSentient: true
     allowSpeech: true
     allowMovement: true
-    name: cmu-job-name-lasalle-strike-team-medic
+    name: cmu-job-name-lasalle-strike-team-xenobiologist
     description: cmu-lasalle-strike-team-primer
     rules: cmu-lasalle-strike-team-rules
-    job: CMUJobLasalleStrikeTeamMedic
-    raffle:
-      settings: short
-
-- type: entity
-  parent: CMUBaseMobSpeciesOrganicLasalle
-  id: CMUJobLasalleStrikeTeamEngineer
-  name: Lasalle Strike Team Engineer
-  components:
-  - type: GhostTakeoverAvailable
-  - type: GhostRoleApplySpecial
-    squad: CMUSquadLasalleStrikeTeam
-  - type: GhostRole
-    makeSentient: true
-    allowSpeech: true
-    allowMovement: true
-    name: cmu-job-name-lasalle-strike-team-engineer
-    description: cmu-lasalle-strike-team-primer
-    rules: cmu-lasalle-strike-team-rules
-    job: CMUJobLasalleStrikeTeamEngineer
+    job: CMUJobLasalleStrikeTeamXenobiologist
     raffle:
       settings: short
 
@@ -263,5 +317,43 @@
     description: cmu-lasalle-strike-team-primer
     rules: cmu-lasalle-strike-team-rules
     job: CMUJobLasalleStrikeTeamOperator
+    raffle:
+      settings: short
+
+- type: entity
+  parent: CMUBaseMobSpeciesOrganicLasalle
+  id: CMUJobLasalleStrikeTeamBreacher
+  name: Lasalle Strike Team Breacher
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+    squad: CMUSquadLasalleStrikeTeam
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: cmu-job-name-lasalle-strike-team-breacher
+    description: cmu-lasalle-strike-team-primer
+    rules: cmu-lasalle-strike-team-rules
+    job: CMUJobLasalleStrikeTeamBreacher
+    raffle:
+      settings: short
+
+- type: entity
+  parent: CMUBaseMobSpeciesOrganicLasalle
+  id: CMUJobLasalleStrikeTeamLiaison
+  name: Lasalle Strike Team Liaison
+  components:
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleApplySpecial
+    squad: CMUSquadLasalleStrikeTeam
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: cmu-job-name-lasalle-strike-team-liaison
+    description: cmu-lasalle-strike-team-primer
+    rules: cmu-lasalle-strike-team-rules
+    job: CMUJobLasalleStrikeTeamLiaison
     raffle:
       settings: short

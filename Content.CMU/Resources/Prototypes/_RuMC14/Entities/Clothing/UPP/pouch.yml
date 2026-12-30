@@ -9,6 +9,16 @@
 
 - type: entity
   parent: RuMCUPPPouchMagazine
+  id: RuMCUPPPouchMagazineFill
+  suffix: Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: CMUMagazineSMGLW317
+      amount: 3
+
+- type: entity
+  parent: RuMCUPPPouchMagazine
   id: RuMCUPPPouchMagazineLarge
   name: PM-74-Magazine modified
   description: An extended variant of the PM-74. Carries a heavy combat load of rifle magazines. Used by automatic riflemen and troops expecting prolonged engagements.

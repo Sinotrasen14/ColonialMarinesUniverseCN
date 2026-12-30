@@ -188,6 +188,9 @@ namespace Content.Server.Database
         Task<List<CmuAntagPityEntry>> GetCmuAntagPityAsync(long pruneBefore);
         // CMU14: round-end flush writes every entry in one transaction
         Task SaveCmuAntagPityBatchAsync(IReadOnlyList<CmuAntagPityEntry> entries);
+        // CMU14: automated loadout vendor saves, one row of compressed JSON per player
+        Task<byte[]?> GetCmuSavedLoadoutsAsync(Guid player);
+        Task SetCmuSavedLoadoutsAsync(Guid player, byte[] data, long modified);
         Task<int> GetYautjaWhitelistFlagsAsync(Guid userId);
         Task SetYautjaWhitelistFlagsAsync(Guid userId, int flags);
         // CMU14 Clan Hall Begin
@@ -848,6 +851,20 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SaveCmuAntagPityBatchAsync(entries));
+        }
+
+        // CMU14
+        public Task<byte[]?> GetCmuSavedLoadoutsAsync(Guid player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetCmuSavedLoadoutsAsync(player));
+        }
+
+        // CMU14
+        public Task SetCmuSavedLoadoutsAsync(Guid player, byte[] data, long modified)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.SetCmuSavedLoadoutsAsync(player, data, modified));
         }
 
         public Task<List<YautjaClanRecord>> GetYautjaClansAsync()

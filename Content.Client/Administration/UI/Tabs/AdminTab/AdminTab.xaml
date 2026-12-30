@@ -29,6 +29,8 @@
             <cmu:CMULocalLoocMuteButton RequiredAdminFlag="Ban" Text="{Loc cmu-local-looc-mute-button}"
                                        ToolTip="{Loc cmu-local-looc-mute-tooltip}" />
             <cc:CommandButton Command="rmcdelayroundend" Text="{Loc rmc-ui-delay-round-end}" />
+            <!-- CMU14: public and saved vendor loadouts. -->
+            <cc:CommandButton Command="loadoutadmin" Text="{Loc cmu-loadout-admin-open}" />
         </GridContainer>
     </BoxContainer>
 </Control>

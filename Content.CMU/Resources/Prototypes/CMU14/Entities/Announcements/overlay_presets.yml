@@ -197,3 +197,21 @@
         volume: -12
     animation: !type:TypewriterAnimationConfig
       printSpeed: 0.1
+
+- type: entity
+  parent: CMUAnnouncementBase
+  id: CMUAnnouncementLGDDeclaration
+  name: LGD declaration
+  components:
+  - type: CMUAnnouncementPreset
+    position: TopCenter
+    centerText: true
+    scale: 1.25
+    textColor: "#FFF4D6"
+    accentColor: "#B2382E"
+    fontSize: 18
+    maxWidth: 900
+    maxRevealTime: 8
+    totalTime: 30
+    animation: !type:TypewriterAnimationConfig
+      printSpeed: 0.02
