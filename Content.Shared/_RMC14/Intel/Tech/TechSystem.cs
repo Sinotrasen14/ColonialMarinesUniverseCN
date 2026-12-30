@@ -73,7 +73,7 @@ public sealed partial class TechSystem : EntitySystem
         var message = LocOrRaw(ev.Message);
 
         var msg = Loc.GetString("rmc-announcement-message-raw", ("author", author), ("message", message));
-        var overlay = ev.Overlay is { } preset ? new CMUAnnouncementOverlay(preset, message) : null;
+        CMUAnnouncementOverlay? overlay = ev.Overlay is { } preset ? new CMUAnnouncementOverlay(preset, message) : null;
         // CMU14-end
         if (ev.Broadcast)
         {
