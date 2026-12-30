@@ -14,7 +14,7 @@ namespace Content.Client.CMU14.Lobby;
 
 /// <summary>
 ///     The lobby's tutorial videos, one at a time: arrows on both sides, a dot for each video below. Pressing the cover
-///     plays the video in its place.
+///     opens the video in the player's own browser, as the engine's has no decoder for what Bilibili serves.
 /// </summary>
 public sealed partial class CMUTutorialVideoPanel : Control
 {
@@ -25,7 +25,6 @@ public sealed partial class CMUTutorialVideoPanel : Control
     private readonly Label _title;
     private readonly Button _previous;
     private readonly Button _next;
-    private readonly Button _stop;
     private readonly VideoScreen _screen;
     private readonly PageDots _dots;
     private readonly Dictionary<string, OwnedTexture> _textures = new();
@@ -34,9 +33,6 @@ public sealed partial class CMUTutorialVideoPanel : Control
     private IReadOnlyList<CMUTutorialVideo> _videos = Array.Empty<CMUTutorialVideo>();
     private int _index;
     private bool _suppressed;
-
-    /// <summary>The id of the video that is playing.</summary>
-    private string? _playing;
 
     /// <summary>Hides the panel while something else needs its place.</summary>
     public bool Suppressed
@@ -63,23 +59,10 @@ public sealed partial class CMUTutorialVideoPanel : Control
         };
         _previous = MakeArrow("<", "cmu-tutorial-video-previous", -1);
         _next = MakeArrow(">", "cmu-tutorial-video-next", 1);
-        _stop = new Button { Text = Loc.GetString("cmu-tutorial-video-stop"), Visible = false };
-        _stop.OnPressed += _ => Stop();
-        var browser = new Button { Text = Loc.GetString("cmu-tutorial-video-browser") };
-        browser.OnPressed += _ => OpenBrowser();
         _screen = new VideoScreen();
         _screen.Cover.ToolTip = Loc.GetString("cmu-tutorial-video-play");
-        _screen.Cover.OnPressed += _ => Play();
+        _screen.Cover.OnPressed += _ => OpenBrowser();
         _dots = new PageDots { HorizontalAlignment = HAlignment.Center };
-
-        var header = new BoxContainer
-        {
-            Orientation = BoxContainer.LayoutOrientation.Horizontal,
-            SeparationOverride = CmuPanelMetrics.GroupSeparation,
-        };
-        header.AddChild(_title);
-        header.AddChild(_stop);
-        header.AddChild(browser);
 
         var row = new BoxContainer
         {
@@ -95,7 +78,7 @@ public sealed partial class CMUTutorialVideoPanel : Control
             Orientation = BoxContainer.LayoutOrientation.Vertical,
             SeparationOverride = CmuPanelMetrics.RowSeparation,
         };
-        column.AddChild(header);
+        column.AddChild(_title);
         column.AddChild(row);
         column.AddChild(_dots);
 
@@ -120,8 +103,6 @@ public sealed partial class CMUTutorialVideoPanel : Control
     protected override void EnteredTree()
     {
         base.EnteredTree();
-        // A player left over from the last visit would start by itself.
-        Stop();
         _system = _entities.System<CMUTutorialVideoSystem>();
         _system.Updated += Refresh;
         Refresh();
@@ -135,14 +116,6 @@ public sealed partial class CMUTutorialVideoPanel : Control
         _system = null;
         ClearTextures();
         base.ExitedTree();
-    }
-
-    protected override void VisibilityChanged(bool newVisible)
-    {
-        base.VisibilityChanged(newVisible);
-        // Nobody should hear a video they cannot see.
-        if (!VisibleInTree)
-            Stop();
     }
 
     private void Refresh()
@@ -209,55 +182,24 @@ public sealed partial class CMUTutorialVideoPanel : Control
     private void ShowCurrent()
     {
         if (_videos.Count == 0)
-        {
-            Stop();
             return;
-        }
 
         var video = _videos[_index];
-        if (_playing != video.Id)
-            Stop();
-
         _title.Text = video.Title;
         _screen.Texture = _textures.GetValueOrDefault(video.Id);
         _previous.Disabled = _next.Disabled = _videos.Count == 1;
         _dots.SetPage(_index, _videos.Count);
     }
 
-    private void Play()
-    {
-        if (_index >= _videos.Count)
-            return;
-
-        Stop();
-        var video = _videos[_index];
-        _playing = video.Id;
-        _stop.Visible = true;
-        _screen.SetPlayer(CMUBilibiliPlayer.Create(video));
-    }
-
-    private void Stop()
-    {
-        if (_playing == null)
-            return;
-
-        _playing = null;
-        _stop.Visible = false;
-        _screen.SetPlayer(null);
-    }
-
     private void OpenBrowser()
     {
-        if (_index >= _videos.Count)
-            return;
-
-        Stop();
-        _uri.OpenUri(_videos[_index].Url);
+        if (_index < _videos.Count)
+            _uri.OpenUri(_videos[_index].Url);
     }
 
     private static Color ActiveColor => StyleNano.CrtUiEnabled ? CrtTerminalPalette.Accent : StyleNano.NanoGold;
 
-    /// <summary>Shows the cover or the player. Shrinks when the window is too low for its full size.</summary>
+    /// <summary>Shows the cover. Shrinks when the window is too low for its full size.</summary>
     private sealed class VideoScreen : Control
     {
         private const float MaxShownHeight = 315;
@@ -278,8 +220,6 @@ public sealed partial class CMUTutorialVideoPanel : Control
             Stretch = TextureRect.StretchMode.Scale,
         };
 
-        private Control? _player;
-
         public Texture? Texture
         {
             set => _image.Texture = value;
@@ -290,18 +230,6 @@ public sealed partial class CMUTutorialVideoPanel : Control
             Cover.AddChild(_image);
             Cover.AddChild(new PlayMark(Cover));
             AddChild(Cover);
-        }
-
-        /// <summary>Taking a player out also ends its browser.</summary>
-        public void SetPlayer(Control? player)
-        {
-            if (_player != null)
-                RemoveChild(_player);
-
-            _player = player;
-            Cover.Visible = player == null;
-            if (player != null)
-                AddChild(player);
         }
 
         protected override Vector2 MeasureOverride(Vector2 availableSize)

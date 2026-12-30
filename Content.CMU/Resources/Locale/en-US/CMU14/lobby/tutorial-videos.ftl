@@ -1,8 +1,6 @@
 cmu-tutorial-video-previous = Previous video
 cmu-tutorial-video-next = Next video
-cmu-tutorial-video-play = Press to play
-cmu-tutorial-video-stop = Stop
-cmu-tutorial-video-browser = Open in browser
+cmu-tutorial-video-play = Press to watch on Bilibili in your browser
 
 cmd-cmuvideo-desc = Manages the tutorial videos shown in the lobby.
 cmd-cmuvideo-help = Usage: cmuvideo add <Bilibili link or BV id> [title] [https address of a cover image] | cmuvideo remove <number or BV id> | cmuvideo list

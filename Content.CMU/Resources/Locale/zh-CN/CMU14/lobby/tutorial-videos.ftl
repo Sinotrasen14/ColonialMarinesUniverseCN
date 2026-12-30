@@ -1,8 +1,6 @@
 cmu-tutorial-video-previous = 上一个视频
 cmu-tutorial-video-next = 下一个视频
-cmu-tutorial-video-play = 点击播放
-cmu-tutorial-video-stop = 停止播放
-cmu-tutorial-video-browser = 用浏览器打开
+cmu-tutorial-video-play = 点击用浏览器打开B站观看
 
 cmd-cmuvideo-desc = 管理大厅里展示的教学视频。
 cmd-cmuvideo-help = 用法：cmuvideo add <B站链接或BV号> [标题] [封面图片https地址] | cmuvideo remove <序号或BV号> | cmuvideo list
