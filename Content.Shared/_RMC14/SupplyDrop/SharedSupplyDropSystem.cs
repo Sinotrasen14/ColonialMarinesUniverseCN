@@ -108,8 +108,10 @@ public abstract partial class SharedSupplyDropSystem : EntitySystem
             _entityLookup.GetEntitiesInRange(ent, 0.33f, _intersecting);
             foreach (var intersecting in _intersecting)
             {
-                if (_container.TryGetContainingContainer(intersecting, out var container) && (container.Owner == ent.Owner || HasComp<ParaDroppingComponent>(container.Owner) || HasComp<CrashLandingComponent>(container.Owner)))
-                        continue;
+                // CMU14: the lookup also returns what is inside boxes and bags in the crate, so check every container around it.
+                // if (_container.TryGetContainingContainer(intersecting, out var container) && (container.Owner == ent.Owner || HasComp<ParaDroppingComponent>(container.Owner) || HasComp<CrashLandingComponent>(container.Owner)))
+                if (IsInsideDroppedCargo(intersecting, ent.Owner))
+                    continue;
 
                 _damageable.TryChangeDamage(intersecting, landingDamage, true);
             }
@@ -124,6 +126,19 @@ public abstract partial class SharedSupplyDropSystem : EntitySystem
 
             _rmcCameraShake.ShakeCamera(player, 4, 5);
         }
+    }
+
+    // CMU14 method
+    private bool IsInsideDroppedCargo(EntityUid uid, EntityUid cargo)
+    {
+        while (_container.TryGetContainingContainer(uid, out var container))
+        {
+            uid = container.Owner;
+            if (uid == cargo || HasComp<ParaDroppingComponent>(uid) || HasComp<CrashLandingComponent>(uid))
+                return true;
+        }
+
+        return false;
     }
 
     private void OnBeingSupplyDroppedRemoved(Entity<BeingSupplyDroppedComponent> ent, ref ComponentRemove args)
