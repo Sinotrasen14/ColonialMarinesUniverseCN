@@ -113,6 +113,7 @@
   id: MobHuman
   name: Urist McHands
   components:
+  - type: CMUInteractionActions # CMU14: right-click interaction actions
   - type: Butcherable
     butcheringType: Spike
     spawned:

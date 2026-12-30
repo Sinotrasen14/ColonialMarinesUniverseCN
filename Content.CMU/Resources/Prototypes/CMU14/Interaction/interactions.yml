@@ -1,0 +1,192 @@
+# CMU14: right-click interaction actions ported from the SpaceFront/Wega interaction system.
+- type: cmuInteractionAction
+  id: CMUInteractionSpank
+  name: cmu-interaction-spank-name
+  canInteractSelf: true
+  cooldown: 2.5
+  conditions:
+  - !type:CMUMobStateCondition
+    invert: true
+    state: Dead
+  - !type:CMUDistanceCondition
+    maxRange: 1.2
+  effects:
+  - !type:CMUPlaySoundEffect
+    sound:
+      collection: CMUSlaps
+  - !type:CMUStaminaDamageEffect
+    amount: 5
+  - !type:CMUPopupMessageEffect
+    otherMessage: cmu-interaction-action-harmless-spank-other
+  - !type:CMUSendMessageEffect
+    message: cmu-interaction-action-harmless-spank-emote
+
+- type: cmuInteractionAction
+  id: CMUInteractionSlap
+  name: cmu-interaction-slap-name
+  canInteractSelf: true
+  cooldown: 2.5
+  conditions:
+  - !type:CMUMobStateCondition
+    invert: true
+    state: Dead
+  - !type:CMUDistanceCondition
+    maxRange: 1.2
+  effects:
+  - !type:CMUPlaySoundEffect
+    sound:
+      collection: CMUSlaps
+  - !type:CMUStaminaDamageEffect
+    amount: 1.5
+  - !type:CMUPopupMessageEffect
+    otherMessage: cmu-interaction-action-harmless-slap-other
+  - !type:CMUSendMessageEffect
+    message: cmu-interaction-action-harmless-slap-emote
+
+- type: cmuInteractionAction
+  id: CMUInteractionKiss
+  name: cmu-interaction-kiss-name
+  canInteractSelf: true
+  cooldown: 2.5
+  conditions:
+  - !type:CMUMobStateCondition
+    invert: true
+    state: Dead
+  - !type:CMUDistanceCondition
+    maxRange: 1.2
+  effects:
+  - !type:CMUPlaySoundEffect
+    sound:
+      collection: CMUKisses
+  - !type:CMUPopupMessageEffect
+    targetMessage: cmu-interaction-action-harmless-kiss-target
+    otherMessage: cmu-interaction-action-harmless-kiss-other
+  - !type:CMUSendMessageEffect
+    message: cmu-interaction-action-harmless-kiss-emote
+  - !type:CMUSpawnEntitiesEffect
+    spawnEntities: [ EffectHearts ]
+
+- type: cmuInteractionAction
+  id: CMUInteractionKnockdown
+  name: cmu-interaction-knockdown-name
+  delayStartUserMessage: cmu-interaction-action-delay-knockdown-user
+  delayStartTargetMessage: cmu-interaction-action-delay-knockdown-target
+  delayStartOtherMessage: cmu-interaction-action-delay-knockdown-other
+  delayStartColorMessage: Red
+  cooldown: 20
+  delay: 3
+  conditions:
+  - !type:CMUMobStateCondition
+    state: Alive
+  - !type:CMUDistanceCondition
+    maxRange: 0.8
+  - !type:CMUKnockdownCondition
+    invert: true
+  effects:
+  - !type:CMUKnockdownEffect
+  - !type:CMUPlaySoundEffect
+    sound:
+      path: "/Audio/Effects/thudswoosh.ogg"
+  - !type:CMUPopupMessageEffect
+    otherMessage: cmu-interaction-action-knockdown-other
+  - !type:CMUSendMessageEffect
+    message: cmu-interaction-action-knockdown-emote
+
+- type: cmuInteractionAction
+  id: CMUInteractionPat
+  name: cmu-interaction-pat-name
+  canInteractSelf: true
+  cooldown: 2.5
+  conditions:
+  - !type:CMUMobStateCondition
+    invert: true
+    state: Dead
+  - !type:CMUDistanceCondition
+    maxRange: 1.2
+  effects:
+  - !type:CMUPlaySoundEffect
+    sound:
+      path: "/Audio/Effects/thudswoosh.ogg"
+  - !type:CMUPopupMessageEffect
+    targetMessage: cmu-interaction-action-harmless-pat-target
+    otherMessage: cmu-interaction-action-harmless-pat-other
+  - !type:CMUSendMessageEffect
+    message: cmu-interaction-action-harmless-pat-emote
+
+- type: cmuInteractionAction
+  id: CMUInteractionHarmTwist
+  name: cmu-interaction-harm-twist
+  icon: { sprite: "Objects/Misc/handcuffs.rsi", state: "handcuff" }
+  delayStartUserMessage: cmu-interaction-action-delay-grapple-user
+  delayStartTargetMessage: cmu-interaction-action-delay-grapple-target
+  delayStartOtherMessage: cmu-interaction-action-delay-grapple-other
+  delayStartColorMessage: Red
+  canInteractSelf: true
+  cooldown: 45
+  delay: 0.8
+  priority: 10
+  conditions:
+  - !type:CMUMobStateCondition
+    invert: true
+    state: Dead
+  - !type:CMUDistanceCondition
+    maxRange: 0.8
+  - !type:CMUKnockdownCondition
+    invert: true
+  - !type:CMUCuffedCondition
+    invert: true
+  - !type:CMUHasItemInHandCondition
+    whitelist:
+      components:
+      - Handcuff
+  effects:
+  - !type:CMUPlaySoundEffect
+    sound:
+      path: "/Audio/Effects/thudswoosh.ogg"
+  - !type:CMUProbEffect
+    prob: 0.8
+    effects:
+    - !type:CMUKnockdownEffect
+    - !type:CMUShacklingEffect
+    - !type:CMUSendMessageEffect
+      message: cmu-interaction-action-grapple-emote
+  - !type:CMUProbEffect
+    target: User
+    prob: 1
+    effects:
+    - !type:CMUStaminaDamageEffect
+      amount: 20
+
+- type: cmuInteractionAction
+  id: CMUInteractionHarmCauterize
+  name: cmu-interaction-harm-cauterize
+  icon: { sprite: "Objects/Consumable/Smokeables/Cigarettes/cigarette.rsi", state: "unlit-icon" }
+  delayStartUserMessage: cmu-interaction-action-delay-cauterize-user
+  delayStartTargetMessage: cmu-interaction-action-delay-cauterize-target
+  delayStartOtherMessage: cmu-interaction-action-delay-cauterize-other
+  delayStartColorMessage: Red
+  canInteractSelf: true
+  cooldown: 2.5
+  delay: 0.1
+  conditions:
+  - !type:CMUMobStateCondition
+    invert: true
+    state: Dead
+  - !type:CMUDistanceCondition
+    maxRange: 0.8
+  - !type:CMUHasItemInHandCondition
+    whitelist:
+      requireAll: true
+      components:
+      - Cigar
+      - Burning
+    target: User
+  effects:
+  - !type:CMUPlaySoundEffect
+    sound:
+      path: "/Audio/Effects/cig_snuff.ogg"
+  - !type:CMUDamageEffect
+    ignoreResistances: true
+    damage:
+      types:
+        Heat: 0.5
