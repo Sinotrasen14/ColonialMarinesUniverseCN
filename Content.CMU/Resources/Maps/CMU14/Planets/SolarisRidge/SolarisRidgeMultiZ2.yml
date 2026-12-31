@@ -410,9 +410,9 @@ entities:
     - type: MapLight
     - type: Roof
       data: {}
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       weatherEvents:
-      - weatherType: RMCBigRedDust
+      - weatherType: CMUWeatherSolarisDust
         name: Duststorm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -420,7 +420,11 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 600
-      - weatherType: RMCBigRedSand
+        fireSmotheringStrength: 1
+        cleansDecals: false
+        effectMessage: cmu-weather-effect-dust
+        displayName: cmu-weather-name-duststorm
+      - weatherType: CMUWeatherSolarisSand
         name: Sandstorm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -428,7 +432,14 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 360
+        fireSmotheringStrength: 2
+        cleansDecals: false
+        effectMessage: cmu-weather-effect-sand
+        displayName: cmu-weather-name-sandstorm
+        buildUpWeather: CMUWeatherSolarisDust
+        buildUpTime: 45
       minTimeBetweenEvents: 1200
+      startChance: 0.3
     - type: RMCAmbientLightEffects
     - type: MapGrid
       chunks:

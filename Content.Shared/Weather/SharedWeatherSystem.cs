@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
 using Content.Shared._RMC14.Areas;
-using Content.Shared._RMC14.Weather;
+using Content.Shared.CMU14.Weather;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Maps;
@@ -23,7 +23,7 @@ public abstract partial class SharedWeatherSystem : EntitySystem
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SharedRoofSystem _roof = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
-    [Dependency] private RMCWeatherSystem _rmcWeather = default!;
+    [Dependency] private CMUWeatherSystem _cmuWeather = default!;
     [Dependency] private CMUSharedZLevelsSystem _zLevel = default!;
 
     [Dependency] private EntityQuery<BlockWeatherComponent> _blockQuery = default!;
@@ -45,7 +45,7 @@ public abstract partial class SharedWeatherSystem : EntitySystem
 
         // RMC14: Area grids use their local weather settings instead of tile weather flags.
         if (TryComp<AreaGridComponent>(ent.Owner, out _))
-            return _rmcWeather.CanWeatherAffectArea(ent.Owner, ent.Comp1, tileRef, ent.Comp2, roofed);
+            return _cmuWeather.CanWeatherAffectArea(ent.Owner, ent.Comp1, tileRef, ent.Comp2, roofed);
 
         if (roofed ?? (Resolve(ent, ref ent.Comp2, false) && _roof.IsRooved((ent, ent.Comp1, ent.Comp2), tileRef.GridIndices)))
             return false;

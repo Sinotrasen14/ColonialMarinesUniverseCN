@@ -47,14 +47,6 @@ cmu-cmd-multiz-map-changed = Map { $mapId } Multi Z-Level set to { $enabled }. P
 cmu-cmd-multiz-can-build = can now
 cmu-cmd-multiz-cannot-build = can no longer
 
-# Z-network weather
-cmd-znetwork-weather-desc = Sets weather for all maps in a zNetwork.
-cmd-znetwork-weather-help = znetwork-weather <zNetwork entity> <weather|null> [duration seconds]
-cmu-cmd-znetwork-weather-entity-missing = Unable to find entity { $entity }.
-cmu-cmd-znetwork-weather-component-missing = Target entity does not have CMUZLevelsNetworkComponent: { $entity }.
-cmu-cmd-znetwork-weather-network-hint = zNetwork net entity
-cmu-cmd-znetwork-weather-duration-hint = Duration in seconds
-
 # Tool permissions
 cmu-cmd-toolperm-desc = Grant, revoke, or list per-tool editor permissions by ckey.
 cmu-cmd-toolperm-help = Usage: toolperm add <ckey> <tool> | toolperm remove <ckey> <tool> | toolperm list

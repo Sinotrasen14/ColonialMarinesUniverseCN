@@ -538,6 +538,11 @@ public enum LogType
 
     // cmu edit start: CMU log types, kept well clear of the RMC range
     /// <summary>
+    /// Weather started or ended, or an admin changed the weather.
+    /// </summary>
+    CMUWeather = 20002,
+
+    /// <summary>
     /// A third party was called in from a console.
     /// </summary>
     CMUThirdPartyCall = 20000,

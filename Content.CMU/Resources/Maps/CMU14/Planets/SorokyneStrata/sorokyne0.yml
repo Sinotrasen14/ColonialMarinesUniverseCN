@@ -3098,7 +3098,7 @@ entities:
         colorHex: '#02020B'
       - time: 1
         colorHex: '#000000'
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       minTimeBetweenEvents: 1800
       weatherEvents:
       - lightningSound: !type:SoundCollectionSpecifier
@@ -3107,27 +3107,39 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.04
-        weatherType: RMCStrataStormVeryLight
+        weatherType: CMUWeatherStrataStormVeryLightRainAndThunder
         duration: 180
-        name: Light Rain
+        name: Soro Light Rain
+        fireSmotheringStrength: 1
+        displayName: cmu-weather-name-light-rain
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.01
-        weatherType: RMCStrataStormVeryLight
+        weatherType: CMUWeatherStrataStormTropical
         duration: 180
         name: Tropical Storm
+        fireSmotheringStrength: 1
+        displayName: cmu-weather-name-tropical-storm
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.09
-        weatherType: RMCStrataStormLight
+        weatherType: CMUWeatherStrataStormVaradero
         duration: 190
         name: Monsoon
+        fireSmotheringStrength: 4
+        warningMode: SirenOnly
+        warningSound: !type:SoundPathSpecifier
+          path: /Audio/CMU14/Weather/weather_warning.ogg
+        displayName: cmu-weather-name-monsoon
+        buildUpWeather: CMUWeatherStrataStormVeryLightVaradero
+        buildUpTime: 25
+        strikeChance: 0.025
     - type: RMCAmbientLightEffects
     - type: BecomesStation
       id: au14sorokyne

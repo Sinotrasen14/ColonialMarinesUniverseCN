@@ -147,7 +147,7 @@ entities:
     - type: MapLight
     - type: Roof
       data: {}
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       minTimeBetweenEvents: 900
       weatherEvents:
       - lightningSound: !type:SoundCollectionSpecifier
@@ -156,18 +156,28 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.01
-        weatherType: RMCStrataStormVeryLight
+        weatherType: CMUWeatherStrataStormTropical
         duration: 240
         name: Tropical Storm
+        fireSmotheringStrength: 1
+        warningMode: SirenOnly
+        warningSound: !type:SoundPathSpecifier
+          path: /Audio/CMU14/Weather/weather_warning_varadero.ogg
+        displayName: cmu-weather-name-tropical-storm
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.06
-        weatherType: RMCStrataStormLight
+        weatherType: CMUWeatherStrataStormVaradero
         duration: 360
         name: Monsoon
+        fireSmotheringStrength: 4
+        warningMode: SirenOnly
+        warningSound: !type:SoundPathSpecifier
+          path: /Audio/CMU14/Weather/weather_warning_varadero.ogg
+        displayName: cmu-weather-name-monsoon
     - type: RMCAmbientLightEffects
     - type: MapGrid
       chunks:

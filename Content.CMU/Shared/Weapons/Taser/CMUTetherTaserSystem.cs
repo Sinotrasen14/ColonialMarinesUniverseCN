@@ -194,6 +194,8 @@ public sealed partial class CMUTetherTaserSystem : EntitySystem
         if (_net.IsClient)
             return;
 
+        UpdateShocked();
+
         var now = _timing.CurTime;
         var query = EntityQueryEnumerator<CMUTetherTaserComponent>();
         while (query.MoveNext(out var uid, out var taser))
@@ -291,10 +293,7 @@ public sealed partial class CMUTetherTaserSystem : EntitySystem
             return;
         }
 
-        var rate = MathF.Min(comp.StaminaPerSecond + comp.StaminaRampPerSecond * comp.HeldFor, comp.MaxStaminaPerSecond);
-        _stamina.DoStaminaDamage(target, rate * seconds);
-
-        Convulse(comp, target);
+        RunCurrent(comp, target, comp.HeldFor, comp.ShockSeconds);
 
         SpawnAtPosition(comp.SparkEffect, Transform(target).Coordinates);
         if (_timing.CurTime >= comp.NextClick)
@@ -351,14 +350,25 @@ public sealed partial class CMUTetherTaserSystem : EntitySystem
         }
     }
 
+    /// <summary>What current does to someone each beat: drained stamina and shakes.</summary>
+    /// <param name="heldFor">Seconds of unbroken current.</param>
+    /// <param name="shockSeconds">Seconds of current, all told.</param>
+    private void RunCurrent(CMUTetherTaserComponent comp, EntityUid target, float heldFor, float shockSeconds)
+    {
+        var rate = MathF.Min(comp.StaminaPerSecond + comp.StaminaRampPerSecond * heldFor, comp.MaxStaminaPerSecond);
+        _stamina.DoStaminaDamage(target, rate * (float) comp.PulseInterval.TotalSeconds);
+
+        Convulse(comp, target, heldFor, shockSeconds);
+    }
+
     /// <summary>
     /// The shakes. They grow with all the current put into the target, and grow wilder the longer this squeeze lasts:
     /// past the first few seconds the target jerks around to face every which way and loses their grip on what they hold.
     /// </summary>
-    private void Convulse(CMUTetherTaserComponent comp, EntityUid target)
+    private void Convulse(CMUTetherTaserComponent comp, EntityUid target, float heldFor, float shockSeconds)
     {
-        var built = Math.Clamp(comp.ShockSeconds / comp.IgniteAfter, 0f, 1f);
-        var squeeze = Math.Clamp(comp.HeldFor / comp.ConvulsePeakAfter, 0f, 1f);
+        var built = Math.Clamp(shockSeconds / comp.IgniteAfter, 0f, 1f);
+        var squeeze = Math.Clamp(heldFor / comp.ConvulsePeakAfter, 0f, 1f);
         var intensity = MathF.Max(built, squeeze);
 
         _jitter.DoJitter(target,
@@ -369,7 +379,7 @@ public sealed partial class CMUTetherTaserSystem : EntitySystem
             true);
         _stutter.DoStutter(target, TimeSpan.FromSeconds(2 + 8 * intensity), true);
 
-        if (comp.HeldFor < ConvulseAfter)
+        if (heldFor < ConvulseAfter)
             return;
 
         if (_random.Prob(float.Lerp(comp.MinThrashChance, comp.MaxThrashChance, squeeze)))

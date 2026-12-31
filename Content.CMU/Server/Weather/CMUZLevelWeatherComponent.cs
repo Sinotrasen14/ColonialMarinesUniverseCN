@@ -1,4 +1,4 @@
-namespace Content.Server.CMU14.ZLevels.Weather;
+namespace Content.Server.CMU14.Weather;
 
 /// <summary>
 /// Additional floors of a game map share its ground map's weather.

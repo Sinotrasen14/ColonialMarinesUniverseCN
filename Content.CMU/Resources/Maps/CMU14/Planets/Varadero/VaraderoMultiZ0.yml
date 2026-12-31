@@ -633,9 +633,9 @@ entities:
         25,22: 4278190080
         26,22: 4278190080
         27,22: 252184584
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       weatherEvents:
-      - weatherType: RMCStrataStormVeryLight
+      - weatherType: CMUWeatherStrataStormTropical
         name: Tropical Storm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -644,7 +644,12 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.01
         duration: 240
-      - weatherType: RMCStrataStormLight
+        fireSmotheringStrength: 1
+        warningMode: SirenOnly
+        warningSound: !type:SoundPathSpecifier
+          path: /Audio/CMU14/Weather/weather_warning_varadero.ogg
+        displayName: cmu-weather-name-tropical-storm
+      - weatherType: CMUWeatherStrataStormVaradero
         name: Monsoon
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -653,6 +658,14 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.06
         duration: 360
+        fireSmotheringStrength: 4
+        warningMode: SirenOnly
+        warningSound: !type:SoundPathSpecifier
+          path: /Audio/CMU14/Weather/weather_warning_varadero.ogg
+        displayName: cmu-weather-name-monsoon
+        buildUpWeather: CMUWeatherStrataStormVeryLightVaradero
+        buildUpTime: 45
+        strikeChance: 0.025
       minTimeBetweenEvents: 900
     - type: RMCAmbientLightEffects
     - type: MapGrid

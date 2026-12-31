@@ -734,9 +734,9 @@ entities:
         24,13: 18446744073709551615
         25,12: 0
         25,13: 2242545357980376847
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       weatherEvents:
-      - weatherType: RMCStrataClearsky
+      - weatherType: CMUWeatherStrataClearsky
         name: Snow
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -744,7 +744,9 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 600
-      - weatherType: RMCStrataSnowing
+        cleansDecals: false
+        displayName: cmu-weather-name-snow
+      - weatherType: CMUWeatherStrataSnowing
         name: Snowstorm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -752,7 +754,12 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 360
-      - weatherType: RMCStrataBlizzard
+        fireSmotheringStrength: 1
+        cleansDecals: false
+        displayName: cmu-weather-name-snowstorm
+        buildUpWeather: CMUWeatherStrataClearsky
+        buildUpTime: 45
+      - weatherType: CMUWeatherStrataBlizzard
         name: Blizzard
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -760,6 +767,10 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 240
+        fireSmotheringStrength: 2
+        cleansDecals: false
+        buildUpWeather: CMUWeatherStrataSnowing
+        buildUpTime: 30
       minTimeBetweenEvents: 1200
     - type: RMCAmbientLightEffects
       sunset: RMCColorSequenceSunsetCold

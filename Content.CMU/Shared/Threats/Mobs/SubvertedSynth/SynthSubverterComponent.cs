@@ -13,8 +13,11 @@ public sealed partial class SynthSubverterComponent : Component
     [DataField]
     public LocId Briefing = "clf-subverted-synth-briefing";
 
+    /// <summary>
+    ///     Faction the synthetic joins, if any.
+    /// </summary>
     [DataField]
-    public ProtoId<NpcFactionPrototype> Faction = "CLF";
+    public ProtoId<NpcFactionPrototype>? Faction = "CLF";
 
     [DataField]
     public string Role = "MindRoleCLFSubvertedSynth";

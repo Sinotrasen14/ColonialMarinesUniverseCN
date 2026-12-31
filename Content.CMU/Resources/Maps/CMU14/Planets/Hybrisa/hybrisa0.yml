@@ -13708,8 +13708,8 @@ entities:
             10990: -203.11496,-45.039413
             10991: -202.89621,-44.960754
     - type: RadiationGridResistance
-    - type: RMCWeatherCycle
-      minTimeBetweenEvents: 900
+    - type: CMUWeatherCycle
+      minTimeBetweenEvents: 720
       weatherEvents:
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -13717,18 +13717,22 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.04
-        weatherType: RMCHybrisaRainLight
+        weatherType: CMUWeatherHybrisaRainLight
         duration: 900
         name: Hybrisa Light Rain
+        fireSmotheringStrength: 1
+        displayName: cmu-weather-name-light-rain
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.02
-        weatherType: RMCHybrisaRainVeryLight
+        weatherType: CMUWeatherHybrisaRainVeryLight
         duration: 900
         name: Hybrisa Very Light Rain
+        displayName: cmu-weather-name-very-light-rain
+      warnTime: 60
     - type: AreaGrid
       labels: {}
       areaEntities: {}

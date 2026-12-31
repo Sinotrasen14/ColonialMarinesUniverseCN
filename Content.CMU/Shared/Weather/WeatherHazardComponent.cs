@@ -18,6 +18,12 @@ public sealed partial class WeatherHazardComponent : Component
     public DamageSpecifier? Damage;
 
     /// <summary>
+    /// Damage multiplier for xenos. CM hits xenos three times harder with exposure damage.
+    /// </summary>
+    [DataField]
+    public float XenoDamageMultiplier = 1;
+
+    /// <summary>
     /// Time between hazard applications.
     /// </summary>
     [DataField]

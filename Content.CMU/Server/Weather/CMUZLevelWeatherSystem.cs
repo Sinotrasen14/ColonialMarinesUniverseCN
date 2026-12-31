@@ -1,12 +1,11 @@
-using Content.Shared._RMC14.Weather;
+using Content.Shared.CMU14.Weather;
 using Content.Shared.StatusEffectNew;
-using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Weather;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
 
-namespace Content.Server.CMU14.ZLevels.Weather;
+namespace Content.Server.CMU14.Weather;
 
 /// <summary>
 /// Keeps loaded game-map floors under the ground map's weather. Only the ground's weather cycle runs, and whatever
@@ -33,12 +32,12 @@ public sealed partial class CMUZLevelWeatherSystem : EntitySystem
 
         // Map saves often keep a cycle on every floor, and each one rolls its own events for the whole network.
         // The ground keeps one; a floor's cycle only moves down when the ground has none.
-        if (TryComp<RMCWeatherCycleComponent>(map, out var cycle))
+        if (TryComp<CMUWeatherCycleComponent>(map, out var cycle))
         {
-            if (!HasComp<RMCWeatherCycleComponent>(source))
+            if (!HasComp<CMUWeatherCycleComponent>(source))
                 AddComp(source, _serialization.CreateCopy(cycle, notNullableOverride: true));
 
-            RemComp<RMCWeatherCycleComponent>(map);
+            RemComp<CMUWeatherCycleComponent>(map);
         }
 
         EnsureComp<CMUZLevelWeatherComponent>(map).Source = source;
