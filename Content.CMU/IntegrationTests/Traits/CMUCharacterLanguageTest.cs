@@ -2,6 +2,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server._RMC14.Language.Systems;
 using Content.Server.CMU14.Roles;
 using Content.Server.Ghost.Roles.Components;
+using Content.Server.Station.Systems;
 using Content.Shared.Roles;
 using Content.Server.CMU14.Platoon;
 using Content.Server.CMU14.Round;
@@ -144,6 +145,45 @@ public sealed class CMUCharacterLanguageTest : GameTest
             Assert.That(language.SpokenLanguages, Does.Contain(Portuguese));
             Assert.That(language.UnderstoodLanguages, Does.Contain(Portuguese));
             Assert.That(language.SpokenLanguages, Does.Contain(new ProtoId<LanguagePrototype>(native)));
+        });
+    }
+
+    // ghost roles get the body and the job applied to it, late joiners go through the station spawn
+    [Test]
+    public async Task TerritorialDefenseSpeakTheOtherUppLanguages(
+        [Values("AU14UPPTerritorialDefenseRifleman", "AU14UPPTerritorialDefenseLoader", "AU14UPPTerritorialDefenseSquadLeader")] string role,
+        [Values] bool lateJoin)
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid mob = default;
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Server.System<AuRoundSystem>().SetPlanet("CMUPlanetVaradero"), Is.True);
+            if (lateJoin)
+            {
+                var profile = new HumanoidCharacterProfile();
+                mob = Server.System<StationSpawningSystem>().SpawnPlayerMob(map.GridCoords, role, profile, null);
+                SEntMan.EventBus.RaiseEvent(EventSource.Local,
+                    new PlayerSpawnCompleteEvent(mob, ServerSession!, role, true, true, 0, EntityUid.Invalid, profile));
+            }
+            else
+            {
+                mob = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+                SEntMan.EnsureComponent<GhostRoleComponent>(mob).JobProto = role;
+                Assert.That(Server.System<RoundJobProfileSystem>()
+                    .ApplyJobProfile(mob, Server.ProtoMan.Index<JobPrototype>(role)), Is.True);
+            }
+        });
+        await Pair.RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var language = SEntMan.GetComponent<LanguageComponent>(mob);
+            foreach (var expected in new[] { "Russian", "Mandarin", "Spanish", "Ukrainian" })
+            {
+                Assert.That(language.SpokenLanguages, Does.Contain(new ProtoId<LanguagePrototype>(expected)));
+                Assert.That(language.UnderstoodLanguages, Does.Contain(new ProtoId<LanguagePrototype>(expected)));
+            }
         });
     }
 

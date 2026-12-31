@@ -402,7 +402,18 @@ public sealed partial class YautjaAbilitySystem : EntitySystem
                 // The hunter climbs straight up out of its own deck; once the deck has been cleared - the transform
                 // reports the destination map - the sideways part of the leap starts and it flies to the landing tile.
                 if (_transform.GetMapId((uid, xform)) != leap.Destination.MapId)
+                {
+                    // missed the opening (walked off it during the wind-up) and hit the ceiling. no throw will ever
+                    // start, so nothing else would end this leap and they'd ghost through tables and doors for good
+                    if (!HasComp<CMUZFallingComponent>(uid) ||
+                        !TryComp(uid, out CMUZPhysicsComponent? rise) ||
+                        rise.Velocity <= 0f)
+                    {
+                        FinishLeapWithoutThrow(uid);
+                    }
+
                     continue;
+                }
 
                 leap.RiseBeforeThrow = false;
                 var travel = leap.Destination.Position - xform.Coordinates.Position;
@@ -417,6 +428,13 @@ public sealed partial class YautjaAbilitySystem : EntitySystem
                         animated: true,
                         compensateFriction: true);
                 }
+            }
+
+            // no throw means no StopThrowEvent, so the leap has to end here
+            if (!HasComp<ThrownItemComponent>(uid))
+            {
+                FinishLeapWithoutThrow(uid);
+                continue;
             }
 
             if (!leap.SnapToDestination)
@@ -466,16 +484,15 @@ public sealed partial class YautjaAbilitySystem : EntitySystem
         if (!TryComp(ent.Owner, out FixturesComponent? fixtures))
             return;
 
-        ent.Comp.OriginalCollisionMasks.Clear();
+        // only remember the bits this leap takes away. climbing strips bits from the same mask, so saving the whole
+        // mask and writing it back undid whatever the climb had restored in between. a second leap adds to what the
+        // first one took instead of replacing it
         foreach (var (fixtureId, fixture) in fixtures.Fixtures)
         {
-            ent.Comp.OriginalCollisionMasks[fixtureId] = fixture.CollisionMask;
-            _physics.SetCollisionMask(
-                ent.Owner,
-                fixtureId,
-                fixture,
-                GetLeapCollisionMask(fixture.CollisionMask),
-                fixtures);
+            var leapMask = GetLeapCollisionMask(fixture.CollisionMask);
+            ent.Comp.RemovedCollisionBits[fixtureId] =
+                ent.Comp.RemovedCollisionBits.GetValueOrDefault(fixtureId) | (fixture.CollisionMask & ~leapMask);
+            _physics.SetCollisionMask(ent.Owner, fixtureId, fixture, leapMask, fixtures);
         }
     }
 
@@ -484,15 +501,15 @@ public sealed partial class YautjaAbilitySystem : EntitySystem
         if (!TryComp(ent.Owner, out FixturesComponent? fixtures))
             return;
 
-        foreach (var (fixtureId, originalMask) in ent.Comp.OriginalCollisionMasks)
+        foreach (var (fixtureId, removed) in ent.Comp.RemovedCollisionBits)
         {
             if (!fixtures.Fixtures.TryGetValue(fixtureId, out var fixture))
                 continue;
 
-            _physics.SetCollisionMask(ent.Owner, fixtureId, fixture, originalMask, fixtures);
+            _physics.SetCollisionMask(ent.Owner, fixtureId, fixture, fixture.CollisionMask | removed, fixtures);
         }
 
-        ent.Comp.OriginalCollisionMasks.Clear();
+        ent.Comp.RemovedCollisionBits.Clear();
     }
 
     public static int GetLeapCollisionMask(int originalMask)
