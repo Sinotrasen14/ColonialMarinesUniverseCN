@@ -45,3 +45,20 @@
     useDelay: 30
   - type: InstantAction
     event: !type:CMUMentorUnbindActionEvent
+
+- type: entity
+  id: CMUActionMentorChat
+  parent: ActionMarineBase
+  name: Mentorship chat
+  description: Open or close an out of character chat that only you and your mentor or apprentice can see.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: CMU14/Interface/mentor_tracker.rsi
+      state: chat
+    # Out of character, so it also works while stunned, unconscious or dead.
+    checkCanInteract: false
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:CMUMentorChatActionEvent

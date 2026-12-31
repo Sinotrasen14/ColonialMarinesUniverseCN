@@ -71,7 +71,7 @@ public sealed class CMUMentorshipWindow : DefaultWindow
     public CMUMentorshipWindow()
     {
         Title = Loc.GetString("cmu-mentor-admin-title");
-        MinSize = new Vector2(1160, 480);
+        MinSize = new Vector2(1160, 640);
         Contents.AddChild(new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,

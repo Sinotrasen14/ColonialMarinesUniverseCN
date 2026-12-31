@@ -57,4 +57,37 @@ public sealed class CMUMentorMatcherTest
             new CMUMentorBinding(A, D, CMUApprenticeTypes.Corpsman),
         }));
     }
+
+    private const CMUApprenticeTypes Pilot = CMUApprenticeTypes.Flight | CMUApprenticeTypes.Command;
+
+    // The same group.
+    [TestCase(CMUApprenticeTypes.Medical, CMUApprenticeTypes.Medical, CMUApprenticeTypes.Medical, true)]
+    [TestCase(CMUApprenticeTypes.Flight, Pilot, Pilot, true)]
+    // Command holds the flight group, both ways.
+    [TestCase(CMUApprenticeTypes.Command, CMUApprenticeTypes.Command, Pilot, true)]
+    [TestCase(CMUApprenticeTypes.Command, Pilot, CMUApprenticeTypes.Command, true)]
+    // The commander is not in the flight group.
+    [TestCase(CMUApprenticeTypes.Flight, CMUApprenticeTypes.Command, Pilot, false)]
+    // Another group, and no group at all.
+    [TestCase(CMUApprenticeTypes.All, CMUApprenticeTypes.Command, CMUApprenticeTypes.Medical, false)]
+    [TestCase(CMUApprenticeTypes.All, CMUApprenticeTypes.Rifleman, CMUApprenticeTypes.Medical, false)]
+    // Outside the groups, the mentor may play anything.
+    [TestCase(CMUApprenticeTypes.RadioOperator, CMUApprenticeTypes.Rifleman, CMUApprenticeTypes.RadioOperator, true)]
+    public void GroupsNeedAMentorOfTheGroup(CMUApprenticeTypes teaches, CMUApprenticeTypes mentorPlays,
+        CMUApprenticeTypes apprenticePlays, bool paired)
+    {
+        var bindings = CMUMentorMatcher.Match(
+            [new CMUMentorCandidate(A, teaches, mentorPlays)],
+            [new CMUApprenticeCandidate(B, apprenticePlays)]);
+        Assert.That(bindings, Has.Count.EqualTo(paired ? 1 : 0));
+    }
+
+    [Test]
+    public void PilotIsBoundAsFlight()
+    {
+        var bindings = CMUMentorMatcher.Match(
+            [new CMUMentorCandidate(A, CMUApprenticeTypes.Command, CMUApprenticeTypes.Command)],
+            [new CMUApprenticeCandidate(B, Pilot)]);
+        Assert.That(bindings, Is.EqualTo(new[] { new CMUMentorBinding(A, B, CMUApprenticeTypes.Flight) }));
+    }
 }

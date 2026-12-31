@@ -3,10 +3,14 @@ cmu-mentor-button-mentor-on = Mentor: signed up
 cmu-mentor-button-apprentice = Become an apprentice
 cmu-mentor-button-apprentice-on = Apprentice: signed up
 cmu-mentor-tooltip-mentor = Pick which apprentices to accept. You are matched with one at most once you join the game.
-cmu-mentor-tooltip-apprentice = Join the game as a xeno, rifleman, combat technician or corpsman to be matched with a mentor. Press again to sign off.
+cmu-mentor-tooltip-apprentice = Join the game as a xeno, or as a govfor rifleman, combat technician, corpsman, drone, mortar or radio operator, or in command, medical or flight, to be matched with a mentor. Press again to sign off.
 
 cmu-mentor-window-title = Become a mentor
 cmu-mentor-window-text = Which apprentices do you accept?
+cmu-mentor-window-groups = For these groups, you have to play a job of the same group
+cmu-mentor-window-group-Command = Command (commander, executive, staff and intel officers, and flight)
+cmu-mentor-window-group-Medical = Medical (chief medical officer, doctors, nurses)
+cmu-mentor-window-group-Flight = Flight (transport, gunship and fighter pilots, weapons officers, crew chiefs)
 cmu-mentor-window-confirm = Confirm
 cmu-mentor-window-stop = Stop being a mentor
 
@@ -14,6 +18,12 @@ cmu-mentor-type-Xeno = Xeno
 cmu-mentor-type-Rifleman = Rifleman
 cmu-mentor-type-CombatTech = Combat technician
 cmu-mentor-type-Corpsman = Corpsman
+cmu-mentor-type-DroneOperator = Drone operator
+cmu-mentor-type-MortarOperator = Mortar operator
+cmu-mentor-type-RadioOperator = Radio operator
+cmu-mentor-type-Command = Command
+cmu-mentor-type-Medical = Medical
+cmu-mentor-type-Flight = Flight
 
 cmu-mentor-bound-mentor = Your apprentice is { $name } ({ $type }), now at: { $area }.
 cmu-mentor-bound-apprentice = Your mentor is { $name }, now at: { $area }.
@@ -62,3 +72,13 @@ cmu-mentor-admin-sign-off-Apprentice = Remove apprentice
 
 cmd-cmumentors-desc = Opens the mentor and apprentice window.
 cmd-cmumentors-help = Usage: cmumentors
+
+cmu-mentor-chat-title = Mentorship chat
+cmu-mentor-chat-title-with = Mentorship chat: { $name }
+cmu-mentor-chat-note = OOC. Only the two of you can see this.
+cmu-mentor-chat-no-body = You can't send messages as a ghost.
+cmu-mentor-chat-placeholder = Type a message, Enter to send
+cmu-mentor-chat-send = Send
+cmu-mentor-chat-name = { $name }:{" "}
+cmu-mentor-chat-received = [Mentorship chat] { $name }: { $text }
+cmu-mentor-chat-hint = Use the Mentorship chat action to talk to each other out of character.

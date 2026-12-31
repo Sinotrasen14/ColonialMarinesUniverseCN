@@ -14,6 +14,12 @@ public sealed class CMUMentorWindow : DefaultWindow
         CMUApprenticeTypes.Rifleman,
         CMUApprenticeTypes.CombatTech,
         CMUApprenticeTypes.Corpsman,
+        CMUApprenticeTypes.DroneOperator,
+        CMUApprenticeTypes.MortarOperator,
+        CMUApprenticeTypes.RadioOperator,
+        CMUApprenticeTypes.Command,
+        CMUApprenticeTypes.Medical,
+        CMUApprenticeTypes.Flight,
     ];
 
     /// <summary>The types picked, or none to stop being a mentor.</summary>
@@ -38,7 +44,12 @@ public sealed class CMUMentorWindow : DefaultWindow
 
         foreach (var type in Choices)
         {
-            var box = new CheckBox { Text = Loc.GetString("cmu-mentor-type-" + type), Pressed = (current & type) != 0 };
+            if (type == CMUApprenticeTypes.Command)
+                root.AddChild(new Label { Text = Loc.GetString("cmu-mentor-window-groups"), StyleClasses = { "LabelSubText" } });
+
+            // The groups also say which jobs they hold.
+            var name = ((type & CMUApprenticeTypes.Groups) != 0 ? "cmu-mentor-window-group-" : "cmu-mentor-type-") + type;
+            var box = new CheckBox { Text = Loc.GetString(name), Pressed = (current & type) != 0 };
             box.OnToggled += _ => confirm.Disabled = Picked() == CMUApprenticeTypes.None;
             _boxes.Add(type, box);
             root.AddChild(box);

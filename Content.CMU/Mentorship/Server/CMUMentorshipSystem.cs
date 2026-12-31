@@ -68,6 +68,7 @@ public sealed partial class CMUMentorshipSystem : EntitySystem
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         InitializeBound();
+        InitializeChat();
     }
 
     public bool TryGetBinding(NetUserId user, [NotNullWhen(true)] out CMUMentorBinding? binding)
@@ -82,6 +83,7 @@ public sealed partial class CMUMentorshipSystem : EntitySystem
         _checks.Clear();
         _separated.Clear();
         _bodies.Clear();
+        ClearChats();
     }
 
     private void OnJoinedLobby(PlayerJoinedLobbyEvent ev) => SendState(ev.PlayerSession);
@@ -128,6 +130,9 @@ public sealed partial class CMUMentorshipSystem : EntitySystem
     {
         if (_signUps.Exists(s => s.User == args.Player.UserId))
             _checks[args.Player.UserId] = _timing.CurTime + CheckDelay;
+
+        // They may have become a ghost, or stopped being one.
+        RefreshChat(args.Player.UserId);
     }
 
     public override void Update(float frameTime)
@@ -188,6 +193,7 @@ public sealed partial class CMUMentorshipSystem : EntitySystem
     private void Unbind(CMUMentorBinding binding)
     {
         _bindings.Remove(binding);
+        EndChat(binding);
         ClearBody(binding.Mentor);
         ClearBody(binding.Apprentice);
         Tell(binding.Mentor, "cmu-mentor-unbound");
@@ -234,6 +240,13 @@ public sealed partial class CMUMentorshipSystem : EntitySystem
             "SquadRifleman" => CMUApprenticeTypes.Rifleman,
             "SquadCombatTech" => CMUApprenticeTypes.CombatTech,
             "PlatoonCorpsman" => CMUApprenticeTypes.Corpsman,
+            "DroneOperator" => CMUApprenticeTypes.DroneOperator,
+            "MortarOperator" => CMUApprenticeTypes.MortarOperator,
+            "RadioTelephoneOperator" => CMUApprenticeTypes.RadioOperator,
+            "PlatoonCommander" or "ExecutiveOfficer" or "JuniorOfficer" or "IntelOfficer" => CMUApprenticeTypes.Command,
+            "CMO" or "MilitaryDoctor" or "Nurse" => CMUApprenticeTypes.Medical,
+            // Gunship and fighter crews share the round role of the transport pilot.
+            "DropshipPilot" or "DropshipCrewChief" => CMUApprenticeTypes.Flight | CMUApprenticeTypes.Command,
             _ => CMUApprenticeTypes.None,
         });
     }
