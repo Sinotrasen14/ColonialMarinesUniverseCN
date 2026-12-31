@@ -261,7 +261,7 @@ jobs:
         if: steps.scope.outputs.docs != 'true'
         run: |
           SHA=$(git ls-tree HEAD RobustToolbox | awk '{print $3}')
-          if [ "$SHA" = "8896639d863042e6cb6feee50de379ef8f797091" ] &&
+          if [ "$SHA" = "9a51f3c0f1acae267a8d2313fab3701f642f85f2" ] &&
              [ "$(git config --file .gitmodules --get submodule.RobustToolbox.url)" = "https://github.com/cmss13-devs/RobustToolbox.git" ]; then
             echo "Using the CM14 server engine based on upstream 297.0.6."
             exit 0
