@@ -35,6 +35,7 @@ public sealed class CMUSlotMachineOwnerWindow : DefaultWindow
     private readonly BoxContainer _mobPanel;
     private readonly LineEdit _divisor = new() { MinWidth = 50 };
     private readonly LineEdit _jackpotPercent = new() { MinWidth = 50 };
+    private readonly LineEdit _successRate;
     private readonly Button _setPayout = new() { Text = Loc.GetString("cmu-slot-machine-owner-apply") };
     private readonly Label _totals = new();
     private readonly LineEdit _search = new() { PlaceHolder = Loc.GetString("cmu-slot-machine-search") };
@@ -47,6 +48,7 @@ public sealed class CMUSlotMachineOwnerWindow : DefaultWindow
     public event Action<int, int>? OnSetPayout;
     public event Action? OnClaim;
     public event Action<int>? OnSetPrice;
+    public event Action<float>? OnSetSuccessRate;
     public event Action? OnDepositJackpot;
     public event Action? OnResetHack;
     public event Action? OnDepositPool;
@@ -112,6 +114,19 @@ public sealed class CMUSlotMachineOwnerWindow : DefaultWindow
         priceRow.AddChild(_priceButton);
         _controls.AddChild(priceRow);
 
+        var rateRow = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+        rateRow.AddChild(new Label { Text = Loc.GetString("cmu-slot-machine-owner-success-rate") });
+        _successRate = new LineEdit { MinWidth = 80 };
+        var setSuccessRate = new Button { Text = Loc.GetString("cmu-slot-machine-owner-set-success") };
+        setSuccessRate.OnPressed += _ =>
+        {
+            if (float.TryParse(_successRate.Text, out var rate))
+                OnSetSuccessRate?.Invoke(rate);
+        };
+        rateRow.AddChild(_successRate);
+        rateRow.AddChild(setSuccessRate);
+        _controls.AddChild(rateRow);
+
         var moneyRow = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
         _depositButton = new Button { Text = Loc.GetString("cmu-slot-machine-owner-deposit"), HorizontalExpand = true };
         _depositButton.OnPressed += _ => OnDepositJackpot?.Invoke();
@@ -171,6 +186,9 @@ public sealed class CMUSlotMachineOwnerWindow : DefaultWindow
 
         if (!_priceEdit.HasKeyboardFocus())
             _priceEdit.Text = machine.SpinPrice.ToString();
+
+        if (!_successRate.HasKeyboardFocus())
+            _successRate.Text = machine.HackMatchChance.ToString("0.##");
 
         _priceButton.Disabled = machine.Spinning;
         _depositButton.Disabled = machine.Spinning;

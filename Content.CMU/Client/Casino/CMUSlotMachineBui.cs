@@ -25,6 +25,8 @@ public sealed class CMUSlotMachineBui(EntityUid owner, Enum uiKey) : BoundUserIn
         _ownerWindow.OnRelinquish += () => SendMessage(new CMUSlotMachineRelinquishMessage());
         _ownerWindow.OnEditSymbol += (index, item, name, chips) =>
             SendMessage(new CMUSlotMachineEditSymbolMessage(index, item, name, chips));
+        _ownerWindow.OnSetSuccessRate += rate =>
+            SendMessage(new CMUSlotMachineSetSuccessRateMessage(rate));
         Refresh();
     }
 

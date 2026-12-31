@@ -102,6 +102,7 @@ public sealed class CMUSlotMachineTest : InteractionTest
                 symbol.Weight = 0;
             machine.Symbols[machine.JackpotSymbol].Weight = 1;
             machine.Jackpot = 100;
+            machine.PrizePool = 10000;
             machine.Balance = machine.SpinPrice;
             var pull = new ActivateInWorldEvent(SPlayer, uid, true);
             SEntMan.EventBus.RaiseLocalEvent(uid, pull);

@@ -41,6 +41,10 @@ public sealed partial class SapperAtmHackingComponent : Component
     [DataField]
     public float AtmHackTime = 30f;
 
+    /// <summary>How long the hack takes on a slot machine.</summary>
+    [DataField]
+    public float SlotHackTime = 30f;
+
     /// <summary>Played at the ATM when the hack starts, so the theft isn't silent.</summary>
     [DataField]
     public SoundSpecifier? StartSound = new SoundPathSpecifier("/Audio/Machines/circuitprinter.ogg");

@@ -99,12 +99,13 @@ public sealed partial class CMUSlotMachineComponent : Component
     [DataField, AutoNetworkedField]
     public bool Hacked;
 
-    /// <summary>When rigged, the chance each reel after the first copies the first reel's symbol on that row.</summary>
-    [DataField]
-    public float HackMatchChance = 0.3f;
+    /// <summary>When rigged, the chance each reel after the first copies the first reel's symbol on that row.
+    /// Set by the owner between 40% and 60%; 60% is in favour of winning.</summary>
+    [DataField, AutoNetworkedField]
+    public float HackMatchChance = 0.5f;
 
     [DataField]
-    public TimeSpan HackDelay = TimeSpan.FromSeconds(6);
+    public TimeSpan HackDelay = TimeSpan.FromSeconds(15);
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextSpark;
@@ -338,6 +339,13 @@ public sealed class CMUSlotMachineEditSymbolMessage(int index, string? item, str
     public readonly string? Item = item;
     public readonly string Name = name;
     public readonly int Chips = chips;
+}
+
+/// <summary>Owner sets the machine's rigged success rate (0.4-0.6).</summary>
+[Serializable, NetSerializable]
+public sealed class CMUSlotMachineSetSuccessRateMessage(float rate) : BoundUserInterfaceMessage
+{
+    public readonly float Rate = rate;
 }
 
 [Serializable, NetSerializable]
