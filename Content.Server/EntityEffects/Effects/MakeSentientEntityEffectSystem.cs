@@ -1,5 +1,6 @@
-﻿using Content.Server.Ghost.Roles.Components;
+using Content.Server.Ghost.Roles.Components;
 using Content.Server.RuntimeFun;
+using Content.Shared._RMC14.TrainingDummy; // CMU14
 using Content.Shared.EntityEffects;
 using Content.Shared.EntityEffects.Effects;
 using Content.Shared.Mind.Components;
@@ -16,6 +17,10 @@ public sealed partial class MakeSentientEntityEffectSystem : EntityEffectSystem<
 {
     protected override void Effect(Entity<MetaDataComponent> entity, ref EntityEffectEvent<MakeSentient> args)
     {
+        // CMU14: testing a reagent on a dummy must never offer it as a ghost role.
+        if (HasComp<RMCTrainingDummyComponent>(entity))
+            return;
+
         // Let affected entities speak normally to make this effect different from, say, the "random sentience" event
         // This also works on entities that already have a mind
         // We call this before the mind check to allow things like player-controlled mice to be able to benefit from the effect
