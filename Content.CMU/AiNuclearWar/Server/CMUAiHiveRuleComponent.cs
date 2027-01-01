@@ -130,7 +130,11 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     public EntProtoId MasterBuilder;
 
     [DataField]
-    public int Builders = 4;
+    public int Builders = 10;
+
+    /// <summary>Builders that come all at once with the first wave. Those lost are only replaced below <see cref="Builders"/>.</summary>
+    [DataField]
+    public int StartBuilders = 25;
 
     /// <summary>The share of the builders that each disk printer gets, but at least one. None for zero.</summary>
     [DataField]
@@ -193,6 +197,9 @@ public sealed partial class CMUAiHiveRuleComponent : Component
 
     /// <summary>Objectives a weeder reached without being able to plant there.</summary>
     public readonly HashSet<EntityUid> Unweedable = new();
+
+    /// <summary>Objects nobody can stand next to.</summary>
+    public readonly HashSet<EntityUid> Unusable = new();
     public readonly Dictionary<EntityUid, CMUAiHiveRole> Xenos = new();
 
     /// <summary>The round every patrol walks. They set out from different stops.</summary>
@@ -354,12 +361,21 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     /// <summary>The role that lacks the largest share of its xenos, weeders and builders first. Null when none lacks any.</summary>
     public CMUAiHiveRole? NextRole(int humans)
     {
+        var living = new int[Enum.GetValues<CMUAiHiveRole>().Length];
+        foreach (var role in Xenos.Values)
+            living[(int) role]++;
+        return NextRole(humans, living);
+    }
+
+    /// <param name="alive">Living xenos of each role.</param>
+    public CMUAiHiveRole? NextRole(int humans, int[] alive)
+    {
         CMUAiHiveRole? next = null;
         var lowest = 1f;
         foreach (var role in Enum.GetValues<CMUAiHiveRole>())
         {
             var wanted = Wanted(role, humans);
-            var living = Xenos.Values.Count(other => other == role);
+            var living = alive[(int) role];
             if (living >= wanted)
                 continue;
             if (role is CMUAiHiveRole.Weeder or CMUAiHiveRole.Builder)
@@ -377,6 +393,56 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     /// <param name="swing">What <see cref="Swing"/> gives for the time of the wave.</param>
     public int WaveSize(int wanted, int living, float swing = 1) =>
         Math.Clamp(wanted - living, 0, Math.Max(1, (int) MathF.Ceiling(wanted * WaveShare * swing)));
+
+    /// <summary>The size of a wave. Builders left from the start beyond those the hive keeps take no one's place.</summary>
+    /// <param name="alive">Living xenos of each role.</param>
+    public int WaveSize(int humans, int[] alive, float swing)
+    {
+        var spare = Math.Max(0, alive[(int) CMUAiHiveRole.Builder] - Builders);
+        return WaveSize(WantedXenos(humans), alive.Sum() - spare, swing);
+    }
+
+    /// <summary>What a wave would be made of.</summary>
+    /// <param name="alive">Living xenos of each role.</param>
+    /// <param name="ones">Living xenos of each tier that fight.</param>
+    public CMUAiHiveWave PlanWave(int seconds, int humans, int[] alive, int ones, int twos, int threes, float swing)
+    {
+        alive = (int[]) alive.Clone();
+        var (oldOnes, oldTwos, oldThrees) = (ones, twos, threes);
+        var (builders, weeders) = (0, 0);
+        if (FirstWave == null && Builders > 0)
+        {
+            builders = StartBuilders;
+            alive[(int) CMUAiHiveRole.Builder] += StartBuilders;
+        }
+
+        var size = WaveSize(humans, alive, swing);
+        for (var i = 0; i < size && NextRole(humans, alive) is { } role; i++)
+        {
+            alive[(int) role]++;
+            if (role == CMUAiHiveRole.Builder)
+            {
+                builders++;
+                continue;
+            }
+
+            if (role == CMUAiHiveRole.Weeder)
+            {
+                weeders++;
+                continue;
+            }
+
+            var castes = Castes(Progress, ones, twos, threes);
+            if (castes == TierThree)
+                threes++;
+            else if (castes == TierTwo)
+                twos++;
+            else
+                ones++;
+        }
+
+        return new CMUAiHiveWave(seconds, ones - oldOnes, twos - oldTwos, threes - oldThrees, builders, weeders);
+    }
 
     /// <summary>What a wave so long after the first one is multiplied by.</summary>
     public float Swing(TimeSpan elapsed) => WaveSwingPeriod <= TimeSpan.Zero

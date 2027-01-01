@@ -7,6 +7,7 @@ using Content.Server.GameTicking.Rules;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Rules;
+using Content.Shared._RMC14.Sensor;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Hive;
@@ -231,32 +232,76 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
 
     private void SpawnWave(CMUAiHiveRuleComponent rule, EntityUid core, int humans)
     {
-        rule.FirstWave ??= Timing.CurTime;
-        var swing = rule.Swing(Timing.CurTime - rule.FirstWave.Value);
-        var size = rule.WaveSize(rule.WantedXenos(humans), rule.Xenos.Count, swing);
+        if (rule.FirstWave == null)
+        {
+            rule.FirstWave = Timing.CurTime;
+            for (var i = 0; rule.Builders > 0 && i < rule.StartBuilders; i++)
+            {
+                if (!SpawnXeno(rule, core, CMUAiHiveRole.Builder))
+                    return;
+            }
+        }
+
+        var size = rule.WaveSize(humans, Living(rule), rule.Swing(Timing.CurTime - rule.FirstWave.Value));
         for (var i = 0; i < size; i++)
         {
-            if (rule.NextRole(humans) is not { } role)
+            if (rule.NextRole(humans) is not { } role || !SpawnXeno(rule, core, role))
                 return;
-
-            var caste = role switch
-            {
-                CMUAiHiveRole.Weeder => rule.Weeder,
-                CMUAiHiveRole.Builder => rule.Progress < CMUAiHiveProgress.Starts[(int) CMUAiHiveStage.TierTwo] ? rule.Builder : rule.MasterBuilder,
-                _ => RobustRandom.Pick(NextCastes(rule)),
-            };
-            if (_swarm.SpawnMember(_distress.TheHive, core, caste) is not { } xeno)
-                return;
-
-            rule.Xenos[xeno] = role;
-            _swarm.AttackAllHumans(xeno);
-            _swarm.AvoidCombat(xeno, role == CMUAiHiveRole.Builder);
-            ScaleHealth(xeno, rule.Health);
-            MarkAiXeno(xeno);
         }
     }
 
+    private bool SpawnXeno(CMUAiHiveRuleComponent rule, EntityUid core, CMUAiHiveRole role)
+    {
+        var caste = role switch
+        {
+            CMUAiHiveRole.Weeder => rule.Weeder,
+            CMUAiHiveRole.Builder => rule.Progress < CMUAiHiveProgress.Starts[(int) CMUAiHiveStage.TierTwo] ? rule.Builder : rule.MasterBuilder,
+            _ => RobustRandom.Pick(NextCastes(rule)),
+        };
+        if (_swarm.SpawnMember(_distress.TheHive, core, caste) is not { } xeno)
+            return false;
+
+        rule.Xenos[xeno] = role;
+        _swarm.AttackAllHumans(xeno);
+        _swarm.AvoidCombat(xeno, role == CMUAiHiveRole.Builder);
+        ScaleHealth(xeno, rule.Health);
+        MarkAiXeno(xeno);
+        return true;
+    }
+
+    /// <summary>What comes next if nothing changes until then. Null when nothing will.</summary>
+    private CMUAiHiveWave? NextWave(CMUAiHiveRuleComponent rule)
+    {
+        if (rule.Failed || rule.Grown == null || CoreGone(rule))
+            return null;
+
+        var at = rule.NextWave > Timing.CurTime ? rule.NextWave : Timing.CurTime;
+        var (ones, twos, threes) = LivingTiers(rule);
+        return rule.PlanWave((int) Math.Ceiling((at - Timing.CurTime).TotalSeconds), Humans().Count, Living(rule),
+            ones, twos, threes, rule.Swing(at - (rule.FirstWave ?? at)));
+    }
+
+    /// <summary>Living xenos of each role.</summary>
+    private int[] Living(CMUAiHiveRuleComponent rule)
+    {
+        var living = new int[Enum.GetValues<CMUAiHiveRole>().Length];
+        foreach (var (xeno, role) in rule.Xenos)
+        {
+            if (!TerminatingOrDeleted(xeno) && _mobState.IsAlive(xeno))
+                living[(int) role]++;
+        }
+
+        return living;
+    }
+
     private List<EntProtoId> NextCastes(CMUAiHiveRuleComponent rule)
+    {
+        var (ones, twos, threes) = LivingTiers(rule);
+        return rule.Castes(rule.Progress, ones, twos, threes);
+    }
+
+    /// <summary>Living xenos of each tier that fight.</summary>
+    private (int Ones, int Twos, int Threes) LivingTiers(CMUAiHiveRuleComponent rule)
     {
         var (ones, twos, threes) = (0, 0, 0);
         foreach (var (xeno, role) in rule.Xenos)
@@ -274,7 +319,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
                 ones++;
         }
 
-        return rule.Castes(rule.Progress, ones, twos, threes);
+        return (ones, twos, threes);
     }
 
     private void ScaleHealth(EntityUid xeno, float health)
@@ -316,7 +361,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         return humans;
     }
 
-    /// <summary>Raiders go for the armed bomb, then for running disk printers, then for the nearest human.</summary>
+    /// <summary>Raiders go for the armed bomb, then for running disk printers, drills and sensor towers, then for the nearest human.</summary>
     private void GiveOrders(CMUAiHiveRuleComponent rule, CMUNuclearWarRuleComponent war, List<EntityUid> humans)
     {
         var objectives = new List<EntityUid>();
@@ -329,6 +374,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         {
             objectives.AddRange(war.Printers.Where(printer =>
                 TryComp(printer, out CMUNuclearPrinterComponent? comp) && comp.StageEnd != null));
+            AddSabotage(rule, objectives);
         }
 
         foreach (var target in rule.Hunts.Keys.ToArray())
@@ -372,6 +418,30 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             _swarm.TryUseObject(rule.Xenos.Keys, objective);
     }
 
+    /// <summary>Adds the drills and sensor towers that work for the humans.</summary>
+    private void AddSabotage(CMUAiHiveRuleComponent rule, List<EntityUid> objectives)
+    {
+        var drills = EntityQueryEnumerator<CMUNuclearDrillComponent, TransformComponent>();
+        while (drills.MoveNext(out var uid, out var drill, out var xform))
+        {
+            if (drill.Running)
+                Add(uid, xform);
+        }
+
+        var towers = EntityQueryEnumerator<SensorTowerComponent, TransformComponent>();
+        while (towers.MoveNext(out var uid, out var tower, out var xform))
+        {
+            if (tower.State == SensorTowerState.On)
+                Add(uid, xform);
+        }
+
+        void Add(EntityUid uid, TransformComponent xform)
+        {
+            if (!rule.Unusable.Contains(uid) && _planet.IsOnPlanetLevel(xform))
+                objectives.Add(uid);
+        }
+    }
+
     /// <returns>Whether there was a target to reach.</returns>
     private bool Send(CMUAiHiveRuleComponent rule, EntityUid xeno, EntityUid target, bool anchored)
     {
@@ -379,7 +449,10 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         {
             var made = anchored ? _swarm.HuntObject(_distress.TheHive, target) : _swarm.HuntMob(target);
             if (made == null)
+            {
+                rule.Unusable.Add(target);
                 return false;
+            }
 
             rule.Hunts[target] = order = made;
         }

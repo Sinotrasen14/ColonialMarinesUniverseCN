@@ -93,8 +93,12 @@ public static class CMUAiHiveSettings
     }
 }
 
+/// <summary>How many xenos of each kind come in so many seconds.</summary>
 [Serializable, NetSerializable]
-public sealed class CMUAiHiveState(bool active, bool growing, bool fallen, float[] values) : EuiStateBase
+public readonly record struct CMUAiHiveWave(int Seconds, int TierOne, int TierTwo, int TierThree, int Builders, int Weeders);
+
+[Serializable, NetSerializable]
+public sealed class CMUAiHiveState(bool active, bool growing, bool fallen, CMUAiHiveWave? wave, float[] values) : EuiStateBase
 {
     /// <summary>An AI hive is in this round, so there is progress to change.</summary>
     public readonly bool Active = active;
@@ -104,6 +108,9 @@ public sealed class CMUAiHiveState(bool active, bool growing, bool fallen, float
 
     /// <summary>The core is gone, so the hive can grow a new one.</summary>
     public readonly bool Fallen = fallen;
+
+    /// <summary>The next wave as things stand. Null while the hive has no core to send one from.</summary>
+    public readonly CMUAiHiveWave? Wave = wave;
 
     /// <summary>One for each <see cref="CMUAiHiveSetting"/>, in order.</summary>
     public readonly float[] Values = values;

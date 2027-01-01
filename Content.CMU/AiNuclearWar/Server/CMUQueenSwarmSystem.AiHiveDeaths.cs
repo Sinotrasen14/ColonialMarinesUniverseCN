@@ -25,7 +25,7 @@ public sealed partial class CMUQueenSwarmSystem
     // Path searches read this on other threads while they go on, so it is replaced and never changed.
     private Dictionary<(EntityUid Grid, Vector2i Tile), float>? _deathCosts;
     private TimeSpan _nextDeathCosts;
-    private float _deathCost = 6;
+    private float _deathCost = 15;
 
     /// <summary>
     ///     What each death adds to the cost of the tile it happened on, where open ground costs 1. Zero to ignore deaths.

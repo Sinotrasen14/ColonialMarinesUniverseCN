@@ -48,7 +48,9 @@
     # Walls, doors and traps around the core and the nodes. The hivelord takes over with tier two.
     builder: CMXenoDrone
     masterBuilder: CMXenoHivelord
-    builders: 4
+    builders: 10
+    # These come all at once when the round starts. Those lost are only replaced below the number above.
+    startBuilders: 25
     maxBlocks: 3000
     maxTraps: 150
     nodeSpacing: 7

@@ -37,6 +37,7 @@ public sealed partial class CMUAiHiveRuleSystem
     {
         var query = QueryActiveRules();
         var active = query.MoveNext(out _, out _, out var rule, out _);
+        var wave = active ? NextWave(rule!) : null;
         // Between rounds it shows what the next one starts with.
         rule ??= new CMUAiHiveRuleComponent();
         var values = new float[CMUAiHiveSettings.All.Length];
@@ -52,7 +53,7 @@ public sealed partial class CMUAiHiveRuleSystem
             };
         }
 
-        return new CMUAiHiveState(active, active && rule.Growing, FallenHive(out _, out _), values);
+        return new CMUAiHiveState(active, active && rule.Growing, FallenHive(out _, out _), wave, values);
     }
 
     /// <summary>The hive that has lost its core, or never found a place for one.</summary>

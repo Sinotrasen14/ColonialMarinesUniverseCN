@@ -57,6 +57,7 @@ public sealed class CMUAiHiveWindow : DefaultWindow
     private readonly ProgressBar _bar = new() { MinValue = 0, MaxValue = CMUAiHiveProgress.Max, MinHeight = 28, HorizontalExpand = true };
     private readonly Label _barText = new() { HorizontalAlignment = HAlignment.Center, VerticalAlignment = VAlignment.Center };
     private readonly Label _growth = new() { StyleClasses = { "LabelSubText" } };
+    private readonly Label _wave = new();
     private readonly Label[] _stages = new Label[CMUAiHiveProgress.Starts.Length];
     private readonly LineEdit[] _inputs = new LineEdit[CMUAiHiveSettings.All.Length];
     private readonly Button[] _buttons = new Button[CMUAiHiveSettings.All.Length];
@@ -80,6 +81,8 @@ public sealed class CMUAiHiveWindow : DefaultWindow
                 new Label { Text = Loc.GetString("cmu-ai-hive-progress"), StyleClasses = { "LabelKeyText" } },
                 _bar,
                 _growth,
+                new Label { Text = Loc.GetString("cmu-ai-hive-wave"), StyleClasses = { "LabelKeyText" } },
+                _wave,
             },
         };
         for (var i = 0; i < _stages.Length; i++)
@@ -158,6 +161,10 @@ public sealed class CMUAiHiveWindow : DefaultWindow
             : Loc.GetString("cmu-ai-hive-inactive");
         _growth.Text = Loc.GetString(state.Growing ? "cmu-ai-hive-growing" : "cmu-ai-hive-not-growing");
         _growth.Visible = state.Active;
+        _wave.Text = state.Wave is { } wave
+            ? Loc.GetString("cmu-ai-hive-wave-value", ("seconds", wave.Seconds), ("one", wave.TierOne), ("two", wave.TierTwo),
+                ("three", wave.TierThree), ("builders", wave.Builders), ("weeders", wave.Weeders))
+            : Loc.GetString("cmu-ai-hive-wave-none");
         Regrow.Disabled = !state.Fallen;
         _buttons[(int) CMUAiHiveSetting.Progress].Disabled = !state.Active;
         var current = (int) CMUAiHiveProgress.Stage(progress);

@@ -9,6 +9,7 @@ using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Server.GameTicking.Presets;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Gibbing;
+using Content.Shared._RMC14.Sensor;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared._RMC14.Xenonids.Bombard;
@@ -943,10 +944,10 @@ public sealed class CMUAiHiveTest : GameTest
     public void FixedTotalReplacesTheHumanCount()
     {
         var rule = new CMUAiHiveRuleComponent { TotalXenos = 50 };
-        Assert.That(rule.WantedXenos(0), Is.EqualTo(56));
-        Assert.That(rule.WantedXenos(40), Is.EqualTo(56));
+        Assert.That(rule.WantedXenos(0), Is.EqualTo(62));
+        Assert.That(rule.WantedXenos(40), Is.EqualTo(62));
         Assert.That(rule.Wanted(CMUAiHiveRole.Weeder, 0), Is.EqualTo(2));
-        Assert.That(rule.Wanted(CMUAiHiveRole.Builder, 0), Is.EqualTo(4));
+        Assert.That(rule.Wanted(CMUAiHiveRole.Builder, 0), Is.EqualTo(10));
         Assert.That(rule.Wanted(CMUAiHiveRole.Raider, 0), Is.EqualTo(30));
         Assert.That(rule.Wanted(CMUAiHiveRole.Guard, 0), Is.EqualTo(10));
         Assert.That(rule.Wanted(CMUAiHiveRole.Patrol, 0), Is.EqualTo(10));
@@ -965,6 +966,56 @@ public sealed class CMUAiHiveTest : GameTest
         Assert.That(rule.Wanted(CMUAiHiveRole.Builder, 0), Is.EqualTo(7));
         rule.Set(CMUAiHiveSetting.Builders, 0);
         Assert.That(rule.WantedXenos(0), Is.EqualTo(1 + rule.Weeders));
+    }
+
+    [Test]
+    public void PanelForetellsTheNextWave()
+    {
+        var rule = new CMUAiHiveRuleComponent
+        {
+            TotalXenos = 50,
+            Progress = 50,
+            TierOne = ["CMXenoRunner"],
+            TierTwo = ["CMXenoWarrior"],
+            TierThree = ["CMXenoRavager"],
+        };
+        var alive = new int[Enum.GetValues<CMUAiHiveRole>().Length];
+
+        // The starting builders come on top of the first wave, which is at most 30% of 62.
+        Assert.That(rule.PlanWave(0, 0, alive, 0, 0, 0, 1), Is.EqualTo(new CMUAiHiveWave(0, 7, 7, 3, 25, 2)));
+        Assert.That(alive.Sum(), Is.Zero);
+
+        // Later they take nobody's place, and only builders below the usual number are replaced.
+        rule.FirstWave = TimeSpan.Zero;
+        alive[(int) CMUAiHiveRole.Weeder] = 2;
+        alive[(int) CMUAiHiveRole.Builder] = 25;
+        alive[(int) CMUAiHiveRole.Raider] = 30;
+        alive[(int) CMUAiHiveRole.Guard] = 10;
+        Assert.That(rule.WaveSize(0, alive, 1), Is.EqualTo(10));
+        alive[(int) CMUAiHiveRole.Patrol] = 10;
+        Assert.That(rule.WaveSize(0, alive, 1), Is.Zero);
+        alive[(int) CMUAiHiveRole.Builder] = 8;
+        Assert.That(rule.PlanWave(30, 0, alive, 20, 20, 10, 1), Is.EqualTo(new CMUAiHiveWave(30, 0, 0, 0, 2, 0)));
+    }
+
+    [Test]
+    public async Task XenosWreckSensorTowers()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid tower = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(3, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            tower = SEntMan.SpawnEntity("RMCSensorTowerOn", map.GridCoords.Offset(new Vector2(1.5f, 0.5f)));
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoRunner")!.Value;
+            swarm.TryUseObject(new[] { xeno }, tower);
+        });
+        await Pair.RunSeconds(6);
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.GetComponent<SensorTowerComponent>(tower).State, Is.EqualTo(SensorTowerState.Weld)));
     }
 
     [Test]

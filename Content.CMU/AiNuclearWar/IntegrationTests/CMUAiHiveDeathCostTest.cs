@@ -71,7 +71,7 @@ public sealed class CMUAiHiveDeathCostTest : GameTest
         await Server.WaitAssertion(() => Assert.That(CostAt(map, 0), Is.EqualTo(54).Within(0.01f)));
     }
 
-    /// <summary>A window costs about as much as 21 more tiles.</summary>
+    /// <summary>A window costs about as much as 16 more tiles.</summary>
     [TestCase(5, true)]
     [TestCase(15, false)]
     public async Task BreaksThroughOnlyToSaveALongWay(int far, bool around)
