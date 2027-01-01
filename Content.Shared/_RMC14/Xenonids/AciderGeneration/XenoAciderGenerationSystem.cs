@@ -2,6 +2,7 @@ using Content.Shared._RMC14.Xenonids.Energy;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared._RMC14.TrainingDummy;
 using Content.Shared.Mobs;
+using Content.Shared.CMU14.Threats.Mobs.WorkingJoe; // CMU14
 using Content.Shared.StatusEffect;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee.Events;
@@ -27,7 +28,9 @@ public sealed partial class XenoAciderGenerationSystem : EntitySystem
         var startGenerating = false;
         foreach (var hit in args.HitEntities)
         {
-            if (!_xeno.CanGainRewardsFromTarget(xeno, hit)) // CMU14: no rewards from vehicles
+            // CMU14 - ambient hostile Joes ignore xenos. They must not fuel acid
+            // generation, even when a swipe also hits an eligible combatant.
+            if (HasComp<CMUHostileWorkingJoeComponent>(hit) || !_xeno.CanGainRewardsFromTarget(xeno, hit))
                 continue;
 
             if (HasComp<RMCTrainingDummyComponent>(hit))

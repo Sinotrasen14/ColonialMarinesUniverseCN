@@ -46,6 +46,7 @@ public sealed partial class CMUShipWeaponsSystem
     public static readonly EntProtoId GasHaze = "CMUShipWeaponGasHaze";
     private static readonly Vector2i[] CloudSpreadDirections =
         [new(1, 0), new(-1, 0), new(0, 1), new(0, -1)];
+    private readonly List<(int Offset, MapId Map, EntityUid Uid, CMUShipWeaponCloudSpreadComponent Field)> _cloudNeighbors = new(2);
     private static readonly int[] CloudLevelOffsets = [-1, 1];
 
     private void InitializeEffects()
@@ -112,8 +113,7 @@ public sealed partial class CMUShipWeaponsSystem
                 continue;
 
             var center = _transform.GetMapCoordinates(uid);
-            foreach (var tile in field.CoveredTiles)
-                QueueVerticalCloudSpread(center, tile, field);
+            QueueVerticalCloudSpread(center, field);
 
             var nextFrontier = new HashSet<Vector2i>();
             foreach (var tile in field.Frontier)
@@ -155,33 +155,55 @@ public sealed partial class CMUShipWeaponsSystem
         }
     }
 
-    private void QueueVerticalCloudSpread(MapCoordinates center, Vector2i tile,
-        CMUShipWeaponCloudSpreadComponent field)
+    private void QueueVerticalCloudSpread(MapCoordinates center, CMUShipWeaponCloudSpreadComponent field)
     {
-        var cell = center.Offset(new Vector2(tile.X, tile.Y));
+        var pending = field.VerticalFrontier;
+        if (pending.Count == 0)
+            return;
+
+        // Resolve the adjacent decks once per field, not twice per tile on every spread tick.
+        _cloudNeighbors.Clear();
         var map = _map.GetMap(center.MapId);
         foreach (var offset in CloudLevelOffsets)
         {
-            if (!_zLevels.TryMapOffset(map, offset, out _, out var otherMap) ||
-                !field.LevelFields.TryGetValue(otherMap.MapId, out var target) ||
-                !TryComp<CMUShipWeaponCloudSpreadComponent>(target, out var targetField) ||
-                targetField.CoveredTiles.Contains(tile) ||
-                !IsCloudTileOpen(cell))
-                continue;
-
-            var other = new MapCoordinates(cell.Position, otherMap.MapId);
-            var upper = offset > 0 ? other : cell;
-            var lower = offset > 0 ? cell : other;
-            if (!IsCloudFloorOpen(upper) || !IsCloudTileOpen(other))
-                continue;
-
-            _cloudRoofs.Clear();
-            _lookup.GetEntitiesInRange(lower, 0.1f, _cloudRoofs);
-            if (_cloudRoofs.Any(roof => roof.Comp.Enabled))
-                continue;
-
-            _verticalCloudSpread.Add((target, tile));
+            if (_zLevels.TryMapOffset(map, offset, out _, out var otherMap) &&
+                field.LevelFields.TryGetValue(otherMap.MapId, out var target) &&
+                TryComp<CMUShipWeaponCloudSpreadComponent>(target, out var targetField))
+                _cloudNeighbors.Add((offset, otherMap.MapId, target, targetField));
         }
+
+        // Compact in place. A wall or roof may open later, so keep blocked cells until the
+        // corresponding tiles are covered. Coverage only grows over this strike's lifetime.
+        var retained = 0;
+        for (var i = 0; i < pending.Count; i++)
+        {
+            var tile = pending[i];
+            var retry = false;
+            foreach (var (offset, otherMap, target, targetField) in _cloudNeighbors)
+            {
+                if (targetField.CoveredTiles.Contains(tile))
+                    continue;
+
+                retry = true;
+                var cell = center.Offset(new Vector2(tile.X, tile.Y));
+                var other = new MapCoordinates(cell.Position, otherMap);
+                var upper = offset > 0 ? other : cell;
+                if (!IsCloudFloorOpen(upper) || !IsCloudTileOpen(cell) || !IsCloudTileOpen(other))
+                    continue;
+
+                var lower = offset > 0 ? cell : other;
+                _cloudRoofs.Clear();
+                _lookup.GetEntitiesInRange(lower, 0.1f, _cloudRoofs);
+                if (!_cloudRoofs.Any(roof => roof.Comp.Enabled))
+                    _verticalCloudSpread.Add((target, tile));
+            }
+
+            if (retry)
+                pending[retained++] = tile;
+        }
+
+        pending.RemoveRange(retained, pending.Count - retained);
+        _cloudNeighbors.Clear();
     }
 
     private bool IsCloudFloorOpen(MapCoordinates cell)
@@ -195,9 +217,10 @@ public sealed partial class CMUShipWeaponsSystem
                CMUZLevelOpeningCache.IsFallThroughTile(tileRef.Tile, _cloudTileDefinitions);
     }
 
-    private bool TryGetCloudCoordinates(MapCoordinates cell, out EntityCoordinates coordinates)
+    private bool TryGetCloudCoordinates(MapCoordinates cell, out EntityCoordinates coordinates, out bool ground)
     {
-        if (TryGetGroundCoordinates(cell, out coordinates))
+        ground = TryGetGroundCoordinates(cell, out coordinates);
+        if (ground)
             return true;
 
         var map = _map.GetMap(cell.MapId);
@@ -228,18 +251,39 @@ public sealed partial class CMUShipWeaponsSystem
             return false;
 
         var cell = impact.Offset(new Vector2(tile.X, tile.Y));
-        if (!TryGetCloudCoordinates(cell, out var coordinates) ||
+        if (!TryGetCloudCoordinates(cell, out var coordinates, out var ground) ||
             !_area.CanOrbitalBombard(coordinates, out _) ||
             !IsCloudTileOpen(cell))
             return false;
 
         ExtendCloudHold(field);
+        field.CoveredTiles.Add(tile);
+        field.VerticalFrontier.Add(tile);
+
+        // A sparse z-level includes empty space beyond the deck. Carry the front through
+        // it for vertical spread, but only create entities on the deck or around its edges.
+        if (!ground && !NearCloudFloor(cell, coordinates.EntityId))
+            return true;
+
         var spawned = Spawn(cloud, coordinates);
         // Spread clouds share the impact's deadline rather than extending it with each generation.
         Comp<TimedDespawnComponent>(spawned).Lifetime = (float) (field.EndsAt - _timing.CurTime).TotalSeconds;
-        field.CoveredTiles.Add(tile);
         field.Clouds.Add(spawned);
         return true;
+    }
+
+    private bool NearCloudFloor(MapCoordinates cell, EntityUid gridUid)
+    {
+        var grid = Comp<MapGridComponent>(gridUid);
+        var center = _map.WorldToTile(gridUid, grid, cell.Position);
+        for (var x = -1; x <= 1; x++)
+        for (var y = -1; y <= 1; y++)
+        {
+            if (_map.TryGetTileRef(gridUid, grid, center + new Vector2i(x, y), out var tile) && !tile.Tile.IsEmpty)
+                return true;
+        }
+
+        return false;
     }
 
     private void ExtendCloudHold(CMUShipWeaponCloudSpreadComponent source)
@@ -308,7 +352,7 @@ public sealed partial class CMUShipWeaponsSystem
         var position = _transform.GetMapCoordinates(mob);
         if (position.MapId != center.MapId ||
             Vector2.DistanceSquared(position.Position, center.Position) > field.Radius * field.Radius ||
-            !TryGetCloudCoordinates(position, out var coordinates) ||
+            !TryGetCloudCoordinates(position, out var coordinates, out _) ||
             !_area.CanOrbitalBombard(coordinates, out _))
             return;
 
@@ -376,33 +420,26 @@ public sealed partial class CMUShipWeaponsSystem
         }
     }
 
-    private void BreakCaveRoofAbove(MapCoordinates impact)
+    private void BreachOrbitalRoofs(MapCoordinates impact)
     {
-        var impactMap = _map.GetMap(impact.MapId);
-        if (!_zLevels.TryGetZNetwork(impactMap, out var network) || !TryComp<CMUZLevelMapComponent>(impactMap, out var level))
-            return;
-
-        foreach (var (depth, map) in _zLevels.GetOrderedNetworkMaps(network.Value))
+        foreach (var coordinates in _ordnance.GetColumnLevels(impact))
         {
-            if (depth <= level.Depth ||
-                !_zLevels.TryGetMapCoordinates(map, impact.Position, out var coordinates) ||
-                !TryGetBreachableRoof(coordinates, out var tileRef))
+            if (!_map.TryFindGridAt(coordinates, out var gridUid, out var grid) ||
+                !_area.CanOrbitalBombard(_transform.ToCoordinates(gridUid, coordinates), out _) ||
+                !_ordnance.IsRoofOrLattice(coordinates))
             {
                 continue;
             }
 
-            _tileDestruction.DestroyTile(tileRef);
-        }
-    }
+            var tile = _map.WorldToTile(gridUid, grid, coordinates.Position);
+            if (!_map.TryGetTileRef(gridUid, grid, tile, out var tileRef) || tileRef.Tile.IsEmpty)
+                continue;
 
-    private bool TryGetBreachableRoof(MapCoordinates coordinates, out TileRef tileRef)
-    {
-        tileRef = default;
-        return _map.TryFindGridAt(coordinates, out var gridUid, out var grid) &&
-               _map.TryGetTileRef(gridUid, grid, _map.WorldToTile(gridUid, grid, coordinates.Position), out tileRef) &&
-               !tileRef.Tile.IsEmpty &&
-               _cloudTileDefinitions[tileRef.Tile.TypeId] is ContentTileDefinition
-                   { BreachableCaveRoof: true, Indestructible: false };
+            _tileDestruction.DestroyTile(tileRef);
+            // Some roofs have no base turf, or deconstruct to another roof.
+            if (_ordnance.IsRoofOrLattice(coordinates))
+                _map.SetTile(gridUid, grid, tile, new Tile(_cloudTileDefinitions["Space"].TileId));
+        }
     }
 
     private void RailImpactOnLevel(EntityUid source, DamageSpecifier damage, MapCoordinates impact)

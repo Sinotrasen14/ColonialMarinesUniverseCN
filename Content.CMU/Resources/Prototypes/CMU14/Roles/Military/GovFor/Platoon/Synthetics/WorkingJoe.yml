@@ -12,6 +12,7 @@
   supervisors: au14-job-supervisors-workingjoe-military
   usePlayerProfile: false
   jobEntity: AU14MobWorkingJoeGOVFOR
+  access: [CMAccessBrig] # Older MP doors still read the brig tag.
   displayWeight: -2
   accessGroups:
   - AU14GovforCommand

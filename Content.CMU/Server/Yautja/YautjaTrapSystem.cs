@@ -688,6 +688,8 @@ public sealed partial class YautjaTrapSystem : EntitySystem
         if (!trap.Comp.Armed ||
             trap.Comp.TrappedMob != null ||
             Deleted(tripper) ||
+            HasComp<YautjaHellhoundComponent>(tripper) ||
+            HasComp<YautjaFalconDroneDeployedComponent>(tripper) ||
             !IsSimpleAnimal(tripper) ||
             !TryComp<MobStateComponent>(tripper, out var mobState) ||
             !_mobState.IsAlive(tripper, mobState))
@@ -773,6 +775,8 @@ public sealed partial class YautjaTrapSystem : EntitySystem
         if (!trap.Comp.Armed ||
             trap.Comp.TrappedMob != null ||
             Deleted(tripper) ||
+            HasComp<YautjaHellhoundComponent>(tripper) ||
+            HasComp<YautjaFalconDroneDeployedComponent>(tripper) ||
             (!trap.Comp.CanTriggerYautja && HasComp<YautjaComponent>(tripper)) ||
             !TryComp<MobStateComponent>(tripper, out var mobState) ||
             !_mobState.IsAlive(tripper, mobState))

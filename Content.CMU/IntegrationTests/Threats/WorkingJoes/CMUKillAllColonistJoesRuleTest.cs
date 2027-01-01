@@ -61,6 +61,9 @@ public sealed class CMUKillAllColonistJoesRuleTest
             Assert.That(ticker.StartGameRule(Rule, out var ruleEntity), Is.True);
             var rule = entities.GetComponent<KillAllColonistRuleComponent>(ruleEntity);
 
+            Assert.That(rule.VictoryAnnouncement, Is.EqualTo("cmu-working-joes-threat-wins"));
+            Assert.That(Robust.Shared.Localization.Loc.GetString(rule.VictoryAnnouncement!), Does.Contain("Working Joes"));
+
             var evacAt = FirstMeeting(Colonists, config.ColonyEvacThreshold);
             var endAt = FirstMeeting(Colonists, config.Percent);
 

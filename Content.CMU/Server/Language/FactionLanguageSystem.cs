@@ -22,6 +22,12 @@ public sealed partial class FactionLanguageSystem : EntitySystem
         SubscribeLocalEvent<FactionLanguageLeaderComponent, FactionLanguagePickedMessage>(OnLanguagePicked);
     }
 
+    private static bool IsSelectable(LanguagePrototype language)
+    {
+        return language.ID is not ("Xeno" or "Pathogen" or "Primitive" or "Yautja" or "Beast" or
+            "TacticalSignLanguage" or "SignLanguage" or "Arcturian" or "RiderCant");
+    }
+
     private void OnLeaderPlayerAttached(Entity<FactionLanguageLeaderComponent> ent, ref PlayerAttachedEvent args)
     {
         Log.Debug($"[FactionLanguage] PlayerAttached: {ToPrettyString(ent.Owner)}, ChosenLanguage={ent.Comp.ChosenLanguage}");
@@ -50,7 +56,7 @@ public sealed partial class FactionLanguageSystem : EntitySystem
         }
 
         var languages = _proto.EnumeratePrototypes<LanguagePrototype>()
-            .Where(l => l.ID != "Xeno" && l.ID != "Primitive" && l.ID != "Yautja" && l.ID != "TacticalSignLanguage" && l.ID != "SignLanguage" && l.ID != "Arcturian")
+            .Where(IsSelectable)
             .Select(l => l.ID)
             .OrderBy(id => id)
             .ToList();
@@ -65,7 +71,8 @@ public sealed partial class FactionLanguageSystem : EntitySystem
 
     private void OnLanguagePicked(Entity<FactionLanguageLeaderComponent> ent, ref FactionLanguagePickedMessage args)
     {
-        if (ent.Comp.ChosenLanguage != null)
+        if (ent.Comp.ChosenLanguage != null || args.Actor != ent.Owner ||
+            !_proto.TryIndex(args.Language, out var language) || !IsSelectable(language))
             return;
 
         ent.Comp.ChosenLanguage = args.Language;

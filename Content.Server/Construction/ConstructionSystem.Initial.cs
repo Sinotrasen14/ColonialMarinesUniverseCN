@@ -208,10 +208,15 @@ namespace Content.Server.Construction
 
             foreach (var step in edge.Steps)
             {
-                var baseDelay = TimeSpan.FromSeconds(step.DoAfter);
-                var delayEv = new RMCConstructionDelayEvent(user, baseDelay, baseDelay);
-                RaiseLocalEvent(user, ref delayEv, true);
-                doAfterTime += (float) Math.Max(0, delayEv.Delay.TotalSeconds);
+                // CMU14 Begin: a linked recipe sets the full player delay and already applies skill modifiers.
+                if (placement?.CMUBuildTimeFrom == null)
+                {
+                    var baseDelay = TimeSpan.FromSeconds(step.DoAfter);
+                    var delayEv = new RMCConstructionDelayEvent(user, baseDelay, baseDelay);
+                    RaiseLocalEvent(user, ref delayEv, true);
+                    doAfterTime += (float) Math.Max(0, delayEv.Delay.TotalSeconds);
+                }
+                // CMU14 End
 
                 var handled = false;
 
@@ -324,7 +329,11 @@ namespace Content.Server.Construction
                 return null;
             }
 
-            var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterTime, new InitialConstructionDoAfterEvent(0), null)
+            // CMU14: borrow only the in-hand timer, preserving ghost placement and material costs.
+            var delay = placement?.CMUBuildTimeFrom is { } recipe
+                ? _rmcConstruction.GetBuildDelay(user, ProtoMan.Index(recipe))
+                : TimeSpan.FromSeconds(doAfterTime);
+            var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, new InitialConstructionDoAfterEvent(0), null)
             {
                 BreakOnDamage = true,
                 BreakOnMove = true,

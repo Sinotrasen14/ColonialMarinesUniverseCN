@@ -185,7 +185,7 @@ entities:
     - type: MapLight
     - type: Roof
       data: {}
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       minTimeBetweenEvents: 1200
       weatherEvents:
       - lightningSound: !type:SoundCollectionSpecifier
@@ -193,18 +193,23 @@ entities:
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        weatherType: RMCStrataStormVeryLight
+        weatherType: CMUWeatherStrataStormVeryLight
         duration: 480
         name: Light Rain
+        fireSmotheringStrength: 1
+        displayName: cmu-weather-name-light-rain
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.02
-        weatherType: RMCStrataStormLight
+        weatherType: CMUWeatherStrataStormLight
         duration: 720
         name: Heavy Rain
+        fireSmotheringStrength: 4
+        displayName: cmu-weather-name-heavy-rain
+      startChance: 0.3
     - type: RMCAmbientLightEffects
     - type: MapGrid
       chunks:

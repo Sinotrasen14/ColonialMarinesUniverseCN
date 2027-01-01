@@ -8,6 +8,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.Stacks;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -21,6 +22,7 @@ namespace Content.Shared.CMU14.Medical.Treatment.FirstAid;
 
 public abstract partial class SharedCMUSplintItemSystem : EntitySystem
 {
+    [Dependency] private SharedStackSystem _stacks = default!;
     [Dependency] protected IConfigurationManager Cfg = default!;
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] protected INetManager Net = default!;
@@ -70,7 +72,7 @@ public abstract partial class SharedCMUSplintItemSystem : EntitySystem
 
         args.PushMarkup(Loc.GetString(
             "cmu-splint-item-uses-remaining",
-            ("uses", Math.Max(0, ent.Comp.Uses))));
+            ("uses", _stacks.GetCount(ent.Owner))));
     }
 
     private void OnCastExamined(Entity<CMUCastItemComponent> ent, ref ExaminedEvent args)
@@ -160,7 +162,7 @@ public abstract partial class SharedCMUSplintItemSystem : EntitySystem
     /// </summary>
     public bool ApplySplintToPart(Entity<CMUSplintItemComponent> ent, EntityUid part)
     {
-        if (!HasComp<BodyPartComponent>(part) || ent.Comp.ConsumedOnApply && ent.Comp.Uses <= 0)
+        if (!HasComp<BodyPartComponent>(part) || ent.Comp.ConsumedOnApply && _stacks.GetCount(ent.Owner) <= 0)
             return false;
 
         var splinted = EnsureComp<CMUSplintedComponent>(part);
@@ -263,10 +265,7 @@ public abstract partial class SharedCMUSplintItemSystem : EntitySystem
         if (!ent.Comp.ConsumedOnApply || !Net.IsServer)
             return;
 
-        ent.Comp.Uses--;
-        Dirty(ent);
-        if (ent.Comp.Uses <= 0)
-            QueueDel(ent.Owner);
+        _stacks.TryUse(ent.Owner, 1);
     }
 
     private void ConsumeCastUse(Entity<CMUCastItemComponent> ent)

@@ -138,7 +138,7 @@ public sealed class SplintCastUseReplicationTest
 
         int ServerUses() => cast
             ? entities.GetComponent<CMUCastItemComponent>(item).Uses
-            : entities.GetComponent<CMUSplintItemComponent>(item).Uses;
+            : entities.GetComponent<Content.Shared.Stacks.StackComponent>(item).Count; // CMU14
 
         bool Supported(EntityUid part) => cast
             ? entities.HasComponent<CMUCastComponent>(part)
@@ -161,7 +161,7 @@ public sealed class SplintCastUseReplicationTest
                 var clientMedic = clientEntities.GetEntity(medicNet);
                 var uses = cast
                     ? clientEntities.GetComponent<CMUCastItemComponent>(clientItem).Uses
-                    : clientEntities.GetComponent<CMUSplintItemComponent>(clientItem).Uses;
+                    : clientEntities.GetComponent<Content.Shared.Stacks.StackComponent>(clientItem).Count; // CMU14
                 Assert.That(uses, Is.EqualTo(expected), "Read the actual replicated component, not the server object.");
                 var examine = clientEntities.System<ClientExamineSystem>();
                 Assert.That(examine.IsInDetailsRange(clientMedic, clientItem), Is.True);

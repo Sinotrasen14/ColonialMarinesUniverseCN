@@ -1,0 +1,3400 @@
+# Kits every player in the platoon is offered at the automated loadout vendors, under their role.
+# They are bought like a saved kit, so everything in one has to be sold by the platoon's vendors or come inside something that is.
+# See Content.CMU/Docs/loadout-vendors.md for adding one.
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutUSCMRifleman
+  name: cmu-loadout-default-uscm-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: USCM
+  slots:
+    jumpsuit:
+      proto: AU14CamoUSCMFatigues
+      contents:
+      - { proto: AU14PatchUAFlag, container: rmc_uniform_accessories }
+      - { proto: AU14PatchUSCM, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUSCMPrivate, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: CMBootsBlackFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: AU14CamoArmorM3Smooth
+      contents:
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 8, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 10, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 12, y: 0 }
+    head:
+      proto: AU14CamoM10Helmet
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: CMBeltMarine
+      contents:
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 4, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: CMSatchelMarine
+      contents:
+      - { proto: CMMRE, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: CMPackFlare, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPackFlare, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RMCPackFlareCAS, container: storagebase, x: 10, y: 0, filled: true }
+    suitstorage:
+      proto: RMCWeaponRifleM54CMK1Unloaded
+      contents:
+      - { proto: CMMagazineRifleM54CMK1, container: gun_magazine }
+      - { proto: RMCAttachmentM54CMK1StockCollapsible, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentMK1GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1AP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1AP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutUSCMSmartgunner
+  name: cmu-loadout-default-uscm-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: USCM
+  slots:
+    jumpsuit:
+      proto: AU14CamoUSCMFatigues
+      contents:
+      - { proto: AU14PatchUAFlag, container: rmc_uniform_accessories }
+      - { proto: AU14PatchUSCM, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUSCMPrivate, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMRE, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: CMBootsBlackFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: AU14CamoArmorSmartGunCombatHarness
+      contents:
+      - { proto: RMCPowerCellSmartgun, container: storagebase, x: 0, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 2, y: 0 }
+    head:
+      proto: AU14CamoM10Helmet
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesSmartGunSight
+    belt:
+      proto: CMBeltSmartGunOperatorFilled
+      contents:
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 4, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 8, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 10, y: 0 }
+    back:
+      proto: RMCScabbardMacheteSGFilled
+      contents:
+      - { proto: AU14ToolMachete, container: item }
+    suitstorage:
+      proto: RMCSmartGun
+      contents:
+      - { proto: RMCMagazineSmartGun, container: gun_magazine }
+      - { proto: RMCPowerCellSmartgun, container: cell_slot }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchDrumPMC
+      contents:
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutUSCMCorpsman
+  name: cmu-loadout-default-uscm-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: USCM
+  slots:
+    jumpsuit:
+      proto: AU14CamoUSCMFatigues
+      contents:
+      - { proto: AU14PatchUAFlag, container: rmc_uniform_accessories }
+      - { proto: AU14PatchUSCM, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUSCMPrivateFirstClass, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: CMBootsBlackFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: AU14PVEHandsInsulatedBlackMarine
+    outerClothing:
+      proto: AU14CamoArmorM3Smooth
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 8, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 10, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 12, y: 0 }
+    head:
+      proto: AU14CamoM10CorpsmanHelmet
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUVisorMedicalSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: CMBeltMedicBag
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: CMBackpackMarine
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: RMCWeaponRifleM54CMK1Unloaded
+      contents:
+      - { proto: CMMagazineRifleM54CMK1AP, container: gun_magazine }
+      - { proto: RMCAttachmentM54CMK1StockCollapsible, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentMK1GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMMagazineRifleM54CMK1AP, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutLACNRifleman
+  name: cmu-loadout-default-lacn-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: LACN
+  slots:
+    jumpsuit:
+      proto: AU14LACNUniform
+      contents:
+      - { proto: CMU14ChevronLACNSailor, container: rmc_uniform_accessories }
+      - { proto: CMULACNWebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: AU14LACNBootsFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: AU14LACNGloves
+    outerClothing:
+      proto: AU14LACNArmorStandard
+      contents:
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 8, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 10, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 12, y: 0 }
+    head:
+      proto: AU14LACNHelmetStandard
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasLACN
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: CMULACNBeltMagazine
+      contents:
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: CMULACNSatchel
+      contents:
+      - { proto: CMUMRELACN, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: CMPackFlare, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPackFlare, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RMCPackFlareCAS, container: storagebase, x: 10, y: 0, filled: true }
+    suitstorage:
+      proto: AU14WeaponRifleKramerAR
+      contents:
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: gun_magazine }
+      - { proto: CMULACNAttachmentUnderbarrelGrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+      - { proto: CMULACNAttachmentKramerStock, container: rmc-aslot-stock }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineAP, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineAP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutLACNSmartgunner
+  name: cmu-loadout-default-lacn-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: LACN
+  slots:
+    jumpsuit:
+      proto: AU14LACNUniform
+      contents:
+      - { proto: CMU14ChevronLACNSailor, container: rmc_uniform_accessories }
+      - { proto: CMULACNWebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUMRELACN, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: AU14LACNBootsFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: AU14LACNGloves
+    outerClothing:
+      proto: AU14LACNArmorStandard
+    head:
+      proto: AU14LACNHelmetStandard
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasLACN
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: CMULACNBeltMagazine
+      contents:
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: RMCScabbardMacheteSGFilled
+      contents:
+      - { proto: AU14ToolMachete, container: item }
+    suitstorage:
+      proto: AU14WeaponRifleKramerLSW
+      contents:
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: gun_magazine }
+      - { proto: CMULACNAttachmentKramerStock, container: rmc-aslot-stock }
+      - { proto: CMULACNAttachmentBipod, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazineLarge
+      contents:
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineLSWStandard, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutLACNCorpsman
+  name: cmu-loadout-default-lacn-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: LACN
+  slots:
+    jumpsuit:
+      proto: AU14LACNUniform
+      contents:
+      - { proto: CMU14ChevronLACNSailorFirstClass, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: AU14LACNBootsFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: AU14LACNGloves
+    outerClothing:
+      proto: AU14LACNArmorStandard
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 8, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 10, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 12, y: 0 }
+    head:
+      proto: AU14LACNHelmetStandard
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasLACN
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: CMUBeltMedicBagLACN
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: AU14LACNBackpack
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: AU14WeaponRifleKramerAR
+      contents:
+      - { proto: AU14WeaponRifleKramerMagazineAP, container: gun_magazine }
+      - { proto: CMULACNAttachmentUnderbarrelGrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+      - { proto: CMULACNAttachmentKramerStock, container: rmc-aslot-stock }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: AU14WeaponRifleKramerMagazineAP, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14WeaponRifleKramerMagazineStandard, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutUPPRifleman
+  name: cmu-loadout-default-upp-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: UPP
+  slots:
+    jumpsuit:
+      proto: AU14FatiguesUPP
+      contents:
+      - { proto: AU14PatchUPP, container: rmc_uniform_accessories }
+      - { proto: AU14PatchUPPNavalInfantry, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUPPNIPrivate, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: RMCBootsSPPBlackFilled
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: AU14UPPArmor
+      contents:
+      - { proto: CMUGasMaskFilterUPP, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilterUPP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 8, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 10, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 12, y: 0 }
+    head:
+      proto: AU14UPPNavalInfantryHelmet
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: RMCMaskGasSPP
+      contents:
+      - { proto: CMUGasMaskFilterUPP, container: filter }
+    belt:
+      proto: RuMCUPPNavalInfantryBeltAmmo
+      contents:
+      - { proto: AU14MagazineRifleAG80, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineRifleAG80, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineRifleAG80, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14MagazineRifleAG80, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14MagazineRifleAG80, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: RuMCUPPNavalInfantrySatchel
+      contents:
+      - { proto: AU14MREUPP, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: RuMCPackFlareWhite, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: RuMCPackFlareWhite, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RuMCPackFlareRed, container: storagebase, x: 10, y: 0, filled: true }
+    suitstorage:
+      proto: AU14WeaponRifleAG80
+      contents:
+      - { proto: AU14MagazineRifleAG80, container: gun_magazine }
+      - { proto: AU14AttachmentAG80StockCollapsible, container: rmc-aslot-stock }
+      - { proto: AU14AttachmentGP45GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCAttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCCombatUtilityKnifeA, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RuMCUPPPouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RuMCUPPPouchMagazine
+      contents:
+      - { proto: AU14MagazineRifleAG80, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineRifleAG80AP, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineRifleAG80AP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutUPPSmartgunner
+  name: cmu-loadout-default-upp-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: UPP
+  slots:
+    jumpsuit:
+      proto: AU14FatiguesUPP
+      contents:
+      - { proto: AU14PatchUPP, container: rmc_uniform_accessories }
+      - { proto: AU14PatchUPPNavalInfantry, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUPPNIPrivate, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14MREUPP, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: RMCBootsSPPBlackFilled
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: AU14ArmorSmartGunDesertCombatHarnessUPP
+      contents:
+      - { proto: AU14PowerCellSmartgunUPP, container: storagebase, x: 0, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 2, y: 0 }
+    head:
+      proto: AU14UPPNavalInfantryHelmet
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: RMCMaskGasSPP
+      contents:
+      - { proto: CMUGasMaskFilterUPP, container: filter }
+    belt:
+      proto: AU14BeltSmartGunOperatorUPP
+      contents:
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 8, y: 0 }
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 10, y: 0 }
+    back:
+      proto: RMCScabbardMacheteSGFilled
+      contents:
+      - { proto: AU14ToolMachete, container: item }
+    suitstorage:
+      proto: AU14SmartGunUPP
+      contents:
+      - { proto: AU14MagazineSmartGunUPP, container: gun_magazine }
+      - { proto: AU14PowerCellSmartgunUPP, container: cell_slot }
+    pocket1:
+      proto: RuMCUPPPouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RuMCUPPPouchDrum
+      contents:
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineSmartGunUPP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutUPPCorpsman
+  name: cmu-loadout-default-upp-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: UPP
+  slots:
+    jumpsuit:
+      proto: AU14FatiguesUPP
+      contents:
+      - { proto: AU14PatchUPP, container: rmc_uniform_accessories }
+      - { proto: AU14PatchUPPNavalInfantry, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUPPNIGefreiter, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: RMCBootsSPPBlackFilled
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: AU14UPPArmor
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilterUPP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilterUPP, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 8, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 10, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 12, y: 0 }
+    head:
+      proto: AU14UPPNavalInfantryHelmet
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: RMCMaskGasSPP
+      contents:
+      - { proto: CMUGasMaskFilterUPP, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: AU14BeltMedicBagUPP
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: RuMCUPPNavalInfantryBackpackBig
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: AU14WeaponRifleAG80
+      contents:
+      - { proto: AU14MagazineRifleAG80AP, container: gun_magazine }
+      - { proto: AU14AttachmentAG80StockCollapsible, container: rmc-aslot-stock }
+      - { proto: AU14AttachmentGP45GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCCombatUtilityKnifeA, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RuMCUPPPouchMagazine
+      contents:
+      - { proto: AU14MagazineRifleAG80AP, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineRifleAG80, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineRifleAG80, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutBEARRifleman
+  name: cmu-loadout-default-bear-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: BEAR
+  slots:
+    jumpsuit:
+      proto: RuMCUniformBEAR
+      contents:
+      - { proto: RuMCPatchBEAR, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUPPNIPrivate, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: RMCBootsSPPBlack
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: RuMCArmorBEAR
+      contents:
+      - { proto: CMUGasMaskFilterUPP, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilterUPP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 8, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 10, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 12, y: 0 }
+    head:
+      proto: RuMCBEARInfantryHelmet
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: RMCMaskGasSPP
+      contents:
+      - { proto: CMUGasMaskFilterUPP, container: filter }
+    belt:
+      proto: RuMCUPPNavalInfantryBeltAmmo
+      contents:
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: storagebase, x: 0, y: 0 }
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: storagebase, x: 2, y: 0 }
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: storagebase, x: 4, y: 0 }
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCMagazineRifleAK4047, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: RuMCUPPNavalInfantrySatchel
+      contents:
+      - { proto: AU14MREUPP, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: RuMCPackFlareWhite, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: RuMCPackFlareWhite, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RuMCPackFlareRed, container: storagebase, x: 10, y: 0, filled: true }
+    suitstorage:
+      proto: RMCWeaponRifleAK4047
+      contents:
+      - { proto: RMCMagazineRifleAK4047, container: gun_magazine }
+      - { proto: RMCAttachmentAK4047StockCollapsible, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCCombatUtilityKnifeA, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RuMCUPPPouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RuMCUPPPouchMagazine
+      contents:
+      - { proto: RMCMagazineRifleAK4047, container: storagebase, x: 0, y: 0 }
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: storagebase, x: 2, y: 0 }
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutBEARSmartgunner
+  name: cmu-loadout-default-bear-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: BEAR
+  slots:
+    jumpsuit:
+      proto: RuMCUniformBEAR
+      contents:
+      - { proto: RuMCPatchBEAR, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUPPNIPrivate, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14MREUPP, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: RMCBootsSPPBlack
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: RuMCArmorBEAR_Heavy
+    head:
+      proto: RuMCUPPNavalInfantryHeavyHelmet2
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: RMCMaskGasSPP
+      contents:
+      - { proto: CMUGasMaskFilterUPP, container: filter }
+    belt:
+      proto: RuMCUPPNavalInfantryBeltMachinegunner
+      contents:
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 0, y: 0 }
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 2, y: 0 }
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 4, y: 0 }
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 6, y: 0 }
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 8, y: 0 }
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 10, y: 0 }
+    back:
+      proto: RuMCUPPNavalInfantrySatchel
+      contents:
+      - { proto: RuMCPackFlareWhite, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: RuMCPackFlareWhite, container: storagebase, x: 3, y: 0, filled: true }
+      - { proto: RuMCPackFlareRed, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: CMCrowbar, container: storagebase, x: 9, y: 0 }
+    suitstorage:
+      proto: RuMCMachineGunPKP_MS
+      contents:
+      - { proto: RuMCMagazinePKP_MS, container: gun_magazine }
+      - { proto: RuMCAttachmentPKPStockCollapsible, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+    pocket1:
+      proto: RuMCUPPPouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RuMCUPPPouchDrum
+      contents:
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 0, y: 0 }
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 2, y: 0 }
+      - { proto: RuMCMagazinePKP_MS, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutBEARCorpsman
+  name: cmu-loadout-default-bear-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: BEAR
+  slots:
+    jumpsuit:
+      proto: RuMCUniformBEAR
+      contents:
+      - { proto: RuMCPatchBEAR, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUPPNIGefreiter, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: RMCBootsSPPBlack
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: RuMCArmorBEAR
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilterUPP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilterUPP, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 8, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 10, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 12, y: 0 }
+    head:
+      proto: RuMCBEARInfantryHelmet
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: RMCMaskGasSPP
+      contents:
+      - { proto: CMUGasMaskFilterUPP, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: AU14BeltMedicBagUPP
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: RuMCUPPNavalInfantryBackpackBig
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: RMCWeaponRifleAK4047
+      contents:
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: gun_magazine }
+      - { proto: RMCAttachmentAK4047StockCollapsible, container: rmc-aslot-stock }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCCombatUtilityKnifeA, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RuMCUPPPouchMagazine
+      contents:
+      - { proto: RMCMagazineRifleAK4047, container: storagebase, x: 0, y: 0 }
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: storagebase, x: 2, y: 0 }
+      - { proto: RuMCMagazineRifleAK4047bakelite, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutWEYURifleman
+  name: cmu-loadout-default-weyu-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: WEYU
+  slots:
+    jumpsuit:
+      proto: AU14WYPMCFatigues
+      contents:
+      - { proto: AU14ChevronWeYuAssociateOperator, container: rmc_uniform_accessories }
+      - { proto: CMWebbingBlack, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: RMCBootsPMCFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: AU14PVEHandsInsulatedBlackMarine
+    outerClothing:
+      proto: AU14WYPMCArmor
+      contents:
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 8, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 10, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 12, y: 0 }
+    head:
+      proto: AU14WYPMCHelmet
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasBlack
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: AU14BeltMarineBlack
+      contents:
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 4, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: RMCSatchelLightpackWeYa
+      contents:
+      - { proto: CMMRE, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: CMPackFlare, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPackFlare, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RMCPackFlareCAS, container: storagebase, x: 10, y: 0, filled: true }
+    suitstorage:
+      proto: CMU14WeaponRifleM41AMK1PMC
+      contents:
+      - { proto: CMMagazineRifleM54CMK1, container: gun_magazine }
+      - { proto: RMCAttachmentM54CMK1StockCollapsible, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentMK1GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCAttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1AP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1AP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutWEYUSmartgunner
+  name: cmu-loadout-default-weyu-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: WEYU
+  slots:
+    jumpsuit:
+      proto: AU14WYPMCFatigues
+      contents:
+      - { proto: AU14ChevronWeYuAssociateOperator, container: rmc_uniform_accessories }
+      - { proto: CMWebbingBlack, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMRE, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: RMCBootsPMCFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: AU14PVEHandsInsulatedBlackMarine
+    outerClothing:
+      proto: CMU14WYPMCArmorSmarGunHarness
+      contents:
+      - { proto: RMCPowerCellSmartgun, container: storagebase, x: 0, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 2, y: 0 }
+    head:
+      proto: AU14ArmorHelmetPMCTactical
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasBlack
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesSmartGunSight
+    belt:
+      proto: RMCBeltSmartGunOperatorPistolPMC
+      contents:
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 4, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 6, y: 0 }
+    back:
+      proto: RMCScabbardMacheteSGFilled
+      contents:
+      - { proto: AU14ToolMachete, container: item }
+    suitstorage:
+      proto: RMCSmartGunPMC
+      contents:
+      - { proto: RMCMagazineSmartGun, container: gun_magazine }
+      - { proto: RMCPowerCellSmartgun, container: cell_slot }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchDrumPMC
+      contents:
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutWEYUCorpsman
+  name: cmu-loadout-default-weyu-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: WEYU
+  slots:
+    jumpsuit:
+      proto: AU14WYPMCFatigues
+      contents:
+      - { proto: AU14ChevronWeYuOperator, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: RMCBootsPMCFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: AU14PVEHandsInsulatedBlackMarine
+    outerClothing:
+      proto: AU14WYPMCArmor
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 8, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 10, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 12, y: 0 }
+    head:
+      proto: AU14WYPMCHelmet
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasBlack
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: CMUBeltMedicBagPMC
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: AU14BackpackMarineBlack
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: CMU14WeaponRifleM41AMK1PMC
+      contents:
+      - { proto: CMMagazineRifleM54CMK1AP, container: gun_magazine }
+      - { proto: RMCAttachmentM54CMK1StockCollapsible, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentMK1GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMMagazineRifleM54CMK1AP, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CMK1, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutCMBCIURifleman
+  name: cmu-loadout-default-cmbciu-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: CMBCIU
+  slots:
+    jumpsuit:
+      proto: AU14UniversalBlackFatigues
+      contents:
+      - { proto: AU14ChevronCMBProbDeputy, container: rmc_uniform_accessories }
+      - { proto: CMWebbingBlack, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: RMCBootsSPPBlackFilled
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: AU14PVEHandsInsulatedBlackMarine
+    outerClothing:
+      proto: RMCArmorM4RMedium
+      contents:
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+    head:
+      proto: AU14CMBCIUHelmet
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasBlack
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: AU14BeltMarineBlack
+      contents:
+      - { proto: AU14MagazineRifleM20A, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineRifleM20A, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineRifleM20A, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14MagazineRifleM20A, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14MagazineRifleM20A, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: RMCSatchelTSEPA
+      contents:
+      - { proto: CMMRE, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: CMPackFlare, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPackFlare, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RMCPackFlareCAS, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 13, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 14, y: 0 }
+    suitstorage:
+      proto: CMUWeaponRifleM20A2
+      contents:
+      - { proto: AU14MagazineRifleM20A, container: gun_magazine }
+      - { proto: AU14AttachmentM20AUnderbarrelShotgun, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCAttachmentTwoPointSling, container: cmu-aslot-sling }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: AU14MagazineRifleM20A, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUMagazineRifleM20AAP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUMagazineRifleM20AAP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutCMBCIUSmartgunner
+  name: cmu-loadout-default-cmbciu-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: CMBCIU
+  slots:
+    jumpsuit:
+      proto: AU14UniversalBlackFatigues
+      contents:
+      - { proto: AU14ChevronCMBProbDeputy, container: rmc_uniform_accessories }
+      - { proto: CMWebbingBlack, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMRE, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: RMCBootsSPPBlackFilled
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: AU14PVEHandsInsulatedBlackMarine
+    outerClothing:
+      proto: AU14ArmorSmartGunJungleCombatHarness
+      contents:
+      - { proto: RMCPowerCellSmartgun, container: storagebase, x: 0, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 2, y: 0 }
+    head:
+      proto: AU14CMBCIUHelmet
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasBlack
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesSmartGunSight
+    belt:
+      proto: CMBeltSmartGunOperatorFilled
+      contents:
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 4, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 8, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 10, y: 0 }
+    back:
+      proto: RMCScabbardMacheteSGFilled
+      contents:
+      - { proto: AU14ToolMachete, container: item }
+    suitstorage:
+      proto: RMCSmartGun
+      contents:
+      - { proto: RMCMagazineSmartGun, container: gun_magazine }
+      - { proto: RMCPowerCellSmartgun, container: cell_slot }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchDrumPMC
+      contents:
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutCMBCIUCorpsman
+  name: cmu-loadout-default-cmbciu-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: CMBCIU
+  slots:
+    jumpsuit:
+      proto: AU14UniversalBlackFatigues
+      contents:
+      - { proto: AU14ChevronCMBDeputy, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: RMCBootsSPPBlackFilled
+      contents:
+      - { proto: RMCCombatUtilityKnifeA, container: item }
+    gloves:
+      proto: AU14PVEHandsInsulatedBlackMarine
+    outerClothing:
+      proto: RMCArmorM4RMedium
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 4, y: 0 }
+    head:
+      proto: AU14CMBCIUHelmet
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGasBlack
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: AU14BeltMedicBagBlack
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: AU14BackpackMarineBlack
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: CMUWeaponRifleM20A2
+      contents:
+      - { proto: CMUMagazineRifleM20AAP, container: gun_magazine }
+      - { proto: AU14AttachmentM20AUnderbarrelShotgun, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMUMagazineRifleM20AAP, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineRifleM20A, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineRifleM20A, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutHAZOPSRifleman
+  name: cmu-loadout-default-hazops-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: HAZOPS
+  slots:
+    jumpsuit:
+      proto: AU14HAZOPUrbanFatigues
+      contents:
+      - { proto: AU14PatchUSCM, container: rmc_uniform_accessories }
+      - { proto: AU14HAZOPShecuPatch, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUSCMPrivate, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: AU14BootsCBRNHAZOPS
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: RMCHandsVeteranCBRN
+    outerClothing:
+      proto: AU14ArmorHAZOPSPWA
+      contents:
+      - { proto: CMUGasMaskFilterHAZOPS, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilterHAZOPS, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankHAZOPSFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankHAZOPSFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 8, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 10, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 12, y: 0 }
+    head:
+      proto: AU14HAZOPShelmet
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: AU14MaskGasHAZOPSM40
+      contents:
+      - { proto: CMUGasMaskFilterHAZOPS, container: filter }
+    belt:
+      proto: CMBeltMarine
+      contents:
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: CMSatchelMarine
+      contents:
+      - { proto: CMMRE, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: CMPackFlare, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPackFlare, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RMCPackFlareCAS, container: storagebase, x: 10, y: 0, filled: true }
+    suitstorage:
+      proto: AUWeaponRifleXM20A2HAZOPS
+      contents:
+      - { proto: AU14MagazineRifleXM20A2, container: gun_magazine }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCAttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutHAZOPSSmartgunner
+  name: cmu-loadout-default-hazops-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: HAZOPS
+  slots:
+    jumpsuit:
+      proto: AU14HAZOPUrbanFatigues
+      contents:
+      - { proto: AU14PatchUSCM, container: rmc_uniform_accessories }
+      - { proto: AU14HAZOPShecuPatch, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUSCMPrivate, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMRE, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: AU14BootsCBRNHAZOPS
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: RMCHandsVeteranCBRN
+    outerClothing:
+      proto: AU14ArmorHAZOPSPWA
+    head:
+      proto: AU14HAZOPShelmet
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankHAZOPSFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankHAZOPSFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: AU14MaskGasHAZOPSM40
+      contents:
+      - { proto: CMUGasMaskFilterHAZOPS, container: filter }
+    belt:
+      proto: RMCBeltUtilityGeneral
+      contents:
+      - { proto: AU14MagazineMinigunHAZOPS, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineMinigunHAZOPS, container: storagebase, x: 3, y: 0 }
+      - { proto: AU14MagazineMinigunHAZOPS, container: storagebase, x: 6, y: 0 }
+    back:
+      proto: AU14HAZOPSBatteryMinigunGAU19Backpack
+      contents:
+      - { proto: RMCPowerCellSmartgun, container: storagebase, x: 0, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 2, y: 0 }
+    suitstorage:
+      proto: AU14SmartGunMinigunHAZOPS
+      contents:
+      - { proto: AU14MagazineMinigunHAZOPS, container: gun_magazine }
+      - { proto: RMCPowerCellSmartgun, container: cell_slot }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchGeneralLarge
+      contents:
+      - { proto: AU14MagazineMinigunHAZOPS, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineMinigunHAZOPS, container: storagebase, x: 3, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutHAZOPSCorpsman
+  name: cmu-loadout-default-hazops-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: HAZOPS
+  slots:
+    jumpsuit:
+      proto: AU14HAZOPUrbanFatigues
+      contents:
+      - { proto: AU14PatchUSCM, container: rmc_uniform_accessories }
+      - { proto: AU14HAZOPShecuPatch, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronUSCMPrivateFirstClass, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: AU14BootsCBRNHAZOPS
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: RMCHandsVeteranCBRN
+    outerClothing:
+      proto: AU14ArmorHAZOPSPWA
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilterHAZOPS, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilterHAZOPS, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankHAZOPSFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUFieldOxygenTankHAZOPSFilled, container: storagebase, x: 8, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 10, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 12, y: 0 }
+    head:
+      proto: AU14HAZOPShelmet
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: AU14MaskGasHAZOPSM40
+      contents:
+      - { proto: CMUGasMaskFilterHAZOPS, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: CMBeltMedicBag
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: CMBackpackMarine
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: AUWeaponRifleXM20A2HAZOPS
+      contents:
+      - { proto: AU14MagazineRifleXM20A2, container: gun_magazine }
+      - { proto: RMCAttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14MagazineRifleXM20A2, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutVAIPORifleman
+  name: cmu-loadout-default-vaipo-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: VAIPO
+  slots:
+    jumpsuit:
+      proto: RMCJumpsuitKhakiWorkwearJacketless
+      contents:
+      - { proto: AU14ChevronVASCMercenary, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: CMBootsBlackFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: CMArmorM3VLBallistics
+      contents:
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 0, y: 0 }
+    head:
+      proto: AU14DesertM10Helmet
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: CMBeltMarine
+      contents:
+      - { proto: CMMagazineRifleM54C, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54C, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54C, container: storagebase, x: 4, y: 0 }
+      - { proto: CMMagazineRifleM54C, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMagazineRifleM54C, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: CMSatchelMarine
+      contents:
+      - { proto: CMMRE, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: CMPackFlare, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPackFlare, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RMCPackFlareCAS, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 13, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 14, y: 0 }
+    suitstorage:
+      proto: RMCWeaponRifleM54C
+      contents:
+      - { proto: CMMagazineRifleM54C, container: gun_magazine }
+      - { proto: RMCAttachmentM54CStockCollapsible, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentU1GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMMagazineRifleM54C, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CAP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CAP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutVAIPOSmartgunner
+  name: cmu-loadout-default-vaipo-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: VAIPO
+  slots:
+    jumpsuit:
+      proto: RMCJumpsuitKhakiWorkwearJacketless
+      contents:
+      - { proto: AU14ChevronVASCMachinegunner, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMRE, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: CMBootsBlackFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: CMHandsBrown
+    outerClothing:
+      proto: CMArmorM3VLBallistics
+      contents:
+      - { proto: CMCrowbar, container: storagebase, x: 0, y: 0 }
+    head:
+      proto: AU14DesertM10Helmet
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: CMBeltMarine
+      contents:
+      - { proto: CMMagazineRifleM54CE2, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CE2, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CE2, container: storagebase, x: 4, y: 0 }
+      - { proto: CMMagazineRifleM54CE2, container: storagebase, x: 6, y: 0 }
+      - { proto: CMMagazineRifleM54CE2, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: RMCScabbardMacheteSGFilled
+      contents:
+      - { proto: AU14ToolMachete, container: item }
+    suitstorage:
+      proto: RMCWeaponRifleM54CE2
+      contents:
+      - { proto: CMMagazineRifleM54CE2, container: gun_magazine }
+      - { proto: CMUAttachmentM41AE2Stock, container: rmc-aslot-stock }
+      - { proto: CMUAttachmentBipodM41AE2, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentExtendedCompensator, container: rmc-aslot-barrel }
+      - { proto: RMCAttachmentS5RedDotSight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMMagazineRifleM54CE2, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54CE2, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54CE2, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutVAIPOCorpsman
+  name: cmu-loadout-default-vaipo-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: VAIPO
+  slots:
+    jumpsuit:
+      proto: RMCJumpsuitKhakiWorkwearJacketless
+      contents:
+      - { proto: AU14ChevronVASCMedicalSpecialist, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: CMBootsBlackFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: AU14PVEHandsInsulatedBlackMarine
+    outerClothing:
+      proto: CMArmorM3VLBallistics
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+    head:
+      proto: AU14DesertM10Helmet
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: CMUBeltMedicBagVAI
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: CMBackpackMarine
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: RMCWeaponRifleM54C
+      contents:
+      - { proto: CMMagazineRifleM54CAP, container: gun_magazine }
+      - { proto: RMCAttachmentM54CStockCollapsible, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentU1GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMMagazineRifleM54CAP, container: storagebase, x: 0, y: 0 }
+      - { proto: CMMagazineRifleM54C, container: storagebase, x: 2, y: 0 }
+      - { proto: CMMagazineRifleM54C, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutRMCRifleman
+  name: cmu-loadout-default-rmc-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: RMC
+  slots:
+    jumpsuit:
+      proto: CMUFatiguesRMC
+      contents:
+      - { proto: AU14RMCPatch, container: rmc_uniform_accessories }
+      - { proto: AU14TWEPatch, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronRMCMarine, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: RMCBootsRoyalFilled
+      contents:
+      - { proto: RMCTantoA, container: item }
+    gloves:
+      proto: AU14HandsRMC
+    outerClothing:
+      proto: AU14ArmorRMC
+      contents:
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 8, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 10, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 12, y: 0 }
+    head:
+      proto: AU14HeadHelmetRMC
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: AU14MaskGasRMC
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: AU14BeltMarineRMC
+      contents:
+      - { proto: RMCMagazineRifleL24, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineRifleL24, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineRifleL24, container: storagebase, x: 4, y: 0 }
+      - { proto: RMCMagazineRifleL24, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCMagazineRifleL24, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: AU14SmallBackpackRMC
+      contents:
+      - { proto: AU14MRETWERMC, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: AU14PackFlareRMC, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: AU14PackFlareRMC, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RMCPackFlareCAS, container: storagebase, x: 10, y: 0, filled: true }
+    suitstorage:
+      proto: RMCWeaponRifleL24
+      contents:
+      - { proto: RMCMagazineRifleL24, container: gun_magazine }
+      - { proto: RMCAttachmentL24Stock, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentU1GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCTantoA, container: rmc-aslot-barrel }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: RMCMagazineRifleL24, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineRifleL24AP, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineRifleL24AP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutRMCSmartgunner
+  name: cmu-loadout-default-rmc-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: RMC
+  slots:
+    jumpsuit:
+      proto: CMUFatiguesRMC
+      contents:
+      - { proto: AU14RMCPatch, container: rmc_uniform_accessories }
+      - { proto: AU14TWEPatch, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronRMCMarine, container: rmc_uniform_accessories }
+      - { proto: AU14WebbingUtility, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14MRETWERMC, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: RMCBootsRoyalFilled
+      contents:
+      - { proto: RMCTantoA, container: item }
+    gloves:
+      proto: AU14HandsRMC
+    outerClothing:
+      proto: AU14ArmorSmartGunDesertCombatHarnessRMC
+      contents:
+      - { proto: RMCPowerCellSmartgun, container: storagebase, x: 0, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 2, y: 0 }
+    head:
+      proto: AU14HeadHelmetRMCHeavy
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: AU14MaskGasRMC
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesSmartGunSight
+    belt:
+      proto: CMBeltSmartGunOperatorFilled
+      contents:
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 4, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 8, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 10, y: 0 }
+    back:
+      proto: RMCScabbardMacheteSGFilled
+      contents:
+      - { proto: AU14ToolMachete, container: item }
+    suitstorage:
+      proto: RMCSmartGunRoyal
+      contents:
+      - { proto: RMCMagazineSmartGun, container: gun_magazine }
+      - { proto: RMCPowerCellSmartgun, container: cell_slot }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchDrumPMC
+      contents:
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineSmartGun, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutRMCCorpsman
+  name: cmu-loadout-default-rmc-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: RMC
+  slots:
+    jumpsuit:
+      proto: CMUFatiguesRMC
+      contents:
+      - { proto: AU14RMCPatch, container: rmc_uniform_accessories }
+      - { proto: AU14TWEPatch, container: rmc_uniform_accessories }
+      - { proto: AU14ChevronRMCLanceCorporal, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+      - { proto: CMUCableThinLVStack, container: storagebase, count: 30, x: 14, y: 2 }
+    shoes:
+      proto: RMCBootsRoyalFilled
+      contents:
+      - { proto: RMCTantoA, container: item }
+    gloves:
+      proto: AU14HandsRMC
+    outerClothing:
+      proto: AU14ArmorRMC
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 8, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 10, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 12, y: 0 }
+    head:
+      proto: AU14HeadHelmetRMCMedic
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUVisorMedicalSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: AU14MaskGasRMC
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: AU14BeltMedicBagRMC
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: AU14BackpackRMC
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: RMCWeaponRifleL24
+      contents:
+      - { proto: RMCMagazineRifleL24AP, container: gun_magazine }
+      - { proto: RMCAttachmentL24Stock, container: rmc-aslot-stock }
+      - { proto: RMCAttachmentU1GrenadeLauncher, container: rmc-aslot-underbarrel }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCTantoA, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: RMCMagazineRifleL24AP, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCMagazineRifleL24, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCMagazineRifleL24, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutProdigySFRifleman
+  name: cmu-loadout-default-prodigysf-rifleman
+  category: CMULoadoutSquadRifleman
+  platoon: ProdigySF
+  slots:
+    jumpsuit:
+      proto: CMUProdigyUniformStandard
+      contents:
+      - { proto: AU14ChevronPrDRecruit, container: rmc_uniform_accessories }
+      - { proto: CMUProdigyWebbingGeneralPouch, container: cm_clothing_webbing_slot }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 0, y: 0 }
+      - { proto: CMWrench, container: storagebase, x: 2, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 4, y: 0 }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 6, y: 0 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 0 }
+    shoes:
+      proto: CMUProdigyBootsShortFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: CMUProdigyGlovesTactical
+    outerClothing:
+      proto: CMUProdigyArmorVest
+      contents:
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 8, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 10, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 12, y: 0 }
+    head:
+      proto: CMUProdigyHelmetStandard
+      contents:
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUProdigyMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    belt:
+      proto: CMUProdigyBeltMagazine
+      contents:
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: storagebase, x: 8, y: 0 }
+    back:
+      proto: CMUProdigySatchel
+      contents:
+      - { proto: CMUMREFSR, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 2, y: 0 }
+      - { proto: CMPackFlare, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPackFlare, container: storagebase, x: 7, y: 0, filled: true }
+      - { proto: RMCPackFlareCAS, container: storagebase, x: 10, y: 0, filled: true }
+    suitstorage:
+      proto: CMUWeaponProdigyMCSX
+      contents:
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: gun_magazine }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUWeaponProdigyMCSXMagazineAP, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUWeaponProdigyMCSXMagazineAP, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutProdigySFSmartgunner
+  name: cmu-loadout-default-prodigysf-smartgunner
+  category: CMULoadoutSquadAutomaticRifleman
+  platoon: ProdigySF
+  slots:
+    jumpsuit:
+      proto: CMUProdigyUniformStandard
+      contents:
+      - { proto: AU14ChevronPrDRecruit, container: rmc_uniform_accessories }
+      - { proto: CMUProdigyWebbingGeneralPouch, container: cm_clothing_webbing_slot }
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: CMFireExtinguisherPortable, container: storagebase, x: 4, y: 0 }
+      - { proto: CMEntrenchingTool, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUMREFSR, container: storagebase, x: 8, y: 0, filled: true }
+    shoes:
+      proto: CMUProdigyBootsShortFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: CMUProdigyGlovesTactical
+    outerClothing:
+      proto: AU14ArmorSmartGunJungleCombatHarness
+      contents:
+      - { proto: RMCPowerCellSmartgun, container: storagebase, x: 0, y: 0 }
+      - { proto: CMCrowbar, container: storagebase, x: 2, y: 0 }
+    head:
+      proto: CMUProdigyHelmetStandard
+      contents:
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 0, y: 0 }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUProdigyMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesSmartGunSight
+    belt:
+      proto: CMBeltSmartGunOperatorFilled
+      contents:
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 8, y: 0 }
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 10, y: 0 }
+    back:
+      proto: RMCScabbardMacheteSGFilled
+      contents:
+      - { proto: AU14ToolMachete, container: item }
+    suitstorage:
+      proto: CMUSmartGunProdigy
+      contents:
+      - { proto: CMUMagazineMinigunProdigyDrum, container: gun_magazine }
+      - { proto: RMCPowerCellSmartgun, container: cell_slot }
+    pocket1:
+      proto: AU14PouchIFAKFill
+      contents:
+      - { proto: AU14HemostaticGauzePacket, container: storagebase, x: 0, y: 0 }
+      - { proto: CMOintment10, container: storagebase, count: 10, x: 2, y: 0 }
+      - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+      - { proto: CMPacketPillsTricordrazine, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PacketPillsTramadol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: AU14FirstAidAutoInjectorNoSkill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMUSplintItem, container: storagebase, x: 12, y: 0 }
+      - { proto: CMUMaskCPR, container: storagebase, x: 14, y: 0 }
+    pocket2:
+      proto: RMCPouchDrumPMC
+      contents:
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUMagazineMinigunProdigyDrum, container: storagebase, x: 4, y: 0 }
+
+- type: cmuDefaultLoadout
+  id: CMUDefaultLoadoutProdigySFCorpsman
+  name: cmu-loadout-default-prodigysf-corpsman
+  note: cmu-loadout-default-corpsman-note
+  category: CMULoadoutPlatoonCorpsman
+  platoon: ProdigySF
+  slots:
+    jumpsuit:
+      proto: CMUProdigyUniformStandard
+      contents:
+      - { proto: AU14ChevronPrDAssociate, container: rmc_uniform_accessories }
+      - { proto: CMWebbingSurgicalGreen, container: cm_clothing_webbing_slot }
+      - { proto: CMScalpel, container: storagebase, x: 0, y: 0 }
+      - { proto: CMHemostat, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRetractor, container: storagebase, x: 4, y: 0 }
+      - { proto: CMCautery, container: storagebase, x: 6, y: 0 }
+      - { proto: CMCircularSaw, container: storagebase, x: 8, y: 0 }
+      - { proto: CMSurgicalDrill, container: storagebase, x: 10, y: 0 }
+      - { proto: CMBoneGel, container: storagebase, x: 12, y: 0 }
+      - { proto: CMBonesetter, container: storagebase, x: 14, y: 0 }
+      - { proto: CMUBoneGraftItem, container: storagebase, x: 0, y: 2 }
+      - { proto: CMUFixOVein, container: storagebase, x: 2, y: 2 }
+      - { proto: CMUOrganClampItem, container: storagebase, x: 4, y: 2 }
+      - { proto: CMSurgicalLine, container: storagebase, x: 6, y: 2 }
+      - { proto: CMSynthGraft, container: storagebase, x: 8, y: 2 }
+      - { proto: CMUCastItem, container: storagebase, x: 10, y: 2 }
+      - { proto: CMWelder, container: storagebase, x: 12, y: 2 }
+    shoes:
+      proto: CMUProdigyBootsShortFilled
+      contents:
+      - { proto: RMCM5Bayonet, container: item }
+    gloves:
+      proto: CMUProdigyGlovesTactical
+    outerClothing:
+      proto: CMUProdigyArmorVest
+      contents:
+      - { proto: CMCanteen, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUGasMaskFilter, container: storagebase, x: 4, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 6, y: 0 }
+      - { proto: CMUFieldOxygenTankFilled, container: storagebase, x: 8, y: 0 }
+      - { proto: CMCanteen, container: storagebase, x: 10, y: 0 }
+      - { proto: CMScrewdriver, container: storagebase, x: 12, y: 0 }
+    head:
+      proto: CMUProdigyHelmetMedic
+      contents:
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 0, y: 0 }
+      - { proto: RMCAttachmentRailFlashlight, container: storagebase, x: 2, y: 0 }
+      - { proto: RMCVisorSquadIntegrated, container: rmc_visor_one }
+    mask:
+      proto: CMUProdigyMaskGas
+      contents:
+      - { proto: CMUGasMaskFilter, container: filter }
+    eyes:
+      proto: RMCGlassesMedicalHUDGlasses
+    neck:
+      proto: ClothingNeckStethoscope
+    belt:
+      proto: AU14BeltMedicBagProdigy
+      contents:
+      - { proto: AU14PillCanisterMeralyne, container: storagebase, x: 0, y: 0, filled: true }
+      - { proto: CMPillCanisterBicaridine, container: storagebase, x: 2, y: 0, filled: true }
+      - { proto: AU14PillCanisterDermaline, container: storagebase, x: 4, y: 0, filled: true }
+      - { proto: CMPillCanisterKelotane, container: storagebase, x: 6, y: 0, filled: true }
+      - { proto: AU14PillCanisterAlbuterol, container: storagebase, x: 8, y: 0, filled: true }
+      - { proto: CMPillCanisterTricordrazine, container: storagebase, x: 10, y: 0, filled: true }
+      - { proto: CMPillCanisterDylovene, container: storagebase, x: 12, y: 0, filled: true }
+      - { proto: AU14PillCanisterTramadol, container: storagebase, x: 0, y: 2, filled: true }
+      - { proto: AU14PillCanisterOxycodone, container: storagebase, x: 2, y: 2, filled: true }
+      - { proto: AU14PillCanisterEthylredoxrazine, container: storagebase, x: 4, y: 2, filled: true }
+      - { proto: AU14PillCanisterImidazoline, container: storagebase, x: 6, y: 2, filled: true }
+      - { proto: CMU14PillCanisterAlkysine, container: storagebase, x: 8, y: 2, filled: true }
+      - { proto: AU14PillCanisterOsteoCalc, container: storagebase, x: 10, y: 2, filled: true }
+      - { proto: AU14PillCanisterCardiocaine, container: storagebase, x: 12, y: 2, filled: true }
+      - { proto: AU14PillCanisterPulmovine, container: storagebase, x: 0, y: 4, filled: true }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 2, y: 4 }
+      - { proto: AU14RevivalMixAutoInjector, container: storagebase, x: 4, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 6, y: 4 }
+      - { proto: AU14NaloxoneAutoInjector, container: storagebase, x: 8, y: 4 }
+      - { proto: CMTraumaKit10, container: storagebase, count: 10, x: 10, y: 4 }
+      - { proto: CMBurnKit10, container: storagebase, count: 10, x: 12, y: 4 }
+    back:
+      proto: CMUProdigyBackpack
+      contents:
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 0
+        y: 0
+        contents:
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUPlainTraumaDressing10, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCStandardAidKitPVE
+        container: storagebase
+        x: 3
+        y: 0
+        contents:
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUCoagulantPowder, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBurnAidKitPVE
+        container: storagebase
+        x: 6
+        y: 0
+        contents:
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 0, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 2, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 4, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 6, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 8, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 10, y: 0 }
+        - { proto: CMUBurnGel, container: storagebase, count: 50, x: 12, y: 0 }
+      - proto: RMCBruteAidKitPVE
+        container: storagebase
+        x: 9
+        y: 0
+        contents:
+        - { proto: AU14Tourniquet, container: storagebase, x: 0, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 2, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 4, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 6, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 8, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 10, y: 0 }
+        - { proto: AU14Tourniquet, container: storagebase, x: 12, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 12
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: CMUBloodCooler
+        container: storagebase
+        x: 15
+        y: 0
+        contents:
+        - { proto: CMBloodPackFull, container: storagebase, x: 0, y: 0 }
+        - { proto: CMBloodPackFull, container: storagebase, x: 2, y: 0 }
+        - { proto: CMUSalineBag, container: storagebase, x: 4, y: 0 }
+      - proto: AU14CMDefibrillator
+        container: storagebase
+        x: 18
+        y: 0
+        contents:
+        - { proto: RMCPowerCell, container: cell_slot }
+    suitstorage:
+      proto: CMUWeaponProdigyMCSX
+      contents:
+      - { proto: CMUWeaponProdigyMCSXMagazineAP, container: gun_magazine }
+      - { proto: AU14AttachmentTwoPointSling, container: cmu-aslot-sling }
+      - { proto: RMCAttachmentRailFlashlight, container: rmc-aslot-rail }
+      - { proto: RMCM5Bayonet, container: rmc-aslot-barrel }
+    pocket1:
+      proto: RMCPouchFirstResponder
+      contents:
+      - { proto: RMCMedevacStretcherFolded, container: storagebase, x: 0, y: 0 }
+      - { proto: CMPortableSurgicalBedSpawnFolded, container: storagebase, x: 2, y: 0 }
+      - { proto: CMRollerBedSpawnFolded, container: storagebase, x: 4, y: 0 }
+      - { proto: CMStasisBagFolded, container: storagebase, x: 6, y: 0 }
+      - { proto: CMHealthAnalyzer, container: storagebase, x: 8, y: 0 }
+    pocket2:
+      proto: RMCPouchMagazine
+      contents:
+      - { proto: CMUWeaponProdigyMCSXMagazineAP, container: storagebase, x: 0, y: 0 }
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: storagebase, x: 2, y: 0 }
+      - { proto: CMUWeaponProdigyMCSXMagazine, container: storagebase, x: 4, y: 0 }

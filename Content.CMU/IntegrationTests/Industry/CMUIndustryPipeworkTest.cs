@@ -15,6 +15,8 @@ using Content.Shared.CMU14.CCVar;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.CMU14.Electric;
 using Content.Shared.CMU14.Fluids;
+using Content.Shared.CMU14.Requisitions.StockConsole;
+using Content.Shared.Paper;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.CMU14.Portable;
 using Content.Shared.CMU14.ColonyEconomy;
@@ -353,6 +355,47 @@ public sealed class CMUIndustryPipeworkTest : GameTest
             Assert.That(requisitions.GetFunds(faction), Is.EqualTo(openingBalance + Math.Floor(expected)));
             Assert.That(SEntMan.IsQueuedForDeletion(barrel), Is.True);
             Assert.That(SEntMan.IsQueuedForDeletion(shipment), Is.True);
+        });
+    }
+
+    [Test]
+    public async Task LooseSlipsLeaveTheLiftWhenFilledAndOnlyInvoicesPay()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            Server.ResolveDependency<IConfigurationManager>().SetCVar(AU14CCVars.SellCargoRewards, true);
+            var requisitions = Server.System<RequisitionsSystem>();
+            var balance = requisitions.GetFunds("govfor");
+            var lift = SComp<RequisitionsElevatorComponent>(SSpawnAtPosition("CMCargoElevator", map.GridCoords));
+            lift.Faction = "govfor";
+            lift.Mode = RequisitionsElevatorMode.Lowering;
+            lift.NextMode = RequisitionsElevatorMode.Lowered;
+            lift.ToggledAt = SGameTiming.CurTime - TimeSpan.FromSeconds(5);
+            lift.LowerDelay = TimeSpan.Zero;
+            lift.LoweringSound = null;
+
+            EntityUid Slip()
+            {
+                var paper = SSpawnAtPosition("CMUPaperRequisitionSlip", map.GridCoords);
+                var order = SComp<CMURequisitionSlipComponent>(paper);
+                order.Ordered["Metal"] = 1;
+                SComp<PaperComponent>(paper).StampState = order.RequiredStamp;
+                return paper;
+            }
+
+            var payable = Slip();
+            SEntMan.AddComponents(payable, SProtoMan.Index(SComp<CMURequisitionSlipComponent>(payable).PayoutTemplate),
+                removeExisting: false);
+            var filled = Slip();
+            var pending = Slip();
+            SComp<CMURequisitionSlipComponent>(pending).Remaining["CMSheetMetal"] = 1;
+            requisitions.Update(0.1f);
+
+            Assert.That(SEntMan.IsQueuedForDeletion(payable), Is.True);
+            Assert.That(SEntMan.IsQueuedForDeletion(filled), Is.True);
+            Assert.That(SEntMan.IsQueuedForDeletion(pending), Is.False);
+            Assert.That(requisitions.GetFunds("govfor"), Is.EqualTo(balance + 30));
         });
     }
 

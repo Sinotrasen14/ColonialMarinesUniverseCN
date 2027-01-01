@@ -17134,6 +17134,39 @@ entities:
       areaEntities: {}
     - type: BecomesStation
       id: FortMcNeil
+    - type: CMUWeatherCycle
+      weatherEvents:
+      - weatherType: CMUWeatherStrataStormVeryLight
+        name: Light Rain
+        displayName: cmu-weather-name-light-rain
+        duration: 420
+        fireSmotheringStrength: 1
+      - weatherType: CMUWeatherStrataStormLight
+        name: Heavy Rain
+        displayName: cmu-weather-name-heavy-rain
+        lightningChance: 0.02
+        duration: 480
+        fireSmotheringStrength: 4
+        buildUpWeather: CMUWeatherStrataStormVeryLight
+        buildUpTime: 45
+      - weatherType: CMUWeatherSolarisDust
+        name: Duststorm
+        displayName: cmu-weather-name-duststorm
+        duration: 360
+        fireSmotheringStrength: 1
+        cleansDecals: false
+        effectMessage: cmu-weather-effect-dust
+      - weatherType: CMUWeatherStrataStormRainAndThunder
+        name: Thunderstorm
+        displayName: cmu-weather-name-thunderstorm
+        lightningChance: 0.09
+        duration: 300
+        fireSmotheringStrength: 4
+        buildUpWeather: CMUWeatherStrataStormVeryLightRainAndThunder
+        buildUpTime: 35
+        strikeChance: 0.025
+      minTimeBetweenEvents: 1200
+      startChance: 0.3
     - type: MapLight
     - type: Roof
       data:
@@ -42710,7 +42743,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 60.5,60.5
-- proto: RMCHybrisaRainVeryLight
+- proto: CMUWeatherHybrisaRainVeryLight
   entities:
   - uid: 8074
     components:

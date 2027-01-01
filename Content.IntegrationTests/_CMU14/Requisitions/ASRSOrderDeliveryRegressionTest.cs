@@ -86,6 +86,38 @@ public sealed class ASRSOrderDeliveryRegressionTest : GameTest
             radius: 2
         """;
 
+    // CMU14: the last elevator on a map can belong to a different faction.
+    [Test]
+    public async Task LoneColonyLiftRejectsMilitaryOrders()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var elevator = SSpawnAtPosition("ASRSOrderDeliveryElevator", map.GridCoords);
+            var lift = SComp<RequisitionsElevatorComponent>(elevator);
+            lift.Faction = "colony";
+            var computer = SSpawnAtPosition("ASRSOrderDeliveryComputer", map.GridCoords);
+            var actor = SEntMan.SpawnEntity(null, map.GridCoords);
+            var account = SComp<RequisitionsAccountComponent>(SComp<RequisitionsComputerComponent>(computer).Account!.Value);
+            account.Balance = 1000;
+            void Order() => SEntMan.EventBus.RaiseLocalEvent(computer,
+                new RequisitionsCheckoutMsg(1, [new RequisitionsCheckoutLine("ASRSOrderDeliveryPurchasedItem", 1)])
+                {
+                    Actor = actor,
+                    UiKey = RequisitionsUIKey.Key,
+                });
+
+            Order();
+            Assert.That(lift.Orders, Is.Empty);
+            Assert.That(account.Balance, Is.EqualTo(1000));
+
+            lift.Faction = SComp<RequisitionsComputerComponent>(computer).Faction;
+            Order();
+            Assert.That(lift.Orders, Is.Not.Empty);
+            Assert.That(account.Balance, Is.EqualTo(900));
+        });
+    }
+
     [Test]
     public async Task IndustryShipmentsContainUnmarkedFullResources()
     {

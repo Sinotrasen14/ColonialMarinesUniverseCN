@@ -1,18 +1,16 @@
 using System.Collections.Generic;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Radiation.Systems;
+using Content.Shared.CMU14.Weather;
+using Content.Shared._RMC14.Xenonids;
 using Content.Shared.Atmos.Components;
 using Content.Shared.CCVar;
-using Content.Shared.CMU14.Weather;
 using Content.Shared.Damage.Systems;
-using Content.Shared.Light.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Weather;
 using Robust.Shared.Configuration;
-using Robust.Shared.Containers;
-using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -29,12 +27,10 @@ public sealed partial class WeatherHazardSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private RadiationSystem _radiation = default!;
-    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedWeatherSystem _weather = default!;
-    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private CMUWeatherSystem _cmuWeather = default!;
 
-    private EntityQuery<MapGridComponent> _gridQuery = default!;
     private EntityQuery<FlammableComponent> _flammableQuery = default!;
 
     private readonly List<ActiveHazard> _dueHazards = new();
@@ -48,7 +44,6 @@ public sealed partial class WeatherHazardSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        _gridQuery = GetEntityQuery<MapGridComponent>();
         _flammableQuery = GetEntityQuery<FlammableComponent>();
     }
 
@@ -100,17 +95,15 @@ public sealed partial class WeatherHazardSystem : EntitySystem
     {
         var hazard = active.Hazard;
 
-        if (xform.GridUid is not { } gridUid
-            || _container.IsEntityInContainer(mob)
-            || !_gridQuery.TryComp(gridUid, out var grid))
-            return;
-
-        var tile = _map.GetTileRef(gridUid, grid, xform.Coordinates);
-        if (!_weather.CanWeatherAffect((gridUid, grid, CompOrNull<RoofComponent>(gridUid)), tile))
+        // Same exposure as the weather cycle: open sky, no weather blocker overhead, not inside anything.
+        if (!_cmuWeather.IsWeatherExposed(mob))
             return;
 
         if (hazard.Damage is { } damage)
-            _damageable.TryChangeDamage(mob, damage * active.Percent, interruptsDoAfters: false, origin: active.WeatherEnt);
+        {
+            var scale = active.Percent * (HasComp<XenoComponent>(mob) ? Math.Max(hazard.XenoDamageMultiplier, 0) : 1);
+            _damageable.TryChangeDamage(mob, damage * scale, interruptsDoAfters: false, origin: active.WeatherEnt);
+        }
 
         if (hazard.RadsPerSecond > 0)
             _radiation.IrradiateEntity(mob, hazard.RadsPerSecond * active.Percent, (float) hazard.Interval.TotalSeconds);

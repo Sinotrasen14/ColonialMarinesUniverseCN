@@ -70,8 +70,10 @@
       params:
         loop: true
         volume: -6
+  # The fire storm burns anyone caught outside; the cycle sounds the sirens 30 seconds before it arrives.
   - type: WeatherHazard
     damage:
       types:
         Heat: 1
     interval: 2
+    xenoDamageMultiplier: 3 # CM: exposure hits xenos three times as hard

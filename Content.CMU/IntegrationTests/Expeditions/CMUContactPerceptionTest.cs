@@ -141,6 +141,41 @@ public sealed class CMUContactPerceptionTest : GameTest
     }
 
     [Test]
+    public async Task SearchReportsTheSpecificHoldWithoutRenewingEvidence()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var (uid, agent) = Observer(map.GridCoords);
+            var search = Method("SearchContact").CreateDelegate<Func<EntityUid, CMUExpeditionAgentComponent,
+                EntityCoordinates, TimeSpan, TimeSpan, bool, bool>>(Server.System<CMUExpeditionAgentSystem>());
+            var now = SGameTiming.CurTime;
+            void Check(string reason)
+            {
+                Assert.That(search(uid, agent, map.GridCoords, now, now, false), Is.True);
+                Assert.That(agent.DecisionReason, Is.EqualTo(reason));
+                Assert.That(agent.DecisionHistory.Last(), Does.EndWith(reason));
+                Assert.That(agent.ContactSearchUntil, Is.EqualTo(now + agent.ContactSearchDuration));
+            }
+            agent.HoldPosition = true;
+            Check("hold-order");
+            agent.HoldPosition = false;
+            agent.Duty = CMUSquadDuty.RearGuard;
+            Check("rear-guard");
+            agent.Duty = CMUSquadDuty.Overwatch;
+            agent.SuppressedUntil = now + TimeSpan.FromSeconds(1);
+            agent.Stress = 0.9f;
+            Check("suppressed");
+            agent.SuppressedUntil = now;
+            agent.SquadPhase = "withdraw";
+            agent.SquadPhaseReason = "casualty-withdrawal";
+            Check("casualty-withdrawal");
+            agent.LastDamage = agent.RetreatDamage;
+            Check("wounded");
+        });
+    }
+
+    [Test]
     public async Task CheckedContactReturnsToStandingOrderThroughController()
     {
         var map = await Pair.CreateTestMap();

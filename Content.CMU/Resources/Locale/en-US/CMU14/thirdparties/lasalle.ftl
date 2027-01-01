@@ -51,10 +51,11 @@ cmu-objective-issuer-lasalle-survivor = Survival Instinct
 
 ## Lasalle Bionational Strike Team
 cmu-job-name-lasalle-strike-team-leader = Lasalle Strike Team Squad Leader
-cmu-job-name-lasalle-strike-team-medic = Lasalle Strike Team Medical Specialist
-cmu-job-name-lasalle-strike-team-engineer = Lasalle Strike Team Engineer
+cmu-job-name-lasalle-strike-team-xenobiologist = Lasalle Strike Team Xenobiologist
 cmu-job-name-lasalle-strike-team-operator = Lasalle Strike Team Operator
-cmu-lasalle-strike-team-description = A Lasalle Bionational strike team sent into the AO to capture a WY facility or extract intel.
+cmu-job-name-lasalle-strike-team-breacher = Lasalle Strike Team Breacher
+cmu-job-name-lasalle-strike-team-liaison = Lasalle Strike Team Liaison
+cmu-lasalle-strike-team-description = A Lasalle Bionational strike team sent into the AO to capture a WY facility and have it operate under their corporation.
 cmu-lasalle-strike-team-rules = You are a Lasalle Bionational contractor called in by your superiors. An unknown agent in the area has revealed intel about a local Weyland-Yutani facility containing high value targets. Either get the facility to join Lasalle or incapacitate their staff and take research data.
-cmu-lasalle-strike-team-greeting = You are part of Lasalle Bionational's Delta-9 Strike team. A local asset in the area has pointed out a WY facility that has a treasure trove of information. Either get their Liaison to turn coats, or incapacitate and steal their research. Remember, collateral is a bad look on the company. Try not to kill their staff.
-cmu-lasalle-strike-team-primer = Lassale Bionational often time calls in black ops teams to sabotage rival corporation's operations.
+cmu-lasalle-strike-team-greeting = Command has called you into the AO for a hostile takeover of a local WY Facility. Security personel may be shot on sight, but unarmed executives and scientists are considered to be HVTs and may not be killed. (Tl:DR Kill or disable armed WeYu, executive & scientists must stay alive.)
+cmu-lasalle-strike-team-primer = You have been called into the AO to bring the Local Weyland-Yutani faciliy under Lassalle Bionational's flag. Either do it via diplomacy or using your provided less-lethals. Do not kill their staff unless necessary.

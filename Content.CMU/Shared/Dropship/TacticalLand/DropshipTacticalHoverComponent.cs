@@ -110,6 +110,9 @@ public sealed partial class DropshipTacticalHoverComponent : Component
     /// </summary>
     public readonly HashSet<EntityUid> FlightHardTerrainCandidates = new();
 
+    // Bounds are valid for one footprint probe. An impact can change them before the next probe.
+    public readonly Dictionary<EntityUid, Box2> FlightCandidateBounds = new();
+
     /// <summary>
     /// Last broadphase-query count for one collision probe. Retained for
     /// diagnostics and enforced by <see cref="GunshipSpatialQueryBudget"/>.

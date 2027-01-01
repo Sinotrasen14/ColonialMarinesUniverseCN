@@ -16,19 +16,20 @@ public sealed class ClfCoverTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
 
-    [Test]
-    public async Task SapperArrivalRecordsTheWornCivilianCover()
+    [TestCase("AU14JobCLFSapper", "AU14JobCivilianEngineer")]
+    [TestCase("AU14JobMobBoss", "AU14JobCivilianColonist")]
+    [TestCase("AU14JobMobGoon", "AU14JobCivilianColonist")]
+    public async Task ArrivalRecordsTheWornCivilianCover(string job, string coverJob)
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            const string job = "AU14JobCLFSapper";
             var profile = new HumanoidCharacterProfile();
             var mob = Server.System<StationSpawningSystem>().SpawnPlayerMob(map.GridCoords, job, profile, station: null);
             var ids = Server.System<SharedIdCardSystem>();
             Assert.That(ids.TryFindIdCard(mob, out var worn), Is.True);
-            var engineer = Server.ProtoMan.Index<JobPrototype>("AU14JobCivilianEngineer").LocalizedName;
-            Assert.That(worn.Comp.LocalizedJobTitle, Is.EqualTo(engineer));
+            var cover = Server.ProtoMan.Index<JobPrototype>(coverJob).LocalizedName;
+            Assert.That(worn.Comp.LocalizedJobTitle, Is.EqualTo(cover));
 
             var hands = Server.System<SharedHandsSystem>();
             hands.TryDrop(mob);
@@ -42,7 +43,7 @@ public sealed class ClfCoverTest : GameTest
             var id = records.GetRecordByName(holder, profile.Name);
             Assert.That(id, Is.Not.Null);
             Assert.That(records.TryGetRecord<GeneralStationRecord>(new StationRecordKey(id!.Value, holder), out var record), Is.True);
-            Assert.That(record!.JobTitle, Is.EqualTo(engineer));
+            Assert.That(record!.JobTitle, Is.EqualTo(cover));
             Assert.That(record.JobIcon, Is.EqualTo(worn.Comp.JobIcon));
         });
     }

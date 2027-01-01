@@ -41,7 +41,7 @@ public sealed partial class CMUExpeditionAgentSystem
         foreach (var member in plan.Members)
         {
             var rocket = Comp<CMUExpeditionAgentComponent>(member);
-            if (member == uid || !rocket.AntiVehicle || now < rocket.NextRocket || rocket.Target is not { } target ||
+            if (member == uid || !rocket.AntiVehicle || rocket.Target is not { } target ||
                 !Visible(member, target, rocket.FireRange) || !HasReadyRocket(member) ||
                 !RocketOpportunity(member, rocket, target, Transform(target).Coordinates) ||
                 !_transform.InRange(start, Transform(member).Coordinates, 9))

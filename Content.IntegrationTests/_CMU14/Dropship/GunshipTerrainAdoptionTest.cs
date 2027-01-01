@@ -9,6 +9,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
+using Robust.Shared.Physics.Systems;
 
 namespace Content.IntegrationTests._CMU14.Dropship;
 
@@ -17,6 +18,7 @@ public sealed class GunshipTerrainAdoptionTest : InteractionTest
 {
     [TestCase("CMUZLevelLadderThroughUp3")]
     [TestCase("RMCGrate")]
+    [TestCase("CMWallMetal")]
     public async Task NonblockingTerrainKeepsItsGroundPose(string prototype)
     {
         await SpawnTarget(prototype);
@@ -41,8 +43,18 @@ public sealed class GunshipTerrainAdoptionTest : InteractionTest
                 null,
                 new[] { typeof(Entity<MapGridComponent>), typeof(EntityUid), typeof(Vector2), typeof(Angle) },
                 null)!;
-            Assert.That(probe.Invoke(Server.System<DropshipTacticalLandSystem>(),
-                new object[] { ship, MapData.Grid.Owner, position, Angle.Zero }), Is.True);
+            bool Clear() => (bool) probe.Invoke(Server.System<DropshipTacticalLandSystem>(),
+                new object[] { ship, MapData.Grid.Owner, position, Angle.Zero })!;
+
+            if (prototype == "CMWallMetal")
+            {
+                Assert.That(Clear(), Is.False, "A solid wall must block flight.");
+                Assert.That(hover.FlightCandidateBounds, Is.Not.Empty);
+                Server.System<SharedPhysicsSystem>().SetCanCollide(terrain, false);
+            }
+
+            Assert.That(Clear(), Is.True);
+            Assert.That(hover.FlightCandidateBounds.ContainsKey(terrain), Is.False);
             Assert.That(hover.FlightTerrainAnchors.TryGetValue(terrain, out var captured), Is.True);
             Assert.That(captured, Is.EqualTo(pose));
 

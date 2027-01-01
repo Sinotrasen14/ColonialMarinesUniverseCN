@@ -106,6 +106,8 @@
         amount: 10
       - id: CMUProdigyArmorGarbMedicalVest
         amount: 10
+      - id: AU14CamoArmorGarbPoncho
+        amount: 40
     - name: Backpack
       entries:
       - id: CMUProdigySatchel
@@ -416,6 +418,12 @@
       choices: { CMUPlatoonPDW: 1 }
       entries:
       - id: CMU14KitWeaponGlock77
+    - name: Surgical Webbing
+      entries:
+      - id: CMWebbingSurgicalGreen
+        amount: 5
+      - id: CMWebbingSurgicalBlue
+        amount: 5
     - name: General Medical Supplies
       entries:
       - id: CMUSynthBloodPackFull

@@ -159,7 +159,7 @@ cmu-fighter-flare-help = Missiles: either crew · inside AO on a run
 cmu-fighter-flare-list-help = Select a target · green means ready
 cmu-fighter-no-flares = Waiting for deployed signal flares
 cmu-fighter-laser = Laser
-cmu-fighter-laser-help = Designate the crosshair for 10 seconds. Visible to everyone on the ground. Select a missile and press Lock & fire for a 2-second lock before launch. Press Laser again to view your existing mark.
+cmu-fighter-laser-help = Mark the crosshair for 10 seconds. Everyone on the ground can see the mark. Select a missile and press Fire to start a two-second lock. Press Laser again to view the same mark.
 cmu-fighter-pilot-laser = Pilot laser
 cmu-fighter-officer-laser = Officer laser
 cmu-fighter-laser-time = { $name } · { $seconds }s
@@ -200,8 +200,8 @@ cmu-fighter-ground-returning = RETURNING · WAITING FOR A CLEAR LANDING SITE
 cmu-fighter-ground-landing = SHORT LANDING
 cmu-fighter-vtol-help = Takeoff / landing · keep the short run clear
 cmu-fighter-taxi-camera-help = Close the ground camera to taxi
-cmu-fighter-taxi-help = W/S · taxi forward/back
-    A/D · steer while rolling · release to brake
+cmu-fighter-taxi-help = W/S · taxi   A/D · steer   Release · brake
+    Mohawk · reverse onto ramp, tail first
 cmu-fighter-tab-flight = Flight
 cmu-fighter-tab-targeting = Targeting
 cmu-fighter-targeting-keys = WASD · pan camera
@@ -213,7 +213,8 @@ cmu-fighter-route-hint = Plan route · set entry and exit
 cmu-fighter-officer-route-hint = Select a flare on the map to view it.
     Air cover · assign defended sectors
 cmu-fighter-board-blocked = Both seats are occupied, or the aircraft is not safely grounded.
-cmu-fighter-takeoff-blocked = Takeoff needs a clear footprint and open sky. Move away from people, obstacles, roofs and the moving lift.
+cmu-fighter-pilot-required = You need pilot training to take off.
+cmu-fighter-takeoff-blocked = Takeoff needs a clear footprint and open sky. Move away from people, obstacles, roofs and the moving lift. Boarding a Mohawk? Face away and reverse until centered on the moving ramp, past the lip.
 cmu-fighter-landing-diverted = The recovery site is still blocked. Diverting to the nearest clear spot.
 cmu-fighter-air-countdown = Impact in { $seconds }s
 cmu-fighter-flares = DEPLOY FLARES

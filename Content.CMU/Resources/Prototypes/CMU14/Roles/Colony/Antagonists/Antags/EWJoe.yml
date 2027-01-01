@@ -70,8 +70,7 @@
       proto: EWJoeDistressHost
       count: 1
 
-# Force on Force variant: the same ghost-role Joe, 1 below 150 players and 2 from 150,
-# never more than 2. It keeps the EWJoeDistressHost specifier, so EWJoeRuleSystem's gates still match it.
+# An admin can offer one Joe in Force on Force. Keep EWJoeDistressHost so the same eligibility checks apply.
 - type: entity
   id: EWJoeFoF
   parent: EWJoeDistress
@@ -85,7 +84,7 @@
       playerRatio: 75
       range:
         min: 1
-        max: 2
+        max: 1
 
 - type: entity
   categories: [ HideSpawnMenu, Spawner ]

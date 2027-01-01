@@ -107,6 +107,7 @@
     whitelist:
       tags:
       - AU14CartridgeRifleM75AMAS
+      - CMCartridgeRifle10x24mm
     proto: AU14CartridgeRifleM75AMAS
     capacity: 20
   - type: Sprite
@@ -128,6 +129,7 @@
     tags:
     - Cartridge
     - AU14CartridgeRifleM75AMAS
+    - CMCartridgeRifle10x24mm
   - type: CartridgeAmmo
     proto: BulletRifleAR10
     deleteOnSpawn: true # caseless ammo

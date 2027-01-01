@@ -22,10 +22,23 @@ public sealed partial class CMUTetherTaserEmoteSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<CMUTaserTetheredComponent, CMUTaserEmoteEvent>(OnEmote);
+        SubscribeLocalEvent<CMUTaserTetheredComponent, CMUTaserEmoteEvent>(OnTetheredEmote);
+        SubscribeLocalEvent<CMUTaserShockedComponent, CMUTaserEmoteEvent>(OnShockedEmote);
     }
 
-    private void OnEmote(Entity<CMUTaserTetheredComponent> ent, ref CMUTaserEmoteEvent args)
+    private void OnTetheredEmote(Entity<CMUTaserTetheredComponent> ent, ref CMUTaserEmoteEvent args)
+    {
+        Emote(ent, args);
+    }
+
+    private void OnShockedEmote(Entity<CMUTaserShockedComponent> ent, ref CMUTaserEmoteEvent args)
+    {
+        // Someone who is also on a wire already made the sound.
+        if (!HasComp<CMUTaserTetheredComponent>(ent))
+            Emote(ent, args);
+    }
+
+    private void Emote(EntityUid ent, CMUTaserEmoteEvent args)
     {
         var muted = _statusEffects.HasEffectComp<MutedStatusEffectComponent>(ent);
 

@@ -35,6 +35,8 @@
             <cc:CommandButton RequiredAdminFlag="Admin" Command="cmuaihive" Text="{Loc cmu-ai-hive-title}" />
             <!-- CMU14: jukebox tracks, played to yourself, the GovFor ship, the planet or everyone. -->
             <cc:CommandButton RequiredAdminFlag="Fun" Command="cmumusiclist" Text="{Loc cmu-admin-music-list}" />
+            <!-- CMU14: public and saved vendor loadouts. -->
+            <cc:CommandButton Command="loadoutadmin" Text="{Loc cmu-loadout-admin-open}" />
         </GridContainer>
     </BoxContainer>
 </Control>

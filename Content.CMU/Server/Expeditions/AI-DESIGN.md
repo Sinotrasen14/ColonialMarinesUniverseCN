@@ -39,6 +39,22 @@ need gameplay validation. No integration tests are required by this implementati
 
 ## Assault orders and readable diagnostics
 
+The squad counts a nearby loss for twelve seconds from the transition out of Alive.
+Critical followed by death counts once. Recovery clears that loss, and a wounded member
+with an empty weapon contributes only once. A new episode of heavy pressure can trigger
+one regroup. The squad fixes a rally behind the leader relative to the latest observed
+contact, or around the leader without a bearing. It resumes its standing mission on arrival,
+when pressure eases or after six seconds, even when some positions are unreachable.
+
+An explicit Assault exempts its recipients from morale withdrawal, including during an
+existing regroup. Repeating the same active objective preserves progress. Native incapacitation,
+emergency treatment, imminent hazards, ammunition work and actual firing safety still apply.
+Orders, casualties, knockdowns and failed bounds request an early local reassessment.
+An obstructed advancing member yields for two seconds so another approach can be tried.
+Soldiers in effective range at a secured objective can cover those still moving into position.
+The squad panel and `cmu-expedition-ai-status here` distinguish direct holds, rear guard,
+suppression, wounds, recovery, casualty pressure and ammunition shortages.
+
 An assault retains a strategic destination across local firefights and survival actions. In contact,
 the squad rotates short advances between ready members while others fire. A member already advancing
 keeps its assignment until the bound finishes or a higher-priority action interrupts it. Actual covering
@@ -58,6 +74,38 @@ tactic cause and rocket safety decision. Copy diagnostics exports the displayed 
 Rocket checks distinguish hull obstruction, range, blast area, backblast and friendly firing-cone blocks;
 the first-impact ray includes vehicle hull collision layers and preserves intervening obstacles.
 
+### Vehicles and post-round review
+
+An exterior Assault also applies to squads spawned directly in a vehicle interior.
+The cabin must belong to a vehicle on the requested map. Soldiers approach a free hatch,
+use its normal exit interaction and resume their individual formation goals outside.
+They wait for the vehicle to slow down and for locks to open. Failed exits are retried,
+favoring another hatch. A replacement order cancels the pending exit.
+
+Foot soldiers check the projected path of visible moving vehicles, including reversing
+and friendly vehicles. They prefer a short sidestep on safe ground and retain the
+assault objective. Vehicle collisions still use the normal knockdown and recovery rules.
+
+Each server writes JSON Lines to its own user data under
+`cmu-expedition-diagnostics/round-<round ID>.jsonl`. The newest 30 rounds with records
+are retained. Batches flush every three seconds, at round end, on cleanup and on shutdown.
+Match `actor` with the replay key or the numeric network ID in combat logs. Times include
+`utc` and simulation `seconds`. Coordinates use map space.
+
+Start with the orders, the episodes of little movement, and the final living decisions.
+
+```sh
+jq -c 'select(.kind != "sample") | {utc, actor, squad, kind, reason, clicked, goal, still, vehicle}' "$file"
+jq -c --argjson id 123 'select(.actor == $id)' "$file"
+```
+
+`stationary` means an outstanding movement task with under a quarter tile of displacement
+for at least three seconds. Read `owner`, `decision`, `assault`, `steering`, `waypoint`,
+`traffic`, `door`, `blocked`, `thinkAge` and recent `history` to distinguish a tactical wait,
+a route failure and delayed decisions. Physical knockdowns have separate `down` and
+`stood` events. A rejected command records its requested point separately from the
+soldier's existing objective.
+
 Faction spawn kits select a role-appropriate native primary and matching finite ammunition in addition
 to clothing. The catalog covers USCM, RMC, UPP, PMC, CLF, CMB, LACN, CCAF, UACG and Prodigy; scavenger
 kits retain their mixed equipment. The panel groups variants into rifleman, assault, support, marksman,
@@ -66,6 +114,39 @@ Spawn replacement restores dependent inventory slots before fitting equipment, r
 and reserves until the replacement succeeds, and rolls back on insertion failure. Empty native weapons
 take ammunition from the supplied reserves. Weapon qualification components enable the appropriate
 native specialist actions; fire rate, projectile damage, wielding and aiming remain native.
+
+## Infantry movement and engagement range
+
+An ordinary shooter can recognize contacts at the existing detection distance and opens fire
+within nine tiles. A squad gets one S4 mini-scope per ten eligible rifle kits, with a
+proportional chance for a partial group. Random sights and harnesses count towards the
+group size and stay in place. The scope must fit an empty rail and remain on the issued gun
+for the shooter to engage out to twelve tiles. Dedicated marksmen retain their weapon and
+role limits. Long shots get short volleys with a pause. Rocket impact and blast checks are
+unchanged.
+
+The preferred distance uses the equipped gun's early burst spread. SMGs aim to work within
+4.5 tiles. A shooter outside effective range can advance diagonally while firing, or close
+straight down a clear corridor. Once in range the same controller favors lateral movement.
+Short steps retain the current volley's shot count. Hold orders, active bipods, native aimed
+shots, committed cover and covering duties take priority. Teammates can step at the same time
+when their paths, destinations and firing lanes permit it.
+
+### RimWorld source review
+
+| Reference | CM14 adaptation |
+| --- | --- |
+| [CAI-5000 avoidance](https://github.com/kbatbouta/CAI-5000/blob/main/Source/Rule56/AvoidanceTracker.cs) and [cover search](https://github.com/kbatbouta/CAI-5000/blob/main/Source/Rule56/CoverPositionFinder.cs) | A bounded search prices the approach to each shelter and firing position. A snapshot of nearby squadmates and up to four metres of each active movement leg discourages bunching. A shared corridor remains usable. |
+| [Combat Extended suppression](https://github.com/CombatExtended-Continued/CombatExtended/blob/Development/Source/CombatExtended/CombatExtended/SuppressionUtility.cs) | Weigh travel, obstacles, danger and incoming shot direction. A legal shelter still needs full body protection from every observed threat. |
+| [Smarter Raider AI avoidance](https://github.com/pogoman/Smarter-Raider-AI/blob/master/Source/Pogoman/Patches/AvoidGrid.cs) and [attack decisions](https://github.com/pogoman/Smarter-Raider-AI/blob/master/Source/Pogoman/Patches/JobGiver_AIFightEnemy.cs) | Keep the danger assessment when turning a route into movement. A shortcut must preserve both the peak and total sampled cost of the intermediate cells it replaces. Hard passage checks still apply. |
+
+These are independent implementations in the existing server controller. They use observed
+contacts and local squad state. The route search evaluates incoming sight lines along local
+moves and within eight tiles of an assault bound's start. Long strategic travel keeps its
+existing cheaper checks. The soft costs help choose between possible paths and cannot grant
+sight, trigger permission or clearance through a wall.
+
+Run the headless `CMUInfantryTacticsTest` fixture for range, strafe and route scenarios.
 
 ## Sources and adaptations
 
@@ -194,8 +275,8 @@ the native interruptible action still consumes a compatible carried magazine or 
 
 New contact retains the original order route and up to two metres of its current leg for at most
 1.25 seconds, provided body clearance, threat exposure and melee separation still permit it.
-Support/marksman roles settle when they have a useful shot. Firing remains independent of travel,
-including a guard waiting in a queue. After combat, the retained route is revalidated from the actual
+Support gunners and marksmen can finish the same short leg while firing. A covering assignment,
+deployed bipod or native aimed shot can still require a stop. After combat, the retained route is revalidated from the actual
 position and rebuilt if necessary. Target changes alone do not cancel an active physical flank.
 
 A useful firing position receives a role-configured commitment (two to six seconds in the supplied
@@ -255,11 +336,18 @@ Follow-up verification for equipment and ammunition exhaustion:
   native melee only when an enemy reaches contact distance. Orders, knockdown and player possession
   must release retrieval claims. Existing grenade and rocket limits remain in force.
 
-Grenades are considered on initial contact with multiple enemies, or as a last resort after
-repeated failed exposures or severe pressure. Reservations cap a squad decision at two
-throwers in a two-second window; the squad then waits 35 seconds. Smoke for withdrawals and casualty recovery
-shares that budget. Throw preparation rechecks the friendly blast area and only primes a
-grenade after a successful physical throw.
+Guards look for visible clusters on initial contact and again when taking fire later in a
+fight. Repeated failed exposures or severe pressure can justify a last-resort throw.
+A squad can commit two explosive throwers within two seconds, then waits 35 seconds.
+Smoke has a separate limit of one screen per squad every 25 seconds. Each thrower waits
+at least four seconds before switching types. Wounded guards taking fire and squads caught
+in crossfire prioritize a screen when they have a viable withdrawal route. Throw preparation
+rechecks the friendly blast area and only primes a grenade after a successful physical throw.
+
+Recent gunfire can prompt a flare towards the estimated sound position on a dark, open
+approach. Hearing alone never provides a firing solution. Gunners deploy bipods for held
+positions, overwatch, supporting a mover or protected firing lanes. A brief pause between
+steps in the open leaves the gun mobile.
 
 Bounded aggregate exposure/flank outcomes are persisted by biome and disposition (or the
 `Ordinary` environment for maps without expedition metadata) to
@@ -431,8 +519,9 @@ or reload interruption rules. Imminent melee still takes precedence.
 Movement and firing have separate executors. Repositions, peeks, withdrawals, retreats,
 investigation and cover/flank plan movement can fire at visible targets without unregistering
 steering or waiting for arrival. Opening contact preserves a patrol/investigation's current
-movement for up to 750 ms while responding. Moving volleys have their own ammunition counters;
-they do not finish a movement action or overwrite its destination.
+movement for up to 750 ms while responding. Travel volleys have their own ammunition counters
+and leave the movement action and destination intact. Short strafes during an engagement use
+the current volley and recovery timer so a change of direction cannot grant a fresh burst.
 
 A newly acquired target, incoming fire or imminent melee bypasses the extra AI aim pause.
 Exposed guards under that pressure can resume stationary fire without waiting out an artificial
@@ -453,10 +542,12 @@ for the existing physical reload action. Disarm recovery takes precedence over o
 
 Assault troops use M63 SMGs, support gunners use M41AE2 heavy pulse rifles, marksmen use M4SPR
 rifles, and rich scavengers use the modern M41A/2. All except poor scrappers carry backup pistols.
-Rocketeers carry an SMG, pistol and one AT-loaded RPG-36 in suit storage. The AI uses a conservative
-4.5–6 m window within the rocket's native range. It discards the spent tube and selects a firearm again.
-There is no rocket refill. Selection reserves a squad launcher; successful shots impose a
-20-second squad rocket cooldown. Clustered enemies or repeatedly punished peeks justify its use.
+Rocketeers carry an SMG, pistol and two AT-loaded RPG-36s, one slung and one in the backpack.
+A visible hostile vehicle takes priority over infantry, even during an existing target commitment.
+The AI uses a 4.5–6 m window to the first hull impact and discards spent tubes. The squad staggers
+vehicle launches by 1.5 seconds. Rockets against clusters, recent shooters or repeated hits on a peek
+require more than two ready rounds on the shooter and no known hostile vehicle. This leaves two
+rounds for vehicles. Infantry launches retain the 20-second squad cooldown.
 Close melee rushes favor the ready firearm. Each shot checks splash safety, nearer bodies that
 could intercept the rocket, the forward corridor, and the native two-tile cardinal backblast area.
 
@@ -583,10 +674,11 @@ Manual verification for equipment, water and mobile fire (not yet run):
    preparation. Confirm useful throws, cancellation when unsafe and at most two per 35-second
    decision. Apply crossfire or expose a casualty: confirm smoke placement, no duplicate screen,
    actual cloud-based sight loss and no automatic healing in exposed smoke.
-5. Present a cluster at 5–6 m to a rocketeer. Repeat with a friendly behind the tube, a nearer
-   intercepting body, a blocked corridor and a rushing alien. Confirm held unsafe shots, one
-   actual rocket, native wield/backblast effects, a discarded spent tube, firearm return and
-   the 20-second squad rocket cooldown. Launchers have no reload supply in these loadouts.
+5. Present a cluster at 5–6 m to a rocketeer. Check that both issued rockets are held. Issue
+   a third tube and confirm one launch, native wield and backblast, and the two-round reserve.
+   Introduce a hostile APC during the infantry cooldown and confirm an immediate target switch.
+   Repeat with a friendly behind the tube, a nearer intercepting body, a blocked corridor and
+   a rushing alien. Confirm the rocketeer holds unsafe shots.
 6. Generate an expedition and confirm one short GOVFOR ARES priority assignment when the LZ
    opens. Use the status command during all scenarios and record six-guard search cost.
 

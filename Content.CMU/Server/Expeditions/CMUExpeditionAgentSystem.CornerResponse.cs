@@ -65,6 +65,10 @@ public sealed partial class CMUExpeditionAgentSystem
         agent.CornerDangerPoint = danger;
         agent.CornerUntil = until;
         agent.CornerDecision = "containing-observed-lane";
+        // Containment runs before the assault route check. Release the advance
+        // assignment even when this soldier stays here or probes a flank.
+        if (agent.AssaultDestination != null && agent.Duty == CMUSquadDuty.Advance)
+            YieldAssaultBound(agent, now, agent.CornerDecision);
         if (now < agent.NextCornerSearch || agent.HoldPosition || agent.Entrench ||
             HasCoverCommitment(uid, agent, now) || !_guns.TryGetGun(uid, out gun) || WeaponAmmo(gun) <= 0)
             return false;

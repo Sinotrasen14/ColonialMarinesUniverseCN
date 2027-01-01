@@ -336,7 +336,8 @@ public sealed partial class CMUShipWeaponsSystem : EntitySystem
     public bool StartStrike(MapCoordinates target, ProtoId<CMUShipWeaponPrototype> weapon, CMUShipWeaponBearing bearing,
         bool instant)
     {
-        if (!TryResolveImpact(target, _prototypes.Index(weapon), out var impact) ||
+        if (!TryGetGroundCoordinates(target, out _) ||
+            !TryResolveImpact(target, _prototypes.Index(weapon), out var impact) ||
             !TryGetGroundCoordinates(impact, out var impactCoordinates))
             return false;
 
@@ -362,21 +363,15 @@ public sealed partial class CMUShipWeaponsSystem : EntitySystem
     private bool TryResolveImpact(MapCoordinates selected, CMUShipWeaponPrototype profile, out MapCoordinates impact)
     {
         impact = default;
-        if (!TryGetGroundCoordinates(selected, out _) ||
+        if ((profile.Cloud != null && !TryGetGroundCoordinates(selected, out _)) ||
             !_ordnance.TryResolveImpactColumn(selected, CMUTopDownOrdnanceKind.OrbitalBombardment, out var column) ||
-            column.FirstImpact is not { } first)
+            column.FirstImpact is not { } first || column.TerminalImpact is not { } terminal)
         {
             return false;
         }
 
-        // The column is ordered from the sky down. Only a roof breacher can pass a
-        // blocking tile, and only when the impact will actually remove that roof.
-        impact = first.Coordinates;
-        if (profile.BreachesCaveRoofs)
-        {
-            for (var i = 1; i < column.Surfaces.Count && TryGetBreachableRoof(impact, out _); i++)
-                impact = column.Surfaces[i].Coordinates;
-        }
+        // Explosive and rail missions pass all surfaces; clouds retain their original landing rules.
+        impact = profile.BlastRadius > 0 || profile.RailDamage != null ? terminal.Coordinates : first.Coordinates;
 
         return true;
     }
@@ -469,22 +464,31 @@ public sealed partial class CMUShipWeaponsSystem : EntitySystem
 
     private void Impact(EntityUid source, CMUShipWeaponPrototype profile, MapCoordinates impact)
     {
-        if (profile.BreachesCaveRoofs)
-            BreakCaveRoofAbove(impact);
-
         if (profile.RailDamage is { } damage)
             RailImpact(source, damage, impact);
 
         if (profile.BlastRadius > 0)
         {
             var total = _explosion.RadiusToIntensity(profile.BlastRadius, profile.Slope, profile.MaxIntensity);
-            _rmcExplosion.QueueExplosion(impact, profile.Airburst ? "RMC" : "RMCOBXenoTunnel",
-                total, profile.Slope, profile.MaxIntensity, source,
-                tileBreakScale: profile.Airburst ? 0 : 1, maxTileBreak: profile.Airburst ? 0 : int.MaxValue,
-                canCreateVacuum: false);
-            var effect = Spawn("RMCExplosionEffectClusterOB", _transform.ToCoordinates(impact));
-            _rmcExplosion.TryDoEffect(effect);
+            foreach (var level in _ordnance.GetColumnLevels(impact))
+            {
+                var coordinates = _map.TryFindGridAt(level, out var grid, out _)
+                    ? _transform.ToCoordinates(grid, level)
+                    : _transform.ToCoordinates(level);
+                if (!_area.CanOrbitalBombard(coordinates, out _))
+                    continue;
+
+                _rmcExplosion.QueueExplosion(level, profile.Airburst ? "RMC" : "RMCOBXenoTunnel",
+                    total, profile.Slope, profile.MaxIntensity, source,
+                    tileBreakScale: profile.Airburst ? 0 : 1, maxTileBreak: profile.Airburst ? 0 : int.MaxValue,
+                    canCreateVacuum: false);
+                var effect = Spawn("RMCExplosionEffectClusterOB", coordinates);
+                _rmcExplosion.TryDoEffect(effect);
+            }
         }
+
+        if (profile.BlastRadius > 0 || profile.RailDamage != null)
+            BreachOrbitalRoofs(impact);
 
         if (profile.Cloud != null)
         {

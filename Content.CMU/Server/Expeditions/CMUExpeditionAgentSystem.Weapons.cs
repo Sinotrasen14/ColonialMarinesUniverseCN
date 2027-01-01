@@ -14,10 +14,45 @@ public sealed partial class CMUExpeditionAgentSystem
     // Inventory slot IDs are case-sensitive; this matches the human inventory template.
     private const string SuitStorageSlot = "suitstorage";
 
+    private const float OrdinaryFireRange = 9;
+
+    private float ApproachRange(EntityUid uid, CMUExpeditionAgentComponent agent)
+    {
+        var range = Math.Max(1, WeaponFireRange(uid, agent) - 1.5f);
+        if (_guns.TryGetGun(uid, out var gun))
+            range = Math.Min(range, PreferredGunRange(uid, agent, gun));
+        return agent.LastContactWasMelee ? Math.Max(agent.MeleeStandoffRange, range) : range;
+    }
+
     private float WeaponFireRange(EntityUid uid, CMUExpeditionAgentComponent agent) =>
-        _guns.TryGetGun(uid, out var gun) && TryComp<CMUExpeditionWeaponRoleComponent>(gun, out var role)
-            ? role.Rocket && VehicleAimBody(uid) != null ? agent.FireRange : Math.Min(agent.FireRange, role.MaximumRange)
-            : agent.FireRange;
+        _guns.TryGetGun(uid, out var gun) ? EngagementRange(uid, agent, gun) : Math.Min(OrdinaryFireRange, agent.FireRange);
+
+    private float EngagementRange(EntityUid uid, CMUExpeditionAgentComponent agent, EntityUid weapon)
+    {
+        TryComp<CMUExpeditionWeaponRoleComponent>(weapon, out var role);
+        var range = Math.Min(agent.FireRange, role?.MaximumRange ?? agent.FireRange);
+        if (role?.Rocket == true)
+            return VehicleAimBody(uid) != null ? agent.FireRange : range;
+        if (range <= OrdinaryFireRange || agent.CombatRole == CMUExpeditionCombatRole.Marksman
+            && role != null && !_tags.HasTag(weapon, SmgTag))
+            return range;
+        return HasIssuedScope(weapon) ? Math.Min(range, 12) : Math.Min(range, OrdinaryFireRange);
+    }
+
+    private float PreferredGunRange(EntityUid uid, CMUExpeditionAgentComponent agent, Entity<GunComponent> gun)
+    {
+        var maximum = EngagementRange(uid, agent, gun);
+        var preferred = Math.Min(agent.PreferredFireRange, maximum - 0.75f);
+        // Plan with the early burst cone, not the changing recoil of each shot. Aim for
+        // roughly a body-width grouping. An SMG remains a close weapon even with a stock.
+        var angle = Math.Min(gun.Comp.MaxAngleModified.Theta,
+            gun.Comp.MinAngleModified.Theta + gun.Comp.AngleIncreaseModified.Theta);
+        if (angle > 0)
+            preferred = Math.Min(preferred, (float) (0.45 / Math.Tan(Math.Min(angle, Math.PI / 2) / 2)));
+        if (_tags.HasTag(gun, SmgTag))
+            preferred = Math.Min(4.5f, preferred);
+        return Math.Min(maximum, Math.Max(3.5f, preferred));
+    }
 
     private int WeaponAmmo(EntityUid weapon)
     {
@@ -60,7 +95,7 @@ public sealed partial class CMUExpeditionAgentSystem
             agent.FlareItem != null || agent.UtilityCleanupItem != null || agent.FireRescueTarget != null ||
             agent.LastStandTarget != null || agent.PendingMeleeWeapon != null)
             return false;
-        if (agent.PendingWeapon == null && HasCoverCommitment(uid, agent, now))
+        if (agent.PendingWeapon == null && !PrioritizingVehicle(agent) && HasCoverCommitment(uid, agent, now))
             return false;
         _guns.TryGetGun(uid, out var current);
         if (current.Owner.IsValid() && WeaponAmmo(current) == 0)
@@ -111,6 +146,10 @@ public sealed partial class CMUExpeditionAgentSystem
             agent.NextPlan = now + TimeSpan.FromSeconds(0.5);
             ClearCover(agent);
             Aim(agent, now);
+            // Start the launcher's native two-hand wield delay as soon as
+            // the swap completes, even if the next think is deferred.
+            if (role?.Rocket == true)
+                ReadyRifle(uid, agent);
             return true;
         }
         if (now < agent.NextWeaponChoice)
@@ -208,7 +247,7 @@ public sealed partial class CMUExpeditionAgentSystem
         var distance = Vector2.Distance(_transform.GetWorldPosition(uid), _transform.GetWorldPosition(target));
         if (role != null)
         {
-            if (!(role.Rocket && ArmedVehicle(target)) && (distance < role.MinimumRange || distance > role.MaximumRange))
+            if (!(role.Rocket && VehicleBody(target)) && (distance < role.MinimumRange || distance > role.MaximumRange))
             {
                 if (role.Rocket)
                 {
@@ -222,10 +261,11 @@ public sealed partial class CMUExpeditionAgentSystem
                 score += role.ClosePriority;
             if (role.Rocket)
             {
-                if (!RocketOpportunity(uid, agent, target, point, out agent.RocketDecision) ||
-                    !SafeShot(uid, agent, (weapon, gun), point, out agent.RocketDecision))
+                if (!SafeShot(uid, agent, (weapon, gun), point, out agent.RocketDecision))
                     return -100;
                 agent.RocketDecision = "rocket-ready";
+                if (VehicleBody(target))
+                    return 100;
             }
         }
         return Math.Max(2, score);
@@ -237,38 +277,52 @@ public sealed partial class CMUExpeditionAgentSystem
     private bool RocketOpportunity(EntityUid uid, CMUExpeditionAgentComponent agent, EntityUid target, EntityCoordinates point,
         out string reason)
     {
+        var vehicle = VehicleBody(target);
         reason = "rocket-cooldown";
-        if (_timing.CurTime < agent.NextRocket)
+        if (_timing.CurTime < (vehicle ? agent.NextVehicleRocket : agent.NextRocket))
             return false;
         reason = "rocket-spacing";
         if (agent.RushTarget != null || agent.SpacingDestination != null)
             return false;
+        var squadShooter = false;
         var query = EntityQueryEnumerator<CMUExpeditionAgentComponent>();
         while (query.MoveNext(out var other, out var buddy))
         {
             if (!LocalSquadMember(uid, agent, other, buddy))
                 continue;
+            if (!vehicle && buddy.RecentShooters.TryGetValue(target, out var expiry) && _timing.CurTime < expiry)
+                squadShooter = true;
             reason = "rocket-squad-launching";
-            if (_timing.CurTime < buddy.NextRocket || buddy.PendingWeapon is { } pending &&
-                TryComp<CMUExpeditionWeaponRoleComponent>(pending, out var role) && role.Rocket ||
-                _guns.TryGetGun(other, out var gun) && TryComp<CMUExpeditionWeaponRoleComponent>(gun, out var active) && active.Rocket &&
-                buddy.Target != null && _mobs.IsAlive(other))
+            if (_timing.CurTime < (vehicle ? buddy.NextVehicleRocket : buddy.NextRocket))
+                return false;
+            // A pair that both drew launchers must not wait on each other.
+            if (PreparingRocket(other, buddy) && (!PreparingRocket(uid, agent) || other.CompareTo(uid) < 0))
                 return false;
         }
         reason = "rocket-ready";
+        if (vehicle)
+        {
+            if (HostileVehicle(uid, agent, target))
+                return true;
+            reason = "rocket-invalid-vehicle";
+            return false;
+        }
+        if (ReadyRocketCount(uid) <= VehicleRocketReserve)
+        {
+            reason = "rocket-vehicle-reserve";
+            return false;
+        }
+        if (KnowsHostileVehicle(uid, agent))
+        {
+            reason = "rocket-vehicle-priority";
+            return false;
+        }
         // A visible shooter actively wounding the squad warrants the tube too. Waiting
         // for two hits on this agent's own cover peek ignores open-ground ambushes and
         // the gunner already killing the front of the column.
-        if (ArmedVehicle(target) && VehicleDisposition(uid, agent, target) > 0)
-            return true;
-        if (agent.RepeatedPeekHits >= 2 && _timing.CurTime - agent.LastPeekHit < TimeSpan.FromSeconds(15) ||
+        if (squadShooter || agent.RepeatedPeekHits >= 2 && _timing.CurTime - agent.LastPeekHit < TimeSpan.FromSeconds(15) ||
             agent.RecentShooters.TryGetValue(target, out var until) && _timing.CurTime < until)
             return true;
-        var squad = EntityQueryEnumerator<CMUExpeditionAgentComponent>();
-        while (squad.MoveNext(out var other, out var buddy))
-            if (LocalSquadMember(uid, agent, other, buddy) &&
-                buddy.RecentShooters.TryGetValue(target, out until) && _timing.CurTime < until)
-                return true;
         var contacts = 0;
         foreach (var threat in agent.VisibleThreats)
             if (_transform.InRange(point, threat, 3) && ++contacts >= 2)
@@ -308,8 +362,11 @@ public sealed partial class CMUExpeditionAgentSystem
         }
         if (!role.Rocket)
             return true;
-        reason = "rocket-cooldown";
-        if (_timing.CurTime < agent.NextRocket)
+        // Revalidate after swapping hands and again at the native shot event.
+        // An old aim, a changed crew or a lost spare must not spend the reserve.
+        reason = "rocket-no-direct-contact";
+        if (agent.Target is not { } target || !Exists(target) || agent.FiringAtFlash || agent.FiringAtSuppression ||
+            !RocketOpportunity(uid, agent, target, Transform(target).Coordinates, out reason))
             return false;
         reason = "rocket-blast-unsafe";
         if (!SafeBlast(uid, blastPoint, role.BlastRadius, 0.4f))

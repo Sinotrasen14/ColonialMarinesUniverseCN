@@ -801,9 +801,18 @@ public sealed partial class XenoTunnelSystem : EntitySystem
     {
         RemCompDeferred<InXenoTunnelComponent>(tunneledMob);
 
-        // CMU14: during a deletion cascade the tunnel is terminating and cannot be a drop parent
+        // CMU14 - termination runs before the engine visits children. Eject onto the
+        // surviving grid directly, without attaching to the dying tunnel even briefly.
         if (TerminatingOrDeleted(tunnel))
+        {
+            if (TryComp(tunnel, out TransformComponent? xform) &&
+                xform.ParentUid.IsValid() && !TerminatingOrDeleted(xform.ParentUid) &&
+                _container.TryGetContainer(tunnel, XenoTunnelComponent.ContainedMobsContainerId, out var occupants))
+                _container.Remove(tunneledMob, occupants, force: true, destination: xform.Coordinates);
+
             return;
+        }
+        // CMU14 End
 
         _transform.DropNextTo(tunneledMob, tunnel);
     }

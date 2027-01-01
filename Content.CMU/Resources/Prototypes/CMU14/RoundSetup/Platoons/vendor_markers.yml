@@ -546,3 +546,34 @@
   - type: Sprite
     sprite: _RMC14/Structures/Machines/VendingMachines/NutriCo/drink.rsi
     state: base
+
+# Loadout vendors. They spawn the platoon's LoadoutVendor when its vendor set names one, else its side's,
+# GOVFOR or OPFOR.
+- type: entity
+  parent: VmarkerShip
+  id: CMUVMarkerShipLoadoutVendor
+  name: Ship automated loadout vendor marker
+  components:
+  - type: VendorMarker
+    class: LoadoutVendor
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/VendingMachines/ColMarTech/clothing.rsi
+    state: base
+
+- type: entity
+  parent: CMUVMarkerShipLoadoutVendor
+  id: CMUVMarkerGovforLoadoutVendor
+  name: GOVFOR automated loadout vendor marker
+  components:
+  - type: VendorMarker
+    ship: false
+    govfor: true
+
+- type: entity
+  parent: CMUVMarkerShipLoadoutVendor
+  id: CMUVMarkerOpforLoadoutVendor
+  name: OPFOR automated loadout vendor marker
+  components:
+  - type: VendorMarker
+    ship: false
+    opfor: true

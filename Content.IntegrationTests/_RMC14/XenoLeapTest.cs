@@ -2,7 +2,9 @@ using System.Numerics;
 using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared._RMC14.Xenonids.Lunge; // CMU14
 using Content.Shared._RMC14.Xenonids.Plasma;
+using Content.Shared._RMC14.Xenonids.Parasite; // CMU14
 using Content.Shared.DoAfter;
+using Content.Shared.Inventory; // CMU14
 using Content.Shared.Movement.Pulling.Components; // CMU14
 using Robust.Shared.GameObjects;
 
@@ -103,8 +105,11 @@ public sealed class XenoLeapTest
     }
 
     // CMU14 method
-    [Test]
-    public async Task LeapKnocksDownStandingMarine()
+    // CMU14: verify the physical latch on a neighboring target, in addition to knockdown.
+    [TestCase(1f, 0f)]
+    [TestCase(1f, 1f)]
+    [TestCase(2f, 0f)]
+    public async Task LeapKnocksDownStandingMarine(float dx, float dy)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -119,9 +124,9 @@ public sealed class XenoLeapTest
             {
                 var entMan = server.EntMan;
                 parasite = entMan.SpawnEntity("CMXenoParasite", map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
-                marine = entMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(2.5f, 0.5f)));
+                marine = entMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(.5f + dx, .5f + dy))); // CMU14
 
-                var target = map.GridCoords.Offset(new Vector2(2.5f, 0.5f));
+                var target = map.GridCoords.Offset(new Vector2(.5f + dx, .5f + dy));
                 var leap = new XenoLeapDoAfterEvent(entMan.GetNetCoordinates(target));
                 leap.DoAfter = new DoAfter(
                     0,
@@ -138,6 +143,16 @@ public sealed class XenoLeapTest
             await server.WaitAssertion(() =>
             {
                 Assert.That(server.EntMan.HasComponent<LeapIncapacitatedComponent>(marine), Is.True);
+                if (dx == 1f) // CMU14: adjacent leaps must latch as well as knock down.
+                {
+                    var hugger = server.EntMan.GetComponent<XenoParasiteComponent>(parasite);
+                    Assert.That(hugger.InfectedVictim, Is.EqualTo(marine));
+                    var inventory = server.EntMan.System<InventorySystem>();
+                    Assert.That(inventory.HasSlot(marine, "mask"), Is.True);
+                    Assert.That(inventory.TryGetSlotEntity(marine, "mask", out var mask), Is.True,
+                        $"Parasite parent {server.EntMan.GetComponent<TransformComponent>(parasite).ParentUid}, expected {marine}");
+                    Assert.That(mask, Is.EqualTo(parasite));
+                }
             });
         }
         finally

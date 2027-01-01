@@ -822,7 +822,7 @@
   - type: ClothingGrantComponents
     components:
     - type: RMCImmuneToIgnition
-      immuneToDirectHits: false
+      immuneToDirectHits: true # CMU14: the M35 still takes heat damage without Firewalk.
   - type: FirewalkArmor
     whitelist:
       components:

@@ -1,5 +1,6 @@
 using Content.Server._RMC14.TacticalMap;
 using Content.Shared.CMU14.TacticalMap;
+using Content.Shared._RMC14.TacticalMap;
 using Robust.Shared.Timing;
 
 namespace Content.Server.CMU14.TacticalMap;
@@ -8,6 +9,8 @@ public sealed partial class YautjaPreyTrackingSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private TacticalMapSystem _tacticalMap = default!;
+
+    private TimeSpan _nextMapCheck;
 
     public override void Initialize()
     {
@@ -21,11 +24,24 @@ public sealed partial class YautjaPreyTrackingSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
+        var checkMaps = now >= _nextMapCheck;
+        if (checkMaps)
+            _nextMapCheck = now + TimeSpan.FromSeconds(1);
+
         var query = EntityQueryEnumerator<YautjaTrackedPreyComponent>();
         while (query.MoveNext(out var uid, out var tracking))
         {
             if (tracking.ExpiresAt > now)
+            {
+                // A level transition may finish before the new grid has a tactical map.
+                // Recover a lost mark even if the prey never moves again.
+                if (checkMaps && Transform(uid).GridUid is { } grid &&
+                    TryComp(grid, out TacticalMapComponent? map) &&
+                    (tracking.Map != grid || !TacticalMapSystem.HasYautjaBlip(map, uid)))
+                    UpdateBlip((uid, tracking));
+
                 continue;
+            }
 
             _tacticalMap.RemoveYautjaPreyBlip(uid, tracking.Map);
             RemCompDeferred<YautjaTrackedPreyComponent>(uid);

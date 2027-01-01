@@ -5,6 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.CMU14.Threats.Mobs.Xeno.ZJump;
 using Content.Shared.Movement.Systems;
+using Content.Shared.CMU14.Dropship.Integrity;
 using Content.Shared.CMU14.Dropship.MultiDeck;
 using Content.Shared.CMU14.ZLevelBuilding;
 using Content.Shared.CMU14.ZLevels;
@@ -846,12 +847,17 @@ public abstract partial class CMUSharedZLevelsSystem
         if (zPhys.LocalPosition < 1)
             return;
 
-        if (HasTileAbove(uid) && !HasCurrentTileHighGround(uid)) //Hit roof
+        // A ladder or stair below the ship does not create an opening in its deck.
+        var jumping = TryComp(uid, out CMUXenoZJumpComponent? jump) && jump.TakeoffMap != null;
+        if (TryGetCeilingGrid(uid, out var ceiling)
+            && (!HasCurrentTileHighGround(uid) || (jumping && HasComp<DropshipIntegrityComponent>(ceiling))))
         {
             if (MathF.Abs(zPhys.Velocity) >= ImpactVelocityLimit)
             {
-                var jumping = TryComp(uid, out CMUXenoZJumpComponent? jump) && jump.TakeoffMap != null;
-                RaiseLocalEvent(uid, new CMUZLevelHitEvent(MathF.Abs(zPhys.Velocity), jumping, jumping));
+                RaiseLocalEvent(uid, new CMUZLevelHitEvent(MathF.Abs(zPhys.Velocity), jumping, jumping)
+                {
+                    CeilingGrid = ceiling,
+                });
                 var land = new LandEvent(null, true);
                 RaiseLocalEvent(uid, ref land);
             }
@@ -1918,7 +1924,14 @@ public abstract partial class CMUSharedZLevelsSystem
     /// </summary>
     [PublicAPI]
     public bool HasTileAbove(EntityUid ent, Entity<CMUZLevelMapComponent?>? currentMapUid = null)
+        => TryGetCeilingGrid(ent, out _, currentMapUid);
+
+    internal bool TryGetCeilingGrid(
+        EntityUid ent,
+        out EntityUid ceiling,
+        Entity<CMUZLevelMapComponent?>? currentMapUid = null)
     {
+        ceiling = default;
         currentMapUid ??= Transform(ent).MapUid;
 
         if (currentMapUid is null)
@@ -1931,11 +1944,12 @@ public abstract partial class CMUSharedZLevelsSystem
         if (!TryResolveMovementGrid(mapAboveUid.Value, world, out var aboveGrid, out var mapAboveGrid))
             return false;
 
-        if (_map.TryGetTileRef(aboveGrid, mapAboveGrid, world, out var tileRef) &&
-            !CMUZLevelOpeningCache.IsFallThroughTile(tileRef.Tile, TilDefMan))
-            return true;
+        if (!_map.TryGetTileRef(aboveGrid, mapAboveGrid, world, out var tileRef)
+            || CMUZLevelOpeningCache.IsFallThroughTile(tileRef.Tile, TilDefMan))
+            return false;
 
-        return false;
+        ceiling = aboveGrid;
+        return true;
     }
 
     /// <summary>
@@ -2256,6 +2270,7 @@ public sealed class CMUZLevelFallEvent : EntityEventArgs;
 /// <param name="impactPower">The speed at the moment of impact. Always positive</param>
 public sealed class CMUZLevelHitEvent(float impactPower, bool zJump = false, bool sameLevelJump = false) : EntityEventArgs
 {
+    public EntityUid? CeilingGrid { get; init; }
     public bool ZJump = zJump;
     public bool SameLevelJump = sameLevelJump;
     public float ImpactPower = impactPower;

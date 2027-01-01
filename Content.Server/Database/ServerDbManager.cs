@@ -48,21 +48,21 @@ namespace Content.Server.Database
         Task<Preference> InitPrefsAsync(
             NetUserId userId,
             HumanoidCharacterProfile defaultProfile,
-            CancellationToken cancel);
+            CancellationToken cancel, CMUPlayerWrites? writes = null); // CMU14
 
-        Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index);
+        Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index, CMUPlayerWrites? writes = null); // CMU14
 
         Task MakeCharacterSlotLegacyAsync(NetUserId userId, int slot);
 
-        Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? profile, int slot);
+        Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? profile, int slot, CMUPlayerWrites? writes = null); // CMU14
 
         Task SaveAdminOOCColorAsync(NetUserId userId, Color color);
 
-        Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites);
+        Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites, CMUPlayerWrites? writes = null); // CMU14
 
         // Single method for two operations for transaction.
-        Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot);
-        Task<Preference?> GetPlayerPreferencesAsync(NetUserId userId, CancellationToken cancel);
+        Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot, CMUPlayerWrites? writes = null); // CMU14
+        Task<Preference?> GetPlayerPreferencesAsync(NetUserId userId, CancellationToken cancel, CMUPlayerWrites? writes = null); // CMU14
         #endregion
 
         #region User Ids
@@ -188,6 +188,9 @@ namespace Content.Server.Database
         Task<List<CmuAntagPityEntry>> GetCmuAntagPityAsync(long pruneBefore);
         // CMU14: round-end flush writes every entry in one transaction
         Task SaveCmuAntagPityBatchAsync(IReadOnlyList<CmuAntagPityEntry> entries);
+        // CMU14: automated loadout vendor saves, one row of compressed JSON per player
+        Task<byte[]?> GetCmuSavedLoadoutsAsync(Guid player);
+        Task SetCmuSavedLoadoutsAsync(Guid player, byte[] data, long modified);
         Task<int> GetYautjaWhitelistFlagsAsync(Guid userId);
         Task SetYautjaWhitelistFlagsAsync(Guid userId, int flags);
         // CMU14 Clan Hall Begin
@@ -478,7 +481,7 @@ namespace Content.Server.Database
 
         Task<Dictionary<string, List<string>>?> GetAllActionOrders(Guid player);
 
-        Task SetActionOrder(Guid player, string id, List<string> actions);
+        Task SetActionOrder(Guid player, string id, List<string> actions, CMUPlayerWrites? writes = null); // CMU14
 
         Task AddChatBan(
             int? round,
@@ -661,16 +664,16 @@ namespace Content.Server.Database
         public Task<Preference> InitPrefsAsync(
             NetUserId userId,
             HumanoidCharacterProfile defaultProfile,
-            CancellationToken cancel)
+            CancellationToken cancel, CMUPlayerWrites? writes = null) // CMU14
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile));
+            return RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile, writes)); // CMU14
         }
 
-        public Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
+        public Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index, CMUPlayerWrites? writes = null) // CMU14
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index));
+            return RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index, writes)); // CMU14
         }
 
         public Task MakeCharacterSlotLegacyAsync(NetUserId userId, int slot)
@@ -679,16 +682,16 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.MakeCharacterSlotLegacyAsync(userId, slot));
         }
 
-        public Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? profile, int slot)
+        public Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? profile, int slot, CMUPlayerWrites? writes = null) // CMU14
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot));
+            return RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot, writes)); // CMU14
         }
 
-        public Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
+        public Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot, CMUPlayerWrites? writes = null) // CMU14
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot));
+            return RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot, writes)); // CMU14
         }
 
         public Task SaveAdminOOCColorAsync(NetUserId userId, Color color)
@@ -697,16 +700,16 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.SaveAdminOOCColorAsync(userId, color));
         }
 
-        public Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites)
+        public Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites, CMUPlayerWrites? writes = null) // CMU14
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveConstructionFavoritesAsync(userId, constructionFavorites));
+            return RunDbCommand(() => _db.SaveConstructionFavoritesAsync(userId, constructionFavorites, writes)); // CMU14
         }
 
-        public Task<Preference?> GetPlayerPreferencesAsync(NetUserId userId, CancellationToken cancel)
+        public Task<Preference?> GetPlayerPreferencesAsync(NetUserId userId, CancellationToken cancel, CMUPlayerWrites? writes = null) // CMU14
         {
             DbReadOpsMetric.Inc();
-            return RunDbCommand(() => _db.GetPlayerPreferencesAsync(userId, cancel));
+            return RunDbCommand(() => _db.GetPlayerPreferencesAsync(userId, cancel, writes)); // CMU14
         }
 
         public Task AssignUserIdAsync(string name, NetUserId userId)
@@ -848,6 +851,20 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.SaveCmuAntagPityBatchAsync(entries));
+        }
+
+        // CMU14
+        public Task<byte[]?> GetCmuSavedLoadoutsAsync(Guid player)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetCmuSavedLoadoutsAsync(player));
+        }
+
+        // CMU14
+        public Task SetCmuSavedLoadoutsAsync(Guid player, byte[] data, long modified)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.SetCmuSavedLoadoutsAsync(player, data, modified));
         }
 
         public Task<List<YautjaClanRecord>> GetYautjaClansAsync()
@@ -1740,10 +1757,10 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.GetActionOrder(player));
         }
 
-        public Task SetActionOrder(Guid player, string id, List<string> actions)
+        public Task SetActionOrder(Guid player, string id, List<string> actions, CMUPlayerWrites? writes = null) // CMU14
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SetActionOrder(player, id, actions));
+            return RunDbCommand(() => _db.SetActionOrder(player, id, actions, writes)); // CMU14
         }
 
         public Task AddChatBan(

@@ -1,3 +1,5 @@
+# CMU planet weather. Map weather cycles run these (weatherType); the hazards below hurt anyone caught outside.
+
 - type: entity
   parent: WeatherRain
   id: CMUWeatherAcidRain
@@ -51,3 +53,293 @@
     damage:
       types:
         Slash: 0.35
+
+# Colony planet weather. The abstract parents hold the sound, so each weather below only picks a sprite and,
+# for rain, how fast it washes puddles away.
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherBaseRain
+  abstract: true
+  components:
+  - type: CMURainWash
+  - type: WeatherStatusEffect
+    sound:
+      path: /Audio/CMU14/Weather/rainforest.ogg
+      params:
+        loop: true
+        volume: -6
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherBaseThunderstorm
+  abstract: true
+  components:
+  - type: CMURainWash
+  - type: WeatherStatusEffect
+    sound:
+      path: /Audio/CMU14/Weather/rainandthunderlong.ogg
+      params:
+        loop: true
+        volume: -6
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherBaseMonsoon
+  abstract: true
+  components:
+  - type: CMURainWash
+  - type: WeatherStatusEffect
+    sound:
+      path: /Audio/CMU14/Weather/varadero_storm.ogg
+      params:
+        loop: true
+        volume: -6
+
+# Dust and sand
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherSolarisDust
+  components:
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: solaris_dust
+    sound:
+      path: /Audio/CMU14/Weather/strata_snow.ogg
+      params:
+        loop: true
+        volume: -6
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherSolarisSand
+  components:
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: solaris_sand
+    sound:
+      path: /Audio/CMU14/Weather/strata_snowstorm.ogg
+      params:
+        loop: true
+        volume: -6
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherSolarisRocks
+  components:
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: solaris_rocks
+    sound:
+      path: /Audio/CMU14/Weather/strata_blizzard.ogg
+      params:
+        loop: true
+        volume: -6
+
+# Snow
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherStrataClearsky
+  components:
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_clearsky
+    sound:
+      path: /Audio/Effects/Weather/snowstorm_weak.ogg
+      params:
+        loop: true
+        volume: -6
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherStrataSnowing
+  components:
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_snowing
+    sound:
+      path: /Audio/Effects/Weather/snowstorm_weak.ogg
+      params:
+        loop: true
+        volume: -6
+
+- type: entity
+  parent: WeatherBase
+  id: CMUWeatherStrataBlizzard
+  components:
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_blizzard
+    sound:
+      path: /Audio/Effects/Weather/snowstorm.ogg
+      params:
+        loop: true
+        volume: -6
+
+# Rain
+
+- type: entity
+  parent: CMUWeatherBaseRain
+  id: CMUWeatherStrataStorm
+  components:
+  - type: CMURainWash
+    unitsPerTick: 6
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm
+
+- type: entity
+  parent: CMUWeatherBaseRain
+  id: CMUWeatherStrataStormLight
+  components:
+  - type: CMURainWash
+    unitsPerTick: 3
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm_light
+
+- type: entity
+  parent: CMUWeatherBaseRain
+  id: CMUWeatherStrataStormVeryLight
+  components:
+  - type: CMURainWash
+    unitsPerTick: 1
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm_very_light
+
+- type: entity
+  parent: CMUWeatherBaseRain
+  id: CMUWeatherStrataStormTropical
+  components:
+  - type: CMURainWash
+    unitsPerTick: 1
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm_tropical
+
+- type: entity
+  parent: CMUWeatherBaseRain
+  id: CMUWeatherTrijentRainLight
+  components:
+  - type: CMURainWash
+    unitsPerTick: 3
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: trijent_rain_light
+
+# Rain and thunder
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherHybrisaRain
+  components:
+  - type: CMURainWash
+    unitsPerTick: 6
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: hybrisa_rain
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherHybrisaRainLight
+  components:
+  - type: CMURainWash
+    unitsPerTick: 3
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: hybrisa_rain_light
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherHybrisaRainVeryLight
+  components:
+  - type: CMURainWash
+    unitsPerTick: 1
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: hybrisa_rain_very_light
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherStrataStormRainAndThunder
+  components:
+  - type: CMURainWash
+    unitsPerTick: 6
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherStrataStormLightRainAndThunder
+  components:
+  - type: CMURainWash
+    unitsPerTick: 3
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm_light
+
+- type: entity
+  parent: CMUWeatherBaseThunderstorm
+  id: CMUWeatherStrataStormVeryLightRainAndThunder
+  components:
+  - type: CMURainWash
+    unitsPerTick: 1
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm_sorokyne_light
+
+# Monsoon
+
+- type: entity
+  parent: CMUWeatherBaseMonsoon
+  id: CMUWeatherStrataStormVaradero
+  components:
+  - type: CMURainWash
+    unitsPerTick: 3
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm_monsoon
+
+- type: entity
+  parent: CMUWeatherBaseMonsoon
+  id: CMUWeatherStrataStormLightVaradero
+  components:
+  - type: CMURainWash
+    unitsPerTick: 3
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm_light
+
+- type: entity
+  parent: CMUWeatherBaseMonsoon
+  id: CMUWeatherStrataStormVeryLightVaradero
+  components:
+  - type: CMURainWash
+    unitsPerTick: 1
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_RMC14/Effects/weather.rsi
+      state: strata_storm_very_light

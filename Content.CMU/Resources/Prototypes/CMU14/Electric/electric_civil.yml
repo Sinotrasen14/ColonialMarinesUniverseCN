@@ -166,6 +166,7 @@
   components:
   - type: Transform
     noRot: true
+  - type: RMCWallExplosionDeletable
   - type: Injurable
     damageContainer: StructuralInorganic
   # The look of the concrete wall of the base game (WallConcrete): the same sprite, and it joins the walls the same way.

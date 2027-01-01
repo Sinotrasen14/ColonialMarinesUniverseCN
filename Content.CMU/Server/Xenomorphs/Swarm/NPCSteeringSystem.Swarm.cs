@@ -1,5 +1,7 @@
 using System.Numerics;
 using Content.Server.CMU14.Xenomorphs.Swarm;
+using Content.Server.NPC.Components;
+using Content.Shared.Climbing.Components;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Content.Shared.NPC;
@@ -8,6 +10,11 @@ namespace Content.Server.NPC.Systems;
 
 public sealed partial class NPCSteeringSystem
 {
+    private bool SwarmVaultInProgress(EntityUid uid)
+    {
+        return IsSwarmLesser(uid) && TryComp<ClimbingComponent>(uid, out var climb) && climb.NextTransition != null;
+    }
+
     private bool AccumulateSwarmSeparation(EntityUid uid, EntityUid other, Vector2 worldPos,
         ref Vector2 separation, ref float proximity)
     {
@@ -23,7 +30,10 @@ public sealed partial class NPCSteeringSystem
         if (TryComp<CMUSwarmAgentComponent>(uid, out var agent) && agent.AcidCall != null)
             return true;
 
-        const float spacing = 0.9f;
+        // A full travel gap fights the much tighter attack slots, pushing
+        // the outside ring out of reach. Still separate actual overlaps.
+        var spacing = TryComp<NPCSteeringComponent>(uid, out var steering) && steering.ImmediateContactStep
+            ? 0.35f : 0.9f;
         var toward = _transform.GetWorldPosition(other) - worldPos;
         var distance = toward.Length();
         if (distance >= spacing)

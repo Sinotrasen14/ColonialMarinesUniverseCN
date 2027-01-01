@@ -87,7 +87,7 @@ public sealed class CMUSlotMachineTest : InteractionTest
             void Configure(int divisor, int percent) => SEntMan.EventBus.RaiseLocalEvent(uid,
                 (object) new CMUSlotMachineSetPayoutMessage(divisor, percent) { Actor = SPlayer, UiKey = CMUSlotMachineUiKey.Key });
             Configure(20, 50);
-            Assert.That(machine.ScoreDivisor, Is.EqualTo(10));
+            Assert.That(machine.ScoreDivisor, Is.EqualTo(22));
             SEntMan.EnsureComponent<CMUMobMemberComponent>(SPlayer);
             Configure(20, 50);
             Configure(0, 101);
@@ -102,6 +102,7 @@ public sealed class CMUSlotMachineTest : InteractionTest
                 symbol.Weight = 0;
             machine.Symbols[machine.JackpotSymbol].Weight = 1;
             machine.Jackpot = 100;
+            machine.PrizePool = 10000;
             machine.Balance = machine.SpinPrice;
             var pull = new ActivateInWorldEvent(SPlayer, uid, true);
             SEntMan.EventBus.RaiseLocalEvent(uid, pull);

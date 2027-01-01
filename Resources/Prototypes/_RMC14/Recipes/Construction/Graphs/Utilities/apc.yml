@@ -47,8 +47,9 @@
         prototype: CMAPCElectronics
         amount: 1
       conditions:
-      - !type:WirePanel
-        open: true
+      # CMU14: this APC uses its own cover, not a WiresPanel. Let the crowbar open it first.
+      - !type:ContainerEmpty
+        container: rmc_apc_power_cell
       steps:
       - tool: Prying
         doAfter: 5

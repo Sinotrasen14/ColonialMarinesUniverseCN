@@ -305,7 +305,7 @@ entities:
     - type: MetaData
       name: Mapping LV-327 Port Nereid
     - type: Transform
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       minTimeBetweenEvents: 20
       weatherEvents:
       - lightningSound: !type:SoundCollectionSpecifier
@@ -314,9 +314,12 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.03
-        weatherType: RMCHybrisaRainVeryLight
+        strikeChance: 0.008
+        weatherType: CMUWeatherHybrisaRainVeryLight
         duration: 750
         name: Heavy Rain
+        fireSmotheringStrength: 4
+        displayName: cmu-weather-name-heavy-rain
     - type: RMCAmbientLightEffects
     - type: MapGrid
       chunks:

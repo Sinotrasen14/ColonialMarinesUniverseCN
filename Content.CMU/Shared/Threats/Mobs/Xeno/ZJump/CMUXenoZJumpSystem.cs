@@ -4,12 +4,16 @@ using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared.Actions;
+using Content.Shared.CMU14.Dropship.Integrity;
+using Content.Shared.Damage.Components;
+using Content.Shared.Doors.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
 using Content.Shared.Throwing;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.CMU14.Threats.Mobs.Xeno.ZJump;
@@ -34,6 +38,12 @@ public sealed partial class CMUXenoZJumpSystem : EntitySystem
         SubscribeLocalEvent<CMUXenoZJumpComponent, MapInitEvent>(OnZJumpMapInit);
         SubscribeLocalEvent<CMUXenoZJumpComponent, CMUXenoZJumpActionEvent>(OnZJumpAction);
         SubscribeLocalEvent<CMUXenoZJumpComponent, CMUXenoZJumpDoAfterEvent>(OnZJumpDoAfter);
+
+        if (_net.IsServer)
+        {
+            SubscribeLocalEvent<CMUXenoZJumpComponent, CMUZLevelHitEvent>(OnZLevelHit);
+            SubscribeLocalEvent<CMUXenoZJumpComponent, StartCollideEvent>(OnJumpCollide);
+        }
     }
 
     private void OnZPhysicsInit(Entity<CMUZPhysicsComponent> ent, ref ComponentInit args)
@@ -133,6 +143,7 @@ public sealed partial class CMUXenoZJumpSystem : EntitySystem
                 _zLevels.SetZLocalPosition((xeno.Owner, zPhysics), ZJumpTakeoffLocalPosition);
 
             xeno.Comp.TakeoffMap = Transform(xeno).MapUid;
+            xeno.Comp.HitGunship = false;
             Dirty(xeno);
             _zLevels.SetZVelocity((xeno.Owner, zPhysics), xeno.Comp.ZVelocity);
         }
@@ -163,7 +174,10 @@ public sealed partial class CMUXenoZJumpSystem : EntitySystem
         }
 
         bool canUseZJumpMap = CMUXenoZJumpSystem.CanUseZJumpMap(hasZMap, hasMapAbove);
-        if (!canUseZJumpMap || !CMUXenoZJumpSystem.CanStartZJumpTakeoff(canUseZJumpMap, _zLevels.HasTileAbove(xeno)))
+        var blocked = canUseZJumpMap
+            && _zLevels.TryGetCeilingGrid(xeno, out var ceiling)
+            && !TryGetGunshipDamage(xeno, ceiling, out _);
+        if (!CanStartZJumpTakeoff(canUseZJumpMap, blocked))
         {
             _popup.PopupEntity(Loc.GetString(component.NoZPhysicsPopup), xeno, xeno, PopupType.MediumCaution);
             return false;
@@ -176,6 +190,49 @@ public sealed partial class CMUXenoZJumpSystem : EntitySystem
 
         Vector2 direction = CMUXenoZJumpSystem.ClampJumpVector(target.Position - origin.Position, component.Range);
         return direction != Vector2.Zero;
+    }
+
+    private void OnZLevelHit(Entity<CMUXenoZJumpComponent> xeno, ref CMUZLevelHitEvent args)
+    {
+        if (args.ZJump && args.CeilingGrid is { } grid)
+            TryHitGunship(xeno, grid);
+    }
+
+    private void OnJumpCollide(Entity<CMUXenoZJumpComponent> xeno, ref StartCollideEvent args)
+    {
+        var other = args.OtherEntity;
+        if (xeno.Comp.TakeoffMap == null
+            || !args.OurFixture.Hard
+            || !args.OtherFixture.Hard
+            || !HasComp<DropshipHullComponent>(other)
+            || (HasComp<DamageableComponent>(other) && !HasComp<DoorComponent>(other))
+            || Transform(other) is not { Anchored: true, GridUid: { } grid })
+            return;
+
+        TryHitGunship(xeno, grid);
+    }
+
+    private bool TryGetGunshipDamage(EntityUid xeno, EntityUid grid, out float damage)
+    {
+        damage = 0f;
+        return TryComp(grid, out DropshipIntegrityComponent? hull)
+            && !hull.Crashing
+            && !hull.Wrecked
+            && TryComp(xeno, out XenoComponent? caste)
+            && hull.XenoJumpDamage.TryGetValue(caste.Tier, out damage)
+            && damage > 0f;
+    }
+
+    private void TryHitGunship(Entity<CMUXenoZJumpComponent> xeno, EntityUid grid)
+    {
+        if (xeno.Comp.HitGunship
+            || !HasComp<CMUZFallingComponent>(xeno)
+            || !TryGetGunshipDamage(xeno, grid, out var damage))
+            return;
+
+        xeno.Comp.HitGunship = true;
+        var ev = new CMUXenoHullDamageEvent(damage);
+        RaiseLocalEvent(grid, ref ev);
     }
 
     public static Vector2 ClampJumpVector(Vector2 vector, float range)

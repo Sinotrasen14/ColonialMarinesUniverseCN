@@ -416,7 +416,7 @@ public sealed partial class FighterCockpitControl : LayoutContainer
         FireStatus.Warning = status != FighterFireStatus.Ready;
         Fire.Disabled = status != FighterFireStatus.Ready;
         Fire.Lit = !Fire.Disabled;
-        Fire.Text = Loc.GetString(flare is { Laser: true } ? "cmu-fighter-lock-fire" : "cmu-fighter-fire-button");
+        Fire.Text = Loc.GetString(flare is { Laser: true, CanStrike: true } ? "cmu-fighter-lock-fire" : "cmu-fighter-fire-button");
         foreach (var id in _targets.Keys.Where(id => weapons.Targets.All(target => target.Id != id)).ToArray())
         {
             _targets[id].Orphan();

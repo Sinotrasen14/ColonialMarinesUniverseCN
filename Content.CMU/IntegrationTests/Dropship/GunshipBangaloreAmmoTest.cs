@@ -59,6 +59,11 @@ public sealed class GunshipBangaloreAmmoTest : GameTest
             Assert.That(gun.Owner, Is.EqualTo(weapon));
             var target = map.GridCoords.Offset(new Vector2(0, 10));
             Assert.That(SEntMan.GetComponent<DropshipAmmoComponent>(ammo).AirborneCompatible, Is.False);
+            var attempt = new AttemptShootEvent(pilot, null, map.GridCoords, target);
+            SEntMan.EventBus.RaiseLocalEvent(weapon, ref attempt);
+            Assert.That(attempt.Cancelled, Is.True);
+            Assert.That(attempt.Message, Is.EqualTo(Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>()
+                .GetString("cmu-mohawk-gunnery-ammo-ground-only")));
             var rounds = SEntMan.GetComponent<DropshipAmmoComponent>(ammo).Rounds;
             Assert.That(rounds, Is.GreaterThan(0));
             guns.SetNextFire(gun, SGameTiming.CurTime);

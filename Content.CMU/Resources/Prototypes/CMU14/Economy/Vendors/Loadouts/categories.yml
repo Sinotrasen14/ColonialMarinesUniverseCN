@@ -1,0 +1,345 @@
+# Roles for the automated loadout vendor, shown in its sidebar under folding sections.
+# Saved loadouts are filed under a role, and a player's own role opens first.
+# A role lists the jobs it belongs to, both sides' and every platoon's. One with no jobs is open to every job.
+# See Content.CMU/Docs/loadout-vendors.md for adding jobs, roles and vendors.
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutGeneral
+  name: cmu-loadout-category-general
+  section: cmu-loadout-section-general
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutPlatCo
+  name: cmu-loadout-role-commanding-officer
+  section: cmu-loadout-section-operation-command
+  jobs:
+  - AU14JobGOVFORPlatCo
+  - AU14JobGOVFORPlatCoRMC
+  - AU14JobGOVFORPlatCoUPP
+  - AU14JobGOVFORPlatCoWYPMC
+  - AU14JobGOVFORPlatCoCMBCIU
+  - AU14JobOPFORPlatCo
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutAdjutant
+  name: cmu-loadout-role-executive-officer
+  section: cmu-loadout-section-operation-command
+  jobs:
+  - AU14JobGOVFORAdjutant
+  - AU14JobGOVFORAdjutantRMC
+  - AU14JobGOVFORAdjutantUPP
+  - AU14JobGOVFORAdjutantWYPMC
+  - AU14JobGOVFORAdjutantCMBCIU
+  - AU14JobOPFORAdjutant
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutPlatOp
+  name: cmu-loadout-role-staff-officer
+  section: cmu-loadout-section-operation-command
+  jobs:
+  - AU14JobGOVFORPlatOp
+  - AU14JobGOVFORPlatOpRMC
+  - AU14JobGOVFORPlatOpUPP
+  - AU14JobGOVFORPlatOpWYPMC
+  - AU14JobOPFORPlatOp
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutAdvisor
+  name: cmu-loadout-role-advisor
+  section: cmu-loadout-section-operation-command
+  jobs:
+  - AU14JobGOVFORadvisor
+  - AU14JobGOVFORadvisorRMC
+  - AU14JobGOVFORadvisorUPP
+  - AU14JobOPFORadvisor
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutOfficerIntel
+  name: cmu-loadout-role-intelligence-officer
+  section: cmu-loadout-section-department-command
+  jobs:
+  - AU14JobGOVFOROfficerIntel
+  - AU14JobGOVFOROfficerIntelRMC
+  - AU14JobGOVFOROfficerIntelUPP
+  - AU14JobGOVFOROfficerIntelWYPMC
+  - AU14JobGOVFOROfficerIntelCMBCIU
+  - AU14JobOPFOROfficerIntel
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutOfficerMedical
+  name: cmu-loadout-role-chief-medical-officer
+  section: cmu-loadout-section-department-command
+  jobs:
+  - AU14JobGOVFOROfficerMedical
+  - AU14JobGOVFOROfficerMedicalRMC
+  - AU14JobGOVFOROfficerMedicalUPP
+  - AU14JobGOVFOROfficerMedicalWYPMC
+  - AU14JobGOVFOROfficerMedicalCMBCIU
+  - AU14JobOPFOROfficerMedical
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutOfficerMP
+  name: cmu-loadout-role-chief-mp-officer
+  section: cmu-loadout-section-department-command
+  jobs:
+  - AU14JobGOVFOROfficerMP
+  - AU14JobGOVFOROfficerMPRMC
+  - AU14JobGOVFOROfficerMPUPP
+  - AU14JobGOVFOROfficerMPWYPMC
+  - AU14JobGOVFOROfficerMPCMBCIU
+  - AU14JobOPFOROfficerMP
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutOfficerEngi
+  name: cmu-loadout-role-engineering-officer
+  section: cmu-loadout-section-department-command
+  jobs:
+  - AU14JobGOVFOROfficerEngi
+  - AU14JobGOVFOROfficerEngiUPP
+  - AU14JobGOVFOROfficerEngiWYPMC
+  - AU14JobOPFOROfficerEngi
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutOfficerLogistics
+  name: cmu-loadout-role-logistics-officer
+  section: cmu-loadout-section-department-command
+  jobs:
+  - AU14JobGOVFOROfficerLogistics
+  - AU14JobGOVFOROfficerLogisticsRMC
+  - AU14JobGOVFOROfficerLogisticsUPP
+  - AU14JobGOVFOROfficerLogisticsWYPMC
+  - AU14JobGOVFOROfficerLogisticsCMBCIU
+  - AU14JobOPFOROfficerLogistics
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutDSPilot
+  name: cmu-loadout-role-transport-pilot
+  section: cmu-loadout-section-flight-crew
+  jobs:
+  - AU14JobGOVFORDSPilot
+  - AU14JobGOVFORDSPilotRMC
+  - AU14JobGOVFORDSPilotUPP
+  - AU14JobGOVFORDSPilotWYPMC
+  - AU14JobOPFORDSPilot
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutGunshipPilot
+  name: cmu-loadout-role-gunship-pilot
+  section: cmu-loadout-section-flight-crew
+  jobs:
+  - AU14JobGOVFORGunshipPilot
+  - AU14JobOPFORGunshipPilot
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutFighterPilot
+  name: cmu-loadout-role-fighter-pilot
+  section: cmu-loadout-section-flight-crew
+  jobs:
+  - AU14JobGOVFORFighterPilot
+  - AU14JobOPFORFighterPilot
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutFighterSystemsOfficer
+  name: cmu-loadout-role-fighter-systems-officer
+  section: cmu-loadout-section-flight-crew
+  jobs:
+  - AU14JobGOVFORFighterSystemsOfficer
+  - AU14JobOPFORFighterSystemsOfficer
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutDCC
+  name: cmu-loadout-role-dropship-crew-chief
+  section: cmu-loadout-section-flight-crew
+  jobs:
+  - AU14JobGOVFORDCC
+  - AU14JobGOVFORDCCRMC
+  - AU14JobGOVFORDCCUPP
+  - AU14JobGOVFORDCCWYPMC
+  - AU14JobOPFORDCC
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutVehicleCommander
+  name: cmu-loadout-role-vehicle-commander
+  section: cmu-loadout-section-vehicle-crew
+  jobs:
+  - AU14JobGOVFORVehicleCommander
+  - AU14JobOPFORVehicleCommander
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutVehicleCrewman
+  name: cmu-loadout-role-vehicle-crewman
+  section: cmu-loadout-section-vehicle-crew
+  jobs:
+  - AU14JobGOVFORVehicleCrewman
+  - AU14JobOPFORVehicleCrewman
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutMilitaryDoctor
+  name: cmu-loadout-role-medical-officer
+  section: cmu-loadout-section-support
+  jobs:
+  - AU14JobGOVFORMilitaryDoctor
+  - AU14JobOPFORMilitaryDoctor
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutNurse
+  name: cmu-loadout-role-nurse
+  section: cmu-loadout-section-support
+  jobs:
+  - AU14JobGOVFORNurse
+  - AU14JobOPFORNurse
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutMilitaryPoliceMan
+  name: cmu-loadout-role-military-policeman
+  section: cmu-loadout-section-support
+  jobs:
+  - AU14JobGOVFORMilitaryPoliceMan
+  - AU14JobOPFORMilitaryPoliceMan
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutEngineeringTech
+  name: cmu-loadout-role-engineering-technician
+  section: cmu-loadout-section-support
+  jobs:
+  - AU14JobGOVFOREngineeringTech
+  - AU14JobOPFOREngineeringTech
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutAuxTech
+  name: cmu-loadout-role-logistics-technician
+  section: cmu-loadout-section-support
+  jobs:
+  - AU14JobGOVFORAuxTech
+  - AU14JobOPFORAuxTech
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutMortarOperator
+  name: cmu-loadout-role-mortar-operator
+  section: cmu-loadout-section-support
+  jobs:
+  - CMUJobGOVFORMortarOperator
+  - CMUJobOPFORMortarOperator
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutDroneOperator
+  name: cmu-loadout-role-drone-operator
+  section: cmu-loadout-section-support
+  jobs:
+  - CMUJobGOVFORDroneOperator
+  - CMUJobOPFORDroneOperator
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutAuxSupportSynth
+  name: cmu-loadout-role-support-synthetic
+  section: cmu-loadout-section-support
+  jobs:
+  - AU14JobGOVFORAuxSupportSynth
+  - AU14JobGOVFORAuxSupportSynthRMC
+  - AU14JobGOVFORAuxSupportSynthUPP
+  - AU14JobOPFORAuxSupportSynth
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutWorkingJoe
+  name: cmu-loadout-role-working-joe
+  section: cmu-loadout-section-support
+  jobs:
+  - AU14JobGOVFORWorkingJoe
+  - AU14JobOPFORWorkingJoe
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutCombatCorrespondent
+  name: cmu-loadout-role-auxiliary-staff
+  section: cmu-loadout-section-support
+  jobs:
+  - AU14JobGOVFORCombatCorrespondent
+  - AU14JobOPFORCombatCorrespondent
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutSectionSergeant
+  name: cmu-loadout-role-section-sergeant
+  section: cmu-loadout-section-infantry-nco
+  jobs:
+  - AU14JobGOVFORSectionSergeant
+  - AU14JobGOVFORSectionSergeantRMC
+  - AU14JobGOVFORSectionSergeantUPP
+  - AU14JobGOVFORSectionSergeantWYPMC
+  - AU14JobGOVFORSectionSergeantCMBCIU
+  - AU14JobOPFORSectionSergeant
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutSquadSergeant
+  name: cmu-loadout-role-squad-leader
+  section: cmu-loadout-section-infantry-nco
+  jobs:
+  - AU14JobGOVFORSquadSergeant
+  - AU14JobGOVFORSquadSergeantRMC
+  - AU14JobGOVFORSquadSergeantUPP
+  - AU14JobGOVFORSquadSergeantWYPMC
+  - AU14JobGOVFORSquadSergeantCMBCIU
+  - AU14JobOPFORSquadSergeant
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutRadioTelephoneOperator
+  name: cmu-loadout-role-radio-telephone-operator
+  section: cmu-loadout-section-infantry-nco
+  jobs:
+  - AU14JobGOVFORRadioTelephoneOperator
+  - AU14JobGOVFORRadioTelephoneOperatorRMC
+  - AU14JobGOVFORRadioTelephoneOperatorUPP
+  - AU14JobGOVFORRadioTelephoneOperatorWYPMC
+  - AU14JobOPFORRadioTelephoneOperator
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutSquadRifleman
+  name: cmu-loadout-role-rifleman
+  section: cmu-loadout-section-line-infantry
+  jobs:
+  - AU14JobGOVFORSquadRifleman
+  - AU14JobGOVFORSquadRiflemanRMC
+  - AU14JobGOVFORSquadRiflemanUPP
+  - AU14JobGOVFORSquadRiflemanWYPMC
+  - AU14JobGOVFORSquadRiflemanCMBCIU
+  - AU14JobOPFORSquadRifleman
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutSquadAutomaticRifleman
+  name: cmu-loadout-role-automatic-rifleman
+  section: cmu-loadout-section-line-infantry
+  jobs:
+  - AU14JobGOVFORSquadAutomaticRifleman
+  - AU14JobGOVFORSquadAutomaticRiflemanRMC
+  - AU14JobGOVFORSquadAutomaticRiflemanUPP
+  - AU14JobGOVFORSquadAutomaticRiflemanWYPMC
+  - AU14JobOPFORSquadAutomaticRifleman
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutWeaponsSpecialist
+  name: cmu-loadout-role-weapons-specialist
+  section: cmu-loadout-section-line-infantry
+  jobs:
+  - AU14JobGOVFORWeaponsSpecialist
+  - AU14JobOPFORWeaponsSpecialist
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutSquadCombatTech
+  name: cmu-loadout-role-combat-technician
+  section: cmu-loadout-section-line-infantry
+  jobs:
+  - AU14JobGOVFORSquadCombatTech
+  - AU14JobGOVFORSquadCombatTechRMC
+  - AU14JobGOVFORSquadCombatTechUPP
+  - AU14JobGOVFORSquadCombatTechWYPMC
+  - AU14JobOPFORSquadCombatTech
+
+- type: cmuLoadoutCategory
+  id: CMULoadoutPlatoonCorpsman
+  name: cmu-loadout-role-hospital-corpsman
+  section: cmu-loadout-section-line-infantry
+  jobs:
+  - AU14JobGOVFORPlatoonCorpsman
+  - AU14JobGOVFORPlatoonCorpsmanRMC
+  - AU14JobGOVFORPlatoonCorpsmanUPP
+  - AU14JobGOVFORPlatoonCorpsmanWYPMC
+  - AU14JobGOVFORPlatoonCorpsmanCMBCIU
+  - AU14JobOPFORPlatoonCorpsman

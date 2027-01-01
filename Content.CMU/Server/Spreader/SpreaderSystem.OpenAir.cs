@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components;
 using Content.Shared.CMU14.ZLevels.Core;
 using Content.Shared.CMU14.ZLevels.Core.EntitySystems;
 using Content.Shared.Spreader;
@@ -27,6 +28,28 @@ public sealed partial class SpreaderSystem
     // CMU14 methods
     private bool CanSpreadOnOpenAir(TransformComponent xform, EdgeSpreaderPrototype prototype)
         => prototype.SpreadOnOpenAir && xform.MapUid is { } map && _zLevels.TryGetZNetwork(map, out _);
+
+    // CMU14 method: walkable planet roofs and multi-z grates set isSpace: true so atmos uses the map's ambient
+    // atmosphere. Only treat a tile as space-blocked when the spreader cannot occupy open air and the tile is
+    // either empty or actually exposed to a vacuum map atmosphere.
+    private bool IsBlockedBySpace(EntityUid? mapUid, TileRef tileRef, bool openAir)
+    {
+        if (!_turf.IsSpace(tileRef))
+            return false;
+
+        if (openAir)
+            return false;
+
+        if (!tileRef.Tile.IsEmpty &&
+            mapUid is { } map &&
+            TryComp<MapAtmosphereComponent>(map, out var mapAtmos) &&
+            !mapAtmos.Space)
+        {
+            return false;
+        }
+
+        return true;
+    }
 
     // CMU14 method: a hole to the level below, for spreaders with cmuBlockZOpenings: a fall-through tile (empty or
     // sealed open air), or an anchored entity opening (a pit, an open hatch) on an otherwise solid tile.

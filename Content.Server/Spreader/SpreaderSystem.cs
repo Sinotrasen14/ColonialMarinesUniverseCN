@@ -304,7 +304,7 @@ public sealed partial class SpreaderSystem : EntitySystem
             if (tileRef.Tile.IsEmpty && !openAir)
                 continue;
 
-            if (spreaderPrototype.PreventSpreadOnSpaced && _turf.IsSpace(tileRef) && !(openAir && tileRef.Tile.IsEmpty))
+            if (spreaderPrototype.PreventSpreadOnSpaced && IsBlockedBySpace(Transform(neighborEnt).MapUid, tileRef, openAir))
                 continue;
             if (spreaderPrototype.CMUBlockZOpenings && IsZOpening(neighborEnt, neighborGrid, neighborPos, tileRef))
                 continue;

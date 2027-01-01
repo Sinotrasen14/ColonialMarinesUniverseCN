@@ -64,12 +64,28 @@
   - type: Transform
 
 - type: entity
-  id: CMUShipWeaponSmoke
+  id: CMUShipWeaponCloudBase
+  abstract: true
   name: orbital smoke
   categories: [ HideSpawnMenu ]
   components:
   - type: Transform
     anchored: true
+  - type: Occluder
+  - type: Sprite
+    sprite: _RMC14/Effects/smoke.rsi
+    state: smoke2
+    color: "#adadad"
+  - type: TimedDespawn
+    lifetime: 60
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: CMUShipWeaponCloudBase
+  id: CMUShipWeaponSmoke
+  components:
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -82,16 +98,6 @@
         - MobMask
         layer:
         - MidImpassable
-  - type: Occluder
-  - type: Sprite
-    sprite: _RMC14/Effects/smoke.rsi
-    state: smoke2
-    color: "#adadad"
-  - type: TimedDespawn
-    lifetime: 60
-  - type: Tag
-    tags:
-    - HideContextMenu
 
 - type: entity
   parent: CMUShipWeaponSmoke
@@ -126,7 +132,8 @@
     color: "#75963c"
 
 - type: entity
-  parent: CMUShipWeaponSmoke
+  # EMS uses field membership for exposure. A collision fixture on every cell is redundant.
+  parent: CMUShipWeaponCloudBase
   id: CMUShipWeaponEmsCloud
   name: electromagnetic interference
   components:
@@ -224,14 +231,12 @@
 
 - type: cmuShipWeapon
   id: CMUPrecisionStrike
-  breachesCaveRoofs: true
   name: cmu-ship-weapons-precision
   blastRadius: 12
   maxIntensity: 70
 
 - type: cmuShipWeapon
   id: CMURailcannonStrike
-  breachesCaveRoofs: true
   name: cmu-ship-weapons-railcannon
   railDamage:
     types:

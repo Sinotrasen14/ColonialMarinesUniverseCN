@@ -12,6 +12,7 @@ public sealed partial class CMUExpeditionAgentComponent
     public string WeaponDecision = "primary";
     public string RocketDecision = "no-rocket-contact";
     public TimeSpan NextRocket;
+    public TimeSpan NextVehicleRocket;
     public int RocketsFired;
     public string GrenadeDecision = "idle";
     public int SmokesThrown;

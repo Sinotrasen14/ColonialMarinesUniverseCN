@@ -30,6 +30,9 @@ public sealed class CrtConsoleKit
     /// <summary>The screen behind the CRT tube; add this to the window's contents.</summary>
     public readonly Control Tube;
 
+    /// <summary>The tube's scanline pass. Hide it to follow the CRT-texture-on-menus option.</summary>
+    public readonly CrtScreenControl Screen;
+
     /// <param name="neutral">Plain white-on-grey scanlines instead of the theme's green, even with the theme off.</param>
     public CrtConsoleKit(bool neutral = false)
     {
@@ -57,14 +60,15 @@ public sealed class CrtConsoleKit
         // Reading surface, so no roll bar or grain.
         Tube = new CrtScreenContainer { HorizontalExpand = true, VerticalExpand = true };
         Tube.AddChild(screen);
-        Tube.AddChild(new CrtScreenControl
+        Screen = new CrtScreenControl
         {
             Source = screen,
             Phosphor = neutral ? Color.FromHex("#E6E6E6") : CrtTerminalPalette.Accent,
             Force = neutral,
             Roll = false,
             Grain = false,
-        });
+        };
+        Tube.AddChild(Screen);
     }
 
     /// <summary>The header strip: a heading and a subheading, with room on the right for <paramref name="right"/>.</summary>

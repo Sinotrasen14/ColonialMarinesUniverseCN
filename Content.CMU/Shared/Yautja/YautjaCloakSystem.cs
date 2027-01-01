@@ -12,10 +12,10 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
-using Content.Shared.Light.Components;
 using Content.Shared.Mobs;
 using Content.Shared.CMU14.DamageTracking;
 using Content.Shared.CMU14.Movement;
+using Content.Shared.CMU14.Weather;
 using Content.Shared.Mobs.Components;
 using Content.Shared._RMC14.Stealth;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
@@ -25,11 +25,8 @@ using Content.Shared._RMC14.Xenonids.Projectile.Spit.Charge;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Tag;
-using Content.Shared.Weather;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
-using Robust.Shared.Map;
-using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
@@ -42,9 +39,7 @@ public sealed partial class YautjaCloakSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -52,18 +47,10 @@ public sealed partial class YautjaCloakSystem : EntitySystem
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedWeatherSystem _weather = default!;
+    [Dependency] private CMUWeatherSystem _weather = default!;
     [Dependency] private YautjaPowerSystem _power = default!;
 
     private static readonly ProtoId<TagPrototype> HideContextMenuTag = "HideContextMenu";
-
-    // Rain weather only. New rain prototypes must be added here or the cloak ignores them.
-    private static readonly EntProtoId[] RainWeathers =
-    [
-        "RMCHybrisaRain", "RMCHybrisaRainLight", "RMCHybrisaRainVeryLight",
-        "RMCTrijentRainLight", "RMCStrataStorm", "RMCStrataStormLight",
-        "RMCStrataStormVeryLight", "CMUWeatherAcidRain",
-    ];
 
     public override void Initialize()
     {
@@ -116,7 +103,7 @@ public sealed partial class YautjaCloakSystem : EntitySystem
 
             // Rain flicker is edge triggered. The tell fires once per transition.
             if (TryComp<ThermalCloakUserComponent>(user, out var cloakUser)
-                && cloakUser.Malfunction != IsExposedToRain(user))
+                && cloakUser.Malfunction != _weather.IsRainedOn(user))
             {
                 cloakUser.Malfunction = !cloakUser.Malfunction;
                 if (cloakUser.Malfunction)
@@ -556,33 +543,6 @@ public sealed partial class YautjaCloakSystem : EntitySystem
         Dirty(bracer);
     }
 
-    private bool IsExposedToRain(EntityUid user)
-    {
-        var xform = Transform(user);
-        // Live weather status only. Maps without a rain event never reach the tile check.
-        var raining = false;
-        foreach (var proto in RainWeathers)
-        {
-            if (_weather.HasWeather(xform.MapID, proto))
-            {
-                raining = true;
-                break;
-            }
-        }
-
-        // No grid means floating free. Containers block the sky even on a grid.
-        if (!raining
-            || xform.GridUid is not { } gridUid
-            || _container.IsEntityInContainer(user)
-            || !TryComp<MapGridComponent>(gridUid, out var grid))
-        {
-            return false;
-        }
-
-        var tile = _map.GetTileRef(gridUid, grid, xform.Coordinates);
-        return _weather.CanWeatherAffect((gridUid, grid, CompOrNull<RoofComponent>(gridUid)), tile);
-    }
-
     public YautjaCloakDotBlocker? GetDamageOverTimeBlocker(EntityUid user)
     {
         if (HasComp<UserAcidedComponent>(user))
@@ -600,7 +560,7 @@ public sealed partial class YautjaCloakSystem : EntitySystem
             return YautjaCloakDotBlocker.Other;
         }
 
-        if (IsExposedToRain(user))
+        if (_weather.IsRainedOn(user))
             return YautjaCloakDotBlocker.Water;
 
         return null;

@@ -11,7 +11,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
 using Content.Shared.UserInterface;
 using Content.Shared.Weapons.Ranged.Components;
-using Content.Shared.Weapons.Ranged.Systems;
+// using Content.Shared.Weapons.Ranged.Systems; // CMU14
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Network;
@@ -24,7 +24,7 @@ public sealed partial class VehicleAmmoLoaderSystem : EntitySystem
 {
     [Dependency] private BulletBoxSystem _bulletBox = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private SharedGunSystem _gun = default!;
+    // [Dependency] private SharedGunSystem _gun = default!; // CMU14 - chambering belongs to the hardpoint.
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -676,7 +676,7 @@ public sealed partial class VehicleAmmoLoaderSystem : EntitySystem
                 CanLoadSlot(heldBox, ammoPrototype, ammo, hardpointAmmo, slot.SlotIndex),
                 _hardpointAmmo.HasUnloadRounds(hardpointAmmo, ammo, slot.SlotIndex),
                 slot.IsReadySlot,
-                slot.IsReadySlot ? _bulletBox.GetBoxForAmmo(ammo.Proto) : null)); // CMU14
+                slot.Rounds > 0 ? _bulletBox.GetBoxForAmmo(_hardpointAmmo.GetVariant(hardpointAmmo, ammo, slot.SlotIndex), ammoPrototype) : null)); // CMU14
         }
 
         return entries;
@@ -693,6 +693,7 @@ public sealed partial class VehicleAmmoLoaderSystem : EntitySystem
                heldBox.Amount > 0 &&
                ammoPrototype != null &&
                heldBox.BulletType == ammoPrototype &&
+               _hardpointAmmo.CanLoadVariant(hardpointAmmo, ammo, ammoSlot, heldBox.AmmoProto) && // CMU14
                _hardpointAmmo.HasLoadSpace(hardpointAmmo, ammo, ammoSlot);
     }
 
@@ -702,6 +703,9 @@ public sealed partial class VehicleAmmoLoaderSystem : EntitySystem
         VehicleHardpointAmmoComponent hardpointAmmo,
         int ammoSlot)
     {
+        if (!_hardpointAmmo.CanLoadVariant(hardpointAmmo, ammo, ammoSlot, box.AmmoProto)) // CMU14
+            return 0;
+
         return _hardpointAmmo.GetLoadAmount(hardpointAmmo, ammo, ammoSlot, box.Amount);
     }
 
@@ -729,15 +733,21 @@ public sealed partial class VehicleAmmoLoaderSystem : EntitySystem
         if (!_bulletBox.TryConsume(box, transferAmount))
             return;
 
+        // CMU14 - preserve variants in reserve magazines and consume only a successful transfer.
+        // // RMC14: swap the chambered shell type when loading into an empty ready slot,
+        // // so boxes like AP/HE/canister variants can all feed the same gun.
+        // if (ammoSlot == 0 && ammo.Count == 0 && box.Comp.AmmoProto is { } ammoProto)
+        //     _gun.SetBallisticProto((ammoUid, ammo), ammoProto);
+        //
+        // _hardpointAmmo.TryLoadIntoSlot((ammoUid, hardpointAmmo), ammo, ammoSlot, transferAmount);
+        if (!_hardpointAmmo.TryLoadIntoSlot((ammoUid, hardpointAmmo), ammo, ammoSlot, transferAmount, box.Comp.AmmoProto))
+        {
+            _bulletBox.TryAdd(box, transferAmount);
+            return;
+        }
+
         if (box.Comp.Amount <= 0)
             Del(box.Owner);
-
-        // RMC14: swap the chambered shell type when loading into an empty ready slot,
-        // so boxes like AP/HE/canister variants can all feed the same gun.
-        if (ammoSlot == 0 && ammo.Count == 0 && box.Comp.AmmoProto is { } ammoProto)
-            _gun.SetBallisticProto((ammoUid, ammo), ammoProto);
-
-        _hardpointAmmo.TryLoadIntoSlot((ammoUid, hardpointAmmo), ammo, ammoSlot, transferAmount);
 
         _popup.PopupEntity(Loc.GetString("rmc-vehicle-ammo-loader-loaded", ("amount", transferAmount), ("target", ammoUid)), loader, user);
     }
@@ -755,7 +765,7 @@ public sealed partial class VehicleAmmoLoaderSystem : EntitySystem
         if (transferAmount <= 0)
             return;
 
-        var unloadedAmount = SpawnUnloadedAmmo(user, refill, transferAmount, ammoSlot == 0 ? ammo.Proto : null); // CMU14
+        var unloadedAmount = SpawnUnloadedAmmo(user, refill, transferAmount, _hardpointAmmo.GetVariant(hardpointAmmo, ammo, ammoSlot)); // CMU14
         if (unloadedAmount <= 0)
             return;
 
@@ -767,14 +777,14 @@ public sealed partial class VehicleAmmoLoaderSystem : EntitySystem
     private int SpawnUnloadedAmmo(EntityUid user, RefillableByBulletBoxComponent refill, int amount, EntProtoId? chamberedProto) // CMU14 Method
     {
         // CMU14: chambered variant rounds unload as the shell box that loaded them, not the generic bullet type box
-        if (amount <= 0 || (_bulletBox.GetBoxForAmmo(chamberedProto) ?? refill.BulletType) is not { } prototype)
+        if (amount <= 0 || (_bulletBox.GetBoxForAmmo(chamberedProto, refill.BulletType) ?? refill.BulletType) is not { } prototype)
             return 0;
 
         var remaining = amount;
         var unloaded = 0;
         while (remaining > 0)
         {
-            var spawned = Spawn(prototype, Transform(user).Coordinates);
+            var spawned = SpawnAttachedTo(prototype, Transform(user).Coordinates);
             if (!TryComp(spawned, out BulletBoxComponent? box))
             {
                 _hands.PickupOrDrop(user, spawned);

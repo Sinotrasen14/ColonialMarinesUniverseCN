@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Client.Access.UI;
+using Content.Shared.Access;
 using Content.Client.Doors.Electronics;
 using Content.Shared.CMU14.Threats.Mobs.CLF;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
@@ -160,42 +161,41 @@ public sealed class CMUFieldOperationsTest : GameTest
         });
     }
 
-    [Test]
-    public async Task HumanCritGraceExpiresAndNeverDelaysDeath()
+    [TestCase("CMMobHuman")]
+    [TestCase("CMXenoDrone")]
+    public async Task CriticalAndLethalHitsTakeEffectImmediately(string prototype)
     {
         var map = await Pair.CreateTestMap();
-        EntityUid human = default;
         await Server.WaitAssertion(() =>
         {
-            human = SSpawnAtPosition("CMMobHuman", map.GridCoords);
-            var lethal = SSpawnAtPosition("CMMobHuman", map.GridCoords);
+            var mob = SSpawnAtPosition(prototype, map.GridCoords);
+            var lethal = SSpawnAtPosition(prototype, map.GridCoords);
             var threshold = Server.System<MobThresholdSystem>();
             var damage = Server.System<DamageableSystem>();
             var state = Server.System<MobStateSystem>();
-            Assert.That(threshold.TryGetThresholdForState(human, MobState.Critical, out var crit), Is.True);
+            Assert.That(threshold.TryGetThresholdForState(mob, MobState.Critical, out var crit), Is.True);
             Assert.That(threshold.TryGetThresholdForState(lethal, MobState.Dead, out var dead), Is.True);
             var hit = new DamageSpecifier();
             hit.DamageDict["Blunt"] = crit!.Value + 5;
-            damage.TryChangeDamage(human, hit, ignoreResistances: true);
-            Assert.That(state.IsAlive(human), Is.True);
-            Assert.That(SEntMan.HasComponent<InCriticalGraceComponent>(human), Is.True);
+            damage.TryChangeDamage(mob, hit, ignoreResistances: true);
+            Assert.That(state.IsCritical(mob), Is.True);
+            Assert.That(SEntMan.HasComponent<InCriticalGraceComponent>(mob), Is.False);
             hit.DamageDict["Blunt"] = dead!.Value + 5;
             damage.TryChangeDamage(lethal, hit, ignoreResistances: true);
             Assert.That(state.IsDead(lethal), Is.True);
         });
-        await Pair.RunTicksSync(90);
-        await Server.WaitAssertion(() => Assert.That(Server.System<MobStateSystem>().IsCritical(human), Is.True));
     }
 
     [Test]
-    public async Task OrdinaryXenoSpeechIsUnchanged()
+    public async Task OrdinaryXenoSpeechUsesHiveVocabularyAndPreservesCase()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var xeno = SSpawnAtPosition("CMXenoDrone", map.GridCoords);
             const string message = "BRO, landing zone, LZ, sniper and marines";
-            Assert.That(Server.System<CMChatSystem>().SanitizeMessageReplaceWords(xeno, message), Is.EqualTo(message));
+            Assert.That(Server.System<CMChatSystem>().SanitizeMessageReplaceWords(xeno, message),
+                Is.EqualTo("SISTER, landing zone, METAL BIRD PERCH, long spitter and tall hosts"));
         });
     }
 
@@ -274,16 +274,32 @@ public sealed class CMUFieldOperationsTest : GameTest
         await Client.WaitAssertion(() =>
         {
             using var menu = new DoorElectronicsConfigurationMenu();
-            menu.Reset(Client.ResolveDependency<IPrototypeManager>(), ["CMAccessColonyBrig", "CMAccessColonyArmory"]);
+            var prototypes = Client.ResolveDependency<IPrototypeManager>();
+            var access = prototypes.EnumeratePrototypes<AccessLevelPrototype>()
+                .Where(level => level.Name != null)
+                .Select(level => new ProtoId<AccessLevelPrototype>(level.ID))
+                .Order()
+                .ToList();
+            menu.Reset(prototypes, access);
+            menu.Measure(new Vector2(1280, 720));
+            menu.Arrange(Robust.Shared.Maths.UIBox2.FromDimensions(Vector2.Zero, menu.DesiredSize));
             var search = menu.FindControl<LineEdit>("AccessSearch");
             var levels = menu.FindControl<Control>("AccessLevelControlContainer").Children.OfType<AccessLevelControl>().Single();
             var brig = levels.ButtonsList["CMAccessColonyBrig"];
+            Assert.That(levels.ButtonsList.Count, Is.EqualTo(access.Count));
+            var viewport = menu.FindControl<ScrollContainer>("AccessScroll");
+            Assert.That(viewport.Size.Y, Is.GreaterThan(0), "The button grid can have size while clipped by an empty viewport.");
+            Assert.That(brig.Size.Y, Is.GreaterThan(0));
+            Assert.That(levels.ButtonsList.Values.First().Position.Y, Is.GreaterThanOrEqualTo(0));
             brig.Pressed = true;
             search.SetText("unmatched", invokeEvent: true);
             Assert.That(brig.Visible, Is.False);
             search.SetText("cmb warden", invokeEvent: true);
             Assert.That(brig.Visible, Is.True);
             Assert.That(brig.Pressed, Is.True);
+            menu.Reset(prototypes, access);
+            Assert.That(levels.ButtonsList["CMAccessColonyBrig"].Pressed, Is.True);
+            Assert.That(levels.ChildCount, Is.EqualTo(access.Count));
         });
     }
 

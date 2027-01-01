@@ -40,6 +40,7 @@
           tags:
           - RMCMagazinePistolMK45
   - type: AttachableHolder
+    allowSling: false # CMU14 - sidearm rails can still use a magnetic harness.
     slots:
       rmc-aslot-barrel:
         whitelist:

@@ -122,6 +122,13 @@ public sealed partial class AU14ShopkeeperVendorSystem : EntitySystem
             UpdateShopUi(uid, comp);
         }
     }
+    private bool TryWithdrawStock(EntityUid vendor, EntityUid item)
+    {
+        return !TerminatingOrDeleted(item) &&
+               _containers.TryGetContainer(vendor, AU14ShopkeeperVendorComponent.StockContainerName, out var stock) &&
+               stock.Contains(item) && _containers.Remove(item, stock);
+    }
+
     private void OnBuy(EntityUid uid, AU14ShopkeeperVendorComponent comp, AU14ShopkeeperBuyBuiMsg msg)
     {
         if (msg.Index < 0 || msg.Index >= comp.Listings.Count)
@@ -132,7 +139,7 @@ public sealed partial class AU14ShopkeeperVendorSystem : EntitySystem
         if (comp.InsertedCash < effectivePrice)
             return;
         var itemEntity = GetEntity(listing.ItemNet);
-        if (!Exists(itemEntity))
+        if (!TryWithdrawStock(uid, itemEntity))
         {
             comp.Listings.RemoveAt(msg.Index);
             UpdateShopUi(uid, comp);
@@ -151,9 +158,6 @@ public sealed partial class AU14ShopkeeperVendorSystem : EntitySystem
             Dirty(sellerIdCard, idCard);
         }
 
-        // Remove from stock container and place at vendor's location
-        if (_containers.TryGetContainer(uid, AU14ShopkeeperVendorComponent.StockContainerName, out var container))
-            _containers.Remove(itemEntity, container);
         _transform.SetCoordinates(itemEntity, Transform(itemEntity), Transform(uid).Coordinates);
         comp.Listings.RemoveAt(msg.Index);
         UpdateShopUi(uid, comp);
@@ -186,12 +190,8 @@ public sealed partial class AU14ShopkeeperVendorSystem : EntitySystem
             return;
         var listing = comp.Listings[msg.Index];
         var itemEntity = GetEntity(listing.ItemNet);
-        if (Exists(itemEntity))
-        {
-            if (_containers.TryGetContainer(uid, AU14ShopkeeperVendorComponent.StockContainerName, out var container))
-                _containers.Remove(itemEntity, container);
+        if (TryWithdrawStock(uid, itemEntity))
             _transform.SetCoordinates(itemEntity, Transform(itemEntity), Transform(uid).Coordinates);
-        }
         comp.Listings.RemoveAt(msg.Index);
         UpdateShopUi(uid, comp);
     }

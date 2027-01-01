@@ -74,11 +74,13 @@ void fragment() {
     highp float opacity = clamp(visibility * max(changing, moving * 0.2) + rainFlicker, 0.0, 1.0);
     highp float covered = mix(modernCovered, retroCovered, retro) * step(0.001, transition);
     // Match the reference's display-space fade; linear blending makes the faint body too bright.
-    highp vec3 bodyColor = zToSrgb(body).rgb;
+    // The composed body arrives premultiplied and goes out through a premultiplied blend. Skipping either
+    // step makes translucent gear pixels add light on top of the background.
+    highp vec3 bodyColor = zToSrgb(vec4(min(body.rgb / body.a, vec3(1.0)), 1.0)).rgb;
     highp vec3 fieldColor = mix(zToSrgb(background).rgb, bodyColor, opacity);
     highp vec3 color = mix(bodyColor, fieldColor, covered);
     // Match the webview's Prey red (#FA503A) and classic blue-white (#9ACFFF).
     highp vec3 glint = mix(vec3(250.0, 80.0, 58.0), vec3(154.0, 207.0, 255.0), retro) / 255.0;
     color = mix(color, glint, max(max(interference, seam * 0.9), sparks * 0.65));
-    COLOR = vec4(zFromSrgb(vec4(color, 1.0)).rgb, body.a);
+    COLOR = vec4(zFromSrgb(vec4(color, 1.0)).rgb * body.a, body.a);
 }

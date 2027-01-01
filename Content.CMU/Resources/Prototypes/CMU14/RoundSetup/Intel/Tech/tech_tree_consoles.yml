@@ -85,3 +85,12 @@
     blacklist:
       components:
       - Xeno
+
+- type: entity
+  parent: RMCTechTreeConsoleCLF
+  id: CMUTechTreeConsoleLGD
+  name: LGD tech tree console
+  description: An LGD tech console used to make tech purchases for the Legion of Golden Dragons.
+  components:
+  - type: TechControlConsole
+    team: lgd

@@ -1,3 +1,4 @@
+#if TOOLS && !FULL_RELEASE && !RELEASE // CMU14: never register the bulk map exporter in a packaged or release server.
 using System.Linq;
 using Content.Server.Administration;
 using Content.Shared.Administration;
@@ -24,6 +25,16 @@ public sealed partial class ResaveCommand : LocalizedCommands
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
+        // CMU14: require explicit local confirmation before loading any maps.
+        if (!CanExportMaps(shell, args))
+        {
+            shell.WriteError(Loc.GetString("cmu-resave-requires-confirmation"));
+            return;
+        }
+
+        var export = new ResPath($"/cmu-map-resaves/{Guid.NewGuid():N}");
+        var saved = 0;
+        // CMU14 end
         var loader = _entManager.System<MapLoaderSystem>();
 
         var opts = MapLoadOptions.Default with
@@ -55,27 +66,34 @@ public sealed partial class ResaveCommand : LocalizedCommands
                 continue;
             }
 
-            var map = result.Maps.First();
-
-            // Process deferred component removals.
-            _entManager.CullRemovedComponents();
-
-            if (_entManager.HasComponent<LoadedMapComponent>(map))
+            // CMU14: writing to /Maps would override packaged maps even if serialization fails.
+            try
             {
-                loader.TrySaveMap(map.Comp.MapId, fn);
-            }
-            else if (result.Grids.Count == 1)
-            {
-                loader.TrySaveGrid(result.Grids.First(), fn);
-            }
-            else
-            {
-                shell.WriteError($"Failed to resave {fn}");
-            }
+                var map = result.Maps.First();
 
-            loader.Delete(result);
+                // Process deferred component removals.
+                _entManager.CullRemovedComponents();
+
+                var output = ExportPath(export, fn);
+                // CMU14: loader.TrySaveMap(map.Comp.MapId, fn);
+                // CMU14: loader.TrySaveGrid(result.Grids.First(), fn);
+                var success = _entManager.HasComponent<LoadedMapComponent>(map)
+                    ? loader.TrySaveMap(map.Comp.MapId, output)
+                    : result.Grids.Count == 1 && loader.TrySaveGrid(result.Grids.First(), output);
+                if (success)
+                    saved++;
+                else
+                    shell.WriteError($"Failed to resave {fn}");
+            }
+            finally
+            {
+                loader.Delete(result);
+            }
+            // CMU14 end
         }
 
-        shell.WriteLine($"Resaved all maps");
+        // CMU14: shell.WriteLine($"Resaved all maps");
+        shell.WriteLine(Loc.GetString("cmu-resave-summary", ("saved", saved), ("total", files.Count), ("path", export.ToString())));
     }
 }
+#endif // CMU14

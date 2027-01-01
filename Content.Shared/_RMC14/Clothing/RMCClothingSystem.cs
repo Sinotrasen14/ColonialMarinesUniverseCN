@@ -39,6 +39,7 @@ public sealed partial class RMCClothingSystem : EntitySystem
         // this is here so clothing with ClothingRequireEquippedComponent can drop when required clothing is unequipped
         // ex: scout cloak should not stay on when they take off the armor required for it
         SubscribeLocalEvent<ClothingComponent, DroppedEvent>(OnDropped);
+        SubscribeLocalEvent<InventoryComponent, DidUnequipEvent>(OnRequiredSlotEmptied); // CMU14
 
         SubscribeLocalEvent<NoClothingSlowdownComponent, ComponentStartup>(OnNoClothingSlowUpdate);
         SubscribeLocalEvent<NoClothingSlowdownComponent, DidEquipEvent>(OnNoClothingSlowUpdate);
@@ -85,7 +86,7 @@ public sealed partial class RMCClothingSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        if (HasEquippedItemsWithinWhitelist(args.EquipTarget, ent.Comp.Whitelist))
+        if (HasEquippedItemsWithinWhitelist(args.EquipTarget, ent.Comp)) // CMU14
             return;
 
         args.Cancel();
@@ -104,7 +105,7 @@ public sealed partial class RMCClothingSystem : EntitySystem
 
             if (TryComp<ClothingRequireEquippedComponent>(contained, out var requiresEquipped) && requiresEquipped.AutoUnequip && _whitelist.IsWhitelistPassOrNull(requiresEquipped.Whitelist, ent.Owner))
             {
-                if (HasEquippedItemsWithinWhitelist(args.User, requiresEquipped.Whitelist))
+                if (HasEquippedItemsWithinWhitelist(args.User, requiresEquipped)) // CMU14
                     continue;
 
                 _inventory.TryUnequip(args.User, slot.ID);
@@ -112,8 +113,29 @@ public sealed partial class RMCClothingSystem : EntitySystem
         }
     }
 
-    private bool HasEquippedItemsWithinWhitelist(EntityUid uid, EntityWhitelist? whitelist)
+    // CMU14: quick equip moves the old armor to a hand without dropping it.
+    private void OnRequiredSlotEmptied(Entity<InventoryComponent> ent, ref DidUnequipEvent args)
     {
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        var slots = _inventory.GetSlotEnumerator(ent.Owner);
+        while (slots.MoveNext(out var slot))
+        {
+            if (TryComp<ClothingRequireEquippedComponent>(slot.ContainedEntity, out var required) &&
+                required.AutoUnequip && required.RequiredSlot == args.Slot)
+                _inventory.TryUnequip(ent.Owner, slot.ID);
+        }
+    }
+
+    private bool HasEquippedItemsWithinWhitelist(EntityUid uid, ClothingRequireEquippedComponent requirement)
+    {
+        var whitelist = requirement.Whitelist;
+        if (requirement.RequiredSlot is { } slotId)
+            return _inventory.TryGetSlotEntity(uid, slotId, out var item) &&
+                   _whitelist.IsWhitelistPassOrNull(whitelist, item.Value);
+        // CMU14 end
+
         foreach (var held in _hands.EnumerateHeld(uid))
         {
             if (_whitelist.IsWhitelistPassOrNull(whitelist, held))

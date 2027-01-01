@@ -95,6 +95,10 @@ insfor-sapper-atm-malfunction = ERROR: THIS DEVICE HAS MALFUNCTIONED. PLEASE CON
 insfor-sapper-console-drained = The console's funds drain away - {$amount} in cash spills out.
 insfor-sapper-asrs-drained = The ASRS account empties into your hands - {$amount} in cash.
 insfor-sapper-asrs-empty = This terminal has no funds to siphon.
+insfor-sapper-already-siphoning = This machine is already being siphoned.
+insfor-sapper-slot-empty = This slot machine has no funds to take.
+insfor-sapper-slot-panel-closed = You need to unscrew and open the maintenance panel before you can crack this machine open.
+insfor-sapper-slot-siphoned = The slot machine spits out {$amount} in cash.
 
 # Spy-camera network.
 device-frequency-prototype-name-surveillance-camera-clf = CLF Spy Cameras

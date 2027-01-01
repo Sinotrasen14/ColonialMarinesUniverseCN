@@ -2,7 +2,7 @@
   parent: ActionXenoBase
   id: CMUActionXenoZJump
   name: Z跳跃
-  description: 向上并向前跃起，若路径畅通则穿越到上方的Z层。
+  description: 向上并向前跃起，若路径畅通则穿越到上方的Z层。异形可以撞击炮艇，损坏其机体。
   components:
   - type: Action
     itemIconStyle: NoItem
