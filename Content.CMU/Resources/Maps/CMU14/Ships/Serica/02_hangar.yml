@@ -5,7 +5,7 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 2027-01-01T00:00:00
+  time: "2027-01-01T00:00:00"
   entityCount: 2882
 maps:
 - 1
@@ -5342,7 +5342,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 4.40625,17.15625
-- proto: CMStampCMO
+- proto: AU14StampCMO
   entities:
   - uid: 437
     components:
@@ -15935,7 +15935,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 18.5,-29.53125
-- proto: RMCCableCoil
+- proto: CMUCableThinLVStack
   entities:
   - uid: 2299
     components:

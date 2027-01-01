@@ -5,7 +5,7 @@ meta:
   engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 2027-01-01T00:00:00
+  time: "2027-01-01T00:00:00"
   entityCount: 2613
 maps:
 - 1
@@ -5532,7 +5532,7 @@ entities:
     - type: Transform
       parent: 2
       pos: -13.84375,8.28125
-- proto: CMStampASO
+- proto: AU14StampEO
   entities:
   - uid: 374
     components:
@@ -5541,7 +5541,9 @@ entities:
       pos: -18.28125,-4.1875
     - type: MetaData
       name: "Chief Engineer's rubber stamp"
-- proto: CMStampCMP
+    - type: Stamp
+      stampedName: stamp-component-stamped-name-cm-ce
+- proto: AU14StampCMP
   entities:
   - uid: 375
     components:
@@ -5559,7 +5561,7 @@ entities:
       pos: 15.71875,-29.1875
     - type: MetaData
       name: "W-Y Corporate Liaison's stamp"
-- proto: CMStampXO
+- proto: AU14StampAO
   entities:
   - uid: 377
     components:
@@ -5568,6 +5570,8 @@ entities:
       pos: -5.5,21.5
     - type: MetaData
       name: "Executive Officer's rubber stamp"
+    - type: Stamp
+      stampedName: stamp-component-stamped-name-cm-xo
 - proto: CMTableAlmayer
   entities:
   - uid: 378
@@ -15820,7 +15824,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 18.5,-23.5
-- proto: RMCCableCoil
+- proto: CMUCableThinLVStack
   entities:
   - uid: 2113
     components:
