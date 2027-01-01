@@ -77,7 +77,8 @@ public sealed class CMUWarriorLungePredictionTest : GameTest
         finally
         {
             await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(session, original));
-            await Pair.RunUntilSynced();
+            // A failed server tick can leave the client permanently behind during cleanup.
+            await Pair.RunTicksSync(5);
         }
     }
 
@@ -91,7 +92,7 @@ public sealed class CMUWarriorLungePredictionTest : GameTest
     [TestCase(5f, 0, true)]
     [TestCase(5f, 167, true)]
     [TestCase(5f, 300, true)]
-    public async Task ClientActionReplicatesOneGrabAndLateReportsCannotRestoreIt(float distance, int delayMs, bool moving)
+    public async Task ClientActionReplicatesOneGrabAndDuplicateRequestsCannotRestoreIt(float distance, int delayMs, bool moving)
     {
         var map = await Pair.CreateTestMap();
         var origin = map.GridCoords.Offset(new Vector2(0.5f, 0.5f));
@@ -103,7 +104,7 @@ public sealed class CMUWarriorLungePredictionTest : GameTest
         NetEntity netWarrior = default;
         NetEntity netMarine = default;
         NetEntity netAction = default;
-        GameTick clickTick = default;
+        CMUWarriorLungeRequest request = default!;
 
         try
         {
@@ -138,9 +139,10 @@ public sealed class CMUWarriorLungePredictionTest : GameTest
                 var action = actions.GetActions(CEntMan.GetEntity(netWarrior)).Single(a => actions.GetEvent(a) is XenoLungeActionEvent);
                 netAction = CEntMan.GetNetEntity(action);
                 var position = CEntMan.GetComponent<TransformComponent>(CEntMan.GetEntity(netMarine)).Coordinates;
-                clickTick = Client.System<SharedRMCLagCompensationSystem>().GetLastRealTick(null);
+                var clickTick = Client.System<SharedRMCLagCompensationSystem>().GetLastRealTick(null);
                 var input = new RequestPerformActionEvent(netAction, netMarine, CEntMan.GetNetCoordinates(position), clickTick);
-                CEntMan.RaisePredictiveEvent(new CMUWarriorLungeRequest(input, Client.ResolveDependency<IGameTiming>().CurTick, CEntMan.GetNetCoordinates(position)));
+                request = new CMUWarriorLungeRequest(input, Client.ResolveDependency<IGameTiming>().CurTick, CEntMan.GetNetCoordinates(position));
+                CEntMan.RaisePredictiveEvent(request);
             });
             for (var i = 0; i < Pair.SecondsToTicks(0.4f); i++)
             {
@@ -173,8 +175,8 @@ public sealed class CMUWarriorLungePredictionTest : GameTest
                 Assert.That(Server.System<PullingSystem>().TryStopPull(marine, SEntMan.GetComponent<PullableComponent>(marine), warrior), Is.True));
             await Client.WaitPost(() =>
             {
-                CEntMan.RaisePredictiveEvent(new XenoLungePredictedHitEvent(netMarine, clickTick));
-                CEntMan.RaisePredictiveEvent(new XenoLungePredictedHitEvent(netMarine, clickTick));
+                CEntMan.RaisePredictiveEvent(request);
+                CEntMan.RaisePredictiveEvent(request);
             });
             await Pair.RunSeconds(0.25f);
             await Server.WaitAssertion(() =>
@@ -188,7 +190,8 @@ public sealed class CMUWarriorLungePredictionTest : GameTest
         finally
         {
             await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(session, original));
-            await Pair.RunUntilSynced();
+            // A failed server tick can leave the client permanently behind during cleanup.
+            await Pair.RunTicksSync(5);
         }
     }
 }
