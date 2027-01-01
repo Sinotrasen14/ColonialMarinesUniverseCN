@@ -7,6 +7,15 @@ namespace Content.Shared._RMC14.Xenonids.ManageHive.Boons;
 
 public sealed partial class HiveBoonSystem
 {
+    private bool SericaGroundAssault
+    {
+        get
+        {
+            var query = EntityQueryEnumerator<Content.Shared.CMU14.Ship.Serica.CMUSericaGroundAssaultComponent>();
+            return query.MoveNext(out _, out _);
+        }
+    }
+
     // the takeover only ran when the weeds reached the tower or the tower broke. a cluster planted early
     // never got another look once the round passed the takeover time, so it had to be rebuilt by hand
     public void RetryClusterTowerTakeovers()

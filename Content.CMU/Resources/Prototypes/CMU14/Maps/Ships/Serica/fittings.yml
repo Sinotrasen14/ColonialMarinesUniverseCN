@@ -1,0 +1,5496 @@
+# CM-SS13 PR 13655. Native assets take precedence where a matching prototype exists.
+- type: entity
+  abstract: true
+  id: CMUSericaDeckMarking
+  components:
+  - type: Transform
+    anchored: true
+
+- type: entity
+  abstract: true
+  parent: CMUPropDenseBase
+  id: CMUSericaHullPanel
+  components:
+  - type: Airtight
+  - type: Occluder
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlatingStripedCorner83044a08
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlatingStripedCorner83044a08.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlatingStripedCornera85033b1
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlatingStripedCornera85033b1.png
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightRtube1ColorBB3F3F
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_259d2d927f6f
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#BB3F3F"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_259d2d927f6f
+      Off: serica_b13ca14a11a5
+      Empty: serica_97abe9f91a04
+      Burned: serica_94e2b0742a23
+      Broken: serica_ed6a26dfc586
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightRtube2ColorBB3F3F
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_d0615e5ab868
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#BB3F3F"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_d0615e5ab868
+      Off: serica_44819dfd6727
+      Empty: serica_fdf9bb388925
+      Burned: serica_d9b34c99ed6c
+      Broken: serica_964aa87bc99c
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlating2add3deec
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlating2add3deec.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlating255d3ed30
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlating255d3ed30.png
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBulb8ColorFF3B3B
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_cd13cbd1f86e
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 6
+    energy: 1
+    color: "#FF3B3B"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_cd13cbd1f86e
+      Off: serica_8712ba35fc63
+      Empty: serica_272f8a41cb2e
+      Burned: serica_d2a74b6b783b
+      Broken: serica_55ebb7d9f519
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaLightBulb8ColorFF3B3B
+  id: CMUSericaLightBulb8ColorFF3B3BTintFF3B3B
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#FF3B3B"
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaHazardSemiotic6a9e12d
+  name: "hazard semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a hazard. Watch out!"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_6a9e12df6279
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlating21c3a599c
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlating21c3a599c.png
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaDirtFloorTiles02ee2ff22
+  name: "dirt"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_02ee2ff22562
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlating269200b4c
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlating269200b4c.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlating21c067ba2
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlating21c067ba2.png
+
+- type: entity
+  parent: CMUBarrelBrown
+  id: CMUSericaBarrel
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_084e5916c5d9
+    noRot: true
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaYutaniOSServerBoxb7febca
+  name: "Yutani OS server box"
+  description: "Yutani OS is a proprietary operating system used by the Company to run most all of their servers, banking, and management systems. A code leak in 2144 led some amateur hackers to believe that Yutani OS is loosely based on the 2017 release of TempleOS. But the Company has refuted these claims."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_b7febca058bd
+
+- type: entity
+  parent: AirAlarm
+  id: CMUSericaAirAlarm
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/monitor.rsi
+    offset: 0,0
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightRtube8ColorBB3F3F
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_d2671ec869c0
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#BB3F3F"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_d2671ec869c0
+      Off: serica_a95877a38fa5
+      Empty: serica_7270f0247c08
+      Burned: serica_1604e8545999
+      Broken: serica_b42c5a45173d
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTilesc13a39417
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c13a394171dc
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTilesbda24d475
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_bda24d475550
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTilesa4ad32d12
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_a4ad32d121bd
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorOrangecornerSmoothe330acbe
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorOrangecornerSmoothe330acbe.png
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBtube8
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_4f5356571d47
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#D2E3EC"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_4f5356571d47
+      Off: serica_a95877a38fa5
+      Empty: serica_7270f0247c08
+      Burned: serica_1604e8545999
+      Broken: serica_b42c5a45173d
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBulb2ColorFF3B3B
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_412a5ec9569e
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 6
+    energy: 1
+    color: "#FF3B3B"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_412a5ec9569e
+      Off: serica_7fb073d97291
+      Empty: serica_811db41a73b2
+      Burned: serica_267290d0afb4
+      Broken: serica_9ccd8d5a8c7d
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaLightBulb2ColorFF3B3B
+  id: CMUSericaLightBulb2ColorFF3B3BTintFF3B3B
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#FF3B3B"
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles8583d9f45
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_8583d9f45e85
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaCableHorizontalFloorTiles8bc1d63b3
+  name: "cable horizontal"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_8bc1d63b3501
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles9adab5d06
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_9adab5d06390
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaNodeNSEWFloorTiles739153f9a
+  name: "node n s e w"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_739153f9a1d5
+
+- type: entity
+  parent: CMULifeSupportVent
+  id: CMUSericaVentPump1
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_b843c020f16d
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaNodeSWEFloorTiles749437edd
+  name: "node s w e"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_749437eddc30
+
+- type: entity
+  parent: CMULifeSupportVent
+  id: CMUSericaVentScrubber2
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_66f80d18fc64
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles80ff159be
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_80ff159be6ca
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBtube4
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_8dfeb7664950
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#D2E3EC"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_8dfeb7664950
+      Off: serica_980748d33fb9
+      Empty: serica_6ba021f7ac7e
+      Burned: serica_6f74f5adad9f
+      Broken: serica_1403100a2c9c
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTilesfc73d74c6
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_fc73d74c6f9b
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles77b017f9c
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_77b017f9c643
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaGenericFloorTiles5d1572961
+  name: "generic"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5d1572961676
+
+- type: entity
+  parent: CMUSericaGenericFloorTiles5d1572961
+  id: CMUSericaGenericFloorTiles5d1572961Tint5D524B9B
+  name: clutter
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#5D524B9B"
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorOrangecornerSmooth072ebadd
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorOrangecornerSmooth072ebadd.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlatingStripedCorner28ab52f0
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlatingStripedCorner28ab52f0.png
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightRtube4ColorBB3F3F
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_3a320cac1b38
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#BB3F3F"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_3a320cac1b38
+      Off: serica_980748d33fb9
+      Empty: serica_6ba021f7ac7e
+      Burned: serica_6f74f5adad9f
+      Broken: serica_1403100a2c9c
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaLargeStainFloorTiles2493bd49c
+  name: "large stain"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    state: serica_2493bd49caa5
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaCableVerticalFloorTiles43ad0e0ad
+  name: "cable vertical"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_43ad0e0add82
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBtube1
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_a5e3e7bf8f27
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#D2E3EC"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_a5e3e7bf8f27
+      Off: serica_b13ca14a11a5
+      Empty: serica_97abe9f91a04
+      Burned: serica_94e2b0742a23
+      Broken: serica_ed6a26dfc586
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBtube2
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_03350addc2f9
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#D2E3EC"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_03350addc2f9
+      Off: serica_44819dfd6727
+      Empty: serica_fdf9bb388925
+      Burned: serica_d9b34c99ed6c
+      Broken: serica_964aa87bc99c
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorBlack7179a194
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorBlack7179a194.png
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaShuttle6d41f3c
+  name: "shuttle"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_6d41f3cc4ef2
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaLargeStainFloorTilesa434ae86d
+  name: "large stain"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    state: serica_a434ae86d142
+
+- type: entity
+  parent: AU14VehicleSupplyConsoleUSCMLimited
+  id: CMUSericaComputerSupplyAsrsVehiclec0ab69fb
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - sprite: CMU14/Structures/Serica/powered_off.rsi
+      state: supply
+      map: ["computerLayerBody"]
+    - state: serica_c0ab69fba4b5
+      map: ["computerLayerScreen"]
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaPersonalEffect
+  id: CMUSericaBrokenM41APulseRifle9635725
+  name: "Broken M41A pulse rifle"
+  description: "An early M41A with a missing trigger and a bent barrel. It cannot fire."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_9635725c6766
+  - type: Item
+    size: Huge
+    sprite: _RMC14/Objects/Weapons/Guns/Rifles/m54cmk1.rsi
+  - type: Clothing
+    sprite: _RMC14/Objects/Weapons/Guns/Rifles/m54cmk1.rsi
+    slots: [Back, suitStorage]
+  - type: Wieldable
+
+- type: entity
+  parent: CMULifeSupportVent
+  id: CMUSericaVentPump2
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_b843c020f16d
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaNodeNESFloorTiles19add42c8
+  name: "node n e s"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_19add42c8638
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBulb4ColorFF3B3B
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_444390d62de9
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 6
+    energy: 1
+    color: "#FF3B3B"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_444390d62de9
+      Off: serica_e4f579fc249f
+      Empty: serica_01876f14bdad
+      Burned: serica_cd62ae54ee11
+      Broken: serica_fc639611ed40
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaLightBulb4ColorFF3B3B
+  id: CMUSericaLightBulb4ColorFF3B3BTintFF3B3B
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#FF3B3B"
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlating29434f574
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlating29434f574.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPlatingStripedCornerd88c37cc
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPlatingStripedCornerd88c37cc.png
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaEngineRouter5d3011b
+  name: "router"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_5d3011b5833a
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorOuterhullDirAlt2c73553f
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorOuterhullDirAlt2c73553f.png
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaEnginePropulsiond2923ce
+  name: "propulsion"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_d2923ced5888
+
+- type: entity
+  parent: CMUPropBase
+  id: CMUSericaSericaObjectsa22a06057
+  name: "serica"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    state: serica_a22a06057f9e
+
+- type: entity
+  parent: CMUShipWeaponGun
+  id: CMUSericaBattery8
+  name: point-defense turret
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    state: serica_a22a06057f9e
+    noRot: true
+    offset: 0.0,0.625
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaEngineHeatere37de4b
+  name: "heater"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_e37de4b8ed9e
+
+- type: entity
+  parent: CMDoubleDoorCommandGovforLocked
+  id: CMUSericaDoubleDoorCommandGovforLockedCommandSolid
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/Double/command_solid.rsi
+
+- type: entity
+  parent: CMFilingCabinetChest
+  id: CMUSericaCMFilingCabinetChestTintE78738
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#E78738"
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaMaximumEffortBanner1c81792
+  name: "Maximum Effort banner"
+  description: "This banner depicts Delta Squad's motto. The Marines of Delta Squad adopted it after picking an old bomber movie for movie night a while back."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings96x32.rsi
+    layers:
+    - state: serica_1c81792abb9e
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorOuterhullDirAlte4af88e8
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorOuterhullDirAlte4af88e8.png
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaUSCMPoster41973f5
+  name: "USCM Poster"
+  description: "A deeply faded poster of a group of glamorous Colonial Marines in uniform. Probably taken pre-Alpha."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_41973f51183e
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaHappyBirthdaySteveBannercb70bdd
+  name: "Happy Birthday Steve banner"
+  description: "A depressing looking paper banner wishing someone named Steve a happy birth ay."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings96x32.rsi
+    layers:
+    - state: serica_cb70bdd2a501
+
+- type: entity
+  parent: CMUSericaPersonalEffect
+  id: CMUSericaTornMagazinePageab93e0f
+  name: "torn magazine page"
+  description: "Hubba hubba."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_ab93e0f5d2b1
+
+- type: entity
+  parent: CMUSericaPublication
+  id: CMUSericaOrientationcad4ae9
+  name: "USCM post-hypersleep orientation pamphlet"
+  description: "A small USCM pamphlet issued to waking marines as a refresher for temporary hypersleep amnesia. The cover reads: 'Welcome Back, Marine.'"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_cad4ae9a6289
+    - map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamped
+      sprite: _RMC14/Objects/Misc/paper.rsi
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: cmu-serica-manual-welcome
+    contentSize: 12000
+
+- type: entity
+  parent: RMCMagazineBootsN54
+  id: CMUSericaBoots54
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_6a14db4e8de5
+    noRot: true
+
+- type: entity
+  parent: RMCPlushieGnarpGnarp
+  id: CMUSericaGnarp
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c5a8ed79e9e4
+    noRot: true
+
+- type: entity
+  parent: AU14GuidebookSOP
+  id: CMUSericaTheMarineRanksUnitedStatesColonib71cc3d
+  name: "The Marine Ranks: United States Colonial Marines Chain of Command and Ranking"
+  description: "This book contains information regarding all ranks inside the United States Colonial Marines force, and its consequent chain of command."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_b71cc3d773c0
+
+- type: entity
+  parent: RMCCurtainGreen
+  id: CMUSericaRMCCurtainGreenTintACD1E9C8
+  name: shower curtain
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#ACD1E9C8"
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaUnitedStatesColonialMarineCorpsFb9fc8e5
+  name: "United States Colonial Marine Corps flag"
+  description: "A flag of the United States Colonial Marine Corps. Inspires patriotism, fear, or revulsion depending on the viewer's political leanings."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings96x32.rsi
+    layers:
+    - state: serica_b9fc8e557fa8
+
+- type: entity
+  parent: CMDoubleDoorGovforGlassLocked
+  id: CMUSericaDoubleDoorGovforGlassLockedPreparations
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/Double/preparations.rsi
+  - type: Door
+    occludes: false
+
+- type: entity
+  parent: CMULifeSupportVent
+  id: CMUSericaVentPump4
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_b843c020f16d
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaOilFloorTilesabc7f09c2
+  name: "oil"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_abc7f09c259a
+
+- type: entity
+  parent: CMUSericaOilFloorTilesabc7f09c2
+  id: CMUSericaOilFloorTilesabc7f09c2Tint030303
+  name: motor oil
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#030303"
+
+- type: entity
+  parent: CMUSericaRefuse
+  id: CMUSericaKeplerWrapper079875e
+  name: "Kepler wrapper"
+  description: "This is rubbish."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_079875ee7960
+
+- type: entity
+  parent: CMUSericaRefuse
+  id: CMUSericaSemkiPack50aa238
+  name: "Semki pack"
+  description: "This is rubbish."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_50aa23846a4f
+
+- type: entity
+  parent: RMCHippieGlassesSunset
+  id: CMUSericaMalfunctioningARVisor009af13
+  name: "malfunctioning AR visor"
+  description: "Someone tried to watch a black-market Arcturian blue movie on this augmented-reality headset and now it's useless. Unlike you, Disco will never die.\\nThere's some kind of epilepsy warning sticker on the side."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_009af13b4825
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaDirtFloorTiles27a788ca3
+  name: "dirt"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_27a788ca3069
+
+- type: entity
+  parent: CMUTacticalMapTableGovfor
+  id: CMUSericaPropAlmayerCICmap57d16346
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_57d16346ebaa
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: RMCArcade
+  id: CMUSericaComputerArcade11cd84d2
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - sprite: CMU14/Structures/Serica/powered_off.rsi
+      state: arcade
+      map: ["base"]
+    - state: serica_11cd84d22975
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMAirlockGovfor
+  id: CMUSericaDoorPersonal
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/personal_door.rsi
+
+- type: entity
+  parent: CMLinenBinFilled
+  id: CMUSericaLinen
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/linen.rsi
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaNorthFloorTiles191d64772
+  name: "north"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_191d64772532
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRampbottom15a33782
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRampbottom15a33782.png
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaPerspectiveFloorTiles1ed88b4f7
+  name: "perspective"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_1ed88b4f7900
+
+- type: entity
+  parent: CMDoubleDoorGovforGlassLocked
+  id: CMUSericaDoubleDoorGovforGlassLockedAlmayerGlass
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/Double/almayer_glass.rsi
+  - type: Door
+    occludes: false
+
+- type: entity
+  parent: CMUSericaRefuse
+  id: CMUSericaCrumbledUSCMMRE61833d7
+  name: "crumbled USCM MRE"
+  description: "It has done its part for the USCM. Have you?"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_61833d792d79
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaUSCMPoster338522f
+  name: "USCM Poster"
+  description: "The symbol of the United States Colonial Marines corps."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_338522f3f40c
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaStairsFloorTilesc2e2eb94f
+  name: "stairs"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c2e2eb94f63c
+
+- type: entity
+  parent: RMCMarineUniformDressEnlisted
+  id: CMUSericaMarineFormalServiceSkirtUniformfff1b4c
+  name: "marine formal service skirt uniform"
+  description: "A steel grey skirt paired with a formal shirt typically worn by marines of the USCM. Practical, while still being more formal than the standard service uniform."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_fff1b4c8c311
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaRichardTheTiger7b9d494
+  name: "Richard the tiger"
+  description: "A beat-up, beer-stained tiger rug in gloriously tacky polyester. Someone's written 'From Thedus, with love <3' on the tag in Sharpie."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_7b9d494887f0
+
+- type: entity
+  parent: CMPlushieBase
+  id: CMUSericaCMPlushieTherapyTintFC5274
+  name: red therapy plush
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    state: therapy
+    color: "#FC5274"
+
+- type: entity
+  parent: RMCHeadUshanka
+  id: CMUSericaBearPeltHate2e7a02
+  name: "bear pelt hat"
+  description: "Fuzzy."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_e2e7a021329d
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaPointDefenseTurreta22a060
+  name: "point-defense turret"
+  description: "A twin-barreled gun mount on the Serica's outer hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_a22a06057f9e
+
+- type: entity
+  parent: CMUSericaSupplyDropPad
+  id: CMUSericaSupplyDropPadDelta
+  suffix: USS Serica, Delta
+  components:
+  - type: SupplyDropPad
+    squad: SquadDelta
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_cc08ea84ab9d
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaSupplyDropPad
+  id: CMUSericaSupplyDropPadCharlie
+  suffix: USS Serica, Charlie
+  components:
+  - type: SupplyDropPad
+    squad: SquadCharlie
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_1d8cf5ca134c
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaSupplyDropPad
+  id: CMUSericaSupplyDropPadBravo
+  suffix: USS Serica, Bravo
+  components:
+  - type: SupplyDropPad
+    squad: SquadBravo
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c656b404d0c7
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaSupplyDropPad
+  id: CMUSericaSupplyDropPadAlpha
+  suffix: USS Serica, Alpha
+  components:
+  - type: SupplyDropPad
+    squad: SquadAlpha
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_3a25c3908a7f
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: BaseItem
+  id: CMUSericaBrownFacepaint3356354
+  name: "brown facepaint"
+  description: "Paint, for your face. This brown facepaint is perfect for drawing menacing stripes across your face. Wipe it off your face with some paper if you need to."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_3356354b4d40
+  - type: CMUSericaDevice
+    kind: Facepaint
+
+- type: entity
+  parent: CMUSericaSupplyDropPad
+  id: CMUSericaSupplyDropPadEcho
+  suffix: USS Serica, Echo
+  components:
+  - type: SupplyDropPad
+    squad: SquadEcho
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_e9b5c9141b66
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMWindoor
+  id: CMUSericaDoorWindoorLeft
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/windoor_left.rsi
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaUSCMRequisitionsOfficeGuidelinesb2d4e50
+  name: "USCM Requisitions Office Guidelines"
+  description: "1. You are not entitled to service or equipment. Attachments are a privilege, not a right.\\n 2. You must be fully dressed to obtain service. Cryosleep underwear is non-permissible.\\n 3. The Quartermaster has the final say and the right to decline service. Only the Acting Commanding Officer may override their decisions.\\n 4. Please treat your Requisitions staff with respect. They work hard."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_b2d4e5066a5e
+
+- type: entity
+  parent: RMCTentUNMCExtendedReqFolded
+  id: CMUSericaReqTent
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_3f1bb2de5b00
+    noRot: true
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorPurpledc3d8cb1
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorPurpledc3d8cb1.png
+
+- type: entity
+  parent: CMDrinkCanBeerLite
+  id: CMUSericaAspen354676e
+  name: "Weyland-Yutani Aspen Beer"
+  description: "Pretty good when you get past the fact that it tastes like piss. Canned by the Weyland-Yutani Corporation."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/aspen.rsi
+    layers:
+    - state: icon
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: Solution
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: Beer
+        Quantity: 50
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBulb1
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_c30b651f36a1
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 6
+    energy: 1
+    color: "#FFEFD2"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_c30b651f36a1
+      Off: serica_d8f6e365ae02
+      Empty: serica_764043fb0ce5
+      Burned: serica_0b8858e31fa5
+      Broken: serica_c36605fd305b
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMAirlockGovforGlassLocked
+  id: CMUSericaDoorPrep
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/prep_door.rsi
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaWallCalendar1bad981
+  name: "wall calendar"
+  description: "Classic office decoration and a place to stare at maniacally."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_1bad9819b363
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorOuterhullDirAlt94c2ded7
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorOuterhullDirAlt94c2ded7.png
+
+- type: entity
+  parent: BaseItem
+  id: CMUSericaEFTPOSScannerff56d2c
+  name: "EFTPOS scanner"
+  description: "Swipe your ID card to make purchases electronically."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_ff56d2c71008
+  - type: CMUSericaDevice
+    kind: Checkout
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaUnitedAmericasFlag8d9aeef
+  name: "United Americas flag"
+  description: "A flag of the United Americas. Inspires patriotism, fear, or revulsion depending on the viewer's political leanings."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings96x32.rsi
+    layers:
+    - state: serica_8d9aeef351ea
+
+- type: entity
+  parent: CMBarricadeFolding
+  id: CMUSericaFoldingBarricade
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/barrier.rsi
+    layers:
+    - state: folding_0
+    - state: DamageOverlay_0
+      map: [ "enum.RMCDamageOverlayVisuals.DamageOverlay" ]
+      sprite: _RMC14/Structures/Walls/Barricades/folding_cracks.rsi
+    - map: [ "acided" ]
+
+- type: entity
+  parent: CMUSericaPersonalEffect
+  id: CMUSericaM56DHeavyMachineGund4d89d0
+  name: "M56D heavy machine gun"
+  description: "An M56D heavy machine gun, minus the tripod. Good luck keeping it steady."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x32.rsi
+    layers:
+    - state: serica_d4d89d02053b
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaPointDefenseTurretde66710
+  name: "point-defense turret"
+  description: "A twin-barreled gun mount on the Serica's outer hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_de66710485dc
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaMedicalSemiotic335036e
+  name: "medical semiotic"
+  description: "Semiotic Standard denoting the nearby presence of a medbay."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_335036e4f320
+
+- type: entity
+  parent: CMBarricadeTurnstile
+  id: CMUSericaTurnstile6674894
+  name: medical turnstile
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/barrier.rsi
+    layers:
+    - state: turnstile_med
+    - map: [ "acided" ]
+  - type: CMUSericaTurnstile
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles5827be5de
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5827be5ded03
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles237642aea
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_237642aea4d3
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles6279a7330
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_6279a7330ab7
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaStairsFloorTiles3dcb3b314
+  name: "stairs"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_3dcb3b314261
+
+- type: entity
+  parent: CMDoubleDoorMedicalGovforGlass
+  id: CMUSericaDoubleDoorMedicalGovforGlassMedicalDouble
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/medical_double.rsi
+  - type: Door
+    occludes: false
+
+- type: entity
+  parent: RMCTelecomSensorComputer
+  id: CMUSericaComputerTelecommsMonitor9b639f60
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - sprite: CMU14/Structures/Serica/powered_off.rsi
+      state: comm_monitor
+      map: ["base"]
+    - state: serica_9b639f609ca5
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaFreezerFloorTilesb43d585ae
+  name: "freezer"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_b43d585ae430
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTilesccb5b19d0
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_ccb5b19d01c6
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles016a10277
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_016a1027744e
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorDarkSterile2e198e859
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorDarkSterile2e198e859.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenSide0d7ee044
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenSide0d7ee044.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenCornercf2fe9b0
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenCornercf2fe9b0.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenCorneracfed53c
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenCorneracfed53c.png
+
+- type: entity
+  parent: RMCPatchMedic
+  id: CMUSericaMedicPatch
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_56eb6e5c5e49
+    noRot: true
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaBoxOfBloodBagsf1260ca
+  name: "box of blood bags"
+  description: "This box can hold all kinds of blood bags."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_f1260cabc202
+  - type: Storage
+    maxItemSize: Normal
+    whitelist:
+      components: [BloodPack]
+    grid:
+    - 0,0,13,3
+  - type: StorageFill
+    contents:
+    - id: CMBloodPack
+      amount: 7
+
+- type: entity
+  parent: RMCTentUNMCStandardMedicalFolded
+  id: CMUSericaMedicalTent
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_9d165d5691c3
+    noRot: true
+
+- type: entity
+  parent: RMCTelecomSensorComputer2
+  id: CMUSericaComputerTelecommsServer36830f78
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - sprite: CMU14/Structures/Serica/powered_off.rsi
+      state: comm_logs
+      map: ["base"]
+    - state: serica_36830f7874a8
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaCryoCell579f8ca
+  name: "cryo cell"
+  description: "A donation from the old A.W. project, using cryogenic technology. It slowly heals whoever is inside the tube."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    offset: 0,0.5
+    sprite: CMU14/Structures/Serica/medical.rsi
+    layers:
+    - state: cell-off-empty
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: cell-off-empty }
+          Loaded: { state: cell-off-occupied }
+          Active: { state: cell-on-occupied }
+  - type: CMUSericaDevice
+    kind: Cryo
+  - type: ContainerContainer
+    containers:
+      serica-feed: !type:Container
+      serica-patient: !type:ContainerSlot
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTiles01c4a19f0
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_01c4a19f010a
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTiles87a51a233
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_87a51a233bcb
+
+- type: entity
+  parent: RMCAirlockLifeboat
+  id: CMUSericaDoorLifeboatBlast
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/lifeboat_blast.rsi
+
+- type: entity
+  parent: RMCTelecomSensorComputer3
+  id: CMUSericaComputerTelecommsTraffic45b23fc9
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - sprite: CMU14/Structures/Serica/powered_off.rsi
+      state: comm_traffic
+      map: ["base"]
+    - state: serica_45b23fc99906
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTiles5ac068264
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5ac068264380
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTilescad564492
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_cad56449276a
+
+- type: entity
+  parent: CMAirlockMedicalGovforLocked
+  id: CMUSericaDoorMedical
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/airlock_medical.rsi
+
+- type: entity
+  parent: RMCDropshipAttachmentParaDrop
+  id: CMUSericaDropshipEquipmentParadropSystem207053e5
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_207053e55cdf
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaTankStorageUnitbf2c9cc
+  name: "tank storage unit"
+  description: "A simple yet bulky storage device for gas tanks. Has room for up to ten oxygen tanks, and ten phoron tanks."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_bf2c9cc1f979
+  - type: CMUSericaDevice
+    kind: Oxygen
+  - type: ContainerContainer
+    containers:
+      serica-feed: !type:Container
+      serica-patient: !type:ContainerSlot
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenCorner6d08ce4b
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenCorner6d08ce4b.png
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTilesd85e3ee12
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_d85e3ee1273d
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTiles9b0904730
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_9b0904730467
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenSide029c4fa5
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenSide029c4fa5.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenCornerd34ed5df
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenCornerd34ed5df.png
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaOsteomimeticLatticeFabricatorbe45876
+  name: "osteomimetic lattice fabricator"
+  description: "Often called the bone gel refiller by those unable to pronounce its full name, this machine synthesizes and stores bone gel for later use. A slot in the front allows you to insert a bone gel bottle to refill it."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_be4587651203
+  - type: CMUSericaDevice
+    kind: Gel
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+
+- type: entity
+  parent: CMAirlockMedicalGovforGlassLocked
+  id: CMUSericaDoorMedicalGlass
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/medi_door_glass.rsi
+
+- type: entity
+  parent: CMAirlockGovforGlass
+  id: CMUSericaDoorEvacuation
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/escape_pod_door_black.rsi
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenSide81f71dfe
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenSide81f71dfe.png
+
+- type: entity
+  parent: CMUPropBase
+  id: CMUSericaSericaObjectsde6671048
+  name: "serica"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    state: serica_de66710485dc
+
+- type: entity
+  parent: CMUShipWeaponGun
+  id: CMUSericaBattery4
+  name: point-defense turret
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    state: serica_de66710485dc
+    noRot: true
+    offset: -0.125,0.625
+
+- type: entity
+  parent: CMULifeSupportVent
+  id: CMUSericaVentScrubber4
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_66f80d18fc64
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTiles9e9955625
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_9e9955625e66
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTiles4988cece6
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_4988cece67e5
+
+- type: entity
+  parent: CMULifeSupportVent
+  id: CMUSericaVentPump8
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_b843c020f16d
+    noRot: true
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTilesc295219f4
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c295219f4166
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTileseb420052e
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_eb420052e650
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTiles3ff449ede
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_3ff449ede342
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaMedicalDecalsFloorTiles39d83e962
+  name: "medical decals"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_39d83e962705
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightTube8
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_e4faa007ce64
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#FFEFD2"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_e4faa007ce64
+      Off: serica_a95877a38fa5
+      Empty: serica_7270f0247c08
+      Burned: serica_1604e8545999
+      Broken: serica_b42c5a45173d
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaPublication
+  id: CMUSericaEVAGearAndYouNotSpendingAllDayInb5c6fe8
+  name: "EVA Gear and You: Not Spending All Day Inside"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_b5c6fe8447a0
+    - map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamped
+      sprite: _RMC14/Objects/Misc/paper.rsi
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: cmu-serica-manual-eva
+    contentSize: 12000
+
+- type: entity
+  parent: CMUSericaPublication
+  id: CMUSericaUSCMOrbitalBombardmentSystemManu73996cc
+  name: "USCM Orbital Bombardment System Manual"
+  description: "This book contains instructions on how to operate a standard-issue United States Colonial Marines Orbital Artillery Cannon."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_73996cc6c2a7
+    - map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamped
+      sprite: _RMC14/Objects/Misc/paper.rsi
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: cmu-serica-manual-orbital
+    contentSize: 12000
+
+- type: entity
+  parent: AU14GuidebookLawMarine
+  id: CMUSericaBureaucracyAndPaperworkingEverytb71cc3d
+  name: "Bureaucracy and paperworking: Everything You Need to Know"
+  description: "A book containing all kinds of knowledge and pre-made formularies for the writing of important documents. You need it? This book has it."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_b71cc3d773c0
+
+- type: entity
+  parent: CMUSericaPublication
+  id: CMUSericaAPLURipleyConstructionAndOperati921f2b8
+  name: "APLU \"Ripley\" Construction and Operation Manual"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_921f2b89bd62
+    - map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamped
+      sprite: _RMC14/Objects/Misc/paper.rsi
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: Paper
+    content: cmu-serica-manual-ripley
+    contentSize: 12000
+
+- type: entity
+  parent: CMDoubleDoorEngineerGovforGlassLocked
+  id: CMUSericaDoubleDoorEngineerGovforGlassLockedEngineerGlass
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/Double/engineer_glass.rsi
+  - type: Door
+    occludes: false
+
+- type: entity
+  parent: CMAirlockEngineerGovforGlassLocked
+  id: CMUSericaDoorEngineering
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/engi_door.rsi
+
+- type: entity
+  parent: CMUStationAlertComputer
+  id: CMUSericaPowerMonitor3972d84d
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_3972d84dd317
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: RMCComputerIntelGovfor
+  id: CMUSericaComputerDiskReader5ebff18c
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5ebff18cdabc
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaAlmayerFloorTilesd533c4ff5
+  name: "almayer"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_d533c4ff5c59
+
+- type: entity
+  parent: DisposalTrunk
+  id: CMUSericaTrunk
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/trunk.rsi
+    layers:
+    - state: pipe-t
+      map: ["pipe"]
+
+- type: entity
+  parent: CMUSericaRefuse
+  id: CMUSericaCeramicPlatecf26786
+  name: "ceramic plate"
+  description: "A ceramic plate, it doesn't seem like it's done its patriotic duty of being a stand for food yet. Now that you look at it, this might make a good throwing weapon..."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_cf26786daedf
+
+- type: entity
+  parent: RMCKitchenReagentGrinder
+  id: CMUSericaJuicer
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/juicer.rsi
+
+    layers:
+    - state: juicer1
+      map: ["grinder"]
+  - type: ContainerFill
+    containers:
+      beakerSlot:
+      - CMBeakerLarge
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaStairsFloorTilesd0b21ebb4
+  name: "stairs"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_d0b21ebb485b
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaNorthwestFloorTilesa8e459142
+  name: "northwest"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_a8e459142cff
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles17cc9cb21
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_17cc9cb2136f
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaGibber14ed304
+  name: "Gibber"
+  description: "The name isn't descriptive enough?"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    layers:
+    - state: grinder
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: grinder }
+          Loaded: { state: grinder }
+          Active: { state: grinders }
+  - type: CMUSericaDevice
+    kind: Gibber
+  - type: ContainerContainer
+    containers:
+      serica-feed: !type:Container
+      serica-patient: !type:ContainerSlot
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaPerspectiveFloorTilese82cfb5f3
+  name: "perspective"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_e82cfb5f3fc1
+
+- type: entity
+  parent: CMAirlockGovforLocked
+  id: CMUSericaDoorShip
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/airlock_almayer.rsi
+
+- type: entity
+  parent: RMCTentUNMCExtendedMessFolded
+  id: CMUSericaMessTent
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_f8ab4de3a286
+    noRot: true
+
+- type: entity
+  parent: RMCCrateFreezer
+  id: CMUSericaFoodCart
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/foodcart.rsi
+  - type: Icon
+    sprite: CMU14/Structures/Serica/foodcart.rsi
+    state: icon
+
+- type: entity
+  parent: RMCSyntheticMaintenanceStation
+  id: CMUSericaSynthRepair
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/repair.rsi
+    noRot: false
+
+- type: entity
+  parent: AU14FlagCarriableUA
+  id: CMUSericaUAFlag
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/flag.rsi
+    noRot: true
+
+- type: entity
+  parent: RMCTentUNMCStandardCommandFolded
+  id: CMUSericaCommandTent
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_38ea041ec6e0
+    noRot: true
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaNodeSEFloorTiles2984b62ab
+  name: "node s e"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_2984b62ab921
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles69ed80928
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_69ed8092822f
+
+- type: entity
+  parent: CMAirlockGovforGlass
+  id: CMUSericaDoorShipGlass
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/airlock_almayer_glass.rsi
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBbulb8
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_586e0b909d1a
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 6
+    energy: 1
+    color: "#D2E3EC"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_586e0b909d1a
+      Off: serica_8712ba35fc63
+      Empty: serica_5183eb072b6c
+      Burned: serica_d2a74b6b783b
+      Broken: serica_55ebb7d9f519
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaEvidenceBagBox67d6953
+  name: "evidence bag box"
+  description: "A box claiming to contain evidence bags."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_67d6953d2dd6
+  - type: Storage
+    maxItemSize: Large
+    grid:
+    - 0,0,13,3
+  - type: StorageFill
+    contents:
+    - id: CMUSericaEvidenceBag
+      amount: 6
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBbulb1
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_31cbefe02a7f
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 6
+    energy: 1
+    color: "#D2E3EC"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_31cbefe02a7f
+      Off: serica_d8f6e365ae02
+      Empty: serica_47e9e1e86bf3
+      Burned: serica_0b8858e31fa5
+      Broken: serica_c36605fd305b
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMAirlockSecurityGovforLocked
+  id: CMUSericaDoorSecurity
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/sec_door.rsi
+
+- type: entity
+  parent: CMAirlockSecurityGovforGlassLocked
+  id: CMUSericaDoorSecurityGlass
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/sec_door_glass.rsi
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles79e591112
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_79e591112cbf
+
+- type: entity
+  parent: CMDoubleDoorSecurityGovforGlassLocked
+  id: CMUSericaDoubleDoorSecurityGovforGlassLockedSecurityGlass
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/Double/security_glass.rsi
+  - type: Door
+    occludes: false
+
+- type: entity
+  parent: CMAirlockCommandGovforLocked
+  id: CMUSericaDoorCommand
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/com_door.rsi
+
+- type: entity
+  parent: CMFilingCabinet
+  id: CMUSericaCMFilingCabinetTintE78738
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#E78738"
+
+- type: entity
+  parent: RMCOverwatchConsoleGovforRotating
+  id: CMUSericaComputerOverwatchAlmayerSmallc71de432
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c71de4320efc
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMDoubleDoorCommandGovforGlassLocked
+  id: CMUSericaDoubleDoorCommandGovforGlassLockedCommandGlass
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/Double/command_glass.rsi
+  - type: Door
+    occludes: false
+
+- type: entity
+  parent: RMCMagazineBootsN55
+  id: CMUSericaBoots55
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_6a14db4e8de5
+    noRot: true
+
+- type: entity
+  parent: CMIntercomCommon
+  id: CMUSericaItemDeviceRadioIntercomMidwaycb4e2985
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - sprite: CMU14/Structures/Serica/powered_off.rsi
+      state: intercom
+      map: ["base"]
+    - state: serica_cb4e298513d6
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+    - sprite: _RMC14/Structures/Wallmounts/intercom.rsi
+      state: broadcasting
+      offset: -0.0625,0.125
+      map: ["enum.RadioDeviceVisualLayers.Broadcasting"]
+      shader: unshaded
+      visible: false
+    - sprite: _RMC14/Structures/Wallmounts/intercom.rsi
+      state: speaker
+      offset: -0.0625,0.125
+      map: ["enum.RadioDeviceVisualLayers.Speaker"]
+      shader: unshaded
+      visible: false
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaPepperSprayRefiller2347102
+  name: "pepper spray refiller"
+  description: "Refill pepper spray canisters."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_2347102fb305
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 1000
+        reagents:
+        - ReagentId: CMUOleoresinCapsicum
+          Quantity: 1000
+  - type: SolutionTransfer
+    transferAmount: 45
+    maxTransferAmount: 45
+  - type: DrainableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
+  - type: ReagentTank
+    transferAmount: 45
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaForensicSprayRefillere96a790
+  name: "forensic spray refiller"
+  description: "Refill forensic spray bottles."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_e96a790d754f
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 1000
+        reagents:
+        - ReagentId: CMUSericaForensic
+          Quantity: 1000
+  - type: SolutionTransfer
+    transferAmount: 45
+    maxTransferAmount: 45
+  - type: DrainableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
+  - type: ReagentTank
+    transferAmount: 45
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCell1Cell15de231f
+  name: "Cell 1"
+  description: "A remote control for a door."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_5de231f46b76
+  - type: CMUSericaDevice
+    kind: Brig
+    circuit: "Cell 1"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: AccessReader
+    access: [[AU14AccessGovforSecurity], [AU14AccessGovforCommand]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellFlashCell11ec94a5
+  name: "Mounted flash"
+  description: "A wall-mounted flashbulb device."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    layers:
+    - state: mflash1
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: mflash1 }
+          Loaded: { state: mflash1-p }
+          Active: { state: mflash_flash }
+  - type: CMUSericaDevice
+    kind: Flash
+    circuit: "Cell 1"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoDirectional14806e822
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoDirectional14806e822.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoDirectional104b6eaf6
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoDirectional104b6eaf6.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoDirectional11fed2a5c
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoDirectional11fed2a5c.png
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBbulb4
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_b69c2f108dc2
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 6
+    energy: 1
+    color: "#D2E3EC"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_b69c2f108dc2
+      Off: serica_e4f579fc249f
+      Empty: serica_6cff0a7639d6
+      Burned: serica_cd62ae54ee11
+      Broken: serica_fc639611ed40
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoDirectional16048a10c
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoDirectional16048a10c.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoCa8883fa6
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoCa8883fa6.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoDirectional17f80ec77
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoDirectional17f80ec77.png
+
+- type: entity
+  parent: RMCSecurityRecordsConsoleAlt
+  id: CMUSericaComputerSentencingc0315320
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c03153203a81
+    noRot: true
+    offset: 0,0
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoDirectional13d98d08f
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoDirectional13d98d08f.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoDirectional1c0ec9178
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoDirectional1c0ec9178.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorLogoDirectional1cc4c9cee
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorLogoDirectional1cc4c9cee.png
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCell2Cell25de231f
+  name: "Cell 2"
+  description: "A remote control for a door."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_5de231f46b76
+  - type: CMUSericaDevice
+    kind: Brig
+    circuit: "Cell 2"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: AccessReader
+    access: [[AU14AccessGovforSecurity], [AU14AccessGovforCommand]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellFlashCell21ec94a5
+  name: "Mounted flash"
+  description: "A wall-mounted flashbulb device."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    layers:
+    - state: mflash1
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: mflash1 }
+          Loaded: { state: mflash1-p }
+          Active: { state: mflash_flash }
+  - type: CMUSericaDevice
+    kind: Flash
+    circuit: "Cell 2"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+
+- type: entity
+  parent: CMIntercomCommon
+  id: CMUSericaItemDeviceRadioIntercomOmahac8496705
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - sprite: CMU14/Structures/Serica/powered_off.rsi
+      state: intercom
+      map: ["base"]
+    - state: serica_c84967050dd6
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+    - sprite: _RMC14/Structures/Wallmounts/intercom.rsi
+      state: broadcasting
+      offset: -0.0625,0.125
+      map: ["enum.RadioDeviceVisualLayers.Broadcasting"]
+      shader: unshaded
+      visible: false
+    - sprite: _RMC14/Structures/Wallmounts/intercom.rsi
+      state: speaker
+      offset: -0.0625,0.125
+      map: ["enum.RadioDeviceVisualLayers.Speaker"]
+      shader: unshaded
+      visible: false
+    noRot: true
+    offset: 0,0
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRedcornerSmooth9ac8a215
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRedcornerSmooth9ac8a215.png
+
+- type: entity
+  parent: CMUTechTreeConsoleShipGovfor
+  id: CMUSericaComputerTechControl1e49f352
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_1e49f3521f7f
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: RMCShipAntiAirConsole
+  id: CMUSericaComputerAaConsoleSerica7bfeed50
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - sprite: CMU14/Structures/Serica/powered_off.rsi
+      state: cmonitor
+      map: ["base"]
+    - state: serica_7bfeed50010f
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUCallsignConsoleGovfor
+  id: CMUSericaComputerSquadChanger420f9019
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_420f90198cbd
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCell3Cell35de231f
+  name: "Cell 3"
+  description: "A remote control for a door."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_5de231f46b76
+  - type: CMUSericaDevice
+    kind: Brig
+    circuit: "Cell 3"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: AccessReader
+    access: [[AU14AccessGovforSecurity], [AU14AccessGovforCommand]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellFlashCell31ec94a5
+  name: "Mounted flash"
+  description: "A wall-mounted flashbulb device."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    layers:
+    - state: mflash1
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: mflash1 }
+          Loaded: { state: mflash1-p }
+          Active: { state: mflash_flash }
+  - type: CMUSericaDevice
+    kind: Flash
+    circuit: "Cell 3"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+
+- type: entity
+  parent: CMUIDComputerGovfor
+  id: CMUSericaComputerSkills633d719d
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_633d719d8923
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaBoxOfSpareIDs000274a
+  name: "box of spare IDs"
+  description: "Has so many empty IDs."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_000274a4b20d
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,13,3
+  - type: StorageFill
+    contents:
+    - id: CMIDCardBase
+      amount: 7
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaTarbackTube2cf656b
+  name: "Tarback tube"
+  description: "A single Tarback cigar in a protective metal tube. About as low-end as you can get. Rolled in Columbia."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_2cf656b47267
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,1,1
+  - type: StorageFill
+    contents:
+    - id: CMTarbackCigar
+      amount: 1
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaUSCMDispositionAndReadinessb2d4e50
+  name: "USCM Disposition and Readiness"
+  description: "A plaque describing the deployment and arrangment of the troops that compose the United States Colonial Marines. The United States Colonial Marine Corps is organized into Marine Space Forces, each being responsible for military operations within a defined region of space. An MSF commands the ground, aerospace, and support elements needed to conduct sustained interstellar operations. Each MSF consists of the following major components: A Division is the primary large-scale ground formation within an MSF. Each division is organized around three infantry regiments that work in conjunction to create a balanced force of combat, support, and service elements. They are designed to be capable of executing both orbital assault missions and sustained surface operations., A dedicated Aerospace Wing responsible for all dropships, strike, and support craft. Aerospace Wings provide orbital insertion, reconnaissance, close air support, and logistical transport throughout the MSF's operating theatre. They operate alongside the Division to project force across multiple star systems., A Brigade is a self-contained, all-purpose formation composed of a single reinforced regiment, supported by an attached aircraft group and logistics support. Brigades function as a compact, all-in-one division capable of conducting independent campaigns, sustaining prolonged operations, and deploying across multiple worlds., A Marine Assault Unit is a rapid-deployment, battalion sized expeditionary force. Composed of a reinforced infantry element, dropship squadron, and combat logistics battalion, MAUs provide flexible, self-contained capabilities for crises, assaults, and emergency operations within an MSF's operating theatre., MSF Sol oversees operations through the Core Systems, including a separate division solely for the Sol System. MSF Eridani administers operations across the Outer Rim and Coreward Frontier, providing coverage for the American Corridor, Advance, and hotly contested frontier border regions. MSF Herculis (to which the USS Almayer belongs) operates along the Anglo-Japanese Arm, the Tartarus Sector, and as deep into the American Arm as Alpha Caeli."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_b2d4e5066a5e
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaPoster24da645
+  name: "poster"
+  description: "A large piece of cheap printed paper."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_24da6458f086
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaWallCalendarde4cd29
+  name: "wall calendar"
+  description: "Classic office decoration and a place to stare at maniacally, produced by Weyland-Yutani."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_de4cd290bad2
+
+- type: entity
+  parent: CMUTacticalMapComputerGovfor
+  id: CMUSericaComputerWyIntranet5ebff18c
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5ebff18cdabc
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: FoodBakedGrilledCheeseSandwich
+  id: CMUSericaToastedSandwich9bc5851
+  name: "Toasted Sandwich"
+  description: "Now if you only had a pepper bar."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_9bc58513a07d
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaPointDefenseTurret3b5b902
+  name: "point-defense turret"
+  description: "A twin-barreled gun mount on the Serica's outer hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_3b5b90217e13
+
+- type: entity
+  parent: RMCCurtainColourableTransparent
+  id: CMUSericaCurtain
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/blinds.rsi
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaNodeSWFloorTiles6aeb57223
+  name: "node s w"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_6aeb572234bf
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaUSSSerica75e615d
+  name: "USS Serica"
+  description: "The name of the ship stenciled on the hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_75e615d2656f
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaUSSSerica42338bd
+  name: "USS Serica"
+  description: "The name of the ship stenciled on the hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_42338bd84ff3
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaUSSSerica91afd1a
+  name: "USS Serica"
+  description: "The name of the ship stenciled on the hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_91afd1aa8c34
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaUSSSericac44b8de
+  name: "USS Serica"
+  description: "The name of the ship stenciled on the hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_c44b8de060df
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaUSSSericaf3cdcfa
+  name: "USS Serica"
+  description: "The name of the ship stenciled on the hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_f3cdcfaad733
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaUSSSerica68516d0
+  name: "USS Serica"
+  description: "The name of the ship stenciled on the hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_68516d0fbd1d
+
+- type: entity
+  parent: CMAirlockEngineerGovforGlass
+  id: CMUSericaDoorEngineeringGlass
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/engi_door_glass.rsi
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaBiomassAnalyzerf7d87fc
+  name: "Biomass Analyzer"
+  description: "Analyzer of biological material which processes valuable matter into even more valuable data."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/lab.rsi
+    layers:
+    - state: xeno_analyzer
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: xeno_analyzer }
+          Loaded: { state: xeno_analyzer_organ_on }
+          Active: { state: xeno_analyzer_on_moving }
+  - type: CMUSericaDevice
+    kind: Biomass
+  - type: ContainerContainer
+    containers:
+      serica-feed: !type:Container
+      serica-patient: !type:ContainerSlot
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: BaseItem
+  id: CMUSericaFoldedExtractor
+  name: "chemical extractor"
+  description: "A collapsed chemical extractor that can be carried around."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_1ce41bf53ac2
+  - type: CMUSericaDevice
+    kind: Extractor
+
+- type: entity
+  parent: BaseItem
+  id: CMUSericaTonerCartridge5e598a3
+  name: "toner cartridge"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_5e598a35ea60
+  - type: CMUSericaDevice
+    kind: Toner
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles74ed94acd
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_74ed94acdd9f
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorContainmentCornere24aa1a1
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorContainmentCornere24aa1a1.png
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTilesc4ea050f5
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c4ea050f51e0
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorContainmentCorner31638cb43
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorContainmentCorner31638cb43.png
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBbulb2
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_5ac0f375336d
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 6
+    energy: 1
+    color: "#D2E3EC"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_5ac0f375336d
+      Off: serica_7fb073d97291
+      Empty: serica_4c926e660616
+      Burned: serica_267290d0afb4
+      Broken: serica_9ccd8d5a8c7d
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorCarpetside0cb186f7
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorCarpetside0cb186f7.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorCarpetsidee8398ef3
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorCarpetsidee8398ef3.png
+
+- type: entity
+  parent: AU14AllianceConsoleGovfor
+  id: CMUSericaComputerWyIntranetLiaison5ebff18c
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5ebff18cdabc
+    noRot: true
+    offset: 0,0
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorWarnplatef6b9ba00
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorWarnplatef6b9ba00.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorWarnplatef607bd9e
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorWarnplatef607bd9e.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorWarnplate7a2aae6c
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorWarnplate7a2aae6c.png
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellFlashContainmentCell11ec94a5
+  name: "Mounted Flash"
+  description: "A wall-mounted flashbulb device."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    layers:
+    - state: mflash1
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: mflash1 }
+          Loaded: { state: mflash1-p }
+          Active: { state: mflash_flash }
+  - type: CMUSericaDevice
+    kind: Flash
+    circuit: "Containment Cell 1"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaEmergencyContainmentBreach62ddfb5
+  name: "Emergency Containment Breach"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_62ddfb58a68e
+  - type: CMUSericaDevice
+    kind: Shutdown
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenSide0a0446cb
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenSide0a0446cb.png
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaPerspectiveFloorTiles4d9a24d7e
+  name: "perspective"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_4d9a24d7e31c
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaBoxOfCompanyBaseballCapsa579e92
+  name: "box of Company baseball caps"
+  description: "This box contains seven Weyland Yutani brand baseball caps. Give them away at your leisure."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_a579e92883ff
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,13,3
+  - type: StorageFill
+    contents:
+    - id: RMCHeadCapWestonYamadaDark
+      amount: 7
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaWeyYuEquipmentLockbox9e40849
+  name: "Wey-Yu equipment lockbox"
+  description: "A Weyland-Yutani lockbox containing three electrostatic pistol magazines."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_9e4084972339
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,13,3
+  - type: StorageFill
+    contents:
+    - id: RMCMagazinePistolPK7
+      amount: 3
+  - type: Lock
+    locked: true
+  - type: AccessReader
+    access: [[AU14AccessCorporateWEYULiaison], [CMUAccessWYSecurity]]
+
+- type: entity
+  parent: AUColonyATM
+  id: CMUSericaATM
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_f2cc081027c4
+    noRot: true
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorCarpetside2d3f6186
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorCarpetside2d3f6186.png
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellFlashCLSecurity1ec94a5
+  name: "Ceiling Flash"
+  description: "A wall-mounted flashbulb device."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    layers:
+    - state: mflash1
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: mflash1 }
+          Loaded: { state: mflash1-p }
+          Active: { state: mflash_flash }
+  - type: CMUSericaDevice
+    kind: Flash
+    circuit: "CL_Security"
+  - type: AccessReader
+    access: [[AU14AccessCorporateWEYULiaison], [CMUAccessWYSecurity]]
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+
+- type: entity
+  parent: CMUSericaCellFlashCLSecurity1ec94a5
+  id: CMUSericaCellFlashCLSecurity1ec94a5TintFFFFFF32
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#FFFFFF32"
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorWarnplated2c51ba8
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorWarnplated2c51ba8.png
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBptube1ColorA7DBC7
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_e9824495046b
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#A7DBC7"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_e9824495046b
+      Off: serica_c7480c338e98
+      Empty: serica_e92eab28496c
+      Burned: serica_e38c59a49ac1
+      Broken: serica_8040297c7b6c
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenSide3c6a7678
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenSide3c6a7678.png
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaPhotoAlbum6afbc22
+  name: "Photo album"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_6afbc22539fe
+  - type: Storage
+    grid:
+    - 0,0,13,1
+    whitelist:
+      components:
+      - CMUPhoto
+      - Photograph
+
+- type: entity
+  parent: BaseWallCloset
+  id: CMUSericaWallLocker641d664
+  name: "Wall Locker"
+  description: "A wall mounted storage locker."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_641d6642d437
+      map: ["enum.StorageVisualLayers.Base", "enum.StorageVisualLayers.Door"]
+    - state: welded
+      sprite: Structures/Storage/wall_locker.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: serica_641d6642d437
+    stateBaseOpen: serica_21c1f81ac01d
+    stateDoorClosed: serica_641d6642d437
+    stateDoorOpen: serica_21c1f81ac01d
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles1a205b740
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_1a205b740916
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightBptube8ColorA7DBC7
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_ae2a729c8f6d
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#A7DBC7"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_ae2a729c8f6d
+      Off: serica_19ddc48fa4d1
+      Empty: serica_54415c6ac05c
+      Burned: serica_943df0e33979
+      Broken: serica_13cca9273e34
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles0d6b971e9
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_0d6b971e9fa6
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaWarningStripesFloorTiles568dc40f8
+  name: "warning stripes"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_568dc40f8a01
+
+- type: entity
+  parent: CMUSheetSilver10
+  id: CMUSericaSilver74534eb
+  name: "silver"
+  description: "Silver is a transition metal. It is known for its namesake silver, gray color. It is used both for cosmetics as a cheaper alternative to gold, or for engineering for its unparalleled electrical and thermal conductivity and reflectivity."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_74534eb915a4
+      map: ["base"]
+  - type: Stack
+    count: 5
+    baseLayer: base
+    # The source uses one frame for every stack size.
+    layerStates: []
+
+- type: entity
+  parent: RMCGuidebookChemistry
+  id: CMUSericaResearchAndDevelopmentWhatThereI2fb98f5
+  name: "Research and Development: What there is to find?"
+  description: "Science: The final frontier. This book contains deeply specialized and educational information regarding research's continuing scientific mission: to explore strange new worlds; to seek out new life, new alloys and new vaccines; to boldly go where no one has researched before!"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_2fb98f5de0d1
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaFloraDiskBox67d6953
+  name: "flora disk box"
+  description: "A box of flora data disks, apparently."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_67d6953d2dd6
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,13,3
+  - type: StorageFill
+    contents:
+    - id: CMUFloraDataDisk
+      amount: 14
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorContainmentCorner7a23b705
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorContainmentCorner7a23b705.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorContainmentCornerbd8334fd
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorContainmentCornerbd8334fd.png
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellFlashBiohazardStorage1ec94a5
+  name: "Mounted Flash"
+  description: "A wall-mounted flashbulb device."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    layers:
+    - state: mflash1
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: mflash1 }
+          Loaded: { state: mflash1-p }
+          Active: { state: mflash_flash }
+  - type: CMUSericaDevice
+    kind: Flash
+    circuit: "Biohazard Storage"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorContainmentCorner2c878ea3f
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorContainmentCorner2c878ea3f.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorSterileGreenSide158dd96d
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorSterileGreenSide158dd96d.png
+
+- type: entity
+  parent: CMUSericaCodebook
+  id: CMUSericaCorporateAuthenticationCodesb71cc3d
+  name: "Corporate Authentication Codes"
+  description: "Authentication codes for Weyland-Yutani personnel."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_b71cc3d773c0
+    - map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamped
+      sprite: _RMC14/Objects/Misc/paper.rsi
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaXenomorphTagCase6182cf7
+  name: "xenomorph tag case"
+  description: "A sturdy case designed to store and charge xenomorph IFF tags. Provided by the Wey-Yu Research and Data(TM) Division."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_6182cf7d2530
+  - type: Storage
+    maxItemSize: Normal
+    whitelist:
+      components: [CMUSericaTracker, Tool]
+    grid:
+    - 0,0,13,3
+  - type: StorageFill
+    contents:
+    - id: CMUSericaTracker
+      amount: 7
+    - id: CMMultitool
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaPoster9564155
+  name: "poster"
+  description: "A large piece of cheap printed paper."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_9564155f922b
+
+- type: entity
+  parent: AU14JumpsuitVeteranPMCCorporate
+  id: CMUSericaWYCorporateSecurityUniform33ac02c
+  name: "WY corporate security uniform"
+  description: "An armored uniform worn by Weyland-Yutani corporate security members. This variant is commonly worn by what are known as 'goons'."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_33ac02c7f2f0
+
+- type: entity
+  parent: ClothingUniformJumpsuitPyjamaSyndicateRed
+  id: CMUSericaRedPyjamas7791e0d
+  name: "red pyjamas"
+  description: "Slightly old-fashioned sleepwear."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_7791e0dccf4e
+
+- type: entity
+  parent: CMPlushieFarwa
+  id: CMUSericaFarwa
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_a21cc4992f9f
+    noRot: true
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellControlBiohazardStorage4b53d45
+  name: "Biohazard Storage Control"
+  description: "A remote control for a door."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_4b53d4531b24
+  - type: CMUSericaDevice
+    kind: Containment
+    circuit: "Biohazard Storage"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: AccessReader
+    access: [[AU14AccessGovforMedical], [CMAccessResearch], [AU14AccessGovforCommand], [CMUAccessWYResearch]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellControlContainmentCell14b53d45
+  name: "Cell 1 Control"
+  description: "A remote control for a door."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_4b53d4531b24
+  - type: CMUSericaDevice
+    kind: Containment
+    circuit: "Containment Cell 1"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: AccessReader
+    access: [[AU14AccessGovforMedical], [CMAccessResearch], [AU14AccessGovforCommand], [CMUAccessWYResearch]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightTube4
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_d3d56b3b1393
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#FFEFD2"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_d3d56b3b1393
+      Off: serica_980748d33fb9
+      Empty: serica_6ba021f7ac7e
+      Burned: serica_6f74f5adad9f
+      Broken: serica_1403100a2c9c
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorWarnplate3685df54
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorWarnplate3685df54.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorWarnplate854b7f90
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorWarnplate854b7f90.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorWarnplateeee9ecc5
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorWarnplateeee9ecc5.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorOuterhullDirAlt2f99b00c
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorOuterhullDirAlt2f99b00c.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorElevatorshaftc1bb74ba
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorElevatorshaftc1bb74ba.png
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaLiquidTank2d3a8cf
+  name: "liquid tank"
+  description: "Warning, contents under pressure!"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_2d3a8cfa3ad9
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorOuterhullDirAlta19cd850
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorOuterhullDirAlta19cd850.png
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaPointDefenseTurret73fe092
+  name: "point-defense turret"
+  description: "A twin-barreled gun mount on the Serica's outer hull."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings64x64.rsi
+    layers:
+    - state: serica_73fe092c2ed7
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaMk33ASATLauncherSystem2cc89e7
+  name: "Mk 33 ASAT launcher system"
+  description: "Cold launch tubes that can fire a few varieties of missiles out of them, the most common being the ASAT-21 'Rapier IV' missile used against satellites and other spacecraft and the BGM-227 'Sledgehammer' missile which is used for ground attack."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings96x96.rsi
+    layers:
+    - state: serica_2cc89e768e63
+
+- type: entity
+  parent: CMUSericaMk33ASATLauncherSystem2cc89e7
+  id: CMUSericaPropAlmayerMissileTube2cc89e76
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings96x96.rsi
+    state: serica_2cc89e768e63
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaNonFunctionalHatch4b5ab49
+  name: "non-functional hatch"
+  description: "You'll need more than a prybar for this one."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings33x32.rsi
+    layers:
+    - state: serica_4b5ab49f52b8
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaMk33ASATLauncherSystem6756fa1
+  name: "Mk 33 ASAT launcher system"
+  description: "Cold launch tubes that can fire a few varieties of missiles out of them, the most common being the ASAT-21 'Rapier IV' missile used against satellites and other spacecraft and the BGM-227 'Sledgehammer' missile which is used for ground attack."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings96x96.rsi
+    layers:
+    - state: serica_6756fa10d987
+
+- type: entity
+  parent: CMUSericaMk33ASATLauncherSystem6756fa1
+  id: CMUSericaPropAlmayerMissileTube6756fa10
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings96x96.rsi
+    state: serica_6756fa10d987
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaNonFunctionalHatchf4c7455
+  name: "non-functional hatch"
+  description: "You'll need more than a prybar for this one."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings31x32.rsi
+    layers:
+    - state: serica_f4c74550ee92
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaLine3FloorTiles55d7dc426
+  name: "line3"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_55d7dc4269cf
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaLine4FloorTiles5b08685a6
+  name: "line4"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5b08685a629b
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorCarpetdarkerblueDeco8fa0752b
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorCarpetdarkerblueDeco8fa0752b.png
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaLine1FloorTilesbe8edbd1e
+  name: "line1"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_be8edbd1ea91
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaMPSIVComputer58a2829
+  name: "MPS IV computer"
+  description: "The Mission Planning System IV (MPS IV), an enhancement in mission planning and charting for dropship pilots across the USCM. Fully capable of customizing their flight paths and loadouts to suit their combat needs."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_58a282989824
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaLine2FloorTiles4e332f373
+  name: "line2"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_4e332f373bf5
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightTube1
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_212e7ff41011
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#FFEFD2"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_212e7ff41011
+      Off: serica_b13ca14a11a5
+      Empty: serica_97abe9f91a04
+      Burned: serica_94e2b0742a23
+      Broken: serica_ed6a26dfc586
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSignBase
+  id: CMUSericaCommissioningPlaque40c7e82
+  name: "commissioning plaque"
+  description: "A brass plaque bearing the name and hull number of the USS Serica."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_40c7e826569a
+
+- type: entity
+  parent: CMUTacticalMapTableGovfor
+  id: CMUSericaPropAlmayerCICmapMidwaybcef5836
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings64x96.rsi
+    state: serica_bcef58369ec4
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: RMCTelevision
+  id: CMUSericaComputerCamerasWoodenTvBroadcastWhfd824c38
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_fd824c388972
+    noRot: true
+    offset: 0,0
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaPermaControlPerma15de231f
+  name: "Perma 1"
+  description: "A remote control for a door."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_5de231f46b76
+  - type: CMUSericaDevice
+    kind: Brig
+    circuit: "Perma 1"
+    permanent: true
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+  - type: AccessReader
+    access: [[AU14AccessGovforSecurity], [AU14AccessGovforCommand]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.CMUSericaDeviceUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaDeviceUiKey.Key:
+        type: CMUSericaDeviceBui
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaCellFlashPerma11ec94a5
+  name: "Mounted flash"
+  description: "A wall-mounted flashbulb device."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: true
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    layers:
+    - state: mflash1
+      map: [device]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUSericaDeviceVisuals.State:
+        device:
+          Idle: { state: mflash1 }
+          Loaded: { state: mflash1-p }
+          Active: { state: mflash_flash }
+  - type: CMUSericaDevice
+    kind: Flash
+    circuit: "Perma 1"
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: RMCPowerReceiver
+    idleLoad: 5
+    activeLoad: 100
+    channel: Equipment
+
+- type: entity
+  parent: RMCSecurityRecordsConsoleAlt
+  id: CMUSericaComputerSentencing089b931f
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_089b931fa30b
+    noRot: true
+    offset: 0,0
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRug6ac80f96Color718184
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRug6ac80f96Color718184.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRug233abdedColor718184
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRug233abdedColor718184.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRugf3bcc373Color718184
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRugf3bcc373Color718184.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRug2f4d5015Color718184
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRug2f4d5015Color718184.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRug6ac80f96Color697B7D
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRug6ac80f96Color697B7D.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRug29610f90Color718184
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRug29610f90Color718184.png
+
+- type: entity
+  parent: AlwaysPoweredWallLight
+  id: CMUSericaLightTube2
+  name: light fixture
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    offset: 0,0
+    layers:
+    - state: serica_17df55bfcbec
+      map: ["enum.PoweredLightLayers.Base"]
+  - type: PointLight
+    radius: 10
+    energy: 1
+    color: "#FFEFD2"
+  - type: PoweredLightVisuals
+    spriteStateMap:
+      On: serica_17df55bfcbec
+      Off: serica_44819dfd6727
+      Empty: serica_fdf9bb388925
+      Burned: serica_d9b34c99ed6c
+      Broken: serica_964aa87bc99c
+  - type: RMCBreakLightOnAttack
+  - type: Appearance
+  - type: CMUSericaLight
+
+- type: entity
+  parent: CMUSericaPersonalEffect
+  id: CMUSericaSmallHandheldcab2ed2
+  name: "small handheld"
+  description: "A small piece of electronic doodads."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Items
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_cab2ed219d10
+
+- type: entity
+  parent: CMUSericaWallFixture
+  id: CMUSericaMonitord5051d6
+  name: "monitor"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_d5051d655126
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRuga1f0a087Color718184
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRuga1f0a087Color718184.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRugfb98c7faColor718184
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRugfb98c7faColor718184.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorRug22517ff2Color718184
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorRug22517ff2Color718184.png
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorAiSilver97f2d5b1
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorAiSilver97f2d5b1.png
+
+- type: entity
+  parent: CMAirlockCommandGovforLocked
+  id: CMUSericaDoorSecure
+  suffix: USS Serica
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Airlocks/secure_door.rsi
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaLiquidTanke82bc5c
+  name: "liquid tank"
+  description: "It contains Decatuxole-Hypospaldirol. A non-volatile liquid fuel type that tastes like oranges. Can't really be used for anything outside of atmos-rocket boosters."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_e82bc5c79011
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaLiquidTank6d9b042
+  name: "liquid tank"
+  description: "It contains non-potable water. A label on the side instructs you to boil before consumption. It smells vaguely like the showers on the Almayer."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_6d9b0420e668
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlateca74249
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_ca742498c760
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlatee48e944
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_e48e9442dc2a
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlatee336c58
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_e336c5829cfb
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlate5260da5
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_5260da57b8fd
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlate8fc2fd7
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_8fc2fd77481e
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlate139c0f5
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_139c0f53b881
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlate028f11a
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_028f11ad6c9e
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlate7fa050e
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_7fa050ec35e8
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls2a89cf14a
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_2a89cf14a7ee
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls191d1935d
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_191d1935d5ac
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls861993f81
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_861993f81aec
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls9b22fff31
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_9b22fff31f14
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallsc80db4530
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c80db4530f85
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlatedae2ce3
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_dae2ce3ff853
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallsa9d997a5c
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_a9d997a5cea4
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls4453b5a6e
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_4453b5a6e771
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls21f4587c4
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_21f4587c41bd
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls43663854a
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_43663854a779
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallseec2426d6
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_eec2426d6637
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls7fcd6e851
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_7fcd6e8510be
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallsceabd410b
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_ceabd410bd05
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls88adfecac
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_88adfecac707
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls425cd9d94
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_425cd9d9455a
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallsf6a6684b5
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_f6a6684b544d
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallsda71452ab
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_da71452ab2cc
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWalls50a43d27f
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_50a43d27f296
+
+- type: tile
+  parent: CMFloorPlate
+  id: CMUSericaFloorFloor344d805a4
+  sprite: /Textures/CMU14/Structures/Serica/Tiles/CMUSericaFloorFloor344d805a4.png
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallsce893f7b3
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_ce893f7b3022
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls867376145
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_867376145688
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls5c780d39c
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5c780d39cf4b
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls8b6675cf6
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_8b6675cf6c8f
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallsd14f843f7
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_d14f843f7055
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls3c242ea3a
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_3c242ea3a74d
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls426536ea2
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_426536ea2dfb
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls49c9a36f5
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_49c9a36f5b8b
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWallsf59e34820
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_f59e3482071f
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls2afd06d97
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_2afd06d97ade
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWalls8d4de53c5
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_8d4de53c5db8
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWallsd91f68d5f
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_d91f68d5fb26
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWalls43852cbda
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_43852cbdac21
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls0c67150d3
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_0c67150d3388
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls01f5c9b09
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_01f5c9b09da4
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlate77ca1e6
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_77ca1e69537c
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaLifeboatWalls228ae9265
+  name: "lifeboat"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_228ae9265aec
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWalls27fc1e8bc
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_27fc1e8bc8e0
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWalls715997ee8
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_715997ee8918
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWalls5e39889ab
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_5e39889ab0bb
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlate861fc65
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_861fc65b4063
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlatee9937dc
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_e9937dc9b462
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWallsb26e36308
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_b26e363086d0
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWalls3e57e6349
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_3e57e63498a2
+
+- type: entity
+  parent: CMUSericaHullPanel
+  id: CMUSericaTransparentWallsc00b96f3e
+  name: "transparent"
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    state: serica_c00b96f3e907
+
+- type: entity
+  parent: CMUSericaFixedHull
+  id: CMUSericaLifeboatPlate1fad021
+  name: "Lifeboat"
+  description: "Separates you from certain death."
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    noRot: true
+    sprite: CMU14/Structures/Serica/fittings.rsi
+    layers:
+    - state: serica_1fad0210b17a

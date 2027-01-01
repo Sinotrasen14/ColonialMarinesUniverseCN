@@ -1042,6 +1042,23 @@ namespace Content.Server.CMU14.Round
             _state.ResetDistressSignalThirdPartyLock();
         }
 
+        internal string ShipDisplayName(string? mapId)
+        {
+            if (string.IsNullOrWhiteSpace(mapId))
+                return string.Empty;
+            return _prototypeManager.TryIndex<GameMapPrototype>(mapId, out var ship) &&
+                   !string.IsNullOrWhiteSpace(ship.MapName) ? ship.MapName : mapId;
+        }
+
+        internal List<(string text, object data)> ShipOptions(List<string> possibleShips, string? govforPreset)
+        {
+            // Keep prototype IDs as vote data and leave the platoon's default ship untouched.
+            var choices = possibleShips.Select(id => (ShipDisplayName(id), (object) id)).ToList();
+            if (govforPreset == DistressSignalPresetId && !possibleShips.Contains("CMUSerica"))
+                choices.Add((ShipDisplayName("CMUSerica"), "CMUSerica"));
+            return choices;
+        }
+
         private void StartPlatoonVotes(int sequenceId)
         {
             if (!IsCurrentVoteSequence(sequenceId))
@@ -1082,23 +1099,23 @@ namespace Content.Server.CMU14.Round
             var platoonSpawnRuleSystem =
                 _entityManager.EntitySysManager.GetEntitySystem<PlatoonSpawnRuleSystem>();
 
-            void StartShipVote(List<string> possibleShips, string title, string voteName, Action<string> onShipSelected)
+            void StartShipVote(List<string> possibleShips, string title, string voteName, Action<string> onShipSelected,
+                string? govforPreset = null)
             {
-
-                if (possibleShips.Count == 0)
+                var shipOptions = ShipOptions(possibleShips, govforPreset);
+                if (shipOptions.Count == 0)
                 {
                     onShipSelected(string.Empty);
                     return;
                 }
 
                 // One ship is no choice, skip the vote window
-                if (possibleShips.Count == 1)
+                if (shipOptions.Count == 1)
                 {
-                    onShipSelected(possibleShips[0]);
+                    onShipSelected((string) shipOptions[0].data);
                     return;
                 }
 
-                var shipOptions = possibleShips.Select(id => (id, (object)id)).ToList();
                 var voteopt = new VoteOptions
                 {
                     Title = title,
@@ -1118,14 +1135,11 @@ namespace Content.Server.CMU14.Round
                     if (winner == null && args.Winners is var arr && arr.Length > 0)
                         winner = arr[0] as string;
                     if (winner == null && shipOptions.Count > 0)
-                        winner = shipOptions[0].id;
+                        winner = (string) shipOptions[0].data;
                     if (winner != null)
                     {
                         args.ResolveWinner(winner);
-                        var shipName = _prototypeManager.TryIndex<GameMapPrototype>(winner, out var shipMap)
-                            ? shipMap.MapName
-                            : winner;
-                        AnnounceVoteResult(args, voteName, shipName);
+                        AnnounceVoteResult(args, voteName, ShipDisplayName(winner));
                     }
                     onShipSelected(winner ?? string.Empty);
                 };
@@ -1193,7 +1207,7 @@ namespace Content.Server.CMU14.Round
                                     StartShipVote(winnerId.PossibleShips,
                                         Loc.GetString("au14-vote-title-govfor-ship"),
                                         Loc.GetString("au14-vote-name-govfor-ship"),
-                                        SetGovforShip);
+                                        SetGovforShip, presetProto.ID);
                                 });
                         }
                     }

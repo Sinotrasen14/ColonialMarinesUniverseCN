@@ -1,0 +1,244 @@
+# Ship made by @arbs0485, @steelpoint and @.f.f
+# Converted from cmss13-devs/cmss13#13655.
+- type: gameMap
+  id: CMUSerica
+  mapName: USS Serica
+  allegiance: Neutral
+  mapPath: /Maps/CMU14/Ships/Serica/01_well_deck.yml
+  mapsAbove:
+  - /Maps/CMU14/Ships/Serica/02_hangar.yml
+  - /Maps/CMU14/Ships/Serica/03_operations.yml
+  - /Maps/CMU14/Ships/Serica/04_command.yml
+  zLevelsComponentOverrides:
+  - type: ZBuildableMap
+    enabled: false
+  minPlayers: 0
+  stations:
+    CMUSerica:
+      stationProto: CMUSericaStation
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: USS Serica
+
+- type: entity
+  parent: RMCSpawnerLifeboat
+  id: CMUSericaLifeboatDock
+  suffix: USS Serica
+  components:
+  - type: GridSpawner
+    spawn: /Maps/CMU14/Ships/Serica/lifeboat.yml
+    offset: -0.5,-0.5
+
+- type: entity
+  parent: [StandardUNMCWarship, BaseStationAlertLevels]
+  id: CMUSericaStation
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: CMComputerDropship
+  id: CMUSericaLandingComputer
+  name: USS Serica landing computer
+  description: Controls the mainship's deployment and return to orbit. Requires command access.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    state: shuttle
+  - type: CMUSericaConsole
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.CMUSericaUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUSericaUiKey.Key:
+        type: CMUSericaBui
+
+- type: entity
+  parent: RMCPodDoorAlmayer
+  id: CMUSericaRamp
+  name: boarding ramp
+  description: The pressure seal opens automatically on touchdown.
+  components:
+  - type: CMUSericaRamp
+
+# The Almayer emergency shutter spans the tile. Keep the pressure seal, access
+# checks and alert layers from the CM14 firelock and use the mapped axis.
+- type: entity
+  parent: CMUFirelock
+  id: CMUSericaFirelock
+  name: emergency shutter
+  suffix: USS Serica
+  components:
+  - type: Door
+    state: Open
+  - type: StructureAligner
+    alignerType: [ DoNotAlign ]
+  - type: Sprite
+    layers:
+    - state: open
+      sprite: CMU14/Structures/Serica/firelock.rsi
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: closed_unlit
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.BaseUnlit"]
+      visible: false
+    - state: welded
+      sprite: CMU14/Structures/Serica/firelock.rsi
+      map: ["enum.WeldableLayers.BaseWelded"]
+    - state: bolted_unlit
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.BaseBolted"]
+      visible: false
+    - state: panel_open
+      sprite: Structures/Doors/Airlocks/Effects/airlock-effects.rsi
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: emergency_unlit
+      visible: false
+      map: ["enum.FirelockVisualLayersPressure.Base"]
+    - state: emergency_unlit
+      visible: false
+      map: ["enum.FirelockVisualLayersTemperature.Base"]
+
+- type: entity
+  parent: RMCPodDoorAlmayerOpen
+  id: CMUSericaBiohazardShutter
+  suffix: USS Serica, Open
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Doors/Shutters/Almayer/white_almayer_poddoor.rsi
+
+- type: entity
+  parent: RMCPodDoorAlmayer
+  id: CMUSericaLiaisonDivider
+  name: reinforced hull
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/liaison_divider.rsi
+  - type: RMCPodDoor
+    id: CMUSericaCLRoomDivider
+
+# A DMM open_space overlooks a lower level. On a separate CM14 grid the
+# missing neighbor would vent directly into the vacuum outside the ship.
+- type: entity
+  parent: CMUAirtightSeal
+  id: CMUSericaDeckEdge
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Airtight
+    rotateAirBlocked: false
+    noAirWhenFullyAirBlocked: false
+
+- type: entity
+  parent: RMCGeneratorFusion
+  id: CMUSericaReactor
+  name: Serica drive reactor
+  description: Supplies the ascent engines. Six disabled reactors will interrupt evacuation.
+  components:
+  - type: CMUSericaReactor
+
+- type: shader
+  id: CMUSericaReentry
+  kind: source
+  path: /Textures/CMU14/Structures/Serica/reentry.swsl
+
+- type: entity
+  id: CMUSericaShadow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: _RMC14/Effects/effects.rsi
+    state: shadow_square
+    scale: 5,5
+    color: "#090E16AA"
+
+- type: entity
+  id: CMUSericaExhaust
+  name: Serica engine exhaust
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: CMU14/Structures/vehicles/Blackfoot/blackfoot.rsi
+    state: downwash
+  - type: PointLight
+    radius: 9
+    energy: 1
+    color: "#ff9648"
+
+- type: entity
+  parent: CMUBackblastSmokeNear
+  id: CMUSericaVapor
+  name: condensation
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    color: "#C3DDEFA0"
+  - type: EffectAlphaAnimation
+  - type: TimedDespawn
+    lifetime: 1.8
+
+- type: entity
+  parent: CMUExplosionFlash
+  id: CMUSericaLaunchFlash
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PointLight
+    color: "#B2DBFF"
+    radius: 7
+    energy: 3
+  - type: TimedDespawn
+    lifetime: 0.55
+
+- type: cameraNetwork
+  id: CMUSericaCameras
+  name: cmu-serica-cameras
+  configurable: true
+
+- type: entity
+  parent: AU14CommsArrayShipGovfor
+  id: CMUSericaArray
+  suffix: USS Serica
+  components:
+  - type: CMUSericaArray
+  - type: ApcPowerReceiver
+    needsPower: false
+
+- type: entity
+  parent: RMCSurveillanceCameraAlmayer
+  id: CMUSericaCamera
+  suffix: USS Serica
+  components:
+  - type: SurveillanceCamera
+    setupAvailableNetworks: [CMUSericaCameras]
+  - type: CameraNetworkMember
+    networks: [CMUSericaCameras]
+    sourceKinds: Rmc
+
+- type: entity
+  parent: RMCMonitorCameraAlmayer
+  id: CMUSericaMonitor
+  suffix: USS Serica
+  components:
+  - type: CameraNetworkReceiver
+    networks: [CMUSericaCameras]
+    supportedSources: Rmc
+
+- type: entity
+  id: CMUSericaApproachBeacon
+  name: landing zone warning
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: BelowMobs
+    sprite: _RMC14/Effects/effects.rsi
+    state: shadow_square
+    color: "#FFA43270"
+  - type: PointLight
+    color: "#FF912D"
+    radius: 2.5
+    energy: 1.6

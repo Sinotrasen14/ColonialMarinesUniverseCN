@@ -1,9 +1,11 @@
 using System.Linq;
 using Content.Server.Camera;
 using Content.Server.CMU14.Dropship.MultiDeck;
+using Content.Server.CMU14.Ship.Serica;
 using Content.Server.CMU14.ForceOnForce;
 using Content.Server.CMU14.Ops.ForceOnForce;
 using Content.Shared.CMU14.Dropship.MultiDeck;
+using Content.Shared.CMU14.Ship.Serica;
 using Content.Shared.Camera;
 using Content.Shared._RMC14.Dropship.Weapon;
 using Content.Shared._RMC14.Intel;
@@ -204,6 +206,15 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
             }
         }
 
+        // Run after stock swaps and platoon vendor spawning, once per Serica deck.
+        var serica = EntityManager.System<CMUSericaSystem>();
+        var decks = AllEntityQuery<CMUSericaDeckComponent, ShipFactionComponent>();
+        while (decks.MoveNext(out var deck, out _, out var owner))
+        {
+            if (owner.Faction != null)
+                serica.ConfigureDeck(deck, owner.Faction);
+        }
+
         // Find all vendor markers in the map
         var vendorMarkersQuery = AllEntityQuery<VendorMarkerComponent>();
         var usedMarkers = new HashSet<EntityUid>();
@@ -303,13 +314,23 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
 
         var mapRandom = new Random();
         var dropships = platoon.CompatibleDropships.ToList();
+        // The two Mohawks have separate, vertically stacked service decks on
+        // Serica. A random single-deck shuttle would arrive below the boarding doors.
+        var serica = UsesShipDestination(planetComp, faction) &&
+                     (faction == "opfor" ? _auRoundSystem.ResolveOpforShip(null) : _auRoundSystem.ResolveGovforShip(null)) == "CMUSerica";
+        if (serica)
+        {
+            dropships = [new ResPath("/Maps/CMU14/Dropships/Mohawk/omaha_deployment.yml"), ExchangeMohawkPath];
+            dropshipCount = dropships.Count;
+        }
+
         // Raijin's cave and facility roofs must be mapped before Lexington can operate here.
         if (planetComp.MapId == "AUTrijentMap")
             dropships.RemoveAll(path => path.Filename is "dynamic_gunship.yml" or "lexingtonsmall.yml");
 
         for (var i = 0; i < dropshipCount && dropships.Count > 0; i++)
         {
-            var index = mapRandom.Next(dropships.Count);
+            var index = serica ? 0 : mapRandom.Next(dropships.Count);
             var mapId = dropships[index];
             dropships.RemoveAt(index);
 
@@ -343,9 +364,12 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
                     DropshipDestinationComponent.DestinationType.Dropship,
                     planetComp,
                     usedDestinations,
-                    destinationRandom);
+                    destinationRandom,
+                    serica ? (mapId == ExchangeMohawkPath ? 3 : 1) : null);
                 if (!launched && HasComp<MultiDeckDropshipComponent>(grid))
                 {
+                    if (serica)
+                        Log.Error($"Failed to park {mapId.Filename} at its Serica hangar.");
                     // A large ship must not consume a round slot when no home pad
                     // has enough clearance. Try another compatible design instead.
                     QueueDel(grid);
@@ -565,11 +589,12 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
         DropshipDestinationComponent.DestinationType type,
         RMCPlanetMapPrototypeComponent planetComp,
         HashSet<EntityUid> usedDestinations,
-        Random destinationRandom)
+        Random destinationRandom,
+        int? sericaDeck = null)
     {
         EntityUid? destination = null;
         if (HasComp<MultiDeckDropshipComponent>(grid))
-            destination = FindMultiDeckDestination(grid, faction, planetComp, usedDestinations, destinationRandom);
+            destination = FindMultiDeckDestination(grid, faction, planetComp, usedDestinations, destinationRandom, sericaDeck);
         else
             destination = FindDestination(faction, type, usedDestinations, destinationRandom, planetComp);
 
@@ -586,7 +611,7 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
     }
 
     private EntityUid? FindMultiDeckDestination(EntityUid dropship, string faction,
-        RMCPlanetMapPrototypeComponent planet, HashSet<EntityUid> used, Random random)
+        RMCPlanetMapPrototypeComponent planet, HashSet<EntityUid> used, Random random, int? sericaDeck)
     {
         var candidates = new List<EntityUid>();
         var destinations = AllEntityQuery<DropshipDestinationComponent, TransformComponent>();
@@ -594,6 +619,10 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
         {
             if (used.Contains(uid) || destination.Ship != null || destination.FactionController != faction ||
                 destination.Destinationtype != DropshipDestinationComponent.DestinationType.Dropship)
+                continue;
+
+            if (sericaDeck != null &&
+                (!TryComp<CMUSericaDeckComponent>(transform.GridUid, out var deck) || deck.Level != sericaDeck))
                 continue;
 
             if (!IsStartingDestination(transform, faction, planet))

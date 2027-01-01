@@ -7,6 +7,7 @@ using Content.Shared.CMU14.Threats.Mobs.Xeno.ZJump;
 using Content.Shared.Movement.Systems;
 using Content.Shared.CMU14.Dropship.Integrity;
 using Content.Shared.CMU14.Dropship.MultiDeck;
+using Content.Shared.CMU14.Ship.Serica;
 using Content.Shared.CMU14.ZLevelBuilding;
 using Content.Shared.CMU14.ZLevels;
 using Content.Shared.CMU14.ZLevels.Core.Components;
@@ -73,6 +74,7 @@ public abstract partial class CMUSharedZLevelsSystem
     private EntityQuery<CMUZLevelFallThroughComponent> _fallThroughQuery; // RUMC: things that let a falling body through the tile they stand on (a hatch, a grate)
     private EntityQuery<CMUVehicleZTraversalComponent> _vehicleTraversalQuery;
     private EntityQuery<DropshipDeckComponent> _dropshipDeckQuery;
+    private EntityQuery<CMUSericaDeckComponent> _sericaDeckQuery;
     private EntityQuery<ParaDroppingComponent> _paraDroppingQuery;
     private readonly List<Entity<MapGridComponent>> _movementDeckCandidates = new();
     private readonly HashSet<EntityUid> _moveSnapSuppressed = new();
@@ -107,6 +109,7 @@ public abstract partial class CMUSharedZLevelsSystem
         _fallThroughQuery = GetEntityQuery<CMUZLevelFallThroughComponent>(); // RUMC
         _vehicleTraversalQuery = GetEntityQuery<CMUVehicleZTraversalComponent>();
         _dropshipDeckQuery = GetEntityQuery<DropshipDeckComponent>();
+        _sericaDeckQuery = GetEntityQuery<CMUSericaDeckComponent>();
         _paraDroppingQuery = GetEntityQuery<ParaDroppingComponent>();
         Subs.CVar(_configuration, CMUZLevelsCVars.DebugFalling, value => _debugFalling = value, true);
 
@@ -1859,13 +1862,18 @@ public abstract partial class CMUSharedZLevelsSystem
         var xform = Transform(highGround);
         // Samples are already in grid coordinates, so rotating a deck must not
         // rotate its height curve a second time.
-        return (_dropshipDeckQuery.HasComp(xform.ParentUid)
+        return (IsLinkedDeck(xform.ParentUid)
             ? xform.LocalRotation
             : _transform.GetWorldRotation(highGround)).GetCardinalDir();
     }
 
+    // Serica levels are movable grids. They stay separate from the parent
+    // maps both in orbit and when the ship is parked above colony terrain.
+    private bool IsLinkedDeck(EntityUid parent)
+        => _dropshipDeckQuery.HasComp(parent) || _sericaDeckQuery.HasComp(parent);
+
     protected bool IsZPhysicsParent(TransformComponent xform)
-        => xform.ParentUid == xform.MapUid || _dropshipDeckQuery.HasComp(xform.ParentUid);
+        => xform.ParentUid == xform.MapUid || IsLinkedDeck(xform.ParentUid);
 
     private static bool IsFlatHighGround(CMUZLevelHighGroundComponent heightComp)
     {

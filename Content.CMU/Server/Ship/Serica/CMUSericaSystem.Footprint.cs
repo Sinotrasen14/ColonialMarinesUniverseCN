@@ -1,0 +1,177 @@
+using System.Numerics;
+using Content.Shared._RMC14.Areas;
+using Content.Shared._RMC14.Dropship;
+using Content.Shared.CMU14.Blackfoot;
+using Content.Shared.CMU14.Dropship.MultiDeck;
+using Content.Shared.CMU14.Ship.Serica;
+using Content.Shared.Damage;
+using Content.Shared.Decals;
+using Content.Shared.Ghost.Components;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Shuttles.Components;
+using Robust.Shared.Containers;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Player;
+
+namespace Content.Server.CMU14.Ship.Serica;
+
+public sealed partial class CMUSericaSystem
+{
+    [Dependency] private SharedDecalSystem _decals = default!;
+
+    [Dependency] private SharedContainerSystem _containers = default!;
+    private const string LightCover = "cmu-serica-covered-lights";
+
+    // Switching off a landing light still draws the stripe. A closed container
+    // occludes both the sprite and the lamp without destroying the colony fixture.
+    private void CoverLandingLights(Entity<CMUSericaFlightComponent> ship, Vector2i site)
+    {
+        var data = ship.Comp;
+        var surface = Comp<MapGridComponent>(data.Surface);
+        foreach (var tile in data.Footprint)
+        {
+            foreach (var uid in _map.GetAnchoredEntities(data.Surface, surface, site + tile))
+            {
+                if (TerminatingOrDeleted(uid) ||
+                    !(HasComp<LandingLightComponent>(uid) || HasComp<BlackfootLandingPadLightComponent>(uid)))
+                    continue;
+                var pose = Transform(uid);
+                data.CoveredLights[uid] = (pose.Coordinates, pose.LocalRotation);
+            }
+        }
+
+        // Insertion unanchors the fixtures, so finish iterating the grid first.
+        if (data.CoveredLights.Count == 0)
+            return;
+        var cover = _containers.EnsureContainer<Container>(ship, LightCover);
+        foreach (var uid in data.CoveredLights.Keys)
+            _containers.Insert(uid, cover);
+    }
+
+    private void UncoverLandingLights(Entity<CMUSericaFlightComponent> ship)
+    {
+        var data = ship.Comp;
+        if (!_containers.TryGetContainer(ship, LightCover, out var cover))
+            return;
+        foreach (var (uid, pose) in data.CoveredLights)
+        {
+            if (!TerminatingOrDeleted(uid) && _containers.Remove(uid, cover,
+                    destination: pose.Position, localRotation: pose.Rotation))
+                _transform.AnchorEntity(uid);
+        }
+        data.CoveredLights.Clear();
+    }
+
+    private void ClearFootprint(Entity<CMUSericaFlightComponent> ship, Vector2i site,
+        Dictionary<EntityUid, EntityCoordinates> destinations)
+    {
+        var data = ship.Comp;
+        var ground = destinations[ship.Owner].EntityId;
+
+        // Upper projections must never enlarge the surveyed ground strike area.
+        foreach (var mob in _lookup.GetEntitiesInRange<MobStateComponent>(destinations[ship.Owner], 48))
+        {
+            if (Transform(mob).GridUid != data.Surface)
+                continue;
+            var delta = _transform.GetWorldPosition(mob).Floored() - site;
+            if (data.Footprint.Contains(delta))
+                Crush(mob);
+            else if (UnderHull(delta, 6) && !_buckle.IsBuckled(mob))
+                _stun.TryKnockdown(mob.Owner, TimeSpan.FromSeconds(2));
+        }
+
+        // Each upper level needs the ship's interior plus the actual occupied
+        // tiles of rotated craft, including their follower decks.
+        var footprints = new Dictionary<EntityUid, HashSet<Vector2i>>();
+        foreach (var (deck, destination) in destinations)
+        {
+            var rotation = HasComp<CMUSericaDeckComponent>(deck) ? Angle.Zero : Transform(deck).LocalRotation;
+            AddDeck(deck, destination.EntityId, destination.Position, rotation);
+            if (!TryComp<MultiDeckDropshipComponent>(deck, out var assembly))
+                continue;
+            foreach (var (offset, follower) in assembly.Decks)
+            {
+                if (_levels.TryMapOffset(destination.EntityId, offset, out var level))
+                    AddDeck(follower, level.Value.Owner, destination.Position, rotation);
+            }
+        }
+
+        foreach (var (map, tiles) in footprints)
+        {
+            if (tiles.Count == 0)
+                continue;
+
+            var min = new Vector2(float.MaxValue);
+            var max = new Vector2(float.MinValue);
+            foreach (var tile in tiles)
+            {
+                min = Vector2.Min(min, tile);
+                max = Vector2.Max(max, tile);
+            }
+            var bounds = new Box2(min - Vector2.One, max + new Vector2(2));
+            // Query the colony level only. Never clear child inventories, occupants
+            // aboard the incoming ship, or entities attached to independent grids.
+            foreach (var uid in _lookup.GetEntitiesIntersecting(map, bounds, LookupFlags.Uncontained))
+            {
+                var pose = Transform(uid);
+                if (pose.ParentUid != map || !tiles.Contains(pose.LocalPosition.Floored()) ||
+                    TerminatingOrDeleted(uid) || HasComp<MapGridComponent>(uid) ||
+                    HasComp<GhostComponent>(uid) || HasComp<FTLSmashImmuneComponent>(uid) ||
+                    HasComp<DropshipDestinationComponent>(uid))
+                    continue;
+
+                if (HasComp<MobStateComponent>(uid))
+                    Crush(uid);
+                else if (!HasComp<ActorComponent>(uid) && (pose.Anchored || HasComp<PhysicsComponent>(uid)))
+                    QueueDel(uid);
+            }
+
+            if (!TryComp<MapGridComponent>(map, out var terrain))
+                continue;
+
+            foreach (var (id, decal) in _decals.GetDecalsIntersecting(map, bounds))
+            {
+                if (tiles.Contains((decal.Coordinates + new Vector2(0.5f)).Floored()))
+                    _decals.RemoveDecal(map, id);
+            }
+            var cleared = new List<(Vector2i, Tile)>();
+            foreach (var tile in tiles)
+            {
+                if (!_map.GetTileRef(map, terrain, tile).Tile.IsEmpty)
+                    cleared.Add((tile, Tile.Empty));
+            }
+            if (cleared.Count != 0)
+                _map.SetTiles(map, terrain, cleared);
+        }
+
+        void Crush(EntityUid mob) =>
+            _damage.TryChangeDamage(mob, new DamageSpecifier { DamageDict = { ["Blunt"] = 1000 } }, true, origin: ship);
+
+        void AddDeck(EntityUid deck, EntityUid map, Vector2 position, Angle angle)
+        {
+            if (map == ground || !TryComp<MapGridComponent>(deck, out var grid))
+                return;
+            if (!footprints.TryGetValue(map, out var mask))
+                footprints[map] = mask = new HashSet<Vector2i>();
+            var matrix = Matrix3x2.CreateRotation((float) angle.Theta) * Matrix3x2.CreateTranslation(position);
+            foreach (var tile in _map.GetAllTiles(deck, grid))
+                Project(tile.GridIndices);
+
+            // The mapped areas include the open dropship berths and stairwells
+            // even when no floor or craft occupies them. Exterior cutouts have no area.
+            if (HasComp<CMUSericaDeckComponent>(deck) && TryComp<AreaGridComponent>(deck, out var areas))
+            {
+                foreach (var tile in areas.Areas.Keys)
+                    Project(tile);
+            }
+
+            void Project(Vector2i tile)
+            {
+                var center = Vector2.Transform(tile + new Vector2(0.5f), matrix);
+                mask.Add(center.Floored());
+            }
+        }
+    }
+}

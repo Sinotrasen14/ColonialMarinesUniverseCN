@@ -586,6 +586,15 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
     // CMU14: public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false)
     public override bool FlyTo(Entity<DropshipNavigationComputerComponent> computer, EntityUid destination, EntityUid? user, bool hijack = false, float? startupTime = null, float? hyperspaceTime = null, bool offset = false, bool fleetTransfer = false)
     {
+        // CMU14: leave the initial carrier transfer alone. Flight orders must respect the deployment choice.
+        if (!fleetTransfer && EntityManager.System<Content.Server.CMU14.Ship.Serica.CMUSericaSystem>()
+                .BlocksFlight(computer, destination, hijack))
+        {
+            if (user is { } pilot)
+                _popup.PopupEntity(Loc.GetString("cmu-serica-flight-hold"), computer, pilot);
+            return false;
+        }
+
         // CMU14: Force on Force roles, hijacking, announcements and identification.
         if (!hijack && user is { } actor && !CanUseNavigation(computer, actor))
         {

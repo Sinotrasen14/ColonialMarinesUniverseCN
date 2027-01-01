@@ -1,0 +1,706 @@
+# Ship made by @arbs0485, @steelpoint and @.f.f
+meta:
+  format: 7
+  category: Grid
+  engineVersion: 297.0.1
+  forkId: ""
+  forkVersion: ""
+  time: 2027-01-01T00:00:00
+  entityCount: 82
+maps: []
+grids:
+- 2
+orphans:
+- 2
+nullspace: []
+tilemap:
+  0: Space
+  1: CMFloorPlate
+  2: CMFloorStriped0
+  3: CMFloorTest0
+  4: CMUSericaFloorFloor344d805a4
+  5: RMCFloorPlatingNoBuild
+entities:
+- proto: ""
+  entities:
+  - uid: 2
+    components:
+    - type: Transform
+    - type: MetaData
+      name: Serica lifeboat
+    - type: Shuttle
+    - type: GridPathfinding
+    - type: Gravity
+      enabled: true
+      inherent: true
+    - type: ImplicitRoof
+    - type: NavMap
+    - type: Physics
+      bodyType: Dynamic
+      fixedRotation: true
+    - type: Fixtures
+      fixtures: {}
+    - type: MapGrid
+      canSplit: false
+      chunks:
+        0,0:
+          ind: 0,0
+          tiles: AAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAMAAAAAAAADAAAAAAAAAwAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAABAAAAAAAABQAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAUAAAAAAAAFAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAABQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAABQAAAAAAAAUAAAAAAAAFAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          version: 7
+    - type: GridAtmosphere
+      version: 2
+      data:
+        chunkSize: 4
+        uniqueMixes:
+        - temperature: 293.15
+          volume: 2500
+          moles:
+            Oxygen: 21.824879
+            Nitrogen: 82.10312
+        tiles:
+          0,0:
+            0: 34816
+          0,1:
+            0: 8
+          1,0:
+            0: 65399
+          1,1:
+            0: 127
+          2,0:
+            0: 4352
+          2,1:
+            0: 1
+    - type: AreaGrid
+      areas:
+        0,0: CMUAreaSericaShuttleLifeboat
+        0,1: CMUAreaSericaShuttleLifeboat
+        0,2: CMUAreaSericaShuttleLifeboat
+        0,3: CMUAreaSericaShuttleLifeboat
+        0,4: CMUAreaSericaShuttleLifeboat
+        0,5: CMUAreaSericaShuttleLifeboat
+        0,6: CMUAreaSericaShuttleLifeboat
+        1,0: CMUAreaSericaShuttleLifeboat
+        1,1: CMUAreaSericaShuttleLifeboat
+        1,2: CMUAreaSericaShuttleLifeboat
+        1,3: CMUAreaSericaShuttleLifeboat
+        1,4: CMUAreaSericaShuttleLifeboat
+        1,5: CMUAreaSericaShuttleLifeboat
+        1,6: CMUAreaSericaShuttleLifeboat
+        2,0: CMUAreaSericaShuttleLifeboat
+        2,1: CMUAreaSericaShuttleLifeboat
+        2,2: CMUAreaSericaShuttleLifeboat
+        2,3: CMUAreaSericaShuttleLifeboat
+        2,4: CMUAreaSericaShuttleLifeboat
+        2,5: CMUAreaSericaShuttleLifeboat
+        2,6: CMUAreaSericaShuttleLifeboat
+        3,0: CMUAreaSericaShuttleLifeboat
+        3,1: CMUAreaSericaShuttleLifeboat
+        3,2: CMUAreaSericaShuttleLifeboat
+        3,3: CMUAreaSericaShuttleLifeboat
+        3,4: CMUAreaSericaShuttleLifeboat
+        3,5: CMUAreaSericaShuttleLifeboat
+        3,6: CMUAreaSericaShuttleLifeboat
+        4,0: CMUAreaSericaShuttleLifeboat
+        4,1: CMUAreaSericaShuttleLifeboat
+        4,2: CMUAreaSericaShuttleLifeboat
+        4,3: CMUAreaSericaShuttleLifeboat
+        4,4: CMUAreaSericaShuttleLifeboat
+        4,5: CMUAreaSericaShuttleLifeboat
+        4,6: CMUAreaSericaShuttleLifeboat
+        5,0: CMUAreaSericaShuttleLifeboat
+        5,1: CMUAreaSericaShuttleLifeboat
+        5,2: CMUAreaSericaShuttleLifeboat
+        5,3: CMUAreaSericaShuttleLifeboat
+        5,4: CMUAreaSericaShuttleLifeboat
+        5,5: CMUAreaSericaShuttleLifeboat
+        5,6: CMUAreaSericaShuttleLifeboat
+        6,0: CMUAreaSericaShuttleLifeboat
+        6,1: CMUAreaSericaShuttleLifeboat
+        6,2: CMUAreaSericaShuttleLifeboat
+        6,3: CMUAreaSericaShuttleLifeboat
+        6,4: CMUAreaSericaShuttleLifeboat
+        6,5: CMUAreaSericaShuttleLifeboat
+        6,6: CMUAreaSericaShuttleLifeboat
+        7,0: CMUAreaSericaShuttleLifeboat
+        7,1: CMUAreaSericaShuttleLifeboat
+        7,2: CMUAreaSericaShuttleLifeboat
+        7,3: CMUAreaSericaShuttleLifeboat
+        7,4: CMUAreaSericaShuttleLifeboat
+        7,5: CMUAreaSericaShuttleLifeboat
+        7,6: CMUAreaSericaShuttleLifeboat
+        8,0: CMUAreaSericaShuttleLifeboat
+        8,1: CMUAreaSericaShuttleLifeboat
+        8,2: CMUAreaSericaShuttleLifeboat
+        8,3: CMUAreaSericaShuttleLifeboat
+        8,4: CMUAreaSericaShuttleLifeboat
+        8,5: CMUAreaSericaShuttleLifeboat
+        8,6: CMUAreaSericaShuttleLifeboat
+        9,0: CMUAreaSericaShuttleLifeboat
+        9,1: CMUAreaSericaShuttleLifeboat
+        9,2: CMUAreaSericaShuttleLifeboat
+        9,3: CMUAreaSericaShuttleLifeboat
+        9,4: CMUAreaSericaShuttleLifeboat
+        9,5: CMUAreaSericaShuttleLifeboat
+        9,6: CMUAreaSericaShuttleLifeboat
+        10,0: CMUAreaSericaShuttleLifeboat
+        10,1: CMUAreaSericaShuttleLifeboat
+        10,2: CMUAreaSericaShuttleLifeboat
+        10,3: CMUAreaSericaShuttleLifeboat
+        10,4: CMUAreaSericaShuttleLifeboat
+        10,5: CMUAreaSericaShuttleLifeboat
+        10,6: CMUAreaSericaShuttleLifeboat
+        11,1: CMUAreaSericaShuttleLifeboat
+        11,2: CMUAreaSericaShuttleLifeboat
+        11,3: CMUAreaSericaShuttleLifeboat
+        11,4: CMUAreaSericaShuttleLifeboat
+        11,5: CMUAreaSericaShuttleLifeboat
+- proto: CMFireExtinguisher
+  entities:
+  - uid: 3
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,2.5
+- proto: CMFirstAidKitFilled
+  entities:
+  - uid: 4
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,4.5
+- proto: CMSeatPassenger
+  entities:
+  - uid: 5
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3,4.5
+      rot: 1.5707963267948966 rad
+      anchored: false
+  - uid: 6
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,4.5
+      rot: 1.5707963267948966 rad
+  - uid: 7
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3,3.5
+      rot: 1.5707963267948966 rad
+      anchored: false
+  - uid: 8
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,3.5
+      rot: 1.5707963267948966 rad
+  - uid: 9
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3,2.5
+      rot: 1.5707963267948966 rad
+      anchored: false
+  - uid: 10
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,2.5
+      rot: 1.5707963267948966 rad
+  - uid: 11
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.25,5.5
+      anchored: false
+  - uid: 12
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.75,5.5
+      anchored: false
+  - uid: 13
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.25,5.5
+      anchored: false
+  - uid: 14
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.75,5.5
+      anchored: false
+  - uid: 15
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.25,5.5
+      anchored: false
+  - uid: 16
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.75,5.5
+      anchored: false
+  - uid: 17
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7,4.5
+      rot: 1.5707963267948966 rad
+      anchored: false
+  - uid: 18
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,4.5
+      rot: 1.5707963267948966 rad
+  - uid: 19
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7,3.5
+      rot: 1.5707963267948966 rad
+      anchored: false
+  - uid: 20
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,3.5
+      rot: 1.5707963267948966 rad
+    - type: MetaData
+      name: "pilot seat"
+  - uid: 21
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7,2.5
+      rot: 1.5707963267948966 rad
+      anchored: false
+  - uid: 22
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,2.5
+      rot: 1.5707963267948966 rad
+- proto: CMTableReinforcedRequisition
+  entities:
+  - uid: 23
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,4.5
+  - uid: 24
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,3.5
+  - uid: 25
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,2.5
+- proto: CMULifeSupportVent
+  entities:
+  - uid: 26
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,3.5
+- proto: CMUSericaLifeboatPlate028f11a
+  entities:
+  - uid: 27
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,0.5
+- proto: CMUSericaLifeboatPlate139c0f5
+  entities:
+  - uid: 28
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,1.5
+- proto: CMUSericaLifeboatPlate1fad021
+  entities:
+  - uid: 29
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,1.5
+- proto: CMUSericaLifeboatPlate5260da5
+  entities:
+  - uid: 30
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,3.5
+- proto: CMUSericaLifeboatPlate77ca1e6
+  entities:
+  - uid: 31
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,6.5
+- proto: CMUSericaLifeboatPlate7fa050e
+  entities:
+  - uid: 32
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,6.5
+- proto: CMUSericaLifeboatPlate861fc65
+  entities:
+  - uid: 33
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,0.5
+- proto: CMUSericaLifeboatPlate8fc2fd7
+  entities:
+  - uid: 34
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,2.5
+- proto: CMUSericaLifeboatPlateca74249
+  entities:
+  - uid: 35
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,6.5
+- proto: CMUSericaLifeboatPlatedae2ce3
+  entities:
+  - uid: 36
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,0.5
+- proto: CMUSericaLifeboatPlatee336c58
+  entities:
+  - uid: 37
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,4.5
+- proto: CMUSericaLifeboatPlatee48e944
+  entities:
+  - uid: 38
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0.5,5.5
+- proto: CMUSericaLifeboatPlatee9937dc
+  entities:
+  - uid: 39
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,5.5
+- proto: CMUSericaLifeboatWalls01f5c9b09
+  entities:
+  - uid: 40
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,0.5
+- proto: CMUSericaLifeboatWalls0c67150d3
+  entities:
+  - uid: 41
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,1.5
+- proto: CMUSericaLifeboatWalls191d1935d
+  entities:
+  - uid: 42
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,4.5
+- proto: CMUSericaLifeboatWalls21f4587c4
+  entities:
+  - uid: 43
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,4.5
+- proto: CMUSericaLifeboatWalls228ae9265
+  entities:
+  - uid: 44
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,5.5
+- proto: CMUSericaLifeboatWalls2a89cf14a
+  entities:
+  - uid: 45
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,5.5
+- proto: CMUSericaLifeboatWalls2afd06d97
+  entities:
+  - uid: 46
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,5.5
+- proto: CMUSericaLifeboatWalls3c242ea3a
+  entities:
+  - uid: 47
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,5.5
+- proto: CMUSericaLifeboatWalls425cd9d94
+  entities:
+  - uid: 48
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,5.5
+- proto: CMUSericaLifeboatWalls426536ea2
+  entities:
+  - uid: 49
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,1.5
+- proto: CMUSericaLifeboatWalls43663854a
+  entities:
+  - uid: 50
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,3.5
+- proto: CMUSericaLifeboatWalls4453b5a6e
+  entities:
+  - uid: 51
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,5.5
+- proto: CMUSericaLifeboatWalls49c9a36f5
+  entities:
+  - uid: 52
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,0.5
+- proto: CMUSericaLifeboatWalls5c780d39c
+  entities:
+  - uid: 53
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,1.5
+- proto: CMUSericaLifeboatWalls7fcd6e851
+  entities:
+  - uid: 54
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,1.5
+- proto: CMUSericaLifeboatWalls861993f81
+  entities:
+  - uid: 55
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,3.5
+- proto: CMUSericaLifeboatWalls867376145
+  entities:
+  - uid: 56
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,5.5
+- proto: CMUSericaLifeboatWalls88adfecac
+  entities:
+  - uid: 57
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,6.5
+- proto: CMUSericaLifeboatWalls8b6675cf6
+  entities:
+  - uid: 58
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,0.5
+- proto: CMUSericaLifeboatWalls9b22fff31
+  entities:
+  - uid: 59
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,2.5
+- proto: CMUSericaLifeboatWallsa9d997a5c
+  entities:
+  - uid: 60
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,6.5
+- proto: CMUSericaLifeboatWallsc80db4530
+  entities:
+  - uid: 61
+    components:
+    - type: Transform
+      parent: 2
+      pos: 1.5,1.5
+- proto: CMUSericaLifeboatWallsce893f7b3
+  entities:
+  - uid: 62
+    components:
+    - type: Transform
+      parent: 2
+      pos: 7.5,6.5
+- proto: CMUSericaLifeboatWallsceabd410b
+  entities:
+  - uid: 63
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,0.5
+  - uid: 64
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,1.5
+- proto: CMUSericaLifeboatWallsd14f843f7
+  entities:
+  - uid: 65
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,6.5
+- proto: CMUSericaLifeboatWallsda71452ab
+  entities:
+  - uid: 66
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,0.5
+- proto: CMUSericaLifeboatWallseec2426d6
+  entities:
+  - uid: 67
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,2.5
+- proto: CMUSericaLifeboatWallsf59e34820
+  entities:
+  - uid: 68
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,6.5
+- proto: CMUSericaLifeboatWallsf6a6684b5
+  entities:
+  - uid: 69
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,1.5
+- proto: CMUSericaTransparentWalls27fc1e8bc
+  entities:
+  - uid: 70
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,4.5
+- proto: CMUSericaTransparentWalls3e57e6349
+  entities:
+  - uid: 71
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,3.5
+- proto: CMUSericaTransparentWalls43852cbda
+  entities:
+  - uid: 72
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,2.5
+- proto: CMUSericaTransparentWalls50a43d27f
+  entities:
+  - uid: 73
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,6.5
+  - uid: 74
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,6.5
+  - uid: 75
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,6.5
+- proto: CMUSericaTransparentWalls5e39889ab
+  entities:
+  - uid: 76
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,2.5
+- proto: CMUSericaTransparentWalls715997ee8
+  entities:
+  - uid: 77
+    components:
+    - type: Transform
+      parent: 2
+      pos: 10.5,3.5
+- proto: CMUSericaTransparentWalls8d4de53c5
+  entities:
+  - uid: 78
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,4.5
+- proto: CMUSericaTransparentWallsb26e36308
+  entities:
+  - uid: 79
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,4.5
+- proto: CMUSericaTransparentWallsc00b96f3e
+  entities:
+  - uid: 80
+    components:
+    - type: Transform
+      parent: 2
+      pos: 11.5,2.5
+- proto: CMUSericaTransparentWallsd91f68d5f
+  entities:
+  - uid: 81
+    components:
+    - type: Transform
+      parent: 2
+      pos: 9.5,3.5
+- proto: RMCAirlockLifeboat
+  entities:
+  - uid: 82
+    components:
+    - type: Transform
+      parent: 2
+      pos: 5.5,0.5
+- proto: RMCLifeboatConsole
+  entities:
+  - uid: 83
+    components:
+    - type: Transform
+      parent: 2
+      pos: 8.5,3.5
+      rot: -1.5707963267948966 rad

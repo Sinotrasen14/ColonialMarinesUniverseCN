@@ -1,0 +1,842 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "cmss13-devs/cmss13#13655, USS Serica by Steelpoint, Mary and Arbs. CM-SS13 contributors. Converted to CM14. Sources: icons/effects/blood.dmi, icons/effects/effects.dmi, icons/effects/hybrisa_decals.dmi, icons/effects/medical_decals.dmi, icons/effects/warning_stripes.dmi, icons/obj/items/Marine_Research.dmi, icons/obj/items/books.dmi, icons/obj/items/clothing/accessory/patches.dmi, icons/obj/items/clothing/glasses/misc.dmi, icons/obj/items/clothing/hats/hats.dmi, icons/obj/items/clothing/uniforms/misc_ert_colony.dmi, icons/obj/items/clothing/uniforms/uniforms_by_faction/UA.dmi, icons/obj/items/clothing/uniforms/uniforms_by_faction/WY.dmi, icons/obj/items/devices.dmi, icons/obj/items/food/bread.dmi, icons/obj/items/food/drinkcans.dmi, icons/obj/items/lighting.dmi, icons/obj/items/paint.dmi, icons/obj/items/paper.dmi, icons/obj/items/smoking/cigars.dmi, icons/obj/items/stacks.dmi, icons/obj/items/storage/boxes.dmi, icons/obj/items/storage/briefcases.dmi, icons/obj/items/storage/mre.dmi, icons/obj/items/toy.dmi, icons/obj/items/trash.dmi, icons/obj/items/weapons/guns/guns_by_faction/USCM/assault_rifles.dmi, icons/obj/pipes/power_cond_heavy.dmi, icons/obj/pipes/vent_pump.dmi, icons/obj/pipes/vent_scrubber.dmi, icons/obj/structures/barrels.dmi, icons/obj/structures/barricades.dmi, icons/obj/structures/flasher.dmi, icons/obj/structures/machinery/chem_collector.dmi, icons/obj/structures/machinery/computer.dmi, icons/obj/structures/machinery/cryogenics.dmi, icons/obj/structures/machinery/kitchen.dmi, icons/obj/structures/machinery/midway/interior_item.dmi, icons/obj/structures/machinery/omaha/interior_item.dmi, icons/obj/structures/machinery/status_display.dmi, icons/obj/structures/machinery/terminals.dmi, icons/obj/structures/machinery/vending.dmi, icons/obj/structures/props/almayer/almayer_props.dmi, icons/obj/structures/props/dropship/dropship_equipment.dmi, icons/obj/structures/props/hybrisa/computers.dmi, icons/obj/structures/props/industrial/generic_props.dmi, icons/obj/structures/props/platforms.dmi, icons/obj/structures/props/server_equipment.dmi, icons/obj/structures/props/stationobjs.dmi, icons/obj/structures/props/wall_decorations/decals.dmi, icons/obj/structures/props/wall_decorations/posters.dmi, icons/obj/structures/props/wall_decorations/semiotic_standard.dmi, icons/obj/structures/props/walllocker.dmi, icons/obj/structures/stairs/perspective_stairs.dmi, icons/obj/structures/structures.dmi, icons/obj/structures/tank_dispenser.dmi, icons/obj/structures/tents_folded.dmi, icons/obj/structures/wall_dispensers.dmi, icons/obj/vehicles/interiors/arc.dmi, icons/turf/lifeboat.dmi, icons/turf/shuttle.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "serica_000274a4b20d"
+    },
+    {
+      "name": "serica_009af13b4825"
+    },
+    {
+      "name": "serica_016a1027744e"
+    },
+    {
+      "name": "serica_01876f14bdad"
+    },
+    {
+      "name": "serica_01c4a19f010a"
+    },
+    {
+      "name": "serica_01f5c9b09da4"
+    },
+    {
+      "name": "serica_028f11ad6c9e"
+    },
+    {
+      "name": "serica_02ee2ff22562"
+    },
+    {
+      "name": "serica_03350addc2f9"
+    },
+    {
+      "name": "serica_079875ee7960"
+    },
+    {
+      "name": "serica_084e5916c5d9"
+    },
+    {
+      "name": "serica_089b931fa30b"
+    },
+    {
+      "name": "serica_0b8858e31fa5"
+    },
+    {
+      "name": "serica_0c67150d3388"
+    },
+    {
+      "name": "serica_0d6b971e9fa6"
+    },
+    {
+      "name": "serica_11cd84d22975"
+    },
+    {
+      "name": "serica_139c0f53b881"
+    },
+    {
+      "name": "serica_13cca9273e34"
+    },
+    {
+      "name": "serica_1403100a2c9c"
+    },
+    {
+      "name": "serica_14ed304bb1be"
+    },
+    {
+      "name": "serica_1604e8545999"
+    },
+    {
+      "name": "serica_17cc9cb2136f"
+    },
+    {
+      "name": "serica_17df55bfcbec"
+    },
+    {
+      "name": "serica_191d1935d5ac"
+    },
+    {
+      "name": "serica_191d64772532"
+    },
+    {
+      "name": "serica_19add42c8638"
+    },
+    {
+      "name": "serica_19ddc48fa4d1"
+    },
+    {
+      "name": "serica_1a205b740916"
+    },
+    {
+      "name": "serica_1bad9819b363"
+    },
+    {
+      "name": "serica_1ce41bf53ac2"
+    },
+    {
+      "name": "serica_1d8cf5ca134c"
+    },
+    {
+      "name": "serica_1e49f3521f7f"
+    },
+    {
+      "name": "serica_1ec94a5b91f9"
+    },
+    {
+      "name": "serica_1ed88b4f7900"
+    },
+    {
+      "name": "serica_1fad0210b17a"
+    },
+    {
+      "name": "serica_207053e55cdf"
+    },
+    {
+      "name": "serica_212e7ff41011"
+    },
+    {
+      "name": "serica_21c1f81ac01d"
+    },
+    {
+      "name": "serica_21f4587c41bd"
+    },
+    {
+      "name": "serica_228ae9265aec"
+    },
+    {
+      "name": "serica_2347102fb305"
+    },
+    {
+      "name": "serica_237642aea4d3"
+    },
+    {
+      "name": "serica_24da6458f086"
+    },
+    {
+      "name": "serica_259d2d927f6f"
+    },
+    {
+      "name": "serica_267290d0afb4"
+    },
+    {
+      "name": "serica_272f8a41cb2e"
+    },
+    {
+      "name": "serica_27a788ca3069"
+    },
+    {
+      "name": "serica_27fc1e8bc8e0"
+    },
+    {
+      "name": "serica_2984b62ab921"
+    },
+    {
+      "name": "serica_2a89cf14a7ee"
+    },
+    {
+      "name": "serica_2afd06d97ade"
+    },
+    {
+      "name": "serica_2cf656b47267"
+    },
+    {
+      "name": "serica_2d3a8cfa3ad9"
+    },
+    {
+      "name": "serica_2fb98f5de0d1"
+    },
+    {
+      "name": "serica_31cbefe02a7f"
+    },
+    {
+      "name": "serica_335036e4f320"
+    },
+    {
+      "name": "serica_3356354b4d40"
+    },
+    {
+      "name": "serica_338522f3f40c"
+    },
+    {
+      "name": "serica_33ac02c7f2f0"
+    },
+    {
+      "name": "serica_354676eb2eee"
+    },
+    {
+      "name": "serica_36830f7874a8"
+    },
+    {
+      "name": "serica_38ea041ec6e0"
+    },
+    {
+      "name": "serica_3972d84dd317"
+    },
+    {
+      "name": "serica_39d83e962705"
+    },
+    {
+      "name": "serica_3a25c3908a7f"
+    },
+    {
+      "name": "serica_3a320cac1b38"
+    },
+    {
+      "name": "serica_3c242ea3a74d"
+    },
+    {
+      "name": "serica_3dcb3b314261"
+    },
+    {
+      "name": "serica_3e57e63498a2"
+    },
+    {
+      "name": "serica_3f1bb2de5b00"
+    },
+    {
+      "name": "serica_3ff449ede342"
+    },
+    {
+      "name": "serica_40c7e826569a"
+    },
+    {
+      "name": "serica_412a5ec9569e"
+    },
+    {
+      "name": "serica_41973f51183e"
+    },
+    {
+      "name": "serica_420f90198cbd"
+    },
+    {
+      "name": "serica_425cd9d9455a"
+    },
+    {
+      "name": "serica_426536ea2dfb"
+    },
+    {
+      "name": "serica_43663854a779"
+    },
+    {
+      "name": "serica_43852cbdac21"
+    },
+    {
+      "name": "serica_43ad0e0add82"
+    },
+    {
+      "name": "serica_444390d62de9"
+    },
+    {
+      "name": "serica_4453b5a6e771"
+    },
+    {
+      "name": "serica_44819dfd6727"
+    },
+    {
+      "name": "serica_45b23fc99906"
+    },
+    {
+      "name": "serica_47e9e1e86bf3"
+    },
+    {
+      "name": "serica_4988cece67e5"
+    },
+    {
+      "name": "serica_49c9a36f5b8b"
+    },
+    {
+      "name": "serica_4b53d4531b24"
+    },
+    {
+      "name": "serica_4c926e660616"
+    },
+    {
+      "name": "serica_4d9a24d7e31c"
+    },
+    {
+      "name": "serica_4e332f373bf5"
+    },
+    {
+      "name": "serica_4f5356571d47"
+    },
+    {
+      "name": "serica_50a43d27f296"
+    },
+    {
+      "name": "serica_50aa23846a4f"
+    },
+    {
+      "name": "serica_5183eb072b6c"
+    },
+    {
+      "name": "serica_5260da57b8fd"
+    },
+    {
+      "name": "serica_54415c6ac05c"
+    },
+    {
+      "name": "serica_55d7dc4269cf"
+    },
+    {
+      "name": "serica_55ebb7d9f519"
+    },
+    {
+      "name": "serica_568dc40f8a01"
+    },
+    {
+      "name": "serica_56eb6e5c5e49"
+    },
+    {
+      "name": "serica_57d16346ebaa"
+    },
+    {
+      "name": "serica_5827be5ded03"
+    },
+    {
+      "name": "serica_586e0b909d1a"
+    },
+    {
+      "name": "serica_58a282989824"
+    },
+    {
+      "name": "serica_5ac068264380"
+    },
+    {
+      "name": "serica_5ac0f375336d"
+    },
+    {
+      "name": "serica_5b08685a629b"
+    },
+    {
+      "name": "serica_5c780d39cf4b"
+    },
+    {
+      "name": "serica_5d1572961676"
+    },
+    {
+      "name": "serica_5d3011b5833a"
+    },
+    {
+      "name": "serica_5de231f46b76"
+    },
+    {
+      "name": "serica_5e39889ab0bb"
+    },
+    {
+      "name": "serica_5e598a35ea60"
+    },
+    {
+      "name": "serica_5ebff18cdabc"
+    },
+    {
+      "name": "serica_6182cf7d2530"
+    },
+    {
+      "name": "serica_61833d792d79"
+    },
+    {
+      "name": "serica_6279a7330ab7"
+    },
+    {
+      "name": "serica_62ddfb58a68e"
+    },
+    {
+      "name": "serica_633d719d8923"
+    },
+    {
+      "name": "serica_641d6642d437"
+    },
+    {
+      "name": "serica_667489408963"
+    },
+    {
+      "name": "serica_66f80d18fc64"
+    },
+    {
+      "name": "serica_67d6953d2dd6"
+    },
+    {
+      "name": "serica_69ed8092822f"
+    },
+    {
+      "name": "serica_6a14db4e8de5"
+    },
+    {
+      "name": "serica_6a9e12df6279"
+    },
+    {
+      "name": "serica_6aeb572234bf"
+    },
+    {
+      "name": "serica_6afbc22539fe"
+    },
+    {
+      "name": "serica_6ba021f7ac7e"
+    },
+    {
+      "name": "serica_6cff0a7639d6"
+    },
+    {
+      "name": "serica_6d41f3cc4ef2"
+    },
+    {
+      "name": "serica_6d9b0420e668"
+    },
+    {
+      "name": "serica_6f74f5adad9f"
+    },
+    {
+      "name": "serica_715997ee8918"
+    },
+    {
+      "name": "serica_7270f0247c08"
+    },
+    {
+      "name": "serica_739153f9a1d5"
+    },
+    {
+      "name": "serica_73996cc6c2a7"
+    },
+    {
+      "name": "serica_74534eb915a4"
+    },
+    {
+      "name": "serica_749437eddc30"
+    },
+    {
+      "name": "serica_74ed94acdd9f"
+    },
+    {
+      "name": "serica_764043fb0ce5"
+    },
+    {
+      "name": "serica_7791e0dccf4e"
+    },
+    {
+      "name": "serica_77b017f9c643"
+    },
+    {
+      "name": "serica_77ca1e69537c"
+    },
+    {
+      "name": "serica_79e591112cbf"
+    },
+    {
+      "name": "serica_7bfeed50010f"
+    },
+    {
+      "name": "serica_7fa050ec35e8"
+    },
+    {
+      "name": "serica_7fb073d97291"
+    },
+    {
+      "name": "serica_7fcd6e8510be"
+    },
+    {
+      "name": "serica_8040297c7b6c"
+    },
+    {
+      "name": "serica_80ff159be6ca"
+    },
+    {
+      "name": "serica_811db41a73b2"
+    },
+    {
+      "name": "serica_8583d9f45e85"
+    },
+    {
+      "name": "serica_861993f81aec"
+    },
+    {
+      "name": "serica_861fc65b4063"
+    },
+    {
+      "name": "serica_867376145688"
+    },
+    {
+      "name": "serica_8712ba35fc63"
+    },
+    {
+      "name": "serica_87a51a233bcb"
+    },
+    {
+      "name": "serica_88adfecac707"
+    },
+    {
+      "name": "serica_8b6675cf6c8f"
+    },
+    {
+      "name": "serica_8bc1d63b3501"
+    },
+    {
+      "name": "serica_8d4de53c5db8"
+    },
+    {
+      "name": "serica_8dfeb7664950"
+    },
+    {
+      "name": "serica_8fc2fd77481e"
+    },
+    {
+      "name": "serica_921f2b89bd62"
+    },
+    {
+      "name": "serica_943df0e33979"
+    },
+    {
+      "name": "serica_94e2b0742a23"
+    },
+    {
+      "name": "serica_9564155f922b"
+    },
+    {
+      "name": "serica_9635725c6766"
+    },
+    {
+      "name": "serica_964aa87bc99c"
+    },
+    {
+      "name": "serica_97abe9f91a04"
+    },
+    {
+      "name": "serica_980748d33fb9"
+    },
+    {
+      "name": "serica_9adab5d06390"
+    },
+    {
+      "name": "serica_9b0904730467"
+    },
+    {
+      "name": "serica_9b22fff31f14"
+    },
+    {
+      "name": "serica_9b639f609ca5"
+    },
+    {
+      "name": "serica_9bc58513a07d"
+    },
+    {
+      "name": "serica_9ccd8d5a8c7d"
+    },
+    {
+      "name": "serica_9d165d5691c3"
+    },
+    {
+      "name": "serica_9e4084972339"
+    },
+    {
+      "name": "serica_9e9955625e66"
+    },
+    {
+      "name": "serica_a21cc4992f9f"
+    },
+    {
+      "name": "serica_a4ad32d121bd"
+    },
+    {
+      "name": "serica_a579e92883ff"
+    },
+    {
+      "name": "serica_a5e3e7bf8f27"
+    },
+    {
+      "name": "serica_a8e459142cff"
+    },
+    {
+      "name": "serica_a95877a38fa5"
+    },
+    {
+      "name": "serica_a9d997a5cea4"
+    },
+    {
+      "name": "serica_ab93e0f5d2b1"
+    },
+    {
+      "name": "serica_abc7f09c259a"
+    },
+    {
+      "name": "serica_ae2a729c8f6d"
+    },
+    {
+      "name": "serica_b13ca14a11a5"
+    },
+    {
+      "name": "serica_b26e363086d0"
+    },
+    {
+      "name": "serica_b2d4e5066a5e"
+    },
+    {
+      "name": "serica_b42c5a45173d"
+    },
+    {
+      "name": "serica_b43d585ae430"
+    },
+    {
+      "name": "serica_b5c6fe8447a0"
+    },
+    {
+      "name": "serica_b69c2f108dc2"
+    },
+    {
+      "name": "serica_b71cc3d773c0"
+    },
+    {
+      "name": "serica_b7febca058bd"
+    },
+    {
+      "name": "serica_b843c020f16d"
+    },
+    {
+      "name": "serica_bda24d475550"
+    },
+    {
+      "name": "serica_be4587651203"
+    },
+    {
+      "name": "serica_be8edbd1ea91"
+    },
+    {
+      "name": "serica_bf2c9cc1f979"
+    },
+    {
+      "name": "serica_c00b96f3e907"
+    },
+    {
+      "name": "serica_c03153203a81"
+    },
+    {
+      "name": "serica_c0ab69fba4b5"
+    },
+    {
+      "name": "serica_c13a394171dc"
+    },
+    {
+      "name": "serica_c295219f4166"
+    },
+    {
+      "name": "serica_c2e2eb94f63c"
+    },
+    {
+      "name": "serica_c30b651f36a1"
+    },
+    {
+      "name": "serica_c36605fd305b"
+    },
+    {
+      "name": "serica_c4ea050f51e0"
+    },
+    {
+      "name": "serica_c5a8ed79e9e4"
+    },
+    {
+      "name": "serica_c656b404d0c7"
+    },
+    {
+      "name": "serica_c71de4320efc"
+    },
+    {
+      "name": "serica_c7480c338e98"
+    },
+    {
+      "name": "serica_c80db4530f85"
+    },
+    {
+      "name": "serica_c84967050dd6"
+    },
+    {
+      "name": "serica_ca742498c760"
+    },
+    {
+      "name": "serica_cab2ed219d10"
+    },
+    {
+      "name": "serica_cad4ae9a6289"
+    },
+    {
+      "name": "serica_cad56449276a"
+    },
+    {
+      "name": "serica_cb4e298513d6"
+    },
+    {
+      "name": "serica_cc08ea84ab9d"
+    },
+    {
+      "name": "serica_ccb5b19d01c6"
+    },
+    {
+      "name": "serica_cd13cbd1f86e"
+    },
+    {
+      "name": "serica_cd62ae54ee11"
+    },
+    {
+      "name": "serica_ce893f7b3022"
+    },
+    {
+      "name": "serica_ceabd410bd05"
+    },
+    {
+      "name": "serica_cf26786daedf"
+    },
+    {
+      "name": "serica_d0615e5ab868"
+    },
+    {
+      "name": "serica_d0b21ebb485b"
+    },
+    {
+      "name": "serica_d14f843f7055"
+    },
+    {
+      "name": "serica_d2671ec869c0"
+    },
+    {
+      "name": "serica_d2923ced5888"
+    },
+    {
+      "name": "serica_d2a74b6b783b"
+    },
+    {
+      "name": "serica_d3d56b3b1393"
+    },
+    {
+      "name": "serica_d5051d655126"
+    },
+    {
+      "name": "serica_d533c4ff5c59"
+    },
+    {
+      "name": "serica_d85e3ee1273d"
+    },
+    {
+      "name": "serica_d8f6e365ae02"
+    },
+    {
+      "name": "serica_d91f68d5fb26"
+    },
+    {
+      "name": "serica_d9b34c99ed6c"
+    },
+    {
+      "name": "serica_da71452ab2cc"
+    },
+    {
+      "name": "serica_dae2ce3ff853"
+    },
+    {
+      "name": "serica_de4cd290bad2"
+    },
+    {
+      "name": "serica_e2e7a021329d"
+    },
+    {
+      "name": "serica_e336c5829cfb"
+    },
+    {
+      "name": "serica_e37de4b8ed9e"
+    },
+    {
+      "name": "serica_e38c59a49ac1"
+    },
+    {
+      "name": "serica_e48e9442dc2a"
+    },
+    {
+      "name": "serica_e4f579fc249f"
+    },
+    {
+      "name": "serica_e4faa007ce64"
+    },
+    {
+      "name": "serica_e82bc5c79011"
+    },
+    {
+      "name": "serica_e82cfb5f3fc1"
+    },
+    {
+      "name": "serica_e92eab28496c"
+    },
+    {
+      "name": "serica_e96a790d754f"
+    },
+    {
+      "name": "serica_e9824495046b"
+    },
+    {
+      "name": "serica_e9937dc9b462"
+    },
+    {
+      "name": "serica_e9b5c9141b66"
+    },
+    {
+      "name": "serica_eb420052e650"
+    },
+    {
+      "name": "serica_ed6a26dfc586"
+    },
+    {
+      "name": "serica_eec2426d6637"
+    },
+    {
+      "name": "serica_f1260cabc202"
+    },
+    {
+      "name": "serica_f2cc081027c4"
+    },
+    {
+      "name": "serica_f59e3482071f"
+    },
+    {
+      "name": "serica_f6a6684b544d"
+    },
+    {
+      "name": "serica_f8ab4de3a286"
+    },
+    {
+      "name": "serica_fc639611ed40"
+    },
+    {
+      "name": "serica_fc73d74c6f9b"
+    },
+    {
+      "name": "serica_fd824c388972"
+    },
+    {
+      "name": "serica_fdf9bb388925"
+    },
+    {
+      "name": "serica_ff56d2c71008"
+    },
+    {
+      "name": "serica_fff1b4c8c311"
+    }
+  ]
+}

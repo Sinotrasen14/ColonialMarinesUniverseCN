@@ -1,0 +1,98 @@
+// CM14 orbital descent. Only the parallax pass samples this shader.
+light_mode unshaded;
+uniform highp float elapsed;
+uniform highp vec2 origin;
+uniform highp vec2 span;
+
+highp float sericaHash(highp vec2 p) {
+    highp vec3 q = fract(vec3(p.x, p.y, p.x) * vec3(0.1031, 0.1030, 0.0973));
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+}
+
+highp float sericaNoise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(sericaHash(i), sericaHash(i + vec2(1.0, 0.0)), f.x),
+        mix(sericaHash(i + vec2(0.0, 1.0)), sericaHash(i + vec2(1.0)), f.x), f.y);
+}
+
+// Rotate between octaves so high-frequency detail never tracks the tile axes.
+highp float sericaTurbulence(highp vec2 p) {
+    highp mat2 turn = mat2(1.71, 1.24, -1.24, 1.71);
+    highp float n = 0.54 * sericaNoise(p);
+    p = turn * p + 23.8;
+    n += 0.26 * sericaNoise(p);
+    p = turn * p + 7.1;
+    n += 0.13 * sericaNoise(p);
+    return n + 0.07 * sericaNoise(turn * p);
+}
+
+highp float sericaFront(highp float t, highp vec2 p) {
+    highp float d = p.y + 0.007 * p.x * p.x - t * 19.0;
+    return (1.0 - smoothstep(0.0, 1.6, abs(d))) * 0.41
+        + (1.0 - smoothstep(0.0, 8.0, abs(d + 1.5))) * 0.31;
+}
+
+void fragment() {
+    // Fixed world coordinates keep the same cloud field behind the windows of all four decks.
+    highp vec2 p = floor((origin + vec2(UV.x, 1.0 - UV.y) * span) * 32.0) / 32.0;
+    highp float t = elapsed;
+    highp float edge = smoothstep(33.0, 58.0, t);
+    highp float flame = smoothstep(51.0, 67.0, t) * (1.0 - smoothstep(125.0, 158.0, t));
+    highp float low = smoothstep(115.0, 160.0, t);
+
+    // An illuminated limb climbs above the stars. The denser air below it
+    // starts to catch light before the bow reaches the main plasma layer.
+    highp float height = p.y + 0.0075 * p.x * p.x + 55.0 - (t - 33.0) * 3.45;
+    highp float limb = edge * (1.0 - smoothstep(0.0, 13.0, abs(height)));
+    highp float rim = edge * (1.0 - smoothstep(0.1, 1.1, abs(height)));
+    highp float air = edge * (1.0 - smoothstep(-12.0, 17.0, height));
+    highp vec3 sky = mix(vec3(0.047, 0.009, 0.031), vec3(0.215, 0.012, 0.008), air);
+
+    // Flow bends around the bow. Two streams advect at different speeds and
+    // distort the hotter, gold ridges where they mix.
+    highp vec2 uv = vec2(p.x * (1.0 + 0.003 * p.y), p.y + 0.013 * p.x * p.x);
+    highp vec2 flow = uv * vec2(0.158, 0.084) + vec2(-0.052 * t, t * 1.15);
+    highp float shear = sericaTurbulence(flow * 0.53 + vec2(7.0, 0.14 * t));
+    flow += vec2(shear * 2.25, -shear * 1.25);
+    highp float fire = sericaTurbulence(flow + vec2(0.0, t * 0.16));
+    highp float veins = sericaNoise(flow * vec2(4.3, 2.6) + fire * 3.5);
+    highp float ember = smoothstep(0.23, 0.79, fire * 0.76 + shear * 0.24);
+    highp float hot = smoothstep(0.57, 0.85, fire * 0.69 + veins * 0.18 + shear * 0.13);
+    sky += vec3(0.66, 0.17, 0.025) * limb * (0.76 + 0.57 * fire);
+    sky += vec3(0.71, 0.59, 0.29) * rim;
+    sky += vec3(0.84, 0.075, 0.008) * flame * (0.045 + ember);
+    sky += vec3(0.58, 0.46, 0.092) * flame * hot;
+
+    // Pressure fronts roll across the sky at the same instant on all decks.
+    highp vec2 shock = p + vec2(0.0, shear * 1.2 + fire - 1.1);
+    highp float front = sericaFront(t - 65.0, shock) + sericaFront(t - 104.0, shock)
+        + sericaFront(t - 138.0, shock);
+    sky += vec3(0.78, 0.59, 0.29) * front * (0.45 + fire + veins * 0.42);
+
+    // Burning fragments follow the slipstream. Vary the head, length and
+    // brightness within each cell to break up regular rows in a zoomed-out view.
+    highp vec2 field = vec2(uv.x + uv.y * 0.075, uv.y + t * 34.0) / vec2(2.4, 7.3);
+    highp float seed = sericaHash(floor(field));
+    highp float jitter = fract(seed * 31.57);
+    highp vec2 spark = fract(field) - vec2(0.085 + 0.83 * seed, 0.07 + 0.48 * jitter);
+    highp float lengthScale = 0.09 + 0.34 * fract(seed * 89.4);
+    highp float trail = (1.0 - smoothstep(0.0, lengthScale, spark.y)) * smoothstep(-0.016, 0.0, spark.y);
+    highp float core = (1.0 - smoothstep(0.002, 0.022, abs(spark.x))) * trail * trail;
+    highp float halo = (1.0 - smoothstep(0.0, 0.11, abs(spark.x))) * trail;
+    sky += (vec3(1.47, 1.08, 0.56) * core + vec3(0.47, 0.15, 0.024) * halo)
+        * step(0.59, fract(seed * 121.0)) * (0.55 + jitter) * flame;
+
+    // At low altitude the glowing sheath thins. Light catches the edges of
+    // deep rolling clouds and cools again behind each crest.
+    highp vec2 uvCloud = p * vec2(0.084, 0.095) + vec2(t * 0.046, t * 0.36);
+    highp float cloud = sericaTurbulence(uvCloud + 0.55 * sericaNoise(uvCloud * 0.8));
+    highp float crest = smoothstep(0.4, 0.76, cloud);
+    highp vec3 haze = mix(vec3(0.045, 0.065, 0.119), vec3(0.73, 0.47, 0.29), crest);
+    haze += vec3(0.33, 0.28, 0.22) * smoothstep(0.64, 0.84, cloud);
+    sky = mix(sky, haze, low * (0.82 + 0.18 * crest));
+    COLOR = vec4(sky, clamp(0.11 * edge + 0.57 * limb + 0.2 * rim + air * 0.76
+        + 0.18 * flame * ember + 0.1 * low, 0.0, 1.0));
+}

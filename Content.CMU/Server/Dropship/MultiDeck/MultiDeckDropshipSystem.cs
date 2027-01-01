@@ -270,7 +270,7 @@ public sealed partial class MultiDeckDropshipSystem : EntitySystem
         return primaryMap;
     }
 
-    private bool TryGetOrCreateLevel(EntityUid map, int offset, out EntityUid target)
+    internal bool TryGetOrCreateLevel(EntityUid map, int offset, out EntityUid target)
     {
         target = map;
         if (offset == 0)

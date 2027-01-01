@@ -1,0 +1,161 @@
+# The normal pad inherits MarkerBase and the client hides its sprite outside the editor.
+# Keep the squad binding and soft fixture on an ordinary floor entity.
+- type: entity
+  abstract: true
+  parent: CMUSericaDeckMarking
+  id: CMUSericaSupplyDropPad
+  name: supply drop pad
+  components:
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        mask: [MachineLayer]
+        hard: false
+  - type: SupplyDropPad
+
+- type: entity
+  parent: CMURequisitionsStockConsole
+  id: CMUSericaStockConsole
+  suffix: USS Serica
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    state: request
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.38,-0.38,0.38,0.38"
+        hard: true
+        layer: [MachineLayer]
+        mask: [MachineMask]
+
+- type: entity
+  parent: CMASRSConsoleGovfor
+  id: CMUSericaASRS
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    noRot: true
+    layers:
+    - map: ["computerLayerBody"]
+      state: supply0
+    - map: ["computerLayerScreen"]
+      state: supply
+
+- type: entity
+  parent: CMUGovforRosterConsole
+  id: CMUSericaCrewMonitor
+  suffix: USS Serica
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    state: cmonitor
+
+- type: entity
+  parent: CMUSericaCrewMonitor
+  id: CMUSericaCryopodMonitor
+  suffix: USS Serica, cryopods
+  components:
+  - type: Sprite
+    state: cellconsole
+
+- type: entity
+  parent: CMUIDComputerGovfor
+  id: CMUSericaPersonnelRecords
+  suffix: USS Serica, security
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    state: security
+    layers: []
+
+- type: entity
+  parent: CMUSericaPersonnelRecords
+  id: CMUSericaIdentification
+  suffix: USS Serica, identification
+  components:
+  - type: Sprite
+    state: id
+
+- type: entity
+  parent: RMCArmoryLockerRedM54CMK1AP
+  id: CMUSericaCICRifleCase
+  suffix: CIC, Mk1 AP
+  components:
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand], [AU14AccessGovforSecurity]]
+
+- type: entity
+  parent: CMLockerStaffRifleFilled
+  id: CMUSericaCICRifleGear
+  suffix: CIC, rifle gear
+  components:
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand], [RMCAccessCommand]]
+
+- type: entity
+  parent: CMLockerStaff
+  id: CMUSericaCICShotgunGear
+  suffix: CIC, shotgun gear
+  components:
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand], [RMCAccessCommand]]
+  - type: StorageFill
+    contents:
+    - id: RMCArmorM3SO
+      amount: 2
+    - id: RMCArmorHelmetM10SO
+      amount: 2
+    - id: CMBootsBlackFilled
+      amount: 2
+    - id: CMHandsBlackMarine
+      amount: 2
+    - id: RMCHeadsetMarineCommand
+    - id: RMCM276ShotgunShellLoadingRig
+      amount: 2
+    - id: RMCScabbardShotgun
+
+- type: entity
+  parent: CMLockerStaff
+  id: CMUSericaCICStaffGear
+  suffix: CIC, bridge gear
+  components:
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand], [RMCAccessCommand]]
+  - type: StorageFill
+    contents:
+    - id: CMHeadBeret
+      amount: 2
+    - id: CMHeadCapOfficer
+      amount: 2
+    - id: CMJumpsuitBO
+      amount: 2
+    - id: CMBootsBlack
+      amount: 2
+    - id: CMBeltMarine
+      amount: 2
+    - id: RMCJumpsuitASOOperations
+      amount: 2
+    - id: CMHandsBlackMarine
+      amount: 2
+
+# The owning ship supplies the matching command tablet once the vote resolves.
+- type: entity
+  parent: CMLockerCMDCabinet
+  id: CMUSericaCommandTabletCabinet
+  suffix: USS Serica, command tablet
+  components:
+  - type: CMUSericaTabletCabinet
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand]]
