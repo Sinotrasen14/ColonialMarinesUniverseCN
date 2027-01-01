@@ -68,6 +68,10 @@ public sealed class CMUDynamicBalanceShiftMsg(float shift) : EuiMessageBase
     public readonly float Shift = shift;
 }
 
+/// <summary>Sends everyone to the EORD arena.</summary>
+[Serializable, NetSerializable]
+public sealed class CMUDynamicBalanceEordDraftMsg : EuiMessageBase;
+
 [Serializable, NetSerializable]
 public sealed class CMUDynamicBalanceLarvaMsg(NetEntity hive, int delta) : EuiMessageBase
 {

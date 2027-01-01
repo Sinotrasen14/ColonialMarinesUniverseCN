@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using Content.Client.Eui;
+using Content.Client.UserInterface.Controls;
 using Content.Shared.CMU14.Administration;
 using Content.Shared.CMU14.NuclearWar;
 using Content.Shared.Eui;
@@ -23,6 +24,7 @@ public sealed class CMUDynamicBalanceEui : BaseEui
         _window.OnApply += OnApply;
         _window.OnChangeLarva += OnChangeLarva;
         _window.OnSetShift += OnSetShift;
+        _window.OnDraftEord += OnDraftEord;
         _window.OpenCentered();
     }
 
@@ -41,6 +43,7 @@ public sealed class CMUDynamicBalanceEui : BaseEui
         _window.OnApply -= OnApply;
         _window.OnChangeLarva -= OnChangeLarva;
         _window.OnSetShift -= OnSetShift;
+        _window.OnDraftEord -= OnDraftEord;
         _window.Close();
         _window = null;
     }
@@ -48,6 +51,7 @@ public sealed class CMUDynamicBalanceEui : BaseEui
     private void OnWindowClosed() => SendMessage(new CloseEuiMessage());
     private void OnApply(CMUDynamicBalanceValues values) => SendMessage(new CMUDynamicBalanceSetMsg(values));
     private void OnChangeLarva(NetEntity hive, int delta) => SendMessage(new CMUDynamicBalanceLarvaMsg(hive, delta));
+    private void OnDraftEord() => SendMessage(new CMUDynamicBalanceEordDraftMsg());
     private void OnSetShift(float shift) => SendMessage(new CMUDynamicBalanceShiftMsg(shift));
 }
 
@@ -56,12 +60,21 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     public event Action<CMUDynamicBalanceValues>? OnApply;
     public event Action<NetEntity, int>? OnChangeLarva;
     public event Action<float>? OnSetShift;
+    public event Action? OnDraftEord;
 
     private readonly LineEdit _received = new() { MinWidth = 95 };
     private readonly LineEdit _speed = new() { MinWidth = 95 };
     private readonly LineEdit _dealt = new() { MinWidth = 95 };
     private readonly CheckBox _respawnEnabled = new() { Text = Loc.GetString("cmu-dynamic-balance-respawn-enabled") };
     private readonly CheckBox _eordEnabled = new() { Text = Loc.GetString("cmu-dynamic-balance-eord-enabled") };
+    private readonly ConfirmButton _eordDraft = new()
+    {
+        Text = Loc.GetString("cmu-dynamic-balance-eord-draft"),
+        ConfirmationText = Loc.GetString("cmu-dynamic-balance-eord-draft-confirm"),
+        ToolTip = Loc.GetString("cmu-dynamic-balance-eord-draft-tooltip"),
+        ResetTime = TimeSpan.FromSeconds(4),
+        Disabled = true,
+    };
     private readonly LineEdit _respawnMinutes = new() { MinWidth = 95 };
     private readonly LineEdit _tierThree = new() { MinWidth = 95 };
     private readonly LineEdit _xenoSlots = new() { MinWidth = 95 };
@@ -117,6 +130,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-respawn-minutes", _respawnMinutes));
         root.AddChild(_respawnEnabled);
         root.AddChild(_eordEnabled);
+        _eordDraft.OnPressed += _ => OnDraftEord?.Invoke();
+        root.AddChild(_eordDraft);
 
         _apply = new Button { Text = Loc.GetString("cmu-dynamic-balance-apply"), Disabled = true, HorizontalExpand = true };
         _apply.OnPressed += _ => Apply();
@@ -266,6 +281,8 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         if (_currentValues != state.Values)
         {
             _currentValues = state.Values;
+            // Setting this asks for the first click again, so not on every refresh.
+            _eordDraft.Disabled = !state.Values.EordEnabled;
             SetFields(state.Values);
         }
         _apply.Disabled = false;

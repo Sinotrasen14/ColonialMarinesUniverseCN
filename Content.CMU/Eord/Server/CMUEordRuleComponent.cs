@@ -54,6 +54,9 @@ public sealed partial class CMUEordRuleComponent : Component
     public List<EntityCoordinates> Spawns = new();
 
     public readonly Dictionary<NetUserId, CMUEordFighter> Fighters = new();
+
+    /// <summary>Players an admin sends in, a few each tick.</summary>
+    public readonly Queue<NetUserId> Drafted = new();
 }
 
 /// <summary>A body in the arena. It takes no part in the round.</summary>

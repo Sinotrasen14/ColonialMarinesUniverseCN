@@ -3,6 +3,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.Eord;
 using Content.Server.CMU14.ZLevels.Core;
 using Content.Server.GameTicking.Presets;
+using Content.Server.Ghost;
 using Content.Shared.CMU14.Eord;
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.Damage.Systems;
@@ -82,6 +83,24 @@ public sealed class CMUEordTest : GameTest
             var body = SEntMan.SpawnEntity("CMUEordFighter", map.GridCoords);
             eord.MoveMind(observer, body);
             Assert.That(observer.Comp.OwnedEntity, Is.EqualTo(body));
+        });
+    }
+
+    /// <summary>Ghosting out of the arena must not cost a drafted player the body they left alive.</summary>
+    [Test]
+    public async Task GhostingReturnsToALivingBody()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var minds = Server.System<SharedMindSystem>();
+            var marine = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+            var mind = minds.CreateMind(null);
+            minds.TransferTo(mind, marine);
+            Server.System<CMUEordRuleSystem>().MoveMind(mind, SEntMan.SpawnEntity("CMUEordFighter", map.GridCoords));
+
+            Assert.That(Server.System<GhostSystem>().OnGhostAttempt(mind, true), Is.True);
+            Assert.That(mind.Comp.CurrentEntity, Is.EqualTo(marine));
         });
     }
 
