@@ -252,6 +252,13 @@ namespace Content.Server.CMU14.Round
                     Logger.GetSawmill("content").Debug("[PlatoonVoteManagerSystem] Preset vote finished.");
                     onFinished(GetPresetVoteWinner(args));
                 };
+                vote.OnCancelled += _ =>
+                {
+                    // A delayed lobby vote can begin after setgamepreset. Cancellation
+                    // leaves the ticker on that preset, so keep the threat roll in sync.
+                    if (IsCurrentVoteSequence(sequenceId))
+                        onFinished(null);
+                };
                 TrackVoteHandle(vote);
                 return vote;
             }
@@ -317,6 +324,7 @@ namespace Content.Server.CMU14.Round
                 if (string.IsNullOrEmpty(presetId) ||
                     !_prototypeManager.TryIndex<GamePresetPrototype>(presetId, out var preset))
                 {
+                    _selectedPreset = _gameTicker.Preset;
                     _voteSequenceRunning = false;
                     return;
                 }
@@ -1482,6 +1490,8 @@ namespace Content.Server.CMU14.Round
         // Camo follows the planet actually being loaded; the lobby vote timer can miss it and leave the last round's camo
         private void OnLoadingMaps(LoadingMapsEvent ev)
         {
+            // Stopping the whole sequence invalidates callbacks, including OnCancelled.
+            _selectedPreset ??= _gameTicker.CurrentPreset;
             if (_selectedPlanet is { } planet && ev.Maps.Any(map => map.ID == planet.MapId))
                 SetCamoType(planet.Camouflage);
             else
