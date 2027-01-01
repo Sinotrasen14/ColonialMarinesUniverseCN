@@ -6359,7 +6359,7 @@ entities:
     - type: Transform
       parent: 2
       pos: 21.5,-13.5
-- proto: CMUMultiZStairsNoPreview
+- proto: CMUSericaStairUp
   entities:
   - uid: 528
     components:
@@ -15838,7 +15838,7 @@ entities:
       parent: 2
       pos: -19.5,-19.5
       rot: -1.5707963267948966 rad
-- proto: RMCCentrifuge
+- proto: CMUSericaTableCentrifuge
   entities:
   - uid: 2117
     components:
@@ -16632,8 +16632,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: 19,-19.5
-      anchored: false
+      pos: 19.5,-19.5
 - proto: RMCMegaphone
   entities:
   - uid: 2251
@@ -16924,13 +16923,13 @@ entities:
       id: "CMUSericaCIC Lockdown"
     - type: MetaData
       name: "Internal Combat Information Center Blast Door"
-- proto: RMCPodDoorButton
+- proto: CMUSericaKitchenButton
   entities:
   - uid: 2288
     components:
     - type: Transform
       parent: 2
-      pos: -14.96875,9.75
+      pos: -15.21875,9.75
       rot: 1.5707963267948966 rad
       anchored: false
     - type: RMCDoorButton
@@ -16943,7 +16942,7 @@ entities:
     components:
     - type: Transform
       parent: 2
-      pos: -14.96875,9.25
+      pos: -15.21875,9.25
       rot: 1.5707963267948966 rad
       anchored: false
     - type: RMCDoorButton
@@ -16952,6 +16951,8 @@ entities:
       needsPower: false
     - type: MetaData
       name: "Kitchen Shutters"
+- proto: RMCPodDoorButton
+  entities:
   - uid: 2290
     components:
     - type: Transform

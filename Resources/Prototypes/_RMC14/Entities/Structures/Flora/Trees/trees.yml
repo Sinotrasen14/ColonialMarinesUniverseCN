@@ -3,6 +3,8 @@
   description: Yep, it's a tree.
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1.5,-0.6,1.5,2.4"
   - type: ResinClearable # CMU14
   - type: TreeTappable # CMU14
   - type: TreeFellable # CMU14: an axe knocks firewood off it
@@ -84,6 +86,8 @@
   id: RMCBaseTreeSnow
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1,-0.3,1,1.7"
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_treessnow.rsi
     offset: 0,0.7
@@ -139,6 +143,8 @@
   id: RMCBaseTreeLarge
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-2,-0.95,2,4.05"
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_treeslarge.rsi
     offset: 0,1.55
@@ -157,6 +163,8 @@
   id: RMCBaseTreeConifer
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1,-0.35,1,2.65"
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_treesconifer.rsi
     offset: 0,1.15
@@ -207,6 +215,8 @@
   name: strange tree
   description: Some kind of bizarre alien tree. It oozes with a sickly yellow sap.
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1,-0.3,1,1.7"
   - type: Sprite
     sprite: _RMC14/Objects/Flora/flora_treealien.rsi
     offset: 0,0.7
@@ -255,6 +265,8 @@
   id: RMCBaseTreeTyrargo
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1,-1.1,1,2.9"
   - type: Sprite
     noRot: true
     sprite: _RMC14/Structures/Flora/Trees/flora_trees_tyrargo.rsi

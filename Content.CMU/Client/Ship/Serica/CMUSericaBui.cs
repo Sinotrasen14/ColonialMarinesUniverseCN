@@ -24,6 +24,13 @@ public sealed class CMUSericaBui(EntityUid owner, Enum uiKey) : BoundUserInterfa
             _window.Refresh(state);
     }
 
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+        if (message is CMUSericaSiteRejected rejection)
+            _window?.Reject(rejection);
+    }
+
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         if (state is CMUSericaState flight)
@@ -51,6 +58,7 @@ public sealed class CMUSericaWindow : DefaultWindow
     private readonly Button _reset;
     private CMUSericaOrder? _pending;
     private CMUSericaState? _flight;
+    private CMUSericaSiteRejected? _rejection;
 
     public CMUSericaWindow()
     {
@@ -161,8 +169,19 @@ public sealed class CMUSericaWindow : DefaultWindow
         TargetChanged();
     }
 
+    internal void Reject(CMUSericaSiteRejected rejection)
+    {
+        if (_flight?.Phase != Selecting || Draft() != rejection.Site)
+            return;
+
+        _rejection = rejection;
+        _pending = null;
+        Refresh(_flight);
+    }
+
     private void TargetChanged()
     {
+        _rejection = null;
         _pending = null;
         if (_flight != null)
             Refresh(_flight);
@@ -170,8 +189,13 @@ public sealed class CMUSericaWindow : DefaultWindow
 
     private void SubmitTarget()
     {
-        if (_flight?.Phase == Selecting && !_scan.Disabled && Draft() is { } target)
-            Order?.Invoke(CMUSericaOrder.Designate, target);
+        if (_flight?.Phase != Selecting || _scan.Disabled || Draft() is not { } target)
+            return;
+
+        _rejection = null;
+        _pending = null;
+        Refresh(_flight);
+        Order?.Invoke(CMUSericaOrder.Designate, target);
     }
 
     public void Refresh(CMUSericaState state)
@@ -179,6 +203,7 @@ public sealed class CMUSericaWindow : DefaultWindow
         if (_flight?.Phase != state.Phase || _flight.Site != state.Site)
         {
             _pending = null;
+            _rejection = null;
             _x.Text = state.Site?.X.ToString() ?? string.Empty;
             _y.Text = state.Site?.Y.ToString() ?? string.Empty;
         }
@@ -188,7 +213,8 @@ public sealed class CMUSericaWindow : DefaultWindow
         var editing = _fine.Visible && (draft != state.Site ||
             draft == null && (_x.Text.Length != 0 || _y.Text.Length != 0));
         _reset.Disabled = !editing;
-        _scan.Disabled = !editing || draft == null;
+        _scan.Disabled = draft == null;
+        _map.LandingBlocker = _rejection?.Tile;
         _map.LandingPreview = editing ? draft : null;
         _map.Landing = state;
         if (_map.Texture == null && _entities.TryGetEntity(state.Planet, out var planet) &&
@@ -209,6 +235,7 @@ public sealed class CMUSericaWindow : DefaultWindow
         _clock.Text = state.Phase is CMUSericaPhase.Orbit or Withdrawn ? "—" : Clock(state.Remaining);
         _help.Text = state.Phase switch
         {
+            Selecting when _rejection != null => _rejection.Message,
             Selecting when editing => Loc.GetString("cmu-serica-preview"),
             Selecting or Descending when state.Site != null && state.Obstacles > 0 =>
                 Loc.GetString("cmu-serica-scan-clutter", ("count", state.Obstacles)),
@@ -222,7 +249,7 @@ public sealed class CMUSericaWindow : DefaultWindow
         };
         Configure(_orbit, CMUSericaOrder.Orbit, state.Phase == Selecting);
         Configure(_descend, CMUSericaOrder.Descend, state.Phase == Selecting,
-            editing || state.Clearance > 0 || state.Site == null);
+            editing || _rejection != null || state.Clearance > 0 || state.Site == null);
         Configure(_evac, CMUSericaOrder.Evacuate, state.Phase == Landed, state.Remaining > 0);
         Configure(_abort, CMUSericaOrder.Abort, state.Phase == Charging,
             state.Remaining <= CMUSericaState.LastAbortSeconds);

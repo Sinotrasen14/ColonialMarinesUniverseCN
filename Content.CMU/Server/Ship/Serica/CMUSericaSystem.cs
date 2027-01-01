@@ -7,6 +7,7 @@ using Content.Server.CMU14.WithdrawConsole;
 using Content.Server.CMU14.ZLevels.Core;
 using Content.Server.GameTicking;
 using Content.Server.Nuke;
+using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Doors;
 using Content.Shared.Interaction;
@@ -105,7 +106,7 @@ public sealed partial class CMUSericaSystem : EntitySystem
             Refresh(ship, console, _ticker.RoundDuration());
     }
 
-    private bool TryGetShip(EntityUid console, out Entity<CMUSericaFlightComponent> ship)
+    internal bool TryGetShip(EntityUid console, out Entity<CMUSericaFlightComponent> ship)
     {
         var grid = Transform(console).GridUid;
         var ships = EntityQueryEnumerator<CMUSericaFlightComponent>();
@@ -131,11 +132,26 @@ public sealed partial class CMUSericaSystem : EntitySystem
             return;
 
         var now = _ticker.RoundDuration();
-        var error = Order(ship, args.Order, args.Site, now);
-        if (error != null)
-            _popup.PopupEntity(Loc.GetString(error), console, args.Actor);
+        if (IssueOrder(ship, args.Order, args.Site, now) is { } error)
+        {
+            var message = error.Tile is { } point
+                ? Loc.GetString(error.Reason, ("x", point.X), ("y", point.Y))
+                : Loc.GetString(error.Reason);
+            _popup.PopupCursor(message, args.Actor, PopupType.MediumCaution);
+            if (error.Tile is { } tile && args.Site is { } site)
+                _ui.ServerSendUiMessage(console.Owner, CMUSericaUiKey.Key,
+                    new CMUSericaSiteRejected(site, tile, message), args.Actor);
+        }
         else
+        {
+            if (args.Order == CMUSericaOrder.Designate)
+            {
+                var message = ship.Comp.Obstacles == 0 ? Loc.GetString("cmu-serica-scan-clear")
+                    : Loc.GetString("cmu-serica-scan-clutter", ("count", ship.Comp.Obstacles));
+                _popup.PopupCursor(message, args.Actor);
+            }
             Log.Info($"{ToPrettyString(args.Actor)} ordered Serica {args.Order} at {ship.Comp.Site}");
+        }
         Refresh(ship, console, now);
     }
 
@@ -151,6 +167,10 @@ public sealed partial class CMUSericaSystem : EntitySystem
     }
 
     internal string? Order(Entity<CMUSericaFlightComponent> ship, CMUSericaOrder order, Vector2i? target, TimeSpan now)
+        => IssueOrder(ship, order, target, now)?.Reason;
+
+    internal LandingIssue? IssueOrder(Entity<CMUSericaFlightComponent> ship, CMUSericaOrder order,
+        Vector2i? target, TimeSpan now)
     {
         var data = ship.Comp;
         var phase = Comp<CMUSericaDeckComponent>(ship).Phase;
@@ -169,7 +189,7 @@ public sealed partial class CMUSericaSystem : EntitySystem
             case CMUSericaOrder.Descend when phase == Selecting && now >= Clearance && data.Site is { } selected:
                 // The operator must still be looking at the same target another officer may have changed.
                 if (target != selected)
-                    return "cmu-serica-stale";
+                    return new LandingIssue("cmu-serica-stale");
                 return BeginDescent(ship, selected, now);
             case CMUSericaOrder.Evacuate when phase == Landed && now >= data.Deadline:
                 data.LastTick = now;
@@ -181,7 +201,7 @@ public sealed partial class CMUSericaSystem : EntitySystem
                 SetPhase(data, Landed, now, "cmu-serica-aborted");
                 return null;
             default:
-                return "cmu-serica-unavailable";
+                return new LandingIssue("cmu-serica-unavailable");
         }
     }
 
@@ -269,18 +289,24 @@ public sealed partial class CMUSericaSystem : EntitySystem
                 continue;
             var pos = ramp.LocalPosition.Floored();
             var dir = Math.Abs(pos.X) == 12 ? new Vector2i(Math.Sign(pos.X), 0) : Vector2i.Up;
-            // The airlock must discharge into a walkable apron, even on a city LZ.
+            // The hull is already part of the mask. Clear just the first step off each ramp.
             while (data.Footprint.Contains(pos))
-            {
-                data.Exits.Add(pos);
                 pos += dir;
-            }
-            for (var distance = 0; distance < 3; distance++, pos += dir)
-                data.Exits.Add(pos);
+            data.Exits.Add(pos);
         }
         data.ClearanceTiles.UnionWith(data.Footprint);
         data.ClearanceTiles.UnionWith(data.Exits);
         data.ClearanceRows = BuildClearanceRows(data.ClearanceTiles);
+        data.LandingMasks.Add(data.ClearanceTiles);
+        foreach (var upper in data.Decks.Skip(1))
+        {
+            // Only traffic on this Z level can collide with an overhang or open berth.
+            var mask = _map.GetAllTiles(upper, Comp<MapGridComponent>(upper))
+                .Select(tile => tile.GridIndices).ToHashSet();
+            if (TryComp<AreaGridComponent>(upper, out var areas))
+                mask.UnionWith(areas.Areas.Keys);
+            data.LandingMasks.Add(mask);
+        }
         CacheVents(data);
 
         if (!SupportsLanding(data))
@@ -308,7 +334,7 @@ public sealed partial class CMUSericaSystem : EntitySystem
         if (data.Site is { } target)
         {
             var error = BeginDescent(ship, target, now);
-            Log.Info($"Serica force landing at {target} on {ToPrettyString(ship)}: {error ?? "accepted"}");
+            Log.Info($"Serica force landing at {target} on {ToPrettyString(ship)}: {error?.Reason ?? "accepted"}");
             return;
         }
 

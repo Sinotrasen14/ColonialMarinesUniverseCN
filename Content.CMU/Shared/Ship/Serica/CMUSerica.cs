@@ -64,6 +64,15 @@ public sealed class CMUSericaOrderMessage(CMUSericaOrder order, Vector2i? site =
     public readonly Vector2i? Site = site;
 }
 
+// Rejected drafts are private to the operator. Never replace another officer's plan.
+[Serializable, NetSerializable]
+public sealed class CMUSericaSiteRejected(Vector2i site, Vector2i tile, string message) : BoundUserInterfaceMessage
+{
+    public readonly Vector2i Site = site;
+    public readonly Vector2i Tile = tile;
+    public readonly string Message = message;
+}
+
 [Serializable, NetSerializable]
 public sealed class CMUSericaState(
     CMUSericaPhase phase,

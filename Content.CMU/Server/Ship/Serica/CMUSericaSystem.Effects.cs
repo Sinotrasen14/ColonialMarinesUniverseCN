@@ -1,23 +1,18 @@
 using System.Numerics;
-using Content.Shared._RMC14.Explosion;
 using Content.Shared.Buckle;
-using Content.Shared.CMU14.ZLevelBuilding;
 using Content.Shared.CMU14.Ship.Serica;
 using Content.Shared.Damage;
-using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Doors;
 using Content.Shared.Light;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
-using Content.Shared.Shuttles.Components;
 using Content.Shared.Stunnable;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Physics.Components;
 
 namespace Content.Server.CMU14.Ship.Serica;
 
@@ -305,14 +300,6 @@ public sealed partial class CMUSericaSystem
         if (!TryComp<CMUSericaFlightComponent>(Transform(ramp).GridUid, out var ship) ||
             ship.Sealed || !HasComp<CMUSericaGroundAssaultComponent>(ship.Surface))
             args.Cancel();
-    }
-
-    private bool CanCrush(EntityUid uid)
-    {
-        return Transform(uid).Anchored && !HasComp<FTLSmashImmuneComponent>(uid) &&
-               !HasComp<MobStateComponent>(uid) &&
-               (HasComp<DamageableComponent>(uid) || HasComp<DeleteOnExplosionComponent>(uid) ||
-                HasComp<ZLevelWallSupportComponent>(uid));
     }
 
     private void ImpactEffects(Entity<CMUSericaFlightComponent> ship, Vector2i site)

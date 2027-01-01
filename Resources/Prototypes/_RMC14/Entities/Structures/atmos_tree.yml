@@ -5,6 +5,8 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-3.325,-2.035,2.925,4.435"
   - type: Physics
     bodyType: Static
   - type: Fixtures

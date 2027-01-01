@@ -12,7 +12,8 @@
     arc: 175
   - type: CMUSericaWallCabinet
   - type: EntityStorage
-    enteringOffset: 0,-0.625
+    enteringOffset: 0,-1
+    enteringRange: 0.72
     whitelist:
       components:
       - Item
@@ -44,7 +45,8 @@
     arc: 175
   - type: CMUSericaWallCabinet
   - type: EntityStorage
-    enteringOffset: 0,-0.625
+    enteringOffset: 0,-1
+    enteringRange: 0.72
     whitelist:
       components:
       - Item

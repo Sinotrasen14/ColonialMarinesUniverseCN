@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Server.CMU14.Flora;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared.CMU14.Blackfoot;
@@ -65,6 +66,51 @@ public sealed partial class CMUSericaSystem
         data.CoveredFixtures.Clear();
     }
 
+    // Tree sprites extend up to 4.5 tiles from a much smaller trunk. Expand
+    // the lookup only. Every actual impact must still be inside the deck mask.
+    private IEnumerable<(EntityUid Entity, Vector2i Tile)> OverlappingTrees(
+        EntityUid map, Box2 bounds, HashSet<Vector2i> tiles, Vector2i origin)
+    {
+        var trees = new HashSet<Entity<CMUTreeCanopyComponent>>();
+        _lookup.GetLocalEntitiesIntersecting(map, bounds.Enlarged(5), trees,
+            LookupFlags.Uncontained | LookupFlags.Approximate);
+        foreach (var (uid, tree) in trees)
+        {
+            var pose = Transform(uid);
+            if (pose.ParentUid != map || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) ||
+                HasComp<ActorComponent>(uid))
+                continue;
+
+            var trunk = pose.LocalPosition.Floored();
+            if (tiles.Contains(trunk - origin))
+            {
+                yield return (uid, trunk);
+                continue;
+            }
+
+            // A tree just outside the hull can still draw over the ship. Aim at
+            // the closest overlapping tile, never at a structure beside the ship.
+            var canopy = tree.Bounds.Translated(pose.LocalPosition);
+            Vector2i? closest = null;
+            var distance = float.MaxValue;
+            for (var y = (int) MathF.Floor(canopy.Bottom); y < canopy.Top; y++)
+            for (var x = (int) MathF.Floor(canopy.Left); x < canopy.Right; x++)
+            {
+                var cell = new Vector2i(x, y);
+                if (!tiles.Contains(cell - origin))
+                    continue;
+                var d = Vector2.DistanceSquared(pose.LocalPosition, cell + new Vector2(0.5f));
+                if (d >= distance)
+                    continue;
+                closest = cell;
+                distance = d;
+            }
+
+            if (closest is { } hit)
+                yield return (uid, hit);
+        }
+    }
+
     private void ClearFootprint(Entity<CMUSericaFlightComponent> ship, Vector2i site,
         Dictionary<EntityUid, EntityCoordinates> destinations)
     {
@@ -112,6 +158,9 @@ public sealed partial class CMUSericaSystem
                 max = Vector2.Max(max, tile);
             }
             var bounds = new Box2(min - Vector2.One, max + new Vector2(2));
+            foreach (var (tree, _) in OverlappingTrees(map, bounds, tiles, Vector2i.Zero))
+                QueueDel(tree);
+
             // Query the colony level only. Never clear child inventories, occupants
             // aboard the incoming ship, or entities attached to independent grids.
             foreach (var uid in _lookup.GetEntitiesIntersecting(map, bounds, LookupFlags.Uncontained))
@@ -119,7 +168,7 @@ public sealed partial class CMUSericaSystem
                 var pose = Transform(uid);
                 if (pose.ParentUid != map || !tiles.Contains(pose.LocalPosition.Floored()) ||
                     TerminatingOrDeleted(uid) || HasComp<MapGridComponent>(uid) ||
-                    HasComp<GhostComponent>(uid) || HasComp<FTLSmashImmuneComponent>(uid) ||
+                    HasComp<GhostComponent>(uid) || HasComp<FTLSmashImmuneComponent>(uid) && !IsClearanceObjective(uid) ||
                     HasComp<DropshipDestinationComponent>(uid))
                     continue;
 

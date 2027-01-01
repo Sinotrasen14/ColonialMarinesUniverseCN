@@ -3,7 +3,6 @@ using Content.Shared._RMC14.Xenonids;
 using Content.Shared.DragDrop;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Storage.Components;
-using Robust.Shared.Map;
 
 namespace Content.Shared.CMU14.Ship.Serica;
 
@@ -18,12 +17,16 @@ public sealed class SharedCMUSericaEquipmentSystem : EntitySystem
 
     private void BeforeClose(Entity<CMUSericaWallCabinetComponent> cabinet, ref StorageBeforeCloseEvent args)
     {
-        // The storage lookup uses approximate bounds. A large fixture on the
-        // table below the cabinet can overlap the opening even from another tile.
-        var storage = Comp<EntityStorageComponent>(cabinet);
-        var opening = new EntityCoordinates(cabinet, storage.EnteringOffset);
+        // The lookup includes overlapping fixtures. Only collect loose items whose
+        // centers are on the one tile in front of the door, even on a moving deck.
+        var mount = Transform(cabinet);
+        var offset = Comp<EntityStorageComponent>(cabinet).EnteringOffset;
+        var front = (mount.LocalPosition + mount.LocalRotation.RotateVec(offset)).Floored();
         args.Contents.RemoveWhere(item =>
-            !opening.InRange(EntityManager, Transform(item).Coordinates, storage.EnteringRange));
+        {
+            var pose = Transform(item);
+            return pose.Anchored || pose.ParentUid != mount.ParentUid || pose.LocalPosition.Floored() != front;
+        });
     }
 
     private void CanDrop(Entity<CMUSericaDeviceComponent> ent, ref CanDropTargetEvent args)

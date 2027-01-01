@@ -1,6 +1,16 @@
 # The native CMUMultiZStairsNoPreview ramp below the opening provides
 # elevation in both directions. The far side of the hole is level floor.
 - type: entity
+  parent: CMUMultiZStairsNoPreview
+  id: CMUSericaStairUp
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/stairs.rsi
+    state: rampbottom
+    drawdepth: FloorObjects
+
+- type: entity
   parent: CMUSericaDeckMarking
   id: CMUSericaStairDown
   name: stairs down
@@ -9,6 +19,22 @@
     sprite: _RMC14/Structures/stairs.rsi
     state: ramptop
     drawdepth: FloorTiles
+
+- type: entity
+  parent: RMCPodDoorButton
+  id: CMUSericaKitchenButton
+  suffix: USS Serica, kitchen
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+
+- type: entity
+  parent: RMCCentrifuge
+  id: CMUSericaTableCentrifuge
+  suffix: USS Serica, tabletop
+  components:
+  - type: Sprite
+    drawdepth: Items
 
 - type: entity
   parent: RMCPodDoorButton

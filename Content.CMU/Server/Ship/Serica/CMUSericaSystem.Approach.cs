@@ -153,7 +153,7 @@ public sealed partial class CMUSericaSystem
     private bool FireClearanceVolley(Entity<CMUSericaFlightComponent> ship, Vector2i site, TimeSpan now, bool final)
     {
         var data = ship.Comp;
-        var targets = new List<EntityUid>();
+        var targets = new List<(EntityUid Entity, Vector2i Tile)>();
         if (Survey(ship, site, targets, out data.Obstacles) != null)
             return false;
         if (targets.Count == 0)
@@ -168,9 +168,8 @@ public sealed partial class CMUSericaSystem
             ? FinalVolleyCountdown.Length - data.FinalSalvos
             : OpeningVolleyCount + FinalVolleyCountdown.Length - data.Salvos;
         var batch = (targets.Count + waves - 1) / waves;
-        foreach (var uid in targets.OrderByDescending(id => Transform(id).LocalPosition.Y)
-                     .ThenBy(id => Transform(id).LocalPosition.X).Take(batch))
-            data.PendingHits[uid] = Transform(uid).LocalPosition.Floored();
+        foreach (var (uid, tile) in targets.OrderByDescending(hit => hit.Tile.Y).ThenBy(hit => hit.Tile.X).Take(batch))
+            data.PendingHits[uid] = tile;
 
         SelectImpactPoints(data);
         data.Salvos++;
@@ -219,7 +218,7 @@ public sealed partial class CMUSericaSystem
             return;
         }
 
-        var targets = new List<EntityUid>();
+        var targets = new List<(EntityUid Entity, Vector2i Tile)>();
         if (Survey(ship, site, targets, out data.Obstacles) != null)
         {
             WaveOff(data, now);
@@ -227,9 +226,9 @@ public sealed partial class CMUSericaSystem
         }
 
         var bursts = new HashSet<Vector2i>();
-        foreach (var uid in targets)
+        foreach (var (uid, tile) in targets)
         {
-            if (!data.PendingHits.TryGetValue(uid, out var tile) || Transform(uid).LocalPosition.Floored() != tile)
+            if (!data.PendingHits.TryGetValue(uid, out var aimed) || aimed != tile)
                 continue;
             QueueDel(uid);
             data.Obstacles--;

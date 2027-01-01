@@ -566,6 +566,54 @@ public sealed class CMUSericaTest : CMUSericaMapTest
     }
 
     [Test]
+    public async Task ClearanceHitsUnanchoredTreesAndOverhangingCrownsWithoutWideningTheSite()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var ship = Load();
+            var data = ship.Comp;
+            EntityUid Place(string id, Vector2 offset) => SEntMan.SpawnAttachedTo(id,
+                new EntityCoordinates(data.Surface, Target + offset));
+
+            // Shepherd's Pride places its trees freely, including on tile borders.
+            var tree = Place("CMUShepTreeLarge", new Vector2(0.2f, 0));
+            Assert.That(SEntMan.GetComponent<TransformComponent>(tree).Anchored, Is.False);
+            var edge = data.ClearanceTiles.OrderByDescending(v => v.X).First();
+            var outside = edge + new Vector2(1.5f, 0.5f);
+            var wall = Place("WallSolid", outside);
+            var clearTree = Place("CMUShepTreeLarge", outside + Vector2.UnitX * 2);
+            var now = TimeSpan.FromMinutes(16);
+            Assert.That(Flight.Order(ship, Designate, Target, now), Is.Null);
+            Assert.That(data.Obstacles, Is.EqualTo(1));
+            Assert.That(Flight.Order(ship, Descend, Target, now), Is.Null);
+            Assert.That(data.Armed, Is.True);
+            now += TimeSpan.FromSeconds(CMUSericaState.FirstVolley);
+            Flight.Advance(ship, now);
+            Assert.That(data.PendingHits[tree], Is.EqualTo(Target));
+            Flight.ResolveVolley(ship, now + TimeSpan.FromSeconds(CMUSericaState.FlightSeconds));
+            Assert.That(SEntMan.IsQueuedForDeletion(tree), Is.True);
+
+            var canopy = Place("CMUShepTreeLarge", outside);
+            now += TimeSpan.FromSeconds(CMUSericaState.VolleyInterval);
+            Flight.Advance(ship, now);
+            Assert.That(data.PendingHits.Keys, Is.EquivalentTo(new[] { canopy }));
+            Assert.That(data.ClearanceTiles.Contains(data.PendingHits[canopy] - Target), Is.True);
+            Flight.ResolveVolley(ship, now + TimeSpan.FromSeconds(CMUSericaState.FlightSeconds));
+            Assert.That(SEntMan.IsQueuedForDeletion(canopy), Is.True);
+
+            var late = Place("RMCTreeJoshua", data.Exits.First() + new Vector2(0.5f));
+            var large = Place("FloraTreeLarge", new Vector2(-4.5f, 1.5f));
+            var huge = Place("RMCAtmosTree", new Vector2(4.5f, 1.5f));
+            Flight.Advance(ship, data.Deadline);
+            Assert.That(Phase(ship), Is.EqualTo(Landed));
+            foreach (var trunk in new[] { late, large, huge })
+                Assert.That(SEntMan.IsQueuedForDeletion(trunk), Is.True);
+            Assert.That(SEntMan.IsQueuedForDeletion(wall), Is.False);
+            Assert.That(SEntMan.IsQueuedForDeletion(clearTree), Is.False);
+        });
+    }
+
+    [Test]
     public async Task FinalClearanceUsesShortFlightAndSeparateHullAndGroundAudio()
     {
         Entity<CMUSericaFlightComponent> ship = default;
@@ -653,7 +701,7 @@ public sealed class CMUSericaTest : CMUSericaMapTest
     }
 
     [Test]
-    public async Task FinalClearanceChecksNewConstructionAndWavesOffForProtectedSites()
+    public async Task FinalClearanceWavesOffWhenGroundDisappearsUnderTheRamp()
     {
         await Server.WaitAssertion(() =>
         {
@@ -668,7 +716,8 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             Assert.That(ship.Comp.Obstacles, Is.EqualTo(1));
             Flight.Advance(ship, now + TimeSpan.FromSeconds(158));
             Assert.That(ship.Comp.PendingHits.ContainsKey(wall), Is.True);
-            SEntMan.SpawnAttachedTo("AU14SensorTower", pos.Offset(Vector2.One));
+            var surface = ship.Comp.Surface;
+            Maps.SetTile(surface, SEntMan.GetComponent<MapGridComponent>(surface), Target + ship.Comp.Exits.First(), Tile.Empty);
             Flight.ResolveVolley(ship, now + TimeSpan.FromSeconds(159.25));
             Assert.That(Phase(ship), Is.EqualTo(Selecting));
             Assert.That(ship.Comp.PendingHits, Is.Empty);
@@ -678,7 +727,7 @@ public sealed class CMUSericaTest : CMUSericaMapTest
     }
 
     [Test]
-    public async Task ClearanceAbortsIfLandingBecomesProtectedDuringFlight()
+    public async Task ClearanceAbortsIfADropshipReservesTheSiteDuringFlight()
     {
         await Server.WaitAssertion(() =>
         {
@@ -690,7 +739,8 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             Assert.That(Flight.Order(ship, Descend, Target, now), Is.Null);
             Flight.Advance(ship, now + TimeSpan.FromSeconds(CMUSericaState.FirstVolley));
             Assert.That(ship.Comp.PendingHits, Has.Count.EqualTo(1));
-            SEntMan.SpawnAttachedTo("AU14SensorTower", pos.Offset(Vector2.One));
+            var pad = SEntMan.SpawnAttachedTo("CMDropshipDestination", pos.Offset(Vector2.One));
+            Server.System<SharedDropshipSystem>().SetDestinationShip(pad, ship.Owner);
             Flight.ResolveVolley(ship, now + TimeSpan.FromSeconds(CMUSericaState.FirstVolley + 5));
             Assert.That(Phase(ship), Is.EqualTo(Selecting));
             Assert.That(ship.Comp.PendingHits, Is.Empty);
@@ -895,7 +945,7 @@ public sealed class CMUSericaTest : CMUSericaMapTest
                 {
                     var pose = SEntMan.GetComponent<TransformComponent>(uid);
                     Assert.That(pose.Anchored, Is.True, kind);
-                    var pos = pose.Coordinates.Offset(pose.LocalRotation.RotateVec(-Vector2.UnitY * 0.625f));
+                    var pos = pose.Coordinates.Offset(pose.LocalRotation.RotateVec(-Vector2.UnitY));
                     var actor = SEntMan.SpawnAttachedTo("CMMobHuman", pos);
                     var cabinet = SEntMan.GetComponent<Content.Shared.Storage.Components.EntityStorageComponent>(uid);
                     var items = cabinet.Contents.ContainedEntities.ToArray();
@@ -924,8 +974,13 @@ public sealed class CMUSericaTest : CMUSericaMapTest
                         Assert.That(actual.EntityId, Is.EqualTo(pos.EntityId));
                         Assert.That(Vector2.Distance(actual.Position, pos.Position), Is.LessThan(0.01f), kind);
                     }
+                    var edge = SEntMan.SpawnAttachedTo("RMCCoffeeCup", pos.Offset(new Vector2(0.45f, -0.45f)));
+                    var nextTile = SEntMan.SpawnAttachedTo("RMCCoffeeCup", pos.Offset(new Vector2(0.55f, 0)));
                     Assert.That(storage.TryCloseStorage(uid, actor), Is.True);
-                    Assert.That(cabinet.Contents.ContainedEntities, Is.EquivalentTo(items), kind);
+                    Assert.That(cabinet.Contents.ContainedEntities, Is.SupersetOf(items.Append(edge)), kind);
+                    Assert.That(cabinet.Contents.ContainedEntities, Does.Not.Contain(nextTile), kind);
+                    Assert.That(cabinet.Contents.ContainedEntities, Does.Not.Contain(actor), kind);
+                    SEntMan.DeleteEntity(nextTile);
                 }
             }
             Assert.That(packed, Is.EqualTo(76));
@@ -1021,20 +1076,26 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             var buttons = SEntMan.QueryEntities<RMCDoorButtonComponent>().ToArray();
             var release = buttons.Single(b => b.Comp.Id == "CMUSericaext6").Owner;
             var kitchenSwitch = buttons.Single(b => b.Comp.Id == "CMUSericakitchen").Owner;
-            var gap = SEntMan.GetComponent<TransformComponent>(release).LocalPosition -
-                SEntMan.GetComponent<TransformComponent>(kitchenSwitch).LocalPosition;
-            Assert.That(gap.Length(), Is.EqualTo(0.5f));
+            var mount = SEntMan.GetComponent<TransformComponent>(kitchenSwitch);
+            Assert.That(mount.LocalPosition, Is.EqualTo(new Vector2(-15.21875f, 9.25f)));
+            Assert.That(SEntMan.GetComponent<TransformComponent>(release).LocalPosition,
+                Is.EqualTo(mount.LocalPosition + Vector2.UnitY * 0.5f));
+            var insideKitchen = new EntityCoordinates(mount.ParentUid, new Vector2(-14.5f, 9.5f));
             button = buttons.Single(b => b.Comp.Id == circuit).Owner;
             doors = SEntMan.QueryEntities<RMCPodDoorComponent>().Where(d => d.Comp.Id == circuit)
                 .Select(d => d.Owner).ToArray();
             Assert.That(doors, Has.Length.EqualTo(count));
             var area = Server.System<AreaSystem>();
-            Assert.That(area.TryGetArea(kitchenSwitch, out var kitchen, out _), Is.True);
+            // Both controls sit on the hull. Remove the APC serving the floor in front of them.
+            Assert.That(area.TryGetArea(insideKitchen, out var kitchen, out var roomPrototype), Is.True);
+            Assert.That(roomPrototype!.ID, Is.EqualTo("CMUAreaSericaLivingKitchen"));
             var apc = SEntMan.QueryEntities<RMCApcComponent>().Single(a =>
                 area.TryGetArea(a.Owner, out var room, out _) && room.Value.Owner == kitchen!.Value.Owner);
             SEntMan.DeleteEntity(apc.Owner);
             Server.System<SharedRMCPowerSystem>().RecalculatePower();
-            user = SEntMan.SpawnAttachedTo("CMMobHuman", SEntMan.GetComponent<TransformComponent>(button).Coordinates);
+            user = SEntMan.SpawnAttachedTo("CMMobHuman", button == kitchenSwitch
+                ? insideKitchen
+                : SEntMan.GetComponent<TransformComponent>(button).Coordinates);
         });
         await Server.WaitRunTicks(100);
         foreach (var state in new[] { DoorState.Open, DoorState.Closed })
@@ -1262,6 +1323,7 @@ public sealed class CMUSericaTest : CMUSericaMapTest
     public async Task UpperDecksRemoveOnlyOverlappingTerrainAndObjects()
     {
         var levels = new List<(EntityUid Map, Vector2i Edge, EntityUid Wall, EntityUid Loose, EntityUid Outside)>();
+        var branches = new List<EntityUid>();
         Entity<CMUSericaFlightComponent> ship = default;
         await Server.WaitAssertion(() =>
         {
@@ -1278,6 +1340,7 @@ public sealed class CMUSericaTest : CMUSericaMapTest
                 var terrain = SEntMan.EnsureComponent<MapGridComponent>(map);
                 Maps.SetTiles(map, terrain, new List<(Vector2i, Tile)> { (edge, plating), (adjacent, plating) });
                 var inside = new EntityCoordinates(map, edge + new Vector2(0.5f));
+                branches.Add(SEntMan.SpawnAttachedTo("CMUShepTreeLarge", inside.Offset(Vector2.UnitX)));
                 levels.Add((map, edge, SEntMan.SpawnAttachedTo("WallSolid", inside),
                     SEntMan.SpawnAttachedTo("Crowbar", inside),
                     SEntMan.SpawnAttachedTo("WallSolid", inside.Offset(Vector2.UnitX))));
@@ -1293,6 +1356,7 @@ public sealed class CMUSericaTest : CMUSericaMapTest
         await Server.WaitRunTicks(2);
         await Server.WaitAssertion(() =>
         {
+            Assert.That(branches.Any(tree => SEntMan.EntityExists(tree)), Is.False);
             foreach (var (map, edge, wall, loose, outside) in levels)
             {
                 var terrain = SEntMan.GetComponent<MapGridComponent>(map);
@@ -1611,6 +1675,8 @@ public sealed class CMUSericaTest : CMUSericaMapTest
                 }
                 Assert.That(sprites.TryGetLayer(uid, expected.Length, out _, false), Is.False, id);
             }
+            CheckLayers("CMUSericaStairUp", "rampbottom");
+            CheckLayers("CMUSericaStairDown", "ramptop");
             CheckLayers("CMUSericaComputerSupplyAsrsVehiclec0ab69fb", "supply", "serica_c0ab69fba4b5");
             CheckLayers("CMUSericaComputerArcade11cd84d2", "arcade", "serica_11cd84d22975");
             CheckLayers("CMUSericaComputerTelecommsMonitor9b639f60", "comm_monitor", "serica_9b639f609ca5");
@@ -1871,7 +1937,7 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             Server.CfgMan.SetCVar(Content.Shared.CMU14.ZLevels.CMUZLevelsCVars.TransitionBudgetMs, 0f);
             Server.CfgMan.SetCVar(Content.Shared.CMU14.ZLevels.CMUZLevelsCVars.MaxFallsPerTick, 128);
             var stairs = SEntMan.QueryEntities<CMUZLevelHighGroundComponent>()
-                .Where(e => SEntMan.GetComponent<MetaDataComponent>(e.Owner).EntityPrototype?.ID == "CMUMultiZStairsNoPreview")
+                .Where(e => SEntMan.GetComponent<MetaDataComponent>(e.Owner).EntityPrototype?.ID == "CMUSericaStairUp")
                 .ToArray();
             Assert.That(stairs, Has.Length.EqualTo(28));
             Assert.That(SEntMan.QueryEntities<CMUZLevelStairsComponent>().Any(e =>
@@ -1982,6 +2048,69 @@ public sealed class CMUSericaTest : CMUSericaMapTest
     }
 
     [Test]
+    public async Task ManualSericaPlacementReportsTheBlockingTileAndKeepsThePreviousPlan()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var ship = Load(zoneX: -82);
+            var data = ship.Comp;
+            var ground = SEntMan.GetComponent<MapGridComponent>(data.Surface);
+            var now = TimeSpan.FromMinutes(16);
+            var corner = Target + new Vector2i(20, 30);
+            Maps.SetTile(data.Surface, ground, corner, Tile.Empty);
+            Assert.That(data.ClearanceTiles.Count, Is.LessThan(1000));
+            Assert.That(data.Exits, Has.Count.EqualTo(18));
+            Assert.That(Flight.Order(ship, Designate, Target, now), Is.Null);
+            var next = Target + new Vector2i(3, 0);
+            var tile = next + Vector2i.Up;
+            var pos = new EntityCoordinates(data.Surface, tile + new Vector2(0.5f));
+            var pad = SEntMan.SpawnAttachedTo("CMUDropshipDestinationSummonedThirdParty", pos);
+            Assert.That(Flight.ValidateSite(ship, next), Is.Null);
+            var dropships = Server.System<SharedDropshipSystem>();
+            dropships.SetDestinationShip(pad, ship.Owner);
+            Assert.That(Flight.IssueOrder(ship, Designate, next, now),
+                Is.EqualTo(new CMUSericaSystem.LandingIssue("cmu-serica-pad-busy", tile)));
+            dropships.SetDestinationShip(pad, null);
+
+            var barrier = SEntMan.SpawnAttachedTo("WallSolid", pos);
+            SEntMan.EnsureComponent<FTLSmashImmuneComponent>(barrier);
+            Assert.That(Flight.IssueOrder(ship, Designate, next, now),
+                Is.EqualTo(new CMUSericaSystem.LandingIssue("cmu-serica-obstruction", tile)));
+            SEntMan.DeleteEntity(barrier);
+            Maps.SetTile(data.Surface, ground, tile, Tile.Empty);
+            Assert.That(Flight.IssueOrder(ship, Designate, next, now),
+                Is.EqualTo(new CMUSericaSystem.LandingIssue("cmu-serica-bounds", tile)));
+            Assert.That(Flight.ValidateSite(ship, new Vector2i(39, 0)), Is.EqualTo("cmu-serica-bounds"));
+            Assert.That(data.Site, Is.EqualTo(Target));
+        });
+    }
+
+    [Test]
+    public async Task SericaCrushesDirectHitsOnHiveCoresAndTowersButSparesNearbyStructures()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var ship = Load();
+            var now = TimeSpan.FromMinutes(16);
+            var center = new EntityCoordinates(ship.Comp.Surface, Target + new Vector2(0.5f));
+            var tower = SEntMan.SpawnAttachedTo("AU14SensorTower", center);
+            var core = SEntMan.SpawnAttachedTo("HiveCoreXeno", center.Offset(new Vector2(3, 2)));
+            var outside = SEntMan.SpawnAttachedTo("AU14SensorTower", center.Offset(new Vector2(20, 8)));
+            Assert.That(Flight.Order(ship, Designate, Target, now), Is.Null);
+            Assert.That(ship.Comp.Obstacles, Is.GreaterThanOrEqualTo(2));
+            Assert.That(Flight.Order(ship, Descend, Target, now), Is.Null);
+            Flight.Advance(ship, now + TimeSpan.FromSeconds(CMUSericaState.FirstVolley));
+            Assert.That(ship.Comp.PendingHits.ContainsKey(core), Is.True);
+            Flight.ResolveVolley(ship, now + TimeSpan.FromSeconds(CMUSericaState.FirstVolley + 5));
+            Assert.That(SEntMan.IsQueuedForDeletion(core), Is.True);
+            Flight.Advance(ship, ship.Comp.Deadline);
+            Assert.That(Phase(ship), Is.EqualTo(Landed));
+            Assert.That(SEntMan.IsQueuedForDeletion(tower), Is.True);
+            Assert.That(SEntMan.IsQueuedForDeletion(outside), Is.False);
+        });
+    }
+
+    [Test]
     public async Task AutomaticSurveyCanReachBeyondTheOldLandingWindow()
     {
         await Server.WaitAssertion(() =>
@@ -1989,7 +2118,8 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             // Leave the only suitable ground far east of the landing marker.
             var ship = Load(zoneX: -72);
             Assert.That(Flight.ValidateSite(ship, Vector2i.Zero), Is.Null);
-            Assert.That(Flight.ValidateSite(ship, new Vector2i(9, 0)), Is.EqualTo("cmu-serica-zone"));
+            // A manual selection beyond the autopilot search area is still legal.
+            Assert.That(Flight.ValidateSite(ship, new Vector2i(9, 0)), Is.Null);
             var now = TimeSpan.FromMinutes(25);
             for (var i = 0; i < 40 && Phase(ship) == Selecting; i++)
             {
@@ -2253,13 +2383,14 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             Flight.Advance(ship, now);
             Assert.That(data.ForceRelaunch, Is.False);
             Assert.That(Phase(ship), Is.EqualTo(Selecting));
-            var tower = SEntMan.SpawnAttachedTo("AU14SensorTower", new EntityCoordinates(data.Surface, shifted));
+            var barrier = SEntMan.SpawnAttachedTo("WallSolid", new EntityCoordinates(data.Surface, shifted + new Vector2(0.5f)));
+            SEntMan.EnsureComponent<FTLSmashImmuneComponent>(barrier);
             data.ForceLanding = true;
             Flight.Advance(ship, now);
             Assert.That(Phase(ship), Is.EqualTo(Selecting));
             Assert.That(data.Site, Is.EqualTo(shifted));
             Assert.That(data.ForceLanding, Is.False);
-            SEntMan.DeleteEntity(tower);
+            SEntMan.DeleteEntity(barrier);
 
             data.ForceLanding = true;
             Flight.Advance(ship, now);
@@ -2310,7 +2441,7 @@ public sealed class CMUSericaTest : CMUSericaMapTest
     }
 
     [Test]
-    public async Task ProtectedSiteWavesOffAndOrbitCancelsAutomaticDescent()
+    public async Task OccupiedPadWavesOffAndOrbitCancelsAutomaticDescent()
     {
         await Server.WaitAssertion(() =>
         {
@@ -2321,19 +2452,15 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             var destination = SEntMan.QueryEntities<DropshipDestinationComponent>().First(p => Map(p.Owner) == surface).Owner;
             var console = SEntMan.QueryEntities<CMUSericaConsoleComponent>().Single().Owner;
             Assert.That(Flight.BlocksFlight(console, destination, false), Is.True);
-            var tower = SEntMan.SpawnAttachedTo("AU14SensorTower", new EntityCoordinates(surface, Target));
-            Assert.That(Flight.ValidateSite(ship, Target), Is.EqualTo("cmu-serica-tower"));
-            SEntMan.DeleteEntity(tower);
             Flight.Advance(ship, now);
             Assert.That(Phase(ship), Is.EqualTo(Descending));
-            var core = SEntMan.SpawnAttachedTo(null, new EntityCoordinates(surface, Vector2.One));
-            SEntMan.EnsureComponent<HiveCoreComponent>(core);
+            var dropships = Server.System<SharedDropshipSystem>();
+            dropships.SetDestinationShip(destination, ship.Owner);
             Flight.Advance(ship, now += TimeSpan.FromMinutes(3));
             Assert.That(Phase(ship), Is.EqualTo(Selecting));
             Assert.That(ship.Comp.Warnings, Is.Empty);
-            Assert.That(SEntMan.EntityExists(core), Is.True);
             Assert.That(Flight.Order(ship, CMUSericaOrder.Orbit, null, now), Is.Null);
-            SEntMan.DeleteEntity(core);
+            dropships.SetDestinationShip(destination, null);
             Flight.Advance(ship, now + TimeSpan.FromMinutes(2));
             Assert.That(Phase(ship), Is.EqualTo(CMUSericaPhase.Orbit));
             Assert.That(Flight.BlocksFlight(console, destination, false), Is.False);
@@ -2364,6 +2491,61 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             nukes.DisarmBomb(bomb);
             Flight.Advance(ship, now + TimeSpan.FromSeconds(1));
             Assert.That(Phase(ship), Is.EqualTo(Landed));
+        });
+    }
+}
+
+[TestFixture]
+public sealed class CMUSericaCameraSessionTest : CMUSericaMapTest
+{
+    public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
+
+    [Test]
+    public async Task ShipSecurityMonitorShowsAllThreeCameraDecksWithGeneralMapsOff()
+    {
+        EntityUid console = default, viewer = default;
+        var key = Content.Shared._RMC14.Camera.RMCCameraUiKey.Key;
+        await Server.WaitAssertion(() =>
+        {
+            Server.CfgMan.SetCVar(Robust.Shared.CVars.NetPVS, true);
+            Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.CMUCameraMapEnabled, false);
+            Load();
+            console = SEntMan.QueryEntities<MetaDataComponent>()
+                .First(e => e.Comp.EntityPrototype?.ID == "CMUSericaMonitor").Owner;
+            SEntMan.RemoveComponent<Content.Shared.Access.Components.AccessReaderComponent>(console);
+            var pos = SEntMan.GetComponent<TransformComponent>(console);
+            viewer = SEntMan.SpawnAttachedTo("CMMobHuman",
+                new EntityCoordinates(pos.ParentUid, pos.LocalPosition - Vector2.UnitY));
+            Server.PlayerMan.SetAttachedEntity(ServerSession!, viewer);
+        });
+        await Pair.RunTicksSync(12);
+        await Server.WaitAssertion(() =>
+        {
+            var ui = Server.System<SharedUserInterfaceSystem>();
+            Assert.That(ui.TryOpenUi(console, key, viewer), Is.True);
+            var sessions = Server.System<Content.Server.Camera.CameraSessionSystem>();
+            Assert.That(sessions.TryGetSession(ServerSession!, console, out var session), Is.True);
+            Assert.That(session.ActiveNetwork, Is.Not.Null);
+            Assert.That(session.LastSentGeometryNetwork, Is.EqualTo(session.ActiveNetwork));
+            Assert.That(session.SelectedCamera, Is.Null);
+        });
+        await Pair.RunTicksSync(12);
+        await Client.WaitAssertion(() =>
+        {
+            var windows = Client.ResolveDependency<Robust.Client.UserInterface.IUserInterfaceManager>().WindowRoot;
+            var window = windows.Children.OfType<Content.Client._RMC14.Camera.RMCCameraWindow>().Single();
+            var selector = window.FindControl<Robust.Client.UserInterface.Controls.OptionButton>("GridSelector");
+            var map = window.FindControl<Content.Client.Camera.CameraNavMapControl>("CameraMap");
+            Assert.That(selector.ItemCount, Is.EqualTo(3));
+            for (var i = 0; i < selector.ItemCount; i++)
+            {
+                var grid = (NetEntity) selector.GetItemMetadata(i)!;
+                map.SelectGrid(grid);
+                Assert.That(map.MapUid, Is.EqualTo(CEntMan.GetEntity(grid)));
+                Assert.That(map.TrackedEntities, Is.Not.Empty);
+                Assert.That(CEntMan.GetComponent<Content.Shared.Pinpointer.NavMapComponent>(
+                    CEntMan.GetEntity(grid)).Chunks, Is.Not.Empty);
+            }
         });
     }
 }

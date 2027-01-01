@@ -10,38 +10,55 @@ public sealed partial class TacticalMapControl
 
     internal Vector2i? LandingPreview { private get; set; }
 
+    internal Vector2i? LandingBlocker { private get; set; }
+
     private void DrawLanding(DrawingHandleScreen handle, Vector2 topLeft, float scale)
     {
-        if (Landing == null || Landing.Phase is CMUSericaPhase.Orbit or CMUSericaPhase.Withdrawn)
+        if (Landing is not { } flight || flight.Phase is CMUSericaPhase.Orbit or CMUSericaPhase.Withdrawn)
             return;
 
         var tile = MapScale * scale;
-        if (Landing.Phase == CMUSericaPhase.Selecting)
+        var selected = LandingPreview ?? flight.Site;
+        if (flight.Phase == CMUSericaPhase.Selecting)
         {
-            var size = new Vector2((2 * CMUSericaState.ZoneRadius + 1) * tile);
-            foreach (var zone in Landing.Zones)
+            // The pads are reference points for autopilot, not a placement limit.
+            foreach (var pad in flight.Zones)
+                handle.DrawCircle(Point(pad), Math.Max(4 * UIScale, tile * 2), Color.Cyan, false);
+
+            if (UserInterfaceManager.CurrentlyHovered == this)
             {
-                var center = topLeft + IndicesToPosition(zone) * scale;
-                var box = UIBox2.FromDimensions(center - size / 2, size);
-                handle.DrawRect(box, Color.Cyan.WithAlpha(0.22f));
-                handle.DrawRect(box, Color.Cyan, false);
+                var hover = PositionToIndices(UserInterfaceManager.MousePositionScaled.Position - GlobalPosition);
+                if (hover != selected)
+                    DrawHull(hover, Color.Cyan, 0.24f);
             }
         }
-        if ((LandingPreview ?? Landing.Site) is not { } target)
-            return;
 
-        var color = LandingPreview == null ? Color.Orange : Color.Yellow;
-        var aim = topLeft + IndicesToPosition(target) * scale;
-        var hull = new Vector2(2 * CMUSericaState.HalfWidth + 1, 2 * CMUSericaState.HalfHeight + 1) * tile;
-        var rect = UIBox2.FromDimensions(aim - hull / 2, hull);
-        // Only the well deck and the short ramp aprons receive clearance fire.
-        foreach (var row in Landing.ClearanceRows)
+        if (selected is { } target)
+            DrawHull(target, LandingPreview == null ? Color.Orange : Color.Yellow, 0.46f);
+
+        if (LandingBlocker is { } blocked)
         {
-            var start = topLeft + IndicesToPosition(target + row.BottomLeft) * scale - new Vector2(tile / 2);
-            handle.DrawRect(UIBox2.FromDimensions(start, new Vector2(row.Width * tile, tile)),
-                color.WithAlpha(0.38f));
+            var point = Point(blocked);
+            var radius = Math.Max(7 * UIScale, tile);
+            handle.DrawCircle(point, radius, Color.Black.WithAlpha(0.85f));
+            handle.DrawCircle(point, radius, Color.Red, false);
+            var arm = new Vector2(radius * 0.55f);
+            handle.DrawLine(point - arm, point + arm, Color.Red);
+            arm.Y = -arm.Y;
+            handle.DrawLine(point - arm, point + arm, Color.Red);
         }
-        handle.DrawRect(rect, color, false);
-        handle.DrawCircle(aim, 4 * UIScale, Color.White);
+
+        Vector2 Point(Vector2i index) => topLeft + IndicesToPosition(index) * scale;
+
+        void DrawHull(Vector2i center, Color color, float opacity)
+        {
+            foreach (var row in flight.ClearanceRows)
+            {
+                var start = Point(center + row.BottomLeft) - new Vector2(tile / 2);
+                handle.DrawRect(UIBox2.FromDimensions(start, new Vector2(row.Width * tile, tile)),
+                    color.WithAlpha(opacity));
+            }
+            handle.DrawCircle(Point(center), 3 * UIScale, color);
+        }
     }
 }

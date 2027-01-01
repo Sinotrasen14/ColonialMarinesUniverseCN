@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server.CMU14.Flora;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Communications;
 using Content.Shared._RMC14.Dropship;
@@ -13,6 +14,9 @@ using Content.Shared.CMU14.Radio;
 using Content.Shared.CMU14.Ship.Serica;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Shuttles.Components;
+using Robust.Shared.Player;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
@@ -77,114 +81,136 @@ public sealed partial class CMUSericaSystem
     private static bool UnderHull(Vector2i delta, int margin = 0)
         => Inside(delta, HalfWidth + margin, HalfHeight + margin);
 
-    // Windows are centered on this colony's authored primary pads. A preview grants
-    // no reservation. Revalidate the live colony when the order arrives and at impact.
-    internal string? ValidateSite(Entity<CMUSericaFlightComponent> ship, Vector2i target)
-        => Survey(ship, target, null, out _);
+    internal readonly record struct LandingIssue(string Reason, Vector2i? Tile = null);
 
-    private string? Survey(Entity<CMUSericaFlightComponent> ship, Vector2i target,
-        List<EntityUid>? obstacles, out int count)
+    internal string? ValidateSite(Entity<CMUSericaFlightComponent> ship, Vector2i target)
+        => Survey(ship, target, null, out _)?.Reason;
+
+    // Primary pads guide the automatic search. An officer can designate any playable
+    // ground. Check the same tiles at designation, firing, impact and touchdown.
+    private LandingIssue? Survey(Entity<CMUSericaFlightComponent> ship, Vector2i target,
+        List<(EntityUid Entity, Vector2i Tile)>? obstacles, out int count)
     {
         count = 0;
         var data = ship.Comp;
-        if (!data.Zones.Any(zone => Inside(target - zone, ZoneRadius, ZoneRadius)) ||
-            !TryComp<MapGridComponent>(data.Surface, out var grid))
-            return "cmu-serica-zone";
+        if (!TryComp<MapGridComponent>(data.Surface, out var grid) || data.LandingMasks.Count == 0)
+            return new LandingIssue("cmu-serica-no-surface");
 
+        // A map grid need not have a physics AABB. Validate the center against
+        // real terrain before adding local offsets to untrusted coordinates.
+        if (Math.Abs((long) target.X) > int.MaxValue - HalfWidth ||
+            Math.Abs((long) target.Y) > int.MaxValue - HalfHeight ||
+            !_map.TryGetTileRef(data.Surface, grid, target, out var center) || center.Tile.IsEmpty)
+            return new LandingIssue("cmu-serica-bounds", target);
+
+        TryComp<AreaGridComponent>(data.Surface, out var areas);
+        foreach (var offset in data.ClearanceTiles)
+        {
+            var index = target + offset;
+            var tile = _map.GetTileRef(data.Surface, grid, index);
+            if (tile.Tile.IsEmpty || _turf.IsSpace(tile.Tile) ||
+                areas != null && _areas.TryGetArea((data.Surface, grid, areas), index, out _, out var region) &&
+                (region.ID == "RMCAreaSpace" || region.ID.EndsWith("Oob", StringComparison.OrdinalIgnoreCase) ||
+                 region.ID.EndsWith("FarOcean", StringComparison.OrdinalIgnoreCase)))
+                return new LandingIssue("cmu-serica-bounds", index);
+        }
+
+        if (TrafficConflict(ship, target) is { } conflict)
+            return conflict;
+
+        foreach (var offset in data.ClearanceTiles)
+        {
+            var index = target + offset;
+            foreach (var uid in _map.GetAnchoredEntities(data.Surface, grid, index))
+            {
+                // Cores and towers can be soft, bullet-only or immune to conventional
+                // shuttle impacts. A direct Serica hit still clears them.
+                if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) ||
+                    HasComp<CMUTreeCanopyComponent>(uid) || HasComp<DropshipTerminalComponent>(uid) ||
+                    HasComp<DropshipDestinationComponent>(uid) || HasComp<MobStateComponent>(uid) ||
+                    HasComp<ActorComponent>(uid) || HasComp<MapGridComponent>(uid))
+                    continue;
+                if (!IsClearanceObjective(uid))
+                {
+                    if (!TryComp<PhysicsComponent>(uid, out var physics) || !physics.CanCollide || !physics.Hard ||
+                        (physics.CollisionLayer & (int) (CollisionGroup.Impassable | CollisionGroup.LowImpassable |
+                            CollisionGroup.MidImpassable | CollisionGroup.HighImpassable)) == 0)
+                        continue;
+                    if (HasComp<FTLSmashImmuneComponent>(uid))
+                        return new LandingIssue("cmu-serica-obstruction", index);
+                }
+                count++;
+                obstacles?.Add((uid, index));
+            }
+        }
+
+        // Mapped trees have static bodies but are frequently unanchored. Survey
+        // them separately so they arm the salvos even on an otherwise empty site.
+        var reach = new Vector2(HalfWidth + 1, HalfHeight + 1);
+        foreach (var tree in OverlappingTrees(data.Surface, new Box2(target - reach, target + reach),
+                     data.ClearanceTiles, target))
+        {
+            count++;
+            obstacles?.Add(tree);
+        }
+        return null;
+    }
+
+    private bool IsClearanceObjective(EntityUid uid)
+        => HasComp<HiveCoreComponent>(uid) || HasComp<HivePylonComponent>(uid) || HasComp<HiveClusterComponent>(uid) ||
+           HasComp<CommunicationsTowerComponent>(uid) || HasComp<SensorTowerComponent>(uid) ||
+           HasComp<CommunicationsTowerSpawnerComponent>(uid) || HasComp<AU14CommsStructureVisualsComponent>(uid);
+
+    private LandingIssue? TrafficConflict(Entity<CMUSericaFlightComponent> ship, Vector2i target)
+    {
+        var data = ship.Comp;
         var otherShips = EntityQueryEnumerator<CMUSericaFlightComponent, CMUSericaDeckComponent>();
         while (otherShips.MoveNext(out var other, out var flight, out var status))
         {
-            if (other != ship.Owner && flight.Surface == data.Surface && flight.Site is { } otherSite &&
-                (status.Grounded || status.Phase == Descending) &&
-                Inside(target - otherSite, 2 * HalfWidth + 3, 2 * HalfHeight + 3))
-                return "cmu-serica-traffic";
+            if (other == ship.Owner || flight.Surface != data.Surface || flight.Site is not { } otherSite ||
+                !(status.Grounded || status.Phase == Descending))
+                continue;
+            for (var level = 0; level < Math.Min(flight.LandingMasks.Count, data.LandingMasks.Count); level++)
+            {
+                foreach (var offset in flight.LandingMasks[level])
+                {
+                    var tile = otherSite + offset;
+                    if (data.LandingMasks[level].Contains(tile - target))
+                        return new LandingIssue("cmu-serica-carrier", tile);
+                }
+            }
         }
-
-        var levels = new HashSet<EntityUid> { data.Surface };
-        for (var i = 1; i < data.Decks.Count; i++)
-        {
-            if (_levels.TryMapOffset((data.Surface, null), i, out var upper))
-                levels.Add(upper.Value.Owner);
-        }
-        if (Protected<HiveCoreComponent>() || Protected<HivePylonComponent>() || Protected<HiveClusterComponent>())
-            return "cmu-serica-hive";
-        if (Protected<CommunicationsTowerComponent>() || Protected<SensorTowerComponent>() ||
-            Protected<CommunicationsTowerSpawnerComponent>() || Protected<AU14CommsStructureVisualsComponent>())
-            return "cmu-serica-tower";
 
         var pads = EntityQueryEnumerator<DropshipDestinationComponent, TransformComponent>();
         while (pads.MoveNext(out var uid, out var pad, out var pos))
         {
-            // Some colonies stack a third-party beacon on the same physical LZ.
-            // All its beacons have to be clear, including the ones we cannot select.
-            if (pos.GridUid == data.Surface && UnderHull(pos.LocalPosition.Floored() - target) &&
-                (!data.Zones.Contains(pos.LocalPosition.Floored()) || _dropships.IsSericaPadBusy((uid, pad))))
-                return "cmu-serica-traffic";
+            if (pos.GridUid == data.Surface && data.ClearanceTiles.Contains(pos.LocalPosition.Floored() - target) &&
+                _dropships.IsSericaPadBusy((uid, pad)))
+                return new LandingIssue("cmu-serica-pad-busy", pos.LocalPosition.Floored());
         }
 
-        var traffic = EntityQueryEnumerator<DropshipComponent, TransformComponent>();
-        while (traffic.MoveNext(out _, out _, out var pos))
+        // Compare the rotated craft to the actual deck on its level. A parked
+        // dropship outside the footprint no longer reserves a 12-tile buffer.
+        var traffic = EntityQueryEnumerator<DropshipComponent, MapGridComponent, TransformComponent>();
+        while (traffic.MoveNext(out var craft, out _, out var craftGrid, out var pose))
         {
-            if (pos.MapUid is { } map && levels.Contains(map) && UnderHull(_transform.GetWorldPosition(pos).Floored() - target, 12))
-                return "cmu-serica-traffic";
-        }
-
-        // Check the bounding box of *all* four levels, including the projecting flight deck.
-        TryComp<AreaGridComponent>(data.Surface, out var areas);
-        for (var y = -HalfHeight; y <= HalfHeight; y++)
-        {
-            for (var x = -HalfWidth; x <= HalfWidth; x++)
+            for (var level = 0; level < data.LandingMasks.Count; level++)
             {
-                var index = target + new Vector2i(x, y);
-                var tile = _map.GetTileRef(data.Surface, grid, index);
-                if (tile.Tile.IsEmpty || _turf.IsSpace(tile.Tile))
-                    return "cmu-serica-bounds";
-                if (areas != null && _areas.TryGetArea((data.Surface, grid, areas), index, out _, out var region) &&
-                    (region.ID == "RMCAreaSpace" || region.ID.EndsWith("Oob", StringComparison.OrdinalIgnoreCase) ||
-                     region.ID.EndsWith("FarOcean", StringComparison.OrdinalIgnoreCase)))
-                    return "cmu-serica-bounds";
-            }
-        }
-        // Use the same mask and collision rules for the preview, fire control and touchdown.
-        foreach (var offset in data.ClearanceTiles)
-        {
-            foreach (var uid in _map.GetAnchoredEntities(data.Surface, grid, target + offset))
-            {
-                // Shallow water and stair speed triggers share collision bits with solids.
-                // They have no hard fixtures and cannot physically obstruct the hull.
-                if (TerminatingOrDeleted(uid) || HasComp<DropshipTerminalComponent>(uid) ||
-                    !TryComp<PhysicsComponent>(uid, out var physics) ||
-                    !physics.CanCollide || !physics.Hard || (physics.CollisionLayer & (int) (CollisionGroup.Impassable |
-                        CollisionGroup.LowImpassable | CollisionGroup.MidImpassable | CollisionGroup.HighImpassable)) == 0 ||
-                    HasComp<Content.Shared.Mobs.Components.MobStateComponent>(uid))
+                if (level == 0 ? pose.MapUid != data.Surface :
+                    !_levels.TryMapOffset((data.Surface, null), level, out var upper) || pose.MapUid != upper.Value.Owner)
                     continue;
-                if (!CanCrush(uid))
-                    return "cmu-serica-obstruction";
-                count++;
-                obstacles?.Add(uid);
-            }
-        }
 
-        foreach (var exit in data.Exits)
-        {
-            if (_turf.IsTileBlocked(data.Surface, target + exit, CollisionGroup.Impassable, grid, ignore: IgnoreClearable))
-                return "cmu-serica-exits";
+                var matrix = _transform.GetWorldMatrix(pose);
+                foreach (var cell in _map.GetAllTiles(craft, craftGrid))
+                {
+                    var tile = Vector2.Transform(cell.GridIndices + new Vector2(0.5f), matrix).Floored();
+                    if (data.LandingMasks[level].Contains(tile - target))
+                        return new LandingIssue("cmu-serica-traffic", tile);
+                }
+                break;
+            }
         }
         return null;
-
-        bool IgnoreClearable(EntityUid uid) => TerminatingOrDeleted(uid) || CanCrush(uid);
-
-        bool Protected<T>() where T : Component
-        {
-            var query = EntityQueryEnumerator<T, TransformComponent>();
-            while (query.MoveNext(out _, out _, out var xform))
-            {
-                if (xform.MapUid is { } map && levels.Contains(map) &&
-                    UnderHull(_transform.GetWorldPosition(xform).Floored() - target, 3))
-                    return true;
-            }
-            return false;
-        }
     }
 
     // Compress the exact irregular footprint into horizontal runs for the flight computer.
@@ -290,7 +316,7 @@ public sealed partial class CMUSericaSystem
         data.NextAttempt = now + TimeSpan.FromSeconds(10);
     }
 
-    private string? BeginDescent(Entity<CMUSericaFlightComponent> ship, Vector2i target, TimeSpan now)
+    private LandingIssue? BeginDescent(Entity<CMUSericaFlightComponent> ship, Vector2i target, TimeSpan now)
     {
         if (Survey(ship, target, null, out var count) is { } error)
             return error;
@@ -314,7 +340,7 @@ public sealed partial class CMUSericaSystem
     {
         var data = ship.Comp;
         var destinations = new Dictionary<EntityUid, EntityCoordinates>();
-        var remaining = new List<EntityUid>();
+        var remaining = new List<(EntityUid Entity, Vector2i Tile)>();
         if (data.Site is not { } site || Survey(ship, site, remaining, out _) != null ||
             !PrepareMovement(data, site, destinations))
         {
@@ -323,8 +349,8 @@ public sealed partial class CMUSericaSystem
         }
 
         ClearEffects(data);
-        // Last contact only crushes ordinary obstacles still under the keel or ramp lips.
-        foreach (var uid in remaining)
+        // Recheck the keel, ramp lips and overhanging branches at contact.
+        foreach (var (uid, _) in remaining)
             QueueDel(uid);
         data.Obstacles = 0;
         ClearFootprint(ship, site, destinations);
