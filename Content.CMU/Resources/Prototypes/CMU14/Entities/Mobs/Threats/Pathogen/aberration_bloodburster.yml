@@ -65,6 +65,7 @@
     max: 100 # evolution threshold
     evolvesTo:
     - CMU14XenoAberration
+  - type: CMUExcludeFromAdaptability
   - type: XenoDevolve
     devolvesTo: []
     canBeDevolvedByOther: false
