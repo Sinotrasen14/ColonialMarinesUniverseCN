@@ -420,6 +420,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             foreach (var id in evolution.EvolvesTo)
             {
                 if (_prototypes.TryIndex(id, out var caste) &&
+                    !caste.HasComp<CMUExcludeFromAdaptabilityComponent>(_compFactory) && // CMU14: never offer special host-exclusive castes (e.g. Aberration, Abomination)
                     caste.TryComp(out XenoComponent? xeno, _compFactory))
                 {
                     castes.Add((id, xeno.Tier, caste.HasComp<CMUPathogenHiveMemberComponent>(_compFactory))); // CMU14: track pathogen family
@@ -430,8 +431,12 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         var xenos = EntityQueryEnumerator<XenoComponent, XenoEvolutionComponent>();
         while (xenos.MoveNext(out var uid, out var xenoComp, out var comp))
         {
-            if (_mobState.IsDead(uid) || !_xenoHive.FromSameHive(uid, ev.Boon))
+            if (_mobState.IsDead(uid) ||
+                !_xenoHive.FromSameHive(uid, ev.Boon) ||
+                HasComp<CMUExcludeFromAdaptabilityComponent>(uid)) // CMU14: excluded castes cannot swap via adaptability
+            {
                 continue;
+            }
 
             var self = Prototype(uid)?.ID;
             // CMU14: pathogen castes (neomorph, blight...) sit in the same tiers, so a normal hive could swap into them
