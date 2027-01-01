@@ -709,9 +709,9 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             Assert.That(Server.System<Content.Server.CMU14.Round.AuRoundSystem>()
                 .SetPlanet("CMUPlanetSolarisRidge"), Is.True);
             var berths = SEntMan.QueryEntities<CMUSericaCrewSpawnComponent>().ToArray();
-            Assert.That(berths, Has.Length.EqualTo(103));
+            Assert.That(berths, Has.Length.EqualTo(105));
             Assert.That(berths.Count(b => b.Comp.LateJoin) +
-                berths.Count(b => b.Comp.LateJoinSquad != SericaSquad.None), Is.EqualTo(78));
+                berths.Count(b => b.Comp.LateJoinSquad != SericaSquad.None), Is.EqualTo(80));
             var profiles = Server.System<Content.Server.CMU14.Roles.RoundJobProfileSystem>();
             var jobs = SProtoMan.EnumeratePrototypes<Content.Shared.Roles.JobPrototype>()
                 .Where(j => (j.ID.StartsWith("AU14Job") || j.ID.StartsWith("CMUJob")) &&
@@ -761,6 +761,27 @@ public sealed class CMUSericaTest : CMUSericaMapTest
 
             var rifleman = SpawnCrew("SquadRifleman", 2, "SquadRifleman");
             var cryo = ship.Comp.Decks[1];
+
+            // Drone operators belong to the auxiliary squad but deploy from infantry cryo.
+            var droneJob = $"CMUJob{faction.ToUpperInvariant()}DroneOperator";
+            var droneBerths = berths.Where(b => b.Comp.Role == "DroneOperator").ToArray();
+            Assert.That(droneBerths, Has.Length.EqualTo(2));
+            var available = droneBerths.Select(b =>
+            {
+                Assert.That(b.Comp.LateJoin, Is.True);
+                Assert.That(b.Comp.Squad, Is.EqualTo(SericaSquad.None));
+                return SEntMan.GetComponent<TransformComponent>(b.Owner).Coordinates;
+            }).ToHashSet();
+            foreach (var lateJoin in new[] { false, true })
+            {
+                var drone = new PlayerSpawningEvent(droneJob, null, null);
+                Flight.SpawnCrewAtBerth(drone, lateJoin);
+                Assert.That(drone.SpawnResult, Is.Not.Null, droneJob);
+                var pose = SEntMan.GetComponent<TransformComponent>(drone.SpawnResult!.Value);
+                Assert.That(pose.GridUid, Is.EqualTo(cryo), droneJob);
+                Assert.That(available.Remove(pose.Coordinates), Is.True, droneJob);
+            }
+
             var lateBerths = berths.Where(b => b.Comp.LateJoinSquad != SericaSquad.None).ToArray();
             Assert.That(lateBerths, Has.Length.EqualTo(37));
             foreach (var point in berths.Where(b => b.Comp.Role == "SquadRifleman" ||

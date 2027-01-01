@@ -121,7 +121,6 @@ public sealed partial class CMUSericaSystem
             "VehicleCommander" => "VehicleCrewman",
             "SectionSergeant" => "SquadSergeant",
             "MortarOperator" => "WeaponsSpecialist",
-            "DroneOperator" => "AuxiliaryOfficer",
             "BrigadierGeneral" or "AdjutantDress" or "VipEscort" => "JuniorOfficer",
             "DropshipPilot" when job.ID.EndsWith("GunshipPilot", StringComparison.Ordinal) ||
                 job.ID.EndsWith("FighterPilot", StringComparison.Ordinal) ||

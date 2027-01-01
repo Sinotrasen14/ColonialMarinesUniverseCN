@@ -6,7 +6,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: "2027-01-01T00:00:00"
-  entityCount: 3000
+  entityCount: 3002
 maps:
 - 1
 grids:
@@ -18660,6 +18660,22 @@ entities:
     - type: CMUSericaCrewSpawn
       role: SquadCombatTech
       squad: Delta
+  - uid: 3126
+    components:
+    - type: Transform
+      parent: 2
+      pos: -13.5,-15.5
+    - type: CMUSericaCrewSpawn
+      role: DroneOperator
+      lateJoin: true
+  - uid: 3127
+    components:
+    - type: Transform
+      parent: 2
+      pos: -13.5,-16.5
+    - type: CMUSericaCrewSpawn
+      role: DroneOperator
+      lateJoin: true
   - uid: 2801
     components:
     - type: Transform
