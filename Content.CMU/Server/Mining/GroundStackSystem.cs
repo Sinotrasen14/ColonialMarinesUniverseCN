@@ -103,7 +103,9 @@ public sealed partial class GroundStackSystem : EntitySystem
         var contacts = _physics.GetContacts(uid);
         while (contacts.MoveNext(out var contact))
         {
-            if (!contact.Hard || !contact.IsTouching)
+            // Physics skips contact updates between sleeping drops and static walls. A hard
+            // contact with the wall on the drop's own tile can still be marked non-touching.
+            if (!contact.Hard || (body.Awake && !contact.IsTouching))
                 continue;
 
             var other = contact.OtherEnt(uid);

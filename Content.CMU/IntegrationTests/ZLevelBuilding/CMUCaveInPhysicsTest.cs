@@ -12,6 +12,51 @@ namespace Content.IntegrationTests.CMU.ZLevelBuilding;
 public sealed class CMUCaveInPhysicsTest : GameTest
 {
     [Test]
+    public async Task SleepingDropsOnlyLoseContactsInsideTheWallTile()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid buried = default, beside = default;
+        await Server.WaitAssertion(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            maps.SetTile(map.Grid.Owner, map.Grid.Comp, new Vector2i(1, 0), map.Tile.Tile);
+            SSpawnAtPosition("RUMCClayWall", map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+        });
+        await RunTicksSync(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            var physics = Server.System<SharedPhysicsSystem>();
+            // A sleeping drop can retain a broadphase contact without a touching manifold.
+            buried = SSpawnAtPosition("RUMCStoneItem", map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            beside = SSpawnAtPosition("RUMCIronOre1", map.GridCoords.Offset(new Vector2(1.1f, 0.5f)));
+            foreach (var uid in new[] { buried, beside })
+            {
+                physics.SetAwake((uid, SComp<PhysicsComponent>(uid)), false);
+                physics.SetCanCollide(uid, true);
+            }
+        });
+        await RunTicksSync(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<PhysicsComponent>(buried).Awake, Is.False);
+            Assert.That(SComp<PhysicsComponent>(buried).ContactCount, Is.Positive);
+            Assert.That(Server.System<SharedPhysicsSystem>().GetTouchingContacts(buried), Is.Zero);
+            Assert.That(SComp<PhysicsComponent>(beside).ContactCount, Is.Positive);
+            SEntMan.EnsureComponent<ZGeneratedStoneComponent>(map.MapUid).StoneGrid = map.Grid.Owner;
+        });
+        await RunSeconds(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<PhysicsComponent>(buried).ContactCount, Is.Zero);
+            Assert.That(SComp<PhysicsComponent>(beside).CanCollide, Is.True);
+            Assert.That(Server.System<SharedPhysicsSystem>().WakeBody(buried), Is.True);
+        });
+    }
+
+    [Test]
     public async Task BuriedDropsAndLateArrivalsSettleWithoutLosingOre()
     {
         var surface = await Pair.CreateTestMap();
