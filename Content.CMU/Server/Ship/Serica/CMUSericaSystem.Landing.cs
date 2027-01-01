@@ -311,6 +311,8 @@ public sealed partial class CMUSericaSystem
         EnsureComp<CMUSericaGroundAssaultComponent>(data.Surface);
         data.EvacuationUnlock = now + GroundTime;
         SetPhase(data, Landed, data.EvacuationUnlock, "cmu-serica-touchdown");
+        var landed = new CMUPlanetfallEvent(ship.Owner);
+        RaiseLocalEvent(ref landed);
         SetRamps(ship, true);
         DeploySentries(data, site);
         data.SentryDeadline = now + TimeSpan.FromMinutes(10);

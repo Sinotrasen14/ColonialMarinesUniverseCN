@@ -25,14 +25,14 @@ public sealed partial class CMUWeatherSystem
     private void InitializeCycle()
     {
         SubscribeLocalEvent<CMUWeatherCycleComponent, ComponentShutdown>(OnCycleShutdown);
-        SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        SubscribeLocalEvent<CMUPlanetfallEvent>(OnPlanetfall);
         SubscribeLocalEvent<TimedCorrodingComponent, ComponentShutdown>(OnAcidRemoved);
         SubscribeLocalEvent<DamageableCorrodingComponent, ComponentShutdown>(OnAcidRemoved);
     }
 
-    private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    private void OnPlanetfall(ref CMUPlanetfallEvent ev)
     {
-        var mapId = Transform(ev.Dropship.Owner).MapID;
+        var mapId = Transform(ev.Vessel).MapID;
         var weatherQuery = EntityQueryEnumerator<CMUWeatherCycleComponent>();
         while (weatherQuery.MoveNext(out var uid, out var cycle))
         {

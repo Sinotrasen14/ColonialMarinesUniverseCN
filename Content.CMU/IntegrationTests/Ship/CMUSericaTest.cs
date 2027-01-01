@@ -49,6 +49,8 @@ using Content.Shared._RMC14.Evacuation;
 using Content.Shared._RMC14.Power;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared._RMC14.Xenonids.Evolution;
+using Content.Shared.CMU14.MedVendorLock;
 using Content.Shared._RMC14.Xenonids.ManageHive.Boons;
 using Content.Shared.CMU14.Ship.Serica;
 using Content.Shared.CMU14.Medical.Treatment.Surgery;
@@ -745,6 +747,37 @@ public sealed class CMUSericaTest : GameTest
             var surface = ship.Comp.Surface;
             Assert.That(Maps.GetTileRef(surface, SEntMan.GetComponent<MapGridComponent>(surface), Target)
                 .Tile.IsEmpty, Is.False);
+        });
+    }
+
+    [Test]
+    public async Task SericaTouchdownCountsAsFirstMarineLandingWithoutADropship()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var ship = Load();
+            var data = ship.Comp;
+            var outside = new EntityCoordinates(data.Surface, new Vector2(35.5f, 34.5f));
+            var gas = SEntMan.SpawnAttachedTo("RMCLandingZoneGas", outside.Offset(new Vector2(-2, 1)));
+            var drone = SEntMan.SpawnAttachedTo("CMXenoDrone", outside);
+            var evolution = SEntMan.GetComponent<XenoEvolutionComponent>(drone);
+            var vendor = SEntMan.SpawnAttachedTo(null, outside.Offset(Vector2.UnitX));
+            var medical = SEntMan.EnsureComponent<AU14MedVendorDistressLockComponent>(vendor);
+            medical.Locked = true;
+            var now = TimeSpan.FromMinutes(16);
+            Assert.That(Flight.Order(ship, Designate, Target, now), Is.Null);
+            Assert.That(Flight.Order(ship, Descend, Target, now), Is.Null);
+            Assert.That(evolution.MarinesLanded, Is.False);
+            Assert.That(medical.Locked, Is.True);
+            Assert.That(SEntMan.IsQueuedForDeletion(gas), Is.False);
+            Flight.Advance(ship, data.Deadline);
+            Assert.That(SEntMan.IsQueuedForDeletion(gas), Is.True);
+            Assert.That(Phase(ship), Is.EqualTo(Landed));
+            Assert.That(evolution.MarinesLanded, Is.True);
+            Assert.That(Server.System<HiveBoonSystem>().HasEnoughAliveMarines(), Is.True);
+            Assert.That(medical.Locked, Is.False);
+            var late = SEntMan.SpawnAttachedTo("CMXenoDrone", outside.Offset(Vector2.UnitY));
+            Assert.That(SEntMan.GetComponent<XenoEvolutionComponent>(late).MarinesLanded, Is.True);
         });
     }
 
