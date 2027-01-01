@@ -318,9 +318,10 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
         // Serica. A random single-deck shuttle would arrive below the boarding doors.
         var serica = UsesShipDestination(planetComp, faction) &&
                      (faction == "opfor" ? _auRoundSystem.ResolveOpforShip(null) : _auRoundSystem.ResolveGovforShip(null)) == "CMUSerica";
+        var upperBerth = new Robust.Shared.Utility.ResPath("/Maps/CMU14/Dropships/Mohawk/midway_deployment.yml");
         if (serica)
         {
-            dropships = [new ResPath("/Maps/CMU14/Dropships/Mohawk/omaha_deployment.yml"), ExchangeMohawkPath];
+            dropships = [new("/Maps/CMU14/Dropships/Mohawk/omaha_deployment.yml"), upperBerth];
             dropshipCount = dropships.Count;
         }
 
@@ -365,7 +366,7 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
                     planetComp,
                     usedDestinations,
                     destinationRandom,
-                    serica ? (mapId == ExchangeMohawkPath ? 3 : 1) : null);
+                    serica ? (mapId == upperBerth ? 3 : 1) : null);
                 if (!launched && HasComp<MultiDeckDropshipComponent>(grid))
                 {
                     if (serica)
