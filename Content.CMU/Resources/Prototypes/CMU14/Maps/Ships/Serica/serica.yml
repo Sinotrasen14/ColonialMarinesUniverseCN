@@ -20,6 +20,17 @@
       - type: StationNameSetup
         mapNameTemplate: USS Serica
 
+# One marker per original berth. The crew role is shared between factions.
+- type: entity
+  parent: MarkerBase
+  id: CMUSericaCrewSpawn
+  name: Serica crew spawn
+  components:
+  - type: Sprite
+    sprite: _RMC14/Markers/landmarks.rsi
+    state: syn_spawn
+  - type: CMUSericaCrewSpawn
+
 - type: entity
   parent: RMCSpawnerLifeboat
   id: CMUSericaLifeboatDock
@@ -207,6 +218,25 @@
   - type: CMUSericaArray
   - type: ApcPowerReceiver
     needsPower: false
+
+# Connect the glass frame to both sides of a one-tile opening in the hull.
+- type: entity
+  parent: CMWindowReinforcedAlmayerHull
+  id: CMUSericaHullWindow
+  suffix: USS Serica
+  components:
+  - type: IconSmooth
+    key: windows
+    additionalKeys: [doors, walls]
+
+- type: entity
+  parent: RMCWindowReinforcedAlmayerHullHijackBustable
+  id: CMUSericaHullWindowHijackBustable
+  suffix: USS Serica (hijack bustable)
+  components:
+  - type: IconSmooth
+    key: windows
+    additionalKeys: [doors, walls]
 
 - type: entity
   parent: RMCSurveillanceCameraAlmayer

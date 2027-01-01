@@ -1,9 +1,24 @@
 using Content.Shared.Shuttles.Systems;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._RMC14.Dropship;
 
+[ByRefEvent]
+public record struct CMUSericaPursuitOffer(EntityUid User, bool Handled = false);
+
+[Serializable, NetSerializable]
+public sealed record CMUSericaPursuitChoice(NetEntity Terminal, NetEntity Carrier, bool CallDropship);
+
+[Serializable, NetSerializable]
+public sealed record CMUSericaEndConfirmed(NetEntity Terminal, NetEntity Carrier);
+
 public abstract partial class SharedDropshipSystem
 {
+    public bool CanChooseSericaPursuit(DropshipTerminalComponent terminal, EntityUid user, string faction)
+        => IsQueenHijacker(user) && !IsForceOnForceRound() &&
+           (string.IsNullOrWhiteSpace(terminal.Faction) ||
+            string.Equals(terminal.Faction, faction, StringComparison.OrdinalIgnoreCase));
+
     public bool IsSericaLandingZone(DropshipDestinationComponent pad, string faction)
         => !pad.Home && pad.CanBePrimary && pad.Destinationtype == DropshipDestinationComponent.DestinationType.Dropship &&
            (string.IsNullOrEmpty(pad.FactionController) ||

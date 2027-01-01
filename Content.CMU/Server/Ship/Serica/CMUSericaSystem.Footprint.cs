@@ -22,11 +22,11 @@ public sealed partial class CMUSericaSystem
     [Dependency] private SharedDecalSystem _decals = default!;
 
     [Dependency] private SharedContainerSystem _containers = default!;
-    private const string LightCover = "cmu-serica-covered-lights";
+    private const string FixtureCover = "cmu-serica-covered-lights";
 
-    // Switching off a landing light still draws the stripe. A closed container
-    // occludes both the sprite and the lamp without destroying the colony fixture.
-    private void CoverLandingLights(Entity<CMUSericaFlightComponent> ship, Vector2i site)
+    // Preserve the LZ controls for the hive's return flight. The same closed
+    // container hides both the light stripes and the fixtures under the hull.
+    private void CoverLandingFixtures(Entity<CMUSericaFlightComponent> ship, Vector2i site)
     {
         var data = ship.Comp;
         var surface = Comp<MapGridComponent>(data.Surface);
@@ -35,33 +35,34 @@ public sealed partial class CMUSericaSystem
             foreach (var uid in _map.GetAnchoredEntities(data.Surface, surface, site + tile))
             {
                 if (TerminatingOrDeleted(uid) ||
-                    !(HasComp<LandingLightComponent>(uid) || HasComp<BlackfootLandingPadLightComponent>(uid)))
+                    !(HasComp<LandingLightComponent>(uid) || HasComp<BlackfootLandingPadLightComponent>(uid) ||
+                      HasComp<DropshipTerminalComponent>(uid)))
                     continue;
                 var pose = Transform(uid);
-                data.CoveredLights[uid] = (pose.Coordinates, pose.LocalRotation);
+                data.CoveredFixtures[uid] = (pose.Coordinates, pose.LocalRotation);
             }
         }
 
         // Insertion unanchors the fixtures, so finish iterating the grid first.
-        if (data.CoveredLights.Count == 0)
+        if (data.CoveredFixtures.Count == 0)
             return;
-        var cover = _containers.EnsureContainer<Container>(ship, LightCover);
-        foreach (var uid in data.CoveredLights.Keys)
+        var cover = _containers.EnsureContainer<Container>(ship, FixtureCover);
+        foreach (var uid in data.CoveredFixtures.Keys)
             _containers.Insert(uid, cover);
     }
 
-    private void UncoverLandingLights(Entity<CMUSericaFlightComponent> ship)
+    private void UncoverLandingFixtures(Entity<CMUSericaFlightComponent> ship)
     {
         var data = ship.Comp;
-        if (!_containers.TryGetContainer(ship, LightCover, out var cover))
+        if (!_containers.TryGetContainer(ship, FixtureCover, out var cover))
             return;
-        foreach (var (uid, pose) in data.CoveredLights)
+        foreach (var (uid, pose) in data.CoveredFixtures)
         {
             if (!TerminatingOrDeleted(uid) && _containers.Remove(uid, cover,
                     destination: pose.Position, localRotation: pose.Rotation))
                 _transform.AnchorEntity(uid);
         }
-        data.CoveredLights.Clear();
+        data.CoveredFixtures.Clear();
     }
 
     private void ClearFootprint(Entity<CMUSericaFlightComponent> ship, Vector2i site,

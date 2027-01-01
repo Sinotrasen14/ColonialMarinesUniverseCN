@@ -323,6 +323,7 @@ public sealed partial class PlatoonSpawnRuleSystem : GameRuleSystem<PlatoonSpawn
         {
             dropships = [new("/Maps/CMU14/Dropships/Mohawk/omaha_deployment.yml"), upperBerth];
             dropshipCount = dropships.Count;
+            fighterCount = 0;
         }
 
         // Raijin's cave and facility roofs must be mapped before Lexington can operate here.

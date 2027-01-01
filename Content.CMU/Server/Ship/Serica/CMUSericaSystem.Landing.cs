@@ -35,7 +35,7 @@ public sealed partial class CMUSericaSystem
         var to = Transform(destination);
         while (ships.MoveNext(out _, out var data, out var deck))
         {
-            if (deck.Phase == Orbit || data.Decks.Count == 0)
+            if (deck.Phase is Orbit or Withdrawn || data.Decks.Count == 0)
                 continue;
 
             var home = to.GridUid is { } grid && data.Decks.Contains(grid);
@@ -150,8 +150,11 @@ public sealed partial class CMUSericaSystem
         {
             foreach (var uid in _map.GetAnchoredEntities(data.Surface, grid, target + offset))
             {
-                if (TerminatingOrDeleted(uid) || !TryComp<PhysicsComponent>(uid, out var physics) ||
-                    !physics.CanCollide || (physics.CollisionLayer & (int) (CollisionGroup.Impassable |
+                // Shallow water and stair speed triggers share collision bits with solids.
+                // They have no hard fixtures and cannot physically obstruct the hull.
+                if (TerminatingOrDeleted(uid) || HasComp<DropshipTerminalComponent>(uid) ||
+                    !TryComp<PhysicsComponent>(uid, out var physics) ||
+                    !physics.CanCollide || !physics.Hard || (physics.CollisionLayer & (int) (CollisionGroup.Impassable |
                         CollisionGroup.LowImpassable | CollisionGroup.MidImpassable | CollisionGroup.HighImpassable)) == 0 ||
                     HasComp<Content.Shared.Mobs.Components.MobStateComponent>(uid))
                     continue;
@@ -200,6 +203,33 @@ public sealed partial class CMUSericaSystem
         return runs.ToArray();
     }
 
+    // Survey all pads from the center out. A coarse pass reaches the edges
+    // quickly, then each pass fills in the gaps down to single-tile precision.
+    // Generate sites on demand so widening the zone doesn't stall the round.
+    private static IEnumerable<Vector2i> SurveySites(Vector2i[] zones)
+    {
+        var seen = new HashSet<Vector2i>();
+        for (var step = 16; step > 0; step /= 2)
+        {
+            for (var radius = 0; radius <= ZoneRadius; radius += step)
+            for (var y = -radius; y <= radius; y += step)
+            for (var x = -radius; x <= radius; x += step)
+            {
+                if (Math.Abs(x) != radius && Math.Abs(y) != radius)
+                    continue;
+                if (step < 16 && x % (step * 2) == 0 && y % (step * 2) == 0)
+                    continue;
+
+                foreach (var zone in zones)
+                {
+                    var site = zone + new Vector2i(x, y);
+                    if (seen.Add(site))
+                        yield return site;
+                }
+            }
+        }
+    }
+
     private void AutoLand(Entity<CMUSericaFlightComponent> ship, TimeSpan now)
     {
         var data = ship.Comp;
@@ -212,30 +242,22 @@ public sealed partial class CMUSericaSystem
 
         // Sample every pad before refining. Only a few full surveys run per update.
         // Clear ground wins immediately. Otherwise use the least destructive valid site.
-        if (data.Candidates.Count == 0)
+        if (data.Candidates == null)
         {
             data.BestSite = null;
             data.BestCost = int.MaxValue;
             data.Surveyed = 0;
-            var offsets = new List<Vector2i>();
-            for (var y = -ZoneRadius; y <= ZoneRadius; y++)
-            for (var x = -ZoneRadius; x <= ZoneRadius; x++)
-                offsets.Add(new Vector2i(x, y));
-            var seen = new HashSet<Vector2i>();
-            foreach (var offset in offsets.OrderBy(o => o.X % 6 != 0 || o.Y % 6 != 0)
-                         .ThenBy(o => o.X * o.X + o.Y * o.Y))
-            foreach (var zone in data.Zones)
-            {
-                if (seen.Add(zone + offset))
-                    data.Candidates.Add(zone + offset);
-            }
-            data.Candidates.Reverse();
+            data.Candidates = SurveySites(data.Zones).GetEnumerator();
         }
 
-        for (var i = 0; i < 6 && data.Candidates.Count != 0; i++)
+        for (var i = 0; i < 6; i++)
         {
-            var target = data.Candidates[^1];
-            data.Candidates.RemoveAt(data.Candidates.Count - 1);
+            if (!data.Candidates.MoveNext())
+            {
+                data.Candidates = null;
+                break;
+            }
+            var target = data.Candidates.Current;
             data.Surveyed++;
             if (Survey(ship, target, null, out var count) != null || count >= data.BestCost)
                 continue;
@@ -246,7 +268,7 @@ public sealed partial class CMUSericaSystem
                 break;
         }
 
-        if (data.BestSite is { } best && (data.BestCost == 0 || data.Surveyed >= 36 || data.Candidates.Count == 0))
+        if (data.BestSite is { } best && (data.BestCost == 0 || data.Surveyed >= 36 || data.Candidates == null))
         {
             if (BeginDescent(ship, best, now) == null)
                 return;
@@ -254,7 +276,7 @@ public sealed partial class CMUSericaSystem
             data.BestCost = int.MaxValue;
         }
 
-        if (data.Candidates.Count != 0)
+        if (data.Candidates != null)
         {
             data.NextUpdate = _timing.CurTime + TimeSpan.FromMilliseconds(100);
             return;
@@ -273,7 +295,7 @@ public sealed partial class CMUSericaSystem
         if (Survey(ship, target, null, out var count) is { } error)
             return error;
         ship.Comp.Site = target;
-        ship.Comp.Candidates.Clear();
+        ship.Comp.Candidates = null;
         ship.Comp.ReportedBlocked = false;
         ship.Comp.Obstacles = count;
         ship.Comp.Salvos = 0;
@@ -307,7 +329,7 @@ public sealed partial class CMUSericaSystem
         data.Obstacles = 0;
         ClearFootprint(ship, site, destinations);
         MoveDecks(destinations);
-        CoverLandingLights(ship, site);
+        CoverLandingFixtures(ship, site);
         EnsureComp<CMUSericaGroundAssaultComponent>(data.Surface);
         data.EvacuationUnlock = now + GroundTime;
         SetPhase(data, Landed, data.EvacuationUnlock, "cmu-serica-touchdown");
@@ -420,8 +442,9 @@ public sealed partial class CMUSericaSystem
         RemComp<CMUSericaGroundAssaultComponent>(data.Surface);
         LaunchEffects(ship, site);
         MoveDecks(moves);
-        UncoverLandingLights(ship);
+        UncoverLandingFixtures(ship);
+        data.PursuitPending = !data.Emergency && OfferPursuitToHive();
         SetPhase(data, Withdrawn, data.Emergency ? data.Deadline + TimeSpan.FromSeconds(16) : TimeSpan.Zero,
-            "cmu-serica-withdrawn");
+            data.PursuitPending ? "cmu-serica-pursuit-orbit" : "cmu-serica-withdrawn");
     }
 }

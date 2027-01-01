@@ -57,6 +57,11 @@ public sealed partial class CMUSericaSystem : EntitySystem
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<Content.Server.Station.Systems.PlayerSpawningEvent>(OnCrewSpawning,
+            before: [typeof(Content.Server.Spawners.EntitySystems.SpawnPointSystem)]);
+        SubscribeLocalEvent<DropshipTerminalComponent, CMUSericaPursuitOffer>(OnPursuitOffer);
+        SubscribeLocalEvent<Content.Shared._RMC14.Xenonids.XenoComponent, CMUSericaPursuitChoice>(OnPursuitChoice);
+        SubscribeLocalEvent<Content.Shared._RMC14.Xenonids.XenoComponent, CMUSericaEndConfirmed>(OnEndConfirmed);
         SubscribeLocalEvent<CMUSericaDeckComponent, MapInitEvent>(OnDeckInit);
         SubscribeLocalEvent<Content.Server.Shuttles.Events.FTLCompletedEvent>(OnHangarArrival);
         SubscribeLocalEvent<Robust.Shared.Physics.Systems.PhysicsUpdateAfterSolveEvent>(AfterPhysics);
@@ -298,7 +303,7 @@ public sealed partial class CMUSericaSystem : EntitySystem
 
         // VV bypasses the wait and a voluntary orbit order. A designated site must
         // still pass a fresh survey. Never substitute an unrelated site on failure.
-        data.Candidates.Clear();
+        data.Candidates = null;
         data.SearchingForForcedLanding = false;
         if (data.Site is { } target)
         {
@@ -392,7 +397,7 @@ public sealed partial class CMUSericaSystem : EntitySystem
                 if (now >= data.Deadline)
                     Depart(ship);
                 break;
-            case Withdrawn when !data.Resolved && now >= data.Deadline && _ticker.RunLevel == GameRunLevel.InRound:
+            case Withdrawn when !data.PursuitPending && !data.Resolved && now >= data.Deadline && _ticker.RunLevel == GameRunLevel.InRound:
                 // Let a surface detonation resolve before the final survivor count.
                 data.Resolved = true;
                 _stats.RecordWithdrawal(ShipSide(ship.Owner), false);

@@ -255,3 +255,12 @@ cmu-serica-manual-ripley =
     External armor must be installed in 2 parts, totalling 10 sheets.
     Completed mech is more resilient against fire, and is a bit more durable overall.
     Weyland-Yutani is determined to ensure the safety of its investments employees.
+cmu-serica-fighter-unavailable = You set { $job } to High. USS Serica carries no fighters, so this role is unavailable for your side this round. Choose another job before the roll.
+cmu-serica-grenade-locked = You can't arm grenades aboard USS Serica until touchdown or a hijack.
+cmu-serica-pursuit-orbit = USS Serica has returned to orbit. Remain on alert for a hijack.
+cmu-serica-pursuit-hive = The hosts have fled to orbit. Our hive leader can use a landing zone dropship terminal to pursue them or claim a minor victory.
+cmu-serica-pursuit-title = USS Serica has escaped
+cmu-serica-pursuit-prompt = Call a transport to the primary landing zone, then board it to hijack it. Or end the round with a minor xeno victory.
+cmu-serica-pursuit-call = Call dropship for hijack
+cmu-serica-pursuit-end = End round
+cmu-serica-pursuit-confirm = End the round now with a minor xeno victory? The hive will give up the pursuit.

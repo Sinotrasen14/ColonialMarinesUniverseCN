@@ -42,6 +42,7 @@ namespace Content.Shared._RMC14.Xenonids.Construction.Tunnel;
 
 public sealed partial class XenoTunnelSystem : EntitySystem
 {
+    [Dependency] private Content.Shared.CMU14.Ship.Serica.SharedCMUSericaHullSystem _sericaHull = default!; // CMU14
     private const string TunnelPrototypeId = "XenoTunnel";
 
     [Dependency] private SharedActionsSystem _action = default!;
@@ -192,6 +193,9 @@ public sealed partial class XenoTunnelSystem : EntitySystem
     public bool TryPlaceTunnel(EntityUid associatedHiveEnt, string? name, EntityCoordinates buildLocation, [NotNullWhen(true)] out EntityUid? tunnelEnt)
     {
         tunnelEnt = null;
+        if (_sericaHull.Covers(buildLocation)) // CMU14
+            return false;
+
         if (!TryComp(associatedHiveEnt, out HiveComponent? hiveComp))
             return false;
 
@@ -599,6 +603,8 @@ public sealed partial class XenoTunnelSystem : EntitySystem
             TryComp(source, out TransformComponent? sourceTransform) &&
             TryComp(destination, out TransformComponent? destinationTransform) &&
             destinationTransform.MapUid is { } map &&
+            !_sericaHull.Covers(sourceTransform.Coordinates) && // CMU14
+            !_sericaHull.Covers(destinationTransform.Coordinates) &&
             _zLevels.IsSameZNetwork(sourceTransform.MapUid, map) &&
             _hive.FromSameHive(source, destination);
     }
@@ -819,6 +825,13 @@ public sealed partial class XenoTunnelSystem : EntitySystem
 
     private bool CanPlaceTunnelPopup(EntityUid user, EntityCoordinates coords)
     {
+        // CMU14: prevent planting an entrance on the colony tile underneath a ship.
+        if (_sericaHull.Covers(coords))
+        {
+            _popup.PopupEntity(Loc.GetString("rmc-xeno-construction-bad-area-tunnel"), user, user);
+            return false;
+        }
+
         var canPlaceStructure = _xenoConstruct.CanPlaceXenoStructure(user, coords, out var popupType, false);
 
         if (!canPlaceStructure)

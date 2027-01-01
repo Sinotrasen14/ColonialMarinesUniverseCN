@@ -155,6 +155,7 @@ public sealed partial class MultiDeckDropshipSystem : EntitySystem
         if (!ship.Comp.DecksInitialized || ship.Comp.Synchronizing || Transform(ship).MapUid is not { } map)
             return false;
 
+        var stowedRoof = SyncSericaBerth(ship, map);
         var destinations = new List<(int Offset, EntityUid Grid, EntityUid Map)>();
         foreach (var (offset, grid) in ship.Comp.Decks)
         {
@@ -176,7 +177,7 @@ public sealed partial class MultiDeckDropshipSystem : EntitySystem
                     Dirty(deckMap, parallax);
                 }
             }
-            destinations.Add((offset, grid, deckMap));
+            destinations.Add((offset, grid, offset == 1 ? stowedRoof ?? deckMap : deckMap));
         }
 
         var position = _transform.GetWorldPosition(ship);
@@ -189,7 +190,9 @@ public sealed partial class MultiDeckDropshipSystem : EntitySystem
                 var gridTransform = Transform(grid);
                 var oldMap = gridTransform.MapUid;
                 var groundOccupants = new List<(EntityUid Uid, Vector2 Position, Angle Rotation)>();
-                if (oldMap != deckMap && oldMap != null && ship.Comp.ExteriorDecks.Contains(offset))
+                // A stowed roof must never take a player or loose item off the upper pad.
+                if (oldMap != deckMap && oldMap != null &&
+                    (ship.Comp.ExteriorDecks.Contains(offset) || deckMap == stowedRoof))
                 {
                     // Invisible tiles anchor servicing equipment, but do not
                     // make the undercarriage a passenger deck. A person or item
@@ -352,6 +355,8 @@ public sealed partial class MultiDeckDropshipSystem : EntitySystem
     private void OnShutdown(Entity<MultiDeckDropshipComponent> ship, ref ComponentShutdown args)
     {
         _pending.Remove(ship);
+        if (TryComp<CMUSericaBerthComponent>(ship, out var berth) && berth.RoofMap is { } roofMap)
+            QueueDel(roofMap);
         foreach (var (_, grid) in ship.Comp.Decks)
         {
             if (!TerminatingOrDeleted(grid))

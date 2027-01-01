@@ -90,7 +90,7 @@ public sealed class CMUSericaState(
 
     public const int HalfWidth = 22;
     public const int HalfHeight = 33;
-    public const int ZoneRadius = 24;
+    public const int ZoneRadius = 80;
     public const int ApproachSeconds = 180;
     public const int FirstVolley = 30;
     public const int VolleyInterval = 7;

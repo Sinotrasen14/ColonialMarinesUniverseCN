@@ -26,7 +26,7 @@ public sealed partial class CMUSericaFlightComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public bool ForceLanding;
 
-    // Starts the ordinary withdrawal countdown. Completing it ends the round.
+    // Skip charging. The normal post-launch hive decision still applies.
     [ViewVariables(VVAccess.ReadWrite)]
     public bool ForceRelaunch;
 
@@ -34,7 +34,7 @@ public sealed partial class CMUSericaFlightComponent : Component
     public readonly List<EntityUid> Decks = new();
     public readonly Dictionary<EntityUid, EntityCoordinates> Orbit = new();
     public readonly HashSet<Vector2i> Footprint = new();
-    public readonly Dictionary<EntityUid, (EntityCoordinates Position, Angle Rotation)> CoveredLights = new();
+    public readonly Dictionary<EntityUid, (EntityCoordinates Position, Angle Rotation)> CoveredFixtures = new();
     public readonly HashSet<Vector2i> Exits = new();
     public readonly HashSet<Vector2i> ClearanceTiles = new();
     public Box2i[] ClearanceRows = [];
@@ -57,7 +57,7 @@ public sealed partial class CMUSericaFlightComponent : Component
     public float TargetPower = 1f;
     public readonly List<EntityUid> Sentries = new();
     public readonly List<EntityUid> Warnings = new();
-    public readonly List<Vector2i> Candidates = new();
+    public IEnumerator<Vector2i>? Candidates;
     public readonly Dictionary<string, TimeSpan> SensorCooldowns = new();
     public readonly Dictionary<EntityUid, (Color Color, float Energy, int Circuit, int Row)> CabinLights = new();
     public bool DescentLighting;
@@ -71,6 +71,7 @@ public sealed partial class CMUSericaFlightComponent : Component
     public TimeSpan LastTick;
     public TimeSpan SentryDeadline;
     public TimeSpan EvacuationUnlock;
+    public bool PursuitPending;
     public bool Resolved;
     public int Disabled;
     public int LastWarning;

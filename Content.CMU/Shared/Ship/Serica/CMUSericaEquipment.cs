@@ -15,6 +15,9 @@ public enum SericaDoorPart : byte
 }
 
 [RegisterComponent]
+public sealed partial class CMUSericaWallCabinetComponent : Component;
+
+[RegisterComponent]
 public sealed partial class CMUSericaDeviceComponent : Component
 {
     [DataField(required: true)] public SericaDeviceKind Kind;

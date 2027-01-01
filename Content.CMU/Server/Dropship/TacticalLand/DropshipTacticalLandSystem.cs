@@ -292,7 +292,7 @@ public sealed partial class DropshipTacticalLandSystem : SharedDropshipTacticalL
         if (!TryComp(destination.Owner, out TransformComponent? xform))
             return;
 
-        var destCoords = xform.Coordinates;
+        var destCoords = _multiDeck.GetLandingOrigin(dropshipGrid, xform.Coordinates, destination);
         var remaining = ftl.StateTime.End - _timing.CurTime;
         var lifetime = (float)remaining.TotalSeconds + 1f;
         if (lifetime < 2f)

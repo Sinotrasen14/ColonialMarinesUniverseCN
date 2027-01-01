@@ -149,12 +149,14 @@ namespace Content.Server.CMU14.Round
         public void SetOpforShip(string shipId)
         {
             _selectedOpforShip = shipId;
+            NotifySericaAircrew();
             _gameTicker.UpdateInfoText();
         }
 
         public void SetGovforShip(string shipId)
         {
             _selectedGovforShip = shipId;
+            NotifySericaAircrew();
             _gameTicker.UpdateInfoText();
         }
         public void SetPreset(GamePresetPrototype? preset) => _selectedPreset = preset;
@@ -166,6 +168,7 @@ namespace Content.Server.CMU14.Round
             var planets = GamePlanetPoolPrototype.ExpandPlanetIds(_prototypeManager, preset.PlanetPool, preset.SupportedPlanets);
             var id = _random.Pick(planets);
             _state.Reset();
+            _sericaNotices.Clear();
             _state.SelectedPreset = preset;
             if (!SetPlanet(id))
                 throw new InvalidOperationException($"Invalid Gun Game planet {id}");
@@ -217,8 +220,13 @@ namespace Content.Server.CMU14.Round
             SubscribeLocalEvent<RoundEndTextAppendEvent>(RememberLastRound);
             SubscribeLocalEvent<LoadingMapsEvent>(OnLoadingMaps);
             SubscribeLocalEvent<PostGameMapLoad>(OnPostGameMapLoad);
+            SubscribeLocalEvent<Content.Server.CMU14.Lobby.CMURoundJobsReadyEvent>(OnSericaJobsReady,
+                after: [typeof(Content.Server.CMU14.Lobby.CMUEventSlotsSystem)]);
+            SubscribeLocalEvent<PlayerJoinedLobbyEvent>(ev => NotifySericaAircrew(ev.PlayerSession));
+            _prefsManager.SelectedCharacterChanged += OnSericaProfileChanged;
             _voteSequence.Reset();
             _state.Reset();
+            _sericaNotices.Clear();
             SelectedPlanetMap = null;
 
         }
@@ -1054,7 +1062,9 @@ namespace Content.Server.CMU14.Round
         {
             // Keep prototype IDs as vote data and leave the platoon's default ship untouched.
             var choices = possibleShips.Select(id => (ShipDisplayName(id), (object) id)).ToList();
-            if (govforPreset == DistressSignalPresetId && !possibleShips.Contains("CMUSerica"))
+            var offerSerica = govforPreset == DistressSignalPresetId ||
+                              govforPreset == "Insurgency" && _selectedPlanetId == "AUPlanetShepherdsPride";
+            if (offerSerica && !possibleShips.Contains("CMUSerica"))
                 choices.Add((ShipDisplayName("CMUSerica"), "CMUSerica"));
             return choices;
         }
@@ -1383,6 +1393,7 @@ namespace Content.Server.CMU14.Round
         {
             _voteSequence.Restart();
             _state.Reset();
+            _sericaNotices.Clear();
             SelectedPlanetMap = null;
 
             StartFullVoteSequence();
@@ -1459,6 +1470,7 @@ namespace Content.Server.CMU14.Round
                 IoCManager.Resolve<IComponentFactory>()))
             {
                 _state.SetPlanet(planetId, planetComp);
+                NotifySericaAircrew();
                 SetCamoType();
                 _gameTicker.UpdateInfoText();
                 return true;

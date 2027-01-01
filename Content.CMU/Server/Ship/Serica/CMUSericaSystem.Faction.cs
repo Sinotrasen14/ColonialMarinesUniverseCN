@@ -12,6 +12,9 @@ namespace Content.Server.CMU14.Ship.Serica;
 [RegisterComponent]
 public sealed partial class CMUSericaTabletCabinetComponent : Component;
 
+[RegisterComponent]
+public sealed partial class CMUSericaPoliceCabinetComponent : Component;
+
 public sealed partial class CMUSericaSystem
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -66,6 +69,16 @@ public sealed partial class CMUSericaSystem
                 vendor.Faction = faction;
                 vendor.Access = vendor.Access.Select(MapAccess).Distinct().ToList();
                 Dirty(uid, vendor);
+            }
+
+            if (HasComp<CMUSericaPoliceCabinetComponent>(uid))
+            {
+                var bug = faction == "opfor" ? "CMUSericaPoliceBugOpfor" : "CMUSericaPoliceBugGovfor";
+                for (var i = 0; i < 2; i++)
+                {
+                    if (!TrySpawnInContainer(bug, uid, "entity_storage", out _))
+                        Log.Error($"Unable to stock {ToPrettyString(uid)} for {faction}.");
+                }
             }
 
             if (HasComp<CMUSericaTabletCabinetComponent>(uid) &&

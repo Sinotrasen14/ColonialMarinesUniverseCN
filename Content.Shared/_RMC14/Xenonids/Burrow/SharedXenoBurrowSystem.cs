@@ -37,6 +37,7 @@ namespace Content.Shared._RMC14.Xenonids.Burrow;
 /// </summary>
 public abstract partial class SharedXenoBurrowSystem : EntitySystem
 {
+    [Dependency] private Content.Shared.CMU14.Ship.Serica.SharedCMUSericaHullSystem _sericaHull = default!; // CMU14
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private EntityManager _entities = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -282,7 +283,8 @@ public abstract partial class SharedXenoBurrowSystem : EntitySystem
         if (args.Handled)
             return;
 
-        if (args.Cancelled)
+        // CMU14: if (args.Cancelled)
+        if (args.Cancelled || _sericaHull.Covers(Transform(burrower).Coordinates))
         {
             _popup.PopupEntity(Loc.GetString("rmc-xeno-burrow-down-failure-break"), burrower, burrower);
             burrower.Comp.NextBurrowAt = _time.CurTime + burrower.Comp.BurrowCooldown;
@@ -316,6 +318,7 @@ public abstract partial class SharedXenoBurrowSystem : EntitySystem
         var coordinates = _transform.GetMoverCoordinates(ent.Owner).SnapToGrid();
 
         if (!_area.TryGetArea(coordinates, out var area, out _) ||
+            _sericaHull.Covers(coordinates) || // CMU14: the colony grid still exists under the landed deck.
             area.Value.Comp.NoTunnel)
         {
             _popup.PopupEntity(Loc.GetString("rmc-xeno-burrow-down-failure-bad-area"), ent, ent);
@@ -353,6 +356,7 @@ public abstract partial class SharedXenoBurrowSystem : EntitySystem
         }
 
         if (!_area.TryGetArea(target, out var area, out _) ||
+            _sericaHull.Covers(target) || // CMU14
             area.Value.Comp.NoTunnel)
         {
             _popup.PopupEntity(Loc.GetString("rmc-xeno-burrow-move-failure-bad-area"), ent, ent);
@@ -403,7 +407,9 @@ public abstract partial class SharedXenoBurrowSystem : EntitySystem
 
     private void OnFinishTunnel(Entity<XenoBurrowComponent> burrower, ref XenoBurrowMoveDoAfter args)
     {
-        if (args.Handled || args.Cancelled)
+        // CMU14: the ship can touch down while a burrow is in progress.
+        // if (args.Handled || args.Cancelled)
+        if (args.Handled || args.Cancelled || _sericaHull.Covers(_entities.GetCoordinates(args.TargetCoords)))
         {
             burrower.Comp.Tunneling = false;
             burrower.Comp.NextTunnelAt = _time.CurTime + burrower.Comp.TunnelCooldown;
