@@ -1,6 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
-using System.IO;
-using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using Robust.Shared.ContentPack;
@@ -48,7 +45,13 @@ public sealed class CMULoreNamesSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IResourceManager _resources = default!;
 
-    private CMULoreNamesRoot? _root;
+    /// <summary>Holds the one generated locale file. Content may not implement roots of its own.</summary>
+    private MemoryContentRoot? _root;
+
+    private string _contents = string.Empty;
+
+    /// <summary>The messages in the generated file.</summary>
+    private readonly HashSet<string> _ids = new();
 
     public override void Initialize()
     {
@@ -93,15 +96,17 @@ public sealed class CMULoreNamesSystem : EntitySystem
             if (_resources.ContentFileExists(LocaleFile))
                 return;
 
-            _root = new CMULoreNamesRoot(LocaleFile);
+            _root = new MemoryContentRoot();
+            _root.AddOrUpdateFile(LocaleFile, _contents);
             _resources.AddRoot(ResPath.Root, _root);
         }
 
         var ftl = new StringBuilder();
+        var ids = new List<string>();
         foreach (var proto in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
             var locId = $"ent-{proto.ID}";
-            if (_root.Ids.Contains(locId))
+            if (_ids.Contains(locId))
             {
                 // Ours from last time; rebuild it from the prototype.
             }
@@ -119,6 +124,7 @@ public sealed class CMULoreNamesSystem : EntitySystem
             if (newName == name && newDesc == desc && newSuffix == suffix)
                 continue;
 
+            ids.Add(locId);
             ftl.Append(locId).Append(" = ").AppendLine(Literal(newName));
             // With any attribute present the engine expects a .desc too, so always write it.
             ftl.Append("    .desc = ").AppendLine(Literal(newDesc));
@@ -127,10 +133,13 @@ public sealed class CMULoreNamesSystem : EntitySystem
         }
 
         var contents = ftl.ToString();
-        if (contents == _root.Contents)
+        if (contents == _contents)
             return;
 
-        _root.SetContents(contents);
+        _contents = contents;
+        _ids.Clear();
+        _ids.UnionWith(ids);
+        _root.AddOrUpdateFile(LocaleFile, contents);
         _loc.ReloadLocalizations();
     }
 
@@ -162,62 +171,5 @@ public sealed class CMULoreNamesSystem : EntitySystem
         }
 
         return builder.Append("\" }").ToString();
-    }
-}
-
-/// <summary>
-///     A content root holding the one generated locale file.
-/// </summary>
-internal sealed class CMULoreNamesRoot(ResPath file) : IContentRoot
-{
-    private readonly ResPath _relative = file.ToRelativePath();
-    private byte[] _bytes = [];
-
-    public string Contents { get; private set; } = string.Empty;
-
-    public readonly HashSet<string> Ids = new();
-
-    public void SetContents(string contents)
-    {
-        Contents = contents;
-        _bytes = Encoding.UTF8.GetBytes(contents);
-        Ids.Clear();
-        foreach (var line in contents.Split('\n'))
-        {
-            if (line.StartsWith("ent-"))
-                Ids.Add(line[..line.IndexOf(' ')]);
-        }
-    }
-
-    public void Mount()
-    {
-    }
-
-    public bool TryGetFile(ResPath relPath, [NotNullWhen(true)] out Stream? stream)
-    {
-        if (relPath != _relative)
-        {
-            stream = null;
-            return false;
-        }
-
-        stream = new MemoryStream(_bytes, false);
-        return true;
-    }
-
-    public bool FileExists(ResPath relPath)
-    {
-        return relPath == _relative;
-    }
-
-    public IEnumerable<ResPath> FindFiles(ResPath path)
-    {
-        if (_relative.TryRelativeTo(path, out _) || path == ResPath.Self)
-            yield return _relative;
-    }
-
-    public IEnumerable<string> GetRelativeFilePaths()
-    {
-        yield return _relative.ToString();
     }
 }
