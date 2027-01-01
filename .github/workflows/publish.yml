@@ -110,8 +110,9 @@ jobs:
         include:
           - name: client
             platform: client
-          - name: server-win-x64
-            platform: win-x64
+          # CMU14: Main and mapping only deploy Linux servers.
+          # - name: server-win-x64
+          #   platform: win-x64
           - name: server-linux-x64
             platform: linux-x64
 

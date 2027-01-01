@@ -24,7 +24,8 @@ RELEASE_DIR = "release"
 # CMU14: avoid competing uploads into the same CDN publish transaction.
 DEFAULT_UPLOAD_WORKERS = 1
 REQUEST_TIMEOUT = 120
-REQUIRED_PACKAGES = {"SS14.Client.zip", "SS14.Server_linux-x64.zip", "SS14.Server_win-x64.zip"}
+# CMU14: Windows players use the same client package as Linux players.
+REQUIRED_PACKAGES = {"SS14.Client.zip", "SS14.Server_linux-x64.zip"}
 TRANSIENT_HTTP = {408, 429, 500, 502, 503, 504}
 TRANSIENT_CURL = {5, 6, 7, 18, 28, 35, 52, 55, 56, 92}
 
@@ -99,11 +100,11 @@ def main():
     # CMU14: validate the complete release before resetting any incomplete CDN upload.
     files = list(get_files_to_publish())
     if {os.path.basename(file) for file in files} != REQUIRED_PACKAGES:
-        raise ValueError("Publishing requires exactly the client, Linux, and Windows server ZIPs")
+        raise ValueError(f"Publishing requires exactly {', '.join(sorted(REQUIRED_PACKAGES))}")
     if any(not zipfile.is_zipfile(file) for file in files):
         raise ValueError("A release package is not a valid ZIP")
     if args.command == "verify":
-        print("Verified client, Linux, and Windows release ZIPs.")
+        print("Verified client and Linux x64 server ZIPs.")
         return
 
     publish_release(files, fork_id, upload_workers, args.attempts)

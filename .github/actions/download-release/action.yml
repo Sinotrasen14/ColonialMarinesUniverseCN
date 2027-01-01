@@ -21,7 +21,8 @@ runs:
             run_id: context.runId,
             per_page: 100,
           });
-          const ids = ['client', 'server-linux-x64', 'server-win-x64'].map(platform => {
+          // CMU14: both publish workflows deliver the same two packages.
+          const ids = ['client', 'server-linux-x64'].map(platform => {
             const candidates = artifacts.filter(artifact =>
               artifact.name === `${process.env.PACKAGE_PREFIX}-${platform}` && !artifact.expired &&
               artifact.workflow_run?.head_sha === context.sha);
