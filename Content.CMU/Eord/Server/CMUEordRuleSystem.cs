@@ -343,13 +343,20 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
         _mind.TransferTo(mind, body, ghostCheckOverride: true);
     }
 
-    /// <summary>A human in a random outfit with a random firearm.</summary>
+    /// <summary>A human in a random outfit with a random firearm, or a hero.</summary>
     internal (EntityUid Body, EntityUid Weapon) SpawnBody(CMUEordRuleComponent rule, EntityCoordinates at)
     {
-        var body = SpawnAtPosition(rule.Body, at);
+        var heroes = rule.Fighters.Values.Count(other => other.DownAt == null && HasComp<CMUEordHeroComponent>(other.Body));
+        var preset = RobustRandom.Next(rule.Outfits.Count + (heroes < rule.MaxHeroes ? rule.Heroes.Count : 0));
+        var hero = preset >= rule.Outfits.Count;
+        var body = SpawnAtPosition(hero ? rule.Heroes[preset - rule.Outfits.Count] : rule.Body, at);
         // Marines are counted to scale the round's supplies.
         RemComp<MarineComponent>(body);
-        _spawning.EquipStartingGear(body, RobustRandom.Pick(rule.Outfits));
+        // Heroes come with their own gear.
+        if (hero)
+            return (body, EntityUid.Invalid);
+
+        _spawning.EquipStartingGear(body, rule.Outfits[preset]);
 
         if (!_prototypes.Index(rule.Armory).TryComp<CMUGunGameRuleComponent>(out var armory, EntityManager.ComponentFactory))
             return (body, EntityUid.Invalid);

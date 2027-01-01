@@ -23,6 +23,16 @@ public sealed partial class CMUEordRuleComponent : Component
     [DataField(required: true)]
     public List<ProtoId<StartingGearPrototype>> Outfits = new();
 
+    /// <summary>
+    /// Fighters with a kit of their own instead of an outfit and a firearm. Each is as likely as each outfit, but only
+    /// <see cref="MaxHeroes"/> of them fight at the same time.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> Heroes = new();
+
+    [DataField]
+    public int MaxHeroes = 1;
+
     /// <summary>The Gun Game rule whose firearms are handed out at random.</summary>
     [DataField(required: true)]
     public EntProtoId Armory;
@@ -49,6 +59,10 @@ public sealed partial class CMUEordRuleComponent : Component
 /// <summary>A body in the arena. It takes no part in the round.</summary>
 [RegisterComponent]
 public sealed partial class CMUEordFighterComponent : Component;
+
+/// <summary>One of <see cref="CMUEordRuleComponent.Heroes"/>.</summary>
+[RegisterComponent]
+public sealed partial class CMUEordHeroComponent : Component;
 
 public sealed class CMUEordFighter
 {
