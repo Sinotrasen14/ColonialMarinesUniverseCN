@@ -91,7 +91,7 @@ public sealed partial class GroundStackSystem : EntitySystem
     // from above. Opposing wall contacts keep nudging the stack and resetting LyingSince.
     private void SettleBuriedStack(EntityUid uid, TransformComponent xform)
     {
-        if (!TryComp(uid, out PhysicsComponent? body) || !body.Awake || body.ContactCount == 0 ||
+        if (!TryComp(uid, out PhysicsComponent? body) || body.ContactCount == 0 ||
             body.BodyType != BodyType.Dynamic || xform.Anchored ||
             !TryComp(xform.MapUid, out ZGeneratedStoneComponent? cave) ||
             xform.ParentUid != cave.StoneGrid || !TryComp(cave.StoneGrid, out MapGridComponent? grid) ||
