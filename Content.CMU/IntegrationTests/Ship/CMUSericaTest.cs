@@ -1404,6 +1404,102 @@ public sealed class CMUSericaTest : CMUSericaMapTest
     }
 
     [Test]
+    public async Task WaterUnderSericaStopsAffectingCrewAndReturnsWhenItLiftsOff()
+    {
+        Entity<CMUSericaFlightComponent> ship = default;
+        EntityUid crew = default, permanent = default, outside = default, shoreWalker = default, rampWalker = default;
+        bool shoreWasWet = false;
+        EntityUid[] temporary = [];
+        var water = new Dictionary<EntityUid, (EntityCoordinates Position, Angle Rotation, bool Anchored)>();
+        var start = TimeSpan.FromMinutes(16);
+        await Server.WaitAssertion(() =>
+        {
+            ship = Load();
+            var data = ship.Comp;
+            var transforms = Server.System<SharedTransformSystem>();
+            var surface = data.Surface;
+            var exits = data.Exits.ToArray();
+            EntityCoordinates At(Vector2i tile) => new(surface, Target + tile + new Vector2(0.5f));
+            var river = SEntMan.SpawnAttachedTo("CMUEntityShepDesertWaterDeep", At(Vector2i.Zero));
+            var riverPose = SEntMan.GetComponent<TransformComponent>(river);
+            transforms.Unanchor(river, riverPose, false);
+            transforms.SetCoordinates(river, At(Vector2i.Zero).Offset(new Vector2(0.15f, -0.1f)));
+            var beach = SEntMan.SpawnAttachedTo("AUEntityShepBeachCorner", At(Vector2i.Right));
+            transforms.SetLocalRotation(beach, Angle.FromDegrees(90));
+            var overlay = SEntMan.SpawnAttachedTo("CMUOverlayWater", At(Vector2i.Zero));
+            var ramp = SEntMan.SpawnAttachedTo("CMFloorDeepWaterEntity", At(exits[0]));
+            var shallow = SEntMan.SpawnAttachedTo("CMFloorShallowWaterEntity", At(exits[1]));
+            permanent = SEntMan.SpawnAttachedTo("CMCatwalk", At(exits[1]));
+            var shore = Server.ResolveDependency<ITileDefinitionManager>()["RMCPlanetDesertWaterShore0"];
+            Maps.SetTile(surface, SEntMan.GetComponent<MapGridComponent>(surface), Target + exits[2], new Tile(shore.TileId));
+            outside = SEntMan.SpawnAttachedTo("CMFloorDeepWaterEntity", At(new Vector2i(20, 10)));
+            shoreWasWet = Server.System<Content.Shared.Maps.TurfSystem>().GetContentTileDefinition(
+                new Tile(shore.TileId)).RMCWaterDepth > 0;
+            foreach (var uid in new[] { river, beach, overlay, ramp, shallow })
+            {
+                var pose = SEntMan.GetComponent<TransformComponent>(uid);
+                water.Add(uid, (pose.Coordinates, pose.LocalRotation, pose.Anchored));
+                Assert.That(SEntMan.GetComponent<PhysicsComponent>(uid).CanCollide, Is.True);
+            }
+
+            Assert.That(Flight.Order(ship, Designate, Target, start), Is.Null);
+            Assert.That(data.Obstacles, Is.Zero);
+            Assert.That(Flight.Order(ship, Descend, Target, start), Is.Null);
+            Assert.That(data.RampCatwalks, Is.Empty);
+            Assert.That(data.CoveredFixtures, Is.Empty);
+            Flight.Advance(ship, data.Deadline);
+            Assert.That(Phase(ship), Is.EqualTo(Landed));
+            temporary = data.RampCatwalks.ToArray();
+            Assert.That(temporary.Select(e => SEntMan.GetComponent<TransformComponent>(e).Coordinates),
+                Is.EquivalentTo(new[] { At(exits[0]), At(exits[2]) }));
+            crew = SEntMan.SpawnAttachedTo("CMMobHuman", new EntityCoordinates(ship.Owner, 0.5f, 0.5f));
+            shoreWalker = SEntMan.SpawnAttachedTo("CMMobHuman", At(exits[2]));
+            rampWalker = SEntMan.SpawnAttachedTo("CMMobHuman", At(exits[0]));
+        });
+        await Server.WaitRunTicks(3);
+        await Server.WaitAssertion(() =>
+        {
+            var containers = Server.System<SharedContainerSystem>();
+            var waters = Server.System<Content.Shared._RMC14.Water.RMCWaterSystem>();
+            foreach (var uid in water.Keys)
+            {
+                Assert.That(containers.IsEntityInContainer(uid), Is.True);
+                Assert.That(SEntMan.GetComponent<PhysicsComponent>(uid).CanCollide, Is.False);
+            }
+            Assert.That(waters.IsOnWater(crew), Is.False);
+            Assert.That(waters.IsInWater(crew), Is.False);
+            Assert.That(waters.IsOnWater(shoreWalker), Is.False);
+            Assert.That(waters.IsOnWater(rampWalker), Is.False);
+            Assert.That(containers.IsEntityInContainer(outside), Is.False);
+            Assert.That(SEntMan.GetComponent<PhysicsComponent>(outside).CanCollide, Is.True);
+            ship.Comp.ForceRelaunch = true;
+            Flight.Advance(ship, start + TimeSpan.FromMinutes(4));
+            Assert.That(Phase(ship), Is.EqualTo(Liftoff));
+            Assert.That(water.Keys.All(uid => containers.IsEntityInContainer(uid)), Is.True);
+            Flight.Advance(ship, ship.Comp.Deadline);
+            Assert.That(Phase(ship), Is.EqualTo(Withdrawn));
+        });
+        await Server.WaitRunTicks(3);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(temporary.Any(uid => SEntMan.EntityExists(uid)), Is.False);
+            Assert.That(SEntMan.EntityExists(permanent), Is.True);
+            Assert.That(ship.Comp.CoveredFixtures, Is.Empty);
+            foreach (var (uid, original) in water)
+            {
+                var pose = SEntMan.GetComponent<TransformComponent>(uid);
+                Assert.That(pose.Coordinates, Is.EqualTo(original.Position), uid.ToString());
+                Assert.That(pose.LocalRotation, Is.EqualTo(original.Rotation));
+                Assert.That(pose.Anchored, Is.EqualTo(original.Anchored));
+                Assert.That(SEntMan.GetComponent<PhysicsComponent>(uid).CanCollide, Is.True);
+            }
+            var waters = Server.System<Content.Shared._RMC14.Water.RMCWaterSystem>();
+            Assert.That(waters.IsOnWater(shoreWalker), Is.EqualTo(shoreWasWet));
+            Assert.That(waters.IsOnWater(rampWalker), Is.True);
+        });
+    }
+
+    [Test]
     public async Task WellDeckHidesLandingLightsUntilItLiftsOff()
     {
         await Server.WaitAssertion(() =>

@@ -34,7 +34,8 @@ public sealed partial class CMUSericaFlightComponent : Component
     public readonly List<EntityUid> Decks = new();
     public readonly Dictionary<EntityUid, EntityCoordinates> Orbit = new();
     public readonly HashSet<Vector2i> Footprint = new();
-    public readonly Dictionary<EntityUid, (EntityCoordinates Position, Angle Rotation)> CoveredFixtures = new();
+    public readonly Dictionary<EntityUid, (EntityCoordinates Position, Angle Rotation, bool Anchored)> CoveredFixtures = new();
+    public readonly List<EntityUid> RampCatwalks = new();
     public readonly HashSet<Vector2i> Exits = new();
     public readonly HashSet<Vector2i> ClearanceTiles = new();
     // In level order, with the lower deck and its ramp exits first.

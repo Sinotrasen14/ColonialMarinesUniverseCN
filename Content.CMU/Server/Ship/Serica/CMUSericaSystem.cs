@@ -97,7 +97,10 @@ public sealed partial class CMUSericaSystem : EntitySystem
         ClearEffects(ship.Comp);
         RemoveSentries(ship.Comp);
         if (Exists(ship.Comp.Surface) && !TerminatingOrDeleted(ship.Comp.Surface))
+        {
+            UncoverLandingFixtures(ship);
             RemComp<CMUSericaGroundAssaultComponent>(ship.Comp.Surface);
+        }
     }
 
     private void OnOpen(Entity<CMUSericaConsoleComponent> console, ref BoundUIOpenedEvent args)

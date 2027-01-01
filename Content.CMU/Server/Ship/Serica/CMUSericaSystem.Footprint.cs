@@ -2,19 +2,23 @@ using System.Numerics;
 using Content.Server.CMU14.Flora;
 using Content.Shared._RMC14.Areas;
 using Content.Shared._RMC14.Dropship;
+using Content.Shared._RMC14.Water;
 using Content.Shared.CMU14.Blackfoot;
 using Content.Shared.CMU14.Dropship.MultiDeck;
 using Content.Shared.CMU14.Ship.Serica;
+using Content.Shared.CMU14.Traits.Phobias;
 using Content.Shared.Damage;
 using Content.Shared.Decals;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Shuttles.Components;
+using Content.Shared.Tag;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.CMU14.Ship.Serica;
 
@@ -25,8 +29,12 @@ public sealed partial class CMUSericaSystem
     [Dependency] private SharedContainerSystem _containers = default!;
     private const string FixtureCover = "cmu-serica-covered-lights";
 
-    // Preserve the LZ controls for the hive's return flight. The same closed
-    // container hides both the light stripes and the fixtures under the hull.
+    [Dependency] private TagSystem _tags = default!;
+    private static readonly ProtoId<TagPrototype> CatwalkTag = "Catwalk";
+
+    // Preserve the LZ controls for the hive's return flight. Containment also
+    // suspends the water sensors, speed modifiers and drowning overlays under
+    // the well deck without destroying the colony's water or changing its depth.
     private void CoverLandingFixtures(Entity<CMUSericaFlightComponent> ship, Vector2i site)
     {
         var data = ship.Comp;
@@ -40,7 +48,59 @@ public sealed partial class CMUSericaSystem
                       HasComp<DropshipTerminalComponent>(uid)))
                     continue;
                 var pose = Transform(uid);
-                data.CoveredFixtures[uid] = (pose.Coordinates, pose.LocalRotation);
+                data.CoveredFixtures[uid] = (pose.Coordinates, pose.LocalRotation, pose.Anchored);
+            }
+        }
+
+        // Shepherd's Pride has both unanchored river water and a separate
+        // deep-water overlay. Only inspect the surface grid, never the ship.
+        var wetExits = new HashSet<Vector2i>();
+        var reach = new Vector2(CMUSericaState.HalfWidth + 1, CMUSericaState.HalfHeight + 1);
+        var bounds = new Box2(site - reach, site + reach);
+        CollectWater<RMCWaterComponent>();
+        CollectWater<CMUTraitDeepWaterComponent>();
+
+        void CollectWater<T>() where T : Component
+        {
+            var waters = new HashSet<Entity<T>>();
+            _lookup.GetLocalEntitiesIntersecting(data.Surface, bounds, waters,
+                LookupFlags.Uncontained | LookupFlags.Approximate);
+            foreach (var (uid, _) in waters)
+            {
+                var pose = Transform(uid);
+                var offset = pose.LocalPosition.Floored() - site;
+                if (pose.ParentUid != data.Surface || !data.ClearanceTiles.Contains(offset) ||
+                    TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+                    continue;
+                data.CoveredFixtures[uid] = (pose.Coordinates, pose.LocalRotation, pose.Anchored);
+                if (data.Exits.Contains(offset))
+                    wetExits.Add(offset);
+            }
+        }
+
+        // Shore tiles can carry water depth without any water entity. The
+        // native catwalk tag covers both types at the first step off a ramp.
+        foreach (var exit in data.Exits)
+        {
+            var tile = site + exit;
+            var floor = _turf.GetContentTileDefinition(_map.GetTileRef(data.Surface, surface, tile));
+            // Some mapped desert shores have no runtime water depth.
+            if (!wetExits.Contains(exit) && floor.RMCWaterDepth <= 0 &&
+                (floor.Parents == null || Array.IndexOf(floor.Parents, "RMCPlanetDesertWaterShoreBase") < 0))
+                continue;
+
+            var covered = false;
+            foreach (var uid in _map.GetAnchoredEntities(data.Surface, surface, tile))
+            {
+                if (!_tags.HasTag(uid, CatwalkTag))
+                    continue;
+                covered = true;
+                break;
+            }
+            if (!covered)
+            {
+                var position = new EntityCoordinates(data.Surface, tile + new Vector2(0.5f));
+                data.RampCatwalks.Add(SpawnAttachedTo("CMCatwalk", position));
             }
         }
 
@@ -55,12 +115,19 @@ public sealed partial class CMUSericaSystem
     private void UncoverLandingFixtures(Entity<CMUSericaFlightComponent> ship)
     {
         var data = ship.Comp;
+        foreach (var catwalk in data.RampCatwalks)
+        {
+            if (!TerminatingOrDeleted(catwalk))
+                QueueDel(catwalk);
+        }
+        data.RampCatwalks.Clear();
+
         if (!_containers.TryGetContainer(ship, FixtureCover, out var cover))
             return;
         foreach (var (uid, pose) in data.CoveredFixtures)
         {
             if (!TerminatingOrDeleted(uid) && _containers.Remove(uid, cover,
-                    destination: pose.Position, localRotation: pose.Rotation))
+                    destination: pose.Position, localRotation: pose.Rotation) && pose.Anchored)
                 _transform.AnchorEntity(uid);
         }
         data.CoveredFixtures.Clear();
