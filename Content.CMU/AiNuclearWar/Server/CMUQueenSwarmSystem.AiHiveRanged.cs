@@ -1,9 +1,20 @@
+using System.Linq;
 using System.Numerics;
+using Content.Shared._RMC14.Xenonids.Abduct;
+using Content.Shared._RMC14.Xenonids.AcidMine;
+using Content.Shared._RMC14.Xenonids.AcidShroud;
+using Content.Shared._RMC14.Xenonids.Alchemist;
 using Content.Shared._RMC14.Xenonids.Bombard;
+using Content.Shared._RMC14.Xenonids.Eviscerate;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Xenonids.Projectile.Spit.Ball;
 using Content.Shared._RMC14.Xenonids.Projectile.Spit.Standard;
+using Content.Shared._RMC14.Xenonids.Reaper;
+using Content.Shared._RMC14.Xenonids.ResinSurge;
 using Content.Shared._RMC14.Xenonids.Spray;
+using Content.Shared._RMC14.Xenonids.Stomp;
+using Content.Shared._RMC14.Xenonids.TailLash;
+using Content.Shared._RMC14.Xenonids.Venator;
 using Content.Shared.DoAfter;
 using Robust.Shared.Map;
 
@@ -39,12 +50,18 @@ public sealed partial class CMUQueenSwarmSystem
     private const float RangedPlasmaRegen = 0.01f;
 
     /// <summary>The farthest a member uses any ability from.</summary>
-    private float AbilityReach(EntityUid member) => HasComp<XenoBombardComponent>(member) ? BombardRange : AbilityRange;
+    private float AbilityReach(EntityUid member) => IsArtillery(member) ? BombardRange : AbilityRange;
 
     private float SightRange(EntityUid member, CMUSwarmAgentComponent agent, float normal) =>
-        agent.AttacksAllHumans && HasComp<XenoBombardComponent>(member) ? MathF.Max(normal, BombardSight) : normal;
+        agent.AttacksAllHumans && IsArtillery(member) ? MathF.Max(normal, BombardSight) : normal;
 
-    private bool IsRanged(EntityUid member) => HasComp<XenoSpitComponent>(member) || HasComp<XenoBombardComponent>(member);
+    /// <summary>Whether it bombards. The sapper is made from the boiler, but lays mines instead.</summary>
+    private bool IsArtillery(EntityUid member) => HasComp<XenoBombardComponent>(member) && !HasComp<XenoAcidMineComponent>(member);
+
+    /// <summary>Whether it fights from afar. Strains keep what their caste spits with, even when they no longer can.</summary>
+    private bool IsRanged(EntityUid member) =>
+        HasComp<XenoBombardComponent>(member) || HasComp<XenoVenatorComponent>(member) ||
+        HasComp<XenoSpitComponent>(member) && _rmcActions.GetActionsWithEvent<XenoSpitActionEvent>(member).Any();
 
     /// <returns>False to fight up close.</returns>
     private bool TryKeepDistance(EntityUid member, CMUSwarmAgentComponent agent, EntityUid enemy)
@@ -59,7 +76,7 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
 
         var distance = (to.Position - from.Position).Length();
-        var (min, max) = HasComp<XenoBombardComponent>(member)
+        var (min, max) = IsArtillery(member)
             ? (BombardMinDistance, BombardMaxDistance)
             : (RangedMinDistance, RangedMaxDistance);
         EntityCoordinates? retreat = null;
@@ -87,7 +104,7 @@ public sealed partial class CMUQueenSwarmSystem
         return true;
     }
 
-    private EntityCoordinates? FindRetreat(EntityUid member, MapCoordinates from, MapCoordinates enemy)
+    private EntityCoordinates? FindRetreat(EntityUid member, MapCoordinates from, MapCoordinates enemy, float step = RetreatStep)
     {
         var xform = Transform(member);
         if ((xform.GridUid ?? xform.MapUid) is not { } parent)
@@ -97,9 +114,9 @@ public sealed partial class CMUQueenSwarmSystem
         away = away.LengthSquared() < 0.01f ? Vector2.UnitX : Vector2.Normalize(away);
         foreach (var angle in RetreatAngles)
         {
-            var spot = new MapCoordinates(from.Position + new Angle(angle).RotateVec(away) * RetreatStep, from.MapId);
+            var spot = new MapCoordinates(from.Position + new Angle(angle).RotateVec(away) * step, from.MapId);
             var coordinates = _transform.ToCoordinates(parent, spot);
-            if (HasFloor(coordinates) && _interaction.InRangeUnobstructed(from, spot, RetreatStep + 0.5f))
+            if (HasFloor(coordinates) && _interaction.InRangeUnobstructed(from, spot, step + 0.5f))
                 return coordinates;
         }
 
@@ -111,20 +128,32 @@ public sealed partial class CMUQueenSwarmSystem
         if (!TryComp(member, out XenoPlasmaComponent? plasma))
             return false;
 
+        if (TryComp(member, out XenoAcidMineComponent? mine))
+            return _plasma.HasPlasma((member, plasma), mine.PlasmaCost);
+
         return TryComp(member, out XenoSpitComponent? spit) && _plasma.HasPlasma((member, plasma), spit.PlasmaCost) ||
                TryComp(member, out XenoBombardComponent? bombard) && _plasma.HasPlasma((member, plasma), bombard.PlasmaCost);
     }
 
     /// <summary>Whether it is preparing an attack that moving would interrupt.</summary>
-    private bool IsCasting(EntityUid member)
+    private bool IsCasting(EntityUid member) => IsPreparing(member, ev =>
+        ev is XenoSprayAcidDoAfter or XenoAcidBallDoAfterEvent or XenoBombardDoAfterEvent || HoldsStill(ev));
+
+    /// <summary>The same for what it finishes whatever happens, since most of it is done within a second.</summary>
+    private bool IsHoldingStill(EntityUid member) => IsPreparing(member, HoldsStill);
+
+    private static bool HoldsStill(DoAfterEvent ev) => ev is XenoAcidShroudDoAfterEvent or XenoEviscerateDoAfterEvent or
+        XenoStompDoAfterEvent or XenoTailLashDoAfterEvent or XenoAbductDoAfterEvent or XenoFleshBloomDoAfterEvent or
+        XenoProduceChemicalDoAfterEvent or ResinSurgeStickyResinDoafter;
+
+    private bool IsPreparing(EntityUid member, Func<DoAfterEvent, bool> matches)
     {
         if (!TryComp(member, out DoAfterComponent? afters))
             return false;
 
         foreach (var after in afters.DoAfters.Values)
         {
-            if (after.Args.Event is XenoSprayAcidDoAfter or XenoAcidBallDoAfterEvent or XenoBombardDoAfterEvent &&
-                _doAfter.IsRunning(after.Id))
+            if (matches(after.Args.Event) && _doAfter.IsRunning(after.Id))
                 return true;
         }
 

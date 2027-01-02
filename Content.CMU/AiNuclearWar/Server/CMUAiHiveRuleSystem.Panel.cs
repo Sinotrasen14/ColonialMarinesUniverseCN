@@ -18,7 +18,7 @@ public sealed partial class CMUAiHiveRuleSystem
     private bool _meltItems = true;
 
     /// <summary>AI xenos with less than this share of their health fall back to heal.</summary>
-    private float _retreatHealth = 0.3f;
+    private float _retreatHealth = 0.5f;
 
     /// <summary>Humans this close to a weed node keep hurt xenos from it.</summary>
     private const float RefugeDistance = 12;

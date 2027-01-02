@@ -256,7 +256,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         {
             CMUAiHiveRole.Weeder => rule.Weeder,
             CMUAiHiveRole.Builder => rule.Progress < CMUAiHiveProgress.Starts[(int) CMUAiHiveStage.TierTwo] ? rule.Builder : rule.MasterBuilder,
-            _ => RobustRandom.Pick(NextCastes(rule)),
+            _ => PickStrain(rule, RobustRandom.Pick(NextCastes(rule))),
         };
         if (_swarm.SpawnMember(_distress.TheHive, core, caste) is not { } xeno)
             return false;
@@ -294,6 +294,23 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         return living;
     }
 
+    private EntProtoId PickStrain(CMUAiHiveRuleComponent rule, EntProtoId caste) =>
+        rule.Strains.TryGetValue(caste, out var strains) && strains.Count > 0 && RobustRandom.Prob(rule.StrainChance)
+            ? RobustRandom.Pick(strains)
+            : caste;
+
+    /// <summary>The caste whose place a strain took, or the caste itself.</summary>
+    public static string? BaseCaste(CMUAiHiveRuleComponent rule, string? caste)
+    {
+        foreach (var (normal, strains) in rule.Strains)
+        {
+            if (strains.Exists(strain => strain.Id == caste))
+                return normal.Id;
+        }
+
+        return caste;
+    }
+
     private List<EntProtoId> NextCastes(CMUAiHiveRuleComponent rule)
     {
         var (ones, twos, threes) = LivingTiers(rule);
@@ -310,7 +327,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             if (role is CMUAiHiveRole.Weeder or CMUAiHiveRole.Builder || TerminatingOrDeleted(xeno) || !_mobState.IsAlive(xeno))
                 continue;
 
-            var caste = Prototype(xeno)?.ID;
+            var caste = BaseCaste(rule, Prototype(xeno)?.ID);
             if (rule.TierThree.Exists(id => id.Id == caste))
                 threes++;
             else if (rule.TierTwo.Exists(id => id.Id == caste))

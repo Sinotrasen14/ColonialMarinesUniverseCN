@@ -4,7 +4,7 @@ cmu-ai-nw-core-lost = The hive core has been destroyed, and the hive will get no
 cmu-ai-nw-core-regrown = The hive has grown a new core and will get reinforcements again!
 
 cmd-cmu-ai-xeno-desc = Spawns AI xenos where you are, for testing. They hunt the nearest player on the same map.
-cmd-cmu-ai-xeno-help = Usage: cmu-ai-xeno <drone|runner|defender|sentinel|warrior|lurker|spitter|hivelord|ravager|crusher|praetorian|boiler|builder> [count 1-30], cmu-ai-xeno limit [walls and doors] [traps] [weed nodes], cmu-ai-xeno show to show or hide what they do, or cmu-ai-xeno clear
+cmd-cmu-ai-xeno-help = Usage: cmu-ai-xeno <drone|runner|defender|sentinel|warrior|lurker|spitter|hivelord|ravager|crusher|praetorian|boiler|bull|reaper|despoiler|gardener|healer|gambler|acider|steelcrest|heatshield|toxic|bulwark|vampire|venator|alchemist|whisperer|designer|berserker|hedgehog|charger|valkyrie|dancer|vanguard|oppressor|sapper|builder> [count 1-30], cmu-ai-xeno limit [walls and doors] [traps] [weed nodes], cmu-ai-xeno show to show or hide what they do, or cmu-ai-xeno clear
 cmd-cmu-ai-xeno-hint-caste = Caste, builder, limit for building limits, show for what they do, or clear
 cmd-cmu-ai-xeno-hint-walls = Most walls and doors (0-{ $max })
 cmd-cmu-ai-xeno-hint-traps = Most traps (0-{ $max })

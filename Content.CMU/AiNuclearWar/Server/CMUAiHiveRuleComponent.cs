@@ -39,6 +39,14 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     [DataField(required: true)]
     public List<EntProtoId> TierThree = new();
 
+    /// <summary>Strains that come in place of a caste above now and then, and count as it.</summary>
+    [DataField]
+    public Dictionary<EntProtoId, List<EntProtoId>> Strains = new();
+
+    /// <summary>How often one of its strains comes in place of a caste that has any.</summary>
+    [DataField]
+    public float StrainChance = 0.4f;
+
     /// <summary>From 0 to 100. Decides which castes the waves are made of.</summary>
     [DataField]
     public float Progress;

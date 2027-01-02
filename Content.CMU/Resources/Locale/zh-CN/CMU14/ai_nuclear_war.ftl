@@ -4,7 +4,7 @@ cmu-ai-nw-core-lost = 巢穴核心已被摧毁，虫巢不会再有增援。清�
 cmu-ai-nw-core-regrown = 虫巢长出了新的核心，增援将再次到来！
 
 cmd-cmu-ai-xeno-desc = 在你的位置刷出 AI 异形，用于测试。它们会追杀同一地图上最近的玩家。
-cmd-cmu-ai-xeno-help = 用法：cmu-ai-xeno <drone|runner|defender|sentinel|warrior|lurker|spitter|hivelord|ravager|crusher|praetorian|boiler|builder> [数量 1-30]，cmu-ai-xeno limit [墙和门上限] [陷阱上限] [菌毯节点上限]，cmu-ai-xeno show 显示或隐藏它们在做什么，或 cmu-ai-xeno clear 清除
+cmd-cmu-ai-xeno-help = 用法：cmu-ai-xeno <drone|runner|defender|sentinel|warrior|lurker|spitter|hivelord|ravager|crusher|praetorian|boiler|bull|reaper|despoiler|gardener|healer|gambler|acider|steelcrest|heatshield|toxic|bulwark|vampire|venator|alchemist|whisperer|designer|berserker|hedgehog|charger|valkyrie|dancer|vanguard|oppressor|sapper|builder> [数量 1-30]，cmu-ai-xeno limit [墙和门上限] [陷阱上限] [菌毯节点上限]，cmu-ai-xeno show 显示或隐藏它们在做什么，或 cmu-ai-xeno clear 清除
 cmd-cmu-ai-xeno-hint-caste = 种类，builder 建造，limit 建造上限，show 显示状态，或 clear 清除
 cmd-cmu-ai-xeno-hint-walls = 墙和门上限（0-{ $max }）
 cmd-cmu-ai-xeno-hint-traps = 陷阱上限（0-{ $max }）

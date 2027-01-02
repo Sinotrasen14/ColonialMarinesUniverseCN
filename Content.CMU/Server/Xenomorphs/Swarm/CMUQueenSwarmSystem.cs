@@ -328,6 +328,12 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                 // CNCMU: builders of the AI hive run instead of fighting.
                 if (agent.AvoidsCombat && TryFlee(member, agent, sightings))
                     continue;
+                // CNCMU: moving would interrupt some attacks of the AI hive.
+                if (IsHoldingStill(member))
+                {
+                    _steering.Unregister(member);
+                    continue;
+                }
                 // CNCMU: badly hurt members of the AI hive heal first.
                 if (TryRetreat(member, agent, sightings) || TryRecharge(member, agent, sightings))
                     continue;

@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Xenonids.Bombard;
+using Content.Shared._RMC14.Xenonids.ForTheHive;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs.Systems;
@@ -36,7 +37,9 @@ public sealed partial class CMUQueenSwarmSystem
     /// <summary>Whether a member has less than this share of its health left, and nowhere to go to yet.</summary>
     public bool NeedsRefuge(EntityUid member, float share) =>
         share > 0 && TryComp(member, out CMUSwarmAgentComponent? agent) && agent.Refuge == null &&
-        agent.NextRetreat <= _timing.CurTime && HealthShare(member) < share;
+        agent.NextRetreat <= _timing.CurTime && HealthShare(member) < share &&
+        // An acider about to blow up does so among its enemies.
+        !HasComp<ActiveForTheHiveComponent>(member);
 
     /// <summary>Whether boilers keep away while they cannot bombard.</summary>
     public void SetRecharge(EntityUid member, bool recharges)
@@ -52,7 +55,7 @@ public sealed partial class CMUQueenSwarmSystem
 
     private bool IsRecharging(EntityUid member, CMUSwarmAgentComponent agent)
     {
-        if (!agent.Recharges || !HasComp<XenoBombardComponent>(member) || IsCasting(member))
+        if (!agent.Recharges || !IsArtillery(member) || IsCasting(member))
             return false;
 
         if (!HasSpitPlasma(member))

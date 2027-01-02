@@ -55,7 +55,7 @@
     maxTraps: 150
     nodeSpacing: 7
     maxNodes: 100
-    # Spitters, praetorians and boilers keep their distance. Everyone else closes in.
+    # Spitters, venators, praetorians, boilers and sappers keep their distance. Everyone else closes in.
     starters:
     - CMXenoDrone
     tierOne:
@@ -67,11 +67,31 @@
     - CMXenoWarrior
     - CMXenoLurker
     - CMXenoSpitter
+    - CMXenoBull
+    - CMXenoReaper
+    # Both hivelord strains fight: one only places design nodes, and the other plants no weeds.
+    - CMXenoHivelordResinWhisperer
     tierThree:
     - CMXenoRavager
     - RMCXenoCrusher
     - CMXenoPraetorian
     - RMCXenoBoiler
+    - RMCXenoDespoiler
+    # These take the place of their caste so often.
+    strainChance: 0.4
+    strains:
+      CMXenoDrone: [CMXenoDroneGardener, CMXenoDroneHealer, CMXenoDroneGambler]
+      CMXenoRunner: [RMCXenoRunnerAcider]
+      CMXenoDefender: [CMXenoDefenderSteelcrest, CMXenoDefenderHeatshield]
+      CMXenoSentinel: [RMCXenoSentinelToxic]
+      CMXenoWarrior: [CMXenoWarriorBulwark]
+      CMXenoLurker: [RMCXenoLurkerVampire]
+      CMXenoSpitter: [CMXenoSpitterVenator, CMXenoSpitterAlchemist]
+      CMXenoHivelordResinWhisperer: [CMXenoHivelordDesigner]
+      CMXenoRavager: [RMCXenoRavagerBerserker, RMCXenoRavagerHedgehog]
+      RMCXenoCrusher: [RMCXenoCrusherCharger]
+      CMXenoPraetorian: [RMCXenoPraetorianValkyrie, RMCXenoPraetorianDancer, RMCXenoPraetorianVanguard, RMCXenoPraetorianOppressor]
+      RMCXenoBoiler: [RMCXenoBoilerSapper]
 
 - type: entity
   parent: HiveCoreXeno
