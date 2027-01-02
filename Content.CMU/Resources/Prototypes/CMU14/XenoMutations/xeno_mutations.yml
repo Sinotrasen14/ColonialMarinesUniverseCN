@@ -742,7 +742,7 @@
   - RMCXenoPraetorianDancer
   components:
   - type: CMUMutationEbbAndFlow
-    costMultiplier: 1.75
+    costMultiplier: 1.25
 
 - type: cmuXenoMutation
   id: CMUMutationWallBang
@@ -875,7 +875,7 @@
   - CMXenoHivelord
   components:
   - type: CMUMutationCostlyTravel
-    plasmaCost: 50
+    plasmaCost: 20
 
 - type: cmuXenoMutation
   id: CMUMutationRejuvenatingBuild
@@ -899,7 +899,7 @@
   - CMXenoHivelord
   components:
   - type: CMUMutationResinSplash
-    plasmaCost: 400
+    plasmaCost: 160
     cooldown: 8
 
 - type: cmuXenoMutation

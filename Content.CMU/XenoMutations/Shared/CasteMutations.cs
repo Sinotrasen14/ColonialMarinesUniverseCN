@@ -410,7 +410,7 @@ public sealed partial class CMUMutationFlameDanceComponent : Component
 public sealed partial class CMUMutationEbbAndFlowComponent : Component
 {
     [DataField]
-    public float CostMultiplier = 1.75f;
+    public float CostMultiplier = 1.25f;
 }
 
 /// <summary>Wall Bang: whoever Dislocate or Tail Lash throws into an obstacle is hurt.</summary>
@@ -510,7 +510,7 @@ public sealed partial class CMUMutationAutomaticStingComponent : Component
 public sealed partial class CMUMutationCostlyTravelComponent : Component
 {
     [DataField]
-    public FixedPoint2 PlasmaCost = 50;
+    public FixedPoint2 PlasmaCost = 20;
 
     [DataField]
     public EntProtoId Weeds = "CMUXenoWeedsTemporary";
@@ -532,7 +532,7 @@ public sealed partial class CMUMutationRejuvenatingBuildComponent : Component
 public sealed partial class CMUMutationResinSplashComponent : Component
 {
     [DataField]
-    public FixedPoint2 PlasmaCost = 400;
+    public FixedPoint2 PlasmaCost = 160;
 
     [DataField]
     public TimeSpan Cooldown = TimeSpan.FromSeconds(8);
