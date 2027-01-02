@@ -1063,9 +1063,11 @@ public sealed class CMUAiHiveTest : GameTest
     }
 
     // Claws do not reach through a window, so swinging at it would only waste the cooldown.
-    [TestCase(false)]
-    [TestCase(true)]
-    public async Task ClawsOnlyAtWhomItCanHit(bool window)
+    [TestCase(false, 1.4f)]
+    [TestCase(true, 1.4f)]
+    // Standing on someone, the swing starts inside of them.
+    [TestCase(false, 0.1f)]
+    public async Task ClawsOnlyAtWhomItCanHit(bool window, float distance)
     {
         var map = await Pair.CreateTestMap();
         EntityUid human = default;
@@ -1074,7 +1076,7 @@ public sealed class CMUAiHiveTest : GameTest
         {
             LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(3, 3));
             var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
-            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(1.95f, 0.5f)));
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(0.55f + distance, 0.5f)));
             xeno = SEntMan.SpawnEntity("CMXenoRunner", map.GridCoords.Offset(new Vector2(0.55f, 0.5f)));
             Server.System<SharedXenoHiveSystem>().SetHive(xeno, hive);
             if (window)
@@ -1087,6 +1089,7 @@ public sealed class CMUAiHiveTest : GameTest
             var combat = SEntMan.EnsureComponent<NPCMeleeCombatComponent>(xeno);
             combat.Target = human;
             combat.ExternalSteering = true;
+            combat.WideSwings = true;
         });
         await Pair.RunTicksSync(5);
         await Server.WaitAssertion(() =>

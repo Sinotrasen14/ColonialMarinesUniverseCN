@@ -362,6 +362,7 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     agent.ClawsInPassing = false;
                     melee.Target = ClawTarget(member, agent, target, sightings);
                     melee.ExternalSteering = true;
+                    melee.WideSwings = agent.AttacksAllHumans; // CNCMU
                     if (target != hostile)
                         MoveTo(member, new EntityCoordinates(target, Vector2.Zero), 0.6f);
                     else

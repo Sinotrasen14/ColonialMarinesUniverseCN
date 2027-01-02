@@ -43,6 +43,7 @@ public sealed partial class CMUQueenSwarmSystem
         var melee = EnsureComp<NPCMeleeCombatComponent>(member);
         melee.Target = target;
         melee.ExternalSteering = true;
+        melee.WideSwings = true;
     }
 
     /// <summary>Pries or breaks a window, a door or the like that stands between it and an enemy close by.</summary>

@@ -1,7 +1,11 @@
+using System.Linq;
 using System.Numerics;
 using Content.Server.NPC.Components;
 using Content.Shared.CombatMode;
+using Content.Shared._RMC14.Barricade;
+using Content.Shared.Mobs.Components;
 using Content.Shared.NPC;
+using Content.Shared.Weapons.Melee;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
 
@@ -119,9 +123,35 @@ public sealed partial class NPCCombatSystem
         {
             _melee.AttemptLightAttackMiss(uid, weaponUid, weapon, targetXform.Coordinates.Offset(_random.NextVector2(0.5f)));
         }
+        // CMU14: a click reaches farther than a swing right after a leap, and needs no direction.
+        else if (component.WideSwings && weapon.WideAttackAllowed && distance > 0.05f && distance <= weapon.Range &&
+                 HasComp<MobStateComponent>(component.Target))
+        {
+            SwingAt(uid, weaponUid, weapon, component.Target, distance);
+        }
         else
         {
             _melee.AttemptLightAttack(uid, weaponUid, weapon, component.Target);
         }
+    }
+
+    // CMU14
+    private void SwingAt(EntityUid uid, EntityUid weaponUid, MeleeWeaponComponent weapon, EntityUid target, float distance)
+    {
+        var from = _transform.GetMapCoordinates(uid);
+        var direction = _transform.GetMapCoordinates(target).Position - from.Position;
+        var targets = _melee.ArcRayCast(from.Position, direction.ToWorldAngle(), weapon.Angle, distance, from.MapId, uid).ToList();
+
+        // The ray misses a mob that it stands on or that lies down, and others in front are not whom it wants.
+        // Barricades still take the hit.
+        var aimed = targets.Remove(target);
+        if (aimed || !targets.Any(hit => HasComp<DirectionalAttackBlockerComponent>(hit)))
+        {
+            if (!aimed)
+                targets.Clear();
+            targets.Insert(0, target);
+        }
+
+        _melee.AttemptHeavyAttack(uid, weaponUid, weapon, Transform(target).Coordinates, targets);
     }
 }
