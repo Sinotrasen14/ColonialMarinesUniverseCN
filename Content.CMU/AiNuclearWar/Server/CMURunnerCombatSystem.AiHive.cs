@@ -39,11 +39,15 @@ public sealed partial class CMURunnerCombatSystem
             EndStrike(team);
             // It looks for another weed node close by when the next fight starts.
             team.Nest = null;
-            team.Withdrawing = team.ReadyAtNest = team.Builder = false;
+            team.Withdrawing = team.ReadyAtNest = team.Builder = team.BracedForBattery = false;
             team.RecoverySearch = null;
             team.VehicleTarget = null;
             team.Clearing = null;
         }
+
+        // It could not walk away otherwise.
+        if (_fortify.IsFortified(uid))
+            _fortify.TryBreakFortify(uid);
 
         Stop(uid, brain);
         brain.Paused = true;

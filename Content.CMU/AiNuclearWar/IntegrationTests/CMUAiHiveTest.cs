@@ -852,6 +852,55 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(SEntMan.Deleted(gun), Is.EqualTo(!avoids && !elsewhere)));
     }
 
+    [TestCase("CMXenoWarrior")]
+    [TestCase("CMXenoDefender")]
+    public async Task HurtXenosBreakOffAFight(string caste)
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid node = default;
+        EntityUid xeno = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-18, -3), new Vector2i(8, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var far = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-14.5f, 0.5f)));
+            var drone = swarm.SpawnMember(hive, far, "CMXenoDrone")!.Value;
+            node = swarm.PlantNode(hive, drone, 7)!.Value;
+            SEntMan.DeleteEntity(drone);
+
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(6.5f, 0.5f)));
+            xeno = swarm.SpawnMember(hive, home, caste)!.Value;
+            swarm.AttackAllHumans(xeno);
+        });
+
+        await Pair.RunSeconds(1);
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            Assert.That(swarm.IsFighting(xeno), Is.True);
+            Assert.That(swarm.NeedsRefuge(xeno, 0.5f), Is.False);
+
+            // As if it had been shot before it got to anyone.
+            Server.System<SharedTransformSystem>().SetCoordinates(xeno, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            Server.System<MobThresholdSystem>().TryGetIncapThreshold(xeno, out var limit);
+            var hurt = new DamageSpecifier { DamageDict = { ["Blunt"] = limit!.Value * 0.6f } };
+            Server.System<DamageableSystem>().TryChangeDamage(xeno, hurt, ignoreResistances: true);
+            Assert.That(swarm.NeedsRefuge(xeno, 0.5f), Is.True);
+            swarm.Retreat(xeno, node);
+            Assert.That(swarm.IsFighting(xeno), Is.False);
+        });
+
+        await Pair.RunSeconds(1.5f);
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            Assert.That(swarm.IsRetreating(xeno), Is.True);
+            Assert.That(swarm.IsFighting(xeno), Is.False, "It still sees him, but does not turn back.");
+        });
+    }
+
     [Test]
     public async Task HurtXenosHealOnWeedsBeforeTheyReturn()
     {

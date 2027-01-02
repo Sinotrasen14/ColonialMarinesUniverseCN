@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Server.CMU14.Xenomorphs.Runner;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Xenonids.ForTheHive;
 using Content.Shared._RMC14.Xenonids.Rest;
@@ -8,7 +9,7 @@ using Robust.Shared.Map;
 
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
 
-/// <summary>Has hurt members of the AI hive that are not in a fight go to weeds, rest there until they healed, and return.</summary>
+/// <summary>Has hurt members of the AI hive break off and go to weeds, rest there until they healed, and return.</summary>
 public sealed partial class CMUQueenSwarmSystem
 {
     [Dependency] private DamageableSystem _damageable = default!;
@@ -26,20 +27,26 @@ public sealed partial class CMUQueenSwarmSystem
     private static readonly TimeSpan RetreatPatience = TimeSpan.FromSeconds(60);
     private static readonly TimeSpan RetreatCooldown = TimeSpan.FromSeconds(30);
 
+    /// <summary>One that was followed to its refuge makes a stand there for this long.</summary>
+    private static readonly TimeSpan StandTime = TimeSpan.FromSeconds(10);
+
     public bool IsRetreating(EntityUid member) => CompOrNull<CMUSwarmAgentComponent>(member)?.Refuge != null;
 
     /// <summary>Whether a member has less than this share of its health left, and nowhere to go to yet.</summary>
     public bool NeedsRefuge(EntityUid member, float share) =>
         share > 0 && TryComp(member, out CMUSwarmAgentComponent? agent) && agent.Refuge == null &&
-        agent.NextRetreat <= _timing.CurTime && !IsFighting(member) && HealthShare(member) < share &&
+        agent.NextRetreat <= _timing.CurTime && HealthShare(member) < share &&
         // An acider about to blow up does so among its enemies.
         !HasComp<ActiveForTheHiveComponent>(member);
 
-    /// <summary>Sends a member to a weed node or the core to heal.</summary>
+    /// <summary>Sends a member to a weed node or the core to heal, out of a fight if need be.</summary>
     public void Retreat(EntityUid member, EntityUid refuge)
     {
         if (!TryComp(member, out CMUSwarmAgentComponent? agent))
             return;
+
+        if (TryComp(member, out CMURunnerCombatComponent? brain) && !brain.Paused)
+            _fights.StopFight(member, brain);
 
         CancelWork(member, agent);
         agent.Refuge = refuge;
@@ -80,7 +87,7 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
         }
 
-        // It fights those who stand in its way.
+        // It claws at those who stand in its way.
         if (EnemyWithin(member, sightings, PassingRange))
             return false;
 
@@ -88,7 +95,10 @@ public sealed partial class CMUQueenSwarmSystem
         {
             agent.RetreatUntil = _timing.CurTime + RetreatPatience;
             if (EnemyWithin(member, sightings, RefugeFightRange))
+            {
+                StopRetreat(member, StandTime);
                 return false;
+            }
 
             RemComp<NPCMeleeCombatComponent>(member);
             _steering.Unregister(member);

@@ -82,13 +82,13 @@ public sealed partial class CMUQueenSwarmSystem
     /// <returns>False when the swarm has to deal with this enemy itself.</returns>
     private bool TryStartFight(EntityUid member, CMUSwarmAgentComponent agent, EntityUid enemy)
     {
-        if (!agent.AttacksAllHumans || agent.FightAgain > _timing.CurTime || !HasComp<MarineComponent>(enemy) ||
+        // On its way to heal it only claws at who gets close, or it would never get there.
+        if (!agent.AttacksAllHumans || agent.Refuge != null || agent.FightAgain > _timing.CurTime || !HasComp<MarineComponent>(enemy) ||
             EnsureFightKit(member) is not { } brain)
             return false;
 
         RemComp<NPCMeleeCombatComponent>(member);
         _steering.Unregister(member);
-        agent.Refuge = null;
         agent.MeltTarget = null;
         agent.SmashTarget = null;
         agent.WeaponTarget = null;

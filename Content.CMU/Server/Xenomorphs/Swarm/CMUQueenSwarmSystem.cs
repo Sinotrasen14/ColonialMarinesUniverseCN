@@ -330,7 +330,7 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                 // CNCMU: builders of the AI hive run instead of fighting.
                 if (agent.AvoidsCombat && TryFlee(member, agent, sightings))
                     continue;
-                // CNCMU: hurt members of the AI hive that are not in a fight heal first.
+                // CNCMU: hurt members of the AI hive heal first.
                 if (TryRetreat(member, agent, sightings))
                     continue;
                 var enemy = controller.Passive || agent.AvoidsCombat || agent.Aggression == CMUSwarmAggression.Passive ? null :
