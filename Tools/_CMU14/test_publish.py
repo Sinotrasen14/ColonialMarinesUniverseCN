@@ -23,7 +23,7 @@ class PublishTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.expected = {}
-        for name in ("SS14.Client.zip", "SS14.Server_linux-x64.zip", "SS14.Server_win-x64.zip"):
+        for name in ("SS14.Client.zip", "SS14.Server_linux-x64.zip"):
             with zipfile.ZipFile(self.root / name, "w") as archive:
                 archive.writestr("fixture.bin", b"fixture" * 100000)
             self.expected[name] = (self.root / name).read_bytes()
@@ -90,7 +90,7 @@ class PublishTests(unittest.TestCase):
                     if owner.upload_status != 204:
                         self.respond(owner.upload_status, b"Upload rejected")
                         return
-                    if name == "SS14.Server_win-x64.zip" and owner.disconnects:
+                    if name == "SS14.Server_linux-x64.zip" and owner.disconnects:
                         owner.disconnects -= 1
                         owner.uploads[name] = self.rfile.read(16)
                         self.connection.shutdown(socket.SHUT_RDWR)
@@ -133,11 +133,11 @@ class PublishTests(unittest.TestCase):
 
     def test_interrupted_upload_restarts_transaction_and_reuses_exact_packages(self):
         self.disconnects = 1
-        self.run_publish()
+        self.run_publish("--upload-workers", "1")
         self.assertEqual(self.starts, 2)
         self.assertEqual(self.finishes, 1)
         self.assertEqual(self.uploads, self.expected)
-        self.assertEqual(self.upload_attempts.count("SS14.Client.zip"), 2)
+        self.assertEqual(self.upload_attempts, list(self.expected) * 2)
         self.assertEqual({p.name: p.read_bytes() for p in self.root.glob("*.zip")}, self.expected)
 
     def test_permanent_upload_failure_never_restarts_or_finalizes(self):
@@ -155,8 +155,18 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(self.finishes, 0)
         self.assertFalse(self.published)
 
-    def test_missing_platform_is_rejected_before_starting_publish(self):
-        (self.root / "SS14.Server_linux-x64.zip").unlink()
+    def test_missing_package_is_rejected_before_starting_publish(self):
+        for name, contents in self.expected.items():
+            with self.subTest(missing=name):
+                (self.root / name).unlink()
+                with self.assertRaisesRegex(ValueError, "requires exactly"):
+                    self.run_publish()
+                (self.root / name).write_bytes(contents)
+        self.assertEqual(self.starts, 0)
+        self.assertEqual(self.upload_attempts, [])
+
+    def test_stale_windows_server_is_rejected_before_starting_publish(self):
+        (self.root / "SS14.Server_win-x64.zip").write_bytes(self.expected["SS14.Server_linux-x64.zip"])
         with self.assertRaisesRegex(ValueError, "requires exactly"):
             self.run_publish()
         self.assertEqual(self.starts, 0)

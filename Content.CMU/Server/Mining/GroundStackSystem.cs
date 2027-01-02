@@ -91,7 +91,7 @@ public sealed partial class GroundStackSystem : EntitySystem
     // from above. Opposing wall contacts keep nudging the stack and resetting LyingSince.
     private void SettleBuriedStack(EntityUid uid, TransformComponent xform)
     {
-        if (!TryComp(uid, out PhysicsComponent? body) || !body.Awake || body.ContactCount == 0 ||
+        if (!TryComp(uid, out PhysicsComponent? body) || body.ContactCount == 0 ||
             body.BodyType != BodyType.Dynamic || xform.Anchored ||
             !TryComp(xform.MapUid, out ZGeneratedStoneComponent? cave) ||
             xform.ParentUid != cave.StoneGrid || !TryComp(cave.StoneGrid, out MapGridComponent? grid) ||
@@ -103,7 +103,9 @@ public sealed partial class GroundStackSystem : EntitySystem
         var contacts = _physics.GetContacts(uid);
         while (contacts.MoveNext(out var contact))
         {
-            if (!contact.Hard || !contact.IsTouching)
+            // Physics skips contact updates between sleeping drops and static walls. A hard
+            // contact with the wall on the drop's own tile can still be marked non-touching.
+            if (!contact.Hard || (body.Awake && !contact.IsTouching))
                 continue;
 
             var other = contact.OtherEnt(uid);

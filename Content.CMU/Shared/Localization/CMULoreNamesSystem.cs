@@ -45,13 +45,9 @@ public sealed class CMULoreNamesSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IResourceManager _resources = default!;
 
-    /// <summary>Holds the one generated locale file. Content may not implement roots of its own.</summary>
     private MemoryContentRoot? _root;
-
+    private HashSet<string> _generatedIds = new();
     private string _contents = string.Empty;
-
-    /// <summary>The messages in the generated file.</summary>
-    private readonly HashSet<string> _ids = new();
 
     public override void Initialize()
     {
@@ -97,23 +93,16 @@ public sealed class CMULoreNamesSystem : EntitySystem
                 return;
 
             _root = new MemoryContentRoot();
-            _root.AddOrUpdateFile(LocaleFile, _contents);
             _resources.AddRoot(ResPath.Root, _root);
         }
 
         var ftl = new StringBuilder();
-        var ids = new List<string>();
+        var generatedIds = new HashSet<string>();
         foreach (var proto in _prototypes.EnumeratePrototypes<EntityPrototype>())
         {
             var locId = $"ent-{proto.ID}";
-            if (_ids.Contains(locId))
-            {
-                // Ours from last time; rebuild it from the prototype.
-            }
-            else if (_loc.HasString(locId))
-            {
+            if (!_generatedIds.Contains(locId) && _loc.HasString(locId))
                 continue;
-            }
 
             var name = proto.SetName ?? proto.Name;
             var desc = proto.SetDesc ?? proto.Description;
@@ -124,7 +113,7 @@ public sealed class CMULoreNamesSystem : EntitySystem
             if (newName == name && newDesc == desc && newSuffix == suffix)
                 continue;
 
-            ids.Add(locId);
+            generatedIds.Add(locId);
             ftl.Append(locId).Append(" = ").AppendLine(Literal(newName));
             // With any attribute present the engine expects a .desc too, so always write it.
             ftl.Append("    .desc = ").AppendLine(Literal(newDesc));
@@ -136,10 +125,9 @@ public sealed class CMULoreNamesSystem : EntitySystem
         if (contents == _contents)
             return;
 
+        _root.AddOrUpdateFile(LocaleFile.ToRelativePath(), contents);
+        _generatedIds = generatedIds;
         _contents = contents;
-        _ids.Clear();
-        _ids.UnionWith(ids);
-        _root.AddOrUpdateFile(LocaleFile, contents);
         _loc.ReloadLocalizations();
     }
 

@@ -201,8 +201,25 @@ public sealed partial class RMCWaterVisualsSystem : EntitySystem
         var depth = ent.Comp.TargetDepth;
         var state = ent.Comp.Immersed ? "bubbles" :
             depth <= 2 ? "coast_shallow" : depth <= 4 ? "coast_deep" : depth <= 8 ? "shallow" : depth <= 12 ? "intermediate" : "deep";
+        // CMU14 Begin: the resting frames are drawn upright and need the body's quarter turn.
+        // The downed state can arrive before the sprite has tipped over.
+        var wakeRotation = Angle.Zero;
         if (!ent.Comp.Immersed && size == 32 && _standing.IsDown(ent))
-            state = $"human_resting_{(depth <= 4 ? "coast" : "deep")}_{(sprite.Rotation.Theta > 0 ? "w" : "e")}";
+        {
+            var tilt = sprite.Rotation.GetCardinalDir();
+            if (tilt is Direction.East or Direction.West)
+            {
+                wakeRotation = tilt.ToAngle();
+                // CMU14: state = $"human_resting_{(depth <= 4 ? "coast" : "deep")}_{(sprite.Rotation.Theta > 0 ? "w" : "e")}";
+                var side = wakeRotation.Theta > 0 ? "w" : "e";
+                state = $"human_resting_{(depth <= 4 ? "coast" : "deep")}_{side}";
+            }
+        }
+
+        if (splashSprite.Rotation != wakeRotation)
+            _sprite.SetRotation((splash, splashSprite), wakeRotation);
+        // CMU14 End
+
         var rsi = _resources.GetResource<RSIResource>(new ResPath($"/Textures/_RMC14/Effects/Water/splash{size}.rsi")).RSI;
         if (_timing.CurTime < ent.Comp.MovingUntil && rsi.TryGetState(state + "_moving", out _))
             state += "_moving";

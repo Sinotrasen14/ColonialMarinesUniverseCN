@@ -107,12 +107,35 @@
     outerClothing:
     - CMUMREFSR
 
+# Both containers take Normal items. Allow just the issued tool kit to nest in this pack.
+- type: Tag
+  id: CMULasalleStrikeTeamToolKit
+
+- type: entity
+  parent: AU14PouchToolsFilledComtech
+  id: CMULasalleStrikeTeamToolKit
+  suffix: Filled, Lasalle strike team
+  components:
+  - type: Tag
+    tags:
+    - CMULasalleStrikeTeamToolKit
+
+- type: entity
+  parent: RMCSatchelLightpackBlack5Slot
+  id: CMULasalleStrikeTeamLightpack
+  suffix: Lasalle strike team
+  components:
+  - type: IgnoreContentsSize
+    items:
+      tags:
+      - CMULasalleStrikeTeamToolKit
+
 - type: startingGear
   id: CMUGearLasalleStrikeTeamOperator
   equipment:
     jumpsuit: CMUJumpsuitLasalleSecurityPatch
     outerClothing: RMCArmorParaVest
-    back: RMCSatchelLightpackBlack5Slot
+    back: CMULasalleStrikeTeamLightpack
     shoes: CMUBootsHIGFilled
     gloves: CMUGlovesHIG
     head: AU14ArmorHelmetCovert
@@ -126,7 +149,7 @@
   storage:
     back:
     - AU14GrenadeNeuroRMC
-    - AU14PouchToolsFilledComtech
+    - CMULasalleStrikeTeamToolKit
     head:
     - RMCAttachmentRailFlashlight
     - CMUFieldOxygenTankHAZOPSFilled
@@ -143,7 +166,7 @@
   equipment:
     jumpsuit: CMUJumpsuitLasalleSecurityPatch
     outerClothing: RMCArmorParaVest
-    back: RMCSatchelLightpackBlack5Slot
+    back: CMULasalleStrikeTeamLightpack
     shoes: CMUBootsHIGFilled
     gloves: CMUGlovesHIG
     head: AU14ArmorHelmetCovert
@@ -157,7 +180,7 @@
   storage:
     back:
     - AU14GrenadeNeuroRMC
-    - AU14PouchToolsFilledComtech
+    - CMULasalleStrikeTeamToolKit
     head:
     - RMCAttachmentRailFlashlight
     - CMUFieldOxygenTankHAZOPSFilled
