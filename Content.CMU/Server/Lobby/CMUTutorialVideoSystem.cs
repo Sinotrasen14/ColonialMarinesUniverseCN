@@ -30,6 +30,7 @@ public sealed partial class CMUTutorialVideoSystem : EntitySystem
 
     private static readonly ResPath SavePath = new("/cmu_tutorial_videos.json");
     private static readonly ResPath CoverDir = new("/cmu_tutorial_covers");
+    private static readonly JsonSerializerOptions SaveOptions = new() { IgnoreReadOnlyProperties = true };
     private static readonly string[] CoverExtensions = [".jpg", ".jpeg", ".png", ".webp"];
 
     private readonly List<CMUTutorialVideo> _videos = new();
@@ -72,6 +73,18 @@ public sealed partial class CMUTutorialVideoSystem : EntitySystem
         if (_videos.RemoveAll(v => v.Id == id) == 0)
             return false;
 
+        Changed();
+        return true;
+    }
+
+    /// <param name="icon">A state of map_blips.rsi, or empty to go by the title.</param>
+    public bool SetIcon(string id, string icon)
+    {
+        var index = _videos.FindIndex(v => v.Id == id);
+        if (index == -1)
+            return false;
+
+        _videos[index] = _videos[index] with { Icon = icon };
         Changed();
         return true;
     }
@@ -162,7 +175,7 @@ public sealed partial class CMUTutorialVideoSystem : EntitySystem
     {
         try
         {
-            _resources.UserData.WriteAllText(SavePath, JsonSerializer.Serialize(_videos));
+            _resources.UserData.WriteAllText(SavePath, JsonSerializer.Serialize(_videos, SaveOptions));
         }
         catch (Exception e)
         {

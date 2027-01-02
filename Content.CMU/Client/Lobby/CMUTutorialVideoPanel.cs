@@ -4,8 +4,11 @@ using Content.Client.CMU14.Interface;
 using Content.Client.Stylesheets;
 using Content.Shared.CMU14.Lobby;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using Color = Robust.Shared.Maths.Color;
@@ -13,25 +16,33 @@ using Color = Robust.Shared.Maths.Color;
 namespace Content.Client.CMU14.Lobby;
 
 /// <summary>
-///     The lobby's tutorial videos, one at a time: arrows on both sides, a dot for each video below. Pressing the cover
-///     opens the video in the player's own browser, as the engine's has no decoder for what Bilibili serves.
+///     The lobby's tutorial videos, one at a time: arrows on both sides, below the map icon of each video's job, or a
+///     dot if it has none. The next one slides in every few seconds. Pressing the cover opens
+///     the video in the player's own browser, as the engine's has no decoder for what Bilibili serves.
 /// </summary>
 public sealed partial class CMUTutorialVideoPanel : Control
 {
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IResourceCache _resources = default!;
     [Dependency] private IUriOpener _uri = default!;
+
+    /// <summary>Seconds each video is shown before the next one slides in.</summary>
+    private const float SlideInterval = 7;
+
+    private static readonly ResPath IconRsi = new("/Textures/_RMC14/Interface/map_blips.rsi");
 
     private readonly Label _title;
     private readonly Button _previous;
     private readonly Button _next;
     private readonly VideoScreen _screen;
-    private readonly PageDots _dots;
+    private readonly PageMarks _marks;
     private readonly Dictionary<string, OwnedTexture> _textures = new();
 
     private CMUTutorialVideoSystem? _system;
     private IReadOnlyList<CMUTutorialVideo> _videos = Array.Empty<CMUTutorialVideo>();
     private int _index;
+    private float _shownFor;
     private bool _suppressed;
 
     /// <summary>Hides the panel while something else needs its place.</summary>
@@ -62,7 +73,7 @@ public sealed partial class CMUTutorialVideoPanel : Control
         _screen = new VideoScreen();
         _screen.Cover.ToolTip = Loc.GetString("cmu-tutorial-video-play");
         _screen.Cover.OnPressed += _ => OpenBrowser();
-        _dots = new PageDots { HorizontalAlignment = HAlignment.Center };
+        _marks = new PageMarks { HorizontalAlignment = HAlignment.Center };
 
         var row = new BoxContainer
         {
@@ -80,7 +91,7 @@ public sealed partial class CMUTutorialVideoPanel : Control
         };
         column.AddChild(_title);
         column.AddChild(row);
-        column.AddChild(_dots);
+        column.AddChild(_marks);
 
         var panel = new PanelContainer { StyleClasses = { StyleNano.StyleClassCrtPanelTicked } };
         panel.AddChild(column);
@@ -138,8 +149,30 @@ public sealed partial class CMUTutorialVideoPanel : Control
                 _index = i;
         }
 
+        _marks.Background = FindIcon("background");
+        _marks.Icons.Clear();
+        foreach (var video in _videos)
+            _marks.Icons.Add(video.ShownIcon is { } icon ? FindIcon(icon) : null);
+
         UpdateVisible();
-        ShowCurrent();
+        ShowCurrent(0);
+    }
+
+    private Texture? FindIcon(string state) =>
+        _resources.TryGetResource<RSIResource>(IconRsi, out var rsi) && rsi.RSI.TryGetState(state, out var found)
+            ? found.Frame0
+            : null;
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+        // Not away from under the cursor of someone about to open it.
+        if (!VisibleInTree || _videos.Count < 2 || _screen.Cover.IsHovered)
+            return;
+
+        _shownFor += args.DeltaSeconds;
+        if (_shownFor >= SlideInterval)
+            Step(1);
     }
 
     private OwnedTexture? LoadCover(CMUTutorialVideo video)
@@ -162,7 +195,7 @@ public sealed partial class CMUTutorialVideoPanel : Control
 
     private void ClearTextures()
     {
-        _screen.Texture = null;
+        _screen.Show(null, 0);
         foreach (var texture in _textures.Values)
             texture.Dispose();
         _textures.Clear();
@@ -176,19 +209,21 @@ public sealed partial class CMUTutorialVideoPanel : Control
             return;
 
         _index = (_index + step + _videos.Count) % _videos.Count;
-        ShowCurrent();
+        ShowCurrent(step);
     }
 
-    private void ShowCurrent()
+    /// <param name="step">1 or -1 to slide it in from the right or left, 0 to just show it.</param>
+    private void ShowCurrent(int step)
     {
+        _shownFor = 0;
         if (_videos.Count == 0)
             return;
 
         var video = _videos[_index];
         _title.Text = video.Title;
-        _screen.Texture = _textures.GetValueOrDefault(video.Id);
+        _screen.Show(_textures.GetValueOrDefault(video.Id), step);
         _previous.Disabled = _next.Disabled = _videos.Count == 1;
-        _dots.SetPage(_index, _videos.Count);
+        _marks.SetPage(_index);
     }
 
     private void OpenBrowser()
@@ -206,7 +241,7 @@ public sealed partial class CMUTutorialVideoPanel : Control
         private const float MinShownHeight = 135;
         private const float Aspect = 16f / 9f;
 
-        /// <summary>Kept free below, for the dots and for the messages at the bottom of the lobby.</summary>
+        /// <summary>Kept free below, for the icons and for the messages at the bottom of the lobby.</summary>
         private const float BottomReserve = 170;
 
         public readonly ContainerButton Cover = new()
@@ -214,16 +249,9 @@ public sealed partial class CMUTutorialVideoPanel : Control
             StyleBoxOverride = new StyleBoxFlat { BackgroundColor = Color.Black },
         };
 
-        private readonly TextureRect _image = new()
-        {
-            CanShrink = true,
-            Stretch = TextureRect.StretchMode.Scale,
-        };
+        private readonly SlidingImage _image = new();
 
-        public Texture? Texture
-        {
-            set => _image.Texture = value;
-        }
+        public void Show(Texture? texture, int step) => _image.Show(texture, step);
 
         public VideoScreen()
         {
@@ -238,6 +266,54 @@ public sealed partial class CMUTutorialVideoPanel : Control
             var size = new Vector2(MathF.Round(height * Aspect), height);
             base.MeasureOverride(size);
             return size;
+        }
+    }
+
+    /// <summary>Pushes the last image out to one side as the next one comes in from the other.</summary>
+    private sealed class SlidingImage : Control
+    {
+        private const float SlideTime = 0.45f;
+
+        private Texture? _texture;
+        private Texture? _last;
+        private int _step;
+        private float _progress = 1;
+
+        public SlidingImage()
+        {
+            RectClipContent = true;
+            MouseFilter = MouseFilterMode.Ignore;
+        }
+
+        public void Show(Texture? texture, int step)
+        {
+            _last = step == 0 ? null : _texture;
+            _texture = texture;
+            _step = step;
+            _progress = step == 0 ? 1 : 0;
+        }
+
+        protected override void FrameUpdate(FrameEventArgs args)
+        {
+            base.FrameUpdate(args);
+            if (_progress < 1)
+                _progress = Math.Min(1, _progress + args.DeltaSeconds / SlideTime);
+        }
+
+        protected override void Draw(DrawingHandleScreen handle)
+        {
+            base.Draw(handle);
+            var left = 1 - _progress;
+            var offset = MathF.Round(left * left * left * PixelSize.X) * _step;
+            if (_progress < 1)
+                DrawAt(handle, _last, offset - PixelSize.X * _step);
+            DrawAt(handle, _texture, offset);
+        }
+
+        private void DrawAt(DrawingHandleScreen handle, Texture? texture, float x)
+        {
+            if (texture != null)
+                handle.DrawTextureRect(texture, UIBox2.FromDimensions(new Vector2(x, 0), PixelSize));
         }
     }
 
@@ -268,28 +344,44 @@ public sealed partial class CMUTutorialVideoPanel : Control
         }
     }
 
-    private sealed class PageDots : Control
+    /// <summary>A mark for each video, as its job is drawn on the tactical map. The shown one is lit.</summary>
+    private sealed class PageMarks : Control
     {
-        private const float Radius = 4;
-        private const float Spacing = 16;
+        /// <summary>Three times the size of the icons, to keep their pixels even.</summary>
+        private const float IconSize = 21;
+        private const float Spacing = 29;
+        private const float DotRadius = 4;
+
+        public readonly List<Texture?> Icons = new();
+        public Texture? Background;
 
         private int _page;
-        private int _count;
 
-        public void SetPage(int page, int count)
+        public void SetPage(int page)
         {
             _page = page;
-            _count = count;
-            MinSize = new Vector2(Spacing * count, Radius * 2 + 2);
+            MinSize = new Vector2(Spacing * Icons.Count, IconSize + 2);
         }
 
         protected override void Draw(DrawingHandleScreen handle)
         {
             base.Draw(handle);
-            for (var i = 0; i < _count; i++)
+            var size = new Vector2(MathF.Round(IconSize * UIScale));
+            for (var i = 0; i < Icons.Count; i++)
             {
+                var shown = i == _page;
                 var centre = new Vector2(Spacing * (i + 0.5f) * UIScale, PixelSize.Y / 2f);
-                handle.DrawCircle(centre, Radius * UIScale, i == _page ? ActiveColor : Color.Gray.WithAlpha(0.6f));
+                if (Icons[i] is not { } icon)
+                {
+                    handle.DrawCircle(centre, DotRadius * UIScale, shown ? ActiveColor : Color.Gray.WithAlpha(0.6f));
+                    continue;
+                }
+
+                var corner = centre - size / 2;
+                var box = UIBox2.FromDimensions(new Vector2(MathF.Round(corner.X), MathF.Round(corner.Y)), size);
+                if (Background != null)
+                    handle.DrawTextureRect(Background, box, shown ? ActiveColor : Color.Gray.WithAlpha(0.6f));
+                handle.DrawTextureRect(icon, box, Color.White.WithAlpha(shown ? 1 : 0.5f));
             }
         }
     }

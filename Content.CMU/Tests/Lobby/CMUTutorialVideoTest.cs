@@ -31,6 +31,14 @@ public sealed class CMUTutorialVideoTest
         Assert.That(title, Is.EqualTo(expected));
     }
 
+    [TestCase("工程师教学", "", "engi")]
+    [TestCase("总工程师教学", "", "ce")]
+    [TestCase("How to play Queen", "", "xenoqueen")]
+    [TestCase("开服公告", "", null)]
+    [TestCase("工程师教学", "medic", "medic")]
+    public void ShowsIconOfJobInTitle(string title, string chosen, string icon) =>
+        Assert.That(new CMUTutorialVideo("BV1w12wzVEje", title, [], chosen).ShownIcon, Is.EqualTo(icon));
+
     [TestCase("BV1w12wzVEje-title.txt")]
     [TestCase("BV1w12wzVEjf-title.jpg")]
     [TestCase("BV1w12wzVEje title.jpg")]
