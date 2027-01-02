@@ -36,4 +36,7 @@ public sealed partial class CMUSwarmControllerComponent : Component
     public EntityUid? BuilderCore;
     public CMUSwarmOrder? BuilderHome;
     public TimeSpan NextBuild;
+    public int BuilderTurn;
+    public readonly List<EntityUid> BuilderGround = new();
+    public TimeSpan NextGround;
 }

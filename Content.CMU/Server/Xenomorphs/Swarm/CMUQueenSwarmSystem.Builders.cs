@@ -19,14 +19,17 @@ public sealed partial class CMUQueenSwarmSystem
 
     private static readonly EntProtoId QueenBuilder = "CMUSwarmBuilder";
 
-    /// <summary>Fewer than in the AI hive, as players build here too.</summary>
-    private const int QueenBuilderBlocks = 500;
-    private const int QueenBuilderTraps = 60;
-    private const int QueenBuilderNodes = 20;
+    private const int QueenBuilderBlocks = 1000;
+    private const int QueenBuilderTraps = 500;
+    private const int QueenBuilderNodes = 500;
+
+    /// <summary>Most nodes one builder looks at besides the core. Looking at all would take too long in a large hive.</summary>
+    private const int QueenBuilderNearby = 40;
 
     /// <summary>Weed nodes of players this far from the core count as ground to grow on from.</summary>
     private const float QueenBuilderRange = 25;
 
+    /// <summary>How often each of them gets its turn. They take turns, so that not all look for work in the same tick.</summary>
     private static readonly TimeSpan QueenBuilderInterval = TimeSpan.FromSeconds(3);
 
     private void InitializeBuilders()
@@ -84,17 +87,18 @@ public sealed partial class CMUQueenSwarmSystem
             if (controller.Builders.Count == 0 || controller.NextBuild > _timing.CurTime)
                 continue;
 
-            controller.NextBuild = _timing.CurTime + QueenBuilderInterval;
+            var count = LivingBuilders(controller);
+            controller.NextBuild = _timing.CurTime + QueenBuilderInterval / Math.Max(1, count);
             // Without a core they wait for the next one.
-            if (LivingBuilders(controller) == 0 || _hive.GetHiveCore((hive, hiveComp)) is not { } core ||
-                TerminatingOrDeleted(core))
+            if (count == 0 || _hive.GetHiveCore((hive, hiveComp)) is not { } core || TerminatingOrDeleted(core))
                 continue;
 
-            OrderBuilders(hive, core, controller);
+            controller.BuilderTurn = (controller.BuilderTurn + 1) % count;
+            OrderBuilder(hive, core, controller, controller.Builders[controller.BuilderTurn]);
         }
     }
 
-    private void OrderBuilders(EntityUid hive, EntityUid core, CMUSwarmControllerComponent controller)
+    private void OrderBuilder(EntityUid hive, EntityUid core, CMUSwarmControllerComponent controller, EntityUid member)
     {
         if (controller.BuilderCore != core)
         {
@@ -104,7 +108,7 @@ public sealed partial class CMUQueenSwarmSystem
 
         controller.BuilderNodes.RemoveAll(node => TerminatingOrDeleted(node));
         var anchors = new List<EntityUid> { core };
-        anchors.AddRange(controller.BuilderNodes);
+        anchors.AddRange(Nearest(member, controller.BuilderNodes));
 
         // Players leave through these.
         var keepClear = new List<EntityUid>();
@@ -112,48 +116,68 @@ public sealed partial class CMUQueenSwarmSystem
         while (tunnels.MoveNext(out var tunnel, out _))
             keepClear.Add(tunnel);
 
-        List<EntityUid>? ground = null;
-        foreach (var member in controller.Builders)
+        var result = Build(hive, member, anchors, keepClear, controller.Buildings, QueenBuilderBlocks, QueenBuilderTraps);
+        if (result == CMUBuildResult.Busy)
+            return;
+
+        if (result == CMUBuildResult.Idle && controller.BuilderNodes.Count < QueenBuilderNodes &&
+            Expand(hive, member, Ground(hive, core, controller), new List<EntityUid>(), controller.Buildings, out var planted))
         {
-            var result = Build(hive, member, anchors, keepClear, controller.Buildings, QueenBuilderBlocks, QueenBuilderTraps);
-            if (result == CMUBuildResult.Busy)
-                continue;
-
-            if (result == CMUBuildResult.Idle && controller.BuilderNodes.Count < QueenBuilderNodes &&
-                Expand(hive, member, ground ??= Ground(hive, core, anchors), new List<EntityUid>(), controller.Buildings, out var planted))
-            {
-                if (planted is { } node)
-                    controller.BuilderNodes.Add(node);
-                continue;
-            }
-
-            // Nothing to build or to pay with. Plasma comes back on weeds.
-            if (OnOwnWeeds(member))
-            {
-                HoldStill(member, QueenBuilderInterval * 2);
-                continue;
-            }
-
-            if (controller.BuilderHome is not { } home || !IsValidHunt(home))
-                controller.BuilderHome = home = HuntObject(hive, core);
-            if (home != null)
-                GiveHunt(member, home);
+            if (planted is { } node)
+                controller.BuilderNodes.Add(node);
+            return;
         }
+
+        // Nothing to build or to pay with. Plasma comes back on weeds.
+        if (OnOwnWeeds(member))
+        {
+            HoldStill(member, QueenBuilderInterval * 2);
+            return;
+        }
+
+        var home = controller.BuilderHome;
+        if (home == null || !IsValidHunt(home))
+            controller.BuilderHome = home = HuntObject(hive, core);
+        if (home != null)
+            GiveHunt(member, home);
     }
 
-    /// <summary>The core, the nodes of the builders, and those that players planted near the core.</summary>
-    private List<EntityUid> Ground(EntityUid hive, EntityUid core, List<EntityUid> anchors)
+    private IEnumerable<EntityUid> Nearest(EntityUid member, List<EntityUid> nodes)
     {
-        var ground = new List<EntityUid>(anchors);
+        if (nodes.Count <= QueenBuilderNearby)
+            return nodes;
+
+        var from = _transform.GetMapCoordinates(member);
+        return nodes.OrderBy(node => _transform.GetMapCoordinates(node) is var at && at.MapId == from.MapId
+            ? (at.Position - from.Position).LengthSquared()
+            : float.MaxValue).Take(QueenBuilderNearby);
+    }
+
+    /// <summary>
+    ///     The core first, then nodes of the builders and those that players planted near the core. Only some of them,
+    ///     others each time, when there are many.
+    /// </summary>
+    private List<EntityUid> Ground(EntityUid hive, EntityUid core, CMUSwarmControllerComponent controller)
+    {
+        if (controller.BuilderGround.Count > 0 && controller.BuilderGround[0] == core && controller.NextGround > _timing.CurTime)
+            return controller.BuilderGround;
+
+        controller.NextGround = _timing.CurTime + QueenBuilderInterval;
+        var nodes = new HashSet<EntityUid>(controller.BuilderNodes);
         _nearbyWeeds.Clear();
         _lookup.GetEntitiesInRange(Transform(core).Coordinates, QueenBuilderRange, _nearbyWeeds);
         foreach (var weeds in _nearbyWeeds)
         {
-            if (weeds.Comp.IsSource && !TerminatingOrDeleted(weeds) && !ground.Contains(weeds) &&
-                _hive.GetHive(weeds.Owner)?.Owner == hive)
-                ground.Add(weeds);
+            if (weeds.Comp.IsSource && !TerminatingOrDeleted(weeds) && _hive.GetHive(weeds.Owner)?.Owner == hive)
+                nodes.Add(weeds);
         }
 
-        return ground;
+        nodes.Remove(core);
+        var some = nodes.ToList();
+        _random.Shuffle(some);
+        controller.BuilderGround.Clear();
+        controller.BuilderGround.Add(core);
+        controller.BuilderGround.AddRange(some.Take(QueenBuilderNearby));
+        return controller.BuilderGround;
     }
 }
