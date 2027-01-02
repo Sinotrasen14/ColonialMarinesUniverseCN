@@ -403,7 +403,11 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
     /// <summary>A human in a random outfit with a random firearm, or a hero.</summary>
     internal (EntityUid Body, EntityUid Weapon) SpawnBody(CMUEordRuleComponent rule, EntityCoordinates at)
     {
-        var heroes = rule.Fighters.Values.Count(other => other.DownAt == null && HasComp<CMUEordHeroComponent>(other.Body));
+        // A hero whose player left the server must not keep everyone else from becoming one.
+        var heroes = rule.Fighters.Count(other => other.Value.DownAt == null &&
+                                                  HasComp<CMUEordHeroComponent>(other.Value.Body) &&
+                                                  _players.TryGetSessionById(other.Key, out var player) &&
+                                                  player.Status == SessionStatus.InGame);
         var preset = RobustRandom.Next(rule.Outfits.Count + (heroes < rule.MaxHeroes ? rule.Heroes.Count : 0));
         var hero = preset >= rule.Outfits.Count;
         var body = SpawnAtPosition(hero ? rule.Heroes[preset - rule.Outfits.Count] : rule.Body, at);
