@@ -478,13 +478,9 @@ public sealed partial class CMUMutationAcidReservesComponent : Component
     public float Speed = 1.75f;
 }
 
-/// <summary>Wet Claws: slashing a burning enemy puts out some of the fire.</summary>
+/// <summary>Wet Spit: spit that hits a burning hivemate puts out the fire.</summary>
 [RegisterComponent]
-public sealed partial class CMUMutationWetClawsComponent : Component
-{
-    [DataField]
-    public int FireStacks = 2;
-}
+public sealed partial class CMUMutationWetSpitComponent : Component;
 
 /// <summary>Far Sting: Drain Sting reaches further, but is weaker at that distance.</summary>
 [RegisterComponent]
@@ -746,6 +742,10 @@ public sealed partial class CMUMutationConditionalArmorComponent : Component
 
     public Vector2 LastPosition;
 }
+
+/// <summary>Raised on a xeno when its projectile hits something of its own hive, which it does not harm.</summary>
+[ByRefEvent]
+public readonly record struct CMUFriendlyProjectileHitEvent(EntityUid Target);
 
 /// <summary>Raised on a xeno for each target its Tail Sweep hits.</summary>
 [ByRefEvent]

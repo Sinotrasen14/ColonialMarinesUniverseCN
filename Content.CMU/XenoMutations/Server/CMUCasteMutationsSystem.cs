@@ -188,7 +188,7 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         SubscribeLocalEvent<CMUMutationAcidReleaseComponent, MobStateChangedEvent>(OnAcidReleaseState);
         SubscribeLocalEvent<CMUMutationAcidReleaseComponent, DamageChangedEvent>(OnAcidReleaseDamaged);
         SubscribeLocalEvent<CMUMutationFullyAcidComponent, MeleeHitEvent>(OnFullyAcidHit, after: [typeof(XenoAcidSlashSystem)]);
-        SubscribeLocalEvent<CMUMutationWetClawsComponent, MeleeHitEvent>(OnWetClawsHit);
+        SubscribeLocalEvent<CMUMutationWetSpitComponent, CMUFriendlyProjectileHitEvent>(OnWetSpitHit);
 
         SubscribeLocalEvent<CMUMutationFarStingComponent, ComponentStartup>((uid, comp, _) => ChangeStingRange(uid, comp.Range));
         SubscribeLocalEvent<CMUMutationFarStingComponent, ComponentShutdown>((uid, comp, _) => ChangeStingRange(uid, -comp.Range));
@@ -613,16 +613,10 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         }
     }
 
-    private void OnWetClawsHit(Entity<CMUMutationWetClawsComponent> ent, ref MeleeHitEvent args)
+    private void OnWetSpitHit(Entity<CMUMutationWetSpitComponent> ent, ref CMUFriendlyProjectileHitEvent args)
     {
-        if (!args.IsHit)
-            return;
-
-        foreach (var target in args.HitEntities)
-        {
-            if (_flammable.IsOnFire(target))
-                _flammable.AdjustStacks(target, -ent.Comp.FireStacks);
-        }
+        if (HasComp<XenoComponent>(args.Target) && _flammable.IsOnFire(args.Target))
+            _flammable.Extinguish(args.Target);
     }
 
     private void ChangeStingRange(EntityUid uid, float range)

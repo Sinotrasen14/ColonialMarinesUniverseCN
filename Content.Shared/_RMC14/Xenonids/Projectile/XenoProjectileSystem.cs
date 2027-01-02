@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.CMU14.XenoMutations;
 using Content.Shared._RMC14.Explosion;
 using Content.Shared._RMC14.Light;
 using Content.Shared._RMC14.Movement;
@@ -348,6 +349,13 @@ public sealed partial class XenoProjectileSystem : EntitySystem
         if (_hive.FromSameHive(ent.Owner, args.Target))
         {
             args.Handled = true;
+
+            // CMU14: mutations
+            if (_projectileQuery.TryComp(ent, out var friendly) && friendly.Shooter is { } user)
+            {
+                var friendlyEv = new CMUFriendlyProjectileHitEvent(args.Target);
+                RaiseLocalEvent(user, ref friendlyEv);
+            }
 
             if (_net.IsServer || IsClientSide(ent))
                 QueueDel(ent);

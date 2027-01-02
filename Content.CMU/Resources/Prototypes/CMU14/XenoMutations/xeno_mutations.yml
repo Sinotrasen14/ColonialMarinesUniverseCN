@@ -841,16 +841,15 @@
     speed: 1.75
 
 - type: cmuXenoMutation
-  id: CMUMutationWetClaws
-  name: cmu-mutation-wet-claws
-  description: cmu-mutation-wet-claws-desc
+  id: CMUMutationWetSpit
+  name: cmu-mutation-wet-spit
+  description: cmu-mutation-wet-spit-desc
   category: Utility
   cost: 5
   castes:
   - CMXenoSpitter
   components:
-  - type: CMUMutationWetClaws
-    fireStacks: 2
+  - type: CMUMutationWetSpit
 
 - type: cmuXenoMutation
   id: CMUMutationFarSting
