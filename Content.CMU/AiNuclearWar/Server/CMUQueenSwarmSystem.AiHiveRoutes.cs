@@ -186,13 +186,6 @@ public sealed partial class CMUQueenSwarmSystem
             shared.Points.AddRange(RoutePoints(path));
             if (!TerminatingOrDeleted(grid))
                 NoteTiles(shared, grid, path);
-            var last = shared.Start.Position;
-            foreach (var point in shared.Points)
-            {
-                var position = _transform.ToMapCoordinates(point).Position;
-                shared.Length += (position - last).Length();
-                last = position;
-            }
         }
         else
         {

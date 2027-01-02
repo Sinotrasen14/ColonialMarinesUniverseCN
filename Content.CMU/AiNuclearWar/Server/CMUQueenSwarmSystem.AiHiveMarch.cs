@@ -47,9 +47,25 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
 
         pack.Launched = hurry;
-        for (var i = 0; i < joining.Count; i++)
+        AddMarchers(pack, joining, 0);
+        return true;
+    }
+
+    /// <summary>Adds members to the pack that still gathers for an attack on a target.</summary>
+    /// <returns>False if there is none, or no place left in it.</returns>
+    public bool JoinMarch(List<EntityUid> members, EntityUid quarry)
+    {
+        if (_packs.Gathering(quarry, out var count) is not { } pack || count >= LargestPack)
+            return false;
+
+        AddMarchers(pack, members.Where(member => _packs.CanJoin(pack, member)).Take(LargestPack - count).ToList(), count);
+        return true;
+    }
+
+    private void AddMarchers(AdminXenoPack pack, List<EntityUid> joining, int count)
+    {
+        foreach (var member in joining)
         {
-            var member = joining[i];
             if (!TryComp(member, out CMUSwarmAgentComponent? agent) || EnsureFightKit(member) is not { } brain)
                 continue;
 
@@ -58,9 +74,7 @@ public sealed partial class CMUQueenSwarmSystem
             RemComp<CMUSwarmRouteComponent>(member);
             HandOver(member, agent, brain);
             _fights.StartMarch(member, brain);
-            _packs.Join(pack, member, i / WingSize);
+            _packs.Join(pack, member, count++ / WingSize);
         }
-
-        return true;
     }
 }

@@ -53,6 +53,4 @@ public sealed partial class CMUSwarmOrderFlagComponent : Component
     [DataField, AutoNetworkedField] public EntityUid? Hive;
     [DataField, AutoNetworkedField] public CMUSwarmOrderKind Kind;
     [DataField, AutoNetworkedField] public int Number;
-    /// <summary>CNCMU: the squad of the AI hive that gathers here, or 0. Each has its own color.</summary>
-    [DataField, AutoNetworkedField] public int Squad;
 }

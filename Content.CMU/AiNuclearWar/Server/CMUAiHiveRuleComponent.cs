@@ -220,19 +220,6 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     /// <summary>The shared order of everyone sent after the same target.</summary>
     public readonly Dictionary<EntityUid, CMUSwarmOrder> Hunts = new();
 
-    /// <summary>Most squads that gather at a time to attack from different sides. One for no squads at all.</summary>
-    [DataField]
-    public int MaxSquads = 3;
-
-    /// <summary>Seconds the first squad in place waits for the others.</summary>
-    [DataField]
-    public float SquadWait = 30;
-
-    public readonly List<CMUAiSquad> Squads = new();
-
-    /// <summary>Raiders that attack on their own, and until when they do so however far they have to go.</summary>
-    public readonly Dictionary<EntityUid, TimeSpan> Attacking = new();
-
     /// <summary>When another pack may be sent after each target.</summary>
     public readonly Dictionary<EntityUid, TimeSpan> NextPacks = new();
 
@@ -268,8 +255,6 @@ public sealed partial class CMUAiHiveRuleComponent : Component
         CMUAiHiveSetting.Health => Health,
         CMUAiHiveSetting.WaveShare => WaveShare,
         CMUAiHiveSetting.WaveSwing => WaveSwing,
-        CMUAiHiveSetting.MaxSquads => MaxSquads,
-        CMUAiHiveSetting.SquadWait => SquadWait,
         _ => 0,
     };
 
@@ -321,12 +306,6 @@ public sealed partial class CMUAiHiveRuleComponent : Component
                 break;
             case CMUAiHiveSetting.WaveSwing:
                 WaveSwing = value;
-                break;
-            case CMUAiHiveSetting.MaxSquads:
-                MaxSquads = (int) MathF.Round(value);
-                break;
-            case CMUAiHiveSetting.SquadWait:
-                SquadWait = value;
                 break;
         }
     }

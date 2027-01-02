@@ -909,6 +909,7 @@ public sealed class CMUAiHiveTest : GameTest
         var map = await Pair.CreateTestMap();
         var xenos = new List<EntityUid>();
         EntityUid target = default;
+        EntityUid late = default;
         AdminXenoPack pack = default!;
         await Server.WaitAssertion(() =>
         {
@@ -920,7 +921,7 @@ public sealed class CMUAiHiveTest : GameTest
                 SEntMan.SpawnEntity("WallSolid", map.GridCoords.Offset(new Vector2(0.5f, y + 0.5f)));
 
             var order = swarm.HuntMob(target);
-            for (var i = 0; i < 4; i++)
+            for (var i = 0; i < 5; i++)
             {
                 var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-12.5f, i * 2 - 2.5f)));
                 var xeno = swarm.SpawnMember(hive, home, "CMXenoWarrior")!.Value;
@@ -930,6 +931,9 @@ public sealed class CMUAiHiveTest : GameTest
                 xenos.Add(xeno);
             }
 
+            late = xenos[^1];
+            xenos.Remove(late);
+            Assert.That(swarm.JoinMarch([late], target), Is.False, "There is no pack yet.");
             Assert.That(swarm.StartMarch(xenos, target, false), Is.EqualTo(!walled));
             Assert.That(xenos.All(swarm.IsFighting), Is.EqualTo(!walled));
             if (walled)
@@ -947,6 +951,11 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(pack.Assembly, Is.Not.Null);
             Assert.That(pack.Launched, Is.False);
             Assert.That(pack.Goal, Is.EqualTo(new Vector2i(12, 0)));
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            Assert.That(swarm.JoinMarch([late], target), Is.True);
+            Assert.That(SEntMan.GetComponent<CMUAdminXenoComponent>(late).Pack, Is.EqualTo(pack), "It still gathers.");
+            xenos.Add(late);
             Server.System<SharedTransformSystem>().SetCoordinates(target, map.GridCoords.Offset(new Vector2(12.5f, 5.5f)));
         });
 
@@ -1142,26 +1151,6 @@ public sealed class CMUAiHiveTest : GameTest
         await Pair.RunSeconds(6);
         await Server.WaitAssertion(() =>
             Assert.That(SEntMan.GetComponent<SensorTowerComponent>(tower).State, Is.EqualTo(SensorTowerState.Weld)));
-    }
-
-    [Test]
-    public void SquadsAttackFromDifferentSides()
-    {
-        Assert.That(CMUAttackAngles.Squads(2, 3, 3), Is.EqualTo(1));
-        Assert.That(CMUAttackAngles.Squads(7, 3, 3), Is.EqualTo(2));
-        Assert.That(CMUAttackAngles.Squads(40, 3, 3), Is.EqualTo(3));
-        Assert.That(CMUAttackAngles.Between(0.1f, MathF.Tau - 0.1f), Is.EqualTo(0.2f).Within(0.001f));
-
-        const float front = 1;
-        var sides = Enumerable.Range(0, 8).Select(i => front + i * MathF.Tau / 8).ToList();
-        var used = new List<float>();
-        for (var i = 0; i < 3; i++)
-            used.Add(CMUAttackAngles.Pick(used, sides, front)!.Value);
-
-        Assert.That(CMUAttackAngles.Between(used[0], front), Is.EqualTo(0).Within(0.001f));
-        Assert.That(CMUAttackAngles.Between(used[1], front), Is.EqualTo(MathF.PI).Within(0.001f));
-        Assert.That(CMUAttackAngles.Between(used[2], front), Is.EqualTo(MathF.PI / 2).Within(0.001f));
-        Assert.That(CMUAttackAngles.Pick(used, new List<float>(), front), Is.Null);
     }
 
     [Test]

@@ -52,6 +52,26 @@ public sealed partial class CMUXenoPackSystem
         return OrderPack(pack, new List<EntityUid>(), CMUXenoOrder.Assault, goal, "Auto", MarchReach) ? pack : null;
     }
 
+    /// <summary>The pack that still gathers for an attack on this target, and how many are in it.</summary>
+    public AdminXenoPack? Gathering(EntityUid quarry, out int members)
+    {
+        members = 0;
+        AdminXenoPack? gathering = null;
+        var query = EntityQueryEnumerator<CMUAdminXenoComponent>();
+        while (query.MoveNext(out _, out var member))
+        {
+            var pack = member.Pack;
+            if (!pack.AiHive || pack.Launched || pack.Quarry != quarry || pack.Until <= _clock.CurTime ||
+                gathering != null && gathering != pack)
+                continue;
+
+            gathering = pack;
+            members++;
+        }
+
+        return gathering;
+    }
+
     /// <summary>Whether it stands where it can walk to the target from.</summary>
     public bool CanJoin(AdminXenoPack pack, EntityUid uid) =>
         Transform(uid).GridUid == pack.Grid && MarchGround(pack)?.Contains(PositionOf(uid)) == true;

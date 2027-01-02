@@ -108,7 +108,6 @@ public sealed class CMUSwarmSharedRoute
     /// <summary>The tiles in between, on this grid.</summary>
     public readonly List<Vector2i> Tiles = new();
     public EntityUid Grid;
-    public float Length;
     /// <summary>What has to be broken at the end of the way.</summary>
     public EntityCoordinates? Obstacle;
     /// <summary>It was planned by someone who breaks what is in the way.</summary>

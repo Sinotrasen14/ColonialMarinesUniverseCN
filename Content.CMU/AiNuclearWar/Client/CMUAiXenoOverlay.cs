@@ -40,7 +40,6 @@ public sealed partial class CMUAiXenoOverlaySystem : EntitySystem
         }
 
         _overlay.Xenos = ev.Xenos;
-        _overlay.Squads = ev.Squads;
         _overlay.Deaths = ev.Deaths;
     }
 
@@ -55,8 +54,8 @@ public sealed partial class CMUAiXenoOverlaySystem : EntitySystem
 }
 
 /// <summary>
-///     Writes what each AI xeno does below it, with a line to where it is headed. Squads have a flag where they gather
-///     and a line to their target. Skulls are where xenos lately died, which others go around.
+///     Writes what each AI xeno does below it, with a line to where it is headed. Skulls are where xenos
+///     lately died, which others go around.
 /// </summary>
 public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache resources) : Overlay
 {
@@ -67,21 +66,13 @@ public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache res
     /// <summary>Tiles the skull is wide and high.</summary>
     private const float SkullSize = 1;
 
-    /// <summary>Tiles the flag is wide and high.</summary>
-    private const float FlagSize = 1.5f;
-
-    /// <summary>Where the foot of the pole is in the sprite, as a share of its size.</summary>
-    private static readonly Vector2 FlagFoot = new(4.5f / 16, 15f / 16);
-
     private readonly SharedTransformSystem _transform = entities.System<SharedTransformSystem>();
     private readonly Font _font = new VectorFont(resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 10);
 
-    // Both are grey, to be colored.
-    private readonly Texture _flag = resources.GetResource<RSIResource>(Marks).RSI["flag"].Frame0;
+    // It is grey, to be colored.
     private readonly Texture _skull = resources.GetResource<RSIResource>(Marks).RSI["death"].Frame0;
 
     public List<CMUAiXenoStatus> Xenos = new();
-    public List<CMUAiSquadStatus> Squads = new();
     public List<CMUAiDeathStatus> Deaths = new();
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
@@ -121,23 +112,6 @@ public sealed class CMUAiXenoOverlay(IEntityManager entities, IResourceCache res
                 args.ScreenHandle.DrawLine(screen, args.ViewportControl.WorldToScreen(status.Goal), LineColor);
 
             Write(args.ScreenHandle, screen, status.Text, Color.White);
-        }
-
-        foreach (var squad in Squads)
-        {
-            if (squad.Map != args.MapId)
-                continue;
-
-            var color = CMUAiSquadColors.Get(squad.Number);
-            var foot = args.ViewportControl.WorldToScreen(squad.Position);
-            args.ScreenHandle.DrawLine(foot, args.ViewportControl.WorldToScreen(squad.Target), color.WithAlpha(0.6f));
-            if (!args.WorldAABB.Enlarged(2).Contains(squad.Position))
-                continue;
-
-            var tile = (args.ViewportControl.WorldToScreen(squad.Position + Vector2.UnitX) - foot).Length();
-            var size = new Vector2(tile * FlagSize);
-            args.ScreenHandle.DrawTextureRect(_flag, UIBox2.FromDimensions(foot - size * FlagFoot, size), color);
-            Write(args.ScreenHandle, foot, squad.Text, color);
         }
     }
 

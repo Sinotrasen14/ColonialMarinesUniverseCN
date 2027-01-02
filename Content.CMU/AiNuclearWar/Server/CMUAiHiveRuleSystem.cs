@@ -418,7 +418,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             raiders.Add(xeno);
         }
 
-        OrderRaiders(rule, raiders, objectives.Count > 0 ? objectives : humans, humans, objectives.Count > 0, war.Deadline != null);
+        OrderRaiders(rule, raiders, objectives.Count > 0 ? objectives : humans, objectives.Count > 0, war.Deadline != null);
         foreach (var objective in objectives)
             _swarm.TryUseObject(rule.Xenos.Keys, objective);
     }
