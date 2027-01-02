@@ -15,12 +15,13 @@ public readonly record struct CMUDynamicBalanceValues(
     int GovforPerTierThree,
     int GovforPerXeno,
     int GovforForQueen,
+    int QueenSeverChance,
     bool AutoBalance,
     int BalanceArmor,
     float ShiftStep,
     CMUBalanceWeights Weights)
 {
-    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5, 18, true, 5, 0.2f,
+    public static readonly CMUDynamicBalanceValues Default = new(1f, 1f, 1f, true, 10, false, 15, 5, 18, 0, true, 5, 0.2f,
         CMUBalanceWeights.Default);
 
     public const int MaxRespawnMinutes = 120;
@@ -32,7 +33,7 @@ public readonly record struct CMUDynamicBalanceValues(
     public bool IsValid => IsMultiplier(DamageReceived) && IsMultiplier(Speed) && IsMultiplier(DamageDealt) &&
         RespawnMinutes is >= 0 and <= MaxRespawnMinutes &&
         GovforPerTierThree is >= 0 and <= MaxGovforPerSlot && GovforPerXeno is >= 0 and <= MaxGovforPerSlot &&
-        GovforForQueen is >= 0 and <= MaxGovforPerSlot &&
+        GovforForQueen is >= 0 and <= MaxGovforPerSlot && QueenSeverChance is >= 0 and <= 100 &&
         BalanceArmor is >= 0 and <= MaxBalanceArmor &&
         float.IsFinite(ShiftStep) && ShiftStep is >= 0f and <= MaxShiftStep && Weights.IsValid;
 

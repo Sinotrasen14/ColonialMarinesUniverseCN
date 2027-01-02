@@ -79,6 +79,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
     private readonly LineEdit _tierThree = new() { MinWidth = 95 };
     private readonly LineEdit _xenoSlots = new() { MinWidth = 95 };
     private readonly LineEdit _queenGovfor = new() { MinWidth = 95 };
+    private readonly LineEdit _queenSever = new() { MinWidth = 95 };
     private readonly Label _verdict = new();
     // GridContainer swaps the two separations when it places its children, so unless they are equal the rows run over
     // whatever is below the table.
@@ -127,6 +128,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-govfor-per-tier-three", _tierThree));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-govfor-per-xeno", _xenoSlots));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-govfor-for-queen", _queenGovfor));
+        root.AddChild(CreateFactorRow("cmu-dynamic-balance-queen-sever", _queenSever));
         root.AddChild(CreateFactorRow("cmu-dynamic-balance-respawn-minutes", _respawnMinutes));
         root.AddChild(_respawnEnabled);
         root.AddChild(_eordEnabled);
@@ -360,6 +362,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         _tierThree.Text = values.GovforPerTierThree.ToString(CultureInfo.InvariantCulture);
         _xenoSlots.Text = values.GovforPerXeno.ToString(CultureInfo.InvariantCulture);
         _queenGovfor.Text = values.GovforForQueen.ToString(CultureInfo.InvariantCulture);
+        _queenSever.Text = values.QueenSeverChance.ToString(CultureInfo.InvariantCulture);
     }
 
     private void Apply()
@@ -371,6 +374,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
             !int.TryParse(_tierThree.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var tierThree) ||
             !int.TryParse(_xenoSlots.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var xenoSlots) ||
             !int.TryParse(_queenGovfor.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var queenGovfor) ||
+            !int.TryParse(_queenSever.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var queenSever) ||
             !int.TryParse(_balanceArmor.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var balanceArmor) ||
             !float.TryParse(_shiftStep.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var shiftStep) ||
             !TryGetPoints(_ground, out var ground) || !TryGetPoints(_ship, out var ship) ||
@@ -383,7 +387,7 @@ public sealed class CMUDynamicBalanceWindow : DefaultWindow
         }
 
         var values = new CMUDynamicBalanceValues(received, speed, dealt, _respawnEnabled.Pressed, respawnMinutes, _eordEnabled.Pressed,
-            tierThree, xenoSlots, queenGovfor, _autoBalance.Pressed, balanceArmor, shiftStep,
+            tierThree, xenoSlots, queenGovfor, queenSever, _autoBalance.Pressed, balanceArmor, shiftStep,
             new CMUBalanceWeights(ground, ship, one, two, three, four, mutation));
         if (!values.IsValid)
         {

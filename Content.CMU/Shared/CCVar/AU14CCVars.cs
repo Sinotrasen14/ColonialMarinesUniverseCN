@@ -74,6 +74,10 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<int> GovforForQueen =
         CVarDef.Create("cmu.govfor_for_queen", 18, CVar.SERVERONLY);
 
+    /// <summary>Percent chance that a Queen's melee hit takes off an arm or a leg, whatever its damage.</summary>
+    public static readonly CVarDef<int> QueenSeverChance =
+        CVarDef.Create("cmu.queen_sever_chance", 0, CVar.SERVERONLY);
+
     /// <summary>Whether Nuclear War and Crash shift the xeno multipliers against the side that is ahead.</summary>
     public static readonly CVarDef<bool> AutoBalance =
         CVarDef.Create("cmu.auto_balance", true, CVar.SERVERONLY);

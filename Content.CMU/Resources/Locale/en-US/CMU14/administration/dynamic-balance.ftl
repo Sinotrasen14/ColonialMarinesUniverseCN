@@ -5,6 +5,7 @@ cmu-dynamic-balance-damage-dealt = Xenomorph melee damage multiplier
 cmu-dynamic-balance-govfor-per-tier-three = Govfor per tier 3 slot (Nuclear War, Crash; 0 = 20% of the hive)
 cmu-dynamic-balance-govfor-per-xeno = Govfor per xeno slot (Nuclear War, Crash; 0 = no limit)
 cmu-dynamic-balance-govfor-for-queen = Living govfor to exceed before a Queen is allowed (Nuclear War, Crash; stays allowed for the round, 0 = always)
+cmu-dynamic-balance-queen-sever = Chance of a Queen's melee hit to sever a limb (%, 0 = off)
 cmu-dynamic-balance-respawn-minutes = Respawn wait after death (minutes)
 cmu-dynamic-balance-respawn-enabled = Allow respawning after death
 cmu-dynamic-balance-eord-enabled = Enable EORD (deathmatch ghosts can join at any time)
@@ -15,7 +16,7 @@ cmu-dynamic-balance-eord-drafted = Sending { $count } players to EORD.
 cmu-dynamic-balance-eord-draft-failed = Could not send anyone: EORD is not open, or its arena failed to load.
 cmu-dynamic-balance-apply = Apply
 cmu-dynamic-balance-reset = Reset to defaults
-cmu-dynamic-balance-invalid = Enter modifiers from 0 to 10 and whole numbers: minutes from 0 to 120, govfor per slot and for a Queen from 0 to 100, points from 0 to 1000, armor from 0 to 50, the change per minute from 0 to 2.
+cmu-dynamic-balance-invalid = Enter modifiers from 0 to 10 and whole numbers: minutes from 0 to 120, govfor per slot and for a Queen from 0 to 100, sever chance from 0 to 100, points from 0 to 1000, armor from 0 to 50, the change per minute from 0 to 2.
 cmu-dynamic-balance-score-title = Balance score
 cmu-dynamic-balance-score-none = Only shown during Nuclear War and Crash.
 cmu-dynamic-balance-score-even = Even

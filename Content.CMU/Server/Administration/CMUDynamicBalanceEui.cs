@@ -60,6 +60,7 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         _config.GetCVar(AU14CCVars.GovforPerTierThreeSlot),
         _config.GetCVar(AU14CCVars.GovforPerXenoSlot),
         _config.GetCVar(AU14CCVars.GovforForQueen),
+        _config.GetCVar(AU14CCVars.QueenSeverChance),
         _config.GetCVar(AU14CCVars.AutoBalance),
         _config.GetCVar(AU14CCVars.XenoBalanceArmor),
         _config.GetCVar(AU14CCVars.BalanceShiftStep),
@@ -104,6 +105,7 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
                 _config.SetCVar(AU14CCVars.GovforPerTierThreeSlot, values.GovforPerTierThree);
                 _config.SetCVar(AU14CCVars.GovforPerXenoSlot, values.GovforPerXeno);
                 _config.SetCVar(AU14CCVars.GovforForQueen, values.GovforForQueen);
+                _config.SetCVar(AU14CCVars.QueenSeverChance, values.QueenSeverChance);
                 _config.SetCVar(AU14CCVars.AutoBalance, values.AutoBalance);
                 _config.SetCVar(AU14CCVars.XenoBalanceArmor, values.BalanceArmor);
                 _config.SetCVar(AU14CCVars.BalanceShiftStep, values.ShiftStep);
