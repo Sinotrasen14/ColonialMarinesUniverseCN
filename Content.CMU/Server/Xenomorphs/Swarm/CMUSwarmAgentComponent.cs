@@ -105,6 +105,9 @@ public sealed class CMUSwarmSharedRoute
     public TimeSpan PlannedAt;
     /// <summary>Empty while it is being planned, or when there was no way.</summary>
     public readonly List<EntityCoordinates> Points = new();
+    /// <summary>The tiles in between, on this grid.</summary>
+    public readonly List<Vector2i> Tiles = new();
+    public EntityUid Grid;
     public float Length;
     /// <summary>What has to be broken at the end of the way.</summary>
     public EntityCoordinates? Obstacle;

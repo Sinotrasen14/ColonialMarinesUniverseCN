@@ -13,6 +13,14 @@ public sealed partial class CMUSwarmRouteComponent : Component
     public bool Pending;
     public TimeSpan NextRequest;
 
+    /// <summary>The plan its points come from, and how far along that it has got.</summary>
+    public CMUSwarmSharedRoute? Way;
+    public int Step;
+    public TimeSpan NextLook;
+
+    /// <summary>Its way got worse, so it takes another as soon as there is one.</summary>
+    public bool Replan;
+
     /// <summary>Searches in a row that found no way.</summary>
     public int Failures;
 
