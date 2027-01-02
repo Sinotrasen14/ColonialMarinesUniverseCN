@@ -15,8 +15,6 @@ namespace Content.Server.CMU14.Xenomorphs.Swarm;
 /// </summary>
 public sealed partial class CMUQueenSwarmSystem
 {
-    [Dependency] private DialogSystem _dialog = default!;
-
     private static readonly EntProtoId QueenBuilder = "CMUSwarmBuilder";
 
     private const int QueenBuilderBlocks = 1000;
