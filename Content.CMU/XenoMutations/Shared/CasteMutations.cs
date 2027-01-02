@@ -669,7 +669,7 @@ public sealed partial class CMUMutationOnslaughtComponent : Component
     public float CooldownMultiplier = 0.15f;
 }
 
-/// <summary>Super Cut: Scissor Cut hits in all directions after a short delay.</summary>
+/// <summary>Super Cut: Scissor Cut hits in a cross of four directions after a short delay.</summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class CMUMutationSuperCutComponent : Component
 {

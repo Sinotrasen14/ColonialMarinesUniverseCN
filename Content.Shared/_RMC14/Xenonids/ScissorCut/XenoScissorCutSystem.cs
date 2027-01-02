@@ -63,14 +63,14 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
 
         args.Handled = true;
 
-        if (CMUStartSuperCut(xeno)) // CMU14: mutations
-            return;
-
         if (_transform.GetGrid(args.Target) is not { } gridId ||
     !TryComp(gridId, out MapGridComponent? grid))
             return;
 
         var direction = (args.Target.Position - _transform.GetMoverCoordinates(xeno).Position).Normalized().ToAngle() - Angle.FromDegrees(90);
+
+        if (CMUStartSuperCut(xeno, direction)) // CMU14: mutations
+            return;
 
         var xenoCoord = _transform.GetMoverCoordinates(xeno);
         var area = Box2.CenteredAround(xenoCoord.Position, new(1, xeno.Comp.Range)).Translated(new(0, (xeno.Comp.Range / 2) + 0.5f));
@@ -78,8 +78,8 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
         CMUCut(xeno, gridId, grid, rot);
     }
 
-    // CMU14: split from the action, as a mutation cuts another area.
-    private void CMUCut(Entity<XenoScissorCutComponent> xeno, EntityUid gridId, MapGridComponent grid, Box2Rotated rot)
+    // CMU14: split from the action, as a mutation cuts several areas at once.
+    private void CMUCut(Entity<XenoScissorCutComponent> xeno, EntityUid gridId, MapGridComponent grid, params Box2Rotated[] areas)
     {
         var slows = xeno.Comp.AlwaysSlows || HasComp<XenoSuperEmpoweredComponent>(xeno);
 
@@ -90,7 +90,11 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
             return;
 
         _areaHits.Clear();
-        _lookup.GetEntitiesIntersecting(gridId, rot, _areaHits, LookupFlags.Dynamic | LookupFlags.Static);
+        foreach (var area in areas)
+        {
+            _lookup.GetEntitiesIntersecting(gridId, area, _areaHits, LookupFlags.Dynamic | LookupFlags.Static);
+        }
+
         foreach (var ent in _areaHits)
         {
             if (HasComp<DamageOnXenoScissorsComponent>(ent) || HasComp<DestroyOnXenoPierceScissorComponent>(ent))
@@ -180,6 +184,14 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
         if (hitEnt != null)
             _rmcMelee.DoLunge(xeno, hitEnt.Value);
 
+        foreach (var area in areas)
+        {
+            ShowTelegraph(xeno, gridId, grid, area);
+        }
+    }
+
+    private void ShowTelegraph(Entity<XenoScissorCutComponent> xeno, EntityUid gridId, MapGridComponent grid, Box2Rotated rot)
+    {
         var bounds = rot.CalcBoundingBox();
 
         foreach (var tile in _map.GetTilesIntersecting(gridId, grid, rot))

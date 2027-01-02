@@ -409,19 +409,30 @@ namespace Content.Shared._RMC14.Xenonids.Invisibility
 namespace Content.Shared._RMC14.Xenonids.ScissorCut
 {
     [Serializable, NetSerializable]
-    public sealed partial class CMUXenoSuperCutDoAfterEvent : SimpleDoAfterEvent;
+    public sealed partial class CMUXenoSuperCutDoAfterEvent : SimpleDoAfterEvent
+    {
+        /// <summary>Where the first of the four cuts goes, as the rotation of its area.</summary>
+        [DataField]
+        public Angle Direction;
+
+        public CMUXenoSuperCutDoAfterEvent(Angle direction)
+        {
+            Direction = direction;
+        }
+    }
 
     public sealed partial class XenoScissorCutSystem
     {
         [Dependency] private SharedDoAfterSystem _cmuDoAfter = default!;
 
-        /// <summary>Starts a cut in all directions if the xeno has the mutation.</summary>
-        private bool CMUStartSuperCut(EntityUid xeno)
+        /// <summary>Starts a cut in a cross if the xeno has the mutation.</summary>
+        private bool CMUStartSuperCut(EntityUid xeno, Angle direction)
         {
             if (!TryComp(xeno, out CMUMutationSuperCutComponent? super))
                 return false;
 
-            _cmuDoAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, xeno, super.Delay, new CMUXenoSuperCutDoAfterEvent(), xeno)
+            var ev = new CMUXenoSuperCutDoAfterEvent(direction);
+            _cmuDoAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, xeno, super.Delay, ev, xeno)
             {
                 RequireCanInteract = false,
             });
@@ -438,10 +449,15 @@ namespace Content.Shared._RMC14.Xenonids.ScissorCut
             if (_transform.GetGrid(coordinates) is not { } gridId || !TryComp(gridId, out MapGridComponent? grid))
                 return;
 
-            // The reach check leaves a circle of this square.
-            var size = xeno.Comp.Range * 2 + 1;
-            CMUCut(xeno, gridId, grid, new Box2Rotated(
-                Box2.CenteredAround(coordinates.Position, new(size, size)), Angle.Zero, coordinates.Position));
+            var area = Box2.CenteredAround(coordinates.Position, new(1, xeno.Comp.Range))
+                .Translated(new(0, xeno.Comp.Range / 2 + 0.5f));
+            var cross = new Box2Rotated[4];
+            for (var i = 0; i < cross.Length; i++)
+            {
+                cross[i] = new Box2Rotated(area, args.Direction + Angle.FromDegrees(90 * i), coordinates.Position);
+            }
+
+            CMUCut(xeno, gridId, grid, cross);
         }
     }
 }
