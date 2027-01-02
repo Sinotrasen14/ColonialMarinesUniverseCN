@@ -90,7 +90,7 @@
         amount: 6
       - id: AU14ArmorGarbSmallWebbingUPP
         amount: 12
-      - id: AU14ArmorGarbJunglePonchoUPP
+      - id: AU14CamoArmorGarbPoncho
         amount: 40
     - name: Backpack
       entries:
@@ -433,6 +433,12 @@
       - id: AU14BeltMedicBagUPP
         recommended: true
       - id: AU14BeltMedicalUPP
+    - name: Surgical Webbing
+      entries:
+      - id: CMWebbingSurgicalGreen
+        amount: 5
+      - id: CMWebbingSurgicalBlue
+        amount: 5
     - name: General Medical Supplies
       entries:
       - id: CMUSynthBloodPackFull
@@ -1148,12 +1154,16 @@
     sections:
     - name: Weapons
       entries:
+      - id: CMUWeaponRifleType317
+        amount: 2
       - id: RMCWeaponSMGType19
         amount: 2
       - id: RMCWeaponPistolT74
         amount: 2
     - name: Ammunition
       entries:
+      - id: CMUMagazineSMGLW317
+        amount: 12
       - id: RMCMagazineSMGType19
         amount: 12
       - id: RMCMagazinePistolT73
@@ -1417,6 +1427,8 @@
         amount: 10
     - name: special issue firearms
       entries:
+      - id: CMUKitWeaponType317
+        amount: 4
       - id: AU14KitUPPMarksmanType88
         amount: 1
       - id: RMCWeaponRifleType71

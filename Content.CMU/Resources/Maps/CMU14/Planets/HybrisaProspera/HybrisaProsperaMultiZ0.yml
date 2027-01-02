@@ -2389,9 +2389,9 @@ entities:
       id: Hybrisa
     - type: ExplosionAirtightGrid
     - type: RadiationGridResistance
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       weatherEvents:
-      - weatherType: RMCHybrisaRainLight
+      - weatherType: CMUWeatherHybrisaRainLight
         name: Hybrisa Light Rain
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -2400,7 +2400,8 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.04
         duration: 900
-      - weatherType: RMCHybrisaRainVeryLight
+        fireSmotheringStrength: 1
+      - weatherType: CMUWeatherHybrisaRainVeryLight
         name: Hybrisa Very Light Rain
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder

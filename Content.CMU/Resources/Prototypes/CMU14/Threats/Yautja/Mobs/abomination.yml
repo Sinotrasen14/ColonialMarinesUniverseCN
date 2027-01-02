@@ -187,6 +187,7 @@
   - type: RMCActionOrder
     id: CMUXenoPredalienLarva
   - type: YautjaAbominationLarva
+  - type: CMUExcludeFromAdaptability
 
 - type: entity
   parent:
@@ -243,6 +244,7 @@
     hudOffset: -0.15,0.25
     emoteSounds: CMUPredalien
   - type: YautjaAbomination
+  - type: CMUExcludeFromAdaptability
   - type: XenoRegen
     standHealingMultiplier: 0.66
   - type: XenoHeavy

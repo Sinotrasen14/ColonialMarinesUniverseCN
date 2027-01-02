@@ -1,6 +1,7 @@
 using Content.Server.GameTicking;
 using Content.Server.Ghost.Roles;
 using Content.Server.Ghost.Roles.Components;
+using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Dialog;
 using Content.Shared._RMC14.Dropship;
@@ -461,7 +462,7 @@ public sealed partial class LarvaQueueSystem : EntitySystem
             HasComp<ActorComponent>(uid) ||
             _mobState.IsDead(uid) ||
             HasComp<XenoParasiteComponent>(uid) ||
-            HasComp<DropshipHijackerComponent>(uid) && !isQueen ||
+            HasComp<DropshipHijackerComponent>(uid) && !isQueen && !HasComp<CMUXenoShrikeComponent>(uid) || // CMU14: Shrike
             TryComp(uid, out MindContainerComponent? mind) && mind.HasMind)
         {
             return false;

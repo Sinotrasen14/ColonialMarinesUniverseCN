@@ -456,6 +456,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         return AttemptAttack(user, weaponUid, weapon, new LightAttackEvent(GetNetEntity(target), GetNetEntity(weaponUid), GetNetCoordinates(targetXform.Coordinates)), null);
     }
 
+    // CMU14: lets NPCs swing the way players do with the wide swing key.
+    public bool AttemptHeavyAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, EntityCoordinates coordinates, List<EntityUid> targets)
+    {
+        return AttemptAttack(user, weaponUid, weapon, new HeavyAttackEvent(GetNetEntity(weaponUid), GetNetEntityList(targets), GetNetCoordinates(coordinates)), null);
+    }
+
     public bool AttemptDisarmAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, EntityUid target)
     {
         if (!TryComp(target, out TransformComponent? targetXform))
@@ -670,7 +676,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         // For consistency with wide attacks stuff needs damageable.
         if (Deleted(target) ||
-            !HasComp<DamageableComponent>(target) ||
+            (!HasComp<DamageableComponent>(target) && GetClawHull(user, meleeUid, target.Value) == null) || // CMU14
             !TryComp(target, out TransformComponent? targetXform) ||
             // Not in LOS.
             !InRange(user, target.Value, _rmcMelee.GetUserLightAttackRange(user, target, component), session))
@@ -732,6 +738,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             ignoreResistances: resistanceBypass,
             tool: meleeUid,
             impact: GetMeleeImpact(meleeUid, hitEvent, modifiedDamage, heavy: false));
+        damageResult ??= TryClawHull(user, meleeUid, target.Value, modifiedDamage); // CMU14
 
         if (damageResult is { Empty: false } appliedDamage)
         {
@@ -914,6 +921,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             targets.Add(entity);
         }
 
+        AddClawHullTarget(user, meleeUid, entities, targets); // CMU14
+
         // Sawmill.Debug($"Melee damage is {damage.Total} out of {component.Damage.Total}");
 
         // Raise event before doing damage so we can cancel damage if the event is handled
@@ -962,7 +971,9 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                 origin: user,
                 ignoreResistances: resistanceBypass,
                 tool: meleeUid,
-                impact: GetMeleeImpact(meleeUid, hitEvent, modifiedDamage, heavy: true)) ?? new DamageSpecifier();
+                impact: GetMeleeImpact(meleeUid, hitEvent, modifiedDamage, heavy: true))
+                ?? TryClawHull(user, meleeUid, entity, modifiedDamage) // CMU14
+                ?? new DamageSpecifier();
 
             if (damageResult.GetTotal() > FixedPoint2.Zero)
             {

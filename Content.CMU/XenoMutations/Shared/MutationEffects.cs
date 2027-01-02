@@ -48,20 +48,32 @@ public sealed partial class CMUMutationCrushComponent : Component
 /// <summary>Applies the mutation effects both sides predict. Healing, plasma and pheromones run on the server.</summary>
 public sealed partial class CMUMutationEffectsSystem : EntitySystem
 {
+    [Dependency] private CMArmorSystem _armor = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
 
     public override void Initialize()
     {
         SubscribeLocalEvent<CMUMutationCarapaceComponent, CMGetArmorEvent>(OnGetArmor);
+        SubscribeLocalEvent<CMUMutationConditionalArmorComponent, CMGetArmorEvent>(OnGetConditionalArmor);
         SubscribeLocalEvent<CMUMutationCelerityComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
         SubscribeLocalEvent<CMUMutationCelerityComponent, ComponentStartup>(OnCelerityStartup);
         SubscribeLocalEvent<CMUMutationCelerityComponent, ComponentShutdown>(OnCelerityShutdown);
+        SubscribeLocalEvent<CMUMutationZoomiesComponent, CMGetArmorEvent>(OnZoomiesGetArmor);
+        SubscribeLocalEvent<CMUMutationZoomiesComponent, RefreshMovementSpeedModifiersEvent>(OnZoomiesRefreshSpeed);
+        SubscribeLocalEvent<CMUMutationZoomiesComponent, ComponentStartup>(OnZoomiesStartup);
+        SubscribeLocalEvent<CMUMutationZoomiesComponent, ComponentShutdown>(OnZoomiesShutdown);
         SubscribeLocalEvent<CMUMutationCrushComponent, MeleeHitEvent>(OnCrushMeleeHit);
     }
 
     private void OnGetArmor(Entity<CMUMutationCarapaceComponent> ent, ref CMGetArmorEvent args)
     {
         args.XenoArmor += ent.Comp.Armor;
+    }
+
+    private void OnGetConditionalArmor(Entity<CMUMutationConditionalArmorComponent> ent, ref CMGetArmorEvent args)
+    {
+        if (ent.Comp.Active)
+            args.XenoArmor += ent.Comp.Armor;
     }
 
     private void OnRefreshSpeed(Entity<CMUMutationCelerityComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
@@ -82,6 +94,33 @@ public sealed partial class CMUMutationEffectsSystem : EntitySystem
     {
         if (!TerminatingOrDeleted(ent))
             _movement.RefreshMovementSpeedModifiers(ent.Owner);
+    }
+
+    private void OnZoomiesGetArmor(Entity<CMUMutationZoomiesComponent> ent, ref CMGetArmorEvent args)
+    {
+        if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
+            args.XenoArmor -= ent.Comp.ArmorLoss;
+    }
+
+    private void OnZoomiesRefreshSpeed(Entity<CMUMutationZoomiesComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
+    {
+        if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
+            args.ModifySpeed(ent.Comp.SpeedMultiplier, ent.Comp.SpeedMultiplier);
+    }
+
+    private void OnZoomiesStartup(Entity<CMUMutationZoomiesComponent> ent, ref ComponentStartup args)
+    {
+        _movement.RefreshMovementSpeedModifiers(ent.Owner);
+        _armor.UpdateArmorValue((ent, null));
+    }
+
+    private void OnZoomiesShutdown(Entity<CMUMutationZoomiesComponent> ent, ref ComponentShutdown args)
+    {
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        _movement.RefreshMovementSpeedModifiers(ent.Owner);
+        _armor.UpdateArmorValue((ent, null));
     }
 
     private void OnCrushMeleeHit(Entity<CMUMutationCrushComponent> ent, ref MeleeHitEvent args)

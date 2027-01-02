@@ -37,6 +37,9 @@ public sealed partial class TacticalMapSystem
         new ResPath("/Textures/_RMC14/Interface/map_blips.rsi"),
         "enemy_blip");
 
+    internal static bool HasYautjaBlip(TacticalMapComponent map, EntityUid source)
+        => map.YautjaBlips.ContainsKey(source.Id);
+
     public bool TrySetYautjaPreyBlip(EntityUid source, out EntityUid gridId)
     {
         gridId = default;

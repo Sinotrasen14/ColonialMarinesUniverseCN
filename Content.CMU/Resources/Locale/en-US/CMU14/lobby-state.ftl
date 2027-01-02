@@ -40,3 +40,4 @@ cmu-lobby-clock-docked-paused = Round start paused
 cmu-lobby-clock-docked-soon = Round starts soon
 cmu-lobby-clock-docked-now = Round starting now
 cmu-lobby-clock-loading-map = Loading map…
+cmu-lobby-qq-group = QQ group: 133324041

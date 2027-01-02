@@ -59,6 +59,9 @@ namespace Content.Client.Lobby.UI
             CollapseButton.OnPressed += _ => TogglePanel(false);
             ExpandButton.OnPressed += _ => TogglePanel(true);
 
+            // CMU14: the lineup fills the rest of the column.
+            Lineup.OnVisibilityChanged += _ => TutorialVideos.Suppressed = Lineup.Visible;
+
             SetUpLobbyCrt();
         }
 
@@ -91,6 +94,8 @@ namespace Content.Client.Lobby.UI
             // Use the applied theme, including an unsaved options preview.
             var crt = StyleNano.CrtUiEnabled;
             Stylesheet = _stylesheetManager.SheetNano;
+            // CMU14: match the action buttons' label font, which is a different class off-theme.
+            QQGroupLabel.SetOnlyStyleClass(crt ? StyleNano.StyleClassCrtButtonLabel : StyleNano.StyleClassLabelBig);
             CrtLobbyTheme.Apply(MainContainer);
             CharacterPreview.RefreshTheme();
 

@@ -141,6 +141,7 @@ public sealed partial class MindSystem : SharedMindSystem
         }
 
         mind.VisitingEntity = entity;
+        Dirty(mindId, mind); // CMU14: replicate visits as well as returns.
 
         // EnsureComp instead of AddComp to deal with deferred deletions.
         var comp = EnsureComp<VisitingMindComponent>(entity);
@@ -169,10 +170,12 @@ public sealed partial class MindSystem : SharedMindSystem
         if (mind.UserId == null || !_players.TryGetSessionById(mind.UserId.Value, out var session))
             return;
 
-        if (session.AttachedEntity == mind.VisitingEntity)
+        // CMU14: RemoveVisitingEntity cleared VisitingEntity. A detached session still needs its body.
+        // if (session.AttachedEntity == mind.VisitingEntity)
+        var owned = mind.OwnedEntity;
+        if (session.AttachedEntity == owned)
             return;
 
-        var owned = mind.OwnedEntity;
         _players.SetAttachedEntity(session, owned);
 
         if (owned.HasValue)

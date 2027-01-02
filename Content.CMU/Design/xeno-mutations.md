@@ -77,6 +77,8 @@ TGMC 还有「强化」（Enhancement）分类，本地分支里没有定义具�
 
 ## 7. 第一阶段实现情况
 
+> **当前状态（2027-01-02）**：下面的生物质来源已全部关闭（数值为 0，突变之塔不再出现在建造列表）。唯一来源是磁盘：打印机每完成一段，每只异形立即 +2（最多算 15 段，共 30），后来的异形补齐。所有突变每级固定 10 生物质，不再逐个加价。甲壳只有两级：+3 / +6。
+
 - **代码**：`Content.CMU/XenoMutations/`（Shared：突变原型、效果组件和护甲/移速；Server：规则、生物质、吸血）。原型和文本放在 `Content.CMU/Resources` 下的 `Prototypes/CMU14/XenoMutations/xeno_mutations.yml` 和 `Locale/en-US/CMU14/xeno_mutations.ftl`。
 - **挂载**：核战预设的 `rules` 已加入 `CMUXenoMutationsRule`；其他模式可用 `addgamerule CMUXenoMutationsRule`。
 - **购买界面**：用 RMC 现成的选项对话框（和核战蜂巢工程一样），没有单独做 CRT 窗口。

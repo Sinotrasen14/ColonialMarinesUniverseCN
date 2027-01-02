@@ -145,7 +145,8 @@ public sealed partial class RadioSystem : SharedRadioSystem
 
         var currentLanguage = languageProto ?? _language.GetCurrentLanguage(messageSource);
 
-        if (languageProto != null && !languageProto.CanUseRadio)
+        // CMU14: callers without an explicit language still transmit in the speaker's active language.
+        if (!(languageProto ?? _prototype.Index(currentLanguage)).CanUseRadio)
         {
             _messages.Remove(message);
             return;

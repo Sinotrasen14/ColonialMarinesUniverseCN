@@ -152,7 +152,7 @@ public sealed class CardiacSynthKeyCommitTest
     {
         var original = entities.GetComponent<SynthSubverterComponent>(key);
         Assert.That(original.Role, Is.EqualTo(SubversionRole));
-        Assert.That(original.Faction.Id, Is.EqualTo(Faction));
+        Assert.That(original.Faction?.Id, Is.EqualTo(Faction));
         if (repairerLast)
         {
             entities.RemoveComponent<SynthRepairerComponent>(key);

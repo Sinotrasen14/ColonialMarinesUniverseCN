@@ -70,6 +70,14 @@ public sealed partial class AU14CCVars : CVars
     public static readonly CVarDef<int> GovforPerXenoSlot =
         CVarDef.Create("cmu.govfor_per_xeno_slot", 5, CVar.SERVERONLY);
 
+    /// <summary>A hive in Nuclear War and Crash can have a Queen once more than this many govfor were alive at once. 0 for always.</summary>
+    public static readonly CVarDef<int> GovforForQueen =
+        CVarDef.Create("cmu.govfor_for_queen", 18, CVar.SERVERONLY);
+
+    /// <summary>Percent chance that a Queen's melee hit takes off an arm or a leg, whatever its damage.</summary>
+    public static readonly CVarDef<int> QueenSeverChance =
+        CVarDef.Create("cmu.queen_sever_chance", 0, CVar.SERVERONLY);
+
     /// <summary>Whether Nuclear War and Crash shift the xeno multipliers against the side that is ahead.</summary>
     public static readonly CVarDef<bool> AutoBalance =
         CVarDef.Create("cmu.auto_balance", true, CVar.SERVERONLY);
@@ -88,10 +96,10 @@ public sealed partial class AU14CCVars : CVars
 
     // What a living govfor on the planet or elsewhere, and a living xeno of each tier, adds to its side of the balance score.
     public static readonly CVarDef<int> BalancePointsGround =
-        CVarDef.Create("cmu.balance_points_ground", 40, CVar.SERVERONLY);
+        CVarDef.Create("cmu.balance_points_ground", 50, CVar.SERVERONLY);
 
     public static readonly CVarDef<int> BalancePointsShip =
-        CVarDef.Create("cmu.balance_points_ship", 16, CVar.SERVERONLY);
+        CVarDef.Create("cmu.balance_points_ship", 20, CVar.SERVERONLY);
 
     public static readonly CVarDef<int> BalancePointsTierOne =
         CVarDef.Create("cmu.balance_points_tier_one", 180, CVar.SERVERONLY);

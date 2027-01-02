@@ -660,7 +660,7 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
                     || HasComp<KnockedDownComponent>(uid)
                     || HasComp<ThrownItemComponent>(uid)))
             {
-                EndPsychicShield(ent, false, false);
+                CMUDisruptShield(ent);
                 continue;
             }
 
@@ -849,7 +849,7 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
         ref ProjectileHitEvent args)
     {
         EntityCoordinates coords = Transform(args.Target).Coordinates;
-        TryTriggerPsychicBlastProjectile(projectile, coords, args.Shooter);
+        TryTriggerPsychicBlastProjectile(projectile, coords, args.Shooter, args.Target);
     }
 
     private void OnPsychicBlastProjectileFixedDistanceStop(Entity<CMUXenoPsychicBlastProjectileComponent> projectile,
@@ -874,7 +874,8 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
 
     private void TryTriggerPsychicBlastProjectile(Entity<CMUXenoPsychicBlastProjectileComponent> projectile,
         EntityCoordinates coords,
-        EntityUid? shooter)
+        EntityUid? shooter,
+        EntityUid? direct = null)
     {
         if (_net.IsClient && !IsClientSide(projectile))
             return;
@@ -908,12 +909,17 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
                 || (shooter != null && !_xeno.CanAbilityAttackTarget(shooter.Value, target)))
                 continue;
 
-            _damageable.TryChangeDamage(target, projectile.Comp.Damage, origin: shooter, tool: projectile);
+            var drains = CMUDrains(shooter, target, out var drain);
+            if (drain != null)
+                _cmuStamina.DoStaminaDamage(target, projectile.Comp.Damage.GetTotal().Double() * drain.StaminaMultiplier);
+            else
+                _damageable.TryChangeDamage(target, projectile.Comp.Damage, origin: shooter, tool: projectile);
             _slow.TrySlowdown(target, projectile.Comp.Slow);
             // Primary-target knockdown. Matches the crusher charge's ProcessChargeHit calling
             // TryParalyze before the throw so the mob is on the ground when the flight resolves,
             // rather than trying to walk off mid-fling.
-            _stun.TryParalyze(target, projectile.Comp.StunTime, true);
+            if (!drains || target == direct)
+                _stun.TryParalyze(target, projectile.Comp.StunTime, true);
 
             // Outward unit vector from impact through the victim; falls back to the projectile's
             // travel direction when the victim happens to sit exactly on the impact tile.
@@ -1119,7 +1125,7 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
         // detonate handler; identical DetonatePsychicShield call site.
         if (warlock.Comp.PsychicShieldSegments.Count > 0)
         {
-            DetonatePsychicShield(warlock);
+            CMUPressShield(warlock);
             args.Handled = true;
             return;
         }
@@ -1154,7 +1160,7 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
             return;
 
         // Detonating costs nothing; the whole cycle is paid for when the shield goes up.
-        DetonatePsychicShield(warlock);
+        CMUPressShield(warlock);
         args.Handled = true;
     }
 
@@ -2259,12 +2265,13 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
         StopPsychicBlastChannel(warlock);
         if (warlock.Comp.PsychicShieldSegments.Count > 0
             && CMUXenoWarlockSystem.ShouldPsychicShieldApplyMoveCancel(_net.IsClient)
+            && !CMUTryMoveShield(warlock, ref args)
             && CMUXenoWarlockSystem.ShouldPsychicShieldCancelOnMove(args.OldPosition.Position,
                 args.NewPosition.Position,
                 args.ParentChanged,
                 _timing.CurTime,
                 warlock.Comp.PsychicShieldMoveCancelGraceUntil))
-            EndPsychicShield(warlock, false, false);
+            CMUDisruptShield(warlock);
     }
 
     private void OnWarlockStunned(Entity<CMUXenoWarlockComponent> warlock, ref StunnedEvent args)
@@ -2273,7 +2280,7 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
         StopPsychicCrushWindup(warlock);
         StopPsychicCrush(warlock, true);
         if (warlock.Comp.PsychicShieldSegments.Count > 0)
-            EndPsychicShield(warlock, false, false);
+            CMUDisruptShield(warlock);
     }
 
     private void OnWarlockKnockedDown(Entity<CMUXenoWarlockComponent> warlock, ref KnockedDownEvent args)
@@ -2282,7 +2289,7 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
         StopPsychicCrushWindup(warlock);
         StopPsychicCrush(warlock, true);
         if (warlock.Comp.PsychicShieldSegments.Count > 0)
-            EndPsychicShield(warlock, false, false);
+            CMUDisruptShield(warlock);
     }
 
     private void OnWarlockMobStateChanged(Entity<CMUXenoWarlockComponent> warlock, ref MobStateChangedEvent args)
@@ -2303,7 +2310,7 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
     private void OnWarlockThrown(Entity<CMUXenoWarlockComponent> warlock, ref ThrownEvent args)
     {
         if (warlock.Comp.PsychicShieldSegments.Count > 0)
-            EndPsychicShield(warlock, false, false);
+            CMUDisruptShield(warlock);
     }
 
     private void OnWarlockShutdown(Entity<CMUXenoWarlockComponent> warlock, ref ComponentShutdown args)
@@ -2453,8 +2460,8 @@ public sealed partial class CMUXenoWarlockSystem : EntitySystem
     private void OnPsychicShieldRootRefreshSpeed(Entity<CMUXenoPsychicShieldRootComponent> ent,
         ref RefreshMovementSpeedModifiersEvent args)
     {
-        args.ModifySpeed(CMUXenoWarlockSystem.GetPsychicShieldOwnerMoveSpeedMultiplier(),
-            CMUXenoWarlockSystem.GetPsychicShieldOwnerMoveSpeedMultiplier());
+        var speed = CMUShieldSpeed(ent);
+        args.ModifySpeed(speed, speed);
     }
 
     // Mob collision would otherwise displace the warlock while the shield is up, and OnWarlockMove

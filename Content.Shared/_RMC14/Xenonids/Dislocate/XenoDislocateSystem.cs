@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Damage.ObstacleSlamming;
 using Content.Shared._RMC14.Pulling;
@@ -35,6 +36,7 @@ public sealed partial class XenoDislocateSystem : EntitySystem
     [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
     [Dependency] private XenoSystem _xeno = default!;
     [Dependency] private RMCSizeStunSystem _sizeStun = default!;
+    [Dependency] private CMUMutationFlungSystem _cmuFlung = default!; // CMU14
     [Dependency] private RMCObstacleSlammingSystem _obstacleSlamming = default!;
 
     public override void Initialize()
@@ -83,6 +85,7 @@ public sealed partial class XenoDislocateSystem : EntitySystem
                 _rmcMelee.DoLunge(xeno, targetId);
                 _obstacleSlamming.MakeImmune(targetId);
                 _sizeStun.KnockBack(targetId, origin, xeno.Comp.FlingRange, xeno.Comp.FlingRange, 10);
+                _cmuFlung.TryWallBang(xeno, targetId); // CMU14: mutations
 
                 SpawnAttachedTo(xeno.Comp.Effect, targetId.ToCoordinates());
             }

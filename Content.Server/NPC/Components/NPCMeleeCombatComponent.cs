@@ -17,6 +17,12 @@ public sealed partial class NPCMeleeCombatComponent : Component
 
     [ViewVariables]
     public CombatStatus Status = CombatStatus.Normal;
+
+    // CMU14: allow a formation controller to own movement while melee owns the attack.
+    public bool ExternalSteering;
+
+    // CMU14: swing in the direction of a mob, as players do with the wide swing key, instead of clicking on it.
+    public bool WideSwings;
 }
 
 public enum CombatStatus : byte

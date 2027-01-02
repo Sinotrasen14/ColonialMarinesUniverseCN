@@ -38,16 +38,23 @@
     - ActionXenoPheromones
     - CMUActionXenoWordShrike
     - ActionXenoPsychicWhisper
+    - ActionXenoGiveOrder
+    - ActionXenoLeader
+    - ActionXenoManageHive
     - ActionXenoTransferPlasma
     - ActionXenoOrderConstruction
     - ActionXenoPlantWeeds
     - ActionXenoChooseStructure
     - ActionXenoSecreteStructure
     - ActionXenoDevolve
-    tier: 3 # CNCMU: takes a tier 3 slot like the others, and still only one per hive
+    tier: 0 # CNCMU: tier 4 like the Queen and the King, so she takes no tier 3 slot; still only one per hive
+    cmuDisplayTier: 4
+    bypassTierCount: true
+    showInWatchWindowFilter: false
     hudOffset: -0.15,0.2
     unlockAt: 0
   - type: CMUXenoShrike
+  - type: CMUXenoZJump # Only tiers 2 and 3 get it by themselves
   - type: RMCImmuneToFireTileDamage # Still catches fire, but ordinary fire does not hurt it
   - type: XenoEvolutionCapped
     id: CMXenoShrike
@@ -72,6 +79,10 @@
     - HiveClusterXenoConstructionNode
     - HiveRecoveryNodeXenoConstructionNode
     - HivePlasmaTreeXenoConstructionNode
+  # CNCMU: leads the hive while there is no Queen
+  - type: DropshipHijacker
+  - type: ManageHive
+  - type: HiveLeaderGranter
   - type: XenoAcid
   - type: XenoDevour
   - type: XenoPheromones

@@ -311,8 +311,29 @@ public sealed class CMUTelevisionWindow : DefaultWindow
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
-        if (_eye == null && _eyeNet != null)
-            TryAttachEye();
+        RefreshEye();
+    }
+
+    internal void RefreshEye()
+    {
+        if (_eyeNet == null)
+            return;
+
+        // A busy channel can leave visibility and return with a replacement eye
+        // without any change to the directory or the selected network entity.
+        if (_eye is { } current)
+        {
+            if (_entities.TryGetComponent(current, out EyeComponent? eye) &&
+                eye.Eye != null && ReferenceEquals(_viewport.Eye, eye.Eye))
+                return;
+
+            if (_entities.EntityExists(current))
+                _eyeLerping.RemoveEye(current);
+            _eye = null;
+            _viewport.Eye = new FixedEye();
+        }
+
+        TryAttachEye();
     }
 
     protected override void ExitedTree()

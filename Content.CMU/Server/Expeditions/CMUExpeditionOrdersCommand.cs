@@ -125,7 +125,9 @@ public sealed partial class CMUExpeditionOrdersCommand : LocalizedEntityCommands
         var query = EntityManager.EntityQueryEnumerator<CMUExpeditionAgentComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var agent, out var transform))
         {
-            if (transform.MapUid != map || agent.Squad != squad || !_agents.CanOrderSquadMember(uid)) continue;
+            if (agent.Squad != squad || !_agents.CanOrderSquadMember(uid) ||
+                transform.MapUid != map && (action != "assault" || !_agents.CanReachAssaultMap(uid, map, out _)))
+                continue;
             if (action is "guard" or "move" or "assault" or "patrol-add")
             {
                 if (!_agents.OrderSquadPoint(uid, new EntityCoordinates(map, position), action, reserved, facing)) continue;

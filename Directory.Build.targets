@@ -19,4 +19,6 @@
   <Import Project="$(MSBuildThisFileDirectory)Content.CMU/Mentorship/Mentorship.targets" />
   <!-- CMU14: compile the notice shown on readying up or joining in its matching assemblies. -->
   <Import Project="$(MSBuildThisFileDirectory)Content.CMU/Notify/Notify.targets" />
+  <!-- CNCMU: compile the AI hive of Nuclear War in its matching assemblies. -->
+  <Import Project="$(MSBuildThisFileDirectory)Content.CMU/AiNuclearWar/AiNuclearWar.targets" />
 </Project>

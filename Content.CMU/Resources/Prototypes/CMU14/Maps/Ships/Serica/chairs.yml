@@ -1,0 +1,87 @@
+# The source landmark spawns five chairs, with each additional seat raised
+# three pixels and shifted one pixel east. The last one is a normal CM chair.
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaChairStack
+  abstract: true
+  name: stack of folding chairs
+  components:
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        layer: [MachineLayer]
+        mask: [MachineMask]
+  - type: Sprite
+    sprite: _RMC14/Structures/Furniture/folding_chair.rsi
+    noRot: true
+
+- type: entity
+  parent: CMUSericaChairStack
+  id: CMUSericaChairStack2
+  suffix: USS Serica, 2
+  components:
+  - type: CMUSericaChairStack
+    next: CMChair
+  - type: Sprite
+    layers:
+    - state: chair
+    - state: chair
+      offset: 0.03125,0.09375
+
+- type: entity
+  parent: CMUSericaChairStack
+  id: CMUSericaChairStack3
+  suffix: USS Serica, 3
+  components:
+  - type: CMUSericaChairStack
+    next: CMUSericaChairStack2
+  - type: Sprite
+    layers:
+    - state: chair
+    - state: chair
+      offset: 0.03125,0.09375
+    - state: chair
+      offset: 0.0625,0.1875
+
+- type: entity
+  parent: CMUSericaChairStack
+  id: CMUSericaChairStack4
+  suffix: USS Serica, 4
+  components:
+  - type: CMUSericaChairStack
+    next: CMUSericaChairStack3
+  - type: Sprite
+    layers:
+    - state: chair
+    - state: chair
+      offset: 0.03125,0.09375
+    - state: chair
+      offset: 0.0625,0.1875
+    - state: chair
+      offset: 0.09375,0.28125
+
+- type: entity
+  parent: CMUSericaChairStack
+  id: CMUSericaChairStack5
+  suffix: USS Serica, 5
+  components:
+  - type: CMUSericaChairStack
+    next: CMUSericaChairStack4
+  - type: Sprite
+    layers:
+    - state: chair
+    - state: chair
+      offset: 0.03125,0.09375
+    - state: chair
+      offset: 0.0625,0.1875
+    - state: chair
+      offset: 0.09375,0.28125
+    - state: chair
+      offset: 0.125,0.375

@@ -10,7 +10,7 @@ public sealed partial class CMUFobCollisionSystem : EntitySystem
     [Dependency] private CollisionWakeSystem _collisionWake = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
 
-    public void SetBlocking(EntityUid uid, bool blocking, CollisionGroup deployedLayer)
+    public void SetBlocking(EntityUid uid, bool blocking, CollisionGroup deployedLayer, bool walkable = false)
     {
         if (!TryComp<FixturesComponent>(uid, out var fixtures))
             return;
@@ -23,7 +23,7 @@ public sealed partial class CMUFobCollisionSystem : EntitySystem
             _physics.SetHard(uid, fixture, true, fixtures);
             _physics.SetCollisionLayer(uid, id, fixture, blocking ? (int) deployedLayer : 0, manager: fixtures);
             _physics.SetCollisionMask(uid, id, fixture,
-                blocking ? (int) deployedLayer : (int) CollisionGroup.ItemMask, manager: fixtures);
+                blocking ? (walkable ? 0 : (int) deployedLayer) : (int) CollisionGroup.ItemMask, manager: fixtures);
         }
     }
 }

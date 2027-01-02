@@ -1,6 +1,7 @@
 using Content.Shared.CMU14.Dropship.Cas;
 using Content.Shared.Popups;
 using Content.Shared.CMU14.Guidance;
+using Content.Shared.CMU14.Fighter;
 using Content.Shared.Explosion.EntitySystems;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
@@ -24,6 +25,7 @@ public abstract partial class SharedDropshipWeaponSystem
         else if (mark is not { } id || TerminatingOrDeleted(id) || HasComp<CMUCommittedCasMarkComponent>(id) ||
                  HasComp<CMUCasFalloutComponent>(id) || HasComp<CMUAircraftFlareComponent>(id) ||
                  !HasComp<CMUCasReportReferenceComponent>(id) &&
+                 !IsLiveAircraftLaser(ship, id) &&
                  (!TryComp(id, out DropshipTargetComponent? signal) || !signal.IsTargetableByWeapons))
             reason = "cmu-cas-new-mark";
         else if (TryComp(id, out CMUCasReportReferenceComponent? reference) &&
@@ -39,6 +41,13 @@ public abstract partial class SharedDropshipWeaponSystem
         if (mark is { } target && !HasComp<CMUCasReportReferenceComponent>(target))
             EnsureComp<CMUCommittedCasMarkComponent>(target);
         return true;
+    }
+
+    private bool IsLiveAircraftLaser(EntityUid ship, EntityUid mark)
+    {
+        return TryComp(mark, out FighterLaserComponent? laser) && laser.Aircraft == ship &&
+            laser.ExpiresAt > _timing.CurTime && TryComp(laser.Seat, out FighterSeatComponent? seat) &&
+            seat.Aircraft == ship && seat.Occupant != null && seat.Laser == mark;
     }
 
     private static bool CMUUtilityRound(DropshipAmmoComponent ammo)

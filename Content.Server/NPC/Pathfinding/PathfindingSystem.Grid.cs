@@ -522,6 +522,7 @@ public sealed partial class PathfindingSystem
                         var collisionMask = 0x0;
                         var collisionLayer = 0x0;
                         var damage = 0f;
+                        var (blocked, breachable) = (false, true); // CNCMU
 
                         foreach (var (ent, xform, fixtures) in fixtureList)
                         {
@@ -565,6 +566,10 @@ public sealed partial class PathfindingSystem
                             if (!colliding)
                                 continue;
 
+                            // CNCMU: remember where the AI hive can break through.
+                            blocked = true;
+                            breachable = breachable && IsBreachable(ent);
+
                             if (_accessReaderQuery.HasComponent(ent))
                             {
                                 flags |= PathfindingBreadcrumbFlag.Access;
@@ -597,7 +602,9 @@ public sealed partial class PathfindingSystem
                         var crumb = new PathfindingBreadcrumb()
                         {
                             Coordinates = new Vector2i(xOffset, yOffset),
-                            Data = new PathfindingData(flags, collisionLayer, collisionMask, damage),
+                            // CNCMU: Data = new PathfindingData(flags, collisionLayer, collisionMask, damage),
+                            Data = new PathfindingData(blocked && breachable ? flags | PathfindingBreadcrumbFlag.Breach : flags,
+                                collisionLayer, collisionMask, damage),
                         };
 
                         points[xOffset, yOffset] = crumb;

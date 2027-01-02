@@ -42,6 +42,13 @@ public sealed class CMUFirstDeploymentSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<DropshipLaunchedFromWarshipEvent>(OnDropshipLaunchedFromWarship);
+        SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLanded);
+    }
+
+    private void OnDropshipLanded(ref DropshipLandedOnPlanetEvent ev)
+    {
+        var landed = new CMUPlanetfallEvent(ev.Dropship.Owner);
+        RaiseLocalEvent(ref landed);
     }
 
     private void OnDropshipLaunchedFromWarship(ref DropshipLaunchedFromWarshipEvent ev)

@@ -1,0 +1,108 @@
+# Nuclear War against a hive without players. The code is in Content.CMU/AiNuclearWar.
+- type: gamePreset
+  id: NuclearWarAI
+  alias: [nuclearwarai, nwai]
+  name: cmu-ai-nw-title
+  description: cmu-ai-nw-description
+  showInVote: true
+  allowDiggingDown: false
+  requiresGovforVote: true
+  dropshipFabricatorStartingPoints: 12000
+  supportedPlanets:
+  - CMUPlanetFortMcNeilNuclear
+  - CMUPlanetSolarisRidgeNuclear
+  - CMUPlanetChancesClaimNuclear
+  - CMUPlanetPortNereidNuclear
+  - CMUPlanetLV624Nuclear
+  rules:
+  - PlatoonSpawn
+  - RemoveAllJobs
+  - AddGovfor
+  - AddGovforAuxiliaryStaffDistress
+  - CMUNuclearWarRule
+  - CMUAiHiveRule
+  - CMUEordRule
+
+- type: entity
+  parent: BaseGameRule
+  id: CMUAiHiveRule
+  components:
+  - type: CMUAiHiveRule
+    core: CMUAiHiveCore
+    # Per living human player on the planet, up to maxHumans. The weeders and builders come on top.
+    raidersPerHuman: 0.75
+    guardsPerHuman: 0.25
+    patrolsPerHuman: 0.25
+    maxHumans: 40
+    health: 0.3
+    waveInterval: 60
+    # Progress goes from 0 to 100: each minute from the first death of an AI xeno, and for each disk stage.
+    # Up to 5 only starters come, from 5 tier one, from 20 tier two, from 50 tier three and from 80 more of it.
+    progressRate: 0.5
+    progressPerStage: 1
+    tierTwoChance: 0.4
+    tierThreeChance: 0.2
+    lateTierThreeChance: 0.4
+    weeder: CMXenoDrone
+    weeders: 2
+    # Walls, doors and traps around the core and the nodes. The hivelord takes over with tier two.
+    builder: CMXenoDrone
+    masterBuilder: CMXenoHivelord
+    builders: 10
+    # These come all at once when the round starts. Those lost are only replaced below the number above.
+    startBuilders: 25
+    maxBlocks: 3000
+    maxTraps: 150
+    nodeSpacing: 7
+    maxNodes: 100
+    # Spitters, venators, praetorians, boilers and sappers keep their distance. Everyone else closes in.
+    starters:
+    - CMXenoDrone
+    tierOne:
+    - CMXenoDrone
+    - CMXenoRunner
+    - CMXenoDefender
+    - CMXenoSentinel
+    tierTwo:
+    - CMXenoWarrior
+    - CMXenoLurker
+    - CMXenoSpitter
+    - CMXenoBull
+    - CMXenoReaper
+    # Both hivelord strains fight: one only places design nodes, and the other plants no weeds.
+    - CMXenoHivelordResinWhisperer
+    tierThree:
+    - CMXenoRavager
+    - RMCXenoCrusher
+    - CMXenoPraetorian
+    - RMCXenoBoiler
+    - RMCXenoDespoiler
+    # These take the place of their caste so often.
+    strainChance: 0.4
+    strains:
+      CMXenoDrone: [CMXenoDroneGardener, CMXenoDroneHealer, CMXenoDroneGambler]
+      CMXenoRunner: [RMCXenoRunnerAcider]
+      CMXenoDefender: [CMXenoDefenderSteelcrest, CMXenoDefenderHeatshield]
+      CMXenoSentinel: [RMCXenoSentinelToxic]
+      CMXenoWarrior: [CMXenoWarriorBulwark]
+      CMXenoLurker: [RMCXenoLurkerVampire]
+      CMXenoSpitter: [CMXenoSpitterVenator, CMXenoSpitterAlchemist]
+      CMXenoHivelordResinWhisperer: [CMXenoHivelordDesigner]
+      CMXenoRavager: [RMCXenoRavagerBerserker, RMCXenoRavagerHedgehog]
+      RMCXenoCrusher: [RMCXenoCrusherCharger]
+      CMXenoPraetorian: [RMCXenoPraetorianValkyrie, RMCXenoPraetorianDancer, RMCXenoPraetorianVanguard, RMCXenoPraetorianOppressor]
+      RMCXenoBoiler: [RMCXenoBoilerSapper]
+
+- type: entity
+  parent: HiveCoreXeno
+  id: CMUAiHiveCore
+  suffix: AI hive
+  components:
+  # Nobody repairs it or grows a new one, so it takes more than a player's core.
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 4000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

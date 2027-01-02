@@ -6,6 +6,12 @@ namespace Content.Shared.CMU14.NuclearWar;
 public static class NuclearRules
 {
     public const string Preset = "NuclearWar";
+    /// <summary>Nuclear War against a hive without players; see Content.CMU/AiNuclearWar.</summary>
+    public const string AiPreset = "NuclearWarAI";
+    /// <summary>Whether this is Nuclear War, against players or the AI. Crash is not.</summary>
+    public static bool IsNuclearWar(string? preset) =>
+        string.Equals(preset, Preset, StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(preset, AiPreset, StringComparison.OrdinalIgnoreCase);
     public const string CrashPreset = "Crash";
     public const string CrashShipMap = "CMUOmahaCrash";
     public const int CrashArrivalSeconds = 600;
@@ -24,14 +30,14 @@ public static class NuclearRules
     public const int TowerTakeoverMinutes = 30;
     /// <summary>Govfor's requisitions budget when Crash starts. After that only the printers and drills pay.</summary>
     public const int CrashStartingFunds = 1000;
-    /// <summary>What finishing a printer stage pays with <see cref="RewardPlayers"/> online; see <see cref="ScaledReward"/>.</summary>
-    public const int StageReward = 375;
-    public const int FinalStageReward = 1875;
-    public const int RewardPlayers = 20;
-    /// <summary>A stage reward in proportion to the players online.</summary>
-    public static int ScaledReward(int reward, int players) => reward * players / RewardPlayers;
+    /// <summary>What finishing a printer stage pays, however many players are online.</summary>
+    public const int StageReward = 500;
+    /// <summary>What the printer's last stage pays instead.</summary>
+    public const int FinalStageReward = 1000;
     /// <summary>One slot per <paramref name="perSlot"/> govfor and never less than one; null when that is 0, for no quota.</summary>
     public static int? QuotaSlots(int govfor, int perSlot) => perSlot <= 0 ? null : Math.Max(1, govfor / perSlot);
+    /// <summary>Whether so many living govfor call for a Queen: more than <paramref name="needed"/>, or any number when that is 0.</summary>
+    public static bool AllowsQueen(int govfor, int needed) => needed <= 0 || govfor > needed;
     /// <summary>Govfor per xeno that larva production aims for when the xeno slots have no ratio of their own.</summary>
     public const int HumansPerXeno = 5;
     /// <summary>What everyone's own bank account holds when they spawn.</summary>

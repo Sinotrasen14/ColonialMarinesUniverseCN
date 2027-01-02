@@ -22,9 +22,9 @@ public sealed partial class CPRSystem
     {
         if (HasComp<CPRDummyComponent>(patient))
             return Transform(patient).Anchored;
-        // The grace marker is on every playable species, which share the human organs.
+        // The marker is on every other playable species, which share the human organs.
         if (!TryComp<HumanoidProfileComponent>(patient, out var profile)
-            || profile.Species != "Human" && !HasComp<CMUHumanGraceComponent>(patient)
+            || profile.Species != "Human" && !HasComp<CMUPlayableSpeciesComponent>(patient)
             || !HasComp<MarineComponent>(patient) || !HasComp<RMCRevivableComponent>(patient)
             || HasComp<SynthComponent>(patient) || HasComp<XenoComponent>(patient) || HasComp<YautjaComponent>(patient)
             || _unrevivable.IsUnrevivable(patient))

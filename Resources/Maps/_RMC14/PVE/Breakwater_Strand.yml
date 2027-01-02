@@ -97,7 +97,7 @@ entities:
     - type: GridTree
     - type: Broadphase
     - type: OccluderTree
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       minTimeBetweenEvents: 20
       weatherEvents:
       - lightningSound: !type:SoundCollectionSpecifier
@@ -106,9 +106,11 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.02
-        weatherType: RMCStrataStormLight
+        weatherType: CMUWeatherStrataStormLight
         duration: 1000
         name: Heavy Rain
+        fireSmotheringStrength: 4
+        displayName: cmu-weather-name-heavy-rain
   - uid: 2
     components:
     - type: MetaData

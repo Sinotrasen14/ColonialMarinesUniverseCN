@@ -301,13 +301,13 @@ public sealed partial class RequisitionsSystem
             QueueDel(crate);
         }
 
-        // One tile each.
+        // One tile each. Without enough of them cargo has to share, and must not crush the rest of the shipment.
         var landing = new Queue<MapCoordinates>(GetAirdropLandings(target));
+        var crush = landing.Count >= loose.Count;
 
         foreach (var cargo in loose)
         {
-            var ownTile = landing.TryDequeue(out var tile);
-            LaunchAirdrop(cargo, ownTile ? tile : target, ownTile);
+            LaunchAirdrop(cargo, landing.TryDequeue(out var tile) ? tile : target, crush);
         }
     }
 
@@ -329,7 +329,15 @@ public sealed partial class RequisitionsSystem
     /// </summary>
     private bool PackAirdrop(EntityUid cargo, Entity<EntityStorageComponent> crate, bool wasPacked)
     {
-        if (TryComp(cargo, out CrateOpenableComponent? openable))
+        TryComp(cargo, out CrateOpenableComponent? openable);
+        TryComp(cargo, out SpawnOnTerminateComponent? deployment);
+        if (deployment != null && (openable != null || !IsItemPrototype(deployment.Spawn)))
+        {
+            // Prying this open leaves scrap and deploys a machine, so the crate itself is what was bought.
+            return wasPacked && _entityStorage.Insert(cargo, crate, crate.Comp);
+        }
+
+        if (openable != null)
         {
             var spawns = EntitySpawnCollection.GetSpawns(openable.Spawn, _random);
             if (spawns.Count > 0 && spawns.All(spawn => IsItemPrototype(spawn)))
@@ -341,9 +349,9 @@ public sealed partial class RequisitionsSystem
                 return true;
             }
         }
-        else if (TryComp(cargo, out SpawnOnTerminateComponent? deployment))
+        else if (deployment != null)
         {
-            if (IsItemPrototype(deployment.Spawn) && InsertAirdropSpawn(deployment.Spawn, crate))
+            if (InsertAirdropSpawn(deployment.Spawn, crate))
             {
                 // Already handed over; deleting the packaging must not spawn it again.
                 RemComp<SpawnOnTerminateComponent>(cargo);

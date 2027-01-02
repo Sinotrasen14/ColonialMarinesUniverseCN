@@ -31,18 +31,6 @@
           icon:
             sprite: _RMC14/Interface/tech_tree.rsi
             state: budget_req
-        - name: cmu-tech-clf-reinforcements
-          description: cmu-tech-clf-reinforcements-desc
-          cost: 35
-          increase: 6
-          repurchasable: true
-          maxPurchases: 3
-          events:
-          - !type:TechPartySpawnEvent
-            thirdPartyId: CLFReinforcementPlatoon
-          icon:
-            sprite: _RMC14/Interface/tech_tree.rsi
-            state: beacon
         - name: CLF Vanguard squad
           description: Calls in a CLF Vanguard squad.
           cost: 35
@@ -67,7 +55,7 @@
             state: humvee
         - name: cmu-tech-clf-lasalle-strike-team
           description: cmu-tech-clf-lasalle-strike-team-desc
-          cost: 40
+          cost: 50
           repurchasable: false
           events:
           - !type:TechPartySpawnEvent
@@ -87,3 +75,12 @@
           icon:
             sprite: _RMC14/Interface/tech_tree.rsi
             state: beacon
+        - name: cmu-tech-tier-two
+          description: cmu-tech-tier-unlock-desc
+          cost: 3
+          events:
+          - !type:TechUnlockTierEvent
+            tier: 2
+          icon:
+            sprite: _RMC14/Interface/tech_tree.rsi
+            state: upgrade

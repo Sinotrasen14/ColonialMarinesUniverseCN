@@ -17,8 +17,7 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
 
         var controller = EnsureComp<CMUSwarmControllerComponent>(hive);
-        controller.Members.RemoveAll(member => TerminatingOrDeleted(member) || !_mobState.IsAlive(member));
-        if (controller.Members.Count >= CMUQueenSwarmComponent.MaxLivingMembers)
+        if (LivingLessers(controller) >= CMUQueenSwarmComponent.MaxLivingMembers)
             return false;
 
         Enlist(hive, home, controller, Spawn(controller.Lesser, Transform(home).Coordinates));
@@ -35,10 +34,14 @@ public sealed partial class CMUQueenSwarmSystem
             return null;
 
         var controller = EnsureComp<CMUSwarmControllerComponent>(hive);
-        var member = Spawn(caste, Transform(home).Coordinates);
+        // CNCMU: marked before it initializes, like a caste made for the swarm. Otherwise a playable caste
+        // has already lost its mover for having no player, and never takes a step.
+        // var member = Spawn(caste, Transform(home).Coordinates);
+        var member = EntityManager.CreateEntityUninitialized(caste, _transform.GetMoverCoordinates(home));
         // The swarm marker turns a playable caste into a swarm NPC: no ghost role, no player input, no death
         // announcement, and no attacking nested or facehugged hosts.
         EnsureComp<CMUSwarmLesserComponent>(member);
+        EntityManager.InitializeAndStartEntity(member);
         Enlist(hive, home, controller, member);
         return member;
     }

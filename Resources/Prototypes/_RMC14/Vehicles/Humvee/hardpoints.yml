@@ -260,6 +260,14 @@
     showOverlay: true
     overlayRsi: _RMC14/Structures/Vehicles/humvee.rsi
     overlayState: humveelauncher_0
+    # CMU14 - fire from the rotating gun like the other roof-mounted weapon.
+    useBarrelDirectionForShots: true
+    fireWhileRotatingGraceDegrees: 20
+  - type: GunMuzzleOffset
+    offset: "0,-0.8"
+    muzzleOffset: "0,0"
+    useAimDirection: false
+    useContainerOwner: false
   - type: HardpointVisual
     vehicleState: humveelauncher_0
   - type: GunUseGunOrigin
@@ -274,14 +282,17 @@
     soundGunshot: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
     cameraRecoilScalar: 0
   - type: ShootAtFixedPoint
+    # CMU14 - match the vehicle grenade rounds supplied by the loader.
+    shootArcProj: true
+    maxFixedRange: 10
   - type: RMCWeaponAccuracy
     accuracyMultiplier: 5
     accuracyMultiplierUnwielded: 5
   - type: OnShootTriggerAmmoTimer
-    delay: 0.2
+    delay: 1.5 # CMU14
   - type: BallisticAmmoProvider
     cycleable: false
-    proto: RMC40MMGrenadeM74AGMSVehicle
+    proto: CMGrenadeHighExplosive # CMU14
     capacity: 6
   - type: VehicleHardpointAmmo
     magazineSize: 6

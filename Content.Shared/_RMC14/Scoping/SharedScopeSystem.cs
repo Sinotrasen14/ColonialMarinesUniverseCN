@@ -224,7 +224,8 @@ public abstract partial class SharedScopeSystem : EntitySystem
             return false;
         }
 
-        var holdingItem = _hands.TryGetActiveItem(user, out var heldItem) && (scope.Comp.Attachment || heldItem == scope.Owner);
+        // CMU14: recheck the actual host gun after the scope delay, including for attached optics.
+        var holdingItem = _hands.TryGetActiveItem(user, out var heldItem) && heldItem == ent;
         if (!holdingItem &&
             !scope.Comp.CanUseInsideContainer &&
             !IsMountedVultureSpotterScope(scope))

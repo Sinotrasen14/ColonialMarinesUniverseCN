@@ -80,6 +80,8 @@
   name: "温迪戈"
   description: "一个高大、苍白、外形酷似人类却令人不安的生物。它的背上烙着“维兰德-汤谷”的标记。"
   components:
+  - type: FlashImmunity
+    showInExamine: false
   - type: CMUXenoSpecies # CMU14: keeps the watch window from mixing species
     species: Wendigo
   # Body and damage (from CMXenoBase).

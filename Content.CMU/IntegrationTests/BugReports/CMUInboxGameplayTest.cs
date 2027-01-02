@@ -20,6 +20,7 @@ using Content.Shared.Actions;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CMU14.DamageTracking;
+using Content.Shared.CMU14.Roles.Ranks;
 using Content.Shared.CMU14.Threats;
 using Content.Shared.CMU14.Xenomorphs.Pathogen.Walker;
 using Content.Shared.CMU14.Yautja;
@@ -162,6 +163,20 @@ public sealed class CMUInboxGameplayTest : GameTest
             Assert.That(unisc, Is.Not.Empty);
             foreach (var job in unisc)
                 Assert.That(job.RoundComponents.ContainsKey("TacticalMapIcon"), Is.True, job.ID);
+        });
+    }
+
+    [Test]
+    public async Task HazardTransportLiaisonHasBothConsoleCredentials()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var liaison = SSpawnAtPosition("AU14JobWYHTLiaison", map.GridCoords);
+            var console = SSpawnAtPosition("AU14CorporateConsole", map.GridCoords);
+            Assert.That(Server.System<CMURankLockSystem>().HasAccess(console, liaison), Is.True);
+            Assert.That(Server.System<SharedIdCardSystem>().TryFindIdCard(liaison, out var card), Is.True);
+            Assert.That(SEntMan.GetComponent<AccessComponent>(card).Tags.Contains("AU14AccessCorporateWEYULiaison"), Is.True);
         });
     }
 

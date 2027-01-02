@@ -52,8 +52,8 @@ public sealed partial class CMUTacticalReconstructionSystem
         contacts.Clear();
         seen.Clear();
         var positionSource = _tacticalMaps.GetMapPositionSource(actor);
-        var operatorLevel = Array.IndexOf(survey.Atlas.Maps, Transform(positionSource).MapUid);
-        var operatorPosition = operatorLevel >= 0 ? _transform.GetWorldPosition(positionSource) : (System.Numerics.Vector2?) null;
+        var operatorLevel = Array.IndexOf(survey.Atlas.Maps, SurveyGrid(Transform(positionSource)));
+        var operatorPosition = operatorLevel >= 0 ? SurveyPosition(positionSource) : (System.Numerics.Vector2?) null;
         var operatorDepth = survey.Atlas.MinDepth + operatorLevel;
         if (positionSource != actor)
         {
@@ -78,9 +78,9 @@ public sealed partial class CMUTacticalReconstructionSystem
                 // an intel blip (DF ping, jammer fix) has no entity behind its key; it sits on the grid
                 // it was placed on. without this every intel blip silently vanished from the view
                 var mapUid = TryComp(target, out TransformComponent? transform)
-                    ? transform.MapUid
+                    ? SurveyGrid(transform)
                     : _tacticalMaps.TryGetIntelBlipGrid(id, out var intelGrid) && TryComp(intelGrid, out TransformComponent? gridTransform)
-                        ? gridTransform.MapUid
+                        ? SurveyGrid(gridTransform)
                         : null;
                 if (mapUid == null) continue;
                 var level = Array.IndexOf(survey.Atlas.Maps, mapUid);
@@ -97,6 +97,10 @@ public sealed partial class CMUTacticalReconstructionSystem
                     IsOperator: target == actor));
             }
         }
+        if (survey.MapChoice == CMUReconMapChoice.Ship && IncludesLayer(survey, CMUReconLayer.Squad) &&
+            _tacticalMaps.GetShipSquadBlips(source, survey.Atlas.Maps) is { } shipSquad)
+            Add(shipSquad);
+
         if (TryComp<TacticalMapUserComponent>(source, out var user))
         {
             // The classic squad tab has a separate authorized live feed (including SL and fireteam badges).

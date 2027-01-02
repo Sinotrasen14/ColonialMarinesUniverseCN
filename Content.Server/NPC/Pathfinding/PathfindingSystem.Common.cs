@@ -88,7 +88,9 @@ public sealed partial class PathfindingSystem
             // Door we can force open one way or another
             else if (isDoor && isAccess && (request.Flags & PathFlags.Prying) != 0x0)
             {
-                modifier += 10f;
+                // CMU14: the first member pays for a pry, followers can reuse the opening.
+                // CMU14: modifier += 10f;
+                modifier += (request.Flags & PathFlags.PreferSharedDoors) != 0 ? 0.5f : 10f;
             }
             else if ((request.Flags & PathFlags.Smashing) != 0x0 && end.Data.Damage > 0f)
             {
@@ -96,13 +98,25 @@ public sealed partial class PathfindingSystem
             }
             else if (isClimb && (request.Flags & PathFlags.Climbing) != 0x0)
             {
-                modifier += 0.5f;
+                // CMU14: each member must individually climb an obstacle.
+                // CMU14: modifier += 0.5f;
+                modifier += (request.Flags & PathFlags.PreferSharedDoors) != 0 ? 5f : 0.5f;
+            }
+            // CNCMU: the AI hive breaks through where that is the only way.
+            else if ((request.Flags & PathFlags.Breaching) != 0x0 && (end.Data.Flags & PathfindingBreadcrumbFlag.Breach) != 0x0)
+            {
+                modifier += 10f + Math.Clamp(end.Data.Damage, 0f, 2000f) / 100f;
             }
             else
             {
                 return 0f;
             }
         }
+
+        // CMU14 Begin: places this NPC would rather go around.
+        if (request.TileCosts is { } costs && costs.TryGetValue((end.GraphUid, end.Box.Center.Floored()), out var extra))
+            modifier += extra;
+        // CMU14 End
 
         return modifier * OctileDistance(end, start);
     }

@@ -17,3 +17,13 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.73
     sprintModifier: 0.73
+
+- type: entity
+  parent: CMUCANCArmorT62
+  id: CMUCANCArmorT62Commando
+  name: Type-93 Body Armor
+  description: An improved version of the Type-62 body armor, it now features the TNR shoulderlamp and biomonitoring equipment. Produced by the Jiangti Long Corporation.
+  components:
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9

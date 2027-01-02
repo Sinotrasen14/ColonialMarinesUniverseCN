@@ -1,0 +1,11 @@
+# Left behind by Costly Travel. Real weeds replace it, and it neither spreads nor counts as a node.
+- type: entity
+  parent: XenoWeeds
+  id: CMUXenoWeedsTemporary
+  name: "thin weeds"
+  components:
+  - type: XenoWeeds
+    level: 0
+    isSource: false
+  - type: TimedDespawn
+    lifetime: 20

@@ -82,6 +82,8 @@
   id: CMUShepTreeLarge
   description: Yep, it's a tree.
   components:
+  - type: CMUTreeCanopy
+    bounds: "-2,-0.5,2,4.5"
   - type: Clickable
   - type: OreVein
     currentOre: OreWood
@@ -459,7 +461,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: RMCMesonsNonviewable
-  - type: RMCBlockWeather
+  - type: CMUBlockWeather
   - type: DeleteOnExplosion
   - type: Occluder
   - type: MeleeReceivedMultiplier

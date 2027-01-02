@@ -74,7 +74,15 @@ public sealed partial class HiveBoonSystem : EntitySystem
 
     private int _aliveMarineRequirement;
     private TimeSpan _royalResinEvery;
-    public TimeSpan CommunicationTowerXenoTakeoverTime { get; private set; }
+    // CMU14: public TimeSpan CommunicationTowerXenoTakeoverTime { get; private set; }
+    private TimeSpan _configuredTowerTakeover;
+    public TimeSpan CommunicationTowerXenoTakeoverTime
+    {
+        get => SericaGroundAssault && _configuredTowerTakeover > TimeSpan.FromMinutes(40)
+            ? TimeSpan.FromMinutes(40)
+            : _configuredTowerTakeover;
+        private set => _configuredTowerTakeover = value;
+    }
     private TimeSpan _kingVoteCandidateTimeRequired;
     private TimeSpan _kingFirstWarningTime;
     private TimeSpan _kingVoteStartTime;
@@ -329,15 +337,7 @@ public sealed partial class HiveBoonSystem : EntitySystem
         if (ent.Comp.State != CommunicationsTowerState.Broken)
             return;
 
-        var anchored = _rmcMap.GetAnchoredEntitiesEnumerator(ent);
-        while (anchored.MoveNext(out var uid))
-        {
-            if (TryComp(uid, out XenoWeedsComponent? weeds) &&
-                TryComp(weeds.Source, out HiveClusterComponent? cluster))
-            {
-                ReplaceCluster((weeds.Source.Value, cluster), ent);
-            }
-        }
+        TryTakeOverTower(ent); // CMU14: include all four tiles, as in the timed retry.
     }
 
     private void OnTowerRepairAttempt(Entity<CommunicationsTowerComponent> ent, ref RMCRepairableTargetAttemptEvent args)
@@ -366,6 +366,10 @@ public sealed partial class HiveBoonSystem : EntitySystem
 
     public bool HasEnoughAliveMarines()
     {
+        // CMU14: the deployed carrier itself satisfies the marine presence requirement.
+        if (SericaGroundAssault)
+            return true;
+
         if (_aliveMarineRequirement <= 0)
             return true;
 
@@ -569,6 +573,13 @@ public sealed partial class HiveBoonSystem : EntitySystem
 
         if (_hive.GetHive(manage.Owner) is not { } hive)
             return;
+
+        // CMU14: A disabled larva bank would discard the grant after charging for a one-use boon.
+        if (boonComp.Event is HiveBoonActivateLarvaSurgeEvent && !hive.Comp.BurrowedLarvaEnabled)
+        {
+            _popup.PopupCursor(Loc.GetString("cmu-boon-larva-disabled"), manage, PopupType.MediumCaution);
+            return;
+        }
 
         var boons = EnsureBoons(hive);
         if (boons.Comp.RoyalResin < CMUBoonCost(boonComp)) // CMU14
@@ -878,7 +889,9 @@ public sealed partial class HiveBoonSystem : EntitySystem
                 .OrderByDescending(a => a.Votes)
                 .ToList();
 
-            var king = SpawnAtPosition(cocoonComp.Spawn, cocoonId.ToCoordinates());
+            // CMU14 - the king must share the language and faction of the hive that hatched it.
+            var prototype = _hive.GetHive(cocoonId)?.Comp.KingPrototype ?? cocoonComp.Spawn;
+            var king = SpawnAtPosition(prototype, cocoonId.ToCoordinates());
             _hive.SetSameHive(cocoonId, king);
             EnsureComp<HiveConstructionSuppressAnnouncementsComponent>(cocoonId);
             QueueDel(cocoonId);

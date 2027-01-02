@@ -61,6 +61,13 @@ public abstract partial class SharedRMCAimedShotSystem : EntitySystem
         Dirty(ent);
     }
 
+    // CMU14: the shooter and target can stand on different grids with unrelated local origins.
+    internal float CMUBaseAimDuration(AimedShotComponent shot, EntityUid user, EntityUid target)
+    {
+        var distance = (_transform.GetWorldPosition(target) - _transform.GetWorldPosition(user)).Length();
+        return (float) (shot.AimDuration + distance * shot.AimDistanceDifficulty);
+    }
+
     /// <summary>
     ///     Try to perform an aimed shot on the given target.
     /// </summary>
@@ -79,8 +86,7 @@ public abstract partial class SharedRMCAimedShotSystem : EntitySystem
         if(!CanAimShot((gun, aimedShot), target, user))
             return;
 
-        // Add time to the duration of the aimed shot per tile of distance to the target.
-        var laserDuration =  (float)(aimedShot.AimDuration + (_transform.GetMoverCoordinates(target).Position - _transform.GetMoverCoordinates(user).Position).Length() * aimedShot.AimDistanceDifficulty);
+        var laserDuration = CMUBaseAimDuration(aimedShot, user, target); // CMU14
         var appliedSpotterBuff = false;
         var aimMultiplier = 1f;
         var targetEffect = aimedShot.TargetEffect;

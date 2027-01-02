@@ -4,6 +4,7 @@ using Content.Server.CMU14.Round.GunGame;
 using Content.Server.CMU14.ZLevels.Core;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
+using Content.Server.Ghost;
 using Content.Server.Mind;
 using Content.Server.Station.Systems;
 using Content.Shared._RMC14.Marines;
@@ -16,6 +17,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Maps;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Preferences;
@@ -24,6 +26,7 @@ using Content.Shared.Roles.Components;
 using Content.Shared.Storage.EntitySystems;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.Enums;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -57,11 +60,55 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
     /// <summary>How many places are compared to appear far from the others.</summary>
     private const int SpawnCandidates = 24;
 
+    /// <summary>How many drafted players get a body each tick, so that a full server does not freeze.</summary>
+    private const int DraftsPerTick = 2;
+
     public override void Initialize()
     {
         base.Initialize();
         SubscribeNetworkEvent<CMUEordJoinRequest>(OnJoinRequest);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
+        SubscribeLocalEvent<GhostAttemptHandleEvent>(OnGhostAttempt);
+    }
+
+    /// <summary>Whoever was drafted out of a body that is not dead goes back to it. Ghosting would leave it for good.</summary>
+    private void OnGhostAttempt(GhostAttemptHandleEvent args)
+    {
+        if (args.Handled || !HasComp<CMUEordFighterComponent>(args.Mind.VisitingEntity) ||
+            args.Mind.OwnedEntity is not { } original || TerminatingOrDeleted(original) || _mobState.IsDead(original) ||
+            !TryComp(args.Mind.VisitingEntity, out VisitingMindComponent? visiting) || visiting.MindId is not { } mind)
+            return;
+
+        _mind.UnVisit(mind, args.Mind);
+        args.Handled = true;
+        args.Result = true;
+    }
+
+    /// <summary>
+    /// Sends everyone who is in the game to the arena, except admin ghosts. The living leave their body standing where
+    /// it is and return to it when they ghost or the deathmatch is turned off.
+    /// </summary>
+    /// <returns>How many are sent, or null if the deathmatch is not open.</returns>
+    public int? DraftEveryone()
+    {
+        if (!TryGetOpen(out var rule) || !PrepareArena(rule))
+            return null;
+
+        rule.Comp.Drafted.Clear();
+        foreach (var session in _players.Sessions)
+        {
+            if (CanDraft(session))
+                rule.Comp.Drafted.Enqueue(session.UserId);
+        }
+
+        return rule.Comp.Drafted.Count;
+    }
+
+    private bool CanDraft(ICommonSession session)
+    {
+        return session.Status == SessionStatus.InGame && session.AttachedEntity is { } attached && !TerminatingOrDeleted(attached) &&
+               !HasComp<CMUEordFighterComponent>(attached) &&
+               MetaData(attached).EntityPrototype?.ID != GameTicker.AdminObserverPrototypeName.Id;
     }
 
     /// <summary>Catches up players who connected after the deathmatch opened.</summary>
@@ -115,6 +162,15 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
         {
             UpdateFighter(rule, user, fighter);
         }
+
+        if (!rule.Open)
+            rule.Drafted.Clear();
+
+        for (var i = 0; i < DraftsPerTick && rule.Drafted.TryDequeue(out var user); i++)
+        {
+            if (_players.TryGetSessionById(user, out var session) && CanDraft(session))
+                Join(rule, session, drafted: true);
+        }
     }
 
     protected override void Ended(EntityUid uid, CMUEordRuleComponent rule, GameRuleComponent gameRule, GameRuleEndedEvent args)
@@ -165,9 +221,10 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
             Join(rule, args.SenderSession);
     }
 
-    internal void Join(CMUEordRuleComponent rule, ICommonSession session)
+    /// <param name="drafted">Sent by an admin: nobody has to be a ghost or wait.</param>
+    internal void Join(CMUEordRuleComponent rule, ICommonSession session, bool drafted = false)
     {
-        if (!HasComp<GhostComponent>(session.AttachedEntity))
+        if (!drafted && !HasComp<GhostComponent>(session.AttachedEntity))
             return;
 
         if (!rule.Fighters.TryGetValue(session.UserId, out var fighter))
@@ -181,7 +238,7 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
             return;
         }
 
-        if (fighter.DownAt is { } down && Timing.CurTime < down + rule.RespawnDelay)
+        if (!drafted && fighter.DownAt is { } down && Timing.CurTime < down + rule.RespawnDelay)
         {
             var left = (int) Math.Ceiling((down + rule.RespawnDelay - Timing.CurTime).TotalSeconds);
             ChatManager.DispatchServerMessage(session, Loc.GetString("cmu-eord-wait", ("seconds", left)));
@@ -343,13 +400,24 @@ public sealed partial class CMUEordRuleSystem : GameRuleSystem<CMUEordRuleCompon
         _mind.TransferTo(mind, body, ghostCheckOverride: true);
     }
 
-    /// <summary>A human in a random outfit with a random firearm.</summary>
+    /// <summary>A human in a random outfit with a random firearm, or a hero.</summary>
     internal (EntityUid Body, EntityUid Weapon) SpawnBody(CMUEordRuleComponent rule, EntityCoordinates at)
     {
-        var body = SpawnAtPosition(rule.Body, at);
+        // A hero whose player left the server must not keep everyone else from becoming one.
+        var heroes = rule.Fighters.Count(other => other.Value.DownAt == null &&
+                                                  HasComp<CMUEordHeroComponent>(other.Value.Body) &&
+                                                  _players.TryGetSessionById(other.Key, out var player) &&
+                                                  player.Status == SessionStatus.InGame);
+        var preset = RobustRandom.Next(rule.Outfits.Count + (heroes < rule.MaxHeroes ? rule.Heroes.Count : 0));
+        var hero = preset >= rule.Outfits.Count;
+        var body = SpawnAtPosition(hero ? rule.Heroes[preset - rule.Outfits.Count] : rule.Body, at);
         // Marines are counted to scale the round's supplies.
         RemComp<MarineComponent>(body);
-        _spawning.EquipStartingGear(body, RobustRandom.Pick(rule.Outfits));
+        // Heroes come with their own gear.
+        if (hero)
+            return (body, EntityUid.Invalid);
+
+        _spawning.EquipStartingGear(body, rule.Outfits[preset]);
 
         if (!_prototypes.Index(rule.Armory).TryComp<CMUGunGameRuleComponent>(out var armory, EntityManager.ComponentFactory))
             return (body, EntityUid.Invalid);

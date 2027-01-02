@@ -113,8 +113,12 @@ namespace Content.Server.GameTicking
             var readyCount = _playerGameStatuses.Values.Count(x => x == PlayerGameStatus.ReadyToPlay);
             var planetName = GetPlanetMapName();
 
-            var govforShip = _auRoundSystem.GetSelectedGovforShip();
-            var opforShip = _auRoundSystem.GetSelectedOpforShip();
+            // CMU14 Begin: show the map names used by the ship ballot.
+            // var govforShip = _auRoundSystem.GetSelectedGovforShip();
+            // var opforShip = _auRoundSystem.GetSelectedOpforShip();
+            var govforShip = _auRoundSystem.ShipDisplayName(_auRoundSystem.GetSelectedGovforShip());
+            var opforShip = _auRoundSystem.ShipDisplayName(_auRoundSystem.GetSelectedOpforShip());
+            // CMU14 End
             var govforShipDisplay = !string.IsNullOrWhiteSpace(govforShip) ? govforShip : Loc.GetString("lobby-info-none"); // CMU14: Hardcode localization
             var opforShipDisplay = !string.IsNullOrWhiteSpace(opforShip) ? opforShip : Loc.GetString("lobby-info-none"); // CMU14: Hardcode localization
 
@@ -140,7 +144,7 @@ namespace Content.Server.GameTicking
                 ("govforPlatoon", govforPlatoonDisplay),
                 ("opforPlatoon", opforPlatoonDisplay),
                 ("mapName", GetPlanetMapName()),
-                ("gmTitle", gmTitle),
+                ("gmTitle", Robust.Shared.Utility.FormattedMessage.EscapeText(gmTitle)), // CNCMU: a title may have brackets
                 ("desc", desc));
         }
 
@@ -168,8 +172,12 @@ namespace Content.Server.GameTicking
             {
                 new(Loc.GetString("lobby-info-planet"), Display(GetPlanetMapName())),
                 new(Loc.GetString("lobby-info-gamemode"), Display(LocalizeOrRaw(preset.ModeTitle))),
-                new(Loc.GetString("lobby-info-govfor-ship"), Display(_auRoundSystem.GetSelectedGovforShip()), govforColor),
-                new(Loc.GetString("lobby-info-opfor-ship"), Display(_auRoundSystem.GetSelectedOpforShip()), opforColor),
+                // CMU14 Begin: show the map names used by the ship ballot.
+                // new(Loc.GetString("lobby-info-govfor-ship"), Display(_auRoundSystem.GetSelectedGovforShip()), govforColor),
+                // new(Loc.GetString("lobby-info-opfor-ship"), Display(_auRoundSystem.GetSelectedOpforShip()), opforColor),
+                new(Loc.GetString("lobby-info-govfor-ship"), Display(_auRoundSystem.ShipDisplayName(_auRoundSystem.GetSelectedGovforShip())), govforColor),
+                new(Loc.GetString("lobby-info-opfor-ship"), Display(_auRoundSystem.ShipDisplayName(_auRoundSystem.GetSelectedOpforShip())), opforColor),
+                // CMU14 End
                 new(Loc.GetString("lobby-info-govfor-platoon"), Display(_platoonSpawnRuleSystem.SelectedGovforPlatoon is { } govforPlatoonInfo ? Loc.GetString(govforPlatoonInfo.Name) : null), govforColor), // CMU14: Hardcode localization
                 new(Loc.GetString("lobby-info-opfor-platoon"), Display(_platoonSpawnRuleSystem.SelectedOpforPlatoon is { } opforPlatoonInfo ? Loc.GetString(opforPlatoonInfo.Name) : null), opforColor), // CMU14: Hardcode localization
                 new(Loc.GetString("lobby-info-players"), Loc.GetString(

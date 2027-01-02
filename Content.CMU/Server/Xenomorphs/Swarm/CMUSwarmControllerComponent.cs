@@ -17,6 +17,7 @@ public sealed partial class CMUSwarmControllerComponent : Component
     [DataField] public TimeSpan TargetMemory = TimeSpan.FromSeconds(3);
     public TimeSpan NextSummon;
     public TimeSpan NextThink;
+    public TimeSpan NextDamageResponse;
     public bool Passive;
     public EntityUid? Anchor;
     public EntityUid? Marker;
@@ -27,4 +28,15 @@ public sealed partial class CMUSwarmControllerComponent : Component
     public int Cursor;
     public int NextNumber;
     public TimeSpan NextMaintenance;
+
+    /// <summary>CNCMU: members that build on their own. The queen neither sees nor commands them.</summary>
+    public readonly List<EntityUid> Builders = new();
+    public readonly List<EntityUid> BuilderNodes = new();
+    public readonly CMUHiveBuildings Buildings = new();
+    public EntityUid? BuilderCore;
+    public CMUSwarmOrder? BuilderHome;
+    public TimeSpan NextBuild;
+    public int BuilderTurn;
+    public readonly List<EntityUid> BuilderGround = new();
+    public TimeSpan NextGround;
 }

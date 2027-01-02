@@ -328,7 +328,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         if (!_xenoWeeds.CanPlaceWeedsPopup(xeno, grid, coordinates, args.LimitDistance))
             return;
 
-        if (!_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, args.PlasmaCost))
+        if (!_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, CMUWeedCost(xeno, args.PlasmaCost))) // CMU14: mutations
             return;
 
         args.Handled = true;
@@ -1017,6 +1017,9 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
                 !limited.Unlimited &&
                 limited.Id is { } limitedId)
             {
+                // CMU14: OnLimitedRemove needs the builder to release the slot on destruction.
+                limited.Xeno = xeno.Owner;
+                Dirty(structure, limited);
                 var list = EnsureComp<XenoSecretionListComponent>(xeno);
                 list.Built.GetOrNew(limitedId).Add(GetNetEntity(structure));
                 Dirty(xeno, list);

@@ -58,6 +58,9 @@ public sealed partial class CrtScreenControl : Control
 
     public float? Vignette { get; set; }
 
+    /// <summary>Scales the player's effect intensity, for a screen that should be quieter than the rest.</summary>
+    public float Strength { get; set; } = 1f;
+
     /// <summary>
     ///     Seconds between roll bars; null falls through to the cvar. Overridable for the same reason
     ///     as the two above: the shipped 19s is right for a surface being used and far too slow for
@@ -165,7 +168,7 @@ public sealed partial class CrtScreenControl : Control
         if (_shader == null || Source == null || !(Force || StyleNano.CrtUiEnabled))
             return;
 
-        var intensity = _cfg.GetCVar(CCVars.CMUCrtEffectIntensity);
+        var intensity = _cfg.GetCVar(CCVars.CMUCrtEffectIntensity) * Strength;
         if (intensity <= 0f)
             return;
 

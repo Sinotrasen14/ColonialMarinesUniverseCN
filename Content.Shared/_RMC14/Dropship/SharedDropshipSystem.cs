@@ -543,6 +543,25 @@ public abstract partial class SharedDropshipSystem : EntitySystem
             return;
         }
 
+        // CMU14: a departed Serica offers the hive a decision before dispatch.
+        if (IsQueenHijacker(user))
+        {
+            var offer = new CMUSericaPursuitOffer(user);
+            RaiseLocalEvent(ent.Owner, ref offer);
+            if (offer.Handled)
+                return;
+        }
+
+        SummonHijackTransport(ent, user);
+    }
+
+    public void SummonHijackTransport(Entity<DropshipTerminalComponent> ent, EntityUid user)
+    {
+        if (_net.IsClient || !HasComp<DropshipHijackerComponent>(user))
+            return;
+
+        var isXeno = HasComp<XenoComponent>(user);
+        // CMU14 end
         if (!TryDropshipLaunchPopup(ent, user, false))
             return;
 

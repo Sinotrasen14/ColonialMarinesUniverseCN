@@ -16,6 +16,8 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Shared.Buckle.Components; // CMU14
+using Content.Shared.CMU14.Boats; // CMU14
 
 namespace Content.Client._RMC14.Water;
 
@@ -100,7 +102,9 @@ public sealed partial class RMCWaterVisualsSystem : EntitySystem
         }
 
         visual.Water = water;
-        visual.TargetDepth = found && !covered && _water.CanSubmerge(uid) ? Math.Clamp(depth, 0, 32) : 0;
+        // CMU14: nobody sitting in a boat is sunk into the water.
+        var inBoat = TryComp<BuckleComponent>(uid, out var buckle) && HasComp<BoatSeatComponent>(buckle.BuckledTo);
+        visual.TargetDepth = found && !covered && !inBoat && _water.CanSubmerge(uid) ? Math.Clamp(depth, 0, 32) : 0;
         visual.NextSurfaceCheck = _timing.CurTime + TimeSpan.FromSeconds(0.1);
         return found;
     }
@@ -197,8 +201,25 @@ public sealed partial class RMCWaterVisualsSystem : EntitySystem
         var depth = ent.Comp.TargetDepth;
         var state = ent.Comp.Immersed ? "bubbles" :
             depth <= 2 ? "coast_shallow" : depth <= 4 ? "coast_deep" : depth <= 8 ? "shallow" : depth <= 12 ? "intermediate" : "deep";
+        // CMU14 Begin: the resting frames are drawn upright and need the body's quarter turn.
+        // The downed state can arrive before the sprite has tipped over.
+        var wakeRotation = Angle.Zero;
         if (!ent.Comp.Immersed && size == 32 && _standing.IsDown(ent))
-            state = $"human_resting_{(depth <= 4 ? "coast" : "deep")}_{(sprite.Rotation.Theta > 0 ? "w" : "e")}";
+        {
+            var tilt = sprite.Rotation.GetCardinalDir();
+            if (tilt is Direction.East or Direction.West)
+            {
+                wakeRotation = tilt.ToAngle();
+                // CMU14: state = $"human_resting_{(depth <= 4 ? "coast" : "deep")}_{(sprite.Rotation.Theta > 0 ? "w" : "e")}";
+                var side = wakeRotation.Theta > 0 ? "w" : "e";
+                state = $"human_resting_{(depth <= 4 ? "coast" : "deep")}_{side}";
+            }
+        }
+
+        if (splashSprite.Rotation != wakeRotation)
+            _sprite.SetRotation((splash, splashSprite), wakeRotation);
+        // CMU14 End
+
         var rsi = _resources.GetResource<RSIResource>(new ResPath($"/Textures/_RMC14/Effects/Water/splash{size}.rsi")).RSI;
         if (_timing.CurTime < ent.Comp.MovingUntil && rsi.TryGetState(state + "_moving", out _))
             state += "_moving";

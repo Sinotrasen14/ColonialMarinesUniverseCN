@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.CCVar; // CNCMU
 using Content.Shared.CMU14.Medical.Anatomy.BodyParts.Events;
 using Content.Shared.CMU14.Xenomorphs.Melee; // CMU14
 using Content.Shared._RMC14.Xenonids;
@@ -7,12 +8,14 @@ using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Weapons.Melee.Events;
+using Robust.Shared.Configuration; // CNCMU
 using Robust.Shared.Random;
 
 namespace Content.Server._RMC14.Xenonids.Melee;
 
 public sealed partial class XenoMeleeSeverSystem : EntitySystem
 {
+    [Dependency] private IConfigurationManager _config = default!; // CNCMU
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -42,7 +45,9 @@ public sealed partial class XenoMeleeSeverSystem : EntitySystem
                 continue;
 
             // CMU14: some mobs (yautja) shrug off the queen's sever roll
-            var chance = xeno.Comp.Chance;
+            // CNCMU: admins set the chance for all queens, who are the only ones with this.
+            // var chance = xeno.Comp.Chance;
+            var chance = Math.Max(xeno.Comp.Chance, _config.GetCVar(AU14CCVars.QueenSeverChance) / 100f);
             if (TryComp<XenoMeleeSeverResistanceComponent>(target, out var resistance))
                 chance *= resistance.ChanceMultiplier;
 

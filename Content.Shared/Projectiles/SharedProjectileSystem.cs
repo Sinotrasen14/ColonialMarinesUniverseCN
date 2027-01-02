@@ -419,7 +419,8 @@ public abstract partial class SharedProjectileSystem : EntitySystem
     public bool IsIgnoringSource(ProjectileComponent projectile, EntityUid target)
     {
         return _timing.CurTime < projectile.WhenToStopIgnoringShooter &&
-            (target == projectile.Shooter || target == projectile.Weapon);
+            (target == projectile.Shooter || target == projectile.Weapon ||
+             CMUIsOwnTurretRider(projectile.Weapon, target)); // CMU14
     }
 
     private void OnEmbedThrowDoHit(Entity<EmbeddableProjectileComponent> embeddable, ref ThrowDoHitEvent args)

@@ -4,8 +4,8 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.CMU14.NuclearWar;
 
 /// <summary>
-///     How the living sides of Nuclear War and Crash compare. By default five govfor on the planet are worth
-///     one xeno halfway between tier 1 and tier 2. Xenos count by their displayed tier, 4 being the Queen and the King.
+///     How the living sides of Nuclear War and Crash compare. By default four govfor on the planet are worth
+///     one xeno halfway between tier 1 and tier 2. Xenos count by their displayed tier, 4 being the Queen, King and Shrike.
 ///     Burrowed larvae, buildings and resources are left out.
 /// </summary>
 [Serializable, NetSerializable]

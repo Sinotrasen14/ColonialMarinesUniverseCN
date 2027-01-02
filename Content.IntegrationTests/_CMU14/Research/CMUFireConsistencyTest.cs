@@ -231,6 +231,12 @@ public sealed class CMUFireConsistencyTest : GameTest
             var flammable = SEntMan.System<SharedRMCFlammableSystem>();
             var solutions = SEntMan.System<SharedSolutionContainerSystem>();
 
+            foreach (var id in new[] { "DrinkBeerBottleFull", "DrinkAleBottleFull" })
+            {
+                var capped = SEntMan.SpawnEntity(id, map.GridCoords);
+                Assert.That(flammable.CMUCanCraftMolotov(capped, null, false, out _, out _), Is.True, id);
+            }
+
             EntityUid Bottle(string id, string solutionId, string reagent)
             {
                 var bottle = SEntMan.SpawnEntity(id, map.GridCoords);

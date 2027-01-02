@@ -11507,9 +11507,9 @@ entities:
         colorHex: '#02020B'
       - time: 1
         colorHex: '#000000'
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       weatherEvents:
-      - weatherType: RMCStrataStormVeryLight
+      - weatherType: CMUWeatherStrataStormVeryLight
         name: Light Rain
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -11518,7 +11518,8 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.04
         duration: 300
-      - weatherType: RMCStrataStormVeryLight
+        fireSmotheringStrength: 1
+      - weatherType: CMUWeatherStrataStormVeryLight
         name: Tropical Storm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -11527,7 +11528,8 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.01
         duration: 300
-      - weatherType: RMCStrataStormLight
+        fireSmotheringStrength: 1
+      - weatherType: CMUWeatherStrataStormLight
         name: Monsoon
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -11536,6 +11538,10 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.09
         duration: 300
+        fireSmotheringStrength: 4
+        buildUpWeather: CMUWeatherStrataStormVeryLight
+        buildUpTime: 35
+        strikeChance: 0.025
       minTimeBetweenEvents: 900
     - type: AreaGrid
       labels: {}

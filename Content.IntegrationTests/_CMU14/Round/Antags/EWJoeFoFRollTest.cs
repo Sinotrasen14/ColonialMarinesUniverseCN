@@ -19,10 +19,9 @@ using Robust.Shared.Prototypes;
 namespace Content.IntegrationTests._CMU14.Round.Antags;
 
 /// <summary>
-/// Early Warning Joe rolls naturally only in Colony Fall; Distress Signal and Force on Force no longer roll it, but an admin
-/// can still start their ghost-role rule. The Force on Force variant offers
-/// 1-2 ghost-role Joes scaled by player count, never more than 2 (ARCH-01). The ghost role is gated by the
-/// synthetic whitelist only and previews a Working Joe (COUPLING-01).
+/// Only Colony Fall rolls Early Warning Joe naturally. An admin can start the ghost-role rule in
+/// Distress Signal or Force on Force. The latter offers one Joe even on a full server.
+/// The ghost role uses the synthetic whitelist and previews a Working Joe (COUPLING-01).
 /// </summary>
 [TestFixture]
 public sealed class EWJoeFoFRollTest
@@ -48,7 +47,7 @@ public sealed class EWJoeFoFRollTest
         """;
 
     [Test]
-    public async Task OnlyColonyFallRollsJoeAndFoFRuleCapsAtTwo()
+    public async Task OnlyColonyFallRollsJoeAndTheManualFoFRuleOffersOneJoe()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
@@ -68,7 +67,6 @@ public sealed class EWJoeFoFRollTest
             Assert.Multiple(() =>
             {
                 Assert.That(ColonyAntagsRuleSystem.AntagRulePrototypes.ContainsKey(EWJoeRuleSystem.AntagId));
-                Assert.That(ColonyAntagsRuleSystem.DemandExemptRules, Does.Contain(EWJoeRuleSystem.AntagId));
                 Assert.That(DistressAntagsRuleSystem.AntagRulePrototypes.ContainsKey(EWJoeRuleSystem.DistressAntagId), Is.False);
             });
 
@@ -93,14 +91,10 @@ public sealed class EWJoeFoFRollTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(Count(100), Is.EqualTo(1), "100 players: one Joe");
+                // The old selector added a second Joe at 150 players. Cover both sides of that boundary.
                 Assert.That(Count(149), Is.EqualTo(1));
-                Assert.That(Count(150), Is.EqualTo(2), "150 players: two");
-                Assert.That(Count(225), Is.EqualTo(2), "never three");
                 for (var players = 0; players <= 1000; players += 25)
-                {
-                    Assert.That(Count(players), Is.InRange(1, 2), $"{players} players");
-                }
+                    Assert.That(Count(players), Is.EqualTo(1), $"{players} players");
             });
 
             // a table entry that always wins still selects nobody outside Colony Fall (#2817): the rule ends itself

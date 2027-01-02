@@ -1,0 +1,270 @@
+# The Ultimate Hunter: an old man in blue armor with a pair of blades. One of the random fighters of the deathmatch,
+# and admins can spawn him with his whole kit.
+- type: entity
+  parent: CMMobHuman
+  id: CMUEordUltimateHunter
+  name: Ultimate Hunter
+  suffix: EORD, Admin
+  components:
+  - type: CMUEordFighter
+  - type: CMUEordHero
+  - type: NpcFactionMember
+    factions: []
+  - type: CMUUltimateHunter
+    whirlwindDamage:
+      types:
+        Slash: 30
+    whirlwindSound:
+      path: /Audio/CMU14/Yautja/Weapons/Sword/prd_sword_miss_01.wav
+    whirlwindHitSound:
+      collection: CMUYautjaClanSwordHit
+  - type: ActionGrant
+    actions:
+    - CMUActionHunterWhirlwind
+  - type: Loadout
+    prototypes:
+    - CMUEordGearUltimateHunter
+  - type: Skills
+    skills:
+      RMCSkillFirearms: 2
+      RMCSkillMedical: 1
+      RMCSkillMeleeWeapons: 2
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      350: Critical
+      450: Dead
+  # Heals this much of each type every second.
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damage:
+      types:
+        Blunt: -5
+        Slash: -5
+        Piercing: -5
+        Heat: -5
+        Shock: -5
+        Cold: -5
+        Caustic: -5
+        Poison: -5
+        Asphyxiation: -5
+        Bloodloss: -5
+  # No bleeding, fractures or lost limbs, which the healing above would not mend.
+  - type: CMUNoPermanentDamage
+  - type: CMUMedicalResilience
+    movementPenaltyFloor: 1
+    aimPenaltyCeiling: 1
+    actionSpeedPenaltyCeiling: 1
+  - type: PainShock
+    minimumFeltTier: Shock
+    maximumFeltTier: None
+  - type: FlashImmunity
+  # Too big to be knocked back.
+  - type: RMCSize
+    size: Big
+  - type: RemoveComponents
+    components:
+    - type: RMCStamina
+    - type: SlowOnDamage
+    - type: RMCSpeciesSlowdownModifier
+
+- type: startingGear
+  id: CMUEordGearUltimateHunter
+  equipment:
+    head: CMUHunterHelmet
+    jumpsuit: CMUHunterUniform
+    outerClothing: CMUHunterArmor
+    gloves: CMUHunterGloves
+    shoes: RMCBootsPMCCommando
+    back: CMUHunterScabbards
+  inhand:
+  - CMUHunterBladeRight
+  - CMUHunterBladeLeft
+
+- type: entity
+  id: CMUActionHunterWhirlwind
+  parent: ActionMarineBase
+  name: Whirlwind
+  description: Spin with your blades out, cutting and knocking down everyone around you. You can move meanwhile.
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    icon:
+      sprite: CMU14/Eord/UltimateHunter/blades.rsi
+      state: whirlwind
+    useDelay: 10
+  - type: InstantAction
+    event: !type:CMUHunterWhirlwindActionEvent
+
+- type: entity
+  parent: RMCBaseArmorNoAccessory
+  id: CMUHunterArmor
+  name: Ultimate Hunter armor
+  description: Heavy blue plates that weigh next to nothing. A magnetic field calls the hunter's blades back.
+  components:
+  - type: Sprite
+    sprite: CMU14/Eord/UltimateHunter/armor.rsi
+  - type: Clothing
+    sprite: CMU14/Eord/UltimateHunter/armor.rsi
+  - type: CMArmor
+    melee: 65
+    bullet: 65
+    bio: 60
+    explosionArmor: 70
+  - type: CMHardArmor
+  - type: ClothingSpeedModifier
+    walkModifier: 1.15
+    sprintModifier: 1.15
+  - type: RMCMagneticArmor
+  - type: RMCImmuneToIgnition
+    intensityResistance: 60
+  - type: Corrodible
+    isCorrodible: false
+  # Nobody else gets to wear it.
+  - type: Unremoveable
+
+- type: entity
+  parent: ArmorHelmetM10
+  id: CMUHunterHelmet
+  name: Ultimate Hunter helmet
+  description: A blue helmet with glowing lenses. A white beard sticks out below.
+  components:
+  - type: Sprite
+    sprite: CMU14/Eord/UltimateHunter/helmet.rsi
+  - type: Clothing
+    sprite: CMU14/Eord/UltimateHunter/helmet.rsi
+  - type: ItemCamouflage
+    camouflageVariations: {}
+  - type: CMArmor
+    melee: 65
+    bullet: 65
+    bio: 60
+    explosionArmor: 70
+  - type: RMCEarProtection
+  - type: Corrodible
+    isCorrodible: false
+  - type: Unremoveable
+
+- type: entity
+  parent: AU14GlovesBase
+  id: CMUHunterGloves
+  name: Ultimate Hunter gauntlets
+  description: Heavy blue gauntlets.
+  components:
+  - type: Sprite
+    sprite: CMU14/Eord/UltimateHunter/gloves.rsi
+  - type: Clothing
+    sprite: CMU14/Eord/UltimateHunter/gloves.rsi
+  - type: CMArmor
+    melee: 45
+    bullet: 45
+
+- type: entity
+  parent: RMCArmoredUniformBase
+  id: CMUHunterUniform
+  name: Ultimate Hunter suit
+  description: A blue padded suit.
+  components:
+  - type: Sprite
+    sprite: CMU14/Eord/UltimateHunter/uniform.rsi
+
+- type: entity
+  abstract: true
+  parent: RMCKatana
+  id: CMUHunterBladeBase
+  components:
+  - type: Sprite
+    sprite: CMU14/Eord/UltimateHunter/blades.rsi
+  - type: Item
+    sprite: CMU14/Eord/UltimateHunter/blades.rsi
+  - type: MeleeWeapon
+    attackRate: 1.5
+    damage:
+      types:
+        Slash: 45
+    soundHit:
+      collection: CMUYautjaClanSwordHit
+  - type: CMUHunterBlade
+  # Flies back to its scabbard when it is dropped, thrown or knocked out of the hand.
+  - type: RMCMagneticItem
+    needsMagneticField: true
+
+# Each blade has a scabbard of its own, so that two blades dropped at once don't fight over the same one.
+- type: entity
+  parent: CMUHunterBladeBase
+  id: CMUHunterBladeLeft
+  name: Hunter's left blade
+  description: One of a pair of glowing blue blades. It strikes faster with its twin in the other hand.
+  components:
+  - type: Tag
+    tags:
+    - CMUHunterBladeLeft
+
+- type: entity
+  parent: CMUHunterBladeBase
+  id: CMUHunterBladeRight
+  name: Hunter's right blade
+  description: One of a pair of glowing blue blades. It strikes faster with its twin in the other hand.
+  components:
+  - type: Tag
+    tags:
+    - CMUHunterBladeRight
+
+- type: entity
+  parent:
+  - Clothing
+  - ClothingSlotBase
+  id: CMUHunterScabbards
+  name: Hunter's scabbards
+  description: Two scabbards crossed on the back. The blades return here on their own.
+  components:
+  - type: Sprite
+    sprite: CMU14/Eord/UltimateHunter/scabbards.rsi
+    state: sheath
+  - type: Item
+    size: Large
+  - type: Clothing
+    sprite: CMU14/Eord/UltimateHunter/scabbards.rsi
+    quickEquip: false
+    slots:
+    - back
+  - type: ItemSlots
+    slots:
+      left:
+        name: cmu-hunter-scabbard-left
+        insertVerbText: sheath-insert-verb
+        ejectVerbText: sheath-eject-verb
+        insertSound: /Audio/CMU14/Yautja/Weapons/Sword/prd_sword_draw.wav
+        ejectSound: /Audio/CMU14/Yautja/Weapons/Sword/prd_sword_draw.wav
+        whitelist:
+          tags:
+          - CMUHunterBladeLeft
+      right:
+        name: cmu-hunter-scabbard-right
+        insertVerbText: sheath-insert-verb
+        ejectVerbText: sheath-eject-verb
+        insertSound: /Audio/CMU14/Yautja/Weapons/Sword/prd_sword_draw.wav
+        ejectSound: /Audio/CMU14/Yautja/Weapons/Sword/prd_sword_draw.wav
+        whitelist:
+          tags:
+          - CMUHunterBladeRight
+  - type: ItemMapper
+    mapLayers:
+      sheath-katana:
+        whitelist:
+          tags:
+          - CMUHunterBladeLeft
+          - CMUHunterBladeRight
+  - type: Appearance
+  - type: CMHolster
+    fullEquippedPrefix: full
+  - type: CMItemSlots
+  - type: RMCMagneticItemReceiver
+  - type: Unremoveable
+
+- type: Tag
+  id: CMUHunterBladeLeft
+
+- type: Tag
+  id: CMUHunterBladeRight

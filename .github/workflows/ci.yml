@@ -256,14 +256,14 @@ jobs:
               core.setFailed('Do not update the RobustToolbox submodule in pull requests.');
             }
 
-      # CMU14: accept upstream releases and the exact CM14 fork revision for launcher 297.0.5.
+      # CMU14: accept upstream releases and the exact CM14 fork revision for launcher 297.0.6.
       - name: Verify RobustToolbox release pin
         if: steps.scope.outputs.docs != 'true'
         run: |
           SHA=$(git ls-tree HEAD RobustToolbox | awk '{print $3}')
-          if [ "$SHA" = "7d0219ec3b13b5b3b30175db1d4eaf84953c1740" ] &&
+          if [ "$SHA" = "9a51f3c0f1acae267a8d2313fab3701f642f85f2" ] &&
              [ "$(git config --file .gitmodules --get submodule.RobustToolbox.url)" = "https://github.com/cmss13-devs/RobustToolbox.git" ]; then
-            echo "Using the CM14 server engine based on upstream 297.0.5."
+            echo "Using the CM14 server engine based on upstream 297.0.6."
             exit 0
           fi
           if ! git ls-remote --tags https://github.com/space-wizards/RobustToolbox.git | awk '{print $1}' | grep -qx "$SHA"; then

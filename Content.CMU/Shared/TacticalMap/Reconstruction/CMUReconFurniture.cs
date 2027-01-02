@@ -188,13 +188,6 @@ public static class CMUReconFurniture
         return pixels;
     }
 
-    /// <remarks>Not a checked cast: the sandbox check of engine 297.0.6 crashes on the opcode it compiles to.</remarks>
-    private static byte Encode(float value)
-    {
-        var encoded = MathF.Round(value * 100);
-        if (encoded is not (>= byte.MinValue and <= byte.MaxValue))
-            throw new ArgumentOutOfRangeException(nameof(value), value, null);
-
-        return (byte) encoded;
-    }
+    // Wizden 297.0.6 cannot load the conv.ovf.u1 instruction emitted by a checked byte cast.
+    private static byte Encode(float value) => byte.CreateChecked(MathF.Round(value * 100));
 }

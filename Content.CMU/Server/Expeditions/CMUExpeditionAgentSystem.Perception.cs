@@ -36,7 +36,19 @@ public sealed partial class CMUExpeditionAgentSystem
         foreach (var candidate in _observationCandidates)
             if (candidate.Target == agent.Target)
                 ObserveCandidate(uid, agent, candidate, now);
-        for (var i = 0; i < Math.Min(2, _observationCandidates.Count); i++)
+        // Reserve sight checks for armor even when a crowd is closer. Keep a
+        // check for close defense and never increase the per-agent budget.
+        if (agent.AntiVehicle)
+        {
+            foreach (var candidate in _observationCandidates)
+            {
+                if (_observedThisThink.Count >= budget - 1)
+                    break;
+                if (VehicleBody(candidate.Target))
+                    ObserveCandidate(uid, agent, candidate, now);
+            }
+        }
+        for (var i = 0; i < Math.Min(2, _observationCandidates.Count) && _observedThisThink.Count < budget; i++)
             ObserveCandidate(uid, agent, _observationCandidates[i], now);
         foreach (var candidate in _observationCandidates)
         {
@@ -83,7 +95,7 @@ public sealed partial class CMUExpeditionAgentSystem
     // or a damage attribution never supplies exposure to a body behind a wall.
     private bool RecognizeContact(CMUExpeditionAgentComponent agent, EntityUid target, float distance, TimeSpan now)
     {
-        var immediate = distance <= agent.ImmediateRecognitionRange ||
+        var immediate = agent.AntiVehicle && VehicleBody(target) || distance <= agent.ImmediateRecognitionRange ||
             IsMeleeThreat(target) && distance <= agent.MeleeStandoffRange + 2 ||
             agent.RecentShooters.TryGetValue(target, out var shooterUntil) && now < shooterUntil ||
             target == agent.Target && !agent.ContactFromRadio && agent.LastSeen != null && now < agent.ForgetAt;

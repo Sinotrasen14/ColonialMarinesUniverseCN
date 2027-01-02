@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.XenoMutations;
 using Content.Shared._RMC14.Evasion;
 using Content.Shared.Damage.Systems;
 using Robust.Shared.Timing;
@@ -61,7 +62,7 @@ public sealed partial class DamageEvasionSystem : EntitySystem
         Entity<DamageEvasionComponent> ent,
         ref DamageChangedEvent args)
     {
-        if (_timing.ApplyingState)
+        if (_timing.ApplyingState || HasComp<CMUMutationIngrainedEvasionComponent>(ent))
             return;
 
         if (!args.DamageIncreased || args.DamageDelta == null)

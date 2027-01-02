@@ -81,13 +81,15 @@ public sealed class CMUSlotMachineTest : InteractionTest
     {
         var uid = ToServer(await Spawn("CMUSlotMachinePrivate", TargetCoords));
         var other = ToServer(await Spawn("CMUSlotMachinePrivate", PlayerCoords));
+        const int jackpot = 100;
+        const int prizePool = 10000;
         await Server.WaitAssertion(() =>
         {
             var machine = SEntMan.GetComponent<CMUSlotMachineComponent>(uid);
             void Configure(int divisor, int percent) => SEntMan.EventBus.RaiseLocalEvent(uid,
                 (object) new CMUSlotMachineSetPayoutMessage(divisor, percent) { Actor = SPlayer, UiKey = CMUSlotMachineUiKey.Key });
             Configure(20, 50);
-            Assert.That(machine.ScoreDivisor, Is.EqualTo(10));
+            Assert.That(machine.ScoreDivisor, Is.EqualTo(22));
             SEntMan.EnsureComponent<CMUMobMemberComponent>(SPlayer);
             Configure(20, 50);
             Configure(0, 101);
@@ -101,7 +103,8 @@ public sealed class CMUSlotMachineTest : InteractionTest
             foreach (var symbol in machine.Symbols)
                 symbol.Weight = 0;
             machine.Symbols[machine.JackpotSymbol].Weight = 1;
-            machine.Jackpot = 100;
+            machine.Jackpot = jackpot;
+            machine.PrizePool = prizePool;
             machine.Balance = machine.SpinPrice;
             var pull = new ActivateInWorldEvent(SPlayer, uid, true);
             SEntMan.EventBus.RaiseLocalEvent(uid, pull);
@@ -138,7 +141,7 @@ public sealed class CMUSlotMachineTest : InteractionTest
             var player = machine.Players.Values.Single();
             var result = CMUSlotMachineScoring.Evaluate(machine.Grid, machine);
             Assert.That(result.Jackpot, Is.True);
-            var payout = result.Payout + (100 + machine.SpinPrice) / 2;
+            var payout = result.Payout + (jackpot + prizePool + machine.SpinPrice) / 2;
             Assert.That(machine.Balance, Is.EqualTo(payout));
             Assert.That(player.Wagered, Is.EqualTo(machine.SpinPrice));
             Assert.That(player.Paid, Is.EqualTo(payout));

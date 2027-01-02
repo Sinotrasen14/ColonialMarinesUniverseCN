@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
+using Robust.Shared.Prototypes; // CMU14
 
 namespace Content.Shared._RMC14.Vehicle;
 
@@ -77,6 +78,9 @@ public sealed partial class VehicleHardpointAmmoSystem : EntitySystem
             updatedSlots[i] = slots[i];
 
         updatedSlots[reserveSlot] -= chamberSize;
+        // CMU14 - use the variant in the next magazine before compacting the queue.
+        if (ent.Comp.ReserveAmmo.TryGetValue(reserveSlot, out var proto))
+            _gun.SetBallisticProto((ent.Owner, ammo), proto);
         CompactStoredRoundSlots(ent, updatedSlots, magazineSize);
 
         _gun.SetBallisticUnspawned((ent.Owner, ammo), chamberSize);
@@ -192,12 +196,30 @@ public sealed partial class VehicleHardpointAmmoSystem : EntitySystem
         return GetStoredSlotRounds(hardpointAmmo, reserveSlot, magazineSize);
     }
 
+    // CMU14 Method
+    public EntProtoId? GetVariant(VehicleHardpointAmmoComponent storage, BallisticAmmoProviderComponent ammo, int slot)
+        => slot > 0 && storage.ReserveAmmo.TryGetValue(slot - 1, out var variant) ? variant : ammo.Proto;
+
+    // CMU14 Method
+    public bool CanLoadVariant(VehicleHardpointAmmoComponent storage, BallisticAmmoProviderComponent ammo,
+        int slot, EntProtoId? variant)
+    {
+        if (variant == null || GetVariant(storage, ammo, slot) == variant)
+            return true;
+
+        return slot == 0 ? ammo.Count == 0 : GetStoredSlotRounds(storage, slot - 1, GetMagazineSize(storage, ammo)) == 0;
+    }
+
     public bool TryLoadIntoSlot(
         Entity<VehicleHardpointAmmoComponent> ent,
         BallisticAmmoProviderComponent ammo,
         int ammoSlot,
-        int rounds)
+        int rounds,
+        EntProtoId? variant = null) // CMU14
     {
+        if (!CanLoadVariant(ent.Comp, ammo, ammoSlot, variant)) // CMU14
+            return false;
+
         var amount = GetLoadAmount(ent.Comp, ammo, ammoSlot, rounds);
         if (amount <= 0)
             return false;
@@ -205,6 +227,9 @@ public sealed partial class VehicleHardpointAmmoSystem : EntitySystem
         var magazineSize = GetMagazineSize(ent.Comp, ammo);
         if (ammoSlot == 0)
         {
+            // CMU14 - chamber the ammo type only after a successful load check.
+            if (ammo.Count == 0 && variant is { } proto)
+                _gun.SetBallisticProto((ent.Owner, ammo), proto);
             _gun.SetBallisticUnspawned((ent.Owner, ammo), ammo.UnspawnedCount + amount);
             RaiseAmmoChanged(ent.Owner);
         }
@@ -212,6 +237,9 @@ public sealed partial class VehicleHardpointAmmoSystem : EntitySystem
         {
             var reserveSlot = ammoSlot - 1;
             var storedRounds = GetStoredSlotRounds(ent.Comp, reserveSlot, magazineSize);
+            // CMU14
+            if (storedRounds == 0 && (variant ?? ammo.Proto) is { } proto)
+                ent.Comp.ReserveAmmo[reserveSlot] = proto;
             SetStoredSlotRounds(ent, reserveSlot, storedRounds + amount, magazineSize);
         }
 
@@ -313,6 +341,7 @@ public sealed partial class VehicleHardpointAmmoSystem : EntitySystem
         var maxRounds = GetMaxStoredRounds(ent.Comp, magazineSize);
         var capacity = Math.Max(1, magazineSize);
         var remaining = Math.Clamp(rounds, 0, maxRounds);
+        ent.Comp.ReserveAmmo.Clear(); // CMU14
         ent.Comp.StoredRoundSlots.Clear();
 
         for (var i = 0; i < GetMaxStoredRoundSlots(ent.Comp); i++)
@@ -335,6 +364,8 @@ public sealed partial class VehicleHardpointAmmoSystem : EntitySystem
 
         var capacity = Math.Max(1, magazineSize);
         var slots = GetStoredRoundSlots(ent.Comp, capacity);
+        if (rounds <= 0) // CMU14
+            ent.Comp.ReserveAmmo.Remove(reserveSlot);
 
         ent.Comp.StoredRoundSlots.Clear();
         for (var i = 0; i < maxSlots; i++)
@@ -365,8 +396,12 @@ public sealed partial class VehicleHardpointAmmoSystem : EntitySystem
         var capacity = Math.Max(1, magazineSize);
         ent.Comp.StoredRoundSlots.Clear();
 
-        foreach (var rounds in slots)
+        // CMU14 - move each magazine's variant with its rounds.
+        var types = ent.Comp.ReserveAmmo;
+        ent.Comp.ReserveAmmo = new();
+        for (var i = 0; i < slots.Count; i++)
         {
+            var rounds = slots[i];
             if (ent.Comp.StoredRoundSlots.Count >= maxSlots)
                 break;
 
@@ -374,6 +409,8 @@ public sealed partial class VehicleHardpointAmmoSystem : EntitySystem
             if (clamped <= 0)
                 continue;
 
+            if (types.TryGetValue(i, out var type)) // CMU14
+                ent.Comp.ReserveAmmo[ent.Comp.StoredRoundSlots.Count] = type;
             ent.Comp.StoredRoundSlots.Add(clamped);
         }
 

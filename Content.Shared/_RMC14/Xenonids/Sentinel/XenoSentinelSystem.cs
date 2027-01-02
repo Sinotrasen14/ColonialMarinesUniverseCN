@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared.CMU14.Yautja;
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Atmos;
@@ -238,13 +239,13 @@ public sealed partial class XenoSentinelSystem : EntitySystem
         var stacks = intoxicated.Stacks;
         _audio.PlayPredicted(xeno.Comp.Sound, args.Target, xeno);
 
-        if (stacks >= xeno.Comp.SurgeThreshold)
+        if (CMUDrainSurges(xeno, stacks)) // CMU14: mutations
             PlayDrainSurgeSounds(xeno, args.Target);
 
         if (_net.IsClient)
             return;
 
-        var potency = stacks * xeno.Comp.PotencyPerStack;
+        var potency = CMUDrainPotency(xeno, args.Target, stacks * xeno.Comp.PotencyPerStack); // CMU14: mutations
         var damageAmount = FixedPoint2.New(potency / xeno.Comp.DamageDivisor);
         var damage = new DamageSpecifier
         {
@@ -255,7 +256,7 @@ public sealed partial class XenoSentinelSystem : EntitySystem
         var knockdown = TimeSpan.FromSeconds(Math.Max(0.1f, (stacks - 10) / 10f));
         _stun.TryKnockdown(args.Target, knockdown, true);
 
-        _xeno.HealDamage((xeno.Owner, null), FixedPoint2.New(potency));
+        _xeno.HealDamage((xeno.Owner, null), FixedPoint2.New(potency * (CompOrNull<CMUMutationHealingStingComponent>(xeno)?.HealMultiplier ?? 1))); // CMU14: mutations
         _xenoPlasma.RegenPlasma((xeno.Owner, null), FixedPoint2.New(potency * xeno.Comp.PlasmaMultiplier));
 
         var consumed = Math.Max(1, (int) MathF.Round(stacks * xeno.Comp.ConsumeFraction, MidpointRounding.AwayFromZero));
@@ -268,9 +269,9 @@ public sealed partial class XenoSentinelSystem : EntitySystem
 
         _popup.PopupEntity(Loc.GetString("rmc-xeno-sentinel-drain-sting-drain"), args.Target, xeno);
 
-        if (stacks >= xeno.Comp.SurgeThreshold)
+        if (CMUDrainSurges(xeno, stacks)) // CMU14: mutations
         {
-            ApplyDrainSurge(xeno, xeno.Comp.SurgeArmor, xeno.Comp.SurgeDuration);
+            ApplyDrainSurge(xeno, CMUSurgeArmor(xeno, stacks), xeno.Comp.SurgeDuration);
         }
     }
 
@@ -448,6 +449,10 @@ public sealed partial class XenoSentinelSystem : EntitySystem
 
     private void OnDrainSurgeGetArmor(Entity<XenoDrainSurgeComponent> ent, ref CMGetArmorEvent args)
     {
+        // CMU14: this mutation turns the armor into melee damage.
+        if (HasComp<CMUMutationImbuedClawsComponent>(ent))
+            return;
+
         args.XenoArmor += ent.Comp.Armor;
     }
 

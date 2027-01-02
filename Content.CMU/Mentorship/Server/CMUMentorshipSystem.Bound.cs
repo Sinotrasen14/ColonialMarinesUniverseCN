@@ -14,7 +14,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.CMU14.Mentorship;
 
-/// <summary>What a pair gets: a dialog about each other, a tracker, and an action to part if both agree.</summary>
+/// <summary>What a pair gets: a dialog about each other, a tracker, a chat, and an action to part if both agree.</summary>
 public sealed partial class CMUMentorshipSystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
@@ -72,7 +72,9 @@ public sealed partial class CMUMentorshipSystem
 
         ClearBody(user);
         _bodies[user] = current;
-        EnsureComp<CMUMentorBoundComponent>(current).Action = _actions.AddAction(current, UnbindAction);
+        var bound = EnsureComp<CMUMentorBoundComponent>(current);
+        bound.ChatAction = _actions.AddAction(current, ChatAction);
+        bound.Action = _actions.AddAction(current, UnbindAction);
         return current;
     }
 
@@ -83,6 +85,7 @@ public sealed partial class CMUMentorshipSystem
             return;
 
         _actions.RemoveAction(body, bound.Action);
+        _actions.RemoveAction(body, bound.ChatAction);
         _alerts.ClearAlert(body, TrackerAlert);
         RemComp<CMUMentorBoundComponent>(body);
     }
@@ -109,7 +112,8 @@ public sealed partial class CMUMentorshipSystem
         var area = _players.TryGetSessionById(partner, out var other) && other.AttachedEntity is { } mob
             ? _areas.GetAreaName(mob)
             : Loc.GetString("rmc-tacmap-alert-no-area");
-        var text = Loc.GetString(message, ("name", BodyName(partner)), ("type", type), ("area", area));
+        var text = Loc.GetString(message, ("name", BodyName(partner)), ("type", type), ("area", area)) +
+                   "\n" + Loc.GetString("cmu-mentor-chat-hint");
 
         if (!_players.TryGetSessionById(user, out var session))
             return;

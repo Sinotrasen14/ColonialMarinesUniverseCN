@@ -32,15 +32,19 @@ public sealed partial class CMUExpeditionAdvancedAgentTest
             // retreat fixtures would hide the upper squad's shooters behind it.
             var arena = Arena("CMUExpeditionScavengerAggressive", withCover: false);
             map = arena.Map;
+            // CMU14: Start both squads inside the nine-tile rifle range. The lead
+            // guard also needs a flank destination in range while allies cover it.
+            var origin = SEntMan.GetComponent<TransformComponent>(arena.Guard).Coordinates;
+            var target = origin.Offset(new Vector2(6, 0));
+            Server.System<SharedTransformSystem>().SetCoordinates(arena.Enemy, target);
             // An unarmed human is a melee threat: nearby squads correctly enter anti-rush
             // instead of assigning an advance. This fixture exercises a firefight.
-            var enemyRifle = SEntMan.SpawnEntity("WeaponRifleMAR40", SEntMan.GetComponent<TransformComponent>(arena.Enemy).Coordinates);
+            var enemyRifle = SEntMan.SpawnEntity("WeaponRifleMAR40", target);
             Assert.That(Server.System<SharedHandsSystem>().TryPickupAnyHand(arena.Enemy, enemyRifle), Is.True);
             guards.Add(arena.Guard);
-            var origin = SEntMan.GetComponent<TransformComponent>(arena.Guard).Coordinates;
             // Keep the first covering shooter above the lead guard's downward flank,
             // so the mover does not cross and block that shooter's reserved firing lane.
-            var offsets = new[] { new Vector2(-2, 5), new Vector2(-2, 3), new Vector2(-2, 1), new Vector2(-2, -2), new Vector2(-2, -5) };
+            var offsets = new[] { new Vector2(0, 6), new Vector2(-1, 4), new Vector2(-1, 2), new Vector2(-1, -2), new Vector2(-1, -5) };
             for (var i = 0; i < offsets.Length; i++)
                 guards.Add(SEntMan.SpawnEntity(i % 2 == 0 ? "CMUExpeditionScavengerCautious" : "CMUExpeditionScavengerAggressive", origin.Offset(offsets[i])));
             for (var i = 0; i < guards.Count; i++)

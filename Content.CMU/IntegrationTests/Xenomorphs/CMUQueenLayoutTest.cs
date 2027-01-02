@@ -1,5 +1,6 @@
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._RMC14.Actions;
+using Content.Shared._RMC14.Xenonids.Charge.CursorCharge;
 using Content.Shared._RMC14.Xenonids.Egg;
 using Content.Shared._RMC14.Xenonids.Maturing;
 using Content.Server._RMC14.Actions;
@@ -19,6 +20,7 @@ public sealed class CMUQueenLayoutTest : GameTest
         await Server.WaitAssertion(() =>
         {
             queen = SEntMan.SpawnEntity("CMXenoQueen", map.GridCoords);
+            Assert.That(SEntMan.HasComponent<XenoChargerComponent>(queen), Is.False, "Only a mature queen can charge.");
             var player = ServerSession!;
             var saved = Server.ResolveDependency<RMCActionsManager>();
             saved.SetOrder(player.UserId, "CMUQueenMatureOvipositorOrder", new RMCActionOrderData(["ActionXenoManageHive"], [], true));
@@ -38,6 +40,7 @@ public sealed class CMUQueenLayoutTest : GameTest
         {
             var order = SEntMan.GetComponent<RMCActionOrderComponent>(queen);
             Assert.That(order.Id.Id, Is.EqualTo("CMUQueenMatureOvipositorOrder"));
+            Assert.That(SEntMan.HasComponent<XenoChargerComponent>(queen), Is.True);
             Assert.That(order.Order!.Value[0].Id, Is.EqualTo("ActionXenoManageHive"));
             SEntMan.RemoveComponent<XenoAttachedOvipositorComponent>(queen);
             Assert.That(order.Id.Id, Is.EqualTo("CMXenoQueen"));

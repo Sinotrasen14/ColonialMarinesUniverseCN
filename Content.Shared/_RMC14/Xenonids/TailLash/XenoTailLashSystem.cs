@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Slow;
@@ -37,6 +38,7 @@ public sealed partial class XenoTailLashSystem : EntitySystem
     [Dependency] private RMCSlowSystem _slow = default!;
     [Dependency] private CMUYautjaSlowSystem _yautjaSlow = default!; // CMU14
     [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private CMUMutationFlungSystem _cmuFlung = default!; // CMU14
     [Dependency] private RMCPullingSystem _pulling = default!;
 
     private readonly HashSet<EntityUid> _areaHits = new();
@@ -57,13 +59,18 @@ public sealed partial class XenoTailLashSystem : EntitySystem
         if (!_plasma.HasPlasmaPopup(xeno.Owner, xeno.Comp.Cost))
             return;
 
-        if (_transform.GetGrid(args.Target) is not { } gridId ||
-    !TryComp(gridId, out MapGridComponent? grid))
+        // CMU14: Keep the telegraph in the attacker's deck frame throughout windup.
+        if (Transform(xeno).GridUid is not { } gridId ||
+            !TryComp(gridId, out MapGridComponent? grid) ||
+            _transform.GetMapId(args.Target) != Transform(xeno).MapID)
             return;
 
-        var direction = (args.Target.Position - _transform.GetMoverCoordinates(xeno).Position).Normalized().ToAngle() - Angle.FromDegrees(90);
+        var xenoCoord = _transform.WithEntityId(Transform(xeno).Coordinates, gridId);
+        var delta = _transform.WithEntityId(args.Target, gridId).Position - xenoCoord.Position;
+        if (delta.LengthSquared() < 0.000001f)
+            return;
 
-        var xenoCoord = _transform.GetMoverCoordinates(xeno);
+        var direction = delta.ToAngle() - Angle.FromDegrees(90);
         var area = Box2.CenteredAround(xenoCoord.Position, new(xeno.Comp.Width, xeno.Comp.Height)).Translated(new(0, (xeno.Comp.Height / 2) + 0.5f));
         var rot = new Box2Rotated(area, direction, xenoCoord.Position); // Correct the angle
 
@@ -71,7 +78,7 @@ public sealed partial class XenoTailLashSystem : EntitySystem
 
         var bounds = rot.CalcBoundingBox();
 
-        foreach (var tile in _map.GetTilesIntersecting(gridId, grid, rot))
+        foreach (var tile in _map.GetLocalTilesIntersecting(gridId, grid, rot)) // CMU14
         {
             if (!_interaction.InRangeUnobstructed(xeno.Owner, _turf.GetTileCenter(tile), xeno.Comp.Width * xeno.Comp.Height, collisionMask:CollisionGroup.MobMask)) //Range arbitiary, just needs to reach
                 continue;
@@ -94,6 +101,7 @@ public sealed partial class XenoTailLashSystem : EntitySystem
         }
 
         xeno.Comp.Area = rot;
+        xeno.Comp.AreaGrid = gridId; // CMU14
 
         var ar = new DoAfterArgs(EntityManager, xeno, xeno.Comp.Windup, new XenoTailLashDoAfterEvent(), xeno)
         {
@@ -106,7 +114,9 @@ public sealed partial class XenoTailLashSystem : EntitySystem
 
     private void OnTailLashDoAfter(Entity<XenoTailLashComponent> xeno, ref XenoTailLashDoAfterEvent args)
     {
-        if (args.Cancelled || args.Handled || xeno.Comp.Area == null || !_plasma.TryRemovePlasmaPopup(xeno.Owner, xeno.Comp.Cost))
+        if (args.Cancelled || args.Handled || xeno.Comp.Area == null ||
+            Transform(xeno).GridUid is not { } gridId || gridId != xeno.Comp.AreaGrid || // CMU14
+            !_plasma.TryRemovePlasmaPopup(xeno.Owner, xeno.Comp.Cost))
         {
             xeno.Comp.Area = null;
             return;
@@ -120,14 +130,13 @@ public sealed partial class XenoTailLashSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (Transform(xeno).GridUid is not { } gridId)
-        {
-            xeno.Comp.Area = null;
-            return;
-        }
-
+        // CMU14: EntityLookup expects world bounds, including any ship motion since the warning.
+        var local = xeno.Comp.Area.Value;
+        var worldOrigin = Vector2.Transform(local.Origin, _transform.GetWorldMatrix(gridId));
+        var world = new Box2Rotated(local.Box.Translated(worldOrigin - local.Origin),
+            local.Rotation + _transform.GetWorldRotation(gridId), worldOrigin);
         _areaHits.Clear();
-        _lookup.GetEntitiesIntersecting(gridId, xeno.Comp.Area.Value, _areaHits, LookupFlags.Dynamic | LookupFlags.Static);
+        _lookup.GetEntitiesIntersecting(gridId, world, _areaHits, LookupFlags.Dynamic | LookupFlags.Static);
         foreach (var ent in _areaHits)
         {
             if (!_xeno.CanAbilityAttackTarget(xeno, ent))
@@ -147,6 +156,7 @@ public sealed partial class XenoTailLashSystem : EntitySystem
 
             var origin = _transform.GetMapCoordinates(xeno);
             _size.KnockBack(ent, origin, xeno.Comp.FlingDistance, xeno.Comp.FlingDistance, 10);
+            _cmuFlung.TryWallBang(xeno, ent); // CMU14: mutations
         }
 
         xeno.Comp.Area = null;

@@ -46,18 +46,26 @@ public sealed class NuclearWarTest
         Assert.That(NuclearRules.QuotaSlots(govfor, perSlot), Is.EqualTo(slots));
     }
 
-    [TestCase(10, 0, 400, CMUBalanceVerdict.Even)] // a tier 1 and a tier 2
-    [TestCase(0, 10, 160, CMUBalanceVerdict.Even)] // aboard ship they count for 40%
-    [TestCase(10, 0, 320, CMUBalanceVerdict.Even)]
-    [TestCase(10, 0, 319, CMUBalanceVerdict.GovforAhead)]
-    [TestCase(10, 0, 199, CMUBalanceVerdict.GovforFarAhead)]
-    [TestCase(10, 0, 501, CMUBalanceVerdict.XenosAhead)]
-    [TestCase(10, 0, 801, CMUBalanceVerdict.XenosFarAhead)]
+    [TestCase(18, 18, false)]
+    [TestCase(19, 18, true)]
+    [TestCase(0, 0, true)]
+    public void QueenNeedsMoreGovforThanTheLimit(int govfor, int needed, bool allowed)
+    {
+        Assert.That(NuclearRules.AllowsQueen(govfor, needed), Is.EqualTo(allowed));
+    }
+
+    [TestCase(8, 0, 400, CMUBalanceVerdict.Even)] // a tier 1 and a tier 2
+    [TestCase(0, 10, 200, CMUBalanceVerdict.Even)] // aboard ship they count for 40%
+    [TestCase(8, 0, 320, CMUBalanceVerdict.Even)]
+    [TestCase(8, 0, 319, CMUBalanceVerdict.GovforAhead)]
+    [TestCase(8, 0, 199, CMUBalanceVerdict.GovforFarAhead)]
+    [TestCase(8, 0, 501, CMUBalanceVerdict.XenosAhead)]
+    [TestCase(8, 0, 801, CMUBalanceVerdict.XenosFarAhead)]
     [TestCase(0, 0, 0, CMUBalanceVerdict.Even)]
-    public void FiveGovforMatchOneXenoBetweenTierOneAndTwo(int ground, int ship, int xenoPoints, CMUBalanceVerdict verdict)
+    public void FourGovforMatchOneXenoBetweenTierOneAndTwo(int ground, int ship, int xenoPoints, CMUBalanceVerdict verdict)
     {
         var weights = CMUBalanceWeights.Default;
-        Assert.That(weights.TierOne + weights.TierTwo, Is.EqualTo(weights.Ground * 10));
+        Assert.That(weights.TierOne + weights.TierTwo, Is.EqualTo(weights.Ground * 8));
         Assert.That(Score(ground, ship, xenoPoints).Verdict, Is.EqualTo(verdict));
     }
 
@@ -81,7 +89,7 @@ public sealed class NuclearWarTest
     [TestCase(0, -1)]
     public void BalanceShiftRunsFromMinusOneToOne(int xenoPoints, float shift)
     {
-        Assert.That(Score(10, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
+        Assert.That(Score(8, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
     }
 
     [TestCase(1, 5, -5)]
@@ -103,7 +111,7 @@ public sealed class NuclearWarTest
     [TestCase(400, 0.1f, 0.2f, 0)]
     public void BalanceShiftMovesOneStepAtATime(int xenoPoints, float current, float step, float next)
     {
-        Assert.That(Score(10, 0, xenoPoints).NextShift(current, step), Is.EqualTo(next).Within(0.001f));
+        Assert.That(Score(8, 0, xenoPoints).NextShift(current, step), Is.EqualTo(next).Within(0.001f));
     }
 
     [Test]
@@ -224,8 +232,8 @@ public sealed class NuclearWarTest
             printer.Disks.Clear();
             Assert.That(printer.CompleteStageAndGetReward(TimeSpan.FromHours(1)), Is.Zero);
         }
-        // Three printers of five stages: 4 x 375 + 1875 each, before scaling with the players online.
-        Assert.That(total, Is.EqualTo(10125));
+        // Three printers of five stages: 4 x 500 + 1000 each.
+        Assert.That(total, Is.EqualTo(9000));
     }
 
     [Test]
@@ -303,17 +311,6 @@ public sealed class NuclearWarTest
         Assert.That(drill.Revision, Is.Not.EqualTo(revision));
         Assert.That(drill.CollectIncome(At(1000)), Is.Zero);
         Assert.That(drill.Repair.RequiredTool.Id, Is.EqualTo("Welding"));
-    }
-
-    [TestCase(0, 0, 0)]
-    [TestCase(1, 18, 93)]
-    [TestCase(20, 375, 1875)]
-    [TestCase(37, 693, 3468)]
-    [TestCase(100, 1875, 9375)]
-    public void StageRewardsFollowPlayersOnline(int players, int stage, int final)
-    {
-        Assert.That(NuclearRules.ScaledReward(NuclearRules.StageReward, players), Is.EqualTo(stage));
-        Assert.That(NuclearRules.ScaledReward(NuclearRules.FinalStageReward, players), Is.EqualTo(final));
     }
 
     [Test]

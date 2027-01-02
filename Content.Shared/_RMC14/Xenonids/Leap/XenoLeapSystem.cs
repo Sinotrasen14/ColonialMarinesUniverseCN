@@ -64,6 +64,7 @@ public sealed partial class XenoLeapSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private ISharedPlayerManager _leapPlayers = default!; // CMU14
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedRMCLagCompensationSystem _rmcLagCompensation = default!;
@@ -556,6 +557,11 @@ public sealed partial class XenoLeapSystem : EntitySystem
 
     private bool ApplyLeapingHitEffects(Entity<XenoLeapingComponent> xeno, EntityUid target)
     {
+        // CMU14: a predicted hit belongs to the sender's attached leaper.
+        // Observers must not change contacts while replaying a remote leap.
+        if (_net.IsClient && (_timing.ApplyingState || _leapPlayers.LocalEntity != xeno.Owner))
+            return false;
+
         if (!IsValidLeapHit(xeno, target))
             return false;
 
@@ -597,7 +603,8 @@ public sealed partial class XenoLeapSystem : EntitySystem
                 _broadphase.RegenerateContacts((xeno.Owner, physics));
         }
 
-        if (!xeno.Comp.KnockdownRequiresInvisibility || HasComp<XenoActiveInvisibleComponent>(xeno))
+        if (CMULeapStuns(xeno) && // CMU14: mutations
+            (!xeno.Comp.KnockdownRequiresInvisibility || HasComp<XenoActiveInvisibleComponent>(xeno)))
         {
             var victim = EnsureComp<LeapIncapacitatedComponent>(target);
             victim.RecoverAt = _timing.CurTime + xeno.Comp.ParalyzeTime;
@@ -710,6 +717,11 @@ public sealed partial class XenoLeapSystem : EntitySystem
         var leaping = EntityQueryEnumerator<XenoLeapingComponent>();
         while (leaping.MoveNext(out var uid, out var comp))
         {
+            // CMU14: StopLeap defers removal. Snapping a stopped leaper to the destination
+            // can pull a parasite back out of the mask slot it just entered on impact.
+            if (!comp.Running)
+                continue;
+
             var coordinates = _transform.GetMapCoordinates(uid);
             if (coordinates.MapId == comp.Destination.MapId &&
                 Vector2.Dot(coordinates.Position - comp.Destination.Position, comp.Direction) >= 0)

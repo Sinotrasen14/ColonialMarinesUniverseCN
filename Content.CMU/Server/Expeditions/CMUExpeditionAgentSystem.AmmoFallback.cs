@@ -183,6 +183,7 @@ public sealed partial class CMUExpeditionAgentSystem
             agent.NextScavenge = now + TimeSpan.FromSeconds(2);
             return true;
         }
+        ConfigureLauncher(agent, found);
         if (TryComp<CMUExpeditionWeaponRoleComponent>(found, out var foundRole) && foundRole.Rocket && previous.Owner.IsValid())
         {
             if (!StowWeapon(uid, found))

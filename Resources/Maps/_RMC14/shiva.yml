@@ -130,7 +130,7 @@ entities:
     - type: MapLight
     - type: Roof
       data: {}
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       minTimeBetweenEvents: 1200
       weatherEvents:
       - lightningSound: !type:SoundCollectionSpecifier
@@ -138,25 +138,32 @@ entities:
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        weatherType: RMCStrataClearsky
+        weatherType: CMUWeatherStrataClearsky
         duration: 600
         name: Snow
+        cleansDecals: false
+        displayName: cmu-weather-name-snow
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        weatherType: RMCStrataSnowing
+        weatherType: CMUWeatherStrataSnowing
         duration: 360
         name: Snowstorm
+        fireSmotheringStrength: 1
+        cleansDecals: false
+        displayName: cmu-weather-name-snowstorm
       - lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
         lightningEffects:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
-        weatherType: RMCStrataBlizzard
+        weatherType: CMUWeatherStrataBlizzard
         duration: 240
         name: Blizzard
+        fireSmotheringStrength: 2
+        cleansDecals: false
     - type: RMCAmbientLightEffects
       sunset: RMCColorSequenceSunsetCold
     - type: MapGrid

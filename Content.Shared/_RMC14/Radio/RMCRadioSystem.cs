@@ -14,7 +14,8 @@ public sealed partial class RMCRadioSystem : EntitySystem
     [Dependency] private EncryptionKeySystem _encryptionKey = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
-    private readonly HashSet<Entity<RMCHeadsetComponent, EncryptionKeyHolderComponent>> _toUpdate = new();
+    // CMU14 - channels are now applied before the headset snapshot.
+    // private readonly HashSet<Entity<RMCHeadsetComponent, EncryptionKeyHolderComponent>> _toUpdate = new();
 
     public override void Initialize()
     {
@@ -36,7 +37,10 @@ public sealed partial class RMCRadioSystem : EntitySystem
 
     private void OnHeadsetEncryptionChannelsChanged(Entity<RMCHeadsetComponent> ent, ref EncryptionChannelsChangedEvent args)
     {
-        _toUpdate.Add((ent.Owner, ent.Comp, args.Component));
+        // CMU14 - the server copies these channels to the active receiver in this
+        // same event. Deferring until Update left it deaf until the next equip.
+        foreach (var channel in ent.Comp.Channels)
+            args.Component.Channels.Add(channel);
     }
 
     private void OnGetAltVerbs(Entity<RMCRadioFilterComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -100,31 +104,32 @@ public sealed partial class RMCRadioSystem : EntitySystem
         Dirty(ent.Owner, ent.Comp);
     }
 
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        try
-        {
-            foreach (var ent in _toUpdate)
-            {
-                if (TerminatingOrDeleted(ent.Owner) ||
-                    !ent.Comp1.Running ||
-                    !ent.Comp2.Running)
-                {
-                    continue;
-                }
-
-                foreach (var channel in ent.Comp1.Channels)
-                {
-                    ent.Comp2.Channels.Add(channel);
-                    Dirty(ent.Owner, ent.Comp2);
-                }
-            }
-        }
-        finally
-        {
-            _toUpdate.Clear();
-        }
-    }
+    // CMU14 - deferred channel insertion replaced by OnHeadsetEncryptionChannelsChanged.
+    // public override void Update(float frameTime)
+    // {
+    //     base.Update(frameTime);
+    //
+    //     try
+    //     {
+    //         foreach (var ent in _toUpdate)
+    //         {
+    //             if (TerminatingOrDeleted(ent.Owner) ||
+    //                 !ent.Comp1.Running ||
+    //                 !ent.Comp2.Running)
+    //             {
+    //                 continue;
+    //             }
+    //
+    //             foreach (var channel in ent.Comp1.Channels)
+    //             {
+    //                 ent.Comp2.Channels.Add(channel);
+    //                 Dirty(ent.Owner, ent.Comp2);
+    //             }
+    //         }
+    //     }
+    //     finally
+    //     {
+    //         _toUpdate.Clear();
+    //     }
+    // }
 }

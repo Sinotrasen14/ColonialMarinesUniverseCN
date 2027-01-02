@@ -139,8 +139,11 @@ public sealed partial class CMUQueenSwarmSystem
         // Movement and Z physics perform the transition; no teleport is used here.
         var destination = traversal.Crossing && !traversal.ReturningToApproach ? selected.Exit : selected.Approach;
         var xform = Transform(member);
-        var steering = _steering.Register(member, _transform.ToCoordinates(xform.GridUid ?? from,
-            new MapCoordinates(destination, xform.MapID)));
+        var approach = _transform.ToCoordinates(xform.GridUid ?? from, new MapCoordinates(destination, xform.MapID));
+        // CNCMU: the stairs may be across the map.
+        if (!traversal.Crossing && TryFollowRoute(member, approach))
+            return true;
+        var steering = _steering.Register(member, approach);
         ConfigureSteering(steering);
         steering.Range = 0.15f;
         if (traversal.Crossing)

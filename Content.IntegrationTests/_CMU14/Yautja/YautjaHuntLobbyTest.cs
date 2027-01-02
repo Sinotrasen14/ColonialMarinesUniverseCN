@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using Content.Client.CMU14.Yautja.Lobby;
 using Content.Server.Administration.Managers;
 using Content.Server.CMU14.Yautja;
 using Content.Server.Database;
 using Content.Server.GameTicking;
+using Content.Server.GameTicking.Commands;
 using Content.Server.Mind;
 using Content.Server.Players.JobWhitelist;
 using Content.Server.Station.Components;
@@ -11,7 +13,11 @@ using Content.Shared.CCVar;
 using Content.Shared.CMU14.Yautja;
 using Content.Shared.GameTicking;
 using Content.Shared.Roles.Jobs;
+using Robust.Shared.Console;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
+using Robust.Shared.Player;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.CMU14.Yautja;
 
@@ -44,15 +50,16 @@ public sealed class YautjaHuntLobbyTest
             Assert.That(round.HuntActive, Is.True);
 
             // no whitelist yet, so no hunt for you
-            Assert.That(round.TrySetHuntReady(player, true, out _), Is.False);
+            Assert.That(round.TrySetHuntReady(player, true, out var refused), Is.False);
+            Assert.That(refused, Is.EqualTo(Loc.GetString("cmu-yautja-hunt-ready-not-whitelisted")));
         });
         await pair.RunTicksSync(10);
 
-        // the hunt is on, but the card/toggle stay hidden from non-holders
+        // the hunt is on, but a client without the whitelist isn't even told
         await pair.Client.WaitAssertion(() =>
         {
             var lobby = pair.Client.System<YautjaHuntLobbySystem>();
-            Assert.That(lobby.HuntActive, Is.True);
+            Assert.That(lobby.HuntActive, Is.False);
             Assert.That(lobby.HuntWhitelisted, Is.False);
         });
 
@@ -95,6 +102,91 @@ public sealed class YautjaHuntLobbyTest
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    // bug 1867: "no hunt is running" vs "not whitelisted" told anyone who tried whether it was a pred round
+    [Test]
+    public async Task PlayerWithoutTheWhitelistGetsTheSameAnswerWithAndWithoutAHunt()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+        {
+            Connected = true,
+            InLobby = true,
+            Dirty = true,
+            DummyTicker = false,
+        });
+        var server = pair.Server;
+        var player = pair.Player!;
+        var ticker = server.System<GameTicker>();
+        var round = server.System<YautjaPredatorRoundSystem>();
+        var expected = string.Empty;
+
+        void AssertAnswers(string when)
+        {
+            foreach (var ready in new[] { true, false })
+            {
+                Assert.That(round.TrySetHuntReady(player, ready, out var message), Is.False);
+                Assert.That(message, Is.EqualTo(expected), $"ready={ready} {when}");
+            }
+        }
+
+        // a station id that doesn't exist and one that does have to look the same too
+        async Task AssertJoinGame(string when)
+        {
+            await server.WaitAssertion(() =>
+            {
+                var command = new JoinGameCommand();
+                var stations = new List<string> { "999999" };
+                var query = server.EntMan.EntityQueryEnumerator<StationJobsComponent>();
+                while (query.MoveNext(out var uid, out _))
+                    stations.Add(server.EntMan.GetNetEntity(uid).ToString());
+
+                foreach (var job in new[] { "CMUYautjaHunter", "CMUYautjaStranded" })
+                foreach (var station in stations)
+                {
+                    var shell = new RecordingShell(player, server.ResolveDependency<IConsoleHost>());
+                    command.Execute(shell, "", [job, station]);
+                    Assert.That(shell.Lines, Is.EqualTo(new[] { expected }), $"{job} at {station} {when}");
+                }
+            });
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            server.CfgMan.SetCVar(YautjaPredatorRoundCVars.RandomEnabled, false);
+            expected = Loc.GetString("cmu-yautja-hunt-ready-not-whitelisted");
+
+            Assert.That(round.HuntActive, Is.False);
+            AssertAnswers("in the lobby, no hunt");
+            ticker.StartRound();
+        });
+        await pair.RunTicksSync(30);
+
+        await server.WaitAssertion(() => AssertAnswers("in a round, no hunt"));
+        await AssertJoinGame("with no hunt");
+
+        await server.WaitAssertion(() => Assert.That(round.TryInitializePredatorRound(out _), Is.True));
+        await pair.RunTicksSync(30);
+
+        await server.WaitAssertion(() => AssertAnswers("in a hunt round"));
+        await AssertJoinGame("with a hunt");
+
+        await pair.CleanReturnAsync();
+    }
+
+    private sealed class RecordingShell(ICommonSession player, IConsoleHost host) : IConsoleShell
+    {
+        public readonly List<string> Lines = new();
+        public IConsoleHost ConsoleHost => host;
+        public bool IsLocal => false;
+        public bool IsServer => true;
+        public ICommonSession Player => player;
+        public void ExecuteCommand(string command) { }
+        public void RemoteExecuteCommand(string command) { }
+        public void WriteLine(string text) => Lines.Add(text);
+        public void WriteLine(FormattedMessage message) => Lines.Add(message.ToString());
+        public void WriteError(string text) => Lines.Add(text);
+        public void Clear() { }
     }
 
     [Test]

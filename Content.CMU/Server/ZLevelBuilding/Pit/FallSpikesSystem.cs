@@ -73,7 +73,10 @@ public sealed class FallSpikesSystem : EntitySystem
         if (damage.GetTotal() <= 0)
             return;
 
-        _damage.TryChangeDamage(victim, damage, ignoreResistances: true, origin: spikes.Owner);
+        var applied = _damage.TryChangeDamage(victim, damage, ignoreResistances: true, origin: spikes.Owner,
+            impact: StakeImpact);
+        if (applied == null || applied.GetTotal() <= 0)
+            return;
 
         // Every part of the body takes its share, and the wounds come from it. A thing that has no body of parts takes the damage as it is.
         var parts = new List<Entity<BodyPartComponent>>();
@@ -85,12 +88,17 @@ public sealed class FallSpikesSystem : EntitySystem
 
         if (parts.Count > 0)
         {
-            var share = damage * (1f / parts.Count);
-            foreach (var part in parts)
+            // Assign the entire hit before injury callbacks can detach parts. Give the final
+            // part the remainder so rounding cannot leave unassigned damage after healing.
+            var share = applied * (1f / parts.Count);
+            var last = applied - share * (float)(parts.Count - 1);
+            for (var i = 0; i < parts.Count; i++)
+                _bodyPartHealth.TrackBodyDamage(victim, parts[i], i == parts.Count - 1 ? last : share);
+
+            for (var i = 0; i < parts.Count; i++)
             {
-                _bodyPartHealth.TrackBodyDamage(victim, part, share);
-                _bodyPartHealth.TryApplyPartDamage(victim, part, share, origin: spikes.Owner, impact: StakeImpact,
-                    mechanism: CMUTraumaMechanism.Pierce, ignoreResistance: true);
+                _bodyPartHealth.TryApplyPartDamage(victim, parts[i], i == parts.Count - 1 ? last : share,
+                    origin: spikes.Owner, impact: StakeImpact, mechanism: CMUTraumaMechanism.Pierce, ignoreResistance: true);
             }
         }
 

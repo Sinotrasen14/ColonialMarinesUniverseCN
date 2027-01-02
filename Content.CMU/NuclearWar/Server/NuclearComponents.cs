@@ -11,6 +11,8 @@ public sealed partial class CMUNuclearWarRuleComponent : Component
     [DataField] public bool Crash;
     /// <summary>Given at spawn to everyone with a govfor job.</summary>
     [DataField] public EntProtoId? StarterTablet;
+    /// <summary>Enough govfor were alive at once for the hive to have a Queen. Never goes back.</summary>
+    public bool QueenUnlocked;
     public EntityUid? CrashShip;
     public TimeSpan CrashNextLarvaCheck;
     public bool CrashHivePrepared;
@@ -126,7 +128,7 @@ public sealed partial class CMUNuclearPrinterComponent : Component
         return (float) ((Completed + fraction) / Total);
     }
 
-    /// <summary>Returns the reward before <see cref="NuclearRules.ScaledReward"/>, or 0 if no stage finished.</summary>
+    /// <summary>Returns the reward, or 0 if no stage finished.</summary>
     public int CompleteStageAndGetReward(TimeSpan now)
     {
         if (StageEnd is not { } end || now < end || Completed >= Total)

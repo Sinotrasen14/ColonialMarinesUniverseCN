@@ -147,10 +147,11 @@ public sealed partial class NuclearWarSystem
             return;
 
         args.Handled = true;
-        // The mutation tower only feeds biomass, so it would be a waste of resin without it.
+        // The mutation tower only feeds biomass, so it would be a waste of resin without it or without income.
         var biomass = GameTicker.IsGameRuleActive<CMUXenoMutationsRuleComponent>();
         var options = Buildings()
-            .Where(b => biomass || !b.Prototype.TryGetComponent(out CMUMutationTowerComponent? _, EntityManager.ComponentFactory))
+            .Where(b => !b.Prototype.TryGetComponent(out CMUMutationTowerComponent? tower, EntityManager.ComponentFactory) ||
+                        biomass && tower.Income > 0)
             .Select(b => new DialogOption(
                 Loc.GetString("cmu-nw-build-option", ("name", b.Prototype.Name), ("cost", b.Building.Cost)),
                 new CMUHiveBuildChosenEvent(b.Prototype.ID),

@@ -60,6 +60,7 @@ public sealed class FighterGroundTest : GameTest
             _ground.TakeoffTime = TimeSpan.FromSeconds(.6);
             _ground.LandingTime = TimeSpan.FromSeconds(.6);
             _pilot = SEntMan.SpawnEntity("MobHuman", _site.Offset(new Vector2(2.4f, 0)));
+            Server.System<Content.Shared._RMC14.Marines.Skills.SkillsSystem>().SetSkill(_pilot, "RMCSkillPilot", 2); // CMU14
             _officer = SEntMan.SpawnEntity("MobHuman", _site.Offset(new Vector2(-2.4f, 0)));
             SEntMan.EnsureComponent<MarineComponent>(_pilot).Faction = "govfor";
             SEntMan.EnsureComponent<MarineComponent>(_officer).Faction = "govfor";
@@ -88,6 +89,11 @@ public sealed class FighterGroundTest : GameTest
         var sockets = new Vector2[seats.Length];
         await Server.WaitAssertion(() =>
         {
+            // CMU14: being allowed aboard does not qualify a passenger to launch the fighter.
+            var skills = Server.System<Content.Shared._RMC14.Marines.Skills.SkillsSystem>();
+            skills.SetSkill(_pilot, "RMCSkillPilot", 0);
+            Assert.That(System.TryTakeoff(_pilot), Is.False);
+            skills.SetSkill(_pilot, "RMCSkillPilot", 2);
             for (var i = 0; i < seats.Length; i++)
                 sockets[i] = Server.Transform(seats[i]).LocalPosition;
             Assert.That(System.TryTakeoff(_pilot), Is.True);

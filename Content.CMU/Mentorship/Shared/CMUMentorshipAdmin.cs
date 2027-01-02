@@ -38,6 +38,14 @@ public sealed class CMUMentorshipAssignMsg(NetUserId user, CMUMentorRole role, C
     public readonly CMUApprenticeTypes Types = types;
 }
 
+/// <summary>Pairs two players, even if they were separated this round.</summary>
+[Serializable, NetSerializable]
+public sealed class CMUMentorshipBindMsg(NetUserId mentor, NetUserId apprentice) : EuiMessageBase
+{
+    public readonly NetUserId Mentor = mentor;
+    public readonly NetUserId Apprentice = apprentice;
+}
+
 /// <summary>Breaks up a player's pair, and with <paramref name="signOff"/> also takes them off the list.</summary>
 [Serializable, NetSerializable]
 public sealed class CMUMentorshipRemoveMsg(NetUserId user, bool signOff) : EuiMessageBase

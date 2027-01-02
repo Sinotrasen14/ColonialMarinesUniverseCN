@@ -78,11 +78,10 @@ public sealed partial class CMUExpeditionAgentSystem
     {
         if (HasComp<GunComponent>(item))
         {
-            if (TryComp<CMUExpeditionWeaponRoleComponent>(item, out var role) && role.Rocket)
+            if (NativeLauncher(item) || TryComp<CMUExpeditionWeaponRoleComponent>(item, out var role) && role.Rocket)
                 return Comp<CMUExpeditionAgentComponent>(uid).AntiVehicle && WeaponAmmo(item) > 0 && !HasReadyRocket(uid) &&
                     (_inventory.CanEquip(uid, item, SuitStorageSlot, out _) || CanStoreSupply(uid, item));
-            return !armed && WeaponAmmo(item) > 0 &&
-                !(TryComp<CMUExpeditionWeaponRoleComponent>(item, out var firearm) && firearm.Rocket);
+            return !armed && WeaponAmmo(item) > 0;
         }
         if (!armed && Comp<CMUExpeditionAgentComponent>(uid) is { LastSeen: not null } agent &&
             _timing.CurTime < agent.ForgetAt && !CarriedWeapons(uid).Any(gun => CompatibleAmmunition(uid, gun, item)))

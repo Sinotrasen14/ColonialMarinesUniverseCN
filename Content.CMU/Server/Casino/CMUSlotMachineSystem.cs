@@ -50,6 +50,7 @@ public sealed partial class CMUSlotMachineSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private SharedToolSystem _tool = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {
@@ -77,6 +78,7 @@ public sealed partial class CMUSlotMachineSystem : EntitySystem
             subs.Event<CMUSlotMachineWithdrawMessage>(OnWithdraw);
             subs.Event<CMUSlotMachineRelinquishMessage>(OnRelinquish);
             subs.Event<CMUSlotMachineEditSymbolMessage>(OnEditSymbol);
+            subs.Event<CMUSlotMachineSetSuccessRateMessage>(OnSetSuccessRate);
         });
     }
 
@@ -115,7 +117,25 @@ public sealed partial class CMUSlotMachineSystem : EntitySystem
                 return;
             }
 
-            _tool.UseTool(args.Used, args.User, ent, (float) ent.Comp.HackDelay.TotalSeconds, [PulsingQuality], new CMUSlotMachineHackDoAfterEvent());
+            _popup.PopupEntity(Loc.GetString("cmu-slot-machine-tampering", ("machine", ent)), ent, args.User);
+
+            // Bypass UseTool so the access-tuner hack always takes exactly HackDelay
+            // regardless of the user's engineering skill (UseTool applies GetSkillDelayMultiplier).
+            if (!_tool.HasQuality(args.Used, PulsingQuality))
+                return;
+
+            var doAfterArgs = new DoAfterArgs(EntityManager, args.User, ent.Comp.HackDelay,
+                new CMUSlotMachineHackDoAfterEvent(), ent, target: ent, used: args.Used)
+            {
+                NeedHand = true,
+                BreakOnDamage = true,
+                BreakOnMove = true,
+                BreakOnWeightlessMove = false,
+                BreakOnHandChange = true,
+                AttemptFrequency = AttemptFrequency.Never,
+                DuplicateCondition = DuplicateConditions.None,
+            };
+            _doAfter.TryStartDoAfter(doAfterArgs);
             return;
         }
 
@@ -406,6 +426,15 @@ public sealed partial class CMUSlotMachineSystem : EntitySystem
         Dirty(ent);
     }
 
+    private void OnSetSuccessRate(Entity<CMUSlotMachineComponent> ent, ref CMUSlotMachineSetSuccessRateMessage args)
+    {
+        if (ent.Comp.Spinning || !CanConfigure(ent, args.Actor))
+            return;
+
+        ent.Comp.HackMatchChance = Math.Clamp(args.Rate, 0.4f, 0.6f);
+        Dirty(ent);
+    }
+
     private void OnActivate(Entity<CMUSlotMachineComponent> ent, ref ActivateInWorldEvent args)
     {
         if (args.Handled || !args.Complex || HasComp<XenoComponent>(args.User))
@@ -432,6 +461,14 @@ public sealed partial class CMUSlotMachineSystem : EntitySystem
             return;
         }
 
+        // A machine can't pay out anything unless its stocked prize pool can cover the largest
+        // possible non-jackpot win; refuse to spin entirely until the owner stocks enough.
+        if (comp.PrizePool < GetMaxBasePayout(comp))
+        {
+            _popup.PopupEntity(Loc.GetString("cmu-slot-machine-insufficient-prize", ("machine", ent)), ent, user);
+            return;
+        }
+
         comp.Balance -= comp.SpinPrice;
         comp.PrizePool += comp.SpinPrice;
         var playerId = _mind.TryGetMind(user, out var mind, out _) ? mind : user;
@@ -443,10 +480,31 @@ public sealed partial class CMUSlotMachineSystem : EntitySystem
         player.Wagered += comp.SpinPrice;
         comp.CurrentPlayer = player;
         comp.Plays++;
-        comp.Spinning = true;
-        comp.SpinId++;
+
+        // Evaluate the would-be result before committing to a spin: if the machine
+        // can't afford the payout from stocked prize-pool funds, refuse to spin at
+        // all and refund the spin price instead of getting stuck mid-spin.
         comp.Grid = RollGrid(comp);
         comp.PendingResult = CMUSlotMachineScoring.Evaluate(comp.Grid, comp);
+
+        if (comp.PendingResult is { } pending && pending.Payout > 0 && pending.Payout > comp.PrizePool)
+        {
+            comp.Balance += comp.SpinPrice;
+            comp.PrizePool -= comp.SpinPrice;
+            player.Spins--;
+            player.Wagered -= comp.SpinPrice;
+            if (player.Spins == 0 && player.Wagered == 0)
+                comp.Players.Remove(playerId);
+            comp.CurrentPlayer = null;
+            comp.PendingResult = null;
+            comp.Grid = RollGrid(comp);
+            Dirty(ent);
+            _popup.PopupEntity(Loc.GetString("cmu-slot-machine-insufficient-prize", ("machine", ent)), ent, user);
+            return;
+        }
+
+        comp.Spinning = true;
+        comp.SpinId++;
         comp.SpinEnd = _timing.CurTime + comp.SpinTime;
         Dirty(ent);
 
@@ -455,6 +513,34 @@ public sealed partial class CMUSlotMachineSystem : EntitySystem
         comp.RevealSoundPending = true;
         _popup.PopupEntity(Loc.GetString("cmu-slot-machine-pull", ("user", user), ("machine", ent)), ent);
         UpdateAppearance(ent);
+    }
+
+    /// <summary>The largest single non-jackpot payout this machine could possibly produce, across all paylines.
+    /// Used to gate spins so an under-stocked machine can't ever refuse a big win.</summary>
+    private static int GetMaxBasePayout(CMUSlotMachineComponent comp)
+    {
+        if (comp.ScoreDivisor <= 0 || comp.Symbols.Count == 0)
+            return 0;
+
+        var maxSymbolChips = 0;
+        foreach (var symbol in comp.Symbols)
+            maxSymbolChips = Math.Max(maxSymbolChips, symbol.Chips);
+
+        int maxLinePayout = 0;
+        if (comp.Hands.TryGetValue(CMUSlotHand.FiveOfAKind, out var five))
+            maxLinePayout = Math.Max(maxLinePayout, (five.Chips + maxSymbolChips * 5) * five.Mult / comp.ScoreDivisor);
+        if (comp.Hands.TryGetValue(CMUSlotHand.FourOfAKind, out var four))
+            maxLinePayout = Math.Max(maxLinePayout, (four.Chips + maxSymbolChips * 4) * four.Mult / comp.ScoreDivisor);
+        if (comp.Hands.TryGetValue(CMUSlotHand.FullHouse, out var full))
+            maxLinePayout = Math.Max(maxLinePayout, (full.Chips + maxSymbolChips * 5) * full.Mult / comp.ScoreDivisor);
+        if (comp.Hands.TryGetValue(CMUSlotHand.Flush, out var flush))
+            maxLinePayout = Math.Max(maxLinePayout, (flush.Chips + maxSymbolChips * 5) * flush.Mult / comp.ScoreDivisor);
+        if (comp.Hands.TryGetValue(CMUSlotHand.ThreeOfAKind, out var three))
+            maxLinePayout = Math.Max(maxLinePayout, (three.Chips + maxSymbolChips * 3) * three.Mult / comp.ScoreDivisor);
+
+        // Every payline can theoretically hit the max simultaneously (all cells identical),
+        // but gating on all-lines-max is too strict; use the realistic max single-line win.
+        return maxLinePayout;
     }
 
     private void CashOut(Entity<CMUSlotMachineComponent> ent, EntityUid user)
@@ -515,8 +601,10 @@ public sealed partial class CMUSlotMachineSystem : EntitySystem
         }
         else
         {
-            // Like CM13, a win bigger than the pool is still paid; the pool just runs dry.
-            comp.PrizePool = Math.Max(0, comp.PrizePool - result.Payout);
+            // Base winnings draw only from stocked prize-pool funds, not thin air.
+            var affordable = Math.Min(result.Payout, comp.PrizePool);
+            comp.PrizePool -= affordable;
+            result.Payout = affordable;
         }
 
         if (comp.CurrentPlayer is { } player)

@@ -2,6 +2,7 @@ using System.Threading;
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
+using Content.Server.Chat.Managers;
 using Content.Server.EUI;
 using Content.Shared.Administration;
 using Content.Shared.CMU14.Mentorship;
@@ -11,11 +12,12 @@ using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Server.CMU14.Mentorship;
 
-/// <summary>Lists the mentors and apprentices to admins, who can break up pairs and sign players up or off.</summary>
+/// <summary>Lists the mentors and apprentices to admins, who can make and break up pairs and sign players up or off.</summary>
 public sealed partial class CMUMentorshipEui : BaseEui
 {
     [Dependency] private IAdminManager _admin = default!;
     [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IChatManager _chat = default!;
     [Dependency] private IEntityManager _entities = default!;
 
     private readonly CancellationTokenSource _refresh = new();
@@ -54,6 +56,19 @@ public sealed partial class CMUMentorshipEui : BaseEui
         {
             _adminLog.Add(LogType.Action, LogImpact.Medium,
                 $"{Player.Name} signed {mentorship.GetSignedUpName(assign.User)} up as {assign.Role} in the mentor list");
+            StateDirty();
+            return;
+        }
+
+        if (msg is CMUMentorshipBindMsg bind)
+        {
+            var result = mentorship.TryBind(bind.Mentor, bind.Apprentice);
+            _chat.DispatchServerMessage(Player, Loc.GetString("cmu-mentor-bind-" + result));
+            if (result != CMUMentorBindResult.Bound)
+                return;
+
+            _adminLog.Add(LogType.Action, LogImpact.Medium,
+                $"{Player.Name} paired mentor {mentorship.GetSignedUpName(bind.Mentor)} with apprentice {mentorship.GetSignedUpName(bind.Apprentice)}");
             StateDirty();
             return;
         }

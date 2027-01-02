@@ -4,6 +4,7 @@ using Content.Server.Administration;
 using Content.Server.CMU14.ColonyEconomy;
 using Content.Server.Stack;
 using Content.Shared.CMU14.Insurgency.Sapper;
+using Content.Shared.CMU14.Casino;
 using Content.Shared._RMC14.Requisitions;
 using Content.Shared._RMC14.Requisitions.Components;
 using Content.Shared.Access.Components;
@@ -25,8 +26,8 @@ namespace Content.Server.CMU14.Insurgency.Sapper;
 /// <summary>
 ///     Runs the financial siphon rig. Clamping it onto a colony finance device (ATM, budget console, or
 ///     ASRS terminal) runs a long, loud do-after; on completion it drains the appropriate fictional funds
-///     into cash and, for ATMs, leaves the machine temporarily disrupted (sparking, refusing to open) until
-///     it self-repairs after five minutes.
+///     into cash and, for ATMs, leaves the machine temporarily disrupted. A slot machine is cracked open
+///     and its pre-stocked cash taken.
 ///
 ///     ATM payout: an equal slice of the whole managed pool - the colony budget plus every department's
 ///     budget - divided across the ATMs, plus a 5% skim from every player account. Budget console and ASRS
@@ -63,18 +64,19 @@ public sealed partial class SapperAtmHackingSystem : EntitySystem
         SubscribeLocalEvent<SapperAtmHackedComponent, ActivateInWorldEvent>(OnHackedActivate, before: new[] { typeof(ColonyAtmSystem) });
     }
 
-    // Only the three finance-device types are valid siphon targets.
-    private bool IsFinanceTarget(EntityUid target) =>
+    // Valid siphon targets: the three finance devices, plus a player-owned slot machine.
+    private bool IsSiphonTarget(EntityUid target) =>
         HasComp<ColonyAtmComponent>(target) ||
         HasComp<BudgetConsoleComponent>(target) ||
-        HasComp<RequisitionsComputerComponent>(target);
+        HasComp<RequisitionsComputerComponent>(target) ||
+        HasComp<CMUSlotMachineComponent>(target);
 
     private void OnToolAfterInteract(Entity<SapperAtmHackingComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Handled || !args.CanReach || args.Target is not { } target)
             return;
 
-        if (!IsFinanceTarget(target))
+        if (!IsSiphonTarget(target))
             return;
 
         args.Handled = true;
@@ -85,9 +87,28 @@ public sealed partial class SapperAtmHackingSystem : EntitySystem
             return;
         }
 
+        if (HasComp<SapperAtmSiphoningComponent>(target))
+        {
+            _popup.PopupEntity(Loc.GetString("insfor-sapper-already-siphoning"), target, args.User, PopupType.SmallCaution);
+            return;
+        }
+
         if (HasComp<SapperAtmHackedComponent>(target))
         {
             _popup.PopupEntity(Loc.GetString("insfor-sapper-atm-already-hacked"), target, args.User, PopupType.SmallCaution);
+            return;
+        }
+
+        if (TryComp(target, out CMUSlotMachineComponent? slot) && slot.Balance + slot.PrizePool + slot.Jackpot <= 0)
+        {
+            _popup.PopupEntity(Loc.GetString("insfor-sapper-slot-empty"), target, args.User, PopupType.SmallCaution);
+            return;
+        }
+
+        // The maintenance panel must be unscrewed open before the siphon rig can be clamped on.
+        if (TryComp(target, out CMUSlotMachineComponent? slotMachine) && !slotMachine.PanelOpen)
+        {
+            _popup.PopupEntity(Loc.GetString("insfor-sapper-slot-panel-closed"), target, args.User, PopupType.SmallCaution);
             return;
         }
 
@@ -95,8 +116,11 @@ public sealed partial class SapperAtmHackingSystem : EntitySystem
         if (ent.Comp.StartSound is { } start)
             _audio.PlayPvs(start, target);
 
-        // An ATM is a quicker, lower-value target than the budget console / ASRS terminal.
-        var hackTime = HasComp<ColonyAtmComponent>(target) ? ent.Comp.AtmHackTime : ent.Comp.HackTime;
+        // An ATM is a quicker, lower-value target than the budget console / ASRS terminal; a slot machine
+        // takes about as long as an ATM to crack open.
+        var hackTime = HasComp<ColonyAtmComponent>(target) ? ent.Comp.AtmHackTime
+            : HasComp<CMUSlotMachineComponent>(target) ? ent.Comp.SlotHackTime
+            : ent.Comp.HackTime;
         var doAfter = new DoAfterArgs(EntityManager, args.User, hackTime, new SapperAtmHackDoAfterEvent(), ent, target, ent)
         {
             NeedHand = true,
@@ -131,6 +155,8 @@ public sealed partial class SapperAtmHackingSystem : EntitySystem
             DrainBudgetConsole(ent, target, args.User);
         else if (HasComp<RequisitionsComputerComponent>(target))
             DrainAsrs(ent, target, args.User);
+        else if (HasComp<CMUSlotMachineComponent>(target))
+            DrainSlotMachine(ent, target, args.User);
     }
 
     // ----- ATM: shared slice of the whole pool + a 5% account skim, then temporary disruption ----------
@@ -350,6 +376,31 @@ public sealed partial class SapperAtmHackingSystem : EntitySystem
 
         BigDrainFeedback(computer);
         _popup.PopupEntity(Loc.GetString("insfor-sapper-asrs-drained", ("amount", funds)), computer, user, PopupType.LargeCaution);
+    }
+
+    // ----- slot machine: crack it open and take its pre-stocked cash -----------------------------------
+
+    private void DrainSlotMachine(Entity<SapperAtmHackingComponent> ent, EntityUid machine, EntityUid user)
+    {
+        if (!TryComp(machine, out CMUSlotMachineComponent? comp))
+            return;
+
+        var funds = comp.Balance + comp.PrizePool + comp.Jackpot;
+        if (funds <= 0)
+        {
+            _popup.PopupEntity(Loc.GetString("insfor-sapper-slot-empty"), machine, user, PopupType.SmallCaution);
+            return;
+        }
+
+        comp.Balance = 0;
+        comp.PrizePool = 0;
+        comp.Jackpot = 0;
+        Dirty(machine, comp);
+
+        var cash = Spawn(comp.Cash, Transform(machine).Coordinates);
+        _stack.SetCount(cash, funds);
+
+        _popup.PopupEntity(Loc.GetString("insfor-sapper-slot-siphoned", ("amount", funds)), machine, user);
     }
 
     // ----- helpers ------------------------------------------------------------------------------------

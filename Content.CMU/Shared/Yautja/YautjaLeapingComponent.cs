@@ -4,13 +4,13 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared.CMU14.Yautja;
 
-// CMU14: Yautja Leap support. Records the exact collision masks of every fixture so they can be restored when the
+// CMU14: Yautja Leap support. Records the collision bits the leap takes off every fixture so they can be put back when the
 // throw stops, is interrupted, or the component is removed - a leap with altered masks left behind would let the
 // Yautja walk through walls.
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class YautjaLeapingComponent : Component
 {
-    public Dictionary<string, int> OriginalCollisionMasks = new();
+    public Dictionary<string, int> RemovedCollisionBits = new();
 
     public MapCoordinates Destination;
 

@@ -17,4 +17,17 @@ public sealed partial class SharedXenoConstructionSystem
         Dirty(lesser, construction);
         return true;
     }
+
+    /// <summary>Makes an AI xeno secrete so many times as fast as its caste does.</summary>
+    public void SetSwarmBuildSpeed(EntityUid lesser, float speed)
+    {
+        if (!HasComp<CMUSwarmLesserComponent>(lesser) || speed <= 0 ||
+            !TryComp<XenoConstructionComponent>(lesser, out var construction) ||
+            Prototype(lesser) is not { } caste ||
+            !caste.TryComp(out XenoConstructionComponent? normal, _compFactory))
+            return;
+
+        construction.BuildDelay = normal.BuildDelay / speed;
+        Dirty(lesser, construction);
+    }
 }

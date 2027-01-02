@@ -265,7 +265,7 @@
           True: { state: running }
           False: { state: broken }
   - type: CMUNuclearDrill
-    income: 160
+    income: 300
     mapState: drill
   # Shown live to both sides, like the printers.
   - type: CMUNuclearMarker
@@ -292,7 +292,7 @@
           True: { state: running_advanced }
           False: { state: broken }
   - type: CMUNuclearDrill
-    income: 320
+    income: 600
     mapState: drill_advanced
   - type: TacticalMapIcon
     icon:

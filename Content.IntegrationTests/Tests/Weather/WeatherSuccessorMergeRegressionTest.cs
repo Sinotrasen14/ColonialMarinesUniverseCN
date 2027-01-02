@@ -6,7 +6,7 @@ using Content.Server.CMU14.ZLevels.Core;
 using Content.Server.Weather;
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared._RMC14.Areas;
-using Content.Shared._RMC14.Weather;
+using Content.Shared.CMU14.Weather;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.StatusEffectNew;
@@ -25,19 +25,19 @@ public sealed class WeatherSuccessorMergeRegressionTest : GameTest
 {
     private static readonly string[] RmcWeatherPrototypes =
     [
-        "RMCBigRedDust",
-        "RMCBigRedSand",
-        "RMCBigRedRocks",
-        "RMCStrataClearsky",
-        "RMCStrataSnowing",
-        "RMCStrataBlizzard",
-        "RMCStrataStorm",
-        "RMCStrataStormLight",
-        "RMCStrataStormVeryLight",
-        "RMCHybrisaRain",
-        "RMCHybrisaRainLight",
-        "RMCHybrisaRainVeryLight",
-        "RMCTrijentRainLight",
+        "CMUWeatherSolarisDust",
+        "CMUWeatherSolarisSand",
+        "CMUWeatherSolarisRocks",
+        "CMUWeatherStrataClearsky",
+        "CMUWeatherStrataSnowing",
+        "CMUWeatherStrataBlizzard",
+        "CMUWeatherStrataStorm",
+        "CMUWeatherStrataStormLight",
+        "CMUWeatherStrataStormVeryLight",
+        "CMUWeatherHybrisaRain",
+        "CMUWeatherHybrisaRainLight",
+        "CMUWeatherHybrisaRainVeryLight",
+        "CMUWeatherTrijentRainLight",
     ];
 
     [TestPrototypes]
@@ -85,32 +85,34 @@ public sealed class WeatherSuccessorMergeRegressionTest : GameTest
                 [upper.MapUid] = 1,
             }), Is.True);
 
-            var cycle = SEntMan.EnsureComponent<RMCWeatherCycleComponent>(lower.Grid.Owner);
+            var cycle = SEntMan.EnsureComponent<CMUWeatherCycleComponent>(lower.Grid.Owner);
             cycle.WeatherEvents =
             [
-                new RMCWeatherEvent
+                new CMUWeatherEvent
                 {
                     Name = "weather-merge-cycle",
                     Duration = TimeSpan.FromSeconds(30),
-                    WeatherType = "RMCStrataStormLight",
+                    WeatherType = "CMUWeatherStrataStormLight",
                 },
             ];
-            cycle.LastEventCooldown = TimeSpan.Zero;
+            // CMU14: RMC-14#9907 cycles roll from idle and warn first; no warning starts the weather on the roll.
+            cycle.CheckCooldown = TimeSpan.Zero;
+            cycle.WarnTime = TimeSpan.Zero;
             cycle.MinTimeBetweenEvents = TimeSpan.FromHours(1);
-            cycle.MinTimeVariance = TimeSpan.Zero;
 
-            Server.System<RMCWeatherSystem>().Update(1f);
+            Server.System<CMUWeatherSystem>().Update(1f);
             Assert.Multiple(() =>
             {
-                Assert.That(cycle.CurrentEvent, Is.Not.Null);
-                Assert.That(cycle.CurrentEvent!.DurationRemaining, Is.EqualTo(TimeSpan.FromSeconds(29)));
+                Assert.That(cycle.State, Is.EqualTo(CMUWeatherCycleState.Running));
+                Assert.That(cycle.CurrentEventIndex, Is.EqualTo(0));
+                Assert.That(cycle.EventRemaining, Is.EqualTo(TimeSpan.FromSeconds(30)));
             });
 
             var statuses = Server.System<StatusEffectsSystem>();
             var weather = Server.System<WeatherSystem>();
-            Assert.That(statuses.TryGetStatusEffect(lower.MapUid, "RMCStrataStormLight", out var lowerEffect),
+            Assert.That(statuses.TryGetStatusEffect(lower.MapUid, "CMUWeatherStrataStormLight", out var lowerEffect),
                 Is.True);
-            Assert.That(statuses.TryGetStatusEffect(upper.MapUid, "RMCStrataStormLight", out var upperEffect),
+            Assert.That(statuses.TryGetStatusEffect(upper.MapUid, "CMUWeatherStrataStormLight", out var upperEffect),
                 Is.True, "the relative cycle duration must be applied to every map in the z-network");
 
             var lowerStatus = SEntMan.GetComponent<StatusEffectComponent>(lowerEffect!.Value);
@@ -138,6 +140,8 @@ public sealed class WeatherSuccessorMergeRegressionTest : GameTest
             SEntMan.RemoveComponent<CMUZLevelMapComponent>(lower.MapUid);
             SEntMan.RemoveComponent<CMUZLevelMapComponent>(upper.MapUid);
             SEntMan.DeleteEntity(networkUid);
+            // CMU14: Only the last test map is cleaned up, and this one's cycle would start storms in later tests.
+            SEntMan.DeleteEntity(lower.MapUid);
         });
         await Pair.RunUntilSynced();
     }

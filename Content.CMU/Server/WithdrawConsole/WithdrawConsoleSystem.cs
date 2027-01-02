@@ -370,7 +370,7 @@ public sealed partial class WithdrawConsoleSystem : EntitySystem
     private bool IsDisabledForGamemode()
     {
         var preset = _gameTicker.CurrentPreset?.ID ?? _gameTicker.Preset?.ID;
-        return preset == Content.Shared.CMU14.NuclearWar.NuclearRules.Preset ||
+        return Content.Shared.CMU14.NuclearWar.NuclearRules.IsNuclearWar(preset) ||
                string.Equals(preset, DistressSignalPresetId, StringComparison.OrdinalIgnoreCase);
     }
 

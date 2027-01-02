@@ -9,8 +9,6 @@
       cost: 200
     - prototype: CMUATGMMissileBagFilled
       cost: 1300
-    - prototype: CMUATGMMount
-      cost: 300
     - prototype: CMUATGMCase
       cost: 900
     categories:
@@ -467,6 +465,29 @@
         stockReplenishDelay: 300
       - cost: 5000
         crate: CMUCrateVehiclePartSupportFreightStorageAPC
+        maxStock: 2
+        stockReplenishDelay: 300
+
+    - name: Avionics Parts
+      entries:
+      - cost: 2000
+        crate: CMUCrateVehiclePartBlackfootThrusters
+        maxStock: 2
+        stockReplenishDelay: 300
+      - cost: 2000
+        crate: CMUCrateVehiclePartBlackfootLaunchers
+        maxStock: 2
+        stockReplenishDelay: 300
+      - cost: 2000
+        crate: CMUCrateVehiclePartBlackfootDoorGun
+        maxStock: 2
+        stockReplenishDelay: 300
+      - cost: 2000
+        crate: CMUCrateVehiclePartBlackfootReconSystem
+        maxStock: 2
+        stockReplenishDelay: 300
+      - cost: 2000
+        crate: CMUCrateVehiclePartBlackfootSensorArray
         maxStock: 2
         stockReplenishDelay: 300
 

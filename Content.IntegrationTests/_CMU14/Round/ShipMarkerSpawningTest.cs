@@ -10,6 +10,7 @@ using Content.Shared.CMU14.Hospital;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
+using Content.Shared.CMU14.Vendors.Loadouts;
 using Robust.Shared.Prototypes;
 using Robust.Shared.EntitySerialization;
 
@@ -57,6 +58,7 @@ public sealed class ShipMarkerSpawningTest
                 // Ship ownership must override baked faction flags and avoid a second ground spawn.
                 entities.GetComponent<VendorMarkerComponent>(marker).Govfor = true;
                 entities.SpawnEntity("CMUVMarkerShipHospitalEmergencyComputer", ship.GridCoords);
+                entities.SpawnEntity("CMUVMarkerShipLoadoutVendor", ship.GridCoords);
             }
             entities.SpawnEntity("CMUVMarkerColonyHospitalEmergencyComputer", colony.GridCoords);
             Assert.That(ticker.StartGameRule(PlatoonSpawnPrototype), Is.True);
@@ -72,6 +74,21 @@ public sealed class ShipMarkerSpawningTest
                     Is.EqualTo(transform.GridUid == govShip.GridCoords.EntityId ? "govfor" : "opfor"));
             }
             Assert.That(terminalCount, Is.EqualTo(2));
+
+            // Loadout vendors come from ship markers too, one for the side holding each ship.
+            var loadoutVendors = new List<(EntityUid? Grid, string Id)>();
+            var vendors = entities.AllEntityQueryEnumerator<CMULoadoutVendorComponent, MetaDataComponent, TransformComponent>();
+            while (vendors.MoveNext(out _, out var meta, out var transform))
+            {
+                if (transform.GridUid == govShip.GridCoords.EntityId || transform.GridUid == opShip.GridCoords.EntityId)
+                    loadoutVendors.Add((transform.GridUid, meta.EntityPrototype!.ID));
+            }
+
+            Assert.That(loadoutVendors, Is.EquivalentTo(new (EntityUid?, string)[]
+            {
+                (govShip.GridCoords.EntityId, "CMULoadoutVendorGOVFOR"),
+                (opShip.GridCoords.EntityId, "CMULoadoutVendorOPFOR"),
+            }));
 
             var computers = entities.AllEntityQueryEnumerator<HospitalEmergencyComputerComponent, TransformComponent>();
             var computerCount = 0;

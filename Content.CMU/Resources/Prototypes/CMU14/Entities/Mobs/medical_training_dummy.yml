@@ -1,0 +1,30 @@
+- type: entity
+  parent: RMCTrainingDummy
+  id: CMUMedicalTrainingDummy
+  suffix: CM14
+  components:
+  - type: Loadout
+    prototypes: [CMUGearMedicalTrainingDummy]
+  - type: FixedIdentity
+    name: ent-CMUMedicalTrainingDummy
+  - type: RMCHumanoidRepresentationOverride
+    age: cmu-training-dummy-build
+    species: cmu-training-dummy-species
+  - type: RemoveComponents
+    components:
+    - type: MindExaminable
+    - type: PainShock
+    - type: CMUPainFeedback
+    - type: CMUBurnPanic
+
+- type: startingGear
+  id: CMUGearMedicalTrainingDummy
+  equipment:
+    jumpsuit: RMCScrubsLightBlue
+
+- type: entity
+  parent: RMCSecureCaseMedicalBig
+  id: CMUCrateMedicalTrainingDummy
+  components:
+  - type: SpawnOnTerminate
+    spawn: CMUMedicalTrainingDummy

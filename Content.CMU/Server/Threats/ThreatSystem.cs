@@ -809,7 +809,9 @@ public sealed partial class ThreatSystem : EntitySystem
             // Spawn leaders — each entity proto gets its own scaled count
             foreach ((string protoId, int count) in leaderBodies)
             {
-                foreach (var step in SpawnBodies(protoId, count, leaderMarkers, spawnedLeaders, "leader", ThreatLeaderJobId))
+                var body = new ThreatLeaderBodyEvent(protoId);
+                RaiseLocalEvent(ref body);
+                foreach (var step in SpawnBodies(body.Body.Id, count, leaderMarkers, spawnedLeaders, "leader", ThreatLeaderJobId))
                     yield return step;
             }
 

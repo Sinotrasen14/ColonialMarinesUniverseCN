@@ -11,6 +11,28 @@ public sealed class CMUTradeShuttleReservationTest : GameTest
     public override PoolSettings PoolSettings => new() { Connected = false };
 
     [Test]
+    public async Task MissingNavigationDoesNotDeletePassengers()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var government = SEntMan.SpawnAttachedTo(null, map.GridCoords);
+            var state = SEntMan.AddComponent<ColonyGovernmentComponent>(government);
+            state.Shuttle = map.GridCoords.EntityId;
+            state.Phase = ShuttlePhase.Landed;
+            var passenger = SSpawnAtPosition("CMMobHuman", map.GridCoords);
+            var depart = typeof(ColonyGovernmentSystem).GetMethod("TryDepart", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            depart.Invoke(Server.System<ColonyGovernmentSystem>(), new object[] { state });
+            Assert.That(state.Phase, Is.EqualTo(ShuttlePhase.Landed));
+            Assert.That(state.Shuttle, Is.EqualTo(map.GridCoords.EntityId));
+            Assert.That(SEntMan.IsQueuedForDeletion(map.GridCoords.EntityId), Is.False);
+            Assert.That(SEntMan.EntityExists(passenger), Is.True);
+            state.Shuttle = null;
+            state.Phase = ShuttlePhase.Idle;
+        });
+    }
+
+    [Test]
     public async Task RetiringATradeShuttleReleasesItsLandingZoneReservation()
     {
         var map = await Pair.CreateTestMap();

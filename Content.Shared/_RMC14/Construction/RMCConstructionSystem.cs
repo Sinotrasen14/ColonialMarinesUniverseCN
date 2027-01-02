@@ -208,16 +208,8 @@ public sealed partial class RMCConstructionSystem : EntitySystem
             direction
         );
 
-        var skillMultiplier = _skills.HasSkill(user, proto.DelaySkill, 2) ? 1 : 2;
-        var delay = proto.DoAfterTime * skillMultiplier;
-
-        var delayEv = new RMCConstructionDelayEvent(user, delay, delay);
-        RaiseLocalEvent(user, ref delayEv, true);
-        delay = delayEv.Delay;
-
-        var doAfterTime = Math.Max(delay.TotalSeconds, proto.DoAfterTimeMin.TotalSeconds);
-
-        var doAfter = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(doAfterTime), ev, ent, ent)
+        // CMU14: use the same build delay for in-hand construction and matching ghosts.
+        var doAfter = new DoAfterArgs(EntityManager, user, GetBuildDelay(user, proto), ev, ent, ent)
         {
             BreakOnMove = true,
             BreakOnDamage = false,
@@ -229,6 +221,20 @@ public sealed partial class RMCConstructionSystem : EntitySystem
         _doAfter.TryStartDoAfter(doAfter);
         UpdateStackAmountUI(ent);
         return true;
+    }
+
+    // CMU14 method
+    public TimeSpan GetBuildDelay(EntityUid user, RMCConstructionPrototype proto)
+    {
+        var skillMultiplier = _skills.HasSkill(user, proto.DelaySkill, 2) ? 1 : 2;
+        var delay = proto.DoAfterTime * skillMultiplier;
+
+        var delayEv = new RMCConstructionDelayEvent(user, delay, delay);
+        RaiseLocalEvent(user, ref delayEv, true);
+        delay = delayEv.Delay;
+
+        var doAfterTime = Math.Max(delay.TotalSeconds, proto.DoAfterTimeMin.TotalSeconds);
+        return TimeSpan.FromSeconds(doAfterTime);
     }
 
     private void OnConstructionPreventCollide(Entity<RMCConstructionPreventCollideComponent> ent, ref PreventCollideEvent args)

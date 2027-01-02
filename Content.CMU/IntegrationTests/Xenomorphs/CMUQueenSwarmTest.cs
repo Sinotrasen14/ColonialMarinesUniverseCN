@@ -5,6 +5,10 @@ using Content.Server.CMU14.Round;
 using Content.Server.GameTicking.Presets;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Server.NPC.Components;
+using Content.Shared._RMC14.Dialog;
+using Content.Shared._RMC14.Weapons.Melee;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared.Weapons.Melee;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared._RMC14.Xenonids.Eye;
 using Content.Shared._RMC14.Xenonids.Egg;
@@ -52,9 +56,7 @@ public sealed class CMUQueenSwarmTest : GameTest
                 {
                     swarm.NextSummon = SGameTiming.CurTime;
                     var count = swarm.Members.Count;
-                    var action = new CMUSummonSwarmActionEvent { Performer = queen };
-                    SEntMan.EventBus.RaiseLocalEvent(queen, action);
-                    Assert.That(action.Handled, Is.EqualTo(expected));
+                    Assert.That(SEntMan.System<CMUQueenSwarmSystem>().TrySummon(queen, false), Is.EqualTo(expected));
                     Assert.That(swarm.Members.Count, Is.EqualTo(expected ? Math.Min(20, count + swarm.SpawnCount) : count));
                     if (!expected)
                         Assert.That(swarm.NextSummon, Is.EqualTo(SGameTiming.CurTime), "Disabled summons must not consume cooldown.");
@@ -136,6 +138,10 @@ public sealed class CMUQueenSwarmTest : GameTest
             {
                 Assert.That(SEntMan.System<QueenEyeSystem>().IsInQueenEye(queen), Is.True);
                 var swarm = SEntMan.GetComponent<CMUSwarmControllerComponent>(hive);
+                Assert.That(swarm.Members, Is.Empty, "The queen has to choose first.");
+                Assert.That(SEntMan.GetComponent<DialogComponent>(queen).Options, Has.Count.EqualTo(2));
+                var chosen = new CMUSwarmSummonChosenEvent(false);
+                SEntMan.EventBus.RaiseLocalEvent(queen, ref chosen);
                 Assert.That(swarm.Members.Count, Is.EqualTo(swarm.SpawnCount));
             });
         }
@@ -184,6 +190,7 @@ public sealed class CMUQueenSwarmTest : GameTest
     {
         var map = await Pair.CreateTestMap();
         var lessers = new List<EntityUid>();
+        EntityUid enemy = default;
         await Server.WaitPost(() =>
         {
             var maps = SEntMan.System<SharedMapSystem>();
@@ -196,7 +203,7 @@ public sealed class CMUQueenSwarmTest : GameTest
             swarm.Anchor = SEntMan.SpawnEntity("CMUSwarmGuardMarker", map.GridCoords);
             if (attacking)
             {
-                var enemy = SEntMan.SpawnEntity(null, map.GridCoords);
+                enemy = SEntMan.SpawnEntity(null, map.GridCoords);
                 SEntMan.AddComponent<MobStateComponent>(enemy);
                 SEntMan.System<NpcFactionSystem>().AddFaction(enemy, EnemyFaction);
             }
@@ -213,6 +220,16 @@ public sealed class CMUQueenSwarmTest : GameTest
         {
             var positions = lessers.Select(uid => SEntMan.GetComponent<TransformComponent>(uid).Coordinates.Position).ToArray();
             var visibleMembers = positions.Count(pos => positions.Count(other => Vector2.DistanceSquared(pos, other) < 0.09f) == 1);
+            TestContext.Progress.WriteLine($"Attacking={attacking}, individually visible={visibleMembers}/{lessers.Count}");
+            if (attacking)
+            {
+                var center = SEntMan.GetComponent<TransformComponent>(enemy).Coordinates.Position;
+                Assert.That(lessers.All(u => SEntMan.GetComponent<NPCMeleeCombatComponent>(u).Target == enemy), Is.True);
+                var range = Server.System<SharedRMCMeleeWeaponSystem>().GetUserLightAttackRange(
+                    lessers[0], enemy, SEntMan.GetComponent<MeleeWeaponComponent>(lessers[0]));
+                Assert.That(positions.Max(p => Vector2.Distance(p, center)), Is.AtMost(range),
+                    "Spreading out must keep the attackers in claw range");
+            }
             Assert.That(visibleMembers, Is.GreaterThanOrEqualTo(24), "Accumulated summons must spread into individually visible positions.");
         });
     }
@@ -314,47 +331,78 @@ public sealed class CMUQueenSwarmTest : GameTest
             SEntMan.GetComponent<CMUQueenSwarmComponent>(queen).Enabled = true;
             hiveSystem.SetHive(queen, hive);
             hiveSystem.SetHiveQueen(queen, (hive, SEntMan.GetComponent<HiveComponent>(hive)));
-            var missingCore = new CMUSummonSwarmActionEvent { Performer = queen };
-            SEntMan.EventBus.RaiseLocalEvent(queen, missingCore);
-            Assert.That(missingCore.Handled, Is.False);
+            var missingCore = SEntMan.System<CMUQueenSwarmSystem>().TrySummon(queen, false);
+            Assert.That(missingCore, Is.False);
 
             var core = SEntMan.SpawnEntity("HiveCoreXeno", map.GridCoords);
             hiveSystem.SetHive(core, hive);
-            var first = new CMUSummonSwarmActionEvent { Performer = queen };
-            SEntMan.EventBus.RaiseLocalEvent(queen, first);
-            Assert.That(first.Handled, Is.True);
+            var first = SEntMan.System<CMUQueenSwarmSystem>().TrySummon(queen, false);
+            Assert.That(first, Is.True);
             var swarm = SEntMan.GetComponent<CMUSwarmControllerComponent>(hive);
             var survivors = swarm.Members.ToArray();
             Assert.That(survivors, Has.Length.EqualTo(swarm.SpawnCount));
 
-            var blocked = new CMUSummonSwarmActionEvent { Performer = queen };
-            SEntMan.EventBus.RaiseLocalEvent(queen, blocked);
-            Assert.That(blocked.Handled, Is.False);
+            var blocked = SEntMan.System<CMUQueenSwarmSystem>().TrySummon(queen, false);
+            Assert.That(blocked, Is.False);
             Assert.That(swarm.Members, Is.EquivalentTo(survivors));
 
             // Simulate expiry without waiting through the summon cooldown in the integration harness.
             swarm.NextSummon = SGameTiming.CurTime;
-            var second = new CMUSummonSwarmActionEvent { Performer = queen };
-            SEntMan.EventBus.RaiseLocalEvent(queen, second);
-            Assert.That(second.Handled, Is.True);
+            var second = SEntMan.System<CMUQueenSwarmSystem>().TrySummon(queen, false);
+            Assert.That(second, Is.True);
             Assert.That(swarm.Members, Has.Count.EqualTo(20));
             Assert.That(swarm.Members, Is.SupersetOf(survivors));
 
             swarm.NextSummon = SGameTiming.CurTime;
-            var full = new CMUSummonSwarmActionEvent { Performer = queen };
-            SEntMan.EventBus.RaiseLocalEvent(queen, full);
-            Assert.That(full.Handled, Is.False);
+            var full = SEntMan.System<CMUQueenSwarmSystem>().TrySummon(queen, false);
+            Assert.That(full, Is.False);
             Assert.That(swarm.NextSummon, Is.EqualTo(SGameTiming.CurTime), "A full hive must not consume its cooldown.");
             Assert.That(swarm.Members, Has.Count.EqualTo(20));
 
             SEntMan.System<Content.Shared.Mobs.Systems.MobStateSystem>().ChangeMobState(survivors[0], Content.Shared.Mobs.MobState.Dead);
             SEntMan.DeleteEntity(survivors[1]);
-            var replacement = new CMUSummonSwarmActionEvent { Performer = queen };
-            SEntMan.EventBus.RaiseLocalEvent(queen, replacement);
-            Assert.That(replacement.Handled, Is.True);
+            var replacement = SEntMan.System<CMUQueenSwarmSystem>().TrySummon(queen, false);
+            Assert.That(replacement, Is.True);
             Assert.That(swarm.Members, Has.Count.EqualTo(20));
             Assert.That(swarm.Members, Does.Not.Contain(survivors[0]).And.Not.Contain(survivors[1]));
             Assert.That(swarm.NextSummon, Is.GreaterThan(SGameTiming.CurTime));
+        });
+    }
+
+    [Test]
+    public async Task BuildersHaveTheirOwnCapAndShareTheCooldown()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var hives = SEntMan.System<SharedXenoHiveSystem>();
+            var system = SEntMan.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var queen = SEntMan.SpawnEntity("CMXenoQueen", map.GridCoords);
+            SEntMan.EnsureComponent<XenoAttachedOvipositorComponent>(queen);
+            SEntMan.GetComponent<CMUQueenSwarmComponent>(queen).Enabled = true;
+            hives.SetHive(queen, hive);
+            hives.SetHiveQueen(queen, (hive, SEntMan.GetComponent<HiveComponent>(hive)));
+            hives.SetHive(SEntMan.SpawnEntity("HiveCoreXeno", map.GridCoords), hive);
+
+            Assert.That(system.TrySummon(queen, true), Is.True);
+            var swarm = SEntMan.GetComponent<CMUSwarmControllerComponent>(hive);
+            Assert.That(swarm.Builders, Has.Count.EqualTo(15));
+            Assert.That(system.TrySummon(queen, false), Is.False, "Both share one cooldown.");
+            foreach (var builder in swarm.Builders)
+            {
+                var xeno = SEntMan.GetComponent<XenoComponent>(builder);
+                Assert.That(xeno.CountedInSlots, Is.False, "Builders must not open evolution slots for players.");
+                Assert.That(xeno.ContributesToVictory, Is.False);
+            }
+
+            swarm.NextSummon = SGameTiming.CurTime;
+            Assert.That(system.TrySummon(queen, true), Is.True);
+            Assert.That(swarm.Builders, Has.Count.EqualTo(CMUQueenSwarmComponent.MaxLivingBuilders));
+            swarm.NextSummon = SGameTiming.CurTime;
+            Assert.That(system.TrySummon(queen, true), Is.False);
+            Assert.That(system.TrySummon(queen, false), Is.True, "Builders take no room from lessers.");
+            Assert.That(swarm.Members, Has.Count.EqualTo(CMUQueenSwarmComponent.MaxLivingBuilders + swarm.SpawnCount));
         });
     }
 

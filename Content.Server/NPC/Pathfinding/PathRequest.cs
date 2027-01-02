@@ -38,6 +38,9 @@ public abstract class PathRequest
     public readonly int CollisionMask;
     public NPCPathAvoidanceArea[] AvoidanceAreas = []; // CMU14
 
+    /// <summary>CMU14: what tiles cost on top for this request alone. Read on other threads, so it must not change.</summary>
+    public IReadOnlyDictionary<(EntityUid Grid, Vector2i Tile), float>? TileCosts;
+
     #endregion
 
     public PathRequest(EntityCoordinates start, PathFlags flags, int layer, int mask, CancellationToken cancelToken)
@@ -58,6 +61,10 @@ public sealed class AStarPathRequest : PathRequest
     /// How close we need to be to the end node to be considered as arrived.
     /// </summary>
     public float Distance;
+
+    /// <summary>CNCMU: nodes a long-range request may expand over all ticks, instead of the usual limit.</summary>
+    public int? MaxNodes;
+    public int Expanded;
 
     public AStarPathRequest(
         EntityCoordinates start,

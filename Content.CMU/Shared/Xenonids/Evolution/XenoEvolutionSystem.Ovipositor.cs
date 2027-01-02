@@ -41,7 +41,7 @@ public sealed partial class XenoEvolutionSystem
         rate.WithOvipositor = rate.PerSecond;
 
         var hive = _xenoHive.GetHive(xeno.Owner)?.Owner;
-        if (!ignoresOvipositor && LackingOvipositorForHive(hive) && !HasEvolutionIgnoreGranter(xeno))
+        if (!ignoresOvipositor && !CMUQueenLocked(hive) && LackingOvipositorForHive(hive) && !HasEvolutionIgnoreGranter(xeno))
         {
             rate.LackingOvipositor = true;
             rate.PerSecond = FixedPoint2.Zero;

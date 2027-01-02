@@ -65,6 +65,7 @@ public abstract partial class SharedXenoAnnounceSystem : EntitySystem
     /// <param name="popup"></param>
     /// <param name="needsQueen">Whether the message can only be sent if the hive has an active queen</param>
     /// <param name="overlay">The on screen overlay to show to the same recipients, if any</param>
+    /// <param name="includeGhosts">Whether ghosts also get the announcement</param>
     public virtual void Announce(EntityUid source,
         Filter filter,
         string message,
@@ -72,7 +73,8 @@ public abstract partial class SharedXenoAnnounceSystem : EntitySystem
         SoundSpecifier? sound = null,
         PopupType? popup = null,
         bool needsQueen = false,
-        CMUAnnouncementOverlay? overlay = null) // CMU14
+        CMUAnnouncementOverlay? overlay = null, // CMU14
+        bool includeGhosts = true) // CMU14: RMC-14#9907, weather warnings skip ghosts
     {
     }
 

@@ -196,7 +196,11 @@ public sealed partial class RMCCameraSystem : SharedRMCCameraSystem
         }
 
         var map = _cameraNetworks.BuildMapState(session.Receiver);
+        // CMU14: Without general camera maps, only send the receiver's own ship.
+        var generalMaps = _configuration.GetCVar(CCVars.CMUCameraMapEnabled);
+        var decks = generalMaps ? null : SericaCameraDecks(session.Receiver);
         var grids = map.Grids
+            .Where(grid => generalMaps || decks != null && decks.Contains(GetEntity(grid.Grid)))
             .Select(grid => new CameraMapGridUiData(
                 grid.Grid,
                 grid.Name,
@@ -302,7 +306,8 @@ public sealed partial class RMCCameraSystem : SharedRMCCameraSystem
             return;
 
         var capabilities = CameraSessionCapabilities.Browse | CameraSessionCapabilities.LiveView;
-        if (_configuration.GetCVar(CCVars.CMUCameraMapEnabled))
+        // CMU14: if (_configuration.GetCVar(CCVars.CMUCameraMapEnabled))
+        if (_configuration.GetCVar(CCVars.CMUCameraMapEnabled) || SericaCameraDecks(computer.Owner) != null)
             capabilities |= CameraSessionCapabilities.Map;
 
         var session = _cameraSessions.OpenSession(

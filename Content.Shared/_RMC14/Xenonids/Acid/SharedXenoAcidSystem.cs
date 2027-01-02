@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared.Actions.Components;
+using Content.Shared.CMU14.XenoMutations;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Dropship.AttachmentPoint;
@@ -156,6 +157,8 @@ public abstract partial class SharedXenoAcidSystem : EntitySystem
 
         var doAfterEvent = new XenoCorrosiveAcidDoAfterEvent(args);
         var delay = time * args.ApplyTimeMultiplier;
+        if (TryComp(xeno, out CMUMutationAcidReservesComponent? reserves)) // CMU14: mutations
+            delay /= reserves.Speed;
         if (CorrosiveAcidInstant)
         {
             delay = TimeSpan.Zero;

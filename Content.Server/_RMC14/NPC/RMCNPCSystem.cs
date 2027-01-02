@@ -15,14 +15,17 @@ public sealed partial class RMCNPCSystem : SharedRMCNPCSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        // CMU14: SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        SubscribeLocalEvent<CMUPlanetfallEvent>(OnPlanetfall);
 
         SubscribeLocalEvent<SleepNPCComponent, MapInitEvent>(OnSleepNPCMapInit, after: [typeof(HTNSystem)]);
     }
 
-    private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    // CMU14: private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    private void OnPlanetfall(ref CMUPlanetfallEvent ev)
     {
-        if (!TryComp(ev.Dropship, out TransformComponent? dropshipTransform))
+        // CMU14: if (!TryComp(ev.Dropship, out TransformComponent? dropshipTransform))
+        if (!TryComp(ev.Vessel, out TransformComponent? dropshipTransform))
             return;
 
         var wake = EntityQueryEnumerator<WakeNPCOnDropshipLandingComponent, TransformComponent>();

@@ -103,7 +103,8 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         _mobStateQuery = GetEntityQuery<MobStateComponent>();
 
         SubscribeLocalEvent<MarinesLandedChangedEvent>(OnMarinesLandedChanged);
-        SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet); // CMU14
+        // CMU14: SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet); // CMU14
+        SubscribeLocalEvent<CMUPlanetfallEvent>(OnPlanetfall); // CMU14
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup); // CMU14
         SubscribeLocalEvent<HiveComponent, XenoHiveQueenChangedEvent>(OnHiveQueenChanged);
 
@@ -258,7 +259,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             return;
         }
 
-        if (destraining && !DestrainCooldownCheckPopup(xeno)) // CMU14
+        if (strain != null && !DestrainCooldownCheckPopup(xeno)) // CMU14: leaving a strain includes direct switches.
             return;
 
         if (!HivebrokenCheckPopup(xeno))
@@ -271,8 +272,10 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             return;
 
         var newXeno = TransferXeno(xeno, args.Choice);
-        if (destraining) // CMU14: only a successful destrain starts the timer.
+        // CMU14: switching specializations cannot reset combat state or bypass the destrain timer.
+        if (strain != null)
             StartDestrainCooldown(newXeno);
+        TransferStrainCombatState(xeno, newXeno);
         var ev = new NewXenoEvolvedEvent(xeno, newXeno, false);
         RaiseLocalEvent(newXeno, ref ev, true);
 
@@ -419,6 +422,7 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             foreach (var id in evolution.EvolvesTo)
             {
                 if (_prototypes.TryIndex(id, out var caste) &&
+                    !caste.HasComp<CMUExcludeFromAdaptabilityComponent>(_compFactory) && // CMU14: never offer special host-exclusive castes (e.g. Aberration, Abomination)
                     caste.TryComp(out XenoComponent? xeno, _compFactory))
                 {
                     castes.Add((id, xeno.Tier, caste.HasComp<CMUPathogenHiveMemberComponent>(_compFactory))); // CMU14: track pathogen family
@@ -429,8 +433,12 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
         var xenos = EntityQueryEnumerator<XenoComponent, XenoEvolutionComponent>();
         while (xenos.MoveNext(out var uid, out var xenoComp, out var comp))
         {
-            if (_mobState.IsDead(uid) || !_xenoHive.FromSameHive(uid, ev.Boon))
+            if (_mobState.IsDead(uid) ||
+                !_xenoHive.FromSameHive(uid, ev.Boon) ||
+                HasComp<CMUExcludeFromAdaptabilityComponent>(uid)) // CMU14: excluded castes cannot swap via adaptability
+            {
                 continue;
+            }
 
             var self = Prototype(uid)?.ID;
             // CMU14: pathogen castes (neomorph, blight...) sit in the same tiers, so a normal hive could swap into them
@@ -488,7 +496,8 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
     }
 
     // CMU14 event: classic rule raises MarinesLandedChangedEvent itself; track it ourselves otherwise
-    private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    // CMU14: private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    private void OnPlanetfall(ref CMUPlanetfallEvent ev)
     {
         if (_net.IsClient || _marinesLanded)
             return;
@@ -622,11 +631,13 @@ public sealed partial class XenoEvolutionSystem : EntitySystem
             return false;
         }
 
-        if (!CMUShrikeCooldownPopup(xeno, prototype, hive, doPopup)) // CMU14
+        if (!CMUShrikeCooldownPopup(xeno, prototype, hive, doPopup) || // CMU14
+            !CMUQueenLockedPopup(xeno, prototype, hive, doPopup))
             return false;
 
         // TODO RMC14 only allow evolving towards Queen if none is alive
         if (!xeno.Comp.CanEvolveWithoutGranter &&
+            !CMUQueenLocked(hive) && // CMU14
             !HasLiving<XenoEvolutionGranterComponent>(1, hive: hive))
         {
             if (doPopup)

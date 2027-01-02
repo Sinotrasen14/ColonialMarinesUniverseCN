@@ -280,6 +280,38 @@
   - type: ItemCamouflage
     camouflageVariations: {}
 
+- type: entity
+  parent: RuMCUPPNavalInfantryBeltAmmo
+  id: RuMCUPPNavalInfantryBeltAmmoGrenade
+  name: RD-74 "Partisan" loadbearing belt
+  description: An RD-74 magazine belt modified with a small canvas pouch for grenades.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,17,1 # 9 slots
+  - type: LimitedStorage
+    limits:
+    - popup: rmc-storage-limit-generic
+      count: 5
+      whitelist:
+        tags:
+        - Flare
+        - RMCShellShotgun
+        - RMCShellShotgunHDSG
+        - CMMagazinePistol
+        - RMCMagazineRevolver
+        - CMMagazineRifle
+        - RMCMagazineShotgun
+        - CMMagazineSmg
+        - CMMagazineSniper
+        components:
+        - BallisticAmmoProvider
+    - popup: rmc-storage-limit-grenades
+      count: 4
+      whitelist:
+        tags:
+        - Grenade
+
 
 - type: entity
   parent: RMCBeltUtilityGeneral

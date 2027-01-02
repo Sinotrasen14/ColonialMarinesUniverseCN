@@ -13,14 +13,13 @@ namespace Content.Server.CMU14.MedVendorLock;
 /// Locks <see cref="AU14MedVendorDistressLockComponent"/> medical vendors and chem dispensers
 /// during a distress-signal round until govfor first lands on the planet.
 ///
-/// The moment any dropship lands on the planet map the lock is lifted, since that is when
-/// govfor is considered "planetside" and medbay can operate normally.
+/// A dropship or Serica reaching the surface opens medbay for the round.
 /// </summary>
 public sealed partial class AU14MedVendorDistressLockSystem : EntitySystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    // Reset each round; set true when the first dropship lands on the planet.
+    // Reset each round; set true at the first landing.
     private bool _govforHasLanded;
 
     public override void Initialize()
@@ -31,7 +30,7 @@ public sealed partial class AU14MedVendorDistressLockSystem : EntitySystem
         SubscribeLocalEvent<AU14MedVendorDistressLockComponent, ActivatableUIOpenAttemptEvent>(OnVendorOpenAttempt);
         // Chem dispensers are RMC14 entities placed directly in maps; intercept their UI open event.
         SubscribeLocalEvent<RMCChemicalDispenserComponent, ActivatableUIOpenAttemptEvent>(OnChemDispenserOpenAttempt);
-        SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLanded);
+        SubscribeLocalEvent<CMUPlanetfallEvent>(OnPlanetfall);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
     }
 
@@ -56,7 +55,7 @@ public sealed partial class AU14MedVendorDistressLockSystem : EntitySystem
             comp.Locked = true;
     }
 
-    private void OnDropshipLanded(ref DropshipLandedOnPlanetEvent ev)
+    private void OnPlanetfall(ref CMUPlanetfallEvent ev)
     {
         if (_govforHasLanded)
             return;

@@ -147,6 +147,24 @@ public sealed class RegionalDamageTransactionTest : GameTest
     }
 
     [Test]
+    public async Task MeleeSeveranceDetachesHandWithItsArm()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var patient = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords);
+            var arm = Part(patient, BodyPartType.Arm, BodyPartSymmetry.Right);
+            var hand = Part(patient, BodyPartType.Hand, BodyPartSymmetry.Right);
+            var attempt = new BodyPartSeverAttemptEvent(patient, arm, BodyPartType.Arm);
+            SEntMan.EventBus.RaiseLocalEvent(arm, ref attempt, broadcast: true);
+            Assert.That(attempt.Succeeded, Is.True);
+            Assert.That(attempt.DetachedBody, Is.Not.Null);
+            Assert.That(SEntMan.GetComponent<BodyPartComponent>(hand).Body, Is.EqualTo(attempt.DetachedBody));
+            Assert.That(Server.System<StatusEffectsSystem>().HasStatusEffect(patient, "StatusEffectCMUMissingHandRight"), Is.True);
+        });
+    }
+
+    [Test]
     public async Task CommittedSeveranceRemovesTheCompleteSubtreeContributionAndPreservesDetachedInjury()
     {
         await Server.WaitAssertion(() =>

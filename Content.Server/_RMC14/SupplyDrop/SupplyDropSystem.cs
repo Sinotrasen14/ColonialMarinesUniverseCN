@@ -12,6 +12,13 @@ public sealed partial class SupplyDropSystem : SharedSupplyDropSystem
 
     public override bool TryLaunchSupplyDropPopup(Entity<SupplyDropComputerComponent> computer, EntityUid user)
     {
+        // CMU14: reject ground launches before withdrawing any requisitions funds.
+        if (TryComp<Content.Shared.CMU14.Ship.Serica.CMUSericaDeckComponent>(Transform(computer).GridUid, out var deck) && deck.Grounded)
+        {
+            _serverPopup.PopupCursor(Loc.GetString("cmu-serica-grounded"), user, PopupType.MediumCaution);
+            return false;
+        }
+
         if (computer.Comp.Cost > 0 && TryComp(computer, out OverwatchConsoleComponent? console))
         {
             var faction = string.IsNullOrEmpty(console.Group) ? string.Empty : console.Group;

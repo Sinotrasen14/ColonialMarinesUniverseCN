@@ -29,7 +29,13 @@ public sealed partial class DoorElectronicsConfigurationMenu : FancyWindow
 
     public void Reset(IPrototypeManager protoManager, List<ProtoId<AccessLevelPrototype>> accessLevels)
     {
+        // CMU14 - a prototype reload can reset the same window more than once.
+        var selected = _buttonsList.ButtonsList.Where(pair => pair.Value.Pressed).Select(pair => pair.Key).ToList();
+        _buttonsList.RemoveAllChildren();
+        _buttonsList.ButtonsList.Clear();
         _buttonsList.Populate(accessLevels, protoManager);
+        _buttonsList.UpdateState(selected);
+        // CMU14 End
         IndexJobAccess(protoManager); // CMU14
 
         foreach (var button in _buttonsList.ButtonsList.Values)

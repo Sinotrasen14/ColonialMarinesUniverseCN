@@ -1,3 +1,5 @@
+using Content.Shared.CMU14.Ship.Serica;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
 
@@ -6,6 +8,16 @@ namespace Content.Shared._RMC14.Xenonids.Weeds;
 
 public abstract partial class SharedXenoWeedsSystem
 {
+    [Dependency] private SharedCMUSericaHullSystem _sericaHull = default!;
+
+    // Boarded xenos can plant inside. A remote eye or a neighboring colony
+    // node can't use a second grid to skip the hull or a sealed ramp.
+    private bool CrossesSericaHull(Entity<MapGridComponent> grid, EntityUid source)
+    {
+        var from = Transform(source).GridUid;
+        return from != grid.Owner && (HasComp<CMUSericaDeckComponent>(from) || HasComp<CMUSericaDeckComponent>(grid));
+    }
+
     // Keep the existing covering (and any attached nest) when stronger weeds take over its tile.
     protected void CMUTransferWallWeeds(EntityUid replaced, Entity<XenoWeedsComponent> replacement,
         Entity<XenoWeedsComponent?> source)

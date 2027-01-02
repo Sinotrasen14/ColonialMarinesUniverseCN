@@ -2,6 +2,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Shared._RMC14.CCVar;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.CMU14.Xenomorphs.Hive;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
@@ -11,9 +12,10 @@ namespace Content.IntegrationTests.CMU14.Xenonids;
 [TestFixture]
 public sealed class CMUEvolutionRateTest : GameTest
 {
-    [TestCase(false)]
-    [TestCase(true)]
-    public async Task NoPointsWithoutAnOvipositor(bool shrike)
+    [TestCase(false, false)]
+    [TestCase(true, false)]
+    [TestCase(true, true)]
+    public async Task NoPointsWithoutAnOvipositorUnlessTheQueenIsLocked(bool shrike, bool locked)
     {
         var map = await Pair.CreateTestMap();
         EntityUid drone = default;
@@ -29,6 +31,7 @@ public sealed class CMUEvolutionRateTest : GameTest
             var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
             drone = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords);
             Server.System<SharedXenoHiveSystem>().SetHive(drone, hive);
+            SEntMan.EnsureComponent<CMUHiveQuotaComponent>(hive).QueenLocked = locked;
             if (shrike)
                 Server.System<SharedXenoHiveSystem>().SetHive(SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords), hive);
 
@@ -40,7 +43,7 @@ public sealed class CMUEvolutionRateTest : GameTest
         await Server.WaitAssertion(() =>
         {
             config.SetCVar(RMCCVars.RMCEvolutionPointsRequireOvipositorMinutes, oldMinutes);
-            Assert.That(SEntMan.GetComponent<XenoEvolutionComponent>(drone).Points.Float(), Is.Zero);
+            Assert.That(SEntMan.GetComponent<XenoEvolutionComponent>(drone).Points > 0, Is.EqualTo(locked));
         });
     }
 

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Emote;
 using Content.Shared._RMC14.Slow;
@@ -49,6 +50,7 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<XenoScissorCutComponent, XenoScissorCutActionEvent>(OnXenoScissorCutAction);
+        SubscribeLocalEvent<XenoScissorCutComponent, CMUXenoSuperCutDoAfterEvent>(OnCMUSuperCut); // CMU14: mutations
     }
 
     private void OnXenoScissorCutAction(Entity<XenoScissorCutComponent> xeno, ref XenoScissorCutActionEvent args)
@@ -59,7 +61,6 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
         if (!_rmcActions.TryUseAction(args))
             return;
 
-        var slows = xeno.Comp.AlwaysSlows || HasComp<XenoSuperEmpoweredComponent>(xeno);
         args.Handled = true;
 
         if (_transform.GetGrid(args.Target) is not { } gridId ||
@@ -68,9 +69,19 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
 
         var direction = (args.Target.Position - _transform.GetMoverCoordinates(xeno).Position).Normalized().ToAngle() - Angle.FromDegrees(90);
 
+        if (CMUStartSuperCut(xeno, direction)) // CMU14: mutations
+            return;
+
         var xenoCoord = _transform.GetMoverCoordinates(xeno);
         var area = Box2.CenteredAround(xenoCoord.Position, new(1, xeno.Comp.Range)).Translated(new(0, (xeno.Comp.Range / 2) + 0.5f));
         var rot = new Box2Rotated(area, direction, xenoCoord.Position); // Correct the angle
+        CMUCut(xeno, gridId, grid, rot);
+    }
+
+    // CMU14: split from the action, as a mutation cuts several areas at once.
+    private void CMUCut(Entity<XenoScissorCutComponent> xeno, EntityUid gridId, MapGridComponent grid, params Box2Rotated[] areas)
+    {
+        var slows = xeno.Comp.AlwaysSlows || HasComp<XenoSuperEmpoweredComponent>(xeno);
 
         _destructibles.Clear();
         _mobs.Clear();
@@ -79,7 +90,11 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
             return;
 
         _areaHits.Clear();
-        _lookup.GetEntitiesIntersecting(gridId, rot, _areaHits, LookupFlags.Dynamic | LookupFlags.Static);
+        foreach (var area in areas)
+        {
+            _lookup.GetEntitiesIntersecting(gridId, area, _areaHits, LookupFlags.Dynamic | LookupFlags.Static);
+        }
+
         foreach (var ent in _areaHits)
         {
             if (HasComp<DamageOnXenoScissorsComponent>(ent) || HasComp<DestroyOnXenoPierceScissorComponent>(ent))
@@ -136,6 +151,7 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
 
         //Now mobs
         EntityUid? hitEnt = null;
+        var piercing = CompOrNull<CMUMutationDeepSlashComponent>(xeno)?.ArmorPiercing ?? 0; // CMU14
         foreach (var victim in _mobs)
         {
             if (!_interaction.InRangeUnobstructed(xeno.Owner, victim, xeno.Comp.Range + 0.5f))
@@ -144,7 +160,7 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
             if (hitEnt == null)
                 hitEnt = victim;
 
-            var change = _damage.TryChangeDamage(victim, xeno.Comp.Damage, origin: xeno, tool: xeno);
+            var change = _damage.TryChangeDamage(victim, xeno.Comp.Damage, origin: xeno, tool: xeno, armorPiercing: piercing); // CMU14: mutations
 
             if (xeno.Comp.Bloodloss > FixedPoint2.Zero && TryComp<BloodstreamComponent>(victim, out var bloodstream))  
     _bloodstream.TryModifyBloodLevel((victim, bloodstream), -xeno.Comp.Bloodloss); // CMU14 Bloodletter Venetor Bloodloss
@@ -168,6 +184,14 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
         if (hitEnt != null)
             _rmcMelee.DoLunge(xeno, hitEnt.Value);
 
+        foreach (var area in areas)
+        {
+            ShowTelegraph(xeno, gridId, grid, area);
+        }
+    }
+
+    private void ShowTelegraph(Entity<XenoScissorCutComponent> xeno, EntityUid gridId, MapGridComponent grid, Box2Rotated rot)
+    {
         var bounds = rot.CalcBoundingBox();
 
         foreach (var tile in _map.GetTilesIntersecting(gridId, grid, rot))

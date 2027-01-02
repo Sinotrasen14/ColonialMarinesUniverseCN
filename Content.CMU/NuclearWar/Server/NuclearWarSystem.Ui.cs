@@ -53,7 +53,7 @@ public sealed partial class NuclearWarSystem
     /// </summary>
     private CMUNuclearWarRuleComponent? BombOperator(Entity<CMUNuclearTargetComponent> ent, EntityUid user, bool needDisks)
     {
-        if (Objective() is not { } rule || rule.Target != ent.Owner || !BombUser(user))
+        if (BombRule() is not { } rule || rule.Target != ent.Owner || !BombUser(user))
             return null;
 
         if (rule.Deadline != null)
@@ -178,7 +178,8 @@ public sealed partial class NuclearWarSystem
         rule.Deadline = Timing.CurTime + TimeSpan.FromSeconds(NuclearRules.FinalSeconds);
         ShowBombArmed(rule);
         ChatManager.DispatchServerAnnouncement(Loc.GetString("cmu-nw-final"));
-        SpawnRoyalCocoon(rule);
+        if (Active() != null)
+            SpawnRoyalCocoon(rule);
         UpdateBombUi(ent, rule);
     }
 

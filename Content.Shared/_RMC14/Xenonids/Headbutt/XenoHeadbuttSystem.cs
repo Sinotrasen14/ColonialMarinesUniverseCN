@@ -100,6 +100,11 @@ public sealed partial class XenoHeadbuttSystem : EntitySystem
 
     private void OnXenoHeadbuttHit(Entity<XenoHeadbuttComponent> xeno, ref ThrowDoHitEvent args)
     {
+        // CMU14: ResetContacts can replay this hit while applying authoritative state.
+        // Stopping the throw here destroys fixtures still in the client's contact list.
+        if (_net.IsClient && _timing.ApplyingState)
+            return;
+
         // TODO RMC14 lag compensation
         var targetId = args.Target;
         if (!_xeno.CanAbilityAttackTarget(xeno, targetId))

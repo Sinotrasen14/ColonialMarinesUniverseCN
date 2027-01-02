@@ -100,8 +100,8 @@
     explosionArmor: 20
   - type: XenoDevour
   - type: XenoZoom
-    zoom: 1, 1
-    offsetLength: 3
+    zoom: 1.25, 1.25 # CNCMU: was 1
+    offsetLength: 6 # CNCMU: twice the extra sight, was 3
     speed: 0.8
     doAfter: 0.5
   - type: XenoBombard
@@ -258,7 +258,7 @@
       590: Critical
       690: Dead
   - type: XenoZoom
-    zoom: 1.75, 1.75
+    zoom: 2.5, 2.5 # CNCMU: twice the extra sight, was 1.75
     offsetLength: 0
     speed: 1
     doAfter: 0

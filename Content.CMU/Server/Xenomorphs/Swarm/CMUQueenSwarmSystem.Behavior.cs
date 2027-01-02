@@ -46,9 +46,20 @@ public sealed partial class CMUQueenSwarmSystem
     {
         if (!args.DamageIncreased)
             return;
+        // CNCMU: the rest of the AI hive goes around there.
+        if (ent.Comp.AttacksAllHumans)
+            NoteFire(ent, args.Origin);
         Wake(ent, ent.Comp);
         ent.Comp.PauseUntil = TimeSpan.Zero;
         ent.Comp.NextSense = TimeSpan.Zero;
+        // The hive owns the scheduler. Wake it too, coalescing volleys across members.
+        if (_hive.GetHive(ent.Owner) is { } hive &&
+            TryComp<CMUSwarmControllerComponent>(hive.Owner, out var controller) && !controller.Passive &&
+            controller.NextThink > controller.NextDamageResponse)
+        {
+            controller.NextThink = TimeSpan.FromTicks(Math.Max(_timing.CurTime.Ticks, controller.NextDamageResponse.Ticks));
+            controller.NextDamageResponse = controller.NextThink + TimeSpan.FromMilliseconds(100);
+        }
     }
 
     private void SetSlow(EntityUid member, CMUSwarmAgentComponent agent, bool slow)
@@ -98,6 +109,12 @@ public sealed partial class CMUQueenSwarmSystem
         }
 
         WakeIfResting(member, agent);
+        // CNCMU: moving would interrupt what the AI hive's builders secrete.
+        if (IsSecreting(member))
+        {
+            _steering.Unregister(member);
+            return;
+        }
         if (TraverseToAnchor(member, anchor))
             return;
         if (kind is CMUSwarmOrderKind.Build or CMUSwarmOrderKind.Weed && agent.Order is { } work)
@@ -123,13 +140,18 @@ public sealed partial class CMUQueenSwarmSystem
         // Stable spacing avoids orbiting. Arrival unregisters the mover until the goal moves.
         var slot = agent.Order == null ? index : agent.FormationSlot;
         var angle = slot * 2.39996323f;
-        var radius = controller.FormationRadius * MathF.Sqrt((slot + 0.5f) / 15f);
+        var members = agent.Order?.NextSlot ?? controller.Members.Count;
+        var radius = controller.FormationRadius * MathF.Sqrt((slot + 0.5f) /
+            (members > 1 ? Math.Max(members, slot + 1) : 15f));
         var offset = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
         var destination = new EntityCoordinates(anchor, offset);
-        if (kind == CMUSwarmOrderKind.Patrol ||
-            !_interaction.InRangeUnobstructed(_transform.GetMapCoordinates(anchor), _transform.ToMapCoordinates(destination), radius + 0.1f))
+        // CNCMU: builders stand exactly where they are sent.
+        if (kind == CMUSwarmOrderKind.Patrol || IsBuilding(member) ||
+            !_interaction.InRangeUnobstructed(_transform.GetMapCoordinates(anchor), _transform.ToMapCoordinates(destination), radius + 0.1f) ||
+            // Nor on a crate or a locker, which can be reached over.
+            agent.Order?.Hunt == true && Within(member, anchor, 15) && _hive.GetHive(member)?.Owner is { } hive && !IsFree(hive, destination))
             destination = new EntityCoordinates(anchor, Vector2.Zero);
-        MoveTo(member, destination, 0.35f);
+        MoveTo(member, destination, 0.35f, group: members > 1);
     }
 
     private void Roam(EntityUid member, CMUSwarmAgentComponent agent, EntityCoordinates home)
@@ -200,7 +222,14 @@ public sealed partial class CMUQueenSwarmSystem
     private bool Reached(EntityUid member, EntityCoordinates destination, float range) =>
         Transform(member).Coordinates.TryDistance(EntityManager, _transform, destination, out var distance) && distance <= range;
 
-    private void MoveTo(EntityUid member, EntityCoordinates destination, float range)
+    private void MoveTo(EntityUid member, EntityCoordinates destination, float range, bool group = false, bool contact = false)
+    {
+        // CNCMU: hunters cross the whole map.
+        if (!TryFollowRoute(member, destination))
+            SteerTo(member, destination, range, group, contact);
+    }
+
+    private void SteerTo(EntityUid member, EntityCoordinates destination, float range, bool group = false, bool contact = false)
     {
         if (Reached(member, destination, range))
         {
@@ -211,12 +240,13 @@ public sealed partial class CMUQueenSwarmSystem
         {
             if (current.Status == SteeringStatus.NoPath)
                 _steering.Unregister(member);
-            else if (current.Coordinates == destination)
+            else if (current.Coordinates == destination && current.ImmediateContactStep == contact)
                 return;
         }
         var steering = _steering.Register(member, destination);
-        ConfigureSteering(steering);
+        ConfigureSteering(steering, group);
         steering.Range = range;
+        steering.ImmediateContactStep = contact;
     }
 
     private bool WorkRunning(EntityUid member)

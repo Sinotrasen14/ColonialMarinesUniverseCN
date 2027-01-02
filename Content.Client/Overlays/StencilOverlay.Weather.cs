@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Shared._RMC14.Weather;
+using Content.Shared.CMU14.Weather;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Weather;
 using Robust.Client.Graphics;
@@ -66,7 +66,7 @@ public sealed partial class StencilOverlay
         }
 
         var playerCoordinates = _transform.GetMapCoordinates(player, playerXform);
-        var query = _entManager.EntityQueryEnumerator<RMCBlockWeatherComponent, TransformComponent>();
+        var query = _entManager.EntityQueryEnumerator<CMUBlockWeatherComponent, TransformComponent>();
         while (query.MoveNext(out var entity, out _, out var xform))
         {
             if (xform.MapID != playerCoordinates.MapId)

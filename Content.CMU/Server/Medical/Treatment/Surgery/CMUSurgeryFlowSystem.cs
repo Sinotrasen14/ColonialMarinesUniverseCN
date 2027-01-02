@@ -17,6 +17,7 @@ using Content.Shared._RMC14.Medical.Surgery.Steps.Parts;
 using Content.Shared._RMC14.Medical.Wounds;
 using Content.Shared._RMC14.Repairable;
 using Content.Shared._RMC14.Stun;
+using Content.Shared._RMC14.TrainingDummy;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Part;
 using Content.Shared.Buckle.Components;
@@ -995,7 +996,8 @@ public sealed partial class CMUSurgeryFlowSystem : SharedCMUSurgeryFlowSystem
             return false;
         }
 
-        return !HasComp<RMCUnconsciousComponent>(patient)
+        return !HasComp<RMCTrainingDummyComponent>(patient)
+            && !HasComp<RMCUnconsciousComponent>(patient)
             && !HasAnesthesiaForSurgery(patient);
     }
 

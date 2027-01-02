@@ -6,4 +6,7 @@ public sealed partial class CMUMentorBoundComponent : Component
 {
     [DataField]
     public EntityUid? Action;
+
+    [DataField]
+    public EntityUid? ChatAction;
 }

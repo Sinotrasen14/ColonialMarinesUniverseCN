@@ -78,7 +78,7 @@
   name: cmu-mutation-carapace-1
   description: cmu-mutation-carapace-1-desc
   category: Survival
-  cost: 5
+  cost: 10
   components:
   - type: CMUMutationCarapace
     armor: 3
@@ -92,25 +92,14 @@
   upgrades: CMUMutationCarapace1
   components:
   - type: CMUMutationCarapace
-    armor: 5
-
-- type: cmuXenoMutation
-  id: CMUMutationCarapace3
-  name: cmu-mutation-carapace-3
-  description: cmu-mutation-carapace-3-desc
-  category: Survival
-  cost: 15
-  upgrades: CMUMutationCarapace2
-  components:
-  - type: CMUMutationCarapace
-    armor: 10
+    armor: 6
 
 - type: cmuXenoMutation
   id: CMUMutationVampirism
   name: cmu-mutation-vampirism
   description: cmu-mutation-vampirism-desc
   category: Survival
-  cost: 15
+  cost: 10
   components:
   - type: CMUMutationVampirism
     healFraction: 0.02
@@ -121,7 +110,7 @@
   name: cmu-mutation-leech
   description: cmu-mutation-leech-desc
   category: Survival
-  cost: 25
+  cost: 10
   upgrades: CMUMutationVampirism
   components:
   - type: CMUMutationVampirism
@@ -158,7 +147,7 @@
   name: cmu-mutation-crush
   description: cmu-mutation-crush-desc
   category: Attack
-  cost: 5
+  cost: 10
   components:
   - type: CMUMutationCrush
     structureDamageBonus: 0.2
@@ -190,7 +179,7 @@
   name: cmu-mutation-ionize-2
   description: cmu-mutation-ionize-2-desc
   category: Utility
-  cost: 20
+  cost: 10
   upgrades: CMUMutationIonize1
   components:
   - type: CMUMutationIonize
@@ -201,7 +190,7 @@
   name: cmu-mutation-pheromones-1
   description: cmu-mutation-pheromones-1-desc
   category: Utility
-  cost: 5
+  cost: 10
   components:
   - type: CMUMutationPheromones
     emitter: CMUMutationPheromoneEmitter1
@@ -222,8 +211,852 @@
   name: cmu-mutation-pheromones-3
   description: cmu-mutation-pheromones-3-desc
   category: Utility
-  cost: 15
+  cost: 10
   upgrades: CMUMutationPheromones2
   components:
   - type: CMUMutationPheromones
     emitter: CMUMutationPheromoneEmitter3
+
+# Caste mutations, after TGMC's. They take the places of their categories like the ones above.
+
+- type: cmuXenoMutation
+  id: CMUMutationEnhancedStrength
+  name: cmu-mutation-enhanced-strength
+  description: cmu-mutation-enhanced-strength-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoWarrior
+  components:
+  - type: CMUMutationFling
+    range: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationUpfrontEvasion
+  name: cmu-mutation-upfront-evasion
+  description: cmu-mutation-upfront-evasion-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationEvasion
+    duration: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationRightHere
+  name: cmu-mutation-right-here
+  description: cmu-mutation-right-here-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationPounceSlash
+    slashMultiplier: 0.75
+    lossPerTile: 0.2
+
+- type: cmuXenoMutation
+  id: CMUMutationHeadSlam
+  name: cmu-mutation-head-slam
+  description: cmu-mutation-head-slam-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationHeadSlam
+    stunMultiplier: 0.25
+    daze: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationHipFire
+  name: cmu-mutation-hip-fire
+  description: cmu-mutation-hip-fire-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoBoiler
+  components:
+  - type: CMUMutationHipFire
+    delayMultiplier: 0.4
+
+- type: cmuXenoMutation
+  id: CMUMutationBinoculars
+  name: cmu-mutation-binoculars
+  description: cmu-mutation-binoculars-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoBoiler
+  components:
+  - type: CMUMutationBinoculars
+    range: 4
+    sightDelayMultiplier: 2.5
+
+- type: cmuXenoMutation
+  id: CMUMutationToughRock
+  name: cmu-mutation-tough-rock
+  description: cmu-mutation-tough-rock-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoCrusher
+  components:
+  - type: CMUMutationConditionalArmor
+    armor: 8
+    condition: StandingStill
+    delay: 1
+
+- type: cmuXenoMutation
+  id: CMUMutationEarthquake
+  name: cmu-mutation-earthquake
+  description: cmu-mutation-earthquake-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoCrusher
+  components:
+  - type: CMUMutationEarthquake
+    range: 1
+    damageMultiplier: 0.6
+
+- type: cmuXenoMutation
+  id: CMUMutationScout
+  name: cmu-mutation-scout
+  description: cmu-mutation-scout-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoDrone
+  components:
+  - type: CMUMutationConditionalArmor
+    armor: 10
+    condition: OffWeeds
+    delay: 5
+
+- type: cmuXenoMutation
+  id: CMUMutationHardenedTravel
+  name: cmu-mutation-hardened-travel
+  description: cmu-mutation-hardened-travel-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationConditionalArmor
+    armor: 15
+    condition: ResinWalking
+
+- type: cmuXenoMutation
+  id: CMUMutationPowerSpin
+  name: cmu-mutation-power-spin
+  description: cmu-mutation-power-spin-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoDefender
+  components:
+  - type: CMUMutationPowerSpin
+    knockback: 1
+    slow: 4
+
+- type: cmuXenoMutation
+  id: CMUMutationSlowAndSteady
+  name: cmu-mutation-slow-and-steady
+  description: cmu-mutation-slow-and-steady-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoDefender
+  components:
+  - type: CMUMutationMobileFortify
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidSweat
+  name: cmu-mutation-acid-sweat
+  description: cmu-mutation-acid-sweat-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoSpitter
+  components:
+  - type: CMUMutationAcidSweat
+    plasmaCost: 15
+
+- type: cmuXenoMutation
+  id: CMUMutationDeepSlash
+  name: cmu-mutation-deep-slash
+  description: cmu-mutation-deep-slash-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoRavager
+  components:
+  - type: CMUMutationDeepSlash
+    armorPiercing: 15
+
+- type: cmuXenoMutation
+  id: CMUMutationSneakAttack
+  name: cmu-mutation-sneak-attack
+  description: cmu-mutation-sneak-attack-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationSneakAttack
+    slashMultiplier: 1.25
+    delay: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationHitAndRun
+  name: cmu-mutation-hit-and-run
+  description: cmu-mutation-hit-and-run-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoSpitter
+  components:
+  - type: CMUMutationHitAndRun
+    cooldownMultiplier: 0.6
+
+- type: cmuXenoMutation
+  id: CMUMutationWeedSpecialist
+  name: cmu-mutation-weed-specialist
+  description: cmu-mutation-weed-specialist-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationWeedCost
+    costMultiplier: 0.65
+
+- type: cmuXenoMutation
+  id: CMUMutationZoomies
+  name: cmu-mutation-zoomies
+  description: cmu-mutation-zoomies-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoWarrior
+  components:
+  - type: CMUMutationZoomies
+    speedMultiplier: 1.15
+    armorLoss: 15
+
+- type: cmuXenoMutation
+  id: CMUMutationFriendlyToss
+  name: cmu-mutation-friendly-toss
+  description: cmu-mutation-friendly-toss-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoWarrior
+  components:
+  - type: CMUMutationFriendlyFling
+    cooldownMultiplier: 0.25
+
+- type: cmuXenoMutation
+  id: CMUMutationFriendlyCrest
+  name: cmu-mutation-friendly-crest
+  description: cmu-mutation-friendly-crest-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoCrusherCharger
+  components:
+  - type: CMUMutationFriendlyFling
+    cooldownMultiplier: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationCircularAcid
+  name: cmu-mutation-circular-acid
+  description: cmu-mutation-circular-acid-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoPraetorian
+  components:
+  - type: CMUMutationCircularAcid
+    range: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationWidePheromones
+  name: cmu-mutation-wide-pheromones
+  description: cmu-mutation-wide-pheromones-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoPraetorianValkyrie
+  components:
+  - type: CMUMutationWidePheromones
+    range: 6
+    strengthLoss: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidTrail
+  name: cmu-mutation-acid-trail
+  description: cmu-mutation-acid-trail-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoBoiler
+  components:
+  - type: CMUMutationAcidTrail
+    plasmaCost: 5
+    minPlasma: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationBreathtakingSpin
+  name: cmu-mutation-breathtaking-spin
+  description: cmu-mutation-breathtaking-spin-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoDefender
+  components:
+  - type: CMUMutationBreathtakingSpin
+    damageMultiplier: 1.75
+
+- type: cmuXenoMutation
+  id: CMUMutationHuggerOverflow
+  name: cmu-mutation-hugger-overflow
+  description: cmu-mutation-hugger-overflow-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoCarrier
+  components:
+  - type: CMUMutationHuggerOverflow
+    minParasites: 7
+    cooldown: 5
+
+- type: cmuXenoMutation
+  id: CMUMutationHealingSting
+  name: cmu-mutation-healing-sting
+  description: cmu-mutation-healing-sting-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationHealingSting
+    healMultiplier: 1.75
+
+- type: cmuXenoMutation
+  id: CMUMutationConstantSurge
+  name: cmu-mutation-constant-surge
+  description: cmu-mutation-constant-surge-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationConstantSurge
+    armorPerStack: 1.25
+
+- type: cmuXenoMutation
+  id: CMUMutationComfortingAcid
+  name: cmu-mutation-comforting-acid
+  description: cmu-mutation-comforting-acid-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationComfortingAcid
+    healPerStack: 1.5
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidicSlasher
+  name: cmu-mutation-acidic-slasher
+  description: cmu-mutation-acidic-slasher-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationAcidicSlasher
+    damageMultiplier: 0.5
+    delayReduction: 0.1
+    stacks: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationImbuedClaws
+  name: cmu-mutation-imbued-claws
+  description: cmu-mutation-imbued-claws-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationImbuedClaws
+    extraDamage: 0.15
+
+- type: cmuXenoMutation
+  id: CMUMutationToxicBlood
+  name: cmu-mutation-toxic-blood
+  description: cmu-mutation-toxic-blood-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationToxicBlood
+    damagePerStack: 60
+
+- type: cmuXenoMutation
+  id: CMUMutationSharedCure
+  name: cmu-mutation-shared-cure
+  description: cmu-mutation-shared-cure-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationSharedCure
+    share: 0.35
+
+- type: cmuXenoMutation
+  id: CMUMutationResistantCure
+  name: cmu-mutation-resistant-cure
+  description: cmu-mutation-resistant-cure-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationResistantCure
+    duration: 50
+
+- type: cmuXenoMutation
+  id: CMUMutationSmashingFling
+  name: cmu-mutation-smashing-fling
+  description: cmu-mutation-smashing-fling-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationSmashingFling
+    slashMultiplier: 1.25
+    paralyze: 1
+
+- type: cmuXenoMutation
+  id: CMUMutationGravityTide
+  name: cmu-mutation-gravity-tide
+  description: cmu-mutation-gravity-tide-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationGravityTide
+    extraDistance: 3
+    pullTime: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationBodyFling
+  name: cmu-mutation-body-fling
+  description: cmu-mutation-body-fling-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationBodyFling
+    slashMultiplier: 1.25
+    paralyze: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationDeflectiveForce
+  name: cmu-mutation-deflective-force
+  description: cmu-mutation-deflective-force-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationDeflectiveForce
+    duration: 0.5
+    refundDamage: 50
+    cooldownMultiplier: 0.4
+
+- type: cmuXenoMutation
+  id: CMUMutationCautiousMind
+  name: cmu-mutation-cautious-mind
+  description: cmu-mutation-cautious-mind-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoWarlock
+  components:
+  - type: CMUMutationCautiousMind
+
+- type: cmuXenoMutation
+  id: CMUMutationDrainingBlast
+  name: cmu-mutation-draining-blast
+  description: cmu-mutation-draining-blast-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoWarlock
+  components:
+  - type: CMUMutationDrainingBlast
+    staminaMultiplier: 0.7
+    cooldownMultiplier: 0.9
+
+- type: cmuXenoMutation
+  id: CMUMutationMobileMind
+  name: cmu-mutation-mobile-mind
+  description: cmu-mutation-mobile-mind-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoWarlock
+  components:
+  - type: CMUMutationMobileMind
+    speedMultiplier: 0.6
+
+- type: cmuXenoMutation
+  id: CMUMutationFlameDance
+  name: cmu-mutation-flame-dance
+  description: cmu-mutation-flame-dance-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoPraetorianDancer
+  components:
+  - type: CMUMutationFlameDance
+    range: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationEbbAndFlow
+  name: cmu-mutation-ebb-and-flow
+  description: cmu-mutation-ebb-and-flow-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoPraetorianDancer
+  components:
+  - type: CMUMutationEbbAndFlow
+    costMultiplier: 1.25
+
+- type: cmuXenoMutation
+  id: CMUMutationWallBang
+  name: cmu-mutation-wall-bang
+  description: cmu-mutation-wall-bang-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoPraetorianOppressor
+  components:
+  - type: CMUMutationWallBang
+    slashMultiplier: 0.75
+
+- type: cmuXenoMutation
+  id: CMUMutationUnstoppable
+  name: cmu-mutation-unstoppable
+  description: cmu-mutation-unstoppable-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoBull
+  components:
+  - type: CMUMutationUnstoppable
+    stagesBelowMax: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationSpeedDemon
+  name: cmu-mutation-speed-demon
+  description: cmu-mutation-speed-demon-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoBull
+  components:
+  - type: CMUMutationSpeedDemon
+    speedPerStage: 0.04
+    plasmaPerStep: 6
+
+- type: cmuXenoMutation
+  id: CMUMutationRailgun
+  name: cmu-mutation-railgun
+  description: cmu-mutation-railgun-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoBull
+  components:
+  - type: CMUMutationRailgun
+    stages: 4
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidRelease
+  name: cmu-mutation-acid-release
+  description: cmu-mutation-acid-release-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoRunnerAcider
+  components:
+  - type: CMUMutationAcidRelease
+    range: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationFullyAcid
+  name: cmu-mutation-fully-acid
+  description: cmu-mutation-fully-acid-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoRunnerAcider
+  components:
+  - type: CMUMutationFullyAcid
+    acidMultiplier: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidReserves
+  name: cmu-mutation-acid-reserves
+  description: cmu-mutation-acid-reserves-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoRunnerAcider
+  components:
+  - type: CMUMutationAcidReserves
+    speed: 1.75
+
+- type: cmuXenoMutation
+  id: CMUMutationWetSpit
+  name: cmu-mutation-wet-spit
+  description: cmu-mutation-wet-spit-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoSpitter
+  components:
+  - type: CMUMutationWetSpit
+
+- type: cmuXenoMutation
+  id: CMUMutationFarSting
+  name: cmu-mutation-far-sting
+  description: cmu-mutation-far-sting-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationFarSting
+    range: 1
+    farPotency: 0.75
+
+- type: cmuXenoMutation
+  id: CMUMutationAutomaticSting
+  name: cmu-mutation-automatic-sting
+  description: cmu-mutation-automatic-sting-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationAutomaticSting
+    minStacks: 12
+
+- type: cmuXenoMutation
+  id: CMUMutationCostlyTravel
+  name: cmu-mutation-costly-travel
+  description: cmu-mutation-costly-travel-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationCostlyTravel
+    plasmaCost: 20
+
+- type: cmuXenoMutation
+  id: CMUMutationRejuvenatingBuild
+  name: cmu-mutation-rejuvenating-build
+  description: cmu-mutation-rejuvenating-build-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationRejuvenatingBuild
+    heal: 0.02
+
+- type: cmuXenoMutation
+  id: CMUMutationResinSplash
+  name: cmu-mutation-resin-splash
+  description: cmu-mutation-resin-splash-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationResinSplash
+    plasmaCost: 160
+    cooldown: 8
+
+- type: cmuXenoMutation
+  id: CMUMutationLeapfrog
+  name: cmu-mutation-leapfrog
+  description: cmu-mutation-leapfrog-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoCarrier
+  components:
+  - type: CMUMutationLeapfrog
+    delayMultiplier: 0.7
+
+- type: cmuXenoMutation
+  id: CMUMutationClawDelivered
+  name: cmu-mutation-claw-delivered
+  description: cmu-mutation-claw-delivered-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoCarrier
+  components:
+  - type: CMUMutationClawDelivered
+    delayMultiplier: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationSwarmTrap
+  name: cmu-mutation-swarm-trap
+  description: cmu-mutation-swarm-trap-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoCarrier
+  components:
+  - type: CMUMutationSwarmTrap
+    extraParasites: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationBorrowedTime
+  name: cmu-mutation-borrowed-time
+  description: cmu-mutation-borrowed-time-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationBorrowedTime
+    extraTime: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationIngrainedEvasion
+  name: cmu-mutation-ingrained-evasion
+  description: cmu-mutation-ingrained-evasion-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationIngrainedEvasion
+    evasion: 30
+
+- type: cmuXenoMutation
+  id: CMUMutationPassingGlance
+  name: cmu-mutation-passing-glance
+  description: cmu-mutation-passing-glance-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationPassingGlance
+    daze: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationDebilitatingStrike
+  name: cmu-mutation-debilitating-strike
+  description: cmu-mutation-debilitating-strike-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoLurker
+  components:
+  - type: CMUMutationDebilitatingStrike
+    slashMultiplier: 1.5
+
+- type: cmuXenoMutation
+  id: CMUMutationAmbush
+  name: cmu-mutation-ambush
+  description: cmu-mutation-ambush-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoLurker
+  components:
+  - type: CMUMutationAmbush
+    armorPiercing: 22
+    delay: 3
+    extraCost: 40
+
+- type: cmuXenoMutation
+  id: CMUMutationMaul
+  name: cmu-mutation-maul
+  description: cmu-mutation-maul-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoLurker
+  components:
+  - type: CMUMutationMaul
+    slashMultiplier: 1
+    cooldownMultiplier: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationOnslaught
+  name: cmu-mutation-onslaught
+  description: cmu-mutation-onslaught-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoRavager
+  components:
+  - type: CMUMutationOnslaught
+    cooldownMultiplier: 0.15
+
+- type: cmuXenoMutation
+  id: CMUMutationSuperCut
+  name: cmu-mutation-super-cut
+  description: cmu-mutation-super-cut-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoRavager
+  components:
+  - type: CMUMutationSuperCut
+    delay: 0.4
+
+- type: cmuXenoMutation
+  id: CMUMutationRapidFire
+  name: cmu-mutation-rapid-fire
+  description: cmu-mutation-rapid-fire-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoBoiler
+  components:
+  - type: CMUMutationRapidFire
+    speedMultiplier: 2
+    cooldownMultiplier: 0.4
+
+- type: cmuXenoMutation
+  id: CMUMutationGaseousSpray
+  name: cmu-mutation-gaseous-spray
+  description: cmu-mutation-gaseous-spray-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoBoiler
+  components:
+  - type: CMUMutationGaseousSpray

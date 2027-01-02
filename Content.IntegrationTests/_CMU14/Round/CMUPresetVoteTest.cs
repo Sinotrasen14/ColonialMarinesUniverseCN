@@ -51,6 +51,29 @@ public sealed class CMUPresetVoteTest : GameTest
     }
 
     [Test]
+    public async Task FallbackIsLimitedToTheAttemptedRound()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var ticker = Server.System<GameTicker>();
+            Server.CfgMan.SetCVar(CCVars.GameLobbyDefaultPreset, PresetA);
+            ticker.SetGamePreset(PresetA);
+            ticker.StartRound();
+            Assert.That(ticker.CurrentPreset?.ID, Is.EqualTo(PresetA));
+
+            Assert.That(ticker.TryStartFallbackPreset("CMUNonexistentFallback"), Is.False);
+            Assert.That(ticker.CurrentPreset?.ID, Is.EqualTo(PresetA));
+            Assert.That(ticker.TryStartFallbackPreset(" " + PresetB), Is.True);
+            Assert.That(ticker.CurrentPreset?.ID, Is.EqualTo(PresetB));
+
+            ticker.RestartRound();
+            ticker.PauseStart();
+            Assert.That(ticker.Preset?.ID, Is.EqualTo(PresetA));
+            ticker.StartRound();
+        });
+    }
+
+    [Test]
     public async Task PreviouslyPlayedPresetsRemainEligibleAfterRestart()
     {
         await Server.WaitAssertion(() =>
@@ -88,12 +111,14 @@ public sealed class CMUPresetVoteTest : GameTest
     }
 
     [Test]
-    public async Task DefaultVoteOffersCrashAndHidesDistressSignal()
+    public async Task DefaultVoteOffersNuclearWarAndHidesCrashAndDistressSignal()
     {
         await Server.WaitAssertion(() =>
         {
             var vote = CreatePresetVote();
-            Assert.That(vote.VotesPerOption.ContainsKey("Crash"), Is.True);
+            Assert.That(vote.VotesPerOption.ContainsKey("NuclearWar"), Is.True);
+            Assert.That(vote.VotesPerOption.ContainsKey("NuclearWarAI"), Is.True);
+            Assert.That(vote.VotesPerOption.ContainsKey("Crash"), Is.False);
             Assert.That(vote.VotesPerOption.ContainsKey("DistressSignal"), Is.False);
             vote.Cancel();
             Votes.Update();

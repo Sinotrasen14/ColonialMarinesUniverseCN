@@ -99,6 +99,16 @@ public sealed partial class GunshipDirectFireSystem : EntitySystem
         var pointPosition = _transform.GetWorldPosition(point.Owner);
         var shipRotation = _transform.GetWorldRotation(grid);
         var chinMount = HasComp<MohawkChinGunComponent>(point);
+        // A pilot can select a loaded ground-only box in hover. Explain the
+        // restriction before TakeAmmo would report what looks like an empty gun.
+        if (!chinMount && ammo is { AirborneCompatible: false } && !_chinGun.IsGrounded(point))
+        {
+            args.Cancelled = true;
+            args.ResetCooldown = true;
+            args.Message = _chinGun.AmmoRestriction(ammo);
+            return;
+        }
+
         var mountPosition = pointPosition + shipRotation.RotateVec(
             new Vector2(chinMount ? point.Comp.LateralOffset : 0f, point.Comp.ForwardOffset));
         var aimOrigin = chinMount ? mountPosition : _transform.GetWorldPosition(grid);

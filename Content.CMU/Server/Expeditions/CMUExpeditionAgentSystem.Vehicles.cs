@@ -14,8 +14,15 @@ public sealed partial class CMUExpeditionAgentSystem
 {
     private bool VehicleBody(EntityUid target) => HasComp<VehicleEnterComponent>(target) || HasComp<GridVehicleMoverComponent>(target);
 
-    private bool ArmedVehicle(EntityUid target) => Exists(target) && VehicleBody(target) &&
-        !HasComp<VehicleTotaledComponent>(target) && !HasComp<ActiveTankCookOffComponent>(target) && MountedGun(target, 2);
+    private bool OperationalVehicle(EntityUid target) => Exists(target) && VehicleBody(target) &&
+        !HasComp<VehicleTotaledComponent>(target) && !HasComp<ActiveTankCookOffComponent>(target);
+
+    // The APC's port guns and crew are independent of its removable turret.
+    // AT also engages identified hostile transports. Ordinary infantry only
+    // acquire vehicles with mounted weapons.
+    private bool HostileVehicle(EntityUid uid, CMUExpeditionAgentComponent agent, EntityUid target) =>
+        OperationalVehicle(target) && (agent.AntiVehicle || MountedGun(target, 2)) &&
+        VehicleDisposition(uid, agent, target) > 0;
 
     private bool MountedGun(EntityUid owner, int depth)
     {
@@ -29,7 +36,7 @@ public sealed partial class CMUExpeditionAgentSystem
         return false;
     }
 
-    private bool CombatTargetAlive(EntityUid target) => _mobs.IsAlive(target) || ArmedVehicle(target);
+    private bool CombatTargetAlive(EntityUid target) => _mobs.IsAlive(target) || OperationalVehicle(target);
 
     // Vehicles have no MobState and often inherit their identity from operators/interiors.
     // Any friendly aboard vetoes a rocket. All-hostile orders also permit known neutral
@@ -74,6 +81,41 @@ public sealed partial class CMUExpeditionAgentSystem
 
     private bool HasReadyRocket(EntityUid uid) => CarriedWeapons(uid).Any(weapon =>
         TryComp<CMUExpeditionWeaponRoleComponent>(weapon, out var role) && role.Rocket && WeaponAmmo(weapon) > 0);
+
+    private const int VehicleRocketReserve = 2;
+
+    private bool PreparingRocket(EntityUid uid, CMUExpeditionAgentComponent agent)
+    {
+        if (agent.PendingWeapon is { } pending && TryComp<CMUExpeditionWeaponRoleComponent>(pending, out var role) && role.Rocket)
+            return true;
+        return agent.Target != null && agent.State is CMUExpeditionAgentState.Aim or CMUExpeditionAgentState.Engage &&
+            _guns.TryGetGun(uid, out var gun) && TryComp<CMUExpeditionWeaponRoleComponent>(gun, out var active) &&
+            active.Rocket && WeaponAmmo(gun) > 0;
+    }
+
+    private bool PrioritizingVehicle(CMUExpeditionAgentComponent agent) =>
+        agent.AntiVehicle && agent.Target is { } target && OperationalVehicle(target);
+
+    private int ReadyRocketCount(EntityUid uid) => CarriedWeapons(uid).Distinct().Sum(weapon =>
+        TryComp<CMUExpeditionWeaponRoleComponent>(weapon, out var role) && role.Rocket ? WeaponAmmo(weapon) : 0);
+
+    private bool KnowsHostileVehicle(EntityUid uid, CMUExpeditionAgentComponent agent)
+    {
+        var now = _timing.CurTime;
+        foreach (var (target, contact) in agent.ContactRecognition)
+            if (contact.RecognizedUntil > now && HostileVehicle(uid, agent, target))
+                return true;
+        if (PlanFor(agent) is not { } plan)
+            return false;
+        foreach (var member in plan.Members)
+        {
+            var buddy = Comp<CMUExpeditionAgentComponent>(member);
+            if (buddy.Target is { } vehicle && buddy.LastSeen != null && now < buddy.ForgetAt &&
+                LocalSquadMember(uid, agent, member, buddy) && HostileVehicle(uid, agent, vehicle))
+                return true;
+        }
+        return false;
+    }
 
     private EntityUid? VehicleAimBody(EntityUid uid) => TryComp<CMUExpeditionAgentComponent>(uid, out var agent) &&
         agent.Target is { } target && VehicleBody(target) && !agent.FiringAtFlash ? target : null;

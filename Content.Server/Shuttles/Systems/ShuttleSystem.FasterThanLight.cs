@@ -584,6 +584,7 @@ public sealed partial class ShuttleSystem
         _physics.SetAngularVelocity(uid, 0f, body: body);
 
         var target = entity.Comp1.TargetCoordinates;
+        target = _dropship.ResolveSericaShuttleTarget(uid, target); // CMU14: use the marked pad instead of undocked proximity FTL.
         var exactYautjaLanding = false;
 
         //RMC14

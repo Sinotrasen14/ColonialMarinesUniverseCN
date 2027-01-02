@@ -122,15 +122,15 @@ cmu-insfor-faction-new-neroid-coalition-recruited =
 # CMUInsforHeavenlyKingdom
 cmu-insfor-faction-heavenly-kingdom-title = Legion of the Golden Dragon
 cmu-insfor-faction-heavenly-kingdom-desc =
-    The Legion of the Golden Dragon are a fanatical religious group whose goals and are incomprehensible to those uninitiated.
-    From outside intelligence sources, they aim for the dissolution of the UPP and the establsihment of a Heavenly Kingdom in Neroid.
+    The Legion of the Golden Dragon are a loose collection of secret societies that pull strings in order to pull small colonies into turmoil.
+    A cause most righteous, with guidance from the divine they shall establish a kingdom most worthy in the Neroid Sector.
 
-    Gameplay: The LGD are built for fast, hit-and-run tactics using their AT and plentiful biological/chemical weapons.
+    Gameplay: Ambushes are this INSFOR's greatest strength, with the poison munitions and chemical weaponry. Without IEDs you will have to rely on your chemical grenades and outside help.
 cmu-insfor-faction-heavenly-kingdom-roleplay =
-    You and your comrades are essentially a group of well armed mental patients. Make ample use of your plentiful chemical/biological weapons to make the devils choke on their blood.
-    Follow your cell lead and designated 2ic's orders. Purge the Unionist filth, and free this colony or die trying!
+    You and your comrades are members of a secret society tasked with liberating this colony in the name of the Heavenl Emperor. Let thine hand strike true, and cast the heathens out! 
+    Follow your Commander's words as if it were sent down from the heavens by angels, and purge the colony of the heathen armies!
 cmu-insfor-faction-heavenly-kingdom-recruited =
-    You have joined the Legion of the Golden Dragon. Follow your senior brother and free this colony from sin!
+    The heavens smile upon you, for you have joined a righteous cause. You have joined the legion. Follow your Superior's orders and drive the heathen out!
 
 # CMUInsforTrueCLF
 cmu-insfor-faction-true-clf-title = True Colonial Liberation Front

@@ -1,7 +1,7 @@
 using System.Linq;
 using Content.Server.GameTicking;
 using Content.Server.CMU14.ZLevels.Lighting;
-using Content.Server.CMU14.ZLevels.Weather;
+using Content.Server.CMU14.Weather;
 using Content.Server.Station.Systems;
 using Content.Shared.CMU14.ZLevelBuilding;
 using Content.Shared.CMU14.ZLevels.Core;

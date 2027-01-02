@@ -218,7 +218,7 @@
     knockBackPowerMaxAdjustment: 0
   - type: AttachableWeaponRangedMods
     modifiers:
-    - fireDelayFlat: -1
+    - fireDelayFlat: -0.1 # CMU14 - delay is in seconds.
     - scatterFlat: -5
     - accuracyAddMult: 0.25
       damageFalloffAddMult: -0.3

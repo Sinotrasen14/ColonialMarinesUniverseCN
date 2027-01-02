@@ -32,4 +32,8 @@ public enum PathFlags : byte
 
     // CMU14: treat hazard tiles (uncovered lava) as impassable.
     AvoidHazards = 1 << 5,
+    PreferSharedDoors = 1 << 6, // CMU14: groups can reuse a single pried door.
+
+    // CNCMU: go through what the AI hive can break, if there is no better way.
+    Breaching = 1 << 7,
 }

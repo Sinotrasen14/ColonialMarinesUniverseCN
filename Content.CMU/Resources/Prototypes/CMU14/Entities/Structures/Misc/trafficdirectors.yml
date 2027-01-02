@@ -26,11 +26,14 @@
   - type: Damageable
   - type: Injurable
     damageContainer: Inorganic
+  - type: Corrodible
+    timeToApply: 4
+    structure: true
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 3000
+        damage: 150
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
@@ -46,14 +49,6 @@
     state: traffic_1
   - type: Clickable
   - type: InteractionOutline
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 3000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: RequireProjectileTarget
   - type: Construction
     graph: AU14SignGraph
@@ -70,14 +65,6 @@
     state: traffic_2
   - type: Clickable
   - type: InteractionOutline
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 3000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: RequireProjectileTarget
   - type: Construction
     graph: AU14SignGraph
@@ -94,14 +81,6 @@
     state: traffic_3
   - type: Clickable
   - type: InteractionOutline
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 3000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: RequireProjectileTarget
   - type: Construction
     graph: AU14SignGraph
@@ -118,14 +97,6 @@
     state: traffic_4
   - type: Clickable
   - type: InteractionOutline
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 3000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: RequireProjectileTarget
   - type: Construction
     graph: AU14SignGraph
@@ -142,14 +113,6 @@
     state: traffic_5
   - type: Clickable
   - type: InteractionOutline
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 3000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: RequireProjectileTarget
   - type: Construction
     graph: AU14SignGraph
@@ -166,14 +129,6 @@
     state: traffic_6
   - type: Clickable
   - type: InteractionOutline
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 3000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: RequireProjectileTarget
   - type: Construction
     graph: AU14SignGraph

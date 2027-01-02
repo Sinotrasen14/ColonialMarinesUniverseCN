@@ -33,9 +33,9 @@ public sealed partial class XenoAnnounceSystem : SharedXenoAnnounceSystem
     [Dependency] private CMUAnnouncementOverlaySystem _announcementOverlay = default!; // RMC14
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    public override void Announce(EntityUid source, Filter filter, string message, string wrapped, SoundSpecifier? sound = null, PopupType? popup = null, bool needsQueen = false, CMUAnnouncementOverlay? overlay = null)
+    public override void Announce(EntityUid source, Filter filter, string message, string wrapped, SoundSpecifier? sound = null, PopupType? popup = null, bool needsQueen = false, CMUAnnouncementOverlay? overlay = null, bool includeGhosts = true) // CMU14: includeGhosts, RMC-14#9907
     {
-        base.Announce(source, filter, message, wrapped, sound, popup, needsQueen, overlay);
+        base.Announce(source, filter, message, wrapped, sound, popup, needsQueen, overlay, includeGhosts);
 
         if (needsQueen)
         {
@@ -50,7 +50,8 @@ public sealed partial class XenoAnnounceSystem : SharedXenoAnnounceSystem
             }
         }
 
-        filter.AddWhereAttachedEntity(HasComp<GhostComponent>);
+        if (includeGhosts) // CMU14: RMC-14#9907
+            filter.AddWhereAttachedEntity(HasComp<GhostComponent>);
 
         if (source.IsValid())
             _adminLogs.Add(LogType.RMCXenoAnnounce, $"{ToPrettyString(source):source} xeno announced message: {message}");

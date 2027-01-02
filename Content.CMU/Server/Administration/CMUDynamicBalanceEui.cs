@@ -1,6 +1,8 @@
 using System.Threading;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
+using Content.Server.Chat.Managers;
+using Content.Server.CMU14.Eord;
 using Content.Server.CMU14.NuclearWar;
 using Content.Server.EUI;
 using Content.Shared._RMC14.CCVar;
@@ -22,6 +24,7 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
 {
     [Dependency] private IAdminManager _admin = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private IChatManager _chat = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IEntityManager _entities = default!;
 
@@ -56,6 +59,8 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
         _config.GetCVar(CMUEordCCVars.Enabled),
         _config.GetCVar(AU14CCVars.GovforPerTierThreeSlot),
         _config.GetCVar(AU14CCVars.GovforPerXenoSlot),
+        _config.GetCVar(AU14CCVars.GovforForQueen),
+        _config.GetCVar(AU14CCVars.QueenSeverChance),
         _config.GetCVar(AU14CCVars.AutoBalance),
         _config.GetCVar(AU14CCVars.XenoBalanceArmor),
         _config.GetCVar(AU14CCVars.BalanceShiftStep),
@@ -99,6 +104,8 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
                 _config.SetCVar(CMUEordCCVars.Enabled, values.EordEnabled);
                 _config.SetCVar(AU14CCVars.GovforPerTierThreeSlot, values.GovforPerTierThree);
                 _config.SetCVar(AU14CCVars.GovforPerXenoSlot, values.GovforPerXeno);
+                _config.SetCVar(AU14CCVars.GovforForQueen, values.GovforForQueen);
+                _config.SetCVar(AU14CCVars.QueenSeverChance, values.QueenSeverChance);
                 _config.SetCVar(AU14CCVars.AutoBalance, values.AutoBalance);
                 _config.SetCVar(AU14CCVars.XenoBalanceArmor, values.BalanceArmor);
                 _config.SetCVar(AU14CCVars.BalanceShiftStep, values.ShiftStep);
@@ -114,6 +121,17 @@ public sealed partial class CMUDynamicBalanceEui : BaseEui
 
                 _adminLog.Add(LogType.Action, LogImpact.High,
                     $"{Player.Name} changed the xeno balance shift from {before} to {_config.GetCVar(AU14CCVars.XenoBalanceShift)}");
+                break;
+
+            case CMUDynamicBalanceEordDraftMsg:
+                if (_entities.System<CMUEordRuleSystem>().DraftEveryone() is not { } drafted)
+                {
+                    _chat.DispatchServerMessage(Player, Loc.GetString("cmu-dynamic-balance-eord-draft-failed"));
+                    return;
+                }
+
+                _chat.DispatchServerMessage(Player, Loc.GetString("cmu-dynamic-balance-eord-drafted", ("count", drafted)));
+                _adminLog.Add(LogType.Action, LogImpact.High, $"{Player.Name} sent {drafted} players to EORD");
                 break;
 
             case CMUDynamicBalanceLarvaMsg larva when larva.Delta is 1 or -1:

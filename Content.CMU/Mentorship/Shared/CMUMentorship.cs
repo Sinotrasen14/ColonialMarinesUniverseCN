@@ -14,14 +14,25 @@ public enum CMUMentorRole : byte
 
 /// <summary>What an apprentice plays, and which of these a mentor teaches.</summary>
 [Flags, Serializable, NetSerializable]
-public enum CMUApprenticeTypes : byte
+public enum CMUApprenticeTypes : ushort
 {
     None = 0,
     Xeno = 1 << 0,
     Rifleman = 1 << 1,
     CombatTech = 1 << 2,
     Corpsman = 1 << 3,
-    All = Xeno | Rifleman | CombatTech | Corpsman,
+    DroneOperator = 1 << 4,
+    MortarOperator = 1 << 5,
+    RadioOperator = 1 << 6,
+    /// <summary>The commander, executive officer, staff and intelligence officers, and everyone in <see cref="Flight"/>.</summary>
+    Command = 1 << 7,
+    /// <summary>The chief medical officer, doctors and nurses.</summary>
+    Medical = 1 << 8,
+    /// <summary>Pilots, weapons officers and dropship crew chiefs. They are part of <see cref="Command"/> too.</summary>
+    Flight = 1 << 9,
+    /// <summary>Only taught by someone who plays a job of the same group.</summary>
+    Groups = Command | Medical | Flight,
+    All = Xeno | Rifleman | CombatTech | Corpsman | DroneOperator | MortarOperator | RadioOperator | Groups,
 }
 
 /// <summary>A player signs up from the lobby, changes what they teach, or signs off.</summary>
@@ -52,7 +63,8 @@ public static class CMUMentorMatcher
 {
     /// <summary>
     ///     Gives each apprentice, in order, the first mentor left who teaches what they play, one who plays it too if
-    ///     there is any. Nobody gets more than one, and separated pairs are not made again.
+    ///     there is any. In a group, the mentor has to play a job of that group. Nobody gets more than one, and
+    ///     separated pairs are not made again.
     /// </summary>
     public static List<CMUMentorBinding> Match(IEnumerable<CMUMentorCandidate> mentors,
         IEnumerable<CMUApprenticeCandidate> apprentices,
@@ -68,7 +80,7 @@ public static class CMUMentorMatcher
             var best = -1;
             for (var i = 0; i < free.Count; i++)
             {
-                if (free[i].User == apprentice.User || (free[i].Teaches & apprentice.Plays) == 0 ||
+                if (free[i].User == apprentice.User || !CanTeach(free[i], apprentice) ||
                     separated?.Contains((free[i].User, apprentice.User)) == true)
                     continue;
 
@@ -85,10 +97,20 @@ public static class CMUMentorMatcher
             if (best == -1)
                 continue;
 
-            bindings.Add(new CMUMentorBinding(free[best].User, apprentice.User, apprentice.Plays));
+            bindings.Add(new CMUMentorBinding(free[best].User, apprentice.User, Narrowest(apprentice.Plays)));
             free.RemoveAt(best);
         }
 
         return bindings;
     }
+
+    private static bool CanTeach(CMUMentorCandidate mentor, CMUApprenticeCandidate apprentice)
+    {
+        var types = mentor.Teaches & apprentice.Plays;
+        return (types & (mentor.Plays | ~CMUApprenticeTypes.Groups)) != 0;
+    }
+
+    /// <summary>Those in the flight group are in the command group too, but are best described by the former.</summary>
+    public static CMUApprenticeTypes Narrowest(CMUApprenticeTypes plays) =>
+        (plays & CMUApprenticeTypes.Flight) != 0 ? CMUApprenticeTypes.Flight : plays;
 }

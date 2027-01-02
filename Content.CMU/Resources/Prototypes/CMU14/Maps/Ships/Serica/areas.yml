@@ -1,0 +1,365 @@
+- type: entity
+  parent: RMCAreaBase
+  id: CMUAreaSerica
+  name: USS Serica
+  components:
+  - type: Area
+    powerNet: Serica
+    alwaysPowered: true
+    CAS: false
+    fulton: false
+    mortarPlacement: false
+    mortarFire: false
+    lasing: false
+    medevac: false
+    paradropping: false
+    OB: false
+    supplyDrop: false
+    weatherEnabled: false
+    noTunnel: true
+    minimapColor: "#556070"
+  - type: CMUDestroyLeapAllowed
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaHull
+  name: "USS Serica - Outer Hull"
+  components:
+  - type: Area
+    minimapColor: "#3c454d"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaUnderdeckHangar
+  name: "USS Serica - Hangar"
+  components:
+  - type: Area
+    minimapColor: "#60788a"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaHallwaysDeck1
+  name: "USS Serica - Deck One"
+  components:
+  - type: Area
+    minimapColor: "#626a79"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaHallwaysDeck3
+  name: "USS Serica - Deck Three"
+  components:
+  - type: Area
+    minimapColor: "#626a79"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaHallwaysDeck2
+  name: "USS Serica - Deck Two"
+  components:
+  - type: Area
+    minimapColor: "#626a79"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaSquadsLower
+  name: "USS Serica - Squad Preparation"
+  components:
+  - type: Area
+    minimapColor: "#976c49"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaShipboardSecurityUpper
+  name: "USS Serica - Upper Brig"
+  components:
+  - type: Area
+    minimapColor: "#a44a51"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandCic
+  name: "USS Serica - Combat Information Center"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaSquadsReq
+  name: "USS Serica - Requisitions"
+  components:
+  - type: Area
+    minimapColor: "#976c49"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandUpperCic
+  name: "USS Serica - Upper CIC"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaSquadsUpper
+  name: "USS Serica - Cryogenics Bay"
+  components:
+  - type: Area
+    minimapColor: "#976c49"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaMedicalMedicalScience
+  name: "USS Serica - Research Laboratory"
+  components:
+  - type: Area
+    minimapColor: "#549579"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaEngineering
+  name: "USS Serica - Engineering"
+  components:
+  - type: Area
+    minimapColor: "#bd8037"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaShipboardSecurity
+  name: "USS Serica - Security"
+  components:
+  - type: Area
+    minimapColor: "#a44a51"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaLivingBriefing
+  name: "USS Serica - Briefing Hall"
+  components:
+  - type: Area
+    minimapColor: "#937444"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaLivingDorms
+  name: "USS Serica - Dormitory"
+  components:
+  - type: Area
+    minimapColor: "#937444"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaMedicalMedicalLobby
+  name: "USS Serica - Medical Triage Centre"
+  components:
+  - type: Area
+    minimapColor: "#549579"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandAiroom
+  name: "USS Serica - AI Core"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandCorporateliaison
+  name: "USS Serica - Corporate Liaison Office"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaMedicalOperatingTheatres
+  name: "USS Serica - Operating Theatres"
+  components:
+  - type: Area
+    minimapColor: "#549579"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandSecurestorage
+  name: "USS Serica - Intel Offices"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaLivingKitchen
+  name: "USS Serica - Kitchen"
+  components:
+  - type: Area
+    minimapColor: "#937444"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandCicEquipment
+  name: "USS Serica - Senior Officer Equipment Rooms"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandAiReceptionSynth
+  name: "USS Serica - Synthetic Bay"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaShipboardWeaponRoom
+  name: "USS Serica - Orbital Cannon Control"
+  components:
+  - type: Area
+    minimapColor: "#617480"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandAiReception
+  name: "USS Serica - AI Reception"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaMedicalChemistry
+  name: "USS Serica - Chemical Laboratory"
+  components:
+  - type: Area
+    minimapColor: "#549579"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaHallwaysNorthEntrance
+  name: "USS Serica - North Exterior Ramp"
+  components:
+  - type: Area
+    minimapColor: "#626a79"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaMedicalMorgueStorage
+  name: "USS Serica - Medical Storage"
+  components:
+  - type: Area
+    minimapColor: "#549579"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaAlmayerUnderdeckVehicleSerica
+  name: "Serica"
+  components:
+  - type: Area
+    minimapColor: "#60788a"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaSupplyDockUscm
+  name: "Uscm"
+  components:
+  - type: Area
+    minimapColor: "#617480"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaSupplyStationUscm
+  name: "Uscm"
+  components:
+  - type: Area
+    minimapColor: "#617480"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandTelecomms
+  name: "USS Serica - Telecommunications"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaEngineeringStorage
+  name: "USS Serica - Engineering Storage"
+  components:
+  - type: Area
+    minimapColor: "#bd8037"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaHallwaysEastEntrance
+  name: "USS Serica - East Exterior Ramp"
+  components:
+  - type: Area
+    minimapColor: "#626a79"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaHallwaysWestEntrance
+  name: "USS Serica - West Exterior Ramp"
+  components:
+  - type: Area
+    minimapColor: "#626a79"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaMedicalMedicalScienceContainment
+  name: "USS Serica - Research Containment"
+  components:
+  - type: Area
+    minimapColor: "#549579"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaVehiclePumpLiftPort
+  name: "USS Serica - Deck One Vehicle Lift Port Fuel Pump"
+  components:
+  - type: Area
+    minimapColor: "#617480"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaVehiclePumpLiftStarboard
+  name: "USS Serica - Deck One Vehicle Lift Starboard Fuel Pump"
+  components:
+  - type: Area
+    minimapColor: "#617480"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaVehiclePumpPort
+  name: "USS Serica - Deck One Workshop Port Fuel Pump"
+  components:
+  - type: Area
+    minimapColor: "#617480"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaVehiclePumpStarboard
+  name: "USS Serica - Deck One Workshop Starboard Fuel Pump"
+  components:
+  - type: Area
+    minimapColor: "#617480"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaCommandCorporateliaisonPassage
+  name: "USS Serica - Service Passage"
+  components:
+  - type: Area
+    minimapColor: "#4f78ab"
+
+- type: entity
+  parent: CMUAreaSerica
+  id: CMUAreaSericaShuttleLifeboat
+  name: "Lifeboat"
+  components:
+  - type: Area
+    minimapColor: "#617480"

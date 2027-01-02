@@ -1,10 +1,15 @@
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
+using Content.Server._RMC14.Xenonids.Watch;
+using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Marines;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared._RMC14.Xenonids.HiveLeader;
+using Content.Shared._RMC14.Xenonids.ManageHive;
+using Content.Shared._RMC14.Xenonids.Watch;
 using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Shrike;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -102,15 +107,29 @@ public sealed class CMUShrikeTest : GameTest
     }
 
     [Test]
-    public async Task TakesATierThreeSlot()
+    public async Task CountsAsTierFour()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
             var xeno = SEntMan.GetComponent<XenoComponent>(SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords));
-            Assert.That(xeno.Tier, Is.EqualTo(3));
-            Assert.That(xeno.CountedInSlots, Is.True);
-            Assert.That(xeno.BypassTierCount, Is.False);
+            Assert.That(xeno.DisplayTier, Is.EqualTo(4));
+            Assert.That(xeno.Tier, Is.Zero, "takes no tier 3 slot");
+            Assert.That(xeno.BypassTierCount, Is.True);
+        });
+    }
+
+    [Test]
+    public async Task LeadsTheHiveLikeAQueen()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var shrike = SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords);
+            Assert.That(SEntMan.GetComponent<DropshipHijackerComponent>(shrike).IsHumanHijacker, Is.False);
+            Assert.That(SEntMan.HasComponent<ManageHiveComponent>(shrike), Is.True);
+            Assert.That(SEntMan.HasComponent<HiveLeaderGranterComponent>(shrike), Is.True);
+            Assert.That(SEntMan.HasComponent<XenoEvolutionGranterComponent>(shrike), Is.False, "she is no Queen");
         });
     }
 
@@ -130,7 +149,27 @@ public sealed class CMUShrikeTest : GameTest
     }
 
     [Test]
-    public async Task HiveWaitsThreeMinutesAfterItsShrikeDies()
+    public async Task WatchesTheHiveWithoutAQueen()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var hives = Server.System<SharedXenoHiveSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var shrike = SEntMan.SpawnEntity("CMXenoShrike", map.GridCoords);
+            var sister = SEntMan.SpawnEntity("CMXenoDrone", map.GridCoords);
+            hives.SetHive(shrike, hive);
+            hives.SetHive(sister, hive);
+            Server.PlayerMan.SetAttachedEntity(ServerSession!, shrike);
+
+            Server.System<XenoWatchSystem>().Watch(shrike, sister);
+            Assert.That(SEntMan.TryGetComponent(shrike, out XenoWatchingComponent? watching), Is.True);
+            Assert.That(watching!.Watching, Is.EqualTo(sister));
+        });
+    }
+
+    [Test]
+    public async Task HiveWaitsFiveMinutesAfterItsShrikeDies()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
@@ -144,7 +183,7 @@ public sealed class CMUShrikeTest : GameTest
             Assert.That(shrikes.GetRespawnCooldown(hive), Is.EqualTo(TimeSpan.Zero));
 
             Server.System<MobStateSystem>().ChangeMobState(shrike, MobState.Dead);
-            Assert.That(shrikes.GetRespawnCooldown(hive), Is.EqualTo(TimeSpan.FromMinutes(3)));
+            Assert.That(shrikes.GetRespawnCooldown(hive), Is.EqualTo(TimeSpan.FromMinutes(5)));
             Assert.That(shrikes.GetRespawnCooldown(otherHive), Is.EqualTo(TimeSpan.Zero));
         });
     }

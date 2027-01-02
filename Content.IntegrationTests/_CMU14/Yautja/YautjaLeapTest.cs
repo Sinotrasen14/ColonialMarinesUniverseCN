@@ -41,12 +41,12 @@ public sealed class YautjaLeapTest
                 originals[fixtureId] = fixture.CollisionMask;
             Assert.That(originals, Is.Not.Empty, "the hunter has fixtures to relax");
 
-            // Same steps PrepareLeapCollision performs: save the masks, then relax them for the leap.
+            // Same steps PrepareLeapCollision performs: save the bits it removes, then relax the masks for the leap.
             var leap = entMan.EnsureComponent<YautjaLeapingComponent>(yautja);
-            leap.OriginalCollisionMasks.Clear();
             foreach (var (fixtureId, fixture) in fixtures.Fixtures)
             {
-                leap.OriginalCollisionMasks[fixtureId] = fixture.CollisionMask;
+                leap.RemovedCollisionBits[fixtureId] = fixture.CollisionMask &
+                                                       ~YautjaAbilitySystem.GetLeapCollisionMask(fixture.CollisionMask);
                 physics.SetCollisionMask(
                     yautja,
                     fixtureId,

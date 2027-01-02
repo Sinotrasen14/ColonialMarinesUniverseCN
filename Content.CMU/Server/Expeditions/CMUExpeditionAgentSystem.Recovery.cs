@@ -60,6 +60,7 @@ public sealed partial class CMUExpeditionAgentSystem
             {
                 agent.State = CMUExpeditionAgentState.Guard;
                 RequestThink(agent, _timing.CurTime);
+                RequestSquadRefresh(agent);
             }
             return false;
         }
@@ -68,6 +69,7 @@ public sealed partial class CMUExpeditionAgentSystem
             CancelAgentActivity(uid, agent, "incapacitated");
             agent.State = CMUExpeditionAgentState.Incapacitated;
             agent.LastFireCheck = "incapacitated";
+            RequestSquadRefresh(agent);
         }
         _steering.Unregister(uid);
         return true;

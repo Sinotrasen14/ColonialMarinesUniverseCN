@@ -44,5 +44,8 @@ namespace Content.Shared.CMU14.util
         MessDrink,
         CommanderWeapons,
         CommanderClothing,
+
+        /// <summary>The platoon's automated loadout vendor, or its side's when it doesn't set one.</summary>
+        LoadoutVendor,
     }
 }

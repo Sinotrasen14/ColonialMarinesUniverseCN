@@ -64,6 +64,8 @@
         amount: 40
       - id: RMCArmorM4RLight
         amount: 30
+      - id: AU14CamoArmorGarbPoncho
+        amount: 40
     - name: Backpack
       entries:
       - id: RMCSatchelTSEPA
@@ -357,6 +359,12 @@
       - id: AU14BeltMedicBagBlack
         recommended: true
       - id: CMBeltMedical
+    - name: Surgical Webbing
+      entries:
+      - id: CMWebbingSurgicalGreen
+        amount: 5
+      - id: CMWebbingSurgicalBlue
+        amount: 5
     - name: General Medical Supplies
       entries:
       - id: CMUSynthBloodPackFull
@@ -976,6 +984,7 @@
       entries:
       - id: CMUMagazineRifleM20AAP
       - id: CMUMagazineSMGMP5AP
+      - id: RMCMagazineSMGPDW90AP
       - id: RMCMagazinePistolM1984AP
 
 - type: entity
@@ -1205,7 +1214,9 @@
       - id: CMMagazineSMGMP5
         amount: 200
       - id: RMCMagazineSMGPDW90
-        amount: 245
+        amount: 200
+      - id: RMCMagazineSMGPDW90AP
+        amount: 45
       - id: RMCBoxShotgunBuckshot
         amount: 25
       - id: RMCBoxShotgunFlechette
