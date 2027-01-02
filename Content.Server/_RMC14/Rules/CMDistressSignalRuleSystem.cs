@@ -245,7 +245,8 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
             before: [typeof(ArrivalsSystem), typeof(SpawnPointSystem)]);
         SubscribeLocalEvent<RoundEndMessageEvent>(OnRoundEndMessage);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
-        SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        // CMU14: SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        SubscribeLocalEvent<CMUPlanetfallEvent>(OnPlanetfall);
         SubscribeLocalEvent<DropshipHijackDeclinedEvent>(OnDropshipHijackDeclined);
         SubscribeLocalEvent<DropshipHijackStartEvent>(OnDropshipHijackStart);
         SubscribeLocalEvent<DropshipHijackLandedEvent>(OnDropshipHijackLanded);
@@ -1060,7 +1061,8 @@ public sealed partial class CMDistressSignalRuleSystem : GameRuleSystem<CMDistre
         }
     }
 
-    private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    // CMU14: private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    private void OnPlanetfall(ref CMUPlanetfallEvent ev)
     {
         var rules = QueryActiveRules();
         while (rules.MoveNext(out var uid, out _, out var rule, out var gameRule))

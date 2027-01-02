@@ -188,7 +188,8 @@ public sealed partial class IntelSystem : EntitySystem
         _readObjectiveQuery = GetEntityQuery<IntelReadObjectiveComponent>();
 
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
-        SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        // CMU14: SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        SubscribeLocalEvent<CMUPlanetfallEvent>(OnPlanetfall);
 
         SubscribeLocalEvent<IntelNumberComponent, RefreshNameModifiersEvent>(OnNumberRefreshNameModifiers);
 
@@ -251,7 +252,8 @@ public sealed partial class IntelSystem : EntitySystem
         _activeSurvivorIntels.Clear();
     }
 
-    private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    // CMU14: private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    private void OnPlanetfall(ref CMUPlanetfallEvent ev)
     {
         var tree = EnsureTechTree();
         tree.Comp.DoAnnouncements = true;

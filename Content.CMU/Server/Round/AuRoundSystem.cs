@@ -156,12 +156,14 @@ namespace Content.Server.CMU14.Round
         public void SetOpforShip(string shipId)
         {
             _selectedOpforShip = shipId;
+            NotifySericaAircrew();
             _gameTicker.UpdateInfoText();
         }
 
         public void SetGovforShip(string shipId)
         {
             _selectedGovforShip = shipId;
+            NotifySericaAircrew();
             _gameTicker.UpdateInfoText();
         }
         public void SetPreset(GamePresetPrototype? preset) => _selectedPreset = preset;
@@ -173,6 +175,7 @@ namespace Content.Server.CMU14.Round
             var planets = GamePlanetPoolPrototype.ExpandPlanetIds(_prototypeManager, preset.PlanetPool, preset.SupportedPlanets);
             var id = _random.Pick(planets);
             _state.Reset();
+            _sericaNotices.Clear();
             _state.SelectedPreset = preset;
             if (!SetPlanet(id))
                 throw new InvalidOperationException($"Invalid Gun Game planet {id}");
@@ -224,8 +227,13 @@ namespace Content.Server.CMU14.Round
             SubscribeLocalEvent<RoundEndTextAppendEvent>(RememberLastRound);
             SubscribeLocalEvent<LoadingMapsEvent>(OnLoadingMaps);
             SubscribeLocalEvent<PostGameMapLoad>(OnPostGameMapLoad);
+            SubscribeLocalEvent<Content.Server.CMU14.Lobby.CMURoundJobsReadyEvent>(OnSericaJobsReady,
+                after: [typeof(Content.Server.CMU14.Lobby.CMUEventSlotsSystem)]);
+            SubscribeLocalEvent<PlayerJoinedLobbyEvent>(ev => NotifySericaAircrew(ev.PlayerSession));
+            _prefsManager.SelectedCharacterChanged += OnSericaProfileChanged;
             _voteSequence.Reset();
             _state.Reset();
+            _sericaNotices.Clear();
             SelectedPlanetMap = null;
 
         }
@@ -250,6 +258,13 @@ namespace Content.Server.CMU14.Round
 
                     Logger.GetSawmill("content").Debug("[PlatoonVoteManagerSystem] Preset vote finished.");
                     onFinished(GetPresetVoteWinner(args));
+                };
+                vote.OnCancelled += _ =>
+                {
+                    // A delayed lobby vote can begin after setgamepreset. Cancellation
+                    // leaves the ticker on that preset, so keep the threat roll in sync.
+                    if (IsCurrentVoteSequence(sequenceId))
+                        onFinished(null);
                 };
                 TrackVoteHandle(vote);
                 return vote;
@@ -316,6 +331,7 @@ namespace Content.Server.CMU14.Round
                 if (string.IsNullOrEmpty(presetId) ||
                     !_prototypeManager.TryIndex<GamePresetPrototype>(presetId, out var preset))
                 {
+                    _selectedPreset = _gameTicker.Preset;
                     _voteSequenceRunning = false;
                     return;
                 }
@@ -1058,6 +1074,25 @@ namespace Content.Server.CMU14.Round
             _state.ResetDistressSignalThirdPartyLock();
         }
 
+        internal string ShipDisplayName(string? mapId)
+        {
+            if (string.IsNullOrWhiteSpace(mapId))
+                return string.Empty;
+            return _prototypeManager.TryIndex<GameMapPrototype>(mapId, out var ship) &&
+                   !string.IsNullOrWhiteSpace(ship.MapName) ? ship.MapName : mapId;
+        }
+
+        internal List<(string text, object data)> ShipOptions(List<string> possibleShips, string? govforPreset)
+        {
+            // Keep prototype IDs as vote data and leave the platoon's default ship untouched.
+            var choices = possibleShips.Select(id => (ShipDisplayName(id), (object) id)).ToList();
+            var offerSerica = govforPreset == DistressSignalPresetId ||
+                              govforPreset == "Insurgency" && _selectedPlanetId == "AUPlanetShepherdsPride";
+            if (offerSerica && !possibleShips.Contains("CMUSerica"))
+                choices.Add((ShipDisplayName("CMUSerica"), "CMUSerica"));
+            return choices;
+        }
+
         private void StartPlatoonVotes(int sequenceId)
         {
             if (!IsCurrentVoteSequence(sequenceId))
@@ -1098,23 +1133,23 @@ namespace Content.Server.CMU14.Round
             var platoonSpawnRuleSystem =
                 _entityManager.EntitySysManager.GetEntitySystem<PlatoonSpawnRuleSystem>();
 
-            void StartShipVote(List<string> possibleShips, string title, string voteName, Action<string> onShipSelected)
+            void StartShipVote(List<string> possibleShips, string title, string voteName, Action<string> onShipSelected,
+                string? govforPreset = null)
             {
-
-                if (possibleShips.Count == 0)
+                var shipOptions = ShipOptions(possibleShips, govforPreset);
+                if (shipOptions.Count == 0)
                 {
                     onShipSelected(string.Empty);
                     return;
                 }
 
                 // One ship is no choice, skip the vote window
-                if (possibleShips.Count == 1)
+                if (shipOptions.Count == 1)
                 {
-                    onShipSelected(possibleShips[0]);
+                    onShipSelected((string) shipOptions[0].data);
                     return;
                 }
 
-                var shipOptions = possibleShips.Select(id => (id, (object)id)).ToList();
                 var voteopt = new VoteOptions
                 {
                     Title = title,
@@ -1134,14 +1169,11 @@ namespace Content.Server.CMU14.Round
                     if (winner == null && args.Winners is var arr && arr.Length > 0)
                         winner = arr[0] as string;
                     if (winner == null && shipOptions.Count > 0)
-                        winner = shipOptions[0].id;
+                        winner = (string) shipOptions[0].data;
                     if (winner != null)
                     {
                         args.ResolveWinner(winner);
-                        var shipName = _prototypeManager.TryIndex<GameMapPrototype>(winner, out var shipMap)
-                            ? shipMap.MapName
-                            : winner;
-                        AnnounceVoteResult(args, voteName, shipName);
+                        AnnounceVoteResult(args, voteName, ShipDisplayName(winner));
                     }
                     onShipSelected(winner ?? string.Empty);
                 };
@@ -1211,7 +1243,7 @@ namespace Content.Server.CMU14.Round
                                     StartShipVote(winnerId.PossibleShips,
                                         Loc.GetString("au14-vote-title-govfor-ship"),
                                         Loc.GetString("au14-vote-name-govfor-ship"),
-                                        SetGovforShip);
+                                        SetGovforShip, presetProto.ID);
                                 });
                         }
                     }
@@ -1391,6 +1423,7 @@ namespace Content.Server.CMU14.Round
         {
             _voteSequence.Restart();
             _state.Reset();
+            _sericaNotices.Clear();
             SelectedPlanetMap = null;
 
             StartFullVoteSequence();
@@ -1467,6 +1500,7 @@ namespace Content.Server.CMU14.Round
                 IoCManager.Resolve<IComponentFactory>()))
             {
                 _state.SetPlanet(planetId, planetComp);
+                NotifySericaAircrew();
                 SetCamoType();
                 _gameTicker.UpdateInfoText();
                 return true;
@@ -1478,6 +1512,8 @@ namespace Content.Server.CMU14.Round
         // Camo follows the planet actually being loaded; the lobby vote timer can miss it and leave the last round's camo
         private void OnLoadingMaps(LoadingMapsEvent ev)
         {
+            // Stopping the whole sequence invalidates callbacks, including OnCancelled.
+            _selectedPreset ??= _gameTicker.CurrentPreset;
             if (_selectedPlanet is { } planet && ev.Maps.Any(map => map.ID == planet.MapId))
                 SetCamoType(planet.Camouflage);
             else

@@ -591,6 +591,8 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
         if (spreadFrom is { } spreadOrigin && !TerminatingOrDeleted(spreadOrigin))
         {
             // CMU14: reject spreading out of solid/airtight blockers and aim from tile center to tile center.
+            if (CrossesSericaHull(grid, spreadOrigin)) // CMU14
+                return false;
             var originCoords = _transform.GetMoverCoordinates(spreadOrigin);
             var originTile = _mapSystem.CoordinatesToTile(grid, grid, originCoords);
             if (HasStructureBlockingWeeds(grid, originTile))
@@ -640,7 +642,8 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
         bool limitDistance,
         EntityCoordinates? popupAt = null)
     {
-        if (HasWeedBlocker(grid, _mapSystem.LocalToTile(grid, grid, coordinates)))
+        // CMU14: if (HasWeedBlocker(grid, _mapSystem.LocalToTile(grid, grid, coordinates)))
+        if (CrossesSericaHull(grid, xeno) || HasWeedBlocker(grid, _mapSystem.LocalToTile(grid, grid, coordinates)))
         {
             _popup.PopupCoordinates(Loc.GetString("rmc-xeno-weeds-blocked"),
                 popupAt ?? xeno.ToCoordinates(), xeno, PopupType.SmallCaution);
@@ -712,8 +715,13 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
             Box2.CenteredAround(coordinates.Position, new Vector2(0.01f)), ref grids, approx: true, includeMap: true);
         foreach (var other in grids)
         {
-            if (other.Owner != grid.Owner &&
-                HasBlocker(other, _mapSystem.WorldToTile(other, other, coordinates.Position), checkStructures: false))
+            // CMU14: keep colony weeds off the tiles under the landed hull.
+            // if (other.Owner != grid.Owner &&
+            //     HasBlocker(other, _mapSystem.WorldToTile(other, other, coordinates.Position), checkStructures: false))
+            if (other.Owner == grid.Owner)
+                continue;
+            var otherTile = _mapSystem.WorldToTile(other, other, coordinates.Position);
+            if (_sericaHull.ContainsTile(other, otherTile) || HasBlocker(other, otherTile, checkStructures: false))
                 return true;
         }
 
@@ -735,6 +743,11 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
     // CMU14: keep manual weed expansion/planting aligned with natural spreading structure blockers.
     protected bool HasStructureBlockingWeeds(Entity<MapGridComponent> grid, Vector2i tile)
     {
+        // CMU14: existing weeds covered at touchdown cannot seed adjacent tiles.
+        if (HasComp<Content.Shared.CMU14.Ship.Serica.CMUSericaGroundAssaultComponent>(grid) &&
+            _sericaHull.Covers(_mapSystem.GridTileToLocal(grid, grid, tile)))
+            return true;
+
         var anchored = _mapSystem.GetAnchoredEntities(grid, grid, tile);
         while (anchored.MoveNext(out var uid))
         {

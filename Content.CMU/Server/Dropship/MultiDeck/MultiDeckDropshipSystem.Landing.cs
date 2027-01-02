@@ -1,5 +1,7 @@
 using System.Numerics;
+using Content.Shared.CMU14.Dropship;
 using Content.Shared.CMU14.Dropship.MultiDeck;
+using Content.Shared.CMU14.Ship.Serica;
 using Content.Shared.CMU14.ZLevels.Core;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared.Maps;
@@ -21,11 +23,14 @@ public sealed partial class MultiDeckDropshipSystem
     /// </summary>
     public EntityCoordinates GetLandingOrigin(EntityUid ship, EntityCoordinates coordinates, EntityUid? destination = null)
     {
-        if (!HasComp<MultiDeckDropshipComponent>(ship))
+        var multiDeck = HasComp<MultiDeckDropshipComponent>(ship);
+        // The single-deck ERT shuttle also needs tile alignment on Serica's 7x13 pad.
+        if (!multiDeck && !(HasComp<CMUSummonedThirdPartyDestinationComponent>(destination) &&
+                            HasComp<CMUSericaDeckComponent>(coordinates.EntityId)))
             return coordinates;
 
         coordinates = _transform.GetMoverCoordinates(coordinates);
-        if (TryComp<DropshipDestinationComponent>(destination, out var pad))
+        if (multiDeck && TryComp<DropshipDestinationComponent>(destination, out var pad))
             coordinates = coordinates.Offset(pad.MultiDeckOffset);
         return new EntityCoordinates(coordinates.EntityId,
             new Vector2(MathF.Floor(coordinates.X), MathF.Floor(coordinates.Y)));

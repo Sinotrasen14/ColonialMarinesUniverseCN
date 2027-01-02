@@ -581,6 +581,7 @@ public sealed partial class TacticalMapControl : TextureRect
         _entityManager.System<Content.Client.CMU14.Round.GunGame.CMUGunGameHudSystem>().DrawMap(handle, point =>
             actualTopLeft + new Vector2(point.X - _min.X, _delta.Y + _min.Y + 1 - point.Y) * MapScale * overlayScale);
         DrawGhostLocator(handle, actualTopLeft, overlayScale, curTime); // CMU14
+        DrawLanding(handle, actualTopLeft, overlayScale); // CMU14
         DrawLines(handle, overlayScale, actualTopLeft);
         DrawPreviewLine(handle, overlayScale, actualTopLeft);
         DrawLabels(handle, overlayScale, actualTopLeft);

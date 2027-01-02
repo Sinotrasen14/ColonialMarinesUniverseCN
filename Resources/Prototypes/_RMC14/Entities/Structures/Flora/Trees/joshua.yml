@@ -6,6 +6,8 @@
   placement:
     mode: SnapgridBorder
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1,-0.1,1,1.9"
   - type: Sprite
     sprite: _RMC14/Structures/Flora/Trees/joshua.rsi
     state: joshua_1

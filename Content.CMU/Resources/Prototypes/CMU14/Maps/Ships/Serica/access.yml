@@ -1,0 +1,113 @@
+# The native CMUMultiZStairsNoPreview ramp below the opening provides
+# elevation in both directions. The far side of the hole is level floor.
+- type: entity
+  parent: CMUMultiZStairsNoPreview
+  id: CMUSericaStairUp
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/stairs.rsi
+    state: rampbottom
+    drawdepth: FloorObjects
+
+- type: entity
+  parent: CMUSericaDeckMarking
+  id: CMUSericaStairDown
+  name: stairs down
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/stairs.rsi
+    state: ramptop
+    drawdepth: FloorTiles
+
+- type: entity
+  parent: RMCPodDoorButton
+  id: CMUSericaKitchenButton
+  suffix: USS Serica, kitchen
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+
+- type: entity
+  parent: RMCCentrifuge
+  id: CMUSericaTableCentrifuge
+  suffix: USS Serica, tabletop
+  components:
+  - type: Sprite
+    drawdepth: Items
+
+- type: entity
+  parent: RMCPodDoorButton
+  id: CMUSericaLockdown
+  name: AI core lockdown
+  components:
+  - type: RMCDoorButton
+    id: CMUSericaAILockdown
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand], [AU14AccessGovforEngineering]]
+
+- type: entity
+  id: CMUSericaSensor
+  name: AI core motion sensor
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      sensor:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        layer:
+        - SlipLayer
+        mask:
+        - MobMask
+        hard: false
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand], [AU14AccessGovforEngineering]]
+  - type: CMUSericaSensor
+
+- type: entity
+  parent: CMRailing
+  id: CMUSericaRailing
+  name: retractable railing
+  description: A retractable safety railing along the edge of the hangar.
+  components:
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  - type: RequisitionsRailing
+    mode: Raised
+    railingRaiseDelay: 1.2
+  - type: Corrodible
+    isCorrodible: false
+
+# Fixed boarding bridge guards are separate from the two moving lifts.
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaBridgeRail
+  name: boarding bridge railing
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _RMC14/Structures/railing.rsi
+    noRot: true
+    offset: 0,0.5
+    state: raised
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,-0.3"
+        mask: [TableMask]
+        layer: [TableLayer]

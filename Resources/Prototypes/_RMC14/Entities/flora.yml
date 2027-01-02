@@ -3,6 +3,8 @@
   id: RMCBasePalm
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-0.5,-0.3,0.5,1.7"
   - type: Sprite
     sprite: _RMC14/Objects/Flora/palm.rsi
     offset: 0,0.7

@@ -4,6 +4,7 @@ using Content.Server.Radio;
 using Content.Server.Radio.EntitySystems;
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared.CMU14.Radio;
+using Content.Shared.CMU14.Ship.Serica;
 using Content.Shared.Ghost.Components;
 using Content.Shared._RMC14.Chat;
 using Content.Shared._RMC14.Deafness;
@@ -272,13 +273,24 @@ public sealed partial class ANPRCRangeSystem : EntitySystem
             if (!anchor.Channels.Contains(channel))
                 continue;
 
-            // fixed arrays only anchor while powered
-            if (TryComp(anchorUid, out ApcPowerReceiverComponent? power) && !power.Powered)
-                continue;
-
             var anchorPos = _transform.GetWorldPosition(anchorXform);
             var distance = (entityPos - anchorPos).Length();
             var (fullRange, partialRange) = GetEffectiveRange(anchorUid, anchor);
+
+            // The landed carrier supplies its own local net independently of the
+            // colony's APCs. This exception belongs only to the fixed ship array.
+            if (HasComp<CMUSericaArrayComponent>(anchorUid) && anchorXform.GridUid is { } carrier &&
+                TryComp<CMUSericaDeckComponent>(carrier, out var deck) && deck.Grounded)
+            {
+                var offset = entityPos - _transform.GetWorldPosition(carrier) - new System.Numerics.Vector2(0.5f);
+                var dx = Math.Max(0, Math.Abs(offset.X) - (CMUSericaState.HalfWidth + 0.5f));
+                var dy = Math.Max(0, Math.Abs(offset.Y) - (CMUSericaState.HalfHeight + 0.5f));
+                distance = MathF.Sqrt(dx * dx + dy * dy);
+                fullRange = 15;
+                partialRange = 35;
+            }
+            else if (TryComp(anchorUid, out ApcPowerReceiverComponent? power) && !power.Powered)
+                continue;
 
             ANPRCRangeTier tier;
 

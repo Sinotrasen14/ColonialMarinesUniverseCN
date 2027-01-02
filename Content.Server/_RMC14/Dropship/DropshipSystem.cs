@@ -610,6 +610,15 @@ public sealed partial class DropshipSystem : SharedDropshipSystem
             (!fleetTransfer || user != null))
             return false;
 
+        // CMU14: leave the initial carrier transfer alone. Flight orders must respect the deployment choice.
+        if (!fleetTransfer && EntityManager.System<Content.Server.CMU14.Ship.Serica.CMUSericaSystem>()
+                .BlocksFlight(computer, destination, hijack))
+        {
+            if (user is { } pilot)
+                _popup.PopupEntity(Loc.GetString("cmu-serica-flight-hold"), computer, pilot);
+            return false;
+        }
+
         // CMU14: Force on Force roles, hijacking, announcements and identification.
         if (!hijack && user is { } actor && !CanUseNavigation(computer, actor))
         {

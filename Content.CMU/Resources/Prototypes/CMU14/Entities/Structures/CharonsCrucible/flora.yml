@@ -681,6 +681,8 @@
   parent: RMCBaseTree
   id: CMUCharonsCrucibleFloraTreeBase
   components:
+  - type: CMUTreeCanopy
+    bounds: "-1.5,-0.5,1.5,3.5"
   - type: Destructible
     thresholds:
     - trigger:

@@ -3,6 +3,9 @@ using Content.Server.CMU14.Round;
 using Content.Server.Ghost.Roles.Components;
 using Content.Shared.CMU14.Dropship.MultiDeck;
 using Content.Shared.CMU14.Dropship;
+using Content.Shared._RMC14.Dropship;
+using Content.Shared.CMU14.Ship.Serica;
+using Robust.Shared.Map;
 
 namespace Content.Server._RMC14.Dropship;
 
@@ -66,6 +69,20 @@ public sealed partial class DropshipSystem
                 RemCompDeferred<GhostRoleComponent>(member);
         }
         destination.SurvivorRoles.Clear();
+    }
+
+    // Serica is a movable grid with a marked landing area but no docking ports.
+    // Keep the target deck-relative through the flight, then resolve the exact map
+    // location on arrival, even if the carrier changed levels during the trip.
+    internal EntityCoordinates ResolveSericaShuttleTarget(EntityUid shuttle, EntityCoordinates target)
+    {
+        if (!HasComp<CMUSericaDeckComponent>(target.EntityId) ||
+            !TryComp<DropshipComponent>(shuttle, out var ship) ||
+            !HasComp<CMUSummonedThirdPartyDestinationComponent>(ship.Destination) ||
+            Transform(target.EntityId).MapUid is not { } map)
+            return target;
+
+        return new EntityCoordinates(map, _transform.ToMapCoordinates(target).Position);
     }
 
     private bool IsFactionShipside(string faction)

@@ -113,6 +113,14 @@ public sealed partial class CMUShipWeaponsSystem : EntitySystem
     public bool TryGetShip(EntityUid terminal, out EntityUid ship)
     {
         var xform = Transform(terminal);
+        // A deployed carrier now shares the planet's Z network. It must neither
+        // contribute its batteries to that network nor arm missions from it.
+        if (TryComp<Content.Shared.CMU14.Ship.Serica.CMUSericaDeckComponent>(xform.GridUid, out var deck) && deck.Grounded)
+        {
+            ship = default;
+            return false;
+        }
+
         if (xform.MapUid is { } map && _zLevels.TryGetZNetwork(map, out var network))
         {
             ship = network.Value.Owner;

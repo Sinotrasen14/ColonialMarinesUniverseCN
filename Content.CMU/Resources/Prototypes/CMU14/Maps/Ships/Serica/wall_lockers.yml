@@ -1,0 +1,236 @@
+# Ship made by @arbs0485, @steelpoint and @.f.f
+# CM13 drawers eject their contents onto the tile in front of the wall.
+# Rotate the mount and its opening together, leaving the artwork upright.
+- type: entity
+  parent: BaseWallCloset
+  id: CMUSericaFirstAidWall
+  name: first-aid closet
+  description: A wall-mounted locker for first aid supplies.
+  suffix: USS Serica
+  components:
+  - type: WallMount
+    arc: 175
+  - type: CMUSericaWallCabinet
+  - type: EntityStorage
+    enteringOffset: 0,-1
+    enteringRange: 0.72
+    whitelist:
+      components:
+      - Item
+      - Foldable
+  - type: RMCContainerEmptyOnDestruction
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/wall_lockers.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: medical_wall
+      map: ["enum.StorageVisualLayers.Base", "enum.StorageVisualLayers.Door"]
+    - state: welded
+      sprite: Structures/Storage/wall_locker.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: medical_wall
+    stateBaseOpen: medical_wall_open
+    stateDoorClosed: medical_wall
+    stateDoorOpen: medical_wall_open
+
+- type: entity
+  abstract: true
+  parent: BaseWallLocker
+  id: CMUSericaSecureWallCabinet
+  components:
+  - type: WallMount
+    arc: 175
+  - type: CMUSericaWallCabinet
+  - type: EntityStorage
+    enteringOffset: 0,-1
+    enteringRange: 0.72
+    whitelist:
+      components:
+      - Item
+      - Foldable
+  - type: RMCContainerEmptyOnDestruction
+  - type: RMCMesonsNonviewable
+
+- type: entity
+  parent: CMUSericaSecureWallCabinet
+  id: CMUSericaSurgicalWall
+  name: surgical equipment cabinet
+  description: A self-sterilizing wall cabinet containing surgical tools and a folding surgical bed.
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/wall_lockers.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: surgical_wall_unlocked
+      map: ["enum.StorageVisualLayers.Base", "enum.StorageVisualLayers.Door"]
+    - state: surgical_wall_locked
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/wall_locker.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: surgical_wall_unlocked
+    stateBaseOpen: surgical_wall_open
+    stateDoorClosed: surgical_wall_unlocked
+    stateDoorOpen: surgical_wall_open
+  - type: LockVisuals
+    stateLocked: surgical_wall_locked
+    stateUnlocked: surgical_wall_unlocked
+  - type: AccessReader
+    access: [[AU14AccessGovforMedical]]
+  - type: StorageFill
+    contents:
+    - id: RMCSurgicalTray
+    - id: CMPortableSurgicalBedSpawnFolded
+
+- type: entity
+  parent: CMUSericaSurgicalWall
+  id: CMUSericaEmergencySurgicalWall
+  name: emergency surgical equipment cabinet
+  description: A reserve of surgical equipment for four doctors. The lock releases at red alert.
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/wall_lockers.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: e-surgical_wall_unlocked
+      map: ["enum.StorageVisualLayers.Base", "enum.StorageVisualLayers.Door"]
+    - state: e-surgical_wall_locked
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/wall_locker.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: e-surgical_wall_unlocked
+    stateBaseOpen: e-surgical_wall_open
+    stateDoorClosed: e-surgical_wall_unlocked
+    stateDoorOpen: e-surgical_wall_open
+  - type: LockVisuals
+    stateLocked: e-surgical_wall_locked
+    stateUnlocked: e-surgical_wall_unlocked
+  - type: RMCUnlockOnAlertLevel
+  - type: Destructible
+    thresholds: []
+  - type: StorageFill
+    contents:
+    - id: CMWebbingSurgicalGreen
+      amount: 4
+    - id: CMPortableSurgicalBedSpawnFolded
+      amount: 4
+    - id: RMCPortableDialysis
+      amount: 4
+
+- type: entity
+  abstract: true
+  parent: CMUSericaSecureWallCabinet
+  id: CMUSericaCommandWall
+  name: communications cabinet
+  description: A bulletproof wall cabinet for communications equipment.
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/wall_lockers.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: secure_unlocked_cmdcabinet
+      map: ["enum.StorageVisualLayers.Base", "enum.StorageVisualLayers.Door"]
+    - state: secure_locked_cmdcabinet
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/wall_locker.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: secure_unlocked_cmdcabinet
+    stateBaseOpen: secure_open_cmdcabinet
+    stateDoorClosed: secure_unlocked_cmdcabinet
+    stateDoorOpen: secure_open_cmdcabinet
+  - type: LockVisuals
+    stateLocked: secure_locked_cmdcabinet
+    stateUnlocked: secure_unlocked_cmdcabinet
+  - type: EntityStorage
+    capacity: 9
+
+- type: entity
+  parent: CMUSericaCommandWall
+  id: CMUSericaLiaisonComms
+  suffix: USS Serica, corporate liaison
+  components:
+  - type: AccessReader
+    access: [[AU14AccessCorporateWEYULiaison]]
+  - type: StorageFill
+    contents:
+    - id: CMRadioHandheld
+    - id: CMUListeningBugWeYu
+      amount: 2
+    - id: RMCMotionDetectorCompact
+
+- type: entity
+  parent: CMUSericaCommandWall
+  id: CMUSericaPoliceComms
+  suffix: USS Serica, military police
+  components:
+  - type: AccessReader
+    access: [[AU14AccessGovforSecurity]]
+  - type: CMUSericaPoliceCabinet
+  - type: StorageFill
+    contents:
+    - id: CMRadioHandheld
+    - id: RMCMotionDetectorCompact
+      amount: 3
+
+- type: entity
+  parent: CMUListeningBugWeYu
+  id: CMUSericaPoliceBugGovfor
+  suffix: GOVFOR, military police
+  description: A small listening device that relays nearby speech to military police.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: radioGovforMILP
+
+- type: entity
+  parent: CMUSericaPoliceBugGovfor
+  id: CMUSericaPoliceBugOpfor
+  suffix: OPFOR, military police
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: radioOpforMILP
+
+- type: entity
+  parent: CMUSericaSecureWallCabinet
+  id: CMUSericaStaffWall
+  name: staff officer's locker
+  description: A wall-mounted locker for the ship's officers.
+  suffix: USS Serica
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/wall_lockers.rsi
+    noRot: true
+    drawdepth: WallMountedItems
+    layers:
+    - state: secure_unlocked_staff
+      map: ["enum.StorageVisualLayers.Base", "enum.StorageVisualLayers.Door"]
+    - state: secure_locked_staff
+      map: ["enum.LockVisualLayers.Lock"]
+    - state: welded
+      sprite: Structures/Storage/wall_locker.rsi
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: secure_unlocked_staff
+    stateBaseOpen: secure_open_staff
+    stateDoorClosed: secure_unlocked_staff
+    stateDoorOpen: secure_open_staff
+  - type: LockVisuals
+    stateLocked: secure_locked_staff
+    stateUnlocked: secure_unlocked_staff
+  - type: AccessReader
+    access: [[AU14AccessGovforCommand], [RMCAccessCommand]]

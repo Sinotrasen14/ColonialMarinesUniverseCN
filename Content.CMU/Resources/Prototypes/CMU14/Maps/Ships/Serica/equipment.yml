@@ -1,0 +1,223 @@
+# The CMSS13 DMM marks these parts dense, anchored, unacidable and unslashable.
+# They belong to the moving hull. They never consume drive reactor slots.
+- type: entity
+  abstract: true
+  id: CMUSericaFixedHull
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask: [MachineMask]
+        layer: [MachineLayer]
+  - type: Corrodible
+    isCorrodible: false
+  - type: Clickable
+  - type: Tag
+    tags: [Structure]
+
+- type: entity
+  abstract: true
+  id: CMUSericaWallFixture
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: WallMount
+    arc: 360
+
+# Intentionally inert personal possessions, including the broken rifle and weapon prop.
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: CMUSericaPersonalEffect
+  components:
+  - type: Item
+    size: Small
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 1
+
+- type: entity
+  abstract: true
+  parent: RMCFoodPacketTrash
+  id: CMUSericaRefuse
+
+- type: entity
+  abstract: true
+  parent: CMPaper
+  id: CMUSericaPublication
+  components:
+  - type: Tag
+    tags: [Book]
+
+- type: entity
+  abstract: true
+  parent: CMUWYPaper
+  id: CMUSericaCodebook
+  components:
+  - type: CMUSericaCodes
+
+- type: entity
+  parent: RMCBoxCardboard
+  id: CMUSericaEvidenceBag
+  name: evidence bag
+  description: Holds a single piece of evidence. Use the lock to seal or unseal it.
+  components:
+  - type: Item
+    size: Small
+  - type: CMUSericaEvidenceBag
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,5,3
+  - type: Lock
+    locked: false
+
+- type: entity
+  parent: BaseItem
+  id: CMUSericaTracker
+  name: xenonid IFF tag
+  description: Attach to a xenonid for identification by marine targeting systems. Use an access tuner to program the tag.
+  components:
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    state: xeno_tag
+  - type: Item
+    size: Tiny
+  - type: CMUSericaTracker
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUSericaDeployedExtractor
+  name: chemical extractor
+  description: Insert a sample beaker to transfer its contents to the ship's laboratory. Use an empty hand to fold the unit.
+  components:
+  - type: CMUSericaDevice
+    kind: Collector
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    state: deployed_collector
+  - type: InteractionOutline
+
+- type: reagent
+  parent: CMReagent
+  id: CMUSericaForensic
+  name: cmu-serica-forensic-name
+  desc: cmu-serica-forensic-desc
+  physicalDesc: reagent-physical-desc-translucent
+  color: "#97DBFF"
+  class: Common
+  flags: Scannable
+
+- type: marking
+  id: CMUSericaBrownStripes
+  bodyPart: Head
+  groupWhitelist: [Human]
+  sprites:
+  - sprite: CMU14/Structures/Serica/equipment.rsi
+    state: paint_brown_camo
+
+- type: entity
+  parent: CMBaseToolSurgery
+  id: CMUSericaEmptyBoneGel
+  name: empty bone gel bottle
+  description: Refill this bottle at the osteomimetic lattice fabricator.
+  components:
+  - type: Sprite
+    sprite: _RMC14/Objects/Medical/Surgery/bone_gel.rsi
+    state: bone-gel
+  - type: CMUSericaEmptyGel
+
+- type: entity
+  parent: RMCKitchenReagentGrinder
+  id: CMUSericaGrinder
+  name: reagent grinder
+  components:
+  - type: CMUSericaUpgradeSlot
+  - type: ReagentGrinder
+    storageMaxEntities: 16
+    workTime: 6
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/juicer.rsi
+    layers:
+    - map: ["grinder"]
+      state: juicer1
+  - type: ContainerFill
+    containers:
+      beakerSlot:
+      - CMBeakerLarge
+
+- type: entity
+  parent: CMUAutodocPod
+  id: CMUSericaSleeper
+  name: sleeper
+  description: A medical sleeper with dialysis and an injection system. Accepts a sleeper upgrade disk.
+  components:
+  - type: CMUSericaUpgradeSlot
+  - type: CMUAutodocPod
+    availableChemicals: [CMInaprovaline, CMUParacetamol, CMDylovene, CMDexalin, CMTricordrazine]
+    emergencyChemicals: [CMInaprovaline, CMUParacetamol, CMDylovene, CMDexalin, CMTricordrazine, CMUOxycodone, CMBicaridine, CMKelotane]
+    dialysisRatePerSecond: 3
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/sleeper.rsi
+    layers:
+    - state: sleeper_open
+      map: ["base"]
+    - state: sleeper_closed
+      map: ["closed"]
+      visible: false
+    - state: sleeper_closed
+      map: ["operate"]
+      visible: false
+  - type: Icon
+    sprite: CMU14/Structures/Serica/sleeper.rsi
+    state: sleeper_open
+
+- type: entity
+  parent: CMUAutodocConsole
+  id: CMUSericaSleeperConsole
+  name: sleeper console
+  description: Controls treatment in the nearest sleeper. Insert a sleeper disk to upgrade it.
+  components:
+  - type: CMUSericaUpgradeSlot
+
+- type: entity
+  parent: BaseItem
+  id: CMUSericaSleeperDisk
+  name: sleeper upgrade disk
+  description: Adds treatment options and increases the dialysis rate of one sleeper.
+  components:
+  - type: CMUSericaUpgradeDisk
+  - type: Sprite
+    sprite: CMU14/Structures/Serica/equipment.rsi
+    state: datadisk1
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: CMUSericaSleeperDisk
+  id: CMUSericaGrinderDisk
+  name: reagent grinder upgrade disk
+  description: Halves grinding time and increases the capacity of one reagent grinder to 25 items.
+  components:
+  - type: CMUSericaUpgradeDisk
+    grinder: true
+
+- type: entity
+  parent: CMUSplintItem
+  id: CMUSericaFiberSplints
+  name: reinforced fiber splints
+  description: Five splints with a flexible titanium lattice for stabilizing simple and compound fractures.
+  components:
+  - type: CMUSplintItem
+    uses: 5
+    maxSuppressed: Compound

@@ -30,6 +30,8 @@
   id: BaseTree
   description: "Yep, it's a tree."
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1.5,-0.6,1.5,2.4"
   - type: SpriteFade
   - type: Clickable
   - type: Sprite
@@ -84,6 +86,8 @@
   id: BaseTreeSnow
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1,-0.3,1,1.7"
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_treessnow.rsi
     offset: 0,0.7
@@ -101,6 +105,8 @@
   id: BaseTreeLarge
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-2,-0.95,2,4.05"
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_treeslarge.rsi
     offset: 0,1.55
@@ -118,6 +124,8 @@
   id: BaseTreeConifer
   abstract: true
   components:
+  - type: CMUTreeCanopy # CMU14
+    bounds: "-1,-0.35,1,2.65"
   - type: Sprite
     sprite: Objects/Decoration/Flora/flora_treesconifer.rsi
     offset: 0,1.15

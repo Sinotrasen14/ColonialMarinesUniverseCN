@@ -652,6 +652,13 @@ public sealed partial class OrbitalCannonSystem : EntitySystem
         if (_net.IsClient)
             return false;
 
+        // CMU14: a landed mainship cannot fire from orbit.
+        if (TryComp<Content.Shared.CMU14.Ship.Serica.CMUSericaDeckComponent>(Transform(cannon).GridUid, out var deck) && deck.Grounded)
+        {
+            _popup.PopupCursor(Loc.GetString("cmu-serica-grounded"), user, PopupType.LargeCaution);
+            return false;
+        }
+
         if (cannon.Comp.Status != OrbitalCannonStatus.Chambered)
         {
             _popup.PopupCursor(Loc.GetString("rmc-orbital-cannon-not-chambered"), user, PopupType.LargeCaution);

@@ -74,7 +74,15 @@ public sealed partial class HiveBoonSystem : EntitySystem
 
     private int _aliveMarineRequirement;
     private TimeSpan _royalResinEvery;
-    public TimeSpan CommunicationTowerXenoTakeoverTime { get; private set; }
+    // CMU14: public TimeSpan CommunicationTowerXenoTakeoverTime { get; private set; }
+    private TimeSpan _configuredTowerTakeover;
+    public TimeSpan CommunicationTowerXenoTakeoverTime
+    {
+        get => SericaGroundAssault && _configuredTowerTakeover > TimeSpan.FromMinutes(40)
+            ? TimeSpan.FromMinutes(40)
+            : _configuredTowerTakeover;
+        private set => _configuredTowerTakeover = value;
+    }
     private TimeSpan _kingVoteCandidateTimeRequired;
     private TimeSpan _kingFirstWarningTime;
     private TimeSpan _kingVoteStartTime;
@@ -358,6 +366,10 @@ public sealed partial class HiveBoonSystem : EntitySystem
 
     public bool HasEnoughAliveMarines()
     {
+        // CMU14: the deployed carrier itself satisfies the marine presence requirement.
+        if (SericaGroundAssault)
+            return true;
+
         if (_aliveMarineRequirement <= 0)
             return true;
 

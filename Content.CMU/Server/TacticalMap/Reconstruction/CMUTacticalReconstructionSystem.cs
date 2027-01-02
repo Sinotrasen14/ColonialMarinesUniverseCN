@@ -201,8 +201,8 @@ public sealed partial class CMUTacticalReconstructionSystem : EntitySystem
     {
         var a = survey.Atlas;
         var positionSource = _tacticalMaps.GetMapPositionSource(actor);
-        var pos = _transform.GetWorldPosition(positionSource);
-        var operatorLevel = Array.IndexOf(a.Maps, Transform(positionSource).MapUid);
+        var pos = SurveyPosition(positionSource);
+        var operatorLevel = Array.IndexOf(a.Maps, SurveyGrid(Transform(positionSource)));
         return new CMUReconSnapshotMessage(survey.Generation, a.Origin, a.MinDepth, a.Maps.Length,
             includeCells ? a.Cells.ToArray() : [], Orders(survey).ToArray(), canOrder, a.Width, a.Height)
         {
@@ -243,8 +243,8 @@ public sealed partial class CMUTacticalReconstructionSystem : EntitySystem
             result.Targets = targets; result.RequestId = request.RequestId;
             result.Layer = request.Layer;
             RefreshLayer(result);
-            var focus = (_transform.GetWorldPosition(request.Actor) - (Vector2) source.Origin) / CMUReconGeometry.ChunkSize;
-            var level = Math.Max(0, Array.IndexOf(source.Maps, Transform(request.Actor).MapUid));
+            var focus = (SurveyPosition(request.Actor) - (Vector2) source.Origin) / CMUReconGeometry.ChunkSize;
+            var level = Math.Max(0, Array.IndexOf(source.Maps, SurveyGrid(Transform(request.Actor))));
             result.ChunkOrder = Enumerable.Range(0, source.Revisions.Length)
                 .OrderBy(i => Math.Abs(i / source.PerLevel - level))
                 .ThenBy(i => Math.Abs(i % source.PerLevel % source.Across - focus.X) +
@@ -315,8 +315,8 @@ public sealed partial class CMUTacticalReconstructionSystem : EntitySystem
                 Chunks = new CMUReconChunk?[count / (chunk * chunk)],
                 EmptyChunks = new byte[(count / (chunk * chunk) + 7) / 8],
             };
-            var actorLevel = Array.IndexOf(maps, Transform(request.Actor).MapUid);
-            var focus = (_transform.GetWorldPosition(request.Actor) - (Vector2) origin) / chunk;
+            var actorLevel = Array.IndexOf(maps, SurveyGrid(Transform(request.Actor)));
+            var focus = (SurveyPosition(request.Actor) - (Vector2) origin) / chunk;
             var nearby = Enumerable.Range(0, atlas.PerLevel).OrderBy(i =>
                 Math.Abs(i % atlas.Across - focus.X) + Math.Abs(i / atlas.Across - focus.Y)).ToArray();
             foreach (var level in Enumerable.Range(0, maps.Length).OrderBy(i => Math.Abs(i - Math.Max(0, actorLevel))))

@@ -47,7 +47,8 @@ public sealed partial class RMCSpawnerSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<DropshipLaunchedFromWarshipEvent>(OnDropshipLaunchedFromWarship);
-        SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        // CMU14: SubscribeLocalEvent<DropshipLandedOnPlanetEvent>(OnDropshipLandedOnPlanet);
+        SubscribeLocalEvent<CMUPlanetfallEvent>(OnPlanetfall);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
 
         SubscribeLocalEvent<GunSpawnerComponent, MapInitEvent>(OnGunSpawnMapInit);
@@ -133,6 +134,9 @@ public sealed partial class RMCSpawnerSystem : EntitySystem
     }
 
     private void OnDropshipLaunchedFromWarship(ref DropshipLaunchedFromWarshipEvent ev)
+        => ClearLaunchBarriers(); // CMU14
+
+    private void ClearLaunchBarriers() // CMU14
     {
         var deleteQuery = EntityQueryEnumerator<DeleteOnDropshipLaunchFromWarshipComponent>();
         while (deleteQuery.MoveNext(out var uid, out _))
@@ -141,8 +145,13 @@ public sealed partial class RMCSpawnerSystem : EntitySystem
         }
     }
 
-    private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    // CMU14: private void OnDropshipLandedOnPlanet(ref DropshipLandedOnPlanetEvent ev)
+    private void OnPlanetfall(ref CMUPlanetfallEvent ev)
     {
+        // CMU14: Serica never launches a dropship to remove the pre-deployment LZ gas.
+        if (HasComp<Content.Shared.CMU14.Ship.Serica.CMUSericaDeckComponent>(ev.Vessel))
+            ClearLaunchBarriers();
+
         var timedQuery = EntityQueryEnumerator<TimedDespawnOnLandingComponent>();
         while (timedQuery.MoveNext(out var uid, out var comp))
         {

@@ -1,4 +1,7 @@
 using System.Linq;
+using System.Numerics;
+using Content.Server.CMU14.Ship.Serica;
+using Content.Shared.CMU14.Ship.Serica;
 using Content.Shared.CMU14;
 using Content.Shared.CMU14.TacticalMap.Reconstruction;
 using Content.Shared.CMU14.ZLevels.Core.Components;
@@ -11,9 +14,32 @@ public sealed partial class CMUTacticalReconstructionSystem
 {
     private readonly record struct MapTargets(EntityUid? Planet, EntityUid? Ship, bool AboardShip);
 
+    // Serica travels between maps. Its grids own the tiles and keep their identities
+    // through touchdown, even when a colony grid shares the same map.
+    private EntityUid? SurveyGrid(TransformComponent transform) =>
+        HasComp<CMUSericaDeckComponent>(transform.GridUid) ? transform.GridUid : transform.MapUid;
+
+    private Vector2 SurveyPosition(EntityUid entity)
+    {
+        var position = _transform.GetWorldPosition(entity);
+        return Transform(entity).GridUid is { } grid && HasComp<CMUSericaDeckComponent>(grid)
+            ? Vector2.Transform(position, _transform.GetInvWorldMatrix(grid))
+            : position;
+    }
+
     private EntityUid? MapRoot(EntityUid? map)
     {
         if (map is not { } uid || TerminatingOrDeleted(uid)) return null;
+        if (HasComp<CMUSericaDeckComponent>(uid))
+        {
+            var ships = EntityQueryEnumerator<CMUSericaFlightComponent>();
+            while (ships.MoveNext(out var ship, out var flight))
+            {
+                if (flight.Decks.Contains(uid))
+                    return ship;
+            }
+            return uid;
+        }
         if (TryComp<CMUZLevelMapComponent>(uid, out var level) &&
             TryComp<CMUZLevelsNetworkComponent>(level.NetworkUid, out var network))
         {
@@ -26,7 +52,7 @@ public sealed partial class CMUTacticalReconstructionSystem
 
     private MapTargets GetMapTargets(EntityUid actor, EntityUid? boundMap, string faction)
     {
-        var location = MapRoot(Transform(_tacticalMaps.GetMapPositionSource(actor)).MapUid);
+        var location = MapRoot(SurveyGrid(Transform(_tacticalMaps.GetMapPositionSource(actor))));
         var aboardShip = HasComp<ShipFactionComponent>(location);
         var planet = MapRoot(boundMap);
         if (HasComp<ShipFactionComponent>(planet)) planet = null;
@@ -41,7 +67,7 @@ public sealed partial class CMUTacticalReconstructionSystem
             while (ships.MoveNext(out var uid, out var candidate))
             {
                 if (faction == null || SharedTacticalMapSystem.NormalizeMapFaction(candidate.Faction) != faction) continue;
-                ship = MapRoot(Transform(uid).MapUid);
+                ship = MapRoot(HasComp<CMUSericaDeckComponent>(uid) ? uid : Transform(uid).MapUid);
                 if (ship != null) break;
             }
         }
@@ -54,6 +80,13 @@ public sealed partial class CMUTacticalReconstructionSystem
         min = 0;
         maps = [];
         if (TerminatingOrDeleted(root)) return false;
+        if (TryComp<CMUSericaFlightComponent>(root, out var flight))
+        {
+            if (flight.Decks.Count != 4 || flight.Decks.Any(deck => !HasComp<MapGridComponent>(deck)))
+                return false;
+            maps = flight.Decks.Select(deck => (EntityUid?) deck).ToArray();
+            return true;
+        }
         if (!TryComp<CMUZLevelMapComponent>(root, out var level))
         {
             if (!HasComp<MapGridComponent>(root)) return false;
