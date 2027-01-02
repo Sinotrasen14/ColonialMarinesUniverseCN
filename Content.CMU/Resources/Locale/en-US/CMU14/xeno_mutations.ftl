@@ -1,10 +1,16 @@
 cmu-mutation-shop-title = 突变
-cmu-mutation-shop-message = 生物质：{ $biomass } / { $max }（进化退还的部分可以超过上限）
-    已有突变：{ $owned }
-    生存、进攻、专精每类只能选一种突变并逐级升级，选定后不能更换；进化时全部退还，可以重新选择。
-    每已有一个突变（每级算一个），之后的价格 +{ $step }。
-cmu-mutation-none = 无
-cmu-mutation-option = 【{ $category }】{ $name }（{ $cost } 生物质）
+cmu-mutation-shop-biomass = 生物质：{ $biomass } / { $max }
+cmu-mutation-shop-note = 每个类别只能选一种突变并逐级升级，选定后不能更换；进化时全部退还。每已有一级突变，之后的价格 +{ $step }。
+cmu-mutation-price = { $cost } 生物质
+cmu-mutation-complete = 已满级
+cmu-mutation-tier = { $owned }/{ $total } 级
+cmu-mutation-pick = 点击一个圆圈查看突变的各级效果。
+cmu-mutation-detail = { $name }：{ $description }
+cmu-mutation-detail-owned = ✓ { $name }：{ $description }
+cmu-mutation-buy = 购买 { $name }（{ $cost } 生物质）
+cmu-mutation-buy-none = 未选择突变
+cmu-mutation-buy-complete = { $name }已满级
+cmu-mutation-buy-locked = 这个类别已选了其他突变
 cmu-mutation-too-poor = 生物质不足：需要 { $cost }，你只有 { $biomass }。
 cmu-mutation-bought = 你获得了突变：{ $name }。
 cmu-mutation-refunded = 进化抛弃了全部突变，退还 { $refund } 生物质。

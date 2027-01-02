@@ -1,7 +1,6 @@
 using System.Linq;
 using Content.Server.CMU14.NuclearWar;
 using Content.Server.GameTicking.Rules;
-using Content.Shared._RMC14.Dialog;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Evolution;
 using Content.Shared._RMC14.Xenonids.Hive;
@@ -22,10 +21,10 @@ namespace Content.Server.CMU14.XenoMutations;
 public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoMutationsRuleComponent>
 {
     [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private DialogSystem _dialog = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IPrototypeManager _protos = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     private const string ShopAction = "CMUActionXenoMutations";
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(1);
@@ -34,7 +33,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
     {
         base.Initialize();
         SubscribeLocalEvent<CMUBiomassComponent, CMUMutationsActionEvent>(OnShopAction);
-        SubscribeLocalEvent<CMUBiomassComponent, CMUMutationChosenEvent>(OnMutationChosen);
+        Subs.BuiEvents<CMUBiomassComponent>(CMUMutationShopUi.Key, subs => subs.Event<CMUMutationBuyMsg>(OnBuy));
         SubscribeLocalEvent<NewXenoEvolvedEvent>(OnNewXenoEvolved);
         SubscribeLocalEvent<CMUHostNestedEvent>(OnHostNested);
         SubscribeLocalEvent<CMULarvaBurstEvent>(OnLarvaBurst);
@@ -64,6 +63,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
                     EntityManager.RemoveComponents(xeno, mutation.Components);
             }
 
+            _ui.CloseUi(xeno, CMUMutationShopUi.Key);
             RemCompDeferred<CMUBiomassComponent>(xeno);
         }
     }
@@ -87,6 +87,8 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
                 continue;
 
             var biomass = EnsureBiomass(uid);
+            if (_ui.IsUiOpen(uid, CMUMutationShopUi.Key))
+                UpdateShop((uid, biomass), rule);
             if (biomass.Biomass >= rule.MaxBiomass)
                 continue;
 
@@ -142,6 +144,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
 
         biomass = AddComp<CMUBiomassComponent>(xeno);
         biomass.Action = _actions.AddAction(xeno, ShopAction);
+        _ui.SetUi(xeno, CMUMutationShopUi.Key, new InterfaceData("CMUMutationShopBui"));
         return biomass;
     }
 
@@ -151,79 +154,23 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
             return;
 
         args.Handled = true;
-        OpenShop(ent, rule);
+        UpdateShop(ent, rule);
+        _ui.TryOpenUi(ent.Owner, CMUMutationShopUi.Key, ent.Owner);
     }
 
-    private void OpenShop(Entity<CMUBiomassComponent> ent, CMUXenoMutationsRuleComponent rule)
+    private void UpdateShop(Entity<CMUBiomassComponent> ent, CMUXenoMutationsRuleComponent rule)
     {
-        var options = _protos.EnumeratePrototypes<CMUXenoMutationPrototype>()
-            .Where(m => CanBuy(ent.Comp, m))
-            .OrderBy(m => m.Category)
-            .ThenBy(m => m.Cost)
-            .ThenBy(m => m.ID)
-            .Select(m => new DialogOption(
-                Loc.GetString("cmu-mutation-option",
-                    ("category", Loc.GetString($"cmu-mutation-category-{m.Category}")),
-                    ("name", Loc.GetString(m.Name)),
-                    ("cost", Price(rule, ent.Comp, m))),
-                new CMUMutationChosenEvent(m.ID),
-                tooltip: Loc.GetString(m.Description)))
-            .ToList();
-
-        var owned = ActiveMutations(ent.Comp).Select(m => Loc.GetString(m.Name)).ToList();
-        var message = Loc.GetString("cmu-mutation-shop-message",
-            ("biomass", (int) ent.Comp.Biomass),
-            ("max", (int) rule.MaxBiomass),
-            ("step", rule.CostPerMutation),
-            ("owned", owned.Count == 0 ? Loc.GetString("cmu-mutation-none") : string.Join("、", owned)));
-        _dialog.OpenOptions(ent, Loc.GetString("cmu-mutation-shop-title"), options, message);
+        _ui.SetUiState(ent.Owner, CMUMutationShopUi.Key, new CMUMutationShopState((int) ent.Comp.Biomass,
+            (int) rule.MaxBiomass, rule.CostPerMutation, new List<ProtoId<CMUXenoMutationPrototype>>(ent.Comp.Mutations)));
     }
 
-    /// <summary>
-    ///     Not yet bought, and either the next tier of a bought mutation or the first of its category: like TGMC, a xeno
-    ///     has one mutation of each category.
-    /// </summary>
-    private bool CanBuy(CMUBiomassComponent biomass, CMUXenoMutationPrototype mutation)
+    private void OnBuy(Entity<CMUBiomassComponent> ent, ref CMUMutationBuyMsg args)
     {
-        if (biomass.Mutations.Contains(mutation.ID))
-            return false;
-
-        if (mutation.Upgrades is { } below)
-            return biomass.Mutations.Contains(below);
-
-        return !biomass.Mutations.Any(id => _protos.TryIndex(id, out var owned) && owned.Category == mutation.Category);
-    }
-
-    private static int Price(CMUXenoMutationsRuleComponent rule, CMUBiomassComponent biomass, CMUXenoMutationPrototype mutation)
-    {
-        return mutation.Cost + rule.CostPerMutation * biomass.Mutations.Count;
-    }
-
-    /// <summary>The bought mutations not replaced by a higher tier.</summary>
-    private IEnumerable<CMUXenoMutationPrototype> ActiveMutations(CMUBiomassComponent biomass)
-    {
-        var upgraded = new HashSet<string>();
-        var bought = new List<CMUXenoMutationPrototype>();
-        foreach (var id in biomass.Mutations)
-        {
-            if (!_protos.TryIndex(id, out var mutation))
-                continue;
-
-            bought.Add(mutation);
-            if (mutation.Upgrades is { } below)
-                upgraded.Add(below);
-        }
-
-        return bought.Where(m => !upgraded.Contains(m.ID));
-    }
-
-    private void OnMutationChosen(Entity<CMUBiomassComponent> ent, ref CMUMutationChosenEvent args)
-    {
-        if (ActiveRule() is not { } rule || _mobState.IsDead(ent) ||
-            !_protos.TryIndex(args.Mutation, out var mutation) || !CanBuy(ent.Comp, mutation))
+        if (args.Actor != ent.Owner || ActiveRule() is not { } rule || _mobState.IsDead(ent) ||
+            !_protos.TryIndex(args.Mutation, out var mutation) || !CMUMutationShop.CanBuy(_protos, ent.Comp.Mutations, mutation))
             return;
 
-        var price = Price(rule, ent.Comp, mutation);
+        var price = CMUMutationShop.Price(mutation, rule.CostPerMutation, ent.Comp.Mutations.Count);
         if (ent.Comp.Biomass < price)
         {
             _popup.PopupEntity(Loc.GetString("cmu-mutation-too-poor",
@@ -239,7 +186,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
         EntityManager.AddComponents(ent, mutation.Components);
         ent.Comp.Mutations.Add(mutation.ID);
         _popup.PopupEntity(Loc.GetString("cmu-mutation-bought", ("name", Loc.GetString(mutation.Name))), ent, ent);
-        OpenShop(ent, rule);
+        UpdateShop(ent, rule);
     }
 
     /// <summary>Evolving sheds every mutation and refunds what it cost; the biomass carries over, past the cap.</summary>

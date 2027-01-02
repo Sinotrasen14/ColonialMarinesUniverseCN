@@ -45,10 +45,6 @@ public sealed partial class CMUXenoMutationPrototype : IPrototype
 /// <summary>The xeno's action that opens the mutation shop.</summary>
 public sealed partial class CMUMutationsActionEvent : InstantActionEvent;
 
-[ByRefEvent]
-[Serializable, NetSerializable]
-public sealed record CMUMutationChosenEvent(ProtoId<CMUXenoMutationPrototype> Mutation);
-
 /// <summary>The Pheromones mutation's action that picks what its aura gives off.</summary>
 public sealed partial class CMUMutationPheromonesActionEvent : InstantActionEvent;
 
