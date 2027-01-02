@@ -648,7 +648,7 @@ public sealed partial class XenoSystem : EntitySystem
 
                 if (affectable == null || !onWeeds)
                 {
-                    if (_xenoPlasmaQuery.TryComp(uid, out var plasmaComp))
+                    if (CMUCanRegenPlasma(uid) && _xenoPlasmaQuery.TryComp(uid, out var plasmaComp)) // CMU14: mutations
                     {
                         var amount = FixedPoint2.Max(plasmaComp.PlasmaRegenOffWeeds * plasmaComp.MaxPlasma / 100 / 2, 0.01);
                         _xenoPlasma.RegenPlasma((uid, plasmaComp), amount);
@@ -663,7 +663,7 @@ public sealed partial class XenoSystem : EntitySystem
             {
                 HealDamage(uid, heal);
 
-                if (_xenoPlasmaQuery.TryComp(uid, out var plasma))
+                if (CMUCanRegenPlasma(uid) && _xenoPlasmaQuery.TryComp(uid, out var plasma)) // CMU14: mutations
                 {
                     var plasmaRestored = plasma.PlasmaRegenOnWeeds * plasma.MaxPlasma / 100 / 2;
                     _xenoPlasma.RegenPlasma((uid, plasma), plasmaRestored);

@@ -13,6 +13,7 @@ public sealed class CMUMutationShopBui(EntityUid owner, Enum uiKey) : BoundUserI
     {
         base.Open();
         _window = this.CreateWindow<CMUMutationShopWindow>();
+        _window.SetXeno(EntMan.GetComponentOrNull<MetaDataComponent>(Owner)?.EntityPrototype?.ID);
         _window.OnBuy += mutation => SendMessage(new CMUMutationBuyMsg(mutation));
         if (State is CMUMutationShopState state)
             _window.Update(state);

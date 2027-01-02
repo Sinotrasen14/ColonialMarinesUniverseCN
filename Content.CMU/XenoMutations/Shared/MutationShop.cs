@@ -33,11 +33,15 @@ public static class CMUMutationShop
 {
     /// <summary>
     ///     Not yet bought, and either the next tier of a bought mutation or the first of its category: like TGMC, a xeno
-    ///     has one mutation of each category.
+    ///     has one mutation of each category. A caste's own mutations take the same places as the ones for all.
     /// </summary>
+    /// <param name="xeno">The xeno's entity prototype.</param>
     public static bool CanBuy(IPrototypeManager protos, List<ProtoId<CMUXenoMutationPrototype>> owned,
-        CMUXenoMutationPrototype mutation)
+        CMUXenoMutationPrototype mutation, string? xeno)
     {
+        if (!ForCaste(mutation, xeno))
+            return false;
+
         if (owned.Contains(mutation.ID))
             return false;
 
@@ -47,14 +51,21 @@ public static class CMUMutationShop
         return !owned.Any(id => protos.TryIndex(id, out var other) && other.Category == mutation.Category);
     }
 
+    public static bool ForCaste(CMUXenoMutationPrototype mutation, string? xeno) =>
+        mutation.Castes.Count == 0 || xeno != null && mutation.Castes.Contains(xeno);
+
     public static int Price(CMUXenoMutationPrototype mutation, int step, int owned) => mutation.Cost + step * owned;
 
-    /// <summary>Every mutation of a category with its upgrades in order, the cheapest first.</summary>
-    public static List<List<CMUXenoMutationPrototype>> Lines(IPrototypeManager protos, CMUMutationCategory category)
+    /// <summary>
+    ///     Every mutation of a category the xeno can have, with its upgrades in order: first those for all castes, the
+    ///     cheapest first, then its caste's own.
+    /// </summary>
+    public static List<List<CMUXenoMutationPrototype>> Lines(IPrototypeManager protos, CMUMutationCategory category,
+        string? xeno)
     {
-        var all = protos.EnumeratePrototypes<CMUXenoMutationPrototype>().Where(m => m.Category == category).ToList();
+        var all = protos.EnumeratePrototypes<CMUXenoMutationPrototype>().Where(m => m.Category == category && ForCaste(m, xeno)).ToList();
         var lines = new List<List<CMUXenoMutationPrototype>>();
-        foreach (var first in all.Where(m => m.Upgrades == null).OrderBy(m => m.Cost).ThenBy(m => m.ID, StringComparer.Ordinal))
+        foreach (var first in all.Where(m => m.Upgrades == null).OrderBy(m => m.Castes.Count > 0).ThenBy(m => m.Cost).ThenBy(m => m.ID, StringComparer.Ordinal))
         {
             var line = new List<CMUXenoMutationPrototype> { first };
             while (all.Find(m => m.Upgrades?.Id == line[^1].ID) is { } next)

@@ -38,6 +38,10 @@ public sealed partial class CMUXenoMutationPrototype : IPrototype
     [DataField]
     public ProtoId<CMUXenoMutationPrototype>? Upgrades;
 
+    /// <summary>The xenos that can buy it, strains listed on their own. Empty means every xeno.</summary>
+    [DataField]
+    public HashSet<EntProtoId> Castes = new();
+
     [DataField(required: true)]
     public ComponentRegistry Components = new();
 }

@@ -1,0 +1,229 @@
+using Content.Server._RMC14.Atmos;
+using Content.Shared._RMC14.Armor;
+using Content.Shared._RMC14.Slow;
+using Content.Shared._RMC14.Stun;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.Bombard;
+using Content.Shared._RMC14.Xenonids.Fling;
+using Content.Shared._RMC14.Xenonids.Fortify;
+using Content.Shared._RMC14.Xenonids.Leap;
+using Content.Shared._RMC14.Xenonids.Plasma;
+using Content.Shared._RMC14.Xenonids.Stomp;
+using Content.Shared._RMC14.Xenonids.Sweep;
+using Content.Shared._RMC14.Xenonids.Walker;
+using Content.Shared._RMC14.Xenonids.Weeds;
+using Content.Shared._RMC14.Xenonids.Zoom;
+using Content.Shared.CMU;
+using Content.Shared.CMU14.XenoMutations;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Weapons.Melee;
+using Robust.Shared.Timing;
+
+namespace Content.Server.CMU14.XenoMutations;
+
+/// <summary>
+///     The mutations of single castes. Most change the numbers of an ability when bought and put them back when lost;
+///     the abilities send those numbers to the client themselves.
+/// </summary>
+public sealed partial class CMUCasteMutationsSystem : EntitySystem
+{
+    [Dependency] private CMArmorSystem _armor = default!;
+    [Dependency] private XenoBombardSystem _bombard = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private RMCDazedSystem _daze = default!;
+    [Dependency] private DamageEvasionSystem _evasion = default!;
+    [Dependency] private RMCFlammableSystem _flammable = default!;
+    [Dependency] private XenoFlingSystem _fling = default!;
+    [Dependency] private XenoFortifySystem _fortify = default!;
+    [Dependency] private XenoLeapSystem _leap = default!;
+    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private XenoPlasmaSystem _plasma = default!;
+    [Dependency] private RMCSlowSystem _slow = default!;
+    [Dependency] private XenoStompSystem _stomp = default!;
+    [Dependency] private XenoTailSweepSystem _sweep = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private XenoSystem _xeno = default!;
+    [Dependency] private XenoZoomSystem _zoom = default!;
+
+    public override void Initialize()
+    {
+        SubscribeLocalEvent<CMUMutationFlingComponent, ComponentStartup>((uid, comp, _) => ChangeFling(uid, comp.Range));
+        SubscribeLocalEvent<CMUMutationFlingComponent, ComponentShutdown>((uid, comp, _) => ChangeFling(uid, -comp.Range));
+
+        SubscribeLocalEvent<CMUMutationEvasionComponent, ComponentStartup>((uid, comp, _) => ChangeEvasion(uid, comp.Duration));
+        SubscribeLocalEvent<CMUMutationEvasionComponent, ComponentShutdown>((uid, comp, _) => ChangeEvasion(uid, -comp.Duration));
+
+        SubscribeLocalEvent<CMUMutationHeadSlamComponent, ComponentStartup>((uid, comp, _) => ScaleKnockdown(uid, comp.StunMultiplier));
+        SubscribeLocalEvent<CMUMutationHeadSlamComponent, ComponentShutdown>((uid, comp, _) => ScaleKnockdown(uid, 1 / comp.StunMultiplier));
+        SubscribeLocalEvent<CMUMutationHeadSlamComponent, XenoLeapHitEvent>(OnHeadSlamHit);
+
+        SubscribeLocalEvent<CMUMutationPounceSlashComponent, XenoLeapHitEvent>(OnPounceSlashHit);
+
+        SubscribeLocalEvent<CMUMutationHipFireComponent, ComponentStartup>((uid, comp, _) => ScaleBombardDelay(uid, comp.DelayMultiplier));
+        SubscribeLocalEvent<CMUMutationHipFireComponent, ComponentShutdown>((uid, comp, _) => ScaleBombardDelay(uid, 1 / comp.DelayMultiplier));
+
+        SubscribeLocalEvent<CMUMutationBinocularsComponent, ComponentStartup>((uid, comp, _) =>
+            ChangeSight(uid, comp.Range, comp.SightDelayMultiplier));
+        SubscribeLocalEvent<CMUMutationBinocularsComponent, ComponentShutdown>((uid, comp, _) =>
+            ChangeSight(uid, -comp.Range, 1 / comp.SightDelayMultiplier));
+
+        SubscribeLocalEvent<CMUMutationEarthquakeComponent, ComponentStartup>((uid, comp, _) =>
+            ChangeStomp(uid, comp.Range, comp.DamageMultiplier));
+        SubscribeLocalEvent<CMUMutationEarthquakeComponent, ComponentShutdown>((uid, comp, _) =>
+            ChangeStomp(uid, -comp.Range, 1 / comp.DamageMultiplier));
+
+        SubscribeLocalEvent<CMUMutationPowerSpinComponent, ComponentStartup>((uid, comp, _) => ChangeSweep(uid, comp.Knockback));
+        SubscribeLocalEvent<CMUMutationPowerSpinComponent, ComponentShutdown>((uid, comp, _) => ChangeSweep(uid, -comp.Knockback));
+        SubscribeLocalEvent<CMUMutationPowerSpinComponent, CMUTailSweepHitEvent>(OnPowerSpinHit);
+
+        SubscribeLocalEvent<CMUMutationMobileFortifyComponent, ComponentStartup>((uid, _, _) => SetMobileFortify(uid, true));
+        SubscribeLocalEvent<CMUMutationMobileFortifyComponent, ComponentShutdown>((uid, _, _) => SetMobileFortify(uid, false));
+
+        SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentStartup>(OnArmorStartup);
+        SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentShutdown>(OnArmorShutdown);
+    }
+
+    public override void Update(float frameTime)
+    {
+        var now = _timing.CurTime;
+        var armors = EntityQueryEnumerator<CMUMutationConditionalArmorComponent>();
+        while (armors.MoveNext(out var uid, out var armor))
+        {
+            var active = ArmorActive(uid, armor, now);
+            if (active == armor.Active)
+                continue;
+
+            armor.Active = active;
+            Dirty(uid, armor);
+            _armor.UpdateArmorValue((uid, null));
+        }
+
+        var sweats = EntityQueryEnumerator<CMUMutationAcidSweatComponent>();
+        while (sweats.MoveNext(out var uid, out var sweat))
+        {
+            if (now < sweat.NextCheck)
+                continue;
+
+            sweat.NextCheck = now + sweat.Interval;
+            if (!_mobState.IsDead(uid) && _flammable.IsOnFire(uid) && _plasma.TryRemovePlasma(uid, sweat.PlasmaCost))
+                _flammable.Extinguish(uid);
+        }
+    }
+
+    private bool ArmorActive(EntityUid uid, CMUMutationConditionalArmorComponent armor, TimeSpan now)
+    {
+        switch (armor.Condition)
+        {
+            case CMUMutationArmorCondition.StandingStill:
+                var position = Transform(uid).LocalPosition;
+                if (!position.EqualsApprox(armor.LastPosition))
+                {
+                    armor.LastPosition = position;
+                    armor.Since = now;
+                }
+
+                return now - armor.Since >= armor.Delay;
+            case CMUMutationArmorCondition.OffWeeds:
+                if (!TryComp(uid, out AffectableByWeedsComponent? weeds) || !weeds.OnXenoWeeds)
+                    armor.Since = now;
+                return now - armor.Since < armor.Delay;
+            case CMUMutationArmorCondition.ResinWalking:
+                return TryComp(uid, out XenoResinWalkerComponent? walker) && walker.Active;
+            default:
+                return false;
+        }
+    }
+
+    private void OnArmorStartup(Entity<CMUMutationConditionalArmorComponent> ent, ref ComponentStartup args)
+    {
+        ent.Comp.Since = _timing.CurTime;
+    }
+
+    private void OnArmorShutdown(Entity<CMUMutationConditionalArmorComponent> ent, ref ComponentShutdown args)
+    {
+        ent.Comp.Active = false;
+        if (!TerminatingOrDeleted(ent))
+            _armor.UpdateArmorValue((ent, null));
+    }
+
+    private void ChangeFling(EntityUid uid, float range)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoFlingComponent? fling))
+            _fling.CMUAddRange((uid, fling), range);
+    }
+
+    private void ChangeEvasion(EntityUid uid, TimeSpan duration)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out DamageEvasionComponent? evasion))
+            _evasion.CMUAddDuration((uid, evasion), duration);
+    }
+
+    private void ScaleKnockdown(EntityUid uid, float multiplier)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoLeapComponent? leap))
+            _leap.CMUScaleKnockdown((uid, leap), multiplier);
+    }
+
+    private void OnHeadSlamHit(Entity<CMUMutationHeadSlamComponent> ent, ref XenoLeapHitEvent args)
+    {
+        _daze.TryDaze(args.Hit, ent.Comp.Daze, true);
+    }
+
+    private void OnPounceSlashHit(Entity<CMUMutationPounceSlashComponent> ent, ref XenoLeapHitEvent args)
+    {
+        var origin = args.Leaping.Origin;
+        if (!origin.TryDistance(EntityManager, _transform, Transform(args.Hit).Coordinates, out var distance))
+            return;
+
+        var tiles = Math.Max(0, MathF.Floor(distance) - 1);
+        var multiplier = ent.Comp.SlashMultiplier * (1 - ent.Comp.LossPerTile * tiles);
+        if (multiplier <= 0)
+            return;
+
+        var damage = _xeno.TryApplyXenoSlashDamageMultiplier(args.Hit, _melee.GetDamage(ent, ent) * multiplier);
+        _damageable.TryChangeDamage(args.Hit, damage, origin: ent, tool: ent);
+    }
+
+    private void ScaleBombardDelay(EntityUid uid, float multiplier)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoBombardComponent? bombard))
+            _bombard.CMUScaleDelay((uid, bombard), multiplier);
+    }
+
+    private void ChangeSight(EntityUid uid, int range, float delayMultiplier)
+    {
+        if (TerminatingOrDeleted(uid))
+            return;
+
+        if (TryComp(uid, out XenoBombardComponent? bombard))
+            _bombard.CMUAddRange((uid, bombard), range);
+        if (TryComp(uid, out XenoZoomComponent? zoom))
+            _zoom.CMUChangeSight((uid, zoom), range, delayMultiplier);
+    }
+
+    private void ChangeStomp(EntityUid uid, float range, float damageMultiplier)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoStompComponent? stomp))
+            _stomp.CMUChangeStomp((uid, stomp), range, damageMultiplier);
+    }
+
+    private void ChangeSweep(EntityUid uid, float knockback)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoTailSweepComponent? sweep))
+            _sweep.CMUAddKnockback((uid, sweep), knockback);
+    }
+
+    private void OnPowerSpinHit(Entity<CMUMutationPowerSpinComponent> ent, ref CMUTailSweepHitEvent args)
+    {
+        _slow.TrySlowdown(args.Target, ent.Comp.Slow);
+    }
+
+    private void SetMobileFortify(EntityUid uid, bool mobile)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoFortifyComponent? fortify))
+            _fortify.CMUSetMobile((uid, fortify), mobile);
+    }
+}

@@ -53,6 +53,7 @@ public sealed partial class CMUMutationEffectsSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<CMUMutationCarapaceComponent, CMGetArmorEvent>(OnGetArmor);
+        SubscribeLocalEvent<CMUMutationConditionalArmorComponent, CMGetArmorEvent>(OnGetConditionalArmor);
         SubscribeLocalEvent<CMUMutationCelerityComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshSpeed);
         SubscribeLocalEvent<CMUMutationCelerityComponent, ComponentStartup>(OnCelerityStartup);
         SubscribeLocalEvent<CMUMutationCelerityComponent, ComponentShutdown>(OnCelerityShutdown);
@@ -62,6 +63,12 @@ public sealed partial class CMUMutationEffectsSystem : EntitySystem
     private void OnGetArmor(Entity<CMUMutationCarapaceComponent> ent, ref CMGetArmorEvent args)
     {
         args.XenoArmor += ent.Comp.Armor;
+    }
+
+    private void OnGetConditionalArmor(Entity<CMUMutationConditionalArmorComponent> ent, ref CMGetArmorEvent args)
+    {
+        if (ent.Comp.Active)
+            args.XenoArmor += ent.Comp.Armor;
     }
 
     private void OnRefreshSpeed(Entity<CMUMutationCelerityComponent> ent, ref RefreshMovementSpeedModifiersEvent args)

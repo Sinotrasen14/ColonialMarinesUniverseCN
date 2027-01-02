@@ -167,7 +167,8 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
     private void OnBuy(Entity<CMUBiomassComponent> ent, ref CMUMutationBuyMsg args)
     {
         if (args.Actor != ent.Owner || ActiveRule() is not { } rule || _mobState.IsDead(ent) ||
-            !_protos.TryIndex(args.Mutation, out var mutation) || !CMUMutationShop.CanBuy(_protos, ent.Comp.Mutations, mutation))
+            !_protos.TryIndex(args.Mutation, out var mutation) ||
+            !CMUMutationShop.CanBuy(_protos, ent.Comp.Mutations, mutation, Prototype(ent)?.ID))
             return;
 
         var price = CMUMutationShop.Price(mutation, rule.CostPerMutation, ent.Comp.Mutations.Count);

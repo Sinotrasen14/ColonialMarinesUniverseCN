@@ -3,6 +3,7 @@ using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Xenonids.Plasma;
 using Content.Shared.CMU14.Medical.Anatomy.BodyParts;
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared.Coordinates;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -91,6 +92,10 @@ public sealed partial class XenoTailSweepSystem : EntitySystem
             _size.KnockBack(mob, origin, xeno.Comp.KnockBackDistance, xeno.Comp.KnockBackDistance);
             if (!_size.TryGetSize(mob, out var size) || size < RMCSizes.Big)
                 _stun.TryParalyze(mob, _xeno.TryApplyXenoDebuffMultiplier(mob, xeno.Comp.ParalyzeTime), true);
+
+            // CMU14: mutations
+            var hitEv = new CMUTailSweepHitEvent(mob);
+            RaiseLocalEvent(xeno, ref hitEv);
 
             _audio.PlayPvs(xeno.Comp.HitSound, mob);
             SpawnAttachedTo(xeno.Comp.HitEffect, mob.Owner.ToCoordinates());

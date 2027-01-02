@@ -20,32 +20,18 @@ public sealed partial class CMUMutationShopWindow : DefaultWindow
     /// <summary>Tall enough for three tiers, so that the window keeps its size.</summary>
     private readonly BoxContainer _details = new() { Orientation = BoxContainer.LayoutOrientation.Vertical, MinHeight = 70 };
     private readonly Button _buy = new() { MinHeight = CmuPanelMetrics.Row, Disabled = true };
+    private readonly BoxContainer _wheels = new() { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8 };
     private readonly List<CMUMutationWheel.CMUMutationCircle> _circles = new();
 
     private CMUMutationWheel.CMUMutationCircle? _selected;
     private CMUMutationShopState? _state;
+    private string? _xeno;
 
     public CMUMutationShopWindow()
     {
         IoCManager.InjectDependencies(this);
         Title = Loc.GetString("cmu-mutation-shop-title");
         Resizable = false;
-
-        var wheels = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8 };
-        foreach (var category in Enum.GetValues<CMUMutationCategory>())
-        {
-            var lines = CMUMutationShop.Lines(_protos, category);
-            if (lines.Count == 0)
-                continue;
-
-            var wheel = new CMUMutationWheel(Loc.GetString($"cmu-mutation-category-{category}"), lines);
-            wheels.AddChild(wheel);
-            foreach (var circle in wheel.Circles)
-            {
-                _circles.Add(circle);
-                circle.OnPressed += _ => Select(circle);
-            }
-        }
 
         _buy.OnPressed += _ =>
         {
@@ -58,9 +44,30 @@ public sealed partial class CMUMutationShopWindow : DefaultWindow
             Orientation = BoxContainer.LayoutOrientation.Vertical,
             SeparationOverride = CmuPanelMetrics.RowSeparation,
             Margin = new Thickness(8),
-            Children = { _biomass, _note, wheels, _details, _buy },
+            Children = { _biomass, _note, _wheels, _details, _buy },
         });
         ShowDetails();
+    }
+
+    /// <summary>Lays out the mutations a xeno can have.</summary>
+    /// <param name="xeno">The xeno's entity prototype.</param>
+    public void SetXeno(string? xeno)
+    {
+        _xeno = xeno;
+        foreach (var category in Enum.GetValues<CMUMutationCategory>())
+        {
+            var lines = CMUMutationShop.Lines(_protos, category, xeno);
+            if (lines.Count == 0)
+                continue;
+
+            var wheel = new CMUMutationWheel(Loc.GetString($"cmu-mutation-category-{category}"), lines);
+            _wheels.AddChild(wheel);
+            foreach (var circle in wheel.Circles)
+            {
+                _circles.Add(circle);
+                circle.OnPressed += _ => Select(circle);
+            }
+        }
     }
 
     public void Update(CMUMutationShopState state)
@@ -74,7 +81,7 @@ public sealed partial class CMUMutationShopWindow : DefaultWindow
             var next = circle.Line[Math.Min(owned, circle.Line.Count - 1)];
             var price = Price(next, state);
             var status = owned == circle.Line.Count ? CMUMutationStatus.Complete :
-                !CMUMutationShop.CanBuy(_protos, state.Owned, next) ? CMUMutationStatus.Locked :
+                !CMUMutationShop.CanBuy(_protos, state.Owned, next, _xeno) ? CMUMutationStatus.Locked :
                 state.Biomass < price ? CMUMutationStatus.TooPoor : CMUMutationStatus.Available;
             circle.Update(status, owned, price);
         }

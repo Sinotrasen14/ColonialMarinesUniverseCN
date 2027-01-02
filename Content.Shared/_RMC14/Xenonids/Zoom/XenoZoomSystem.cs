@@ -4,6 +4,7 @@ using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared.Actions;
 using Content.Shared.Camera;
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared.DoAfter;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
@@ -53,6 +54,10 @@ public sealed partial class XenoZoomSystem : EntitySystem
 
     private void OnXenoZoomAction(Entity<XenoZoomComponent> xeno, ref XenoZoomActionEvent args)
     {
+        // CMU14: the Hip Fire mutation gives up the sight. One already in use can still be ended.
+        if (!xeno.Comp.Enabled && HasComp<CMUMutationHipFireComponent>(xeno))
+            return;
+
         var ev = new XenoZoomDoAfterEvent();
         var delay = xeno.Comp.Enabled ? TimeSpan.Zero : xeno.Comp.DoAfter;
         var doAfter = new DoAfterArgs(EntityManager, xeno, delay, ev, xeno) { BreakOnMove = true };

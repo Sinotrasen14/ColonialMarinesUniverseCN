@@ -7,7 +7,7 @@ using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client.CMU14.XenoMutations;
 
-/// <summary>A category in the middle with a line to a circle for each of its mutations: two make an I, three a Y, four an X.</summary>
+/// <summary>A category in the middle with a line to a circle for each of its mutations: two make an I, three a Y, four an X. Up to seven fit.</summary>
 public sealed class CMUMutationWheel : Control
 {
     private const float HubRadius = 32;
@@ -144,7 +144,9 @@ public sealed class CMUMutationWheel : Control
             _cost.Text = status == CMUMutationStatus.Complete
                 ? Loc.GetString("cmu-mutation-complete")
                 : Loc.GetString("cmu-mutation-price", ("cost", price));
-            _tier.Text = Loc.GetString("cmu-mutation-tier", ("owned", ownedTiers), ("total", Line.Count));
+            _tier.Text = Shown.Castes.Count > 0 && Line.Count == 1
+                ? Loc.GetString("cmu-mutation-caste")
+                : Loc.GetString("cmu-mutation-tier", ("owned", ownedTiers), ("total", Line.Count));
 
             var dim = status == CMUMutationStatus.Locked;
             _name.FontColorOverride = dim ? CrtTerminalPalette.TextDim : CrtTerminalPalette.TextBright;
