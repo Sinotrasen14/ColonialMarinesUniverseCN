@@ -17,14 +17,11 @@ public sealed partial class CMUAiHiveRuleSystem
     /// <summary>AI xenos melt guns, ammunition and medical supplies that lie on the ground.</summary>
     private bool _meltItems = true;
 
-    /// <summary>AI xenos with less than this share of their health fall back to heal.</summary>
+    /// <summary>AI xenos that are not in a fight go back to heal with less than this share of their health.</summary>
     private float _retreatHealth = 0.5f;
 
     /// <summary>Humans this close to a weed node keep hurt xenos from it.</summary>
     private const float RefugeDistance = 12;
-
-    /// <summary>Boilers wait at a weed node this close, and otherwise only back off.</summary>
-    private const float RechargeRefugeRange = 20;
 
     protected override void Started(EntityUid uid, CMUAiHiveRuleComponent rule, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {

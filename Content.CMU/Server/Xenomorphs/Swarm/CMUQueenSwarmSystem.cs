@@ -293,13 +293,12 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     continue;
                 agent.NextSense = _timing.CurTime + TimeSpan.FromSeconds(1);
                 var candidates = 0;
-                var sight = SightRange(member, agent, controller.SightRange); // CNCMU
                 // CNCMU: foreach (var hostile in _factions.GetNearbyHostiles(member, controller.SightRange))
-                foreach (var hostile in NearbyEnemies(member, agent, sight))
+                foreach (var hostile in NearbyEnemies(member, agent, controller.SightRange))
                 {
                     if (candidates++ == 8 || sightBudget-- <= 0)
                         break;
-                    if (!CanAttack(hostile, hive) || !_interaction.InRangeUnobstructed(member, hostile, sight))
+                    if (!CanAttack(hostile, hive) || !_interaction.InRangeUnobstructed(member, hostile, controller.SightRange))
                         continue;
                     if (sightings.Count < 32 || sightings.ContainsKey(hostile))
                         sightings[hostile] = _timing.CurTime + controller.TargetMemory;
@@ -325,17 +324,14 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                 if (TryComp<CMUSwarmTraversalComponent>(member, out var traversal) && traversal.Crossing &&
                     TraverseToAnchor(member, targetAnchor))
                     continue;
+                // CNCMU: nothing else may move a member of the AI hive that is in a fight.
+                if (ContinueFight(member, agent, controller))
+                    continue;
                 // CNCMU: builders of the AI hive run instead of fighting.
                 if (agent.AvoidsCombat && TryFlee(member, agent, sightings))
                     continue;
-                // CNCMU: moving would interrupt some attacks of the AI hive.
-                if (IsHoldingStill(member))
-                {
-                    _steering.Unregister(member);
-                    continue;
-                }
-                // CNCMU: badly hurt members of the AI hive heal first.
-                if (TryRetreat(member, agent, sightings) || TryRecharge(member, agent, sightings))
+                // CNCMU: hurt members of the AI hive that are not in a fight heal first.
+                if (TryRetreat(member, agent, sightings))
                     continue;
                 var enemy = controller.Passive || agent.AvoidsCombat || agent.Aggression == CMUSwarmAggression.Passive ? null :
                     SelectEnemy(member, sightings, controller.AssignedTargets, agent, targetAnchor, controller.LeashRange);
@@ -348,21 +344,18 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                         ClearTraversal(member, traversal);
                     var slot = controller.AssignedTargets.GetValueOrDefault(hostile);
                     controller.AssignedTargets[hostile] = slot + 1;
-                    var target = BlockingBarricade(member, hostile) ?? hostile;
-                    // CNCMU: ranged castes of the AI hive stay back.
-                    if (target == hostile && TryKeepDistance(member, agent, hostile, sightings))
+                    // CNCMU: members of the AI hive are handed over for the fight.
+                    if (TryStartFight(member, agent, hostile))
                         continue;
+                    var target = BlockingBarricade(member, hostile) ?? hostile;
                     if (target != hostile && TryMeltBarricade(member, agent, target))
                         continue;
                     // CNCMU: the AI hive breaks what it cannot claw through to an enemy right behind it.
-                    if (target == hostile && TryClearWayTo(member, agent, hostile, sightings))
+                    if (target == hostile && TryClearWayTo(member, agent, hostile))
                         continue;
                     var melee = EnsureComp<NPCMeleeCombatComponent>(member);
-                    // CNCMU: the AI hive claws at who is in reach while it makes its way to another.
-                    agent.ClawsInPassing = false;
-                    melee.Target = ClawTarget(member, agent, target, sightings);
+                    melee.Target = target;
                     melee.ExternalSteering = true;
-                    melee.WideSwings = agent.AttacksAllHumans; // CNCMU
                     if (target != hostile)
                         MoveTo(member, new EntityCoordinates(target, Vector2.Zero), 0.6f);
                     else

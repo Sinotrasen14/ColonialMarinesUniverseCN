@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Numerics;
-using Content.Server.NPC.Components;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.DoAfter;
@@ -185,7 +184,7 @@ public sealed partial class CMUQueenSwarmSystem
                 continue;
             if (TryComp(member, out DoAfterComponent? afters) && afters.DoAfters.Values.Any(after => _doAfter.IsRunning(after.Id)))
                 return;
-            if (!HasComp<NPCMeleeCombatComponent>(member))
+            if (!IsInCombat(member))
                 user ??= member;
         }
 

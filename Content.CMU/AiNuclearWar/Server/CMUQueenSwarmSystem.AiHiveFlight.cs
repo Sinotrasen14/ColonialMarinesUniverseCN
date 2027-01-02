@@ -13,6 +13,11 @@ public sealed partial class CMUQueenSwarmSystem
     private static readonly TimeSpan FleeTime = TimeSpan.FromSeconds(4);
     private static readonly TimeSpan DangerTime = TimeSpan.FromSeconds(30);
 
+    private const float FleeStep = 3;
+
+    /// <summary>Directions to back off in, away from the enemy first.</summary>
+    private static readonly float[] FleeAngles = [0, MathF.PI / 4, -MathF.PI / 4, MathF.PI / 2, -MathF.PI / 2];
+
     public void AvoidCombat(EntityUid member, bool avoid)
     {
         if (TryComp(member, out CMUSwarmAgentComponent? agent))
@@ -80,11 +85,30 @@ public sealed partial class CMUQueenSwarmSystem
             }
         }
 
-        if (threat is { } near && FindRetreat(member, from, near) is { } spot)
+        if (threat is { } near && FindWayOut(member, from, near) is { } spot)
             SteerTo(member, spot, 0.5f);
         else if (threat != null)
             _steering.Unregister(member);
         return true;
+    }
+
+    private EntityCoordinates? FindWayOut(EntityUid member, MapCoordinates from, MapCoordinates enemy)
+    {
+        var xform = Transform(member);
+        if ((xform.GridUid ?? xform.MapUid) is not { } parent)
+            return null;
+
+        var away = from.Position - enemy.Position;
+        away = away.LengthSquared() < 0.01f ? Vector2.UnitX : Vector2.Normalize(away);
+        foreach (var angle in FleeAngles)
+        {
+            var spot = new MapCoordinates(from.Position + new Angle(angle).RotateVec(away) * FleeStep, from.MapId);
+            var coordinates = _transform.ToCoordinates(parent, spot);
+            if (HasFloor(coordinates) && _interaction.InRangeUnobstructed(from, spot, FleeStep + 0.5f))
+                return coordinates;
+        }
+
+        return null;
     }
 
     /// <summary>Whether a builder has lately run from an enemy near there.</summary>

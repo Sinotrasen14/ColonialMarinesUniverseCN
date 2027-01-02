@@ -1,3 +1,4 @@
+using Content.Server.CMU14.Xenomorphs.Runner;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Xenonids.Rest;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
@@ -26,13 +27,16 @@ public sealed partial class CMUQueenSwarmSystem
             return Loc.GetString("cmu-ai-xeno-doing-melt", ("target", Name(melting)));
         }
 
-        EntityUid? enemy = !agent.ClawsInPassing && TryComp(member, out NPCMeleeCombatComponent? melee) ? melee.Target
-            : agent.RangedUntil > _timing.CurTime ? agent.RangedTarget : null;
+        var enemy = TryComp(member, out NPCMeleeCombatComponent? melee) ? melee.Target
+            : IsFighting(member) ? Comp<CMURunnerCombatComponent>(member).Target : null;
         if (enemy is { } target && !TerminatingOrDeleted(target))
         {
             goal = _transform.GetMapCoordinates(target);
             return Loc.GetString("cmu-ai-xeno-doing-fight", ("target", Name(target)));
         }
+
+        if (IsFighting(member))
+            return Loc.GetString("cmu-ai-xeno-doing-search");
 
         if (melt is { } next)
         {
@@ -61,9 +65,6 @@ public sealed partial class CMUQueenSwarmSystem
             if (builder.RestUntil > _timing.CurTime)
                 return Loc.GetString("cmu-ai-xeno-doing-plasma");
         }
-
-        if ((agent.Refuge == null || agent.RefugeToRecharge) && IsRecharging(member, agent))
-            return Loc.GetString("cmu-ai-xeno-doing-recharge");
 
         if (agent.Refuge is { } refuge && !TerminatingOrDeleted(refuge))
         {

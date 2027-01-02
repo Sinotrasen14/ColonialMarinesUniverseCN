@@ -24,11 +24,13 @@ public sealed partial class CMUSwarmAgentComponent : Component
     public bool Slow;
     /// <summary>CNCMU: attacks humans of any faction, not just hostile ones.</summary>
     public bool AttacksAllHumans;
-    /// <summary>CNCMU: who a member that keeps its distance is fighting.</summary>
-    public EntityUid? RangedTarget;
-    public TimeSpan RangedUntil;
-    /// <summary>CNCMU: it only claws at whoever it passes, while it falls back or keeps its distance.</summary>
-    public bool ClawsInPassing;
+    /// <summary>CNCMU: when it last knew of an enemy in its current fight.</summary>
+    public TimeSpan ContactAt;
+    /// <summary>CNCMU: what it dealt and took in that fight, and when that last changed.</summary>
+    public (int Dealt, float Taken) Harm;
+    public TimeSpan HarmAt;
+    /// <summary>CNCMU: until then it does without, as its last fight led nowhere.</summary>
+    public TimeSpan FightAgain;
     /// <summary>CNCMU: runs from enemies and never attacks.</summary>
     public bool AvoidsCombat;
     public TimeSpan FleeUntil;
@@ -68,10 +70,6 @@ public sealed partial class CMUSwarmAgentComponent : Component
     public EntityUid? Refuge;
     public TimeSpan RetreatUntil;
     public TimeSpan NextRetreat;
-    /// <summary>CNCMU: a boiler that keeps away until it can bombard again.</summary>
-    public bool Recharges;
-    /// <summary>CNCMU: it is at its refuge for that, not to heal.</summary>
-    public bool RefugeToRecharge;
 }
 
 public sealed class CMUSwarmOrder

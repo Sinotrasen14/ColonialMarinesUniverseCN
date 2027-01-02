@@ -49,7 +49,8 @@ public sealed partial class CMURunnerCombatSystem
     private bool AvailableFighter(EntityUid uid, CMUCasteCoordinationComponent mate, EntityUid? nest)
         => !mate.Builder && !mate.BatteryDuty && mate.AbortUntil <= _time.CurTime && mate.Guarding == null &&
            SharedRally(mate.Nest, nest) && _mob.IsAlive(uid) && !HasComp<ActorComponent>(uid) &&
-           !HasComp<StunnedComponent>(uid) && !HasComp<ActiveDoAfterComponent>(uid);
+           !HasComp<StunnedComponent>(uid) && !HasComp<ActiveDoAfterComponent>(uid) &&
+           CompOrNull<CMURunnerCombatComponent>(uid)?.Paused != true; // CNCMU
 
     private bool Rally(EntityUid uid, CMURunnerCombatComponent brain, CMUCasteCoordinationComponent a,
         EntityCoordinates home, TimeSpan now)
