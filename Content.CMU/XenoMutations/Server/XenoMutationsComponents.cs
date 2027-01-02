@@ -43,7 +43,7 @@ public sealed partial class CMUXenoMutationsRuleComponent : Component
 
     /// <summary>Castes with no biomass, so no mutations either, by xeno role.</summary>
     [DataField]
-    public HashSet<string> Excluded = ["CMXenoLarva", "CMXenoParasite", "CMXenoLesserDrone", "CMXenoQueen"];
+    public HashSet<string> Excluded = ["CMXenoLarva", "CMXenoParasite", "CMXenoLesserDrone"];
 
     public Dictionary<EntityUid, float> HiveHostIncome = new();
 
