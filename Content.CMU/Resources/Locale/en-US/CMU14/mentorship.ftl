@@ -24,6 +24,7 @@ cmu-mentor-type-RadioOperator = Radio operator
 cmu-mentor-type-Command = Command
 cmu-mentor-type-Medical = Medical
 cmu-mentor-type-Flight = Flight
+cmu-mentor-type-None = Other job
 
 cmu-mentor-bound-mentor = Your apprentice is { $name } ({ $type }), now at: { $area }.
 cmu-mentor-bound-apprentice = Your mentor is { $name }, now at: { $area }.
@@ -50,6 +51,13 @@ cmu-mentor-admin-assign-types = Apprentices the mentor accepts
 cmu-mentor-admin-make-mentor = Make mentor
 cmu-mentor-admin-make-apprentice = Make apprentice
 
+cmu-mentor-bind-Bound = Paired.
+cmu-mentor-bind-SamePlayer = The mentor and the apprentice can't be the same player.
+cmu-mentor-bind-AlreadyPaired = These two are already paired.
+cmu-mentor-bind-Offline = Player not found, or one of them is offline.
+cmu-mentor-bind-NotPlaying = Both have to be alive, and a xeno or govfor.
+cmu-mentor-bind-OtherSide = They are on different sides and can't be paired.
+
 cmu-mentor-admin-title = CMUCN Mentors
 cmu-mentor-admin-summary = { $mentors } mentors, { $apprentices } apprentices, { $pairs } pairs
 cmu-mentor-admin-column-player = Player
@@ -66,12 +74,16 @@ cmu-mentor-admin-status-Away = Outside the matching area
 cmu-mentor-admin-status-Ready = In the matching area
 cmu-mentor-admin-status-body = { $status }: { $body }
 cmu-mentor-admin-none = None
+cmu-mentor-admin-bind = Pair these two
 cmu-mentor-admin-unbind = Unpair
 cmu-mentor-admin-sign-off-Mentor = Remove mentor
 cmu-mentor-admin-sign-off-Apprentice = Remove apprentice
 
 cmd-cmumentors-desc = Opens the mentor and apprentice window.
 cmd-cmumentors-help = Usage: cmumentors
+
+cmd-cmumentorbind-desc = Pairs a mentor with an apprentice, even if they were separated this round.
+cmd-cmumentorbind-help = Usage: cmumentorbind <mentor username> <apprentice username>
 
 cmu-mentor-chat-title = Mentorship chat
 cmu-mentor-chat-title-with = Mentorship chat: { $name }

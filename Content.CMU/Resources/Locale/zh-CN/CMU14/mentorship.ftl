@@ -24,6 +24,7 @@ cmu-mentor-type-RadioOperator = 无线电操作员
 cmu-mentor-type-Command = 指挥组
 cmu-mentor-type-Medical = 医疗组
 cmu-mentor-type-Flight = 飞行组
+cmu-mentor-type-None = 其他职业
 
 cmu-mentor-bound-mentor = 你的学徒是 { $name }（{ $type }），目前位置：{ $area }。
 cmu-mentor-bound-apprentice = 你的导师是 { $name }，目前位置：{ $area }。
@@ -50,6 +51,13 @@ cmu-mentor-admin-assign-types = 导师接受的学徒类型
 cmu-mentor-admin-make-mentor = 设为导师
 cmu-mentor-admin-make-apprentice = 设为学徒
 
+cmu-mentor-bind-Bound = 已绑定。
+cmu-mentor-bind-SamePlayer = 导师和学徒不能是同一个人。
+cmu-mentor-bind-AlreadyPaired = 这两人已经绑定了。
+cmu-mentor-bind-Offline = 找不到玩家，或其中一人不在线。
+cmu-mentor-bind-NotPlaying = 两人都必须活着，并且是异形或政府军。
+cmu-mentor-bind-OtherSide = 两人不在同一阵营，不能绑定。
+
 cmu-mentor-admin-title = CMUCN 导师
 cmu-mentor-admin-summary = 导师 { $mentors } 人，学徒 { $apprentices } 人，已绑定 { $pairs } 对
 cmu-mentor-admin-column-player = 玩家
@@ -66,12 +74,16 @@ cmu-mentor-admin-status-Away = 不在匹配区域
 cmu-mentor-admin-status-Ready = 在匹配区域
 cmu-mentor-admin-status-body = { $status }：{ $body }
 cmu-mentor-admin-none = 无
+cmu-mentor-admin-bind = 绑定这两人
 cmu-mentor-admin-unbind = 解除绑定
 cmu-mentor-admin-sign-off-Mentor = 解除导师
 cmu-mentor-admin-sign-off-Apprentice = 解除学徒
 
 cmd-cmumentors-desc = 打开导师和学徒管理窗口。
 cmd-cmumentors-help = 用法：cmumentors
+
+cmd-cmumentorbind-desc = 直接绑定一名导师和一名学徒，本局解绑过的也可以。
+cmd-cmumentorbind-help = 用法：cmumentorbind <导师用户名> <学徒用户名>
 
 cmu-mentor-chat-title = 师徒聊天
 cmu-mentor-chat-title-with = 师徒聊天：{ $name }

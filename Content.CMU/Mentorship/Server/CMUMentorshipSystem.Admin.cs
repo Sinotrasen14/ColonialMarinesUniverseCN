@@ -6,6 +6,18 @@ using Robust.Shared.Player;
 
 namespace Content.Server.CMU14.Mentorship;
 
+/// <summary>What came of an admin pairing two players. The names are used in localization.</summary>
+public enum CMUMentorBindResult : byte
+{
+    Bound,
+    SamePlayer,
+    AlreadyPaired,
+    Offline,
+    /// <summary>One of them is dead, a ghost, in the lobby, or neither a xeno nor govfor.</summary>
+    NotPlaying,
+    OtherSide,
+}
+
 public sealed partial class CMUMentorshipSystem
 {
     /// <summary>Everyone signed up, mentors first.</summary>
@@ -92,6 +104,46 @@ public sealed partial class CMUMentorshipSystem
 
         _checks[user] = _timing.CurTime;
         return true;
+    }
+
+    /// <summary>
+    ///     Pairs two players on an admin's word, wherever they are, even if they were separated this round. Signs them
+    ///     up if need be, and ends the pairs they are in.
+    /// </summary>
+    public CMUMentorBindResult TryBind(NetUserId mentor, NetUserId apprentice)
+    {
+        if (mentor == apprentice)
+            return CMUMentorBindResult.SamePlayer;
+
+        if (TryGetBinding(mentor, out var current) && current.Mentor == mentor && current.Apprentice == apprentice)
+            return CMUMentorBindResult.AlreadyPaired;
+
+        if (!_players.TryGetSessionById(mentor, out var mentorSession) || mentorSession.Status == SessionStatus.Disconnected ||
+            !_players.TryGetSessionById(apprentice, out var apprenticeSession) || apprenticeSession.Status == SessionStatus.Disconnected)
+            return CMUMentorBindResult.Offline;
+
+        if (Plays(mentorSession) is not { } mentorPlays || Plays(apprenticeSession) is not { } apprenticePlays)
+            return CMUMentorBindResult.NotPlaying;
+
+        // They are shown where the other is.
+        if (mentorPlays.Xeno != apprenticePlays.Xeno)
+            return CMUMentorBindResult.OtherSide;
+
+        foreach (var user in new[] { mentor, apprentice })
+        {
+            if (TryGetBinding(user, out var old))
+                Unbind(old);
+        }
+
+        var type = CMUMentorMatcher.Narrowest(apprenticePlays.Type);
+        if (_signUps.Find(s => s.User == mentor)?.Role != CMUMentorRole.Mentor)
+            TrySignUp(mentorSession, CMUMentorRole.Mentor, type == CMUApprenticeTypes.None ? CMUApprenticeTypes.All : type);
+        if (_signUps.Find(s => s.User == apprentice)?.Role != CMUMentorRole.Apprentice)
+            TrySignUp(apprenticeSession, CMUMentorRole.Apprentice, CMUApprenticeTypes.None);
+
+        _separated.Remove((mentor, apprentice));
+        Bind(new CMUMentorBinding(mentor, apprentice, type));
+        return CMUMentorBindResult.Bound;
     }
 
     public string? GetSignedUpName(NetUserId user) => _signUps.Find(s => s.User == user)?.Name;

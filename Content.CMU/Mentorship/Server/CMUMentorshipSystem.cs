@@ -55,7 +55,7 @@ public sealed partial class CMUMentorshipSystem : EntitySystem
     private readonly List<SignUp> _signUps = new();
     private readonly List<CMUMentorBinding> _bindings = new();
     private readonly Dictionary<NetUserId, TimeSpan> _checks = new();
-    /// <summary>Pairs an admin broke up this round.</summary>
+    /// <summary>Pairs broken up this round. Only an admin can pair them again.</summary>
     private readonly HashSet<(NetUserId Mentor, NetUserId Apprentice)> _separated = new();
 
     private sealed record SignUp(NetUserId User, string Name, CMUMentorRole Role, CMUApprenticeTypes Types);

@@ -111,6 +111,6 @@ public static class CMUMentorMatcher
     }
 
     /// <summary>Those in the flight group are in the command group too, but are best described by the former.</summary>
-    private static CMUApprenticeTypes Narrowest(CMUApprenticeTypes plays) =>
+    public static CMUApprenticeTypes Narrowest(CMUApprenticeTypes plays) =>
         (plays & CMUApprenticeTypes.Flight) != 0 ? CMUApprenticeTypes.Flight : plays;
 }

@@ -24,6 +24,7 @@ public sealed class CMUMentorshipEui : BaseEui
         _window.OnClose += OnWindowClosed;
         _window.OnRemove += OnRemove;
         _window.OnAssign += OnAssign;
+        _window.OnBind += OnBind;
         _window.OpenCentered();
     }
 
@@ -41,6 +42,7 @@ public sealed class CMUMentorshipEui : BaseEui
         _window.OnClose -= OnWindowClosed;
         _window.OnRemove -= OnRemove;
         _window.OnAssign -= OnAssign;
+        _window.OnBind -= OnBind;
         _window.Close();
         _window = null;
     }
@@ -49,6 +51,8 @@ public sealed class CMUMentorshipEui : BaseEui
     private void OnRemove(NetUserId user, bool signOff) => SendMessage(new CMUMentorshipRemoveMsg(user, signOff));
     private void OnAssign(NetUserId user, CMUMentorRole role, CMUApprenticeTypes types) =>
         SendMessage(new CMUMentorshipAssignMsg(user, role, types));
+    private void OnBind(NetUserId mentor, NetUserId apprentice) =>
+        SendMessage(new CMUMentorshipBindMsg(mentor, apprentice));
 }
 
 public sealed class CMUMentorshipWindow : DefaultWindow
@@ -56,11 +60,17 @@ public sealed class CMUMentorshipWindow : DefaultWindow
     /// <summary>The player, and whether to take them off the list or only break up their pair.</summary>
     public event Action<NetUserId, bool>? OnRemove;
     public event Action<NetUserId, CMUMentorRole, CMUApprenticeTypes>? OnAssign;
+    /// <summary>The mentor and the apprentice to pair.</summary>
+    public event Action<NetUserId, NetUserId>? OnBind;
 
     private readonly Label _summary = new() { StyleClasses = { "LabelKeyText" } };
     // GridContainer swaps the two separations when it places its children, so keep them equal.
     private readonly GridContainer _table = new() { Columns = 7, HSeparationOverride = 8, VSeparationOverride = 8 };
     private List<CMUMentorEntry>? _entries;
+
+    private readonly PersonPicker _mentors = new();
+    private readonly PersonPicker _apprentices = new();
+    private readonly Button _bind = new() { Text = Loc.GetString("cmu-mentor-admin-bind"), Disabled = true };
 
     private readonly Label _picked = new() { ClipText = true };
     private readonly Dictionary<CMUApprenticeTypes, CheckBox> _types = new();
@@ -88,11 +98,35 @@ public sealed class CMUMentorshipWindow : DefaultWindow
                     {
                         _summary,
                         new ScrollContainer { HorizontalExpand = true, VerticalExpand = true, Children = { _table } },
+                        CreateBind(),
                     },
                 },
                 CreateAssign(),
             },
         });
+    }
+
+    /// <summary>Where an admin pairs two of those signed up.</summary>
+    private Control CreateBind()
+    {
+        _bind.OnPressed += _ =>
+        {
+            if (_mentors.Picked is { } mentor && _apprentices.Picked is { } apprentice)
+                OnBind?.Invoke(mentor, apprentice);
+        };
+        return new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            SeparationOverride = 6,
+            Children =
+            {
+                new Label { Text = Loc.GetString("cmu-mentor-admin-role-Mentor") },
+                _mentors,
+                new Label { Text = Loc.GetString("cmu-mentor-admin-role-Apprentice") },
+                _apprentices,
+                _bind,
+            },
+        };
     }
 
     /// <summary>Where an admin picks an online player to sign up.</summary>
@@ -169,6 +203,10 @@ public sealed class CMUMentorshipWindow : DefaultWindow
         _summary.Text = Loc.GetString("cmu-mentor-admin-summary", ("mentors", mentors), ("apprentices", entries.Count - mentors),
             ("pairs", entries.Count(e => e.Role == CMUMentorRole.Mentor && e.Partner != null)));
 
+        _mentors.SetPeople(entries.Where(e => e.Role == CMUMentorRole.Mentor));
+        _apprentices.SetPeople(entries.Where(e => e.Role == CMUMentorRole.Apprentice));
+        _bind.Disabled = _mentors.Picked == null || _apprentices.Picked == null;
+
         _table.RemoveAllChildren();
         if (entries.Count == 0)
             return;
@@ -198,6 +236,40 @@ public sealed class CMUMentorshipWindow : DefaultWindow
         var signOff = new Button { Text = Loc.GetString("cmu-mentor-admin-sign-off-" + entry.Role) };
         signOff.OnPressed += _ => OnRemove?.Invoke(entry.User, true);
         _table.AddChild(signOff);
+    }
+
+    /// <summary>A drop-down of players that keeps its choice when the list changes.</summary>
+    private sealed class PersonPicker : OptionButton
+    {
+        private List<(NetUserId User, string Name)> _people = new();
+
+        public NetUserId? Picked => _people.Count == 0 ? null : _people[SelectedId].User;
+
+        public PersonPicker()
+        {
+            HorizontalExpand = true;
+            Disabled = true;
+            OnItemSelected += args => SelectId(args.Id);
+        }
+
+        public void SetPeople(IEnumerable<CMUMentorEntry> entries)
+        {
+            // Filling it again would empty the list while it is open.
+            var people = entries.Select(e => (e.User, e.Name)).ToList();
+            if (_people.SequenceEqual(people))
+                return;
+
+            var picked = Picked;
+            Clear();
+            _people = people;
+            foreach (var (_, name) in people)
+                AddItem(name);
+
+            Disabled = people.Count == 0;
+            var index = people.FindIndex(p => p.User == picked);
+            if (index != -1)
+                SelectId(index);
+        }
     }
 
     private void AddText(string text) => _table.AddChild(new Label { Text = text });
