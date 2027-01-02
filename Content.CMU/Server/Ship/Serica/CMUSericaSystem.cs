@@ -427,6 +427,13 @@ public sealed partial class CMUSericaSystem : EntitySystem
                     Depart(ship);
                 break;
             case Withdrawn when !data.PursuitPending && !data.Resolved && now >= data.Deadline && _ticker.RunLevel == GameRunLevel.InRound:
+                // CNCMU: Nuclear War decides its own end.
+                if (_nuclear.TryHandleWithdrawal(out var resolved))
+                {
+                    data.Resolved = resolved;
+                    break;
+                }
+
                 // Let a surface detonation resolve before the final survivor count.
                 data.Resolved = true;
                 _stats.RecordWithdrawal(ShipSide(ship.Owner), false);
@@ -491,6 +498,10 @@ public sealed partial class CMUSericaSystem : EntitySystem
                 continue;
             earliest = Math.Min(earliest ?? seconds, seconds);
         }
+
+        // CNCMU: Nuclear War has its own bomb.
+        if (NuclearSeconds(data) is { } left && left <= 45)
+            earliest = Math.Min(earliest ?? left, left);
 
         if (earliest is { } delay)
         {

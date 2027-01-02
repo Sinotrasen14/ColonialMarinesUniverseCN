@@ -1087,6 +1087,7 @@ namespace Content.Server.CMU14.Round
             // Keep prototype IDs as vote data and leave the platoon's default ship untouched.
             var choices = possibleShips.Select(id => (ShipDisplayName(id), (object) id)).ToList();
             var offerSerica = govforPreset == DistressSignalPresetId ||
+                              Content.Shared.CMU14.NuclearWar.NuclearRules.IsNuclearWar(govforPreset) || // CNCMU
                               govforPreset == "Insurgency" && _selectedPlanetId == "AUPlanetShepherdsPride";
             if (offerSerica && !possibleShips.Contains("CMUSerica"))
                 choices.Add((ShipDisplayName("CMUSerica"), "CMUSerica"));

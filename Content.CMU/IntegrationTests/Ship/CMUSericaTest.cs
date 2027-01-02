@@ -2515,6 +2515,13 @@ public sealed class CMUSericaTest : CMUSericaMapTest
             Assert.That(round.ShipOptions(platoon.PossibleShips, "ForceOnForce").Select(o => o.data),
                 Is.EqualTo(standard));
             Assert.That(round.ShipOptions(platoon.PossibleShips, null).Select(o => o.data), Is.EqualTo(standard));
+            // CNCMU: both Nuclear War modes offer it, Crash does not.
+            foreach (var preset in new[] { "NuclearWar", "NuclearWarAI" })
+            {
+                Assert.That(round.ShipOptions(platoon.PossibleShips, preset).Count(o => (string) o.data == Serica.Id),
+                    Is.EqualTo(1), preset);
+            }
+            Assert.That(round.ShipOptions(platoon.PossibleShips, "Crash").Select(o => o.data), Is.EqualTo(standard));
         });
     }
 

@@ -118,6 +118,10 @@ public sealed partial class CMUSericaSystem
         if (TrafficConflict(ship, target) is { } conflict)
             return conflict;
 
+        // CNCMU: keep off what Nuclear War needs.
+        if (NuclearConflict(data, target) is { } nuclear)
+            return nuclear;
+
         foreach (var offset in data.ClearanceTiles)
         {
             var index = target + offset;
