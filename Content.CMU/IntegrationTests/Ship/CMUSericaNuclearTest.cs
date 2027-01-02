@@ -50,7 +50,7 @@ public sealed class CMUSericaNuclearTest : CMUSericaMapTest
 
     [TestCase(true)]
     [TestCase(false)]
-    public async Task ShipFleesTheBombAndTheBombDecidesTheRound(bool detonates)
+    public async Task OnlyTheCrewLaunchesAndTheBombDecidesTheRound(bool detonates)
     {
         await Server.WaitAssertion(() =>
         {
@@ -66,13 +66,16 @@ public sealed class CMUSericaNuclearTest : CMUSericaMapTest
             rule.Target = SEntMan.SpawnAttachedTo("CMUNuclearTarget", new EntityCoordinates(ship.Comp.Surface, 35.5f, 45.5f));
             rule.Deadline = Server.ResolveDependency<IGameTiming>().CurTime + TimeSpan.FromSeconds(30);
             Flight.Advance(ship, now += TimeSpan.FromSeconds(1));
-            Assert.That(ship.Comp.Emergency, Is.True);
+            Assert.That(Phase(ship), Is.EqualTo(Landed), "The bomb does not launch the ship");
+
+            ship.Comp.ForceRelaunch = true;
+            Flight.Advance(ship, now += TimeSpan.FromSeconds(1));
             Assert.That(Phase(ship), Is.EqualTo(Liftoff));
             Flight.Advance(ship, now = ship.Comp.Deadline);
             Assert.That(Phase(ship), Is.EqualTo(Withdrawn));
 
             // The round waits for the bomb.
-            Flight.Advance(ship, now = ship.Comp.Deadline);
+            Flight.Advance(ship, now += TimeSpan.FromSeconds(1));
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.InRound));
             Assert.That(ship.Comp.Resolved, Is.False);
 

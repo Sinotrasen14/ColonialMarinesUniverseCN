@@ -50,14 +50,4 @@ public sealed partial class CMUSericaSystem
 
         return null;
     }
-
-    /// <summary>Seconds left on Nuclear War's own bomb, unless it is aboard the ship.</summary>
-    private float? NuclearSeconds(CMUSericaFlightComponent data)
-    {
-        if (_nuclear.CountdownSeconds(out var bomb) is not { } seconds ||
-            Transform(bomb).GridUid is { } grid && data.Decks.Contains(grid))
-            return null;
-
-        return seconds;
-    }
 }

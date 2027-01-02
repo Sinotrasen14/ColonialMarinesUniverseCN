@@ -375,7 +375,8 @@ public sealed partial class CMUSericaSystem : EntitySystem
         {
             if (now >= data.SentryDeadline && data.Sentries.Count > 0)
                 RemoveSentries(data);
-            CheckEmergency(data, now);
+            // CNCMU: the ship only leaves on its crew's order, never by itself because of a bomb.
+            // CheckEmergency(data, now);
         }
 
         switch (deck.Phase)
@@ -498,10 +499,6 @@ public sealed partial class CMUSericaSystem : EntitySystem
                 continue;
             earliest = Math.Min(earliest ?? seconds, seconds);
         }
-
-        // CNCMU: Nuclear War has its own bomb.
-        if (NuclearSeconds(data) is { } left && left <= 45)
-            earliest = Math.Min(earliest ?? left, left);
 
         if (earliest is { } delay)
         {

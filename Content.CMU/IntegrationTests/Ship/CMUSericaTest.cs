@@ -2629,26 +2629,20 @@ public sealed class CMUSericaTest : CMUSericaMapTest
     }
 
     [Test]
-    public async Task SurfaceNukeBypassesChargeButDisarmingBeforeSealCancelsLaunch()
+    public async Task SurfaceNukeDoesNotLaunchTheShip() // CNCMU: upstream launches it 45 seconds before the blast
     {
         await Server.WaitAssertion(() =>
         {
             var ship = Load();
-            var now = TimeSpan.FromMinutes(25);
-            Flight.Advance(ship, now);
-            Flight.Advance(ship, now += TimeSpan.FromMinutes(3));
+            var now = TimeSpan.FromMinutes(16);
+            Assert.That(Flight.Order(ship, Designate, Target, now), Is.Null);
+            Assert.That(Flight.Order(ship, Descend, Target, now), Is.Null);
+            Flight.Advance(ship, now = ship.Comp.Deadline);
             Assert.That(Phase(ship), Is.EqualTo(Landed));
-            var bomb = SEntMan.SpawnAttachedTo("NuclearBomb", new EntityCoordinates(ship.Comp.Surface, new Vector2(35, 0)));
+            var bomb = SEntMan.SpawnAttachedTo("NuclearBomb", new EntityCoordinates(ship.Comp.Surface, 35.5f, 45.5f));
             var nukes = Server.System<NukeSystem>();
             nukes.ArmBomb(bomb);
-            nukes.SetRemainingTime(bomb, 46);
-            Flight.Advance(ship, now);
-            Assert.That(Phase(ship), Is.EqualTo(Landed));
-            nukes.SetRemainingTime(bomb, 45);
-            Flight.Advance(ship, now);
-            Assert.That(Phase(ship), Is.EqualTo(Liftoff));
-            Assert.That(ship.Comp.Deadline - now, Is.EqualTo(TimeSpan.FromSeconds(30)));
-            nukes.DisarmBomb(bomb);
+            nukes.SetRemainingTime(bomb, 30);
             Flight.Advance(ship, now + TimeSpan.FromSeconds(1));
             Assert.That(Phase(ship), Is.EqualTo(Landed));
         });

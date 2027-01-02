@@ -8,17 +8,6 @@ public sealed partial class NuclearWarSystem
     /// <summary>Whether Nuclear War runs, against players or the AI. Crash has its own ship.</summary>
     public bool IsWarRunning() => Active() is { Crash: false };
 
-    /// <summary>Seconds until the bomb goes off, or null while it does not count down.</summary>
-    public float? CountdownSeconds(out EntityUid bomb)
-    {
-        bomb = default;
-        if (BombRule() is not { Deadline: { } deadline, Target: { } target } || !Exists(target))
-            return null;
-
-        bomb = target;
-        return (float) Math.Max(0, (deadline - Timing.CurTime).TotalSeconds);
-    }
-
     /// <summary>
     ///     Decides what the carrier leaving for good means for the war; false when no war runs. A running countdown is
     ///     waited for. Once the bomb has gone off the round goes on, like with every other ship. Leaving without that
