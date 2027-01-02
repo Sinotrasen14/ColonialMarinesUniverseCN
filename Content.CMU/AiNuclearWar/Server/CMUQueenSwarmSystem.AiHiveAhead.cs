@@ -82,7 +82,7 @@ public sealed partial class CMUQueenSwarmSystem
             return;
 
         var here = _transform.ToCoordinates(way.Grid, _transform.GetMapCoordinates(member)).Position.Floored();
-        var nearest = int.MaxValue;
+        var nearest = float.MaxValue;
         var step = route.Step;
         for (var i = route.Step; i < Math.Min(route.Step + LookAheadSteps, way.Tiles.Count); i++)
         {
