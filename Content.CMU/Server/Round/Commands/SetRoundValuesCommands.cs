@@ -230,6 +230,7 @@ namespace Content.Server.CMU14.Round.Commands
             var protoMan = IoCManager.Resolve<IPrototypeManager>();
             return protoMan.EnumeratePrototypes<PlatoonPrototype>()
                 .SelectMany(p => p.PossibleShips)
+                .Append("CMUSerica") // CNCMU: voted for on its own, no platoon lists it
                 .Distinct()
                 .OrderBy(id => id)
                 .ToList();
