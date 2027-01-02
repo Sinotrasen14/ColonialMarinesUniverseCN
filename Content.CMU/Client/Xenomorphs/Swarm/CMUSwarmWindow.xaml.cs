@@ -68,10 +68,12 @@ public sealed partial class CMUSwarmWindow : DefaultWindow
 
     public void Update(CMUSwarmUiState state)
     {
-        var full = state.Members.Count >= CMUQueenSwarmComponent.MaxLivingMembers;
+        // CNCMU: it also summons builders.
+        var full = state.Members.Count >= CMUQueenSwarmComponent.MaxLivingMembers &&
+                   state.Builders >= CMUQueenSwarmComponent.MaxLivingBuilders;
         Summon.Disabled = full || state.CooldownSeconds > 0;
         Summon.Text = full
-            ? Loc.GetString("cmu-swarm-full", ("limit", CMUQueenSwarmComponent.MaxLivingMembers))
+            ? Loc.GetString("cmu-swarm-menu-full")
             : state.CooldownSeconds > 0
             ? Loc.GetString("cmu-swarm-menu-cooldown", ("seconds", state.CooldownSeconds))
             : Loc.GetString("cmu-swarm-menu-summon");

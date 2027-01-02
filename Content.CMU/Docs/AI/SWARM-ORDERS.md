@@ -36,6 +36,7 @@ Flags have no globally visible sprite. A client overlay draws them only for a lo
 
 ## Scheduling and resource limits
 
+- The summon action first asks whether to summon lessers or builders. Each hive can also have **20 living builders**, counted apart from lessers; both share the cooldown. Builders wall in the core and plant weeds on their own, run from enemies, take no orders and do not appear in the panel.
 - Each hive can summon at most **20 living swarm lessers**. A summon creates up to 15, filling only remaining slots. Dead/deleted units free their slots immediately; a full hive cannot spend the summon cooldown. Survivors retain their orders when replacements arrive.
 - At most 32 member decisions and 64 hostile-candidate checks per system update across hives. Unfinished batches resume next update. Completed batches wait the existing 0.5-second think interval.
 - Each observer senses at most once per second, examining at most eight candidates. Shared sightings are capped at 32 and expire after three seconds. Initial acquisition still requires line of sight.

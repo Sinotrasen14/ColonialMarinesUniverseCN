@@ -4,8 +4,8 @@ ent-CMUActionSwarmRules = 虫群行为与盟友
 ent-CMUActionSwarmMenu = 小型虫群
     .desc = 打开命令，用你的小型虫群进行召唤、守卫位置或护送异形。
 
-ent-CMUActionSummonSwarm = 召唤小型虫群
-    .desc = 在蜂巢核心处生成最多十五只 AI 小型虫，每个蜂巢最多二十只存活的小型虫。每十五分钟可使用一次。
+ent-CMUActionSummonSwarm = 召唤虫群
+    .desc = 在蜂巢核心处生成最多十五只 AI 小型虫或十五只 AI 建造虫，每个蜂巢每种最多存活二十只。每十五分钟可使用一次。
 
 ent-CMUActionGuardSwarm = 虫群守卫标记
     .desc = 命令你的小型虫移动到一个标记处，分散开来并守卫它。它们在击退附近敌人后会返回。
@@ -15,6 +15,9 @@ ent-CMUActionFollowSwarm = 虫群护送
 
 ent-CMUSwarmLesser = 小型虫群雄蜂
     .desc = 一只由蜂后指挥的小型、可消耗的雄蜂。
+
+ent-CMUSwarmBuilder = 虫群建造虫
+    .desc = 一只会自动加固蜂巢、遇敌就跑的雄蜂。
 
 ent-CMUSwarmGuardMarker = 虫群守卫标记
     .desc = 蜂后已命令她的小型虫群守卫此位置。

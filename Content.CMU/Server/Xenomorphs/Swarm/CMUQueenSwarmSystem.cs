@@ -49,6 +49,7 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
         InitializeOrders();
         InitializeBehavior();
         InitializeCombat();
+        InitializeBuilders(); // CNCMU
         SubscribeLocalEvent<CMUQueenSwarmComponent, MapInitEvent>(OnQueenInit);
         SubscribeLocalEvent<CMUQueenSwarmComponent, CMUSummonSwarmActionEvent>(OnSummon);
         SubscribeLocalEvent<CMUQueenSwarmComponent, CMUGuardSwarmActionEvent>(OnGuard);
@@ -94,32 +95,56 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
 
     private void OnSummon(Entity<CMUQueenSwarmComponent> ent, ref CMUSummonSwarmActionEvent args)
     {
-        if (args.Handled || !TryController(ent, out var hive, out var controller))
-            return;
+        // CNCMU start: the queen chooses first. The cooldown starts once she has.
+        if (!args.Handled && CanSummon(ent, out _, out _, out var controller))
+            AskWhatToSummon(ent, controller);
+    }
+
+    private bool CanSummon(EntityUid ent, out EntityUid hive, out EntityUid core, out CMUSwarmControllerComponent controller)
+    {
+        core = default;
+        if (!TryController(ent, out hive, out controller))
+            return false;
+        // CNCMU end
 
         if (controller.NextSummon > _timing.CurTime)
         {
             _popup.PopupCursor(Loc.GetString("cmu-swarm-cooldown"), ent);
-            return;
+            return false;
         }
 
-        if (_hive.GetHive(ent.Owner) is not { } hiveEntity || _hive.GetHiveCore(hiveEntity) is not { } core || TerminatingOrDeleted(core))
+        if (_hive.GetHive(ent) is not { } hiveEntity || _hive.GetHiveCore(hiveEntity) is not { } found || TerminatingOrDeleted(found))
         {
             _popup.PopupCursor(Loc.GetString("cmu-swarm-no-core"), ent);
-            return;
+            return false;
         }
+
+        core = found;
+        return true;
+    }
+
+    /// <summary>CNCMU: summons lessers or builders, each up to their own cap. Both share one cooldown.</summary>
+    public bool TrySummon(EntityUid ent, bool builders)
+    {
+        if (!CanSummon(ent, out var hive, out var core, out var controller))
+            return false;
 
         // Count survivors here as well as during AI maintenance: summons can arrive before
         // the next think, and dead or deleted members must immediately free their slots.
-        controller.Members.RemoveAll(member => TerminatingOrDeleted(member) || !_mobState.IsAlive(member));
-        var count = Math.Min(controller.SpawnCount, CMUQueenSwarmComponent.MaxLivingMembers - controller.Members.Count);
+        // CNCMU: builders have a cap of their own.
+        var living = builders ? LivingBuilders(controller) : LivingLessers(controller);
+        var limit = builders ? CMUQueenSwarmComponent.MaxLivingBuilders : CMUQueenSwarmComponent.MaxLivingMembers;
+        var count = Math.Min(controller.SpawnCount, limit - living);
         if (count <= 0)
         {
-            _popup.PopupCursor(Loc.GetString("cmu-swarm-full", ("limit", CMUQueenSwarmComponent.MaxLivingMembers)), ent);
-            return;
+            _popup.PopupCursor(Loc.GetString(builders ? "cmu-swarm-builders-full" : "cmu-swarm-full", ("limit", limit)), ent);
+            return false;
         }
 
-        for (var i = 0; i < count; i++)
+        if (builders)
+            SpawnBuilders(hive, core, controller, count);
+
+        for (var i = 0; !builders && i < count; i++)
         {
             var lesser = Spawn(controller.Lesser, Transform(core).Coordinates);
             _hive.SetHive(lesser, hive);
@@ -135,8 +160,15 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
 
         controller.NextSummon = _timing.CurTime + controller.Cooldown;
         // The queen's body may be off-screen while commanding through her eye.
-        _popup.PopupCursor(Loc.GetString("cmu-swarm-summoned", ("count", count)), ent);
-        args.Handled = true;
+        _popup.PopupCursor(Loc.GetString(builders ? "cmu-swarm-builders-summoned" : "cmu-swarm-summoned", ("count", count)), ent);
+        // CNCMU: using the action only opened the choice.
+        foreach (var action in _actions.GetActions(ent))
+        {
+            if (_actions.GetEvent(action) is CMUSummonSwarmActionEvent)
+                _actions.SetCooldown(action.AsNullable(), controller.Cooldown);
+        }
+
+        return true;
     }
 
     private bool CanCommandAt(EntityUid queen, EntityCoordinates coordinates)
@@ -165,7 +197,7 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
         order.Flags.Add(controller.Marker.Value);
         foreach (var member in controller.Members)
         {
-            if (!TerminatingOrDeleted(member) && _mobState.IsAlive(member))
+            if (!TerminatingOrDeleted(member) && _mobState.IsAlive(member) && !controller.Builders.Contains(member)) // CNCMU
                 SetOrder(member, GetAgent(member, controller), order);
         }
         ResetOrder(controller);
@@ -187,7 +219,8 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
         foreach (var member in selected)
         {
             if (!TerminatingOrDeleted(member) && _mobState.IsAlive(member) &&
-                _hive.FromSameHive(ent.Owner, member) && !HasComp<ActorComponent>(member))
+                _hive.FromSameHive(ent.Owner, member) && !HasComp<ActorComponent>(member) &&
+                !controller.Builders.Contains(member)) // CNCMU
                 SetOrder(member, GetAgent(member, controller), order);
         }
         commander.Pending = null;
@@ -251,6 +284,7 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
     public override void Update(float frameTime)
     {
         UpdateCommanders();
+        UpdateBuilders(); // CNCMU
         var budget = 32;
         var sightBudget = 64;
         var query = EntityQueryEnumerator<CMUSwarmControllerComponent>();

@@ -17,8 +17,7 @@ public sealed partial class CMUQueenSwarmSystem
             return false;
 
         var controller = EnsureComp<CMUSwarmControllerComponent>(hive);
-        controller.Members.RemoveAll(member => TerminatingOrDeleted(member) || !_mobState.IsAlive(member));
-        if (controller.Members.Count >= CMUQueenSwarmComponent.MaxLivingMembers)
+        if (LivingLessers(controller) >= CMUQueenSwarmComponent.MaxLivingMembers)
             return false;
 
         Enlist(hive, home, controller, Spawn(controller.Lesser, Transform(home).Coordinates));

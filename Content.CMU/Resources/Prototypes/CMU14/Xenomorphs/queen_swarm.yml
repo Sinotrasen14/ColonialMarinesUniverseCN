@@ -30,8 +30,8 @@
 - type: entity
   parent: ActionXenoBase
   id: CMUActionSummonSwarm
-  name: Summon lesser swarm
-  description: Spawn up to fifteen AI lessers at the hive core, with a maximum of twenty living lessers per hive. Usable every fifteen minutes.
+  name: Summon swarm
+  description: Spawn up to fifteen AI lessers or fifteen AI builders at the hive core, with a maximum of twenty of each per hive. Usable every fifteen minutes.
   components:
   - type: Action
     autoPopulate: false
@@ -112,6 +112,25 @@
     - ActionXenoRest
     - ActionLesserDronePlantWeeds
     - ActionXenoSecreteStructure
+
+# CNCMU: builds and plants weeds around the core on its own.
+- type: entity
+  parent: CMXenoDrone
+  id: CMUSwarmBuilder
+  name: swarm builder
+  description: A drone that fortifies the hive on its own and runs from enemies.
+  suffix: AI
+  components:
+  - type: CMUSwarmLesser
+  - type: CMUAiXeno
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Critical
+      180: Dead
+  - type: Xeno
+    contributesToVictory: false
+    countedInSlots: false
 
 - type: entity
   id: CMUSwarmGuardMarker

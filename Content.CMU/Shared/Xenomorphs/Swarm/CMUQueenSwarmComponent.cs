@@ -1,6 +1,7 @@
 using Content.Shared.Actions;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared.CMU14.Xenomorphs.Swarm;
 
@@ -8,6 +9,9 @@ namespace Content.Shared.CMU14.Xenomorphs.Swarm;
 public sealed partial class CMUQueenSwarmComponent : Component
 {
     public const int MaxLivingMembers = 20;
+
+    /// <summary>CNCMU: builders do not count against the lessers.</summary>
+    public const int MaxLivingBuilders = 20;
 
     /// <summary>Null follows the round mode (Distress Signal only); admins can override this per queen through VV.</summary>
     [DataField]
@@ -25,6 +29,14 @@ public sealed partial class CMUQueenSwarmComponent : Component
 public sealed partial class CMUSwarmLesserComponent : Component;
 
 public sealed partial class CMUSummonSwarmActionEvent : InstantActionEvent;
+
+/// <summary>CNCMU: the queen chose whether to summon builders or lessers.</summary>
+[Serializable, NetSerializable]
+public sealed class CMUSwarmSummonChosenEvent(bool builders)
+{
+    public readonly bool Builders = builders;
+}
+
 public sealed partial class CMUSwarmMenuActionEvent : InstantActionEvent;
 public sealed partial class CMUSwarmRulesActionEvent : InstantActionEvent;
 public sealed partial class CMUGuardSwarmActionEvent : WorldTargetActionEvent;

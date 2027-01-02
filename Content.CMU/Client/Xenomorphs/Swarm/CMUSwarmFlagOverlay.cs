@@ -22,7 +22,8 @@ public sealed class CMUSwarmFlagOverlay(IEntityManager entities, IPlayerManager 
         var query = entities.EntityQueryEnumerator<CMUSwarmOrderFlagComponent, TransformComponent>();
         while (query.MoveNext(out var flag, out var xform))
         {
-            if (flag.Hive != hive.Owner || xform.MapID != args.MapId)
+            // CNCMU: idle flags only tell builders where to work.
+            if (flag.Kind == CMUSwarmOrderKind.Idle || flag.Hive != hive.Owner || xform.MapID != args.MapId)
                 continue;
             var point = transform.GetWorldPosition(xform);
             if (!args.WorldAABB.Enlarged(11).Contains(point))

@@ -28,4 +28,12 @@ public sealed partial class CMUSwarmControllerComponent : Component
     public int Cursor;
     public int NextNumber;
     public TimeSpan NextMaintenance;
+
+    /// <summary>CNCMU: members that build on their own. The queen neither sees nor commands them.</summary>
+    public readonly List<EntityUid> Builders = new();
+    public readonly List<EntityUid> BuilderNodes = new();
+    public readonly CMUHiveBuildings Buildings = new();
+    public EntityUid? BuilderCore;
+    public CMUSwarmOrder? BuilderHome;
+    public TimeSpan NextBuild;
 }

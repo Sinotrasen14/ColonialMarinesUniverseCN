@@ -314,7 +314,8 @@ public sealed partial class CMUQueenSwarmSystem
         var distance = (_transform.ToMapCoordinates(stand).Position - _transform.GetMapCoordinates(member).Position).Length();
         builder.Deadline = _timing.CurTime + BuildWalkTime + TimeSpan.FromSeconds(distance / 2);
         var order = new CMUSwarmOrder { Kind = CMUSwarmOrderKind.Attack, Hunt = true };
-        order.Flags.Add(CreateFlag(hive, hive.Comp, CMUSwarmOrderKind.Guard, stand));
+        // Players of the hive need not see where each builder goes.
+        order.Flags.Add(CreateFlag(hive, hive.Comp, CMUSwarmOrderKind.Idle, stand));
         GiveHunt(member, order);
     }
 

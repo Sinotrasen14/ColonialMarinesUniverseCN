@@ -85,7 +85,7 @@ public sealed partial class CMUQueenSwarmSystem
         foreach (var net in args.Members)
         {
             if (!TryGetEntity(net, out var uid) || uid is not { } member || !unique.Add(member) ||
-                !controller.Members.Contains(member) || !_mobState.IsAlive(member) ||
+                !controller.Members.Contains(member) || controller.Builders.Contains(member) || !_mobState.IsAlive(member) ||
                 _hive.GetHive(member)?.Owner != hive || HasComp<ActorComponent>(member))
                 continue;
             commander.Selection.Add(member);
@@ -258,7 +258,7 @@ public sealed partial class CMUQueenSwarmSystem
         var members = new List<CMUSwarmMemberInfo>();
         foreach (var member in controller.Members)
         {
-            if (TerminatingOrDeleted(member) || !_mobState.IsAlive(member))
+            if (TerminatingOrDeleted(member) || !_mobState.IsAlive(member) || controller.Builders.Contains(member)) // CNCMU
                 continue;
             var agent = GetAgent(member, controller);
             members.Add(new CMUSwarmMemberInfo(GetNetEntity(member), agent.Number, agent.Squad,
@@ -266,7 +266,7 @@ public sealed partial class CMUQueenSwarmSystem
                 HasComp<XenoRestingComponent>(member), WorkRunning(member)));
         }
         _ui.SetUiState(queen, CMUSwarmUiKey.Key, new CMUSwarmUiState(members,
-            Math.Max(0, (int) Math.Ceiling((controller.NextSummon - _timing.CurTime).TotalSeconds))));
+            Math.Max(0, (int) Math.Ceiling((controller.NextSummon - _timing.CurTime).TotalSeconds)), LivingBuilders(controller)));
     }
 
     private void UpdateCommanders()

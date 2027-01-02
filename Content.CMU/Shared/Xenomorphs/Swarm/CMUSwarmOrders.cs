@@ -23,10 +23,12 @@ public sealed record CMUSwarmMemberInfo(NetEntity Entity, int Number, int Squad,
     CMUSwarmOrderKind Order, CMUSwarmAggression Aggression, bool Resting, bool Working);
 
 [Serializable, NetSerializable]
-public sealed class CMUSwarmUiState(List<CMUSwarmMemberInfo> members, int cooldownSeconds) : BoundUserInterfaceState
+public sealed class CMUSwarmUiState(List<CMUSwarmMemberInfo> members, int cooldownSeconds, int builders = 0) : BoundUserInterfaceState
 {
     public readonly List<CMUSwarmMemberInfo> Members = members;
     public readonly int CooldownSeconds = cooldownSeconds;
+    /// <summary>CNCMU: living builders, who are not among the members.</summary>
+    public readonly int Builders = builders;
 }
 
 [Serializable, NetSerializable]
