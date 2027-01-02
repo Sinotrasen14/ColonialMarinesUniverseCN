@@ -164,6 +164,18 @@ public sealed class CMUAiHiveTest : GameTest
     }
 
     [Test]
+    public async Task AiSoldiersFightTheHive()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var soldier = SEntMan.SpawnEntity("CMUExpeditionScavenger", map.GridCoords);
+            var xeno = SEntMan.SpawnEntity("CMXenoRunner", map.GridCoords);
+            Assert.That(Server.System<NpcFactionSystem>().GetNearbyHostiles(soldier, 5), Does.Contain(xeno));
+        });
+    }
+
+    [Test]
     public async Task FightersUseTheirAbilities()
     {
         var map = await Pair.CreateTestMap();
