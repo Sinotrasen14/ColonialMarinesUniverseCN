@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Emote;
 using Content.Shared._RMC14.Slow;
@@ -136,6 +137,7 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
 
         //Now mobs
         EntityUid? hitEnt = null;
+        var piercing = CompOrNull<CMUMutationDeepSlashComponent>(xeno)?.ArmorPiercing ?? 0; // CMU14
         foreach (var victim in _mobs)
         {
             if (!_interaction.InRangeUnobstructed(xeno.Owner, victim, xeno.Comp.Range + 0.5f))
@@ -144,7 +146,7 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
             if (hitEnt == null)
                 hitEnt = victim;
 
-            var change = _damage.TryChangeDamage(victim, xeno.Comp.Damage, origin: xeno, tool: xeno);
+            var change = _damage.TryChangeDamage(victim, xeno.Comp.Damage, origin: xeno, tool: xeno, armorPiercing: piercing); // CMU14: mutations
 
             if (xeno.Comp.Bloodloss > FixedPoint2.Zero && TryComp<BloodstreamComponent>(victim, out var bloodstream))  
     _bloodstream.TryModifyBloodLevel((victim, bloodstream), -xeno.Comp.Bloodloss); // CMU14 Bloodletter Venetor Bloodloss

@@ -328,7 +328,7 @@ public sealed partial class SharedXenoConstructionSystem : EntitySystem
         if (!_xenoWeeds.CanPlaceWeedsPopup(xeno, grid, coordinates, args.LimitDistance))
             return;
 
-        if (!_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, args.PlasmaCost))
+        if (!_xenoPlasma.TryRemovePlasmaPopup(xeno.Owner, CMUWeedCost(xeno, args.PlasmaCost))) // CMU14: mutations
             return;
 
         args.Handled = true;

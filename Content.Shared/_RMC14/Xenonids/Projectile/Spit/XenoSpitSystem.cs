@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Armor;
 using Content.Shared._RMC14.Atmos;
@@ -313,6 +314,9 @@ public sealed partial class XenoSpitSystem : EntitySystem
         charging.ExpiresAt = _timing.CurTime + xeno.Comp.Duration;
         charging.Armor = xeno.Comp.Armor;
         charging.Speed = xeno.Comp.Speed;
+        // CMU14: the Hit and Run mutation gives up the stronger spit.
+        if (HasComp<CMUMutationHitAndRunComponent>(xeno))
+            charging.FiredProjectile = true;
         Dirty(xeno, charging);
 
         _movementSpeed.RefreshMovementSpeedModifiers((xeno.Owner, null));

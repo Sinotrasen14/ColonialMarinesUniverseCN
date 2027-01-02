@@ -1,4 +1,5 @@
 using Content.Server._RMC14.Atmos;
+using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Armor;
 using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stun;
@@ -6,13 +7,16 @@ using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Bombard;
 using Content.Shared._RMC14.Xenonids.Fling;
 using Content.Shared._RMC14.Xenonids.Fortify;
+using Content.Shared._RMC14.Xenonids.Hide;
 using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared._RMC14.Xenonids.Plasma;
+using Content.Shared._RMC14.Xenonids.Projectile.Spit.Charge;
 using Content.Shared._RMC14.Xenonids.Stomp;
 using Content.Shared._RMC14.Xenonids.Sweep;
 using Content.Shared._RMC14.Xenonids.Walker;
 using Content.Shared._RMC14.Xenonids.Weeds;
 using Content.Shared._RMC14.Xenonids.Zoom;
+using Content.Shared.Actions;
 using Content.Shared.CMU;
 using Content.Shared.CMU14.XenoMutations;
 using Content.Shared.Damage.Systems;
@@ -28,6 +32,7 @@ namespace Content.Server.CMU14.XenoMutations;
 /// </summary>
 public sealed partial class CMUCasteMutationsSystem : EntitySystem
 {
+    [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private CMArmorSystem _armor = default!;
     [Dependency] private XenoBombardSystem _bombard = default!;
     [Dependency] private DamageableSystem _damageable = default!;
@@ -36,10 +41,12 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     [Dependency] private RMCFlammableSystem _flammable = default!;
     [Dependency] private XenoFlingSystem _fling = default!;
     [Dependency] private XenoFortifySystem _fortify = default!;
+    [Dependency] private XenoHideSystem _hide = default!;
     [Dependency] private XenoLeapSystem _leap = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private XenoPlasmaSystem _plasma = default!;
+    [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
     [Dependency] private RMCSlowSystem _slow = default!;
     [Dependency] private XenoStompSystem _stomp = default!;
     [Dependency] private XenoTailSweepSystem _sweep = default!;
@@ -61,6 +68,12 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         SubscribeLocalEvent<CMUMutationHeadSlamComponent, XenoLeapHitEvent>(OnHeadSlamHit);
 
         SubscribeLocalEvent<CMUMutationPounceSlashComponent, XenoLeapHitEvent>(OnPounceSlashHit);
+
+        SubscribeLocalEvent<CMUMutationSneakAttackComponent, ComponentStartup>((_, comp, _) => comp.Since = _timing.CurTime);
+        SubscribeLocalEvent<CMUMutationSneakAttackComponent, XenoLeapHitEvent>(OnSneakAttackHit);
+
+        SubscribeLocalEvent<CMUMutationHitAndRunComponent, ComponentStartup>((uid, comp, _) => ScaleChargeSpitDelay(uid, comp.CooldownMultiplier));
+        SubscribeLocalEvent<CMUMutationHitAndRunComponent, ComponentShutdown>((uid, comp, _) => ScaleChargeSpitDelay(uid, 1 / comp.CooldownMultiplier));
 
         SubscribeLocalEvent<CMUMutationHipFireComponent, ComponentStartup>((uid, comp, _) => ScaleBombardDelay(uid, comp.DelayMultiplier));
         SubscribeLocalEvent<CMUMutationHipFireComponent, ComponentShutdown>((uid, comp, _) => ScaleBombardDelay(uid, 1 / comp.DelayMultiplier));
@@ -99,6 +112,13 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
             armor.Active = active;
             Dirty(uid, armor);
             _armor.UpdateArmorValue((uid, null));
+        }
+
+        var sneaks = EntityQueryEnumerator<CMUMutationSneakAttackComponent>();
+        while (sneaks.MoveNext(out var uid, out var sneak))
+        {
+            if (!TryComp(uid, out XenoHideComponent? hide) || !hide.Hiding)
+                sneak.Since = now;
         }
 
         var sweats = EntityQueryEnumerator<CMUMutationAcidSweatComponent>();
@@ -180,11 +200,35 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
 
         var tiles = Math.Max(0, MathF.Floor(distance) - 1);
         var multiplier = ent.Comp.SlashMultiplier * (1 - ent.Comp.LossPerTile * tiles);
-        if (multiplier <= 0)
+        if (multiplier > 0)
+            Slash(ent, args.Hit, multiplier);
+    }
+
+    private void OnSneakAttackHit(Entity<CMUMutationSneakAttackComponent> ent, ref XenoLeapHitEvent args)
+    {
+        if (!TryComp(ent, out XenoHideComponent? hide) || !hide.Hiding || _timing.CurTime - ent.Comp.Since < ent.Comp.Delay)
             return;
 
-        var damage = _xeno.TryApplyXenoSlashDamageMultiplier(args.Hit, _melee.GetDamage(ent, ent) * multiplier);
-        _damageable.TryChangeDamage(args.Hit, damage, origin: ent, tool: ent);
+        Slash(ent, args.Hit, ent.Comp.SlashMultiplier);
+        _hide.CMUReveal((ent, hide));
+    }
+
+    private void Slash(EntityUid xeno, EntityUid target, float multiplier)
+    {
+        var damage = _xeno.TryApplyXenoSlashDamageMultiplier(target, _melee.GetDamage(xeno, xeno) * multiplier);
+        _damageable.TryChangeDamage(target, damage, origin: xeno, tool: xeno);
+    }
+
+    private void ScaleChargeSpitDelay(EntityUid uid, float multiplier)
+    {
+        if (TerminatingOrDeleted(uid))
+            return;
+
+        foreach (var action in _rmcActions.GetActionsWithEvent<XenoChargeSpitActionEvent>(uid))
+        {
+            if (action.Comp.UseDelay is { } delay)
+                _actions.SetUseDelay(action.AsNullable(), delay * multiplier);
+        }
     }
 
     private void ScaleBombardDelay(EntityUid uid, float multiplier)

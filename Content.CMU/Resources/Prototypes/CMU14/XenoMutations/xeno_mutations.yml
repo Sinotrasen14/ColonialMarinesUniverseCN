@@ -394,3 +394,89 @@
   components:
   - type: CMUMutationAcidSweat
     plasmaCost: 15
+
+- type: cmuXenoMutation
+  id: CMUMutationDeepSlash
+  name: cmu-mutation-deep-slash
+  description: cmu-mutation-deep-slash-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoRavager
+  components:
+  - type: CMUMutationDeepSlash
+    armorPiercing: 15
+
+- type: cmuXenoMutation
+  id: CMUMutationSneakAttack
+  name: cmu-mutation-sneak-attack
+  description: cmu-mutation-sneak-attack-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationSneakAttack
+    slashMultiplier: 1.25
+    delay: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationHitAndRun
+  name: cmu-mutation-hit-and-run
+  description: cmu-mutation-hit-and-run-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoSpitter
+  components:
+  - type: CMUMutationHitAndRun
+    cooldownMultiplier: 0.6
+
+- type: cmuXenoMutation
+  id: CMUMutationWeedSpecialist
+  name: cmu-mutation-weed-specialist
+  description: cmu-mutation-weed-specialist-desc
+  category: Utility
+  cost: 5
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationWeedCost
+    costMultiplier: 0.65
+
+- type: cmuXenoMutation
+  id: CMUMutationZoomies
+  name: cmu-mutation-zoomies
+  description: cmu-mutation-zoomies-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoWarrior
+  components:
+  - type: CMUMutationZoomies
+    speedMultiplier: 1.15
+    armorLoss: 15
+
+- type: cmuXenoMutation
+  id: CMUMutationFriendlyToss
+  name: cmu-mutation-friendly-toss
+  description: cmu-mutation-friendly-toss-desc
+  category: Utility
+  cost: 5
+  castes:
+  - CMXenoWarrior
+  components:
+  - type: CMUMutationFriendlyFling
+    cooldownMultiplier: 0.25
+
+- type: cmuXenoMutation
+  id: CMUMutationFriendlyCrest
+  name: cmu-mutation-friendly-crest
+  description: cmu-mutation-friendly-crest-desc
+  category: Utility
+  cost: 5
+  castes:
+  - RMCXenoCrusherCharger
+  components:
+  - type: CMUMutationFriendlyFling
+    cooldownMultiplier: 0.5

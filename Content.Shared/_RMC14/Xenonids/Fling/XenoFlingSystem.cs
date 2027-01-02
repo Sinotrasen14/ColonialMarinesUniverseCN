@@ -50,6 +50,14 @@ public sealed partial class XenoFlingSystem : EntitySystem
 
     private void OnXenoFlingAction(Entity<XenoFlingComponent> xeno, ref XenoFlingActionEvent args)
     {
+        // CMU14 Begin: mutations
+        if (!args.Handled && CMUCanFlingAlly(xeno, args.Target))
+        {
+            CMUFlingAlly(xeno, args);
+            return;
+        }
+        // CMU14 End
+
         if (!_xeno.CanAbilityAttackTarget(xeno, args.Target))
             return;
 
