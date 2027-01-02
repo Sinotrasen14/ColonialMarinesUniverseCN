@@ -45,7 +45,7 @@ public abstract partial class SharedRMCActionsSystem : EntitySystem
             ActivateSharedCooldown((ent, ent), args.Performer);
     }
 
-    public void ActivateSharedCooldown(Entity<ActionSharedCooldownComponent?> action, EntityUid performer)
+    public void ActivateSharedCooldown(Entity<ActionSharedCooldownComponent?> action, EntityUid performer, float multiplier = 1) // CMU14: multiplier
     {
         if (!Resolve(action, ref action.Comp, false))
             return;
@@ -60,7 +60,7 @@ public abstract partial class SharedRMCActionsSystem : EntitySystem
 
             // Same ID or primary ID found in subset of other action's ids
             if ((shared.Id != null && shared.Id == action.Comp.Id) || (action.Comp.Id != null && shared.Ids.Contains(action.Comp.Id.Value)))
-                _actions.SetIfBiggerCooldown(actionId, action.Comp.Cooldown);
+                _actions.SetIfBiggerCooldown(actionId, action.Comp.Cooldown * multiplier);
         }
     }
 

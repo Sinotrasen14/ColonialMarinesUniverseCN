@@ -51,7 +51,7 @@ public abstract partial class SharedXenoResinHoleSystem : EntitySystem
             return false;
         }
 
-        if (resinHole.Comp.TrapPrototype is not null)
+        if (resinHole.Comp.TrapPrototype is not null && !CMUHasRoom(resinHole)) // CMU14: mutations
         {
             _popup.PopupEntity(Loc.GetString("cm-xeno-construction-resin-hole-full"), resinHole, user);
             return false;
@@ -106,7 +106,7 @@ public abstract partial class SharedXenoResinHoleSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        if (resinHole.Comp.TrapPrototype != null)
+        if (resinHole.Comp.TrapPrototype != null && !CMUHasRoom(resinHole)) // CMU14: mutations
             return;
 
         SetTrapType(resinHole, XenoResinHoleComponent.ParasitePrototype);
@@ -135,6 +135,7 @@ public abstract partial class SharedXenoResinHoleSystem : EntitySystem
     protected void SetTrapType(Entity<XenoResinHoleComponent> resinHole, string? newTrapPrototype)
     {
         resinHole.Comp.TrapPrototype = newTrapPrototype;
+        CMUCountParasite(resinHole, newTrapPrototype); // CMU14: mutations
         if (TryComp(resinHole.Owner, out XenoAnnounceStructureDestructionComponent? structureDestructionComp))
         {
             structureDestructionComp.StructureName = GetTrapTypeName(resinHole);

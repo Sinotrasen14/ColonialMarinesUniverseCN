@@ -547,6 +547,172 @@ public sealed partial class CMUMutationResinSplashComponent : Component
     public TimeSpan NextSplash;
 }
 
+/// <summary>Leapfrog: thrown parasites recover sooner and attack earlier.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationLeapfrogComponent : Component
+{
+    [DataField]
+    public float DelayMultiplier = 0.7f;
+}
+
+/// <summary>Claw Delivered: eggs this xeno plants open faster, and their parasites need less time to attach.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationClawDeliveredComponent : Component
+{
+    [DataField]
+    public float DelayMultiplier = 0.5f;
+}
+
+/// <summary>An egg planted by a xeno with Claw Delivered.</summary>
+[RegisterComponent]
+public sealed partial class CMUQuickEggComponent : Component
+{
+    [DataField]
+    public float DelayMultiplier = 1;
+}
+
+/// <summary>Swarm Trap: resin holes this xeno digs hold more parasites, which together stun for less time.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationSwarmTrapComponent : Component
+{
+    [DataField]
+    public int ExtraParasites = 2;
+}
+
+/// <summary>A resin hole dug by a xeno with Swarm Trap.</summary>
+[RegisterComponent]
+public sealed partial class CMUSwarmHoleComponent : Component
+{
+    [DataField]
+    public int Capacity = 1;
+
+    [DataField]
+    public int Parasites;
+}
+
+/// <summary>
+///     Borrowed Time: a runner stays up longer after losing all its health, but is slow and cannot attack until then.
+///     It works once until the runner is fully healed.
+/// </summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class CMUMutationBorrowedTimeComponent : Component
+{
+    [DataField]
+    public TimeSpan ExtraTime = TimeSpan.FromSeconds(2);
+
+    [DataField, AutoNetworkedField]
+    public float SpeedMultiplier = 0.6f;
+
+    [AutoNetworkedField]
+    public bool Active;
+
+    [AutoNetworkedField]
+    public bool Spent;
+}
+
+/// <summary>Ingrained Evasion: a runner always has some evasion instead of a lot of it after heavy damage.</summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class CMUMutationIngrainedEvasionComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public FixedPoint2 Evasion = 30;
+}
+
+/// <summary>Passing Glance: while its evasion is active, a runner dazes standing enemies it runs past.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationPassingGlanceComponent : Component
+{
+    [DataField]
+    public float Range = 0.7f;
+
+    [DataField]
+    public TimeSpan Daze = TimeSpan.FromSeconds(3);
+
+    /// <summary>Who this evasion has already dazed.</summary>
+    public readonly HashSet<EntityUid> Dazed = new();
+}
+
+/// <summary>Debilitating Strike: a pounce from invisibility slashes instead of stunning.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationDebilitatingStrikeComponent : Component
+{
+    [DataField]
+    public float SlashMultiplier = 1.5f;
+}
+
+/// <summary>Ambush: attacks after some time spent invisible pierce armor. Turning invisible costs more.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationAmbushComponent : Component
+{
+    [DataField]
+    public int ArmorPiercing = 22;
+
+    [DataField]
+    public TimeSpan Delay = TimeSpan.FromSeconds(3);
+
+    [DataField]
+    public FixedPoint2 ExtraCost = 40;
+}
+
+/// <summary>Maul: every pounce slashes instead of stunning, and can be used more often.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationMaulComponent : Component
+{
+    [DataField]
+    public float SlashMultiplier = 1;
+
+    [DataField]
+    public float CooldownMultiplier = 0.5f;
+}
+
+/// <summary>Onslaught: a ravager can charge again much sooner, but an empowered charge no longer stuns.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationOnslaughtComponent : Component
+{
+    [DataField]
+    public float CooldownMultiplier = 0.15f;
+}
+
+/// <summary>Super Cut: Scissor Cut hits in all directions after a short delay.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationSuperCutComponent : Component
+{
+    [DataField]
+    public TimeSpan Delay = TimeSpan.FromSeconds(0.4);
+}
+
+/// <summary>Rapid Fire: Bombard shoots faster globs with small, thin clouds, and recharges sooner.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationRapidFireComponent : Component
+{
+    [DataField]
+    public float SpeedMultiplier = 2;
+
+    [DataField]
+    public float CooldownMultiplier = 0.4f;
+
+    /// <summary>What is shot in place of each glob.</summary>
+    [DataField]
+    public Dictionary<EntProtoId, EntProtoId> Globs = new()
+    {
+        ["XenoBombardAcidProjectile"] = "CMUXenoBombardAcidFast",
+        ["XenoBombardNeurotoxinProjectile"] = "CMUXenoBombardNeurotoxinFast",
+    };
+}
+
+/// <summary>Gaseous Spray: sprayed acid also leaves thin gas of the kind Bombard is set to.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationGaseousSprayComponent : Component
+{
+    /// <summary>The gas for each glob.</summary>
+    [DataField]
+    public Dictionary<EntProtoId, EntProtoId> Gases = new()
+    {
+        ["XenoBombardAcidProjectile"] = "CMUSmokeAcidTrail",
+        ["XenoBombardNeurotoxinProjectile"] = "CMUSmokeNeurotoxinTrail",
+    };
+}
+
 public enum CMUMutationArmorCondition : byte
 {
     /// <summary>Tough Rock: after standing still for the delay.</summary>

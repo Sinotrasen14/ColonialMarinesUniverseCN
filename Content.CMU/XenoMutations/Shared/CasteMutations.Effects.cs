@@ -1,14 +1,19 @@
 using Content.Shared.CMU14.Movement;
 using Content.Shared.Damage;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Movement.Systems;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Content.Shared._RMC14.Entrenching;
+using Content.Shared._RMC14.Evasion;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Xenonids.Charge;
+using Content.Shared._RMC14.Xenonids.CriticalGrace;
 using Content.Shared._RMC14.Xenonids.Dodge;
 using Content.Shared._RMC14.Xenonids.Sentinel;
 using Content.Shared.Climbing.Components;
 using Content.Shared.Weapons.Melee.Events;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Events;
 
 namespace Content.Shared.CMU14.XenoMutations;
@@ -16,12 +21,19 @@ namespace Content.Shared.CMU14.XenoMutations;
 /// <summary>The caste mutations that change a xeno's own attacks, which both sides predict.</summary>
 public sealed partial class CMUCasteMutationEffectsSystem : EntitySystem
 {
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
+    [Dependency] private INetManager _net = default!;
+
     public override void Initialize()
     {
         SubscribeLocalEvent<CMUMutationAcidicSlasherComponent, GetMeleeDamageEvent>(OnSlasherGetDamage);
         SubscribeLocalEvent<CMUMutationAcidicSlasherComponent, GetMeleeAttackRateEvent>(OnSlasherGetRate);
         SubscribeLocalEvent<CMUMutationImbuedClawsComponent, GetMeleeDamageEvent>(OnImbuedGetDamage);
         SubscribeLocalEvent<CMUMutationEbbAndFlowComponent, PreventCollideEvent>(OnEbbPreventCollide);
+        SubscribeLocalEvent<CMUMutationIngrainedEvasionComponent, EvasionRefreshModifiersEvent>(OnIngrainedGetEvasion);
+        SubscribeLocalEvent<CMUMutationBorrowedTimeComponent, GetCriticalGraceTimeEvent>(OnBorrowedGetGrace);
+        SubscribeLocalEvent<CMUMutationBorrowedTimeComponent, AttackAttemptEvent>(OnBorrowedAttack);
+        SubscribeLocalEvent<CMUMutationBorrowedTimeComponent, RefreshMovementSpeedModifiersEvent>(OnBorrowedRefreshSpeed);
         SubscribeLocalEvent<CMUMutationFullyAcidComponent, GetMeleeDamageEvent>(OnFullyAcidGetDamage);
         SubscribeLocalEvent<CMUMutationUnstoppableComponent, KnockDownAttemptEvent>(OnUnstoppableKnockdown);
         SubscribeLocalEvent<CMUMutationUnstoppableComponent, BeforeStatusEffectAddedEvent>(OnUnstoppableStatus);
@@ -33,6 +45,38 @@ public sealed partial class CMUCasteMutationEffectsSystem : EntitySystem
         if (HasComp<XenoActiveDodgeComponent>(ent) && HasComp<ClimbableComponent>(args.OtherEntity) &&
             !HasComp<BarricadeComponent>(args.OtherEntity))
             args.Cancelled = true;
+    }
+
+    private void OnIngrainedGetEvasion(Entity<CMUMutationIngrainedEvasionComponent> ent, ref EvasionRefreshModifiersEvent args)
+    {
+        args.Evasion += ent.Comp.Evasion;
+    }
+
+    private void OnBorrowedGetGrace(Entity<CMUMutationBorrowedTimeComponent> ent, ref GetCriticalGraceTimeEvent args)
+    {
+        if (ent.Comp.Spent)
+            return;
+
+        args.Time += ent.Comp.ExtraTime;
+        if (_net.IsClient)
+            return;
+
+        ent.Comp.Spent = true;
+        ent.Comp.Active = true;
+        Dirty(ent);
+        _movementSpeed.RefreshMovementSpeedModifiers((ent.Owner, null));
+    }
+
+    private void OnBorrowedAttack(Entity<CMUMutationBorrowedTimeComponent> ent, ref AttackAttemptEvent args)
+    {
+        if (ent.Comp.Active)
+            args.Cancel();
+    }
+
+    private void OnBorrowedRefreshSpeed(Entity<CMUMutationBorrowedTimeComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
+    {
+        if (ent.Comp.Active)
+            args.ModifySpeed(ent.Comp.SpeedMultiplier, ent.Comp.SpeedMultiplier);
     }
 
     private void OnFullyAcidGetDamage(Entity<CMUMutationFullyAcidComponent> ent, ref GetMeleeDamageEvent args)

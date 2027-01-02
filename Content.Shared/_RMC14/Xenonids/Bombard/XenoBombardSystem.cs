@@ -118,16 +118,16 @@ public sealed partial class XenoBombardSystem : EntitySystem
             return;
 
         var direction = args.Coordinates.Position - source.Position;
-        var projectile = Spawn(ent.Comp.Projectile, source);
+        var projectile = Spawn(CMUGlob(ent), source); // CMU14: mutations
         _hive.SetSameHive(ent.Owner, projectile);
 
         _rmcProjectile.SetMaxRange(projectile, direction.Length());
 
-        _gun.ShootProjectile(projectile, direction, Vector2.Zero, ent, ent, speed: 7.5f);
+        _gun.ShootProjectile(projectile, direction, Vector2.Zero, ent, ent, speed: CMUGlobSpeed(ent, 7.5f)); // CMU14: mutations
         _zLevelShooting.ApplyProjectileVisualOffset(projectile, args.ProjectileVisualOffset);
         _audio.PlayEntity(ent.Comp.ShootSound, ent, ent);
 
-        _rmcActions.ActivateSharedCooldown(action, ent);
+        _rmcActions.ActivateSharedCooldown(action, ent, CMUCooldown(ent)); // CMU14: mutations
 
         var selfMessage = Loc.GetString("rmc-glob-shoot-self");
         _popup.PopupEntity(selfMessage, ent, ent);

@@ -1,0 +1,88 @@
+# Thin gas that can be seen through, for the boiler mutations Rapid Fire and Gaseous Spray.
+- type: entity
+  parent: RMCSmokeAcid
+  id: CMUSmokeAcidFast
+  name: "thin acid gas"
+  categories: [HideSpawnMenu]
+  components:
+  - type: Occluder
+    enabled: false
+  - type: Sprite
+    color: "#62821D80"
+  - type: SpriteColor
+    color: "#62821D80"
+  - type: TimedDespawn
+    lifetime: 2
+  - type: EvenSmoke
+    spawn: CMUSmokeAcidFast
+    range: 1
+
+- type: entity
+  parent: RMCSmokeAcid
+  id: CMUSmokeAcidTrail
+  name: "thin acid gas"
+  categories: [HideSpawnMenu]
+  components:
+  - type: Occluder
+    enabled: false
+  - type: Sprite
+    color: "#62821D80"
+  - type: SpriteColor
+    color: "#62821D80"
+  - type: TimedDespawn
+    lifetime: 3
+  - type: EvenSmoke
+    spawn: CMUSmokeAcidTrail
+    range: 0
+
+- type: entity
+  parent: XenoBombardAcidProjectile
+  id: CMUXenoBombardAcidFast
+  categories: [HideSpawnMenu]
+  components:
+  - type: SpawnOnTerminate
+    spawn: CMUSmokeAcidFast
+
+- type: entity
+  parent: RMCSmokeNeurotoxin
+  id: CMUSmokeNeurotoxinFast
+  name: "thin neurotoxin gas"
+  categories: [HideSpawnMenu]
+  components:
+  - type: Occluder
+    enabled: false
+  - type: Sprite
+    color: "#FFBF5880"
+  - type: SpriteColor
+    color: "#FFBF5880"
+  - type: TimedDespawn
+    lifetime: 2
+  - type: EvenSmoke
+    spawn: CMUSmokeNeurotoxinFast
+    range: 1
+
+- type: entity
+  parent: RMCSmokeNeurotoxin
+  id: CMUSmokeNeurotoxinTrail
+  name: "thin neurotoxin gas"
+  categories: [HideSpawnMenu]
+  components:
+  - type: Occluder
+    enabled: false
+  - type: Sprite
+    color: "#FFBF5880"
+  - type: SpriteColor
+    color: "#FFBF5880"
+  - type: TimedDespawn
+    lifetime: 3
+  - type: EvenSmoke
+    spawn: CMUSmokeNeurotoxinTrail
+    range: 0
+
+- type: entity
+  parent: XenoBombardNeurotoxinProjectile
+  id: CMUXenoBombardNeurotoxinFast
+  categories: [HideSpawnMenu]
+  components:
+  - type: SpawnOnTerminate
+    spawn: CMUSmokeNeurotoxinFast

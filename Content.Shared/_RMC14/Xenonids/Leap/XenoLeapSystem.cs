@@ -603,7 +603,8 @@ public sealed partial class XenoLeapSystem : EntitySystem
                 _broadphase.RegenerateContacts((xeno.Owner, physics));
         }
 
-        if (!xeno.Comp.KnockdownRequiresInvisibility || HasComp<XenoActiveInvisibleComponent>(xeno))
+        if (CMULeapStuns(xeno) && // CMU14: mutations
+            (!xeno.Comp.KnockdownRequiresInvisibility || HasComp<XenoActiveInvisibleComponent>(xeno)))
         {
             var victim = EnsureComp<LeapIncapacitatedComponent>(target);
             victim.RecoverAt = _timing.CurTime + xeno.Comp.ParalyzeTime;

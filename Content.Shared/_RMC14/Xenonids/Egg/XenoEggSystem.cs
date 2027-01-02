@@ -334,6 +334,7 @@ public sealed partial class XenoEggSystem : EntitySystem
         _transform.SetLocalRotation(egg, 0);
 
         SetEggState(egg, XenoEggState.Growing);
+        CMUMarkEgg(egg, args.User); // CMU14: mutations
         _transform.AnchorEntity(egg, Transform(egg));
         _audio.PlayPredicted(egg.Comp.PlantSound, egg, args.User);
     }
@@ -561,6 +562,7 @@ public sealed partial class XenoEggSystem : EntitySystem
         spawned = SpawnInContainerOrDrop(egg.Comp.Spawn, egg.Owner, eggContainer.ID);
 
         _hive.SetSameHive(egg.Owner, spawned.Value);
+        CMUQuickenParasite(egg, spawned.Value); // CMU14: mutations
 
         egg.Comp.SpawnedCreature = spawned;
         Dirty(egg);
@@ -998,7 +1000,7 @@ public sealed partial class XenoEggSystem : EntitySystem
 
             if (egg.State == XenoEggState.Opening)
             {
-                egg.OpenAt ??= time + egg.EggOpenTime;
+                egg.OpenAt ??= time + CMUOpenTime(uid, egg.EggOpenTime); // CMU14: mutations
 
                 if (time < egg.OpenAt || egg.State != XenoEggState.Opening)
                     continue;

@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.XenoMutations;
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Aura;
 using Content.Shared._RMC14.Emote;
@@ -201,7 +202,8 @@ public sealed partial class XenoEmpowerSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        _stun.TryParalyze(args.Hit, xeno.Comp.StunDuration, true);
+        if (!HasComp<CMUMutationOnslaughtComponent>(xeno)) // CMU14: mutations
+            _stun.TryParalyze(args.Hit, xeno.Comp.StunDuration, true);
 
         var origin = _transform.GetMapCoordinates(xeno);
         _sizeStun.KnockBack(args.Hit, origin, xeno.Comp.FlingDistance, xeno.Comp.FlingDistance, 10, true);

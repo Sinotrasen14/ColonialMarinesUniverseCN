@@ -4,10 +4,13 @@ using Content.Server._RMC14.Xenonids.Parasite;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
 using Content.Shared.Mobs;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
+using Content.Shared.Standing;
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Armor;
 using Content.Shared._RMC14.Atmos;
+using Content.Shared._RMC14.Evasion;
 using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stamina;
@@ -16,7 +19,9 @@ using Content.Shared._RMC14.Xenonids.AcidSlash;
 using Content.Shared._RMC14.Xenonids.Charge;
 using Content.Shared._RMC14.Xenonids.Construction.Events;
 using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared._RMC14.Xenonids.CriticalGrace;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared._RMC14.Xenonids.Invisibility;
 using Content.Shared._RMC14.Xenonids.Projectile.Spit;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Bombard;
@@ -69,17 +74,20 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     [Dependency] private RMCDazedSystem _daze = default!;
     [Dependency] private XenoDodgeSystem _dodge = default!;
     [Dependency] private DamageEvasionSystem _evasion = default!;
+    [Dependency] private EvasionSystem _evasionModifiers = default!;
     [Dependency] private RMCFlammableSystem _flammable = default!;
     [Dependency] private XenoFlingSystem _fling = default!;
     [Dependency] private XenoFortifySystem _fortify = default!;
     [Dependency] private XenoHideSystem _hide = default!;
     [Dependency] private SharedXenoHiveSystem _hive = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private XenoInvisibilitySystem _invisibility = default!;
     [Dependency] private XenoLeapSystem _leap = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private XenoParasiteThrowerSystem _parasites = default!;
     [Dependency] private SharedXenoPheromonesSystem _pheromones = default!;
     [Dependency] private XenoPlasmaSystem _plasma = default!;
@@ -90,6 +98,7 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     [Dependency] private XenoSpitSystem _spit = default!;
     [Dependency] private XenoSprayAcidSystem _spray = default!;
     [Dependency] private RMCStaminaSystem _stamina = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private XenoStompSystem _stomp = default!;
     [Dependency] private XenoTailSweepSystem _sweep = default!;
     [Dependency] private MobThresholdSystem _thresholds = default!;
@@ -189,6 +198,24 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
             after: [typeof(SharedXenoConstructionSystem)]);
         SubscribeLocalEvent<CMUMutationResinSplashComponent, MeleeHitEvent>(OnResinSplashHit);
 
+        SubscribeLocalEvent<CMUMutationLeapfrogComponent, ComponentStartup>((uid, comp, _) => ScaleParasiteStun(uid, comp.DelayMultiplier));
+        SubscribeLocalEvent<CMUMutationLeapfrogComponent, ComponentShutdown>((uid, comp, _) => ScaleParasiteStun(uid, 1 / comp.DelayMultiplier));
+
+        SubscribeLocalEvent<CMUMutationBorrowedTimeComponent, ComponentShutdown>(OnBorrowedShutdown);
+        SubscribeLocalEvent<CMUMutationIngrainedEvasionComponent, ComponentStartup>((uid, _, _) => _evasionModifiers.RefreshEvasionModifiers(uid));
+        SubscribeLocalEvent<CMUMutationIngrainedEvasionComponent, ComponentShutdown>(OnIngrainedShutdown);
+
+        SubscribeLocalEvent<CMUMutationDebilitatingStrikeComponent, XenoLeapHitEvent>(OnDebilitatingHit);
+        SubscribeLocalEvent<CMUMutationAmbushComponent, ComponentStartup>((uid, comp, _) => ChangeInvisibilityCost(uid, comp.ExtraCost));
+        SubscribeLocalEvent<CMUMutationAmbushComponent, ComponentShutdown>((uid, comp, _) => ChangeInvisibilityCost(uid, -comp.ExtraCost));
+        SubscribeLocalEvent<CMUMutationAmbushComponent, CMGetArmorPiercingEvent>(OnAmbushGetPiercing);
+        SubscribeLocalEvent<CMUMutationMaulComponent, ComponentStartup>((uid, comp, _) => ScaleDelay<XenoLeapActionEvent>(uid, comp.CooldownMultiplier));
+        SubscribeLocalEvent<CMUMutationMaulComponent, ComponentShutdown>((uid, comp, _) => ScaleDelay<XenoLeapActionEvent>(uid, 1 / comp.CooldownMultiplier));
+        SubscribeLocalEvent<CMUMutationMaulComponent, XenoLeapHitEvent>(OnMaulHit);
+
+        SubscribeLocalEvent<CMUMutationOnslaughtComponent, ComponentStartup>((uid, comp, _) => ScaleDelay<XenoLeapActionEvent>(uid, comp.CooldownMultiplier));
+        SubscribeLocalEvent<CMUMutationOnslaughtComponent, ComponentShutdown>((uid, comp, _) => ScaleDelay<XenoLeapActionEvent>(uid, 1 / comp.CooldownMultiplier));
+
         SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentStartup>(OnArmorStartup);
         SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentShutdown>(OnArmorShutdown);
     }
@@ -211,6 +238,8 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         UpdateComfort(now);
         UpdateTrails();
         UpdateTravel();
+        UpdateBorrowedTime();
+        UpdateGlances();
 
         var fireproofs = EntityQueryEnumerator<CMUMutationFireproofComponent>();
         while (fireproofs.MoveNext(out var uid, out var fireproof))
@@ -685,6 +714,95 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
 
             return;
         }
+    }
+
+    private void ScaleParasiteStun(EntityUid uid, float multiplier)
+    {
+        if (TerminatingOrDeleted(uid) || !TryComp(uid, out XenoParasiteThrowerComponent? thrower))
+            return;
+
+        thrower.ThrownParasiteStunDuration *= multiplier;
+        Dirty(uid, thrower);
+    }
+
+    private void UpdateBorrowedTime()
+    {
+        var borrows = EntityQueryEnumerator<CMUMutationBorrowedTimeComponent>();
+        while (borrows.MoveNext(out var uid, out var borrowed))
+        {
+            if (borrowed.Active && !HasComp<InCriticalGraceComponent>(uid))
+            {
+                borrowed.Active = false;
+                Dirty(uid, borrowed);
+                _movementSpeed.RefreshMovementSpeedModifiers((uid, null));
+            }
+
+            if (borrowed.Spent && !borrowed.Active && _damageable.GetTotalDamage(uid) <= 0)
+            {
+                borrowed.Spent = false;
+                Dirty(uid, borrowed);
+            }
+        }
+    }
+
+    private void OnBorrowedShutdown(Entity<CMUMutationBorrowedTimeComponent> ent, ref ComponentShutdown args)
+    {
+        ent.Comp.Active = false;
+        if (!TerminatingOrDeleted(ent))
+            _movementSpeed.RefreshMovementSpeedModifiers((ent.Owner, null));
+    }
+
+    private void OnIngrainedShutdown(Entity<CMUMutationIngrainedEvasionComponent> ent, ref ComponentShutdown args)
+    {
+        ent.Comp.Evasion = 0;
+        if (!TerminatingOrDeleted(ent))
+            _evasionModifiers.RefreshEvasionModifiers(ent.Owner);
+    }
+
+    private void UpdateGlances()
+    {
+        var glances = EntityQueryEnumerator<CMUMutationPassingGlanceComponent, DamageEvasionComponent>();
+        while (glances.MoveNext(out var uid, out var glance, out var evasion))
+        {
+            if (!evasion.EvasionActive || _mobState.IsIncapacitated(uid))
+            {
+                glance.Dazed.Clear();
+                continue;
+            }
+
+            _mobs.Clear();
+            _lookup.GetEntitiesInRange(Transform(uid).Coordinates, glance.Range, _mobs);
+            foreach (var mob in _mobs)
+            {
+                if (_xeno.CanAbilityAttackTarget(uid, mob) && !_standing.IsDown(mob.Owner) && glance.Dazed.Add(mob))
+                    _daze.TryDaze(mob, glance.Daze, true);
+            }
+        }
+    }
+
+    private void OnDebilitatingHit(Entity<CMUMutationDebilitatingStrikeComponent> ent, ref XenoLeapHitEvent args)
+    {
+        if (HasComp<XenoActiveInvisibleComponent>(ent))
+            Slash(ent, args.Hit, ent.Comp.SlashMultiplier);
+    }
+
+    private void ChangeInvisibilityCost(EntityUid uid, FixedPoint2 cost)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoTurnInvisibleComponent? invisible))
+            _invisibility.CMUAddCost((uid, invisible), cost);
+    }
+
+    private void OnAmbushGetPiercing(Entity<CMUMutationAmbushComponent> ent, ref CMGetArmorPiercingEvent args)
+    {
+        // An attack ends the invisibility, but only once it has done its damage.
+        if (TryComp(ent, out XenoActiveInvisibleComponent? active) && TryComp(ent, out XenoTurnInvisibleComponent? invisible) &&
+            invisible.Duration - (active.ExpiresAt - _timing.CurTime) >= ent.Comp.Delay)
+            args.Piercing += ent.Comp.ArmorPiercing;
+    }
+
+    private void OnMaulHit(Entity<CMUMutationMaulComponent> ent, ref XenoLeapHitEvent args)
+    {
+        Slash(ent, args.Hit, ent.Comp.SlashMultiplier);
     }
 
     private void SetMobileFortify(EntityUid uid, bool mobile)

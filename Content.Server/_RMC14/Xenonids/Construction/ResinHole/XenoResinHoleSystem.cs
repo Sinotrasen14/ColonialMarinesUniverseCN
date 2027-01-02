@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server.Destructible;
+using Content.Shared.CMU14.XenoMutations;
 using Content.Shared._RMC14.OnCollide;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
@@ -251,6 +252,12 @@ public sealed partial class XenoResinHoleSystem : SharedXenoResinHoleSystem
             return;
         }
 
+        if (CMUTakeParasite(resinHole)) // CMU14: mutations
+        {
+            args.Handled = true;
+            return;
+        }
+
         SetTrapType(resinHole, null);
         _appearanceSystem.SetData(resinHole.Owner, XenoResinHoleVisuals.Contained, ContainedTrap.Empty);
         args.Handled = true;
@@ -405,7 +412,7 @@ public sealed partial class XenoResinHoleSystem : SharedXenoResinHoleSystem
 
         if (resinHole.Comp.TrapPrototype == XenoResinHoleComponent.ParasitePrototype)
         {
-            _stun.TryParalyze(args.Tripper, resinHole.Comp.StepStunDuration, true);
+            _stun.TryParalyze(args.Tripper, resinHole.Comp.StepStunDuration / CMUParasites(resinHole), true); // CMU14: mutations
         }
         ActivateTrap(resinHole);
     }
@@ -469,6 +476,8 @@ public sealed partial class XenoResinHoleSystem : SharedXenoResinHoleSystem
 
         var resinHoleComp = EnsureComp<XenoResinHoleComponent>(resinHole);
         _audio.PlayPvs(resinHoleComp.BuildSound, resinHole);
+        if (TryComp(xeno, out CMUMutationSwarmTrapComponent? swarm)) // CMU14: mutations
+            EnsureComp<CMUSwarmHoleComponent>(resinHole).Capacity = 1 + swarm.ExtraParasites;
     }
 
     private bool ActivateTrap(Entity<XenoResinHoleComponent> resinHole, bool destroyed = false)
@@ -505,7 +514,17 @@ public sealed partial class XenoResinHoleSystem : SharedXenoResinHoleSystem
             _hive.SetSameHive(resinHole.Owner, trapEntity);
 
             if (trapEntityProto == XenoResinHoleComponent.ParasitePrototype)
+            {
                 EnsureComp<TrapParasiteComponent>(trapEntity);
+
+                // CMU14: mutations
+                for (var i = CMUParasites(resinHole); i > 1; i--)
+                {
+                    var extra = SpawnAtPosition(trapEntityProto, _transform.GetMoverCoordinates(resinHole));
+                    _hive.SetSameHive(resinHole.Owner, extra);
+                    EnsureComp<TrapParasiteComponent>(extra);
+                }
+            }
         }
 
         var msg = "rmc-xeno-construction-resin-hole-activate";

@@ -234,6 +234,7 @@ public sealed partial class XenoSprayAcidSystem : EntitySystem
                 Dirty(spawned, splatter);
 
                 TryAcidVehicleWheels(spawned);
+                CMUSprayGas(uid, acidCoordinates); // CMU14: mutations
 
                 if (_xenoSprayAcidQuery.TryComp(uid, out var xenoSprayAcid))
                 {

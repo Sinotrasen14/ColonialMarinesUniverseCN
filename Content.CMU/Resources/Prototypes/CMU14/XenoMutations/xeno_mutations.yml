@@ -913,3 +913,162 @@
   - type: CMUMutationResinSplash
     plasmaCost: 400
     cooldown: 8
+
+- type: cmuXenoMutation
+  id: CMUMutationLeapfrog
+  name: cmu-mutation-leapfrog
+  description: cmu-mutation-leapfrog-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoCarrier
+  components:
+  - type: CMUMutationLeapfrog
+    delayMultiplier: 0.7
+
+- type: cmuXenoMutation
+  id: CMUMutationClawDelivered
+  name: cmu-mutation-claw-delivered
+  description: cmu-mutation-claw-delivered-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoCarrier
+  components:
+  - type: CMUMutationClawDelivered
+    delayMultiplier: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationSwarmTrap
+  name: cmu-mutation-swarm-trap
+  description: cmu-mutation-swarm-trap-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoCarrier
+  components:
+  - type: CMUMutationSwarmTrap
+    extraParasites: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationBorrowedTime
+  name: cmu-mutation-borrowed-time
+  description: cmu-mutation-borrowed-time-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationBorrowedTime
+    extraTime: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationIngrainedEvasion
+  name: cmu-mutation-ingrained-evasion
+  description: cmu-mutation-ingrained-evasion-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationIngrainedEvasion
+    evasion: 30
+
+- type: cmuXenoMutation
+  id: CMUMutationPassingGlance
+  name: cmu-mutation-passing-glance
+  description: cmu-mutation-passing-glance-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoRunner
+  components:
+  - type: CMUMutationPassingGlance
+    daze: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationDebilitatingStrike
+  name: cmu-mutation-debilitating-strike
+  description: cmu-mutation-debilitating-strike-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoLurker
+  components:
+  - type: CMUMutationDebilitatingStrike
+    slashMultiplier: 1.5
+
+- type: cmuXenoMutation
+  id: CMUMutationAmbush
+  name: cmu-mutation-ambush
+  description: cmu-mutation-ambush-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoLurker
+  components:
+  - type: CMUMutationAmbush
+    armorPiercing: 22
+    delay: 3
+    extraCost: 40
+
+- type: cmuXenoMutation
+  id: CMUMutationMaul
+  name: cmu-mutation-maul
+  description: cmu-mutation-maul-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoLurker
+  components:
+  - type: CMUMutationMaul
+    slashMultiplier: 1
+    cooldownMultiplier: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationOnslaught
+  name: cmu-mutation-onslaught
+  description: cmu-mutation-onslaught-desc
+  category: Utility
+  cost: 15
+  castes:
+  - CMXenoRavager
+  components:
+  - type: CMUMutationOnslaught
+    cooldownMultiplier: 0.15
+
+- type: cmuXenoMutation
+  id: CMUMutationSuperCut
+  name: cmu-mutation-super-cut
+  description: cmu-mutation-super-cut-desc
+  category: Attack
+  cost: 15
+  castes:
+  - CMXenoRavager
+  components:
+  - type: CMUMutationSuperCut
+    delay: 0.4
+
+- type: cmuXenoMutation
+  id: CMUMutationRapidFire
+  name: cmu-mutation-rapid-fire
+  description: cmu-mutation-rapid-fire-desc
+  category: Attack
+  cost: 15
+  castes:
+  - RMCXenoBoiler
+  components:
+  - type: CMUMutationRapidFire
+    speedMultiplier: 2
+    cooldownMultiplier: 0.4
+
+- type: cmuXenoMutation
+  id: CMUMutationGaseousSpray
+  name: cmu-mutation-gaseous-spray
+  description: cmu-mutation-gaseous-spray-desc
+  category: Utility
+  cost: 15
+  castes:
+  - RMCXenoBoiler
+  components:
+  - type: CMUMutationGaseousSpray

@@ -1,7 +1,9 @@
 using Content.Shared.Actions.Components;
+using Content.Shared.DoAfter;
 using Content.Shared._RMC14.Damage.ObstacleSlamming;
 using Content.Shared._RMC14.Line;
 using Content.Shared._RMC14.Stun;
+using Content.Shared._RMC14.Xenonids.Bombard;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.Actions;
 using Content.Shared.CMU14.XenoMutations;
@@ -9,9 +11,12 @@ using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared._RMC14.Xenonids.Parasite;
 using Content.Shared._RMC14.Xenonids.Projectile.Spit.Charge;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 // What the caste mutations change in the abilities. Each ability only lets its own system write its component.
 // ReSharper disable CheckNamespace
@@ -118,6 +123,12 @@ namespace Content.Shared._RMC14.Xenonids.Leap
 {
     public sealed partial class XenoLeapSystem
     {
+        /// <summary>Whether a leap knocks its target down. Two lurker mutations slash the target instead.</summary>
+        private bool CMULeapStuns(EntityUid xeno)
+        {
+            return !HasComp<CMUMutationMaulComponent>(xeno) && !HasComp<CMUMutationDebilitatingStrikeComponent>(xeno);
+        }
+
         public void CMUScaleKnockdown(Entity<XenoLeapComponent> xeno, double multiplier)
         {
             xeno.Comp.KnockdownTime *= multiplier;
@@ -130,6 +141,24 @@ namespace Content.Shared._RMC14.Xenonids.Bombard
 {
     public sealed partial class XenoBombardSystem
     {
+        private EntProtoId CMUGlob(Entity<XenoBombardComponent> xeno)
+        {
+            return TryComp(xeno, out CMUMutationRapidFireComponent? rapid) &&
+                   rapid.Globs.TryGetValue(xeno.Comp.Projectile, out var fast)
+                ? fast
+                : xeno.Comp.Projectile;
+        }
+
+        private float CMUGlobSpeed(EntityUid xeno, float speed)
+        {
+            return speed * (CompOrNull<CMUMutationRapidFireComponent>(xeno)?.SpeedMultiplier ?? 1);
+        }
+
+        private float CMUCooldown(EntityUid xeno)
+        {
+            return CompOrNull<CMUMutationRapidFireComponent>(xeno)?.CooldownMultiplier ?? 1;
+        }
+
         public void CMUScaleDelay(Entity<XenoBombardComponent> xeno, double multiplier)
         {
             xeno.Comp.Delay *= multiplier;
@@ -220,6 +249,14 @@ namespace Content.Shared._RMC14.Xenonids.Spray
             active.Spawn = tiles;
             Dirty(xeno, active);
             return true;
+        }
+
+        private void CMUSprayGas(EntityUid xeno, EntityCoordinates coordinates)
+        {
+            if (TryComp(xeno, out CMUMutationGaseousSprayComponent? gaseous) &&
+                TryComp(xeno, out XenoBombardComponent? bombard) &&
+                gaseous.Gases.TryGetValue(bombard.Projectile, out var gas))
+                _hive.SetSameHive(xeno, Spawn(gas, coordinates));
         }
 
         public void CMUSplatter(EntityUid xeno, EntityCoordinates coordinates, EntProtoId acid)
@@ -353,6 +390,133 @@ namespace Content.Shared.Actions
 
             action.Comp.Range += range;
             Dirty(action, action.Comp);
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Invisibility
+{
+    public sealed partial class XenoInvisibilitySystem
+    {
+        public void CMUAddCost(Entity<XenoTurnInvisibleComponent> xeno, FixedPoint2 cost)
+        {
+            xeno.Comp.PlasmaCost += cost;
+            Dirty(xeno);
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.ScissorCut
+{
+    [Serializable, NetSerializable]
+    public sealed partial class CMUXenoSuperCutDoAfterEvent : SimpleDoAfterEvent;
+
+    public sealed partial class XenoScissorCutSystem
+    {
+        [Dependency] private SharedDoAfterSystem _cmuDoAfter = default!;
+
+        /// <summary>Starts a cut in all directions if the xeno has the mutation.</summary>
+        private bool CMUStartSuperCut(EntityUid xeno)
+        {
+            if (!TryComp(xeno, out CMUMutationSuperCutComponent? super))
+                return false;
+
+            _cmuDoAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, xeno, super.Delay, new CMUXenoSuperCutDoAfterEvent(), xeno)
+            {
+                RequireCanInteract = false,
+            });
+            return true;
+        }
+
+        private void OnCMUSuperCut(Entity<XenoScissorCutComponent> xeno, ref CMUXenoSuperCutDoAfterEvent args)
+        {
+            if (args.Cancelled || args.Handled)
+                return;
+
+            args.Handled = true;
+            var coordinates = _transform.GetMoverCoordinates(xeno);
+            if (_transform.GetGrid(coordinates) is not { } gridId || !TryComp(gridId, out MapGridComponent? grid))
+                return;
+
+            // The reach check leaves a circle of this square.
+            var size = xeno.Comp.Range * 2 + 1;
+            CMUCut(xeno, gridId, grid, new Box2Rotated(
+                Box2.CenteredAround(coordinates.Position, new(size, size)), Angle.Zero, coordinates.Position));
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Egg
+{
+    public sealed partial class XenoEggSystem
+    {
+        private void CMUMarkEgg(EntityUid egg, EntityUid user)
+        {
+            if (!_net.IsServer)
+                return;
+
+            if (TryComp(user, out CMUMutationClawDeliveredComponent? claw))
+                EnsureComp<CMUQuickEggComponent>(egg).DelayMultiplier = claw.DelayMultiplier;
+            else
+                RemComp<CMUQuickEggComponent>(egg);
+        }
+
+        private void CMUQuickenParasite(EntityUid egg, EntityUid spawned)
+        {
+            if (TryComp(egg, out CMUQuickEggComponent? quick) && TryComp(spawned, out XenoParasiteComponent? parasite))
+                _parasite.CMUScaleAttachDelay((spawned, parasite), quick.DelayMultiplier);
+        }
+
+        private TimeSpan CMUOpenTime(EntityUid egg, TimeSpan time)
+        {
+            return time * (CompOrNull<CMUQuickEggComponent>(egg)?.DelayMultiplier ?? 1);
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Parasite
+{
+    public abstract partial class SharedXenoParasiteSystem
+    {
+        public void CMUScaleAttachDelay(Entity<XenoParasiteComponent> parasite, float multiplier)
+        {
+            parasite.Comp.ManualAttachDelay *= multiplier;
+            parasite.Comp.SelfAttachDelay *= multiplier;
+            Dirty(parasite);
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Construction.ResinHole
+{
+    public abstract partial class SharedXenoResinHoleSystem
+    {
+        /// <summary>Whether a hole that already holds parasites has room for another one.</summary>
+        private bool CMUHasRoom(Entity<XenoResinHoleComponent> hole)
+        {
+            return hole.Comp.TrapPrototype == XenoResinHoleComponent.ParasitePrototype &&
+                   TryComp(hole, out CMUSwarmHoleComponent? swarm) && swarm.Parasites < swarm.Capacity;
+        }
+
+        private void CMUCountParasite(EntityUid hole, string? trap)
+        {
+            if (TryComp(hole, out CMUSwarmHoleComponent? swarm))
+                swarm.Parasites = trap == XenoResinHoleComponent.ParasitePrototype ? swarm.Parasites + 1 : 0;
+        }
+
+        protected int CMUParasites(EntityUid hole)
+        {
+            return Math.Max(1, CompOrNull<CMUSwarmHoleComponent>(hole)?.Parasites ?? 1);
+        }
+
+        /// <summary>Takes one parasite out of a hole that still holds others afterwards.</summary>
+        protected bool CMUTakeParasite(EntityUid hole)
+        {
+            if (!TryComp(hole, out CMUSwarmHoleComponent? swarm) || swarm.Parasites <= 1)
+                return false;
+
+            swarm.Parasites--;
+            return true;
         }
     }
 }

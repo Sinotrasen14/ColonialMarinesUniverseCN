@@ -50,6 +50,7 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<XenoScissorCutComponent, XenoScissorCutActionEvent>(OnXenoScissorCutAction);
+        SubscribeLocalEvent<XenoScissorCutComponent, CMUXenoSuperCutDoAfterEvent>(OnCMUSuperCut); // CMU14: mutations
     }
 
     private void OnXenoScissorCutAction(Entity<XenoScissorCutComponent> xeno, ref XenoScissorCutActionEvent args)
@@ -60,8 +61,10 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
         if (!_rmcActions.TryUseAction(args))
             return;
 
-        var slows = xeno.Comp.AlwaysSlows || HasComp<XenoSuperEmpoweredComponent>(xeno);
         args.Handled = true;
+
+        if (CMUStartSuperCut(xeno)) // CMU14: mutations
+            return;
 
         if (_transform.GetGrid(args.Target) is not { } gridId ||
     !TryComp(gridId, out MapGridComponent? grid))
@@ -72,6 +75,13 @@ public sealed partial class XenoScissorCutSystem : EntitySystem
         var xenoCoord = _transform.GetMoverCoordinates(xeno);
         var area = Box2.CenteredAround(xenoCoord.Position, new(1, xeno.Comp.Range)).Translated(new(0, (xeno.Comp.Range / 2) + 0.5f));
         var rot = new Box2Rotated(area, direction, xenoCoord.Position); // Correct the angle
+        CMUCut(xeno, gridId, grid, rot);
+    }
+
+    // CMU14: split from the action, as a mutation cuts another area.
+    private void CMUCut(Entity<XenoScissorCutComponent> xeno, EntityUid gridId, MapGridComponent grid, Box2Rotated rot)
+    {
+        var slows = xeno.Comp.AlwaysSlows || HasComp<XenoSuperEmpoweredComponent>(xeno);
 
         _destructibles.Clear();
         _mobs.Clear();
