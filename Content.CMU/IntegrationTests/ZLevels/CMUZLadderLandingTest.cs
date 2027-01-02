@@ -1,6 +1,7 @@
 using Content.IntegrationTests.Fixtures;
 using Content.Shared._RMC14.Dropship;
 using Content.Shared._RMC14.Dropship.Utility.Components;
+using Content.Shared.CMU14.Dropship.MultiDeck;
 using Content.Shared.CMU14.Dropship.Rappel;
 using Content.Shared.CMU14.Dropship.TacticalLand;
 using Content.Shared.CMU14.Xenomorphs.Construction;
@@ -252,6 +253,40 @@ public sealed class CMUZLadderLandingTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(SComp<TransformComponent>(climber).MapUid, Is.EqualTo(connected ? upper.MapUid : lower.MapUid));
+            SEntMan.DeleteEntity(network);
+        });
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task DeckLadderReachesOnlyItsOwnDropship(bool ownShip)
+    {
+        var lower = await Pair.CreateTestMap();
+        var upper = await Pair.CreateTestMap();
+        EntityUid network = default;
+        EntityUid climber = default;
+        await Server.WaitAssertion(() =>
+        {
+            var levels = Server.System<CMUZLevelsSystem>();
+            var created = levels.CreateZNetwork();
+            network = created;
+            Assert.That(levels.TryAddMapsIntoZNetwork(created, new() { [lower.MapUid] = 0, [upper.MapUid] = 1 }), Is.True);
+            SEntMan.EnsureComponent<DropshipComponent>(upper.Grid);
+            if (ownShip)
+                SEntMan.EnsureComponent<DropshipDeckComponent>(lower.Grid).Ship = upper.Grid;
+
+            var position = new EntityCoordinates(lower.Grid, 0.5f, 0.5f);
+            climber = SSpawnAtPosition("CMMobHuman", position);
+            var ladder = SSpawnAtPosition("CMUMohawkLowerLadder", position);
+            var climb = SEntMan.EnsureComponent<CMUZLevelLadderComponent>(ladder);
+            climb.CanMoveDown = false;
+            climb.Delay = TimeSpan.Zero;
+            SEntMan.EventBus.RaiseLocalEvent(ladder, new ActivateInWorldEvent(climber, ladder, true));
+        });
+        await RunSeconds(0.25f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<TransformComponent>(climber).MapUid, Is.EqualTo(ownShip ? upper.MapUid : lower.MapUid));
             SEntMan.DeleteEntity(network);
         });
     }

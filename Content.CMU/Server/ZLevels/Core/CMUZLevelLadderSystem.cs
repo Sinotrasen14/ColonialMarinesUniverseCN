@@ -1,9 +1,9 @@
 using Content.Server.CMU14.ZLevelBuilding.Pit; // RUMC: the hatch of a pit
-using Content.Server.CMU14.Dropship.Rappel;
 using Content.Shared.CMU14.ZLevelBuilding.Pit; // RUMC: the hatch of a pit
 using Content.Shared.CMU14.ZLevels.Core.Components;
 using Content.Shared._RMC14.Dropship;
 using Content.Server.CMU14.Dropship.Rappel;
+using Content.Shared.CMU14.Dropship.MultiDeck;
 using Content.Shared.CMU14.Dropship.Rappel;
 using Content.Shared.CMU14.Dropship.TacticalLand;
 using Content.Shared.CMU14.ZLevels.Core;
@@ -331,7 +331,14 @@ public sealed partial class CMUZLevelLadderSystem : EntitySystem
     {
         var found = _map.TryFindGridAt(destination, position, out var overhead, out _);
         if (!TryComp<RappelReturnComponent>(ladder, out var link))
-            return !found || !HasComp<DropshipComponent>(overhead) || Transform(ladder).GridUid == overhead;
+        {
+            if (!found || !HasComp<DropshipComponent>(overhead))
+                return true;
+
+            // Each deck of a dropship is a grid of its own, so a ladder between two decks starts on another grid.
+            var grid = Transform(ladder).GridUid;
+            return grid == overhead || TryComp<DropshipDeckComponent>(grid, out var deck) && deck.Ship == overhead;
+        }
 
         // A ground ladder must never become a way onto a passing dropship. The deployed
         // line is the exception, and only while both ends still meet on the same tile.
