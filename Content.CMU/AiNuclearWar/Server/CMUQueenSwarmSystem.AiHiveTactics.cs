@@ -366,14 +366,13 @@ public sealed partial class CMUQueenSwarmSystem
             !TryComp(member, out XenoPlasmaComponent? plasma) || plasma.MaxPlasma <= 0)
             return;
 
-        var share = plasma.Plasma.Float() / plasma.MaxPlasma;
         if (_pheromones.ActiveMode(member) != null)
         {
             // The rest is for weeds.
-            if (share < PheromonesStop)
+            if (!_plasma.HasPlasma((member, plasma), plasma.MaxPlasma * PheromonesStop))
                 _pheromones.DeactivatePheromones(member);
         }
-        else if (share >= PheromonesStart && HasComp<NPCMeleeCombatComponent>(member) &&
+        else if (_plasma.HasPlasma((member, plasma), plasma.MaxPlasma * PheromonesStart) && HasComp<NPCMeleeCombatComponent>(member) &&
                  !HasComp<XenoFrenzyPheromonesComponent>(member))
         {
             _pheromones.TryStartFrenzy(member);
