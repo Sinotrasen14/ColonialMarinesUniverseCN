@@ -6,7 +6,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: "2027-01-01T00:00:00"
-  entityCount: 3002
+  entityCount: 3003
 maps:
 - 1
 grids:
@@ -18878,13 +18878,20 @@ entities:
     - type: Transform
       parent: 2
       pos: -2.5,-29.5
+- proto: CMUVMarkerShipLoadoutVendor
+  entities:
+  - uid: 3128
+    components:
+    - type: Transform
+      parent: 2
+      pos: -14.5,-23.5
 - proto: VMarkerShipReqEquipment
   entities:
   - uid: 2841
     components:
     - type: Transform
       parent: 2
-      pos: -14.5,-23.5
+      pos: -13.5,-27.5
   - uid: 2842
     components:
     - type: Transform

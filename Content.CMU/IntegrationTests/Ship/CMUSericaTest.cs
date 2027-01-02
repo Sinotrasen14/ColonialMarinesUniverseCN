@@ -438,6 +438,63 @@ public sealed class CMUSericaTest : CMUSericaMapTest
         });
     }
 
+    [TestCase("govfor", "USCM")]
+    [TestCase("govfor", "LACN")]
+    [TestCase("opfor", "UPP")]
+    public async Task MarinePrepLoadoutVendorIsPoweredBesideTheGrates(string faction, string platoon)
+    {
+        EntityUid vendor = default;
+        await Server.WaitAssertion(() =>
+        {
+            var hangar = Load(faction).Comp.Decks[1];
+            var prep = new EntityCoordinates(hangar, -14.5f, -23.5f);
+            Assert.That(Server.System<Content.Server.CMU14.Round.AuRoundSystem>().SetPlanet("AUPlanetShepherdsPride"), Is.True);
+            var platoons = Server.System<Content.Server.CMU14.Round.PlatoonSpawnRuleSystem>();
+            var originalGovfor = platoons.SelectedGovforPlatoon;
+            var originalOpfor = platoons.SelectedOpforPlatoon;
+            try
+            {
+                var selected = SProtoMan.Index<Content.Shared.CMU14.util.PlatoonPrototype>(platoon);
+                platoons.SelectedGovforPlatoon = faction == "govfor" ? selected : null;
+                platoons.SelectedOpforPlatoon = faction == "opfor" ? selected : null;
+                EntProtoId spawn = "PlatoonSpawn";
+                Assert.That(Server.System<GameTicker>().StartGameRule(spawn), Is.True);
+                var machine = SEntMan.QueryEntities<Content.Shared.CMU14.Vendors.Loadouts.CMULoadoutVendorComponent>()
+                    .Single(v => SEntMan.GetComponent<TransformComponent>(v.Owner).GridUid == hangar);
+                vendor = machine.Owner;
+                var spawnMarine = new PlayerSpawningEvent($"AU14Job{faction.ToUpperInvariant()}SquadRifleman", null, null);
+                SEntMan.EventBus.RaiseEvent(EventSource.Local, spawnMarine);
+                Assert.That(spawnMarine.SpawnResult, Is.Not.Null);
+                var rifleman = spawnMarine.SpawnResult!.Value;
+                Assert.That(Server.System<Content.Shared.Access.Systems.AccessReaderSystem>().IsAllowed(rifleman, vendor), Is.True);
+                Assert.That(Server.System<Content.Server.CMU14.Vendors.Loadouts.CMULoadoutBuilderSystem>()
+                    .CountLinkedVendors(rifleman, vendor, machine.Comp), Is.Positive);
+                Assert.That(SEntMan.GetComponent<TransformComponent>(vendor).Coordinates, Is.EqualTo(prep));
+                Assert.That(SEntMan.GetComponent<MetaDataComponent>(vendor).EntityPrototype!.ID, Is.EqualTo($"CMULoadoutVendor{faction.ToUpperInvariant()}"));
+                // LACN also uses requisitions markers in prep. Keep those machines off the loadout tile.
+                if (platoon == "LACN")
+                {
+                    var requisitions = SEntMan.QueryEntities<TransformComponent>()
+                        .Where(e => e.Comp.GridUid == hangar &&
+                            SEntMan.GetComponent<MetaDataComponent>(e.Owner).EntityPrototype?.ID == "CMULACNRequisitionsEquipmentVendor")
+                        .Select(e => e.Comp.Coordinates).ToHashSet();
+                    Assert.That(requisitions, Has.Count.EqualTo(3));
+                    Assert.That(requisitions, Does.Not.Contain(prep));
+                }
+            }
+            finally
+            {
+                // The selected platoons survive the test pool's map reset.
+                platoons.SelectedGovforPlatoon = originalGovfor;
+                platoons.SelectedOpforPlatoon = originalOpfor;
+            }
+            Server.System<SharedRMCPowerSystem>().RecalculatePower();
+        });
+        await Server.WaitRunTicks(40);
+        await Server.WaitAssertion(() =>
+            Assert.That(Server.System<SharedRMCPowerSystem>().IsPowered(vendor), Is.True));
+    }
+
     [TestCase("govfor", "Govfor", "Opfor")]
     [TestCase("opfor", "Opfor", "Govfor")]
     public async Task EquipmentAndTabletBelongToTheAssignedSide(string faction, string side, string enemy)
