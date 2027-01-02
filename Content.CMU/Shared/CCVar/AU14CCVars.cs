@@ -96,10 +96,10 @@ public sealed partial class AU14CCVars : CVars
 
     // What a living govfor on the planet or elsewhere, and a living xeno of each tier, adds to its side of the balance score.
     public static readonly CVarDef<int> BalancePointsGround =
-        CVarDef.Create("cmu.balance_points_ground", 40, CVar.SERVERONLY);
+        CVarDef.Create("cmu.balance_points_ground", 50, CVar.SERVERONLY);
 
     public static readonly CVarDef<int> BalancePointsShip =
-        CVarDef.Create("cmu.balance_points_ship", 16, CVar.SERVERONLY);
+        CVarDef.Create("cmu.balance_points_ship", 20, CVar.SERVERONLY);
 
     public static readonly CVarDef<int> BalancePointsTierOne =
         CVarDef.Create("cmu.balance_points_tier_one", 180, CVar.SERVERONLY);

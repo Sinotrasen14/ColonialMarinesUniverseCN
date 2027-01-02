@@ -54,18 +54,18 @@ public sealed class NuclearWarTest
         Assert.That(NuclearRules.AllowsQueen(govfor, needed), Is.EqualTo(allowed));
     }
 
-    [TestCase(10, 0, 400, CMUBalanceVerdict.Even)] // a tier 1 and a tier 2
-    [TestCase(0, 10, 160, CMUBalanceVerdict.Even)] // aboard ship they count for 40%
-    [TestCase(10, 0, 320, CMUBalanceVerdict.Even)]
-    [TestCase(10, 0, 319, CMUBalanceVerdict.GovforAhead)]
-    [TestCase(10, 0, 199, CMUBalanceVerdict.GovforFarAhead)]
-    [TestCase(10, 0, 501, CMUBalanceVerdict.XenosAhead)]
-    [TestCase(10, 0, 801, CMUBalanceVerdict.XenosFarAhead)]
+    [TestCase(8, 0, 400, CMUBalanceVerdict.Even)] // a tier 1 and a tier 2
+    [TestCase(0, 10, 200, CMUBalanceVerdict.Even)] // aboard ship they count for 40%
+    [TestCase(8, 0, 320, CMUBalanceVerdict.Even)]
+    [TestCase(8, 0, 319, CMUBalanceVerdict.GovforAhead)]
+    [TestCase(8, 0, 199, CMUBalanceVerdict.GovforFarAhead)]
+    [TestCase(8, 0, 501, CMUBalanceVerdict.XenosAhead)]
+    [TestCase(8, 0, 801, CMUBalanceVerdict.XenosFarAhead)]
     [TestCase(0, 0, 0, CMUBalanceVerdict.Even)]
-    public void FiveGovforMatchOneXenoBetweenTierOneAndTwo(int ground, int ship, int xenoPoints, CMUBalanceVerdict verdict)
+    public void FourGovforMatchOneXenoBetweenTierOneAndTwo(int ground, int ship, int xenoPoints, CMUBalanceVerdict verdict)
     {
         var weights = CMUBalanceWeights.Default;
-        Assert.That(weights.TierOne + weights.TierTwo, Is.EqualTo(weights.Ground * 10));
+        Assert.That(weights.TierOne + weights.TierTwo, Is.EqualTo(weights.Ground * 8));
         Assert.That(Score(ground, ship, xenoPoints).Verdict, Is.EqualTo(verdict));
     }
 
@@ -89,7 +89,7 @@ public sealed class NuclearWarTest
     [TestCase(0, -1)]
     public void BalanceShiftRunsFromMinusOneToOne(int xenoPoints, float shift)
     {
-        Assert.That(Score(10, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
+        Assert.That(Score(8, 0, xenoPoints).Shift, Is.EqualTo(shift).Within(0.001f));
     }
 
     [TestCase(1, 5, -5)]
@@ -111,7 +111,7 @@ public sealed class NuclearWarTest
     [TestCase(400, 0.1f, 0.2f, 0)]
     public void BalanceShiftMovesOneStepAtATime(int xenoPoints, float current, float step, float next)
     {
-        Assert.That(Score(10, 0, xenoPoints).NextShift(current, step), Is.EqualTo(next).Within(0.001f));
+        Assert.That(Score(8, 0, xenoPoints).NextShift(current, step), Is.EqualTo(next).Within(0.001f));
     }
 
     [Test]

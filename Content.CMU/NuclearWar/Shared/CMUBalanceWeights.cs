@@ -10,9 +10,9 @@ public readonly record struct CMUBalanceWeights(int Ground, int Ship, int TierOn
     int Mutation)
 {
     /// <summary>
-    ///     Five govfor on the planet make 200, the middle of tier 1 and tier 2, and aboard ship they count for 40%.
+    ///     Four govfor on the planet make 200, the middle of tier 1 and tier 2, and aboard ship they count for 40%.
     /// </summary>
-    public static readonly CMUBalanceWeights Default = new(40, 16, 180, 220, 240, 260, 3);
+    public static readonly CMUBalanceWeights Default = new(50, 20, 180, 220, 240, 260, 3);
 
     /// <summary>A larva that has yet to evolve.</summary>
     public const int TierZero = 80;
