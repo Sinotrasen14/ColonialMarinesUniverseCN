@@ -79,6 +79,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
         var minutes = (float) UpdateInterval.TotalMinutes;
         var reactorIncome = ReactorIncome(rule);
         var towerIncome = TowerIncome();
+        var maxBiomass = MaxBiomass(rule);
 
         var xenos = EntityQueryEnumerator<XenoComponent, HiveMemberComponent>();
         while (xenos.MoveNext(out var uid, out var xeno, out var member))
@@ -89,7 +90,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
             var biomass = EnsureBiomass(uid);
             if (_ui.IsUiOpen(uid, CMUMutationShopUi.Key))
                 UpdateShop((uid, biomass), rule);
-            if (biomass.Biomass >= rule.MaxBiomass)
+            if (biomass.Biomass >= maxBiomass)
                 continue;
 
             var income = reactorIncome + rule.HiveHostIncome.GetValueOrDefault(hive) +
@@ -97,8 +98,23 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
             if (CompOrNull<HiveComponent>(hive)?.CurrentQueen is { } queen && !_mobState.IsDead(queen))
                 income += rule.QueenIncome;
 
-            biomass.Biomass = Math.Min(rule.MaxBiomass, biomass.Biomass + income * minutes);
+            biomass.Biomass = Math.Min(maxBiomass, biomass.Biomass + income * minutes);
         }
+    }
+
+    /// <summary>The most biomass a xeno can hold, which grows as the marines' disk printers complete stages.</summary>
+    private float MaxBiomass(CMUXenoMutationsRuleComponent rule)
+    {
+        var any = false;
+        var stages = 0;
+        var printers = EntityQueryEnumerator<CMUNuclearPrinterComponent>();
+        while (printers.MoveNext(out var printer))
+        {
+            any = true;
+            stages += printer.Completed;
+        }
+
+        return any ? Math.Min(stages, rule.MaxStages) * rule.MaxBiomassPerStage : rule.MaxBiomass;
     }
 
     /// <summary>Nuclear War's corrupted reactors. Other modes have none and earn nothing here.</summary>
@@ -161,7 +177,7 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
     private void UpdateShop(Entity<CMUBiomassComponent> ent, CMUXenoMutationsRuleComponent rule)
     {
         _ui.SetUiState(ent.Owner, CMUMutationShopUi.Key, new CMUMutationShopState((int) ent.Comp.Biomass,
-            (int) rule.MaxBiomass, rule.CostPerMutation, new List<ProtoId<CMUXenoMutationPrototype>>(ent.Comp.Mutations)));
+            (int) MaxBiomass(rule), rule.CostPerMutation, new List<ProtoId<CMUXenoMutationPrototype>>(ent.Comp.Mutations)));
     }
 
     private void OnBuy(Entity<CMUBiomassComponent> ent, ref CMUMutationBuyMsg args)
@@ -215,8 +231,9 @@ public sealed partial class CMUXenoMutationsRuleSystem : GameRuleSystem<CMUXenoM
         if (CompOrNull<HiveMemberComponent>(args.Xeno)?.Hive is { } hive)
             AddHostIncome(rule, hive);
 
-        if (TryComp(args.Xeno, out CMUBiomassComponent? biomass) && biomass.Biomass < rule.NestBiomassCap)
-            biomass.Biomass = Math.Min(rule.NestBiomassCap, biomass.Biomass + rule.NestBiomass);
+        var cap = Math.Min(rule.NestBiomassCap, MaxBiomass(rule));
+        if (TryComp(args.Xeno, out CMUBiomassComponent? biomass) && biomass.Biomass < cap)
+            biomass.Biomass = Math.Min(cap, biomass.Biomass + rule.NestBiomass);
     }
 
     private void OnLarvaBurst(ref CMULarvaBurstEvent args)

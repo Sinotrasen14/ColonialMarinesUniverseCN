@@ -10,9 +10,20 @@ namespace Content.Server.CMU14.XenoMutations;
 [RegisterComponent, Access(typeof(CMUXenoMutationsRuleSystem))]
 public sealed partial class CMUXenoMutationsRuleComponent : Component
 {
-    /// <summary>Passive income stops here. Refunds from evolving can go past it.</summary>
+    /// <summary>
+    ///     The most biomass a xeno can hold, in modes without disk printers. With them it is
+    ///     <see cref="MaxBiomassPerStage"/>. Refunds from evolving can go past either.
+    /// </summary>
     [DataField]
     public float MaxBiomass = 100;
+
+    /// <summary>What each stage completed on any disk printer adds to the most biomass a xeno can hold.</summary>
+    [DataField]
+    public float MaxBiomassPerStage = 2;
+
+    /// <summary>Stages past this many, over all printers, add nothing. Three disks of five stages.</summary>
+    [DataField]
+    public int MaxStages = 15;
 
     // CMU: every source of biomass is off until the new ones are decided. TGMC's values were 0.5 for the queen, 5 for
     // nesting, 0.05 for each host, 1 for the reactors and 0.75 for each mutation tower.
