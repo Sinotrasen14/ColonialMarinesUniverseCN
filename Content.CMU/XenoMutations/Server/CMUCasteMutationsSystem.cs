@@ -1,11 +1,23 @@
+using System.Numerics;
 using Content.Server._RMC14.Atmos;
 using Content.Server._RMC14.Xenonids.Parasite;
+using Content.Shared.Interaction;
+using Content.Shared.Maps;
+using Content.Shared.Mobs;
+using Content.Shared.Physics;
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Armor;
 using Content.Shared._RMC14.Atmos;
+using Content.Shared._RMC14.Map;
 using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stamina;
 using Content.Shared._RMC14.Stun;
+using Content.Shared._RMC14.Xenonids.AcidSlash;
+using Content.Shared._RMC14.Xenonids.Charge;
+using Content.Shared._RMC14.Xenonids.Construction.Events;
+using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared._RMC14.Xenonids.Projectile.Spit;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Bombard;
 using Content.Shared._RMC14.Xenonids.Dodge;
@@ -37,6 +49,8 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Map;
 using Robust.Shared.Timing;
 
 namespace Content.Server.CMU14.XenoMutations;
@@ -50,6 +64,7 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private CMArmorSystem _armor = default!;
     [Dependency] private XenoBombardSystem _bombard = default!;
+    [Dependency] private XenoChargeSystem _charge = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private RMCDazedSystem _daze = default!;
     [Dependency] private XenoDodgeSystem _dodge = default!;
@@ -58,22 +73,30 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     [Dependency] private XenoFlingSystem _fling = default!;
     [Dependency] private XenoFortifySystem _fortify = default!;
     [Dependency] private XenoHideSystem _hide = default!;
+    [Dependency] private SharedXenoHiveSystem _hive = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private XenoLeapSystem _leap = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private XenoParasiteThrowerSystem _parasites = default!;
     [Dependency] private SharedXenoPheromonesSystem _pheromones = default!;
     [Dependency] private XenoPlasmaSystem _plasma = default!;
     [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
+    [Dependency] private RMCMapSystem _rmcMap = default!;
     [Dependency] private XenoSentinelSystem _sentinel = default!;
     [Dependency] private RMCSlowSystem _slow = default!;
+    [Dependency] private XenoSpitSystem _spit = default!;
     [Dependency] private XenoSprayAcidSystem _spray = default!;
     [Dependency] private RMCStaminaSystem _stamina = default!;
     [Dependency] private XenoStompSystem _stomp = default!;
     [Dependency] private XenoTailSweepSystem _sweep = default!;
+    [Dependency] private MobThresholdSystem _thresholds = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private SharedXenoWeedsSystem _weeds = default!;
     [Dependency] private XenoSystem _xeno = default!;
     [Dependency] private XenoZoomSystem _zoom = default!;
 
@@ -145,6 +168,27 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         SubscribeLocalEvent<CMUMutationFireproofComponent, GetIgnitionImmunityEvent>(OnFireproofIgnition);
         SubscribeLocalEvent<CMUMutationFireproofComponent, RMCGetFireImmunityEvent>(OnFireproofTile);
 
+        SubscribeLocalEvent<CMUMutationSpeedDemonComponent, ComponentStartup>((uid, comp, _) =>
+            ChangeCharge(uid, 0, comp.SpeedPerStage, comp.PlasmaPerStep));
+        SubscribeLocalEvent<CMUMutationSpeedDemonComponent, ComponentShutdown>((uid, comp, _) =>
+            ChangeCharge(uid, 0, -comp.SpeedPerStage, -comp.PlasmaPerStep));
+
+        SubscribeLocalEvent<CMUMutationRailgunComponent, ComponentStartup>((uid, comp, _) => ChangeCharge(uid, comp.Stages, 0, 0));
+        SubscribeLocalEvent<CMUMutationRailgunComponent, ComponentShutdown>((uid, comp, _) => ChangeCharge(uid, -comp.Stages, 0, 0));
+
+        SubscribeLocalEvent<CMUMutationAcidReleaseComponent, MobStateChangedEvent>(OnAcidReleaseState);
+        SubscribeLocalEvent<CMUMutationAcidReleaseComponent, DamageChangedEvent>(OnAcidReleaseDamaged);
+        SubscribeLocalEvent<CMUMutationFullyAcidComponent, MeleeHitEvent>(OnFullyAcidHit, after: [typeof(XenoAcidSlashSystem)]);
+        SubscribeLocalEvent<CMUMutationWetClawsComponent, MeleeHitEvent>(OnWetClawsHit);
+
+        SubscribeLocalEvent<CMUMutationFarStingComponent, ComponentStartup>((uid, comp, _) => ChangeStingRange(uid, comp.Range));
+        SubscribeLocalEvent<CMUMutationFarStingComponent, ComponentShutdown>((uid, comp, _) => ChangeStingRange(uid, -comp.Range));
+        SubscribeLocalEvent<CMUMutationAutomaticStingComponent, MeleeHitEvent>(OnAutomaticStingHit);
+
+        SubscribeLocalEvent<CMUMutationRejuvenatingBuildComponent, XenoSecreteStructureDoAfterEvent>(OnRejuvenatingBuild,
+            after: [typeof(SharedXenoConstructionSystem)]);
+        SubscribeLocalEvent<CMUMutationResinSplashComponent, MeleeHitEvent>(OnResinSplashHit);
+
         SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentStartup>(OnArmorStartup);
         SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentShutdown>(OnArmorShutdown);
     }
@@ -166,6 +210,7 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
 
         UpdateComfort(now);
         UpdateTrails();
+        UpdateTravel();
 
         var fireproofs = EntityQueryEnumerator<CMUMutationFireproofComponent>();
         while (fireproofs.MoveNext(out var uid, out var fireproof))
@@ -474,6 +519,172 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     {
         args.Ignite = false;
         args.Immune = true;
+    }
+
+    private void ChangeCharge(EntityUid uid, int stages, float speedPerStage, FixedPoint2 plasmaPerStep)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoToggleChargingComponent? charging))
+            _charge.CMUChangeCharge((uid, charging), stages, speedPerStage, plasmaPerStep);
+    }
+
+    private void OnAcidReleaseState(Entity<CMUMutationAcidReleaseComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Critical || ent.Comp.Spent)
+            return;
+
+        ent.Comp.Spent = true;
+        var center = _transform.GetMoverCoordinates(ent).SnapToGrid(EntityManager);
+        foreach (var coordinates in OpenTiles(ent, center, ent.Comp.Range))
+        {
+            _spray.CMUSplatter(ent, coordinates, ent.Comp.Acid);
+        }
+    }
+
+    private void OnAcidReleaseDamaged(Entity<CMUMutationAcidReleaseComponent> ent, ref DamageChangedEvent args)
+    {
+        if (_damageable.GetTotalDamage(ent.Owner) <= 0)
+            ent.Comp.Spent = false;
+    }
+
+    /// <summary>The unblocked tiles within a circle around the center that can be reached from it in a straight line.</summary>
+    private List<EntityCoordinates> OpenTiles(EntityUid origin, EntityCoordinates center, int range)
+    {
+        var tiles = new List<EntityCoordinates>();
+        for (var x = -range; x <= range; x++)
+        {
+            for (var y = -range; y <= range; y++)
+            {
+                var coordinates = center.Offset(new Vector2(x, y));
+                if (x * x + y * y > (range + 0.5f) * (range + 0.5f) || _turf.GetTileRef(coordinates) is not { } tile ||
+                    tile.Tile.IsEmpty || _turf.IsTileBlocked(tile, CollisionGroup.Impassable) ||
+                    !_interaction.InRangeUnobstructed(origin, coordinates, range + 1))
+                    continue;
+
+                tiles.Add(coordinates);
+            }
+        }
+
+        return tiles;
+    }
+
+    private void OnFullyAcidHit(Entity<CMUMutationFullyAcidComponent> ent, ref MeleeHitEvent args)
+    {
+        if (!args.IsHit)
+            return;
+
+        foreach (var target in args.HitEntities)
+        {
+            if (!_xeno.CanAbilityAttackTarget(ent, target) || HasComp<XenoComponent>(target))
+                continue;
+
+            // Each slash applies its acid anew, and only to the first target.
+            if (TryComp(target, out UserAcidedComponent? acided))
+                _spit.CMUScaleAcid((target, acided), ent.Comp.AcidMultiplier);
+            break;
+        }
+    }
+
+    private void OnWetClawsHit(Entity<CMUMutationWetClawsComponent> ent, ref MeleeHitEvent args)
+    {
+        if (!args.IsHit)
+            return;
+
+        foreach (var target in args.HitEntities)
+        {
+            if (_flammable.IsOnFire(target))
+                _flammable.AdjustStacks(target, -ent.Comp.FireStacks);
+        }
+    }
+
+    private void ChangeStingRange(EntityUid uid, float range)
+    {
+        if (TerminatingOrDeleted(uid))
+            return;
+
+        foreach (var action in _rmcActions.GetActionsWithEvent<XenoDrainStingActionEvent>(uid))
+        {
+            _actions.CMUAddRange(action.Owner, range);
+        }
+    }
+
+    private void OnAutomaticStingHit(Entity<CMUMutationAutomaticStingComponent> ent, ref MeleeHitEvent args)
+    {
+        if (!args.IsHit)
+            return;
+
+        foreach (var target in args.HitEntities)
+        {
+            if (!TryComp(target, out XenoIntoxicatedComponent? intoxicated) || intoxicated.Stacks < ent.Comp.MinStacks)
+                continue;
+
+            foreach (var action in _rmcActions.GetActionsWithEvent<XenoDrainStingActionEvent>(ent))
+            {
+                var cost = CompOrNull<XenoActionPlasmaComponent>(action)?.Cost ?? 0;
+                if (!action.Comp.Enabled || _actions.IsCooldownActive(action.Comp) ||
+                    !TryComp(ent, out XenoPlasmaComponent? plasma) || plasma.Plasma < cost)
+                    return;
+
+                _actions.PerformAction(ent.Owner, action, new XenoDrainStingActionEvent { Target = target });
+                return;
+            }
+        }
+    }
+
+    private void UpdateTravel()
+    {
+        var travels = EntityQueryEnumerator<CMUMutationCostlyTravelComponent, XenoResinWalkerComponent, XenoPlasmaComponent>();
+        while (travels.MoveNext(out var uid, out var travel, out var walker, out var plasma))
+        {
+            if (!walker.Active)
+            {
+                travel.LastTile = null;
+                continue;
+            }
+
+            var tile = _transform.GetMoverCoordinates(uid).SnapToGrid(EntityManager);
+            if (travel.LastTile == tile)
+                continue;
+
+            travel.LastTile = tile;
+            if (_mobState.IsIncapacitated(uid) || _transform.GetGrid(tile) is not { } gridId ||
+                !TryComp(gridId, out MapGridComponent? grid) || _weeds.IsOnWeeds((gridId, grid), tile) ||
+                !_weeds.CanSpreadWeedsPopup((gridId, grid), _map.LocalToTile(gridId, grid, tile), null, null) ||
+                !_plasma.TryRemovePlasma((uid, plasma), travel.PlasmaCost))
+                continue;
+
+            _hive.SetSameHive(uid, Spawn(travel.Weeds, tile));
+        }
+    }
+
+    private void OnRejuvenatingBuild(Entity<CMUMutationRejuvenatingBuildComponent> ent, ref XenoSecreteStructureDoAfterEvent args)
+    {
+        if (args.Handled && !args.Cancelled && _thresholds.TryGetIncapThreshold(ent, out var health))
+            _xeno.HealDamage((ent, null), health.Value * ent.Comp.Heal);
+    }
+
+    private void OnResinSplashHit(Entity<CMUMutationResinSplashComponent> ent, ref MeleeHitEvent args)
+    {
+        if (!args.IsHit || _timing.CurTime < ent.Comp.NextSplash)
+            return;
+
+        foreach (var target in args.HitEntities)
+        {
+            if (!_xeno.CanAbilityAttackTarget(ent, target) || HasComp<XenoComponent>(target))
+                continue;
+
+            if (!_plasma.TryRemovePlasma(ent.Owner, ent.Comp.PlasmaCost))
+                return;
+
+            ent.Comp.NextSplash = _timing.CurTime + ent.Comp.Cooldown;
+            var center = _transform.GetMoverCoordinates(target).SnapToGrid(EntityManager);
+            foreach (var coordinates in OpenTiles(target, center, 1))
+            {
+                if (!_rmcMap.HasAnchoredEntityEnumerator<XenoConstructComponent>(coordinates))
+                    _hive.SetSameHive(ent.Owner, Spawn(ent.Comp.Resin, coordinates));
+            }
+
+            return;
+        }
     }
 
     private void SetMobileFortify(EntityUid uid, bool mobile)

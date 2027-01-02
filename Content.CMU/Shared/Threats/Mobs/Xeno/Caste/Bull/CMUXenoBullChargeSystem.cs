@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.XenoMutations;
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stun;
@@ -63,6 +64,8 @@ public sealed partial class CMUXenoBullChargeSystem : EntitySystem
         int maxStage = TryComp(args.Charger, out XenoToggleChargingComponent? charging)
             ? charging.MaxStage
             : args.Charger.Comp.Stage;
+        if (TryComp(args.Charger, out CMUMutationRailgunComponent? railgun))
+            maxStage -= railgun.Stages;
 
         DamageSpecifier scaledDamage = CMUXenoBullChargeSystem.ScaleDamage(
             CMUXenoBullChargeSystem.GetDamage(bull, bull.Mode), args.Charger.Comp.Stage, maxStage);

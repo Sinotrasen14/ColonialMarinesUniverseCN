@@ -421,6 +421,132 @@ public sealed partial class CMUMutationWallBangComponent : Component
     public float SlashMultiplier = 0.75f;
 }
 
+/// <summary>Unstoppable: a bull charging at nearly full speed cannot be stunned, knocked down, dazed or slowed.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationUnstoppableComponent : Component
+{
+    /// <summary>How many stages below the highest one the immunity starts.</summary>
+    [DataField]
+    public int StagesBelowMax = 2;
+}
+
+/// <summary>Speed Demon: each stage of a charge adds more speed, and each step costs more plasma.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationSpeedDemonComponent : Component
+{
+    [DataField]
+    public float SpeedPerStage = 0.04f;
+
+    [DataField]
+    public FixedPoint2 PlasmaPerStep = 6;
+}
+
+/// <summary>Railgun: a charge speeds up for more stages. They only add speed, not damage.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationRailgunComponent : Component
+{
+    [DataField]
+    public int Stages = 4;
+}
+
+/// <summary>Acid Release: an acider sprays acid around itself when it falls into critical, once until it is fully healed.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationAcidReleaseComponent : Component
+{
+    [DataField]
+    public int Range = 3;
+
+    [DataField]
+    public EntProtoId Acid = "XenoAcidSprayStrong";
+
+    public bool Spent;
+}
+
+/// <summary>Fully Acid: slashes burn instead of cutting, and the acid they leave is stronger.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationFullyAcidComponent : Component
+{
+    [DataField]
+    public float AcidMultiplier = 2;
+}
+
+/// <summary>Acid Reserves: corrosive acid is applied faster.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationAcidReservesComponent : Component
+{
+    [DataField]
+    public float Speed = 1.75f;
+}
+
+/// <summary>Wet Claws: slashing a burning enemy puts out some of the fire.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationWetClawsComponent : Component
+{
+    [DataField]
+    public int FireStacks = 2;
+}
+
+/// <summary>Far Sting: Drain Sting reaches further, but is weaker at that distance.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationFarStingComponent : Component
+{
+    [DataField]
+    public float Range = 1;
+
+    /// <summary>Targets further away than this are stung with less potency.</summary>
+    [DataField]
+    public float FullPotencyRange = 1.5f;
+
+    [DataField]
+    public float FarPotency = 0.75f;
+}
+
+/// <summary>Automatic Sting: slashing an enemy with enough toxin stacks also uses Drain Sting on them.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationAutomaticStingComponent : Component
+{
+    [DataField]
+    public int MinStacks = 12;
+}
+
+/// <summary>Costly Travel: Resin Walker leaves short-lived weeds on bare tiles.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationCostlyTravelComponent : Component
+{
+    [DataField]
+    public FixedPoint2 PlasmaCost = 50;
+
+    [DataField]
+    public EntProtoId Weeds = "CMUXenoWeedsTemporary";
+
+    public EntityCoordinates? LastTile;
+}
+
+/// <summary>Rejuvenating Build: secreting a structure heals the builder.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationRejuvenatingBuildComponent : Component
+{
+    /// <summary>How much is healed, as a fraction of the health the xeno has before it falls into critical.</summary>
+    [DataField]
+    public float Heal = 0.02f;
+}
+
+/// <summary>Resin Splash: slashing an enemy covers the floor around them in weak sticky resin.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationResinSplashComponent : Component
+{
+    [DataField]
+    public FixedPoint2 PlasmaCost = 400;
+
+    [DataField]
+    public TimeSpan Cooldown = TimeSpan.FromSeconds(8);
+
+    [DataField]
+    public EntProtoId Resin = "XenoStickyResinWeak";
+
+    public TimeSpan NextSplash;
+}
+
 public enum CMUMutationArmorCondition : byte
 {
     /// <summary>Tough Rock: after standing still for the delay.</summary>

@@ -766,3 +766,150 @@
   components:
   - type: CMUMutationWallBang
     slashMultiplier: 0.75
+
+- type: cmuXenoMutation
+  id: CMUMutationUnstoppable
+  name: cmu-mutation-unstoppable
+  description: cmu-mutation-unstoppable-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoBull
+  components:
+  - type: CMUMutationUnstoppable
+    stagesBelowMax: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationSpeedDemon
+  name: cmu-mutation-speed-demon
+  description: cmu-mutation-speed-demon-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoBull
+  components:
+  - type: CMUMutationSpeedDemon
+    speedPerStage: 0.04
+    plasmaPerStep: 6
+
+- type: cmuXenoMutation
+  id: CMUMutationRailgun
+  name: cmu-mutation-railgun
+  description: cmu-mutation-railgun-desc
+  category: Utility
+  cost: 15
+  castes:
+  - CMXenoBull
+  components:
+  - type: CMUMutationRailgun
+    stages: 4
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidRelease
+  name: cmu-mutation-acid-release
+  description: cmu-mutation-acid-release-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoRunnerAcider
+  components:
+  - type: CMUMutationAcidRelease
+    range: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationFullyAcid
+  name: cmu-mutation-fully-acid
+  description: cmu-mutation-fully-acid-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoRunnerAcider
+  components:
+  - type: CMUMutationFullyAcid
+    acidMultiplier: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidReserves
+  name: cmu-mutation-acid-reserves
+  description: cmu-mutation-acid-reserves-desc
+  category: Utility
+  cost: 5
+  castes:
+  - RMCXenoRunnerAcider
+  components:
+  - type: CMUMutationAcidReserves
+    speed: 1.75
+
+- type: cmuXenoMutation
+  id: CMUMutationWetClaws
+  name: cmu-mutation-wet-claws
+  description: cmu-mutation-wet-claws-desc
+  category: Utility
+  cost: 5
+  castes:
+  - CMXenoSpitter
+  components:
+  - type: CMUMutationWetClaws
+    fireStacks: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationFarSting
+  name: cmu-mutation-far-sting
+  description: cmu-mutation-far-sting-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationFarSting
+    range: 1
+    farPotency: 0.75
+
+- type: cmuXenoMutation
+  id: CMUMutationAutomaticSting
+  name: cmu-mutation-automatic-sting
+  description: cmu-mutation-automatic-sting-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationAutomaticSting
+    minStacks: 12
+
+- type: cmuXenoMutation
+  id: CMUMutationCostlyTravel
+  name: cmu-mutation-costly-travel
+  description: cmu-mutation-costly-travel-desc
+  category: Utility
+  cost: 10
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationCostlyTravel
+    plasmaCost: 50
+
+- type: cmuXenoMutation
+  id: CMUMutationRejuvenatingBuild
+  name: cmu-mutation-rejuvenating-build
+  description: cmu-mutation-rejuvenating-build-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationRejuvenatingBuild
+    heal: 0.02
+
+- type: cmuXenoMutation
+  id: CMUMutationResinSplash
+  name: cmu-mutation-resin-splash
+  description: cmu-mutation-resin-splash-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoHivelord
+  components:
+  - type: CMUMutationResinSplash
+    plasmaCost: 400
+    cooldown: 8

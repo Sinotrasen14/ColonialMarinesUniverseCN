@@ -1,3 +1,4 @@
+using Content.Shared.Actions.Components;
 using Content.Shared._RMC14.Damage.ObstacleSlamming;
 using Content.Shared._RMC14.Line;
 using Content.Shared._RMC14.Stun;
@@ -8,6 +9,7 @@ using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared._RMC14.Xenonids.Projectile.Spit.Charge;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
@@ -260,9 +262,19 @@ namespace Content.Shared._RMC14.Xenonids.Sentinel
 {
     public sealed partial class XenoSentinelSystem
     {
+        [Dependency] private SharedTransformSystem _cmuTransform = default!;
+
         private bool CMUDrainSurges(Entity<XenoDrainStingComponent> xeno, int stacks)
         {
             return stacks >= xeno.Comp.SurgeThreshold || HasComp<CMUMutationConstantSurgeComponent>(xeno);
+        }
+
+        private float CMUDrainPotency(Entity<XenoDrainStingComponent> xeno, EntityUid target, float potency)
+        {
+            return TryComp(xeno, out CMUMutationFarStingComponent? far) &&
+                   !_cmuTransform.InRange(xeno.Owner, target, far.FullPotencyRange)
+                ? potency * far.FarPotency
+                : potency;
         }
 
         private int CMUSurgeArmor(Entity<XenoDrainStingComponent> xeno, int stacks)
@@ -299,6 +311,48 @@ namespace Content.Shared._RMC14.Xenonids
         {
             return !TryComp(xeno, out CMUMutationConditionalArmorComponent? armor) || !armor.Active ||
                    armor.Condition != CMUMutationArmorCondition.ResinWalking;
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Charge
+{
+    public sealed partial class XenoChargeSystem
+    {
+        public void CMUChangeCharge(Entity<XenoToggleChargingComponent> xeno, int stages, float speedPerStage, FixedPoint2 plasmaPerStep)
+        {
+            xeno.Comp.MaxStage += stages;
+            xeno.Comp.SpeedPerStage += speedPerStage;
+            xeno.Comp.PlasmaPerStep += plasmaPerStep;
+            Dirty(xeno);
+            _movementSpeed.RefreshMovementSpeedModifiers((xeno.Owner, null));
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Projectile.Spit
+{
+    public sealed partial class XenoSpitSystem
+    {
+        public void CMUScaleAcid(Entity<UserAcidedComponent> acided, float multiplier)
+        {
+            acided.Comp.Damage = acided.Comp.Damage * multiplier;
+            Dirty(acided);
+        }
+    }
+}
+
+namespace Content.Shared.Actions
+{
+    public abstract partial class SharedActionsSystem
+    {
+        public void CMUAddRange(Entity<TargetActionComponent?> action, float range)
+        {
+            if (!Resolve(action, ref action.Comp, false))
+                return;
+
+            action.Comp.Range += range;
+            Dirty(action, action.Comp);
         }
     }
 }

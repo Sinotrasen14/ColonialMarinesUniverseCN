@@ -245,7 +245,7 @@ public sealed partial class XenoSentinelSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var potency = stacks * xeno.Comp.PotencyPerStack;
+        var potency = CMUDrainPotency(xeno, args.Target, stacks * xeno.Comp.PotencyPerStack); // CMU14: mutations
         var damageAmount = FixedPoint2.New(potency / xeno.Comp.DamageDivisor);
         var damage = new DamageSpecifier
         {
