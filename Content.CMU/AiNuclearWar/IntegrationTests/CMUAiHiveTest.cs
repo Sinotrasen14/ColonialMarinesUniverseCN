@@ -6,6 +6,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.AiNuclearWar;
 using Content.Server.CMU14.Round;
 using Content.Server.CMU14.Xenomorphs.Lurker;
+using Content.Server.CMU14.Xenomorphs.Packs;
 using Content.Server.CMU14.Xenomorphs.Runner;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Server.GameTicking.Presets;
@@ -898,6 +899,72 @@ public sealed class CMUAiHiveTest : GameTest
             var swarm = Server.System<CMUQueenSwarmSystem>();
             Assert.That(swarm.IsRetreating(xeno), Is.True);
             Assert.That(swarm.IsFighting(xeno), Is.False, "It still sees him, but does not turn back.");
+        });
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task HuntersCloseToTheirTargetGoOnAsAPack(bool walled)
+    {
+        var map = await Pair.CreateTestMap();
+        var xenos = new List<EntityUid>();
+        EntityUid target = default;
+        AdminXenoPack pack = default!;
+        await Server.WaitAssertion(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-16, -8), new Vector2i(20, 8));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            target = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(12.5f, 0.5f)));
+            for (var y = -8; walled && y <= 8; y++)
+                SEntMan.SpawnEntity("WallSolid", map.GridCoords.Offset(new Vector2(0.5f, y + 0.5f)));
+
+            var order = swarm.HuntMob(target);
+            for (var i = 0; i < 4; i++)
+            {
+                var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-12.5f, i * 2 - 2.5f)));
+                var xeno = swarm.SpawnMember(hive, home, "CMXenoWarrior")!.Value;
+                swarm.AttackAllHumans(xeno);
+                swarm.GiveHunt(xeno, order);
+                Assert.That(swarm.CanMarch(xeno), Is.True);
+                xenos.Add(xeno);
+            }
+
+            Assert.That(swarm.StartMarch(xenos, target, false), Is.EqualTo(!walled));
+            Assert.That(xenos.All(swarm.IsFighting), Is.EqualTo(!walled));
+            if (walled)
+                return;
+
+            pack = SEntMan.GetComponent<CMUAdminXenoComponent>(xenos[0]).Pack;
+            Assert.That(xenos.Select(xeno => SEntMan.GetComponent<CMUAdminXenoComponent>(xeno).Wing).Distinct().Count(), Is.EqualTo(2));
+        });
+        if (walled)
+            return;
+
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(pack.Assembly, Is.Not.Null);
+            Assert.That(pack.Launched, Is.False);
+            Assert.That(pack.Goal, Is.EqualTo(new Vector2i(12, 0)));
+            Server.System<SharedTransformSystem>().SetCoordinates(target, map.GridCoords.Offset(new Vector2(12.5f, 5.5f)));
+        });
+
+        await Pair.RunSeconds(1.5f);
+        await Server.WaitAssertion(() => Assert.That(pack.Goal, Is.EqualTo(new Vector2i(12, 5)), "It follows its target."));
+
+        await Pair.RunSeconds(30);
+        await Server.WaitAssertion(() =>
+        {
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var xforms = Server.System<SharedTransformSystem>();
+            Assert.That(pack.Launched, Is.True);
+            foreach (var xeno in xenos)
+            {
+                Assert.That(swarm.IsFighting(xeno), Is.False, "The swarm takes them back.");
+                Assert.That(SEntMan.HasComponent<CMUAdminXenoComponent>(xeno), Is.False);
+                Assert.That((xforms.GetWorldPosition(xeno) - xforms.GetWorldPosition(target)).Length(), Is.LessThan(8));
+            }
         });
     }
 

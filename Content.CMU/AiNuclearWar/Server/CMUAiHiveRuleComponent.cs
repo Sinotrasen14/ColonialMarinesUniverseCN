@@ -233,6 +233,9 @@ public sealed partial class CMUAiHiveRuleComponent : Component
     /// <summary>Raiders that attack on their own, and until when they do so however far they have to go.</summary>
     public readonly Dictionary<EntityUid, TimeSpan> Attacking = new();
 
+    /// <summary>When another pack may be sent after each target.</summary>
+    public readonly Dictionary<EntityUid, TimeSpan> NextPacks = new();
+
     /// <summary>Adds the progress for stages a printer completed since the last time.</summary>
     public void CountStages(EntityUid printer, int completed)
     {

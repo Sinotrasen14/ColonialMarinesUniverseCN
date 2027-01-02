@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server.CMU14.Xenomorphs.Packs;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Robust.Shared.Map;
 
@@ -51,9 +52,14 @@ public sealed partial class CMUAiHiveRuleSystem
     private const float MovedDistance = 20;
 
     private const float ArrivedDistance = 5;
+
+    /// <summary>Attackers this close go on as a pack, unless they are as good as there.</summary>
+    private const float PackDistance = CMUXenoPackSystem.MarchReach - 2;
+    private const float ChargeDistance = 10;
     private const int Sides = 8;
 
     private static readonly TimeSpan AttackTime = TimeSpan.FromSeconds(90);
+    private static readonly TimeSpan PackTime = TimeSpan.FromSeconds(20);
     private static readonly TimeSpan StagingTime = TimeSpan.FromSeconds(60);
 
     /// <param name="objectives">The goals are objects to use, not humans.</param>
@@ -115,6 +121,33 @@ public sealed partial class CMUAiHiveRuleSystem
         rule.Squads.RemoveAll(squad => squad.Members.Count == 0);
         foreach (var raider in rule.Attacking.Keys)
             Send(rule, raider, targets[raider], objectives);
+        // Packs only know ways that are open.
+        if (!breach)
+            SendPack(rule, targets, hurry);
+    }
+
+    /// <summary>Has attackers that got close to the same target gather there and attack in wings.</summary>
+    private void SendPack(CMUAiHiveRuleComponent rule, Dictionary<EntityUid, EntityUid> targets, bool hurry)
+    {
+        foreach (var target in rule.NextPacks.Keys.Where(target => rule.NextPacks[target] <= Timing.CurTime).ToArray())
+            rule.NextPacks.Remove(target);
+
+        foreach (var group in rule.Attacking.Keys.Where(raider => _swarm.CanMarch(raider)).GroupBy(raider => targets[raider]))
+        {
+            if (rule.NextPacks.ContainsKey(group.Key) || !rule.Hunts.TryGetValue(group.Key, out var hunt))
+                continue;
+
+            var at = _xforms.GetMapCoordinates(group.Key);
+            var near = group.Where(raider => IsAt(raider, at, PackDistance) && !IsAt(raider, at, ChargeDistance)).ToList();
+            if (near.Count < CMUQueenSwarmSystem.SmallestPack)
+                continue;
+
+            // For an object, that is the side of it to stand at.
+            _swarm.StartMarch(near, hunt.Flags[0], hurry);
+            rule.NextPacks[group.Key] = Timing.CurTime + PackTime;
+            // Looking over the ground takes a while, so others have to wait for their turn.
+            return;
+        }
     }
 
     private void FormSquads(CMUAiHiveRuleComponent rule, Dictionary<EntityUid, EntityUid> targets)

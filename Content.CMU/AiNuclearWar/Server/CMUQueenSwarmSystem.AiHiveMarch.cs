@@ -1,0 +1,66 @@
+using System.Linq;
+using Content.Server.CMU14.Xenomorphs.Packs;
+using Content.Server.CMU14.Xenomorphs.Runner;
+
+namespace Content.Server.CMU14.Xenomorphs.Swarm;
+
+/// <summary>
+///     Has hunters that got close to their target go the rest of the way as a xeno pack, which gathers and then attacks
+///     in wings. The swarm takes them back when they arrive, or when they have to heal.
+/// </summary>
+public sealed partial class CMUQueenSwarmSystem
+{
+    [Dependency] private CMUXenoPackSystem _packs = default!;
+
+    public const int SmallestPack = 3;
+    private const int LargestPack = 30;
+    private const int WingSize = 3;
+
+    /// <summary>Whether it has nothing better to do than to go with a pack.</summary>
+    public bool CanMarch(EntityUid member) =>
+        TryComp(member, out CMUSwarmAgentComponent? agent) && agent.AttacksAllHumans && !agent.AvoidsCombat &&
+        agent.Refuge == null && agent.AcidCall == null && agent.MeltTarget == null && agent.SmashTarget == null &&
+        agent.WeaponTarget == null && agent.FightAgain <= _timing.CurTime && !IsInCombat(member) &&
+        !HasComp<CMUSwarmTraversalComponent>(member) && EnsureFightKit(member) != null;
+
+    /// <summary>Sends members that are close to a target there as one pack.</summary>
+    /// <param name="hurry">They do not wait for each other.</param>
+    /// <returns>False if too few of them can walk there.</returns>
+    public bool StartMarch(List<EntityUid> members, EntityUid quarry, bool hurry)
+    {
+        if (members.Count < SmallestPack || TerminatingOrDeleted(quarry) || _hive.GetHive(members[0]) is not { } hive ||
+            _packs.PlanMarch(hive.Owner, quarry) is not { } pack)
+            return false;
+
+        var goal = _transform.GetMapCoordinates(quarry).Position;
+        var joining = members.Where(member => _packs.CanJoin(pack, member))
+            .OrderBy(member => (_transform.GetMapCoordinates(member).Position - goal).LengthSquared())
+            .Take(LargestPack)
+            // Those who come from the same side make a wing.
+            .OrderBy(member =>
+            {
+                var way = _transform.GetMapCoordinates(member).Position - goal;
+                return MathF.Atan2(way.Y, way.X);
+            })
+            .ToList();
+        if (joining.Count < SmallestPack)
+            return false;
+
+        pack.Launched = hurry;
+        for (var i = 0; i < joining.Count; i++)
+        {
+            var member = joining[i];
+            if (!TryComp(member, out CMUSwarmAgentComponent? agent) || EnsureFightKit(member) is not { } brain)
+                continue;
+
+            WakeIfResting(member, agent);
+            SetSlow(member, agent, false);
+            RemComp<CMUSwarmRouteComponent>(member);
+            HandOver(member, agent, brain);
+            _fights.StartMarch(member, brain);
+            _packs.Join(pack, member, i / WingSize);
+        }
+
+        return true;
+    }
+}

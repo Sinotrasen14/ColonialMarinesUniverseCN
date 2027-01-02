@@ -14,7 +14,7 @@ public sealed partial class CMUAdminXenoComponent : Component
     public TimeSpan NextRecoveryCheck;
 }
 
-public sealed class AdminXenoPack(int number, EntityUid grid, EntityUid hive)
+public sealed partial class AdminXenoPack(int number, EntityUid grid, EntityUid hive) // CNCMU: partial
 {
     public readonly int Number = number;
     public readonly EntityUid Grid = grid;

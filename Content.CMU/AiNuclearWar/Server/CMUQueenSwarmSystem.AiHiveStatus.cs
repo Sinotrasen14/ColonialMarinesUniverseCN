@@ -1,3 +1,4 @@
+using Content.Server.CMU14.Xenomorphs.Packs;
 using Content.Server.CMU14.Xenomorphs.Runner;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Xenonids.Rest;
@@ -33,6 +34,13 @@ public sealed partial class CMUQueenSwarmSystem
         {
             goal = _transform.GetMapCoordinates(target);
             return Loc.GetString("cmu-ai-xeno-doing-fight", ("target", Name(target)));
+        }
+
+        if (_packs.IsMarching(member) && TryComp(member, out CMUAdminXenoComponent? marcher) && !TerminatingOrDeleted(marcher.Pack.Quarry))
+        {
+            goal = _transform.GetMapCoordinates(marcher.Pack.Quarry);
+            return Loc.GetString(marcher.Pack.Launched ? "cmu-ai-xeno-doing-wing" : "cmu-ai-xeno-doing-assemble",
+                ("wing", marcher.Wing + 1));
         }
 
         if (IsFighting(member))

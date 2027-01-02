@@ -15,12 +15,17 @@ public sealed partial class CMURunnerCombatSystem
 
     public void StartFight(EntityUid uid, CMURunnerCombatComponent brain, EntityUid target)
     {
-        var now = _time.CurTime;
-        brain.Paused = false;
+        StartMarch(uid, brain);
         brain.Target = target;
         brain.LastSeen = _xform.GetMoverCoordinates(target);
-        brain.SeenAt = now;
-        brain.NextThink = now;
+        brain.SeenAt = _time.CurTime;
+    }
+
+    /// <summary>Has it go with its pack, and fight whoever it meets.</summary>
+    public void StartMarch(EntityUid uid, CMURunnerCombatComponent brain)
+    {
+        brain.Paused = false;
+        brain.NextThink = _time.CurTime;
 
         // The AI hive has its own builders, and limits on what they build. Its other drones only fight.
         var team = EnsureComp<CMUCasteCoordinationComponent>(uid);
@@ -50,6 +55,7 @@ public sealed partial class CMURunnerCombatSystem
             _fortify.TryBreakFortify(uid);
 
         Stop(uid, brain);
+        _packs.Leave(uid);
         brain.Paused = true;
     }
 

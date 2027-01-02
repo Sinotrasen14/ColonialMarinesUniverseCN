@@ -1,4 +1,5 @@
 using Content.Server.CMU14.Xenomorphs.Lurker;
+using Content.Server.CMU14.Xenomorphs.Packs;
 using Content.Server.CMU14.Xenomorphs.Runner;
 using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Marines;
@@ -87,6 +88,13 @@ public sealed partial class CMUQueenSwarmSystem
             EnsureFightKit(member) is not { } brain)
             return false;
 
+        HandOver(member, agent, brain);
+        _fights.StartFight(member, brain, enemy);
+        return true;
+    }
+
+    private void HandOver(EntityUid member, CMUSwarmAgentComponent agent, CMURunnerCombatComponent brain)
+    {
         RemComp<NPCMeleeCombatComponent>(member);
         _steering.Unregister(member);
         agent.MeltTarget = null;
@@ -94,8 +102,6 @@ public sealed partial class CMUQueenSwarmSystem
         agent.WeaponTarget = null;
         agent.ContactAt = agent.HarmAt = _timing.CurTime;
         agent.Harm = Harm(member, brain);
-        _fights.StartFight(member, brain, enemy);
-        return true;
     }
 
     /// <returns>False when it is not in a fight, or no longer.</returns>
@@ -107,6 +113,15 @@ public sealed partial class CMUQueenSwarmSystem
         var now = _timing.CurTime;
         if (_fights.HasContact(member, brain))
             agent.ContactAt = now;
+        else if (_packs.IsMarching(member))
+            agent.ContactAt = agent.HarmAt = now;
+        else if (HasComp<CMUAdminXenoComponent>(member))
+        {
+            // It got there without meeting anyone, or its pack gave up.
+            _fights.StopFight(member, brain);
+            Wake(member, agent);
+            return false;
+        }
 
         var harm = Harm(member, brain);
         if (harm != agent.Harm)

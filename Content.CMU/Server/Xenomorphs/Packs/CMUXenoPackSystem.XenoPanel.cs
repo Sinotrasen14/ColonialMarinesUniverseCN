@@ -56,7 +56,7 @@ public sealed partial class CMUXenoPackSystem
     private void OnPackVerb(Entity<CMUAdminXenoComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (!TryComp<ActorComponent>(args.User, out var actor) ||
-            !_packAdmins.HasAdminFlag(actor.PlayerSession, AdminFlags.Admin)) return;
+            !_packAdmins.HasAdminFlag(actor.PlayerSession, AdminFlags.Admin) || ent.Comp.Pack.AiHive) return; // CNCMU
         var number = ent.Comp.Pack.Number;
         args.Verbs.Add(new Verb
         {
@@ -84,7 +84,7 @@ public sealed partial class CMUXenoPackSystem
         state.Hive = HasComp<HiveComponent>(_distress.TheHive)
             ? Loc.GetString("cmu-xeno-hive", ("name", MetaData(_distress.TheHive).EntityName))
             : Loc.GetString("cmu-xeno-fallback");
-        foreach (var members in ActivePacks())
+        foreach (var members in ActivePacks().Where(g => !g.Key.AiHive)) // CNCMU
         {
             var pack = members.Key;
             state.Packs.Add(new(pack.Number, $"#{pack.Number}  ·  {members.Count()} NPCs  ·  Map {Transform(pack.Grid).MapID}  ·  {pack.Order}"));
@@ -137,7 +137,7 @@ public sealed partial class CMUXenoPackSystem
         var invalid = Loc.GetString("cmu-xeno-invalid");
         if (!_packAdmins.HasAdminFlag(player, AdminFlags.Admin) || !Enum.IsDefined(request.Order)) return invalid;
         if (request.Order == CMUXenoOrder.Refresh) return "";
-        var group = ActivePacks().FirstOrDefault(g => g.Key.Number == request.Pack);
+        var group = ActivePacks().FirstOrDefault(g => g.Key.Number == request.Pack && !g.Key.AiHive); // CNCMU
         if (request.Order == CMUXenoOrder.Select)
         {
             if (group == null) return invalid;
