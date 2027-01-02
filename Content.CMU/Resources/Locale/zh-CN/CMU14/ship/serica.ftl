@@ -263,3 +263,11 @@ cmu-serica-pursuit-prompt = 召唤运输机到主着陆区，然后登机劫持�
 cmu-serica-pursuit-call = 召唤运输机进行劫持
 cmu-serica-pursuit-end = 结束回合
 cmu-serica-pursuit-confirm = 现在以异形小胜结束回合？虫巢将放弃追击。
+
+cmd-cmuserica-desc = 强制 USS Serica 降落或升空。
+cmd-cmuserica-help = 用法：cmuserica land（降落）| cmuserica launch（升空）
+cmd-cmuserica-none = 本回合没有 USS Serica。
+cmd-cmuserica-land-ordered = 已下令降落。已选着陆点则使用该点，否则自动寻找，开始下降后 3 分钟着陆。
+cmd-cmuserica-land-refused = 无法降落：舰船正在下降、已经着陆，或已撤离。
+cmd-cmuserica-launch-ordered = 已下令升空，30 秒后离地。
+cmd-cmuserica-launch-refused = 无法升空：舰船尚未着陆，或正在升空。

@@ -263,3 +263,11 @@ cmu-serica-pursuit-prompt = Call a transport to the primary landing zone, then b
 cmu-serica-pursuit-call = Call dropship for hijack
 cmu-serica-pursuit-end = End round
 cmu-serica-pursuit-confirm = End the round now with a minor xeno victory? The hive will give up the pursuit.
+
+cmd-cmuserica-desc = Forces USS Serica to land or lift off.
+cmd-cmuserica-help = Usage: cmuserica land | cmuserica launch
+cmd-cmuserica-none = There is no USS Serica this round.
+cmd-cmuserica-land-ordered = Landing ordered. It uses the selected site or looks for one, and touches down three minutes after the descent begins.
+cmd-cmuserica-land-refused = Cannot land: the ship is descending, has landed or has withdrawn.
+cmd-cmuserica-launch-ordered = Liftoff ordered. The ship leaves in 30 seconds.
+cmd-cmuserica-launch-refused = Cannot lift off: the ship has not landed or is already lifting off.

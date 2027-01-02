@@ -38,6 +38,8 @@ Officers with the owning side’s command access can open the landing computer i
 
 ## Admin flight controls
 
+Run **cmuserica land** or **cmuserica launch** in the console. <!-- CNCMU --> They set the switches below.
+
 Open **server VV** on the **well deck grid** and expand **CMUSericaFlight**. Each switch resets itself after the server processes it.
 
 - Set **ForceLanding** to true to start the normal three-minute descent before clearance or override a voluntary orbital hold. A selected site must still pass its survey. With no selection, the computer looks for a safe location near an eligible pad. Corsat and maps without usable landing zones stay in orbit.
