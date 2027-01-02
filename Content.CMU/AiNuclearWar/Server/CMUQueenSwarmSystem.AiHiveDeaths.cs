@@ -2,7 +2,7 @@ using System.Numerics;
 
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
 
-/// <summary>Has the AI hive plan its long ways around places where its xenos have lately died or are being shot.</summary>
+/// <summary>Has the AI hive plan its long ways around places where its xenos have lately died.</summary>
 public sealed partial class CMUQueenSwarmSystem
 {
     /// <summary>Tiles from a death at which it no longer matters.</summary>
@@ -86,7 +86,7 @@ public sealed partial class CMUQueenSwarmSystem
         _deaths.RemoveAll(pile => pile.Deaths == 0 || TerminatingOrDeleted(pile.Grid));
     }
 
-    /// <summary>What each tile near recent deaths and shots costs on top. Null when there is nothing to avoid.</summary>
+    /// <summary>What each tile near recent deaths costs on top. Null when there is nothing to avoid.</summary>
     public IReadOnlyDictionary<(EntityUid Grid, Vector2i Tile), float>? DeathCosts()
     {
         if (_timing.CurTime < _nextDeathCosts)
@@ -95,36 +95,30 @@ public sealed partial class CMUQueenSwarmSystem
         _nextDeathCosts = _timing.CurTime + DeathCostInterval;
         _deathCosts = null;
         FadeDeaths();
-        FadeFire();
-        if (_deaths.Count == 0 && _fire.Count == 0 || DeathCost <= 0)
+        if (_deaths.Count == 0 || DeathCost <= 0)
             return null;
 
         var costs = new Dictionary<(EntityUid Grid, Vector2i Tile), float>();
+        var reach = (int) DeathReach;
         foreach (var pile in _deaths)
-            Add(pile.Grid, pile.Position, DeathReach, pile.Deaths * DeathCost);
-        foreach (var place in _fire)
-            Add(place.Grid, place.Position, FireReach, DeathCost);
-
-        _deathCosts = costs;
-        return costs;
-
-        void Add(EntityUid grid, Vector2 position, float range, float cost)
         {
-            var center = position.Floored();
-            var reach = (int) range;
+            var center = pile.Position.Floored();
             for (var x = -reach; x <= reach; x++)
             {
                 for (var y = -reach; y <= reach; y++)
                 {
-                    var near = 1 - new Vector2(x, y).Length() / range;
+                    var near = 1 - new Vector2(x, y).Length() / DeathReach;
                     if (near <= 0)
                         continue;
 
-                    var tile = (grid, center + new Vector2i(x, y));
-                    costs[tile] = Math.Min(costs.GetValueOrDefault(tile) + near * cost, MostDeaths * DeathCost);
+                    var tile = (pile.Grid, center + new Vector2i(x, y));
+                    costs[tile] = Math.Min(costs.GetValueOrDefault(tile) + near * pile.Deaths * DeathCost, MostDeaths * DeathCost);
                 }
             }
         }
+
+        _deathCosts = costs;
+        return costs;
     }
 }
 

@@ -56,6 +56,8 @@ public enum CMUAiHiveSetting : byte
     Health,
     WaveShare,
     WaveSwing,
+    MaxSquads,
+    SquadWait,
     BuildSpeed,
     MeltItems,
     RetreatHealth,
@@ -74,6 +76,8 @@ public static class CMUAiHiveSettings
         CMUAiHiveSetting.RaidersPerHuman or CMUAiHiveSetting.GuardsPerHuman or CMUAiHiveSetting.PatrolsPerHuman => (0, 3),
         CMUAiHiveSetting.TotalXenos => (0, 200),
         CMUAiHiveSetting.Builders => (0, 20),
+        CMUAiHiveSetting.MaxSquads => (1, 6),
+        CMUAiHiveSetting.SquadWait => (0, 120),
         CMUAiHiveSetting.Health => (0.05f, 5),
         CMUAiHiveSetting.BuildSpeed => (0.1f, 10),
         // They return with 80%.

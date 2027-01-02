@@ -245,14 +245,6 @@ public sealed partial class CMUQueenSwarmSystem
 
     private void StopAgent(EntityUid member, CMUSwarmAgentComponent agent)
     {
-        // CNCMU: new orders wait for the end of a fight.
-        if (IsFighting(member))
-        {
-            agent.Destination = null;
-            RemComp<CMUSwarmTraversalComponent>(member);
-            return;
-        }
-
         CancelWork(member, agent);
         Wake(member, agent);
         agent.Destination = null;

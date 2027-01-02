@@ -46,9 +46,6 @@ public sealed partial class CMUQueenSwarmSystem
     {
         if (!args.DamageIncreased)
             return;
-        // CNCMU: the rest of the AI hive goes around there.
-        if (ent.Comp.AttacksAllHumans)
-            NoteFire(ent, args.Origin);
         Wake(ent, ent.Comp);
         ent.Comp.PauseUntil = TimeSpan.Zero;
         ent.Comp.NextSense = TimeSpan.Zero;

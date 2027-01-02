@@ -191,13 +191,13 @@ public sealed partial class CMURunnerCombatSystem : EntitySystem
         // its opener or changes focus. Processing order must not split a push.
         var fronts = EntityQueryEnumerator<CMURunnerCombatComponent, CMUCasteCoordinationComponent>();
         while (fronts.MoveNext(out var fighter, out var plan, out var front))
-            if ((plan.Target != null || front.BreachTarget != null) && !HasComp<ActorComponent>(fighter) && !plan.Paused) // CNCMU
+            if ((plan.Target != null || front.BreachTarget != null) && !HasComp<ActorComponent>(fighter))
                 AssessBreach(fighter, plan, front, now);
 
         var query = EntityQueryEnumerator<CMURunnerCombatComponent>();
         while (query.MoveNext(out var uid, out var brain))
         {
-            if (HasComp<ActorComponent>(uid) || brain.Paused) // CNCMU
+            if (HasComp<ActorComponent>(uid))
                 continue;
             var alive = _mob.IsAlive(uid);
             if (brain.TraceAlive != alive || alive && now >= brain.NextTrace)

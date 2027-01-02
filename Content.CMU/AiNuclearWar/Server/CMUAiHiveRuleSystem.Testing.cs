@@ -10,7 +10,6 @@ namespace Content.Server.CMU14.AiNuclearWar;
 /// <summary>AI xenos an admin spawned by command. They hunt the nearest human on any map, without the rule.</summary>
 public sealed partial class CMUAiHiveRuleSystem
 {
-    /// <summary>The share of its usual health a test xeno gets while the AI hive is not in play.</summary>
     private const float TestHealth = 0.3f;
 
     private static readonly EntProtoId TestBuilder = "CMXenoDrone";
@@ -30,15 +29,13 @@ public sealed partial class CMUAiHiveRuleSystem
     private TimeSpan _nextTestOrders;
     private TimeSpan _nextTestBuild;
 
-    /// <param name="health">The share of its usual health each gets, or as many as xenos of the AI hive get.</param>
-    public int SpawnTestXenos(EntityUid admin, EntProtoId caste, int count, float? health = null)
+    public int SpawnTestXenos(EntityUid admin, EntProtoId caste, int count)
     {
         if (!HasComp<HiveComponent>(_distress.TheHive))
             return 0;
 
         // On the ground where the admin is, not attached to the admin.
         var home = Spawn(null, _xforms.GetMoverCoordinates(admin));
-        var share = health ?? HiveHealth();
         var spawned = 0;
         for (; spawned < count; spawned++)
         {
@@ -46,7 +43,7 @@ public sealed partial class CMUAiHiveRuleSystem
                 break;
 
             _swarm.AttackAllHumans(xeno);
-            ScaleHealth(xeno, share);
+            ScaleHealth(xeno, TestHealth);
             MarkAiXeno(xeno);
             _testXenos.Add(xeno);
         }
@@ -55,10 +52,10 @@ public sealed partial class CMUAiHiveRuleSystem
     }
 
     /// <summary>Spawns drones that plant a weed node where the admin is and build around it, then ever further out.</summary>
-    public int SpawnTestBuilders(EntityUid admin, int count, float? health = null)
+    public int SpawnTestBuilders(EntityUid admin, int count)
     {
         var first = _testXenos.Count;
-        var spawned = SpawnTestXenos(admin, TestBuilder, count, health);
+        var spawned = SpawnTestXenos(admin, TestBuilder, count);
         if (spawned == 0)
             return 0;
 
@@ -69,12 +66,6 @@ public sealed partial class CMUAiHiveRuleSystem
         foreach (var xeno in _testBuilders.Keys)
             _swarm.AvoidCombat(xeno, true);
         return spawned;
-    }
-
-    private float HiveHealth()
-    {
-        var rules = EntityQueryEnumerator<CMUAiHiveRuleComponent, ActiveGameRuleComponent>();
-        return rules.MoveNext(out var rule, out _) ? rule.Health : TestHealth;
     }
 
     /// <summary>The most walls with doors, the most traps and the most weed nodes the AI hive keeps standing.</summary>
@@ -146,9 +137,10 @@ public sealed partial class CMUAiHiveRuleSystem
             if (!_testBuilders.ContainsKey(xeno) && _swarm.NeedsRefuge(xeno, _retreatHealth) &&
                 _swarm.NearbyNode(_distress.TheHive, Transform(xeno).Coordinates, 20) is { } refuge)
                 _swarm.Retreat(xeno, refuge);
+            _swarm.SetRecharge(xeno, true);
             // Test xenos do what patrols do.
             _swarm.SetMelting(xeno, MeltTargets(_testBuilders.ContainsKey(xeno) ? CMUAiHiveRole.Builder : CMUAiHiveRole.Patrol));
-            _swarm.RegenPlasma(xeno);
+            _swarm.UseAbility(xeno);
             if (_testBuilders.TryGetValue(xeno, out var site))
             {
                 PlantTestNode(xeno, site);

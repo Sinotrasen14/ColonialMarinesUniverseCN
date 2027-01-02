@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -36,6 +37,9 @@ public sealed class CMUSwarmFlagOverlay(IEntityManager entities, IPlayerManager 
                 CMUSwarmOrderKind.Weed => Color.LimeGreen,
                 _ => Color.LightGreen,
             };
+            // CNCMU: where squads of the AI hive gather.
+            if (flag.Squad > 0)
+                color = CMUAiSquadColors.Get(flag.Squad);
             handle.DrawLine(point, point + new Vector2(0, 1), color);
             handle.DrawRect(new Box2(point + new Vector2(0, 0.5f), point + new Vector2(0.65f, 1)), color, false);
             if (flag.Kind == CMUSwarmOrderKind.Attack)

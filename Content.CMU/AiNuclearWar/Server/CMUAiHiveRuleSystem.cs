@@ -5,6 +5,7 @@ using Content.Server.CMU14.NuclearWar;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Ghost.Roles.Components;
+using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Rules;
 using Content.Shared._RMC14.Sensor;
 using Content.Shared._RMC14.Xenonids;
@@ -58,7 +59,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         if (Timing.CurTime >= rule.NextAbilities)
         {
             rule.NextAbilities = Timing.CurTime + rule.AbilityInterval;
-            UpdateXenos(rule);
+            UseAbilities(rule);
         }
 
         if (rule.Grown != null && !CoreGone(rule))
@@ -125,7 +126,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         GiveOrders(rule, war, Prey());
     }
 
-    private void UpdateXenos(CMUAiHiveRuleComponent rule)
+    private void UseAbilities(CMUAiHiveRuleComponent rule)
     {
         var bomb = ArmedBomb();
         List<EntityUid>? prey = null;
@@ -136,15 +137,18 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
 
             var rushes = bomb != null && Rushes(role);
             var mayRetreat = !rushes && !CoreGone(rule) && role != CMUAiHiveRole.Builder;
+            _swarm.SetRecharge(xeno, mayRetreat);
             if (!mayRetreat)
                 _swarm.StopRetreat(xeno);
             else if (_swarm.NeedsRefuge(xeno, _retreatHealth) && Refuge(rule, xeno, prey ??= Prey()) is { } refuge)
                 _swarm.Retreat(xeno, refuge);
+            else if (_swarm.NeedsRechargeRefuge(xeno) && Refuge(rule, xeno, prey ??= Prey()) is { } wait && IsClose(xeno, wait))
+                _swarm.Retreat(xeno, wait, true);
 
             _swarm.SetMelting(xeno, rushes ? CMUMeltTargets.Barricades | CMUMeltTargets.Blocking : MeltTargets(role));
             // Weapons near the bomb would keep interrupting whoever defuses it.
             _swarm.SetWeaponArea(xeno, rushes ? bomb : null);
-            _swarm.RegenPlasma(xeno);
+            _swarm.UseAbility(xeno);
             if (role == CMUAiHiveRole.Weeder && rule.Nodes.Count < (NodeLimit ?? rule.MaxNodes) &&
                 _swarm.PlantNode(_distress.TheHive, xeno, rule.NodeSpacing) is { } node)
                 rule.Nodes.Add(node);
@@ -160,6 +164,14 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
         return wars.MoveNext(out var war, out _) && war.Deadline != null && war.Target is { } bomb && !TerminatingOrDeleted(bomb)
             ? bomb
             : null;
+    }
+
+    /// <summary>Whether a boiler gets there and back while it cannot bombard anyway.</summary>
+    private bool IsClose(EntityUid xeno, EntityUid refuge)
+    {
+        var from = _xforms.GetMapCoordinates(xeno);
+        var to = _xforms.GetMapCoordinates(refuge);
+        return from.MapId == to.MapId && (to.Position - from.Position).Length() <= RechargeRefugeRange;
     }
 
     /// <summary>The closest weed node without humans around, or else the core.</summary>
@@ -418,7 +430,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
             raiders.Add(xeno);
         }
 
-        OrderRaiders(rule, raiders, objectives.Count > 0 ? objectives : humans, objectives.Count > 0, war.Deadline != null);
+        OrderRaiders(rule, raiders, objectives.Count > 0 ? objectives : humans, humans, objectives.Count > 0, war.Deadline != null);
         foreach (var objective in objectives)
             _swarm.TryUseObject(rule.Xenos.Keys, objective);
     }
@@ -555,7 +567,7 @@ public sealed partial class CMUAiHiveRuleSystem : GameRuleSystem<CMUAiHiveRuleCo
 
         // It plants as it walks, so being this close without a node nearby means it could not.
         if (_xforms.InRange(Transform(xeno).Coordinates, Transform(target).Coordinates, 4) &&
-            !_swarm.IsInCombat(xeno) ||
+            !HasComp<NPCMeleeCombatComponent>(xeno) ||
             !Send(rule, xeno, target, true))
         {
             rule.Unweedable.Add(target);

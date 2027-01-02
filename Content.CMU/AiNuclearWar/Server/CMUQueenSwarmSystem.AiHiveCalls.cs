@@ -153,8 +153,8 @@ public sealed partial class CMUQueenSwarmSystem
             var distance = (at.Position - place.Position).Length();
             if (at.MapId != place.MapId || distance >= closest || call.Tried.Contains(uid) ||
                 !agent.Melts.HasFlag(CMUMeltTargets.Blocking) || agent.AcidCall != null || agent.MeltTarget != null ||
-                agent.Refuge != null || !_mobState.IsAlive(uid) || IsInCombat(uid) ||
-                IsFleeing(uid) || IsSecreting(uid) || IsUsingObject(uid, agent) ||
+                agent.Refuge != null || !_mobState.IsAlive(uid) || HasComp<NPCMeleeCombatComponent>(uid) ||
+                agent.RangedUntil > _timing.CurTime || IsFleeing(uid) || IsSecreting(uid) || IsUsingObject(uid, agent) ||
                 _hive.GetHive(uid)?.Owner != hive || !HasAcidPlasma(uid) || !CanMelt(uid, obstacle))
                 continue;
 

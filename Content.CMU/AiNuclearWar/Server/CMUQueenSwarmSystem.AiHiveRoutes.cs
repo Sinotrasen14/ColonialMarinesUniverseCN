@@ -82,9 +82,8 @@ public sealed partial class CMUQueenSwarmSystem
                 order.Route = null;
         }
 
-        LookAlongWay(member, order, route);
         var moved = HasMoved(route);
-        if ((route.Points.Count == 0 && route.Obstacle == null || moved || route.Replan) && !route.Pending && _pendingRoutes < MaxPendingRoutes &&
+        if ((route.Points.Count == 0 && route.Obstacle == null || moved) && !route.Pending && _pendingRoutes < MaxPendingRoutes &&
             _timing.CurTime >= route.NextRequest && !TryShareRoute(member, agent, order, route, from, to))
             PlanRoute(member, agent, route, to, order);
 
@@ -107,7 +106,7 @@ public sealed partial class CMUQueenSwarmSystem
     /// <returns>Whether there is one, or will be soon.</returns>
     private bool TryShareRoute(EntityUid member, CMUSwarmAgentComponent agent, CMUSwarmOrder order, CMUSwarmRouteComponent route, MapCoordinates from, MapCoordinates to)
     {
-        if (order.Route is not { } shared || route.Replan && shared == route.Way || shared.Breach != route.Breach || shared.PlannedAt + SharedRouteTime <= _timing.CurTime ||
+        if (order.Route is not { } shared || shared.Breach != route.Breach || shared.PlannedAt + SharedRouteTime <= _timing.CurTime ||
             shared.Start.MapId != from.MapId || (shared.Start.Position - from.Position).Length() > SharedRouteStart ||
             shared.Target.MapId != to.MapId || (shared.Target.Position - to.Position).Length() > SharedRouteTarget ||
             !_interaction.InRangeUnobstructed(from, shared.Start, SharedRouteStart + 0.5f))
@@ -125,7 +124,10 @@ public sealed partial class CMUQueenSwarmSystem
         route.Failures = 0;
         route.Target = to;
         route.NextRequest = _timing.CurTime + RouteInterval;
-        TakeWay(route, shared);
+        route.Obstacle = shared.Obstacle;
+        route.Points.Clear();
+        foreach (var point in shared.Points)
+            route.Points.Enqueue(point);
         return true;
     }
 
@@ -184,8 +186,13 @@ public sealed partial class CMUQueenSwarmSystem
             else
                 order.UnreachableUntil = _timing.CurTime + UnreachableTime;
             shared.Points.AddRange(RoutePoints(path));
-            if (!TerminatingOrDeleted(grid))
-                NoteTiles(shared, grid, path);
+            var last = shared.Start.Position;
+            foreach (var point in shared.Points)
+            {
+                var position = _transform.ToMapCoordinates(point).Position;
+                shared.Length += (position - last).Length();
+                last = position;
+            }
         }
         else
         {
@@ -212,17 +219,9 @@ public sealed partial class CMUQueenSwarmSystem
             return;
 
         route.Failures = 0;
-        TakeWay(route, shared);
-    }
-
-    private static void TakeWay(CMUSwarmRouteComponent route, CMUSwarmSharedRoute way)
-    {
-        route.Way = way;
-        route.Step = 0;
-        route.Replan = false;
-        route.Obstacle = way.Obstacle;
+        route.Obstacle = shared.Obstacle;
         route.Points.Clear();
-        foreach (var point in way.Points)
+        foreach (var point in shared.Points)
             route.Points.Enqueue(point);
     }
 

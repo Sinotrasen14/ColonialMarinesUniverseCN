@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server.NPC.Components;
 using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.DoAfter;
@@ -83,8 +84,20 @@ public sealed partial class CMUQueenSwarmSystem
     private bool IsFree(EntityUid hive, EntityCoordinates place) =>
         _transform.GetGrid(place) is { } grid && IsOpenGround(hive, grid, _transform.ToMapCoordinates(place));
 
+    /// <summary>An order for a squad to go to a place on the ground.</summary>
+    public CMUSwarmOrder HuntPlace(EntityUid hive, EntityCoordinates place, int squad)
+    {
+        var order = new CMUSwarmOrder { Kind = CMUSwarmOrderKind.Attack, Hunt = true };
+        var flag = CreateFlag(hive, EnsureComp<CMUSwarmControllerComponent>(hive), CMUSwarmOrderKind.Guard, place);
+        var data = Comp<CMUSwarmOrderFlagComponent>(flag);
+        data.Squad = squad;
+        Dirty(flag, data);
+        order.Flags.Add(flag);
+        return order;
+    }
+
     /// <summary>Whether xenos can stand at a place.</summary>
-    private bool IsOpenGround(EntityUid hive, EntityUid grid, MapCoordinates place)
+    public bool IsOpenGround(EntityUid hive, EntityUid grid, MapCoordinates place)
     {
         if (!TryComp(grid, out MapGridComponent? gridComp))
             return false;
@@ -172,7 +185,7 @@ public sealed partial class CMUQueenSwarmSystem
                 continue;
             if (TryComp(member, out DoAfterComponent? afters) && afters.DoAfters.Values.Any(after => _doAfter.IsRunning(after.Id)))
                 return;
-            if (!IsInCombat(member))
+            if (!HasComp<NPCMeleeCombatComponent>(member))
                 user ??= member;
         }
 

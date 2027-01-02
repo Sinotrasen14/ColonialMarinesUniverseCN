@@ -15,8 +15,7 @@ public sealed partial class CMURunnerCombatSystem
     [Dependency] private StatusEffectQuerySystem _status = default!;
 
     private bool CanHunt(EntityUid uid, EntityUid target) =>
-        (_mob.IsAlive(target) || _mob.IsCritical(target) && HasComp<XenoHeadbiteComponent>(uid)) &&
-        !_aiHive.IsSpared(uid, target); // CNCMU
+        _mob.IsAlive(target) || _mob.IsCritical(target) && HasComp<XenoHeadbiteComponent>(uid);
 
     private bool HandleLurkerContact(EntityUid uid, CMULurkerCombatComponent hunter, CMURunnerCombatComponent brain,
         EntityUid target, Vector2 offset, Vector2 marineVelocity, bool clear, TimeSpan now)

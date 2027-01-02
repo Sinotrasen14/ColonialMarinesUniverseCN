@@ -359,7 +359,6 @@ public sealed partial class CMUXenoPackSystem
         {
             var pack = group.Key;
             if (!scheduled && !_pendingPacks.Contains(pack)) continue;
-            if (pack.AiHive && !FollowQuarry(pack, group)) continue; // CNCMU
             if (pack.Zone is {} zone) ObserveZone(pack, zone);
             if (pack.Order == CMUXenoOrder.Release && pack.Zone == null) continue;
             var grid = pack.Grid;
@@ -390,7 +389,6 @@ public sealed partial class CMUXenoPackSystem
             if (TryComp<CMUHiveRoutesComponent>(pack.Hive, out var memory))
                 foreach (var (key, until) in memory.Failures)
                     if (key.Grid == grid && now < until) danger.Add(key.Tile);
-            if (pack.AiHive) AvoidDeaths(grid, danger); // CNCMU
             Vector2i? report = null;
             var latest = now - TimeSpan.FromSeconds(5);
             foreach (var id in group)

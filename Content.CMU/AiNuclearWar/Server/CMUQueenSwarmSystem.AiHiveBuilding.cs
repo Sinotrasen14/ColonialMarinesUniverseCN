@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server.NPC.Components;
 using Content.Shared._RMC14.Xenonids.Construction;
 using Content.Shared._RMC14.Xenonids.Construction.ResinWhisper;
 using Content.Shared._RMC14.Xenonids.Plasma;
@@ -86,7 +87,7 @@ public sealed partial class CMUQueenSwarmSystem
         // Enemies come first. Fighting them has cancelled its work.
         if (anchors.Count > 0)
             builder.Base = anchors[0];
-        if (IsInCombat(member) || IsFleeing(member))
+        if (HasComp<NPCMeleeCombatComponent>(member) || IsFleeing(member))
             return CMUBuildResult.Busy;
 
         ReserveTiles(member);
@@ -115,7 +116,7 @@ public sealed partial class CMUQueenSwarmSystem
 
     private void RegenBuilderPlasma(EntityUid member)
     {
-        // This runs twice a second.
+        // This runs with the abilities, twice a second.
         if (TryComp(member, out CMUSwarmBuilderComponent? builder) && builder.Speed > 1 && OnOwnWeeds(member) &&
             TryComp(member, out XenoPlasmaComponent? plasma))
             _plasma.RegenPlasma((member, plasma), plasma.MaxPlasma * BuilderPlasmaRegen * (builder.Speed - 1) / 2);
@@ -328,7 +329,7 @@ public sealed partial class CMUQueenSwarmSystem
     {
         planted = null;
         var builder = EnsureComp<CMUSwarmBuilderComponent>(member);
-        if (IsInCombat(member) || IsFleeing(member))
+        if (HasComp<NPCMeleeCombatComponent>(member) || IsFleeing(member))
             return true;
 
         if (builder.Planting)

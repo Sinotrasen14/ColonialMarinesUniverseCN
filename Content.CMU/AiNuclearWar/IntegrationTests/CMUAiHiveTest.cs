@@ -5,9 +5,6 @@ using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.AiNuclearWar;
 using Content.Server.CMU14.Round;
-using Content.Server.CMU14.Xenomorphs.Lurker;
-using Content.Server.CMU14.Xenomorphs.Packs;
-using Content.Server.CMU14.Xenomorphs.Runner;
 using Content.Server.CMU14.Xenomorphs.Swarm;
 using Content.Server.GameTicking.Presets;
 using Content.Server.NPC.Components;
@@ -16,9 +13,26 @@ using Content.Shared._RMC14.Sensor;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Acid;
 using Content.Shared._RMC14.Xenonids.Bombard;
+using Content.Shared._RMC14.Xenonids.Bulwark;
+using Content.Shared._RMC14.Xenonids.Charge;
+using Content.Shared._RMC14.Xenonids.Charge.CursorCharge;
+using Content.Shared._RMC14.Xenonids.Cleave;
 using Content.Shared._RMC14.Xenonids.Construction;
+using Content.Shared._RMC14.Xenonids.DeployTraps;
+using Content.Shared._RMC14.Xenonids.Despoiler;
+using Content.Shared._RMC14.Xenonids.Dodge;
+using Content.Shared._RMC14.Xenonids.Flurry;
+using Content.Shared._RMC14.Xenonids.Headbutt;
+using Content.Shared._RMC14.Xenonids.HighGallop;
 using Content.Shared._RMC14.Xenonids.Hive;
+using Content.Shared._RMC14.Xenonids.Invisibility;
 using Content.Shared._RMC14.Xenonids.Plasma;
+using Content.Shared._RMC14.Xenonids.Reaper;
+using Content.Shared._RMC14.Xenonids.Sentinel;
+using Content.Shared._RMC14.Xenonids.Stab;
+using Content.Shared._RMC14.Xenonids.Sweep;
+using Content.Shared._RMC14.Xenonids.TailSeize;
+using Content.Shared._RMC14.Xenonids.Venator;
 using Content.Shared.Actions;
 using Content.Shared.CMU14.AiNuclearWar;
 using Content.Shared.CMU14.NuclearWar;
@@ -150,71 +164,147 @@ public sealed class CMUAiHiveTest : GameTest
     }
 
     [Test]
-    public async Task AiSoldiersFightTheHive()
+    public async Task FightersUseTheirAbilities()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var soldier = SEntMan.SpawnEntity("CMUExpeditionScavenger", map.GridCoords);
-            var xeno = SEntMan.SpawnEntity("CMXenoRunner", map.GridCoords);
-            Assert.That(Server.System<NpcFactionSystem>().GetNearbyHostiles(soldier, 5), Does.Contain(xeno));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var actions = Server.System<SharedActionsSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords);
+            var human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(1, 0)));
+            var warrior = swarm.SpawnMember(hive, home, "CMXenoWarrior")!.Value;
+
+            swarm.UseAbility(warrior);
+            Assert.That(actions.GetActions(warrior).Any(action => actions.IsCooldownActive(action.Comp)), Is.False, "It is not fighting.");
+
+            SEntMan.EnsureComponent<NPCMeleeCombatComponent>(warrior).Target = human;
+            swarm.UseAbility(warrior);
+            Assert.That(actions.GetActions(warrior).Any(action => actions.IsCooldownActive(action.Comp)), Is.True);
+        });
+    }
+
+    // A crowd is swept, one alone is headbutted, and one that is down already is only hurt.
+    [TestCase(2, false, typeof(XenoTailSweepActionEvent))]
+    [TestCase(1, false, typeof(XenoHeadbuttActionEvent))]
+    [TestCase(1, true, typeof(XenoTailStabEvent))]
+    public async Task DefendersPickWhatSuitsTheFight(int humans, bool down, Type expected)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(3, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            var defender = swarm.SpawnMember(hive, home, "CMXenoDefender")!.Value;
+            swarm.AttackAllHumans(defender);
+
+            for (var i = 0; i < humans; i++)
+            {
+                var human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(i == 0 ? 1.5f : -0.5f, 0.5f)));
+                if (down)
+                    SEntMan.EnsureComponent<StunnedComponent>(human);
+                SEntMan.EnsureComponent<NPCMeleeCombatComponent>(defender).Target = human;
+            }
+
+            swarm.UseAbility(defender);
+            Assert.That(UsedAbilities(defender), Is.EqualTo(new[] { expected }));
+        });
+    }
+
+    // At a distance from one enemy, each does what its caste is for.
+    [TestCase("CMXenoReaper", 1, typeof(XenoRaptureActionEvent))]
+    [TestCase("RMCXenoDespoiler", 1, typeof(XenoDespoilerOozingWoundsActionEvent))]
+    [TestCase("RMCXenoSentinelToxic", 1, typeof(XenoToxicSlashActionEvent))]
+    [TestCase("CMXenoWarriorBulwark", 1, typeof(XenoPlateBashActionEvent))]
+    [TestCase("RMCXenoLurkerVampire", 1, typeof(XenoFlurryActionEvent))]
+    [TestCase("CMXenoSpitterVenator", 5, typeof(XenoVenatorSpitActionEvent))]
+    [TestCase("RMCXenoPraetorianValkyrie", 1, typeof(XenoHighGallopActionEvent))]
+    [TestCase("RMCXenoPraetorianDancer", 1, typeof(XenoDodgeActionEvent))]
+    [TestCase("RMCXenoPraetorianVanguard", 1, typeof(XenoCleaveActionEvent))]
+    [TestCase("RMCXenoPraetorianOppressor", 2.5f, typeof(XenoTailSeizeActionEvent))]
+    [TestCase("RMCXenoBoilerSapper", 5, typeof(XenoDeployTrapsActionEvent))]
+    public async Task StrainsUseTheirOwnAbilities(string caste, float distance, Type expected)
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(8, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            var xeno = swarm.SpawnMember(hive, home, caste)!.Value;
+            swarm.AttackAllHumans(xeno);
+            var human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(0.5f + distance, 0.5f)));
+            SEntMan.EnsureComponent<NPCMeleeCombatComponent>(xeno).Target = human;
+
+            swarm.UseAbility(xeno);
+            Assert.That(UsedAbilities(xeno), Does.Contain(expected));
         });
     }
 
     [Test]
-    public async Task EveryCasteKnowsHowToFight()
+    public async Task ChargersAndBullsCharge()
     {
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var swarm = Server.System<CMUQueenSwarmSystem>();
-            var rule = SEntMan.GetComponent<CMUAiHiveRuleComponent>(SEntMan.SpawnEntity("CMUAiHiveRule", map.GridCoords));
-            Assert.That(rule.TierOne, Is.Not.Empty);
-            foreach (var caste in rule.Starters.Concat(rule.TierOne).Concat(rule.TierTwo).Concat(rule.TierThree)
-                         .Concat(rule.Strains.Values.SelectMany(strains => strains)).Append(rule.Weeder))
-                Assert.That(swarm.HasFightKit(caste), Is.True, caste.Id);
-        });
-    }
-
-    [TestCase("CMXenoWarrior")]
-    [TestCase("CMXenoLurker")]
-    [TestCase("CMXenoDrone")]
-    public async Task MembersAreHandedOverForAFight(string caste)
-    {
-        var map = await Pair.CreateTestMap();
-        EntityUid human = default;
-        EntityUid xeno = default;
-        await Server.WaitPost(() =>
-        {
-            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-4, -4), new Vector2i(8, 4));
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(8, 3));
             var swarm = Server.System<CMUQueenSwarmSystem>();
             var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
             var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
-            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(4.5f, 0.5f)));
-            xeno = swarm.SpawnMember(hive, home, caste)!.Value;
-            swarm.AttackAllHumans(xeno);
-            Assert.That(swarm.IsFighting(xeno), Is.False, "It has seen nobody yet.");
-        });
+            var charger = swarm.SpawnMember(hive, home, "RMCXenoCrusherCharger")!.Value;
+            var bull = swarm.SpawnMember(hive, home, "CMXenoBull")!.Value;
+            var human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(6.5f, 0.5f)));
+            foreach (var xeno in new[] { charger, bull })
+            {
+                swarm.AttackAllHumans(xeno);
+                SEntMan.EnsureComponent<NPCMeleeCombatComponent>(xeno).Target = human;
+                // The bull picks how it charges first.
+                swarm.UseAbility(xeno);
+                swarm.UseAbility(xeno);
+            }
 
-        await Pair.RunSeconds(1);
+            var charge = SEntMan.GetComponent<XenoChargerStateComponent>(charger);
+            Assert.That(charge.MoveState, Is.EqualTo(XenoChargerMoveState.Charging));
+            Assert.That(charge.TargetHeading.Theta, Is.EqualTo(0).Within(0.01));
+            Assert.That(SEntMan.GetComponent<CMUXenoBullChargeComponent>(bull).Mode, Is.EqualTo(CMUXenoBullChargeMode.Headbutt));
+            Assert.That(SEntMan.HasComponent<ActiveXenoToggleChargingComponent>(bull), Is.True);
+        });
+    }
+
+    [Test]
+    public async Task HurtLurkersHideOnTheWayToHeal()
+    {
+        var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(6, 3));
             var swarm = Server.System<CMUQueenSwarmSystem>();
-            Assert.That(swarm.IsFighting(xeno), Is.True);
-            Assert.That(SEntMan.GetComponent<CMURunnerCombatComponent>(xeno).Target, Is.EqualTo(human));
-            Assert.That(SEntMan.HasComponent<CMUCasteCombatComponent>(xeno) || SEntMan.HasComponent<CMULurkerCombatComponent>(xeno), Is.True);
-            Assert.That(SEntMan.HasComponent<NPCMeleeCombatComponent>(xeno), Is.False, "Only one of them may control it.");
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            var lurker = swarm.SpawnMember(hive, home, "CMXenoLurker")!.Value;
+            swarm.AttackAllHumans(lurker);
+            SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(4.5f, 0.5f)));
 
-            // New orders must not disturb it.
-            swarm.EndHunt(xeno);
-            swarm.HuntOnly(xeno, human);
-            Assert.That(swarm.IsFighting(xeno), Is.True);
-            SEntMan.DeleteEntity(human);
+            swarm.UseAbility(lurker);
+            Assert.That(SEntMan.HasComponent<XenoActiveInvisibleComponent>(lurker), Is.False, "It is not fighting.");
+
+            swarm.Retreat(lurker, home);
+            swarm.UseAbility(lurker);
+            Assert.That(SEntMan.HasComponent<XenoActiveInvisibleComponent>(lurker), Is.True);
         });
+    }
 
-        await Pair.RunSeconds(8);
-        await Server.WaitAssertion(() =>
-            Assert.That(Server.System<CMUQueenSwarmSystem>().IsFighting(xeno), Is.False, "It returns to its orders."));
+    private Type[] UsedAbilities(EntityUid xeno)
+    {
+        var actions = Server.System<SharedActionsSystem>();
+        return actions.GetActions(xeno)
+            .Where(action => actions.IsCooldownActive(action.Comp))
+            .Select(action => actions.GetEvent(action)!.GetType())
+            .ToArray();
     }
 
     [Test]
@@ -349,6 +439,55 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(SEntMan.EntityExists(body), Is.False);
             Assert.That(SEntMan.EntityExists(other), Is.True, "Other xenos stay.");
         });
+    }
+
+    [TestCase("CMXenoSpitter", 3)]
+    [TestCase("CMXenoPraetorian", 3)]
+    [TestCase("RMCXenoBoiler", 5)]
+    public async Task RangedCastesAttackFromAfar(string caste, float minDistance)
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid human = default;
+        EntityUid xeno = default;
+        await Server.WaitPost(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            var gravity = SEntMan.EnsureComponent<GravityComponent>(map.Grid);
+            gravity.Enabled = true;
+            gravity.Inherent = true;
+            for (var x = -10; x <= 6; x++)
+            {
+                for (var y = -4; y <= 4; y++)
+                    maps.SetTile(map.Grid, new Vector2i(x, y), map.Tile.Tile);
+            }
+
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(2.5f, 0.5f)));
+            xeno = swarm.SpawnMember(hive, home, caste)!.Value;
+            swarm.AttackAllHumans(xeno);
+            swarm.GiveHunt(xeno, swarm.HuntMob(human));
+        });
+
+        // It starts too close, so it backs off first.
+        await Pair.RunSeconds(4);
+        var plasma = FixedPoint2.Zero;
+        await Server.WaitAssertion(() =>
+        {
+            var transform = Server.System<SharedTransformSystem>();
+            var distance = (transform.GetWorldPosition(xeno) - transform.GetWorldPosition(human)).Length();
+            Assert.That(distance, Is.GreaterThan(minDistance));
+            plasma = SEntMan.GetComponent<XenoPlasmaComponent>(xeno).Plasma;
+        });
+        for (var i = 0; i < 24; i++)
+        {
+            await Server.WaitPost(() => Server.System<CMUQueenSwarmSystem>().UseAbility(xeno));
+            await Pair.RunSeconds(0.5f);
+        }
+
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.GetComponent<XenoPlasmaComponent>(xeno).Plasma, Is.LessThan(plasma)));
     }
 
     [TestCase("CMXenoWarrior")]
@@ -853,130 +992,6 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(SEntMan.Deleted(gun), Is.EqualTo(!avoids && !elsewhere)));
     }
 
-    [TestCase("CMXenoWarrior")]
-    [TestCase("CMXenoDefender")]
-    public async Task HurtXenosBreakOffAFight(string caste)
-    {
-        var map = await Pair.CreateTestMap();
-        EntityUid node = default;
-        EntityUid xeno = default;
-        await Server.WaitPost(() =>
-        {
-            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-18, -3), new Vector2i(8, 3));
-            var swarm = Server.System<CMUQueenSwarmSystem>();
-            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
-            var far = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-14.5f, 0.5f)));
-            var drone = swarm.SpawnMember(hive, far, "CMXenoDrone")!.Value;
-            node = swarm.PlantNode(hive, drone, 7)!.Value;
-            SEntMan.DeleteEntity(drone);
-
-            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
-            SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(6.5f, 0.5f)));
-            xeno = swarm.SpawnMember(hive, home, caste)!.Value;
-            swarm.AttackAllHumans(xeno);
-        });
-
-        await Pair.RunSeconds(1);
-        await Server.WaitAssertion(() =>
-        {
-            var swarm = Server.System<CMUQueenSwarmSystem>();
-            Assert.That(swarm.IsFighting(xeno), Is.True);
-            Assert.That(swarm.NeedsRefuge(xeno, 0.5f), Is.False);
-
-            // As if it had been shot before it got to anyone.
-            Server.System<SharedTransformSystem>().SetCoordinates(xeno, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
-            Server.System<MobThresholdSystem>().TryGetIncapThreshold(xeno, out var limit);
-            var hurt = new DamageSpecifier { DamageDict = { ["Blunt"] = limit!.Value * 0.6f } };
-            Server.System<DamageableSystem>().TryChangeDamage(xeno, hurt, ignoreResistances: true);
-            Assert.That(swarm.NeedsRefuge(xeno, 0.5f), Is.True);
-            swarm.Retreat(xeno, node);
-            Assert.That(swarm.IsFighting(xeno), Is.False);
-        });
-
-        await Pair.RunSeconds(1.5f);
-        await Server.WaitAssertion(() =>
-        {
-            var swarm = Server.System<CMUQueenSwarmSystem>();
-            Assert.That(swarm.IsRetreating(xeno), Is.True);
-            Assert.That(swarm.IsFighting(xeno), Is.False, "It still sees him, but does not turn back.");
-        });
-    }
-
-    [TestCase(false)]
-    [TestCase(true)]
-    public async Task HuntersCloseToTheirTargetGoOnAsAPack(bool walled)
-    {
-        var map = await Pair.CreateTestMap();
-        var xenos = new List<EntityUid>();
-        EntityUid target = default;
-        EntityUid late = default;
-        AdminXenoPack pack = default!;
-        await Server.WaitAssertion(() =>
-        {
-            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-16, -8), new Vector2i(20, 8));
-            var swarm = Server.System<CMUQueenSwarmSystem>();
-            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
-            target = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(12.5f, 0.5f)));
-            for (var y = -8; walled && y <= 8; y++)
-                SEntMan.SpawnEntity("WallSolid", map.GridCoords.Offset(new Vector2(0.5f, y + 0.5f)));
-
-            var order = swarm.HuntMob(target);
-            for (var i = 0; i < 5; i++)
-            {
-                var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-12.5f, i * 2 - 2.5f)));
-                var xeno = swarm.SpawnMember(hive, home, "CMXenoWarrior")!.Value;
-                swarm.AttackAllHumans(xeno);
-                swarm.GiveHunt(xeno, order);
-                Assert.That(swarm.CanMarch(xeno), Is.True);
-                xenos.Add(xeno);
-            }
-
-            late = xenos[^1];
-            xenos.Remove(late);
-            Assert.That(swarm.JoinMarch([late], target), Is.False, "There is no pack yet.");
-            Assert.That(swarm.StartMarch(xenos, target, false), Is.EqualTo(!walled));
-            Assert.That(xenos.All(swarm.IsFighting), Is.EqualTo(!walled));
-            if (walled)
-                return;
-
-            pack = SEntMan.GetComponent<CMUAdminXenoComponent>(xenos[0]).Pack;
-            Assert.That(xenos.Select(xeno => SEntMan.GetComponent<CMUAdminXenoComponent>(xeno).Wing).Distinct().Count(), Is.EqualTo(2));
-        });
-        if (walled)
-            return;
-
-        await Pair.RunSeconds(2);
-        await Server.WaitAssertion(() =>
-        {
-            Assert.That(pack.Assembly, Is.Not.Null);
-            Assert.That(pack.Launched, Is.False);
-            Assert.That(pack.Goal, Is.EqualTo(new Vector2i(12, 0)));
-
-            var swarm = Server.System<CMUQueenSwarmSystem>();
-            Assert.That(swarm.JoinMarch([late], target), Is.True);
-            Assert.That(SEntMan.GetComponent<CMUAdminXenoComponent>(late).Pack, Is.EqualTo(pack), "It still gathers.");
-            xenos.Add(late);
-            Server.System<SharedTransformSystem>().SetCoordinates(target, map.GridCoords.Offset(new Vector2(12.5f, 5.5f)));
-        });
-
-        await Pair.RunSeconds(1.5f);
-        await Server.WaitAssertion(() => Assert.That(pack.Goal, Is.EqualTo(new Vector2i(12, 5)), "It follows its target."));
-
-        await Pair.RunSeconds(30);
-        await Server.WaitAssertion(() =>
-        {
-            var swarm = Server.System<CMUQueenSwarmSystem>();
-            var xforms = Server.System<SharedTransformSystem>();
-            Assert.That(pack.Launched, Is.True);
-            foreach (var xeno in xenos)
-            {
-                Assert.That(swarm.IsFighting(xeno), Is.False, "The swarm takes them back.");
-                Assert.That(SEntMan.HasComponent<CMUAdminXenoComponent>(xeno), Is.False);
-                Assert.That((xforms.GetWorldPosition(xeno) - xforms.GetWorldPosition(target)).Length(), Is.LessThan(8));
-            }
-        });
-    }
-
     [Test]
     public async Task HurtXenosHealOnWeedsBeforeTheyReturn()
     {
@@ -1020,10 +1035,39 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(Server.System<CMUQueenSwarmSystem>().IsRetreating(xeno), Is.False));
     }
 
+    [Test]
+    public async Task HurtXenosClawAtWhoIsInTheirWay()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid human = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(12, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(1.5f, 0.5f)));
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoDrone")!.Value;
+            swarm.AttackAllHumans(xeno);
+            // So that it stays within reach on its way to heal.
+            Server.System<SharedTransformSystem>().AnchorEntity(xeno);
+
+            Server.System<MobThresholdSystem>().TryGetIncapThreshold(xeno, out var limit);
+            var hurt = new DamageSpecifier { DamageDict = { ["Blunt"] = limit!.Value * 0.6f } };
+            Server.System<DamageableSystem>().TryChangeDamage(xeno, hurt, ignoreResistances: true);
+            swarm.Retreat(xeno, SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(10.5f, 0.5f))));
+        });
+        await Pair.RunSeconds(5);
+        await Server.WaitAssertion(() =>
+            Assert.That(Server.System<DamageableSystem>().GetTotalDamage(human).Float(), Is.Positive));
+    }
+
     // Claws do not reach through a window, so swinging at it would only waste the cooldown.
-    [TestCase(false)]
-    [TestCase(true)]
-    public async Task ClawsOnlyAtWhomItCanHit(bool window)
+    [TestCase(false, 1.4f)]
+    [TestCase(true, 1.4f)]
+    // Standing on someone, the swing starts inside of them.
+    [TestCase(false, 0.1f)]
+    public async Task ClawsOnlyAtWhomItCanHit(bool window, float distance)
     {
         var map = await Pair.CreateTestMap();
         EntityUid human = default;
@@ -1032,7 +1076,7 @@ public sealed class CMUAiHiveTest : GameTest
         {
             LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(3, 3));
             var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
-            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(1.95f, 0.5f)));
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(0.55f + distance, 0.5f)));
             xeno = SEntMan.SpawnEntity("CMXenoRunner", map.GridCoords.Offset(new Vector2(0.55f, 0.5f)));
             Server.System<SharedXenoHiveSystem>().SetHive(xeno, hive);
             if (window)
@@ -1045,6 +1089,7 @@ public sealed class CMUAiHiveTest : GameTest
             var combat = SEntMan.EnsureComponent<NPCMeleeCombatComponent>(xeno);
             combat.Target = human;
             combat.ExternalSteering = true;
+            combat.WideSwings = true;
         });
         await Pair.RunTicksSync(5);
         await Server.WaitAssertion(() =>
@@ -1052,6 +1097,44 @@ public sealed class CMUAiHiveTest : GameTest
             Assert.That(SEntMan.GetComponent<NPCMeleeCombatComponent>(xeno).Status,
                 Is.EqualTo(window ? CombatStatus.NotInSight : CombatStatus.Normal));
             Assert.That(Server.System<DamageableSystem>().GetTotalDamage(human) > FixedPoint2.Zero, Is.EqualTo(!window));
+        });
+    }
+
+    [Test]
+    public async Task BoilersKeepAwayUntilTheyCanBombard()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid human = default;
+        EntityUid boiler = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-16, -3), new Vector2i(6, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(-4.5f, 0.5f)));
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(3.5f, 0.5f)));
+            boiler = swarm.SpawnMember(hive, home, "RMCXenoBoiler")!.Value;
+            swarm.AttackAllHumans(boiler);
+            swarm.SetRecharge(boiler, true);
+            swarm.GiveHunt(boiler, swarm.HuntMob(human));
+
+            var actions = Server.System<SharedActionsSystem>();
+            foreach (var action in actions.GetActions(boiler).ToArray())
+            {
+                if (actions.GetEvent(action) is XenoBombardActionEvent)
+                    actions.SetCooldown(action.Owner, TimeSpan.FromSeconds(30));
+            }
+
+            Assert.That(swarm.NeedsRechargeRefuge(boiler), Is.True);
+        });
+
+        // Usually it stays 7 to 9.5 tiles away.
+        await Pair.RunSeconds(10);
+        await Server.WaitAssertion(() =>
+        {
+            var transform = Server.System<SharedTransformSystem>();
+            var distance = (transform.GetWorldPosition(boiler) - transform.GetWorldPosition(human)).Length();
+            Assert.That(distance, Is.GreaterThan(10.5f));
         });
     }
 
@@ -1151,6 +1234,26 @@ public sealed class CMUAiHiveTest : GameTest
         await Pair.RunSeconds(6);
         await Server.WaitAssertion(() =>
             Assert.That(SEntMan.GetComponent<SensorTowerComponent>(tower).State, Is.EqualTo(SensorTowerState.Weld)));
+    }
+
+    [Test]
+    public void SquadsAttackFromDifferentSides()
+    {
+        Assert.That(CMUAttackAngles.Squads(2, 3, 3), Is.EqualTo(1));
+        Assert.That(CMUAttackAngles.Squads(7, 3, 3), Is.EqualTo(2));
+        Assert.That(CMUAttackAngles.Squads(40, 3, 3), Is.EqualTo(3));
+        Assert.That(CMUAttackAngles.Between(0.1f, MathF.Tau - 0.1f), Is.EqualTo(0.2f).Within(0.001f));
+
+        const float front = 1;
+        var sides = Enumerable.Range(0, 8).Select(i => front + i * MathF.Tau / 8).ToList();
+        var used = new List<float>();
+        for (var i = 0; i < 3; i++)
+            used.Add(CMUAttackAngles.Pick(used, sides, front)!.Value);
+
+        Assert.That(CMUAttackAngles.Between(used[0], front), Is.EqualTo(0).Within(0.001f));
+        Assert.That(CMUAttackAngles.Between(used[1], front), Is.EqualTo(MathF.PI).Within(0.001f));
+        Assert.That(CMUAttackAngles.Between(used[2], front), Is.EqualTo(MathF.PI / 2).Within(0.001f));
+        Assert.That(CMUAttackAngles.Pick(used, new List<float>(), front), Is.Null);
     }
 
     [Test]

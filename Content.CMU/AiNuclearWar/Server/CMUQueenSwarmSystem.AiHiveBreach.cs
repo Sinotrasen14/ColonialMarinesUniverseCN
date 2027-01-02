@@ -3,22 +3,19 @@ using System.Numerics;
 using Content.Server.Destructible;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
-using Content.Shared.CMU14.Xenomorphs.Swarm;
+using Content.Shared._RMC14.Weapons.Melee;
+using Content.Shared._RMC14.Xenonids;
+using Content.Shared._RMC14.Xenonids.ClawSharpness;
 using Content.Shared.Climbing.Components;
+using Content.Shared.CMU14.Xenomorphs.Swarm;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Doors.Components;
 using Content.Shared.Item;
-using Content.Shared.Mobs.Components;
 using Content.Shared.NPC;
-using Content.Shared.Physics;
 using Content.Shared.Prying.Components;
 using Content.Shared.Prying.Systems;
-using Content.Shared._RMC14.Weapons.Melee;
-using Content.Shared._RMC14.Xenonids.ClawSharpness;
-using Content.Shared._RMC14.Xenonids;
 using Robust.Shared.Map;
-using Robust.Shared.Physics;
 
 namespace Content.Server.CMU14.Xenomorphs.Swarm;
 
@@ -44,9 +41,6 @@ public sealed partial class CMUQueenSwarmSystem
     private const float BreachRange = 3;
 
     private const float BreachReach = 1.3f;
-
-    /// <summary>An enemy this close with something in between is got at by opening that.</summary>
-    private const float BehindReach = 2;
 
     /// <summary>How long one looks for ways with something to break to a target close by, once steering found none.</summary>
     private static readonly TimeSpan CloseBreachTime = TimeSpan.FromSeconds(30);
@@ -260,36 +254,5 @@ public sealed partial class CMUQueenSwarmSystem
         return !TryComp(target, out ReceiverXenoClawsComponent? receiver) ||
                _claws.HasClawStrength(member, receiver.MinimumClawStrength) ||
                receiver.MinimumXenoTier is { } tier && TryComp(member, out XenoComponent? xeno) && xeno.Tier >= tier;
-    }
-
-    /// <summary>Pries or breaks a window, a door or the like that stands between it and an enemy close by.</summary>
-    /// <returns>False when nothing does, or when it cannot be opened.</returns>
-    private bool TryClearWayTo(EntityUid member, CMUSwarmAgentComponent agent, EntityUid enemy)
-    {
-        if (!agent.AttacksAllHumans || !Within(member, enemy, BehindReach) ||
-            _interaction.InRangeUnobstructed(member, enemy, BehindReach))
-            return false;
-
-        var from = _transform.GetMapCoordinates(member);
-        var way = _transform.GetMapCoordinates(enemy).Position - from.Position;
-        if (way.LengthSquared() < 0.01f)
-            return false;
-
-        // The same that blocks claws.
-        var ray = new CollisionRay(from.Position, Vector2.Normalize(way),
-            (int) (CollisionGroup.Impassable | CollisionGroup.InteractImpassable));
-        foreach (var hit in _physics.IntersectRayWithPredicate(from.MapId, ray, way.Length(),
-                     other => other == member || HasComp<MobStateComponent>(other), returnOnFirstHit: true))
-        {
-            var obstacle = hit.HitEntity;
-            if (!MayMeltBlocking(obstacle) || !MayPry(member, obstacle) && !MaySmash(member, obstacle))
-                return false;
-
-            agent.SmashTarget = obstacle;
-            agent.SmashUntil = _timing.CurTime + SmashPatience;
-            return TrySmash(member, agent);
-        }
-
-        return false;
     }
 }
