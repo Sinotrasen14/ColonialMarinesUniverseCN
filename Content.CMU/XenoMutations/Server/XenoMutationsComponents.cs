@@ -10,22 +10,19 @@ namespace Content.Server.CMU14.XenoMutations;
 [RegisterComponent, Access(typeof(CMUXenoMutationsRuleSystem))]
 public sealed partial class CMUXenoMutationsRuleComponent : Component
 {
-    /// <summary>
-    ///     The most biomass a xeno can hold, in modes without disk printers. With them it is
-    ///     <see cref="MaxBiomassPerStage"/>. Refunds from evolving can go past either.
-    /// </summary>
+    /// <summary>Passive income stops here. Refunds from evolving can go past it.</summary>
     [DataField]
     public float MaxBiomass = 100;
 
-    /// <summary>What each stage completed on any disk printer adds to the most biomass a xeno can hold.</summary>
+    /// <summary>Given at once to every xeno for each stage completed on any disk printer. Later xenos catch up.</summary>
     [DataField]
-    public float MaxBiomassPerStage = 2;
+    public float BiomassPerStage = 2;
 
-    /// <summary>Stages past this many, over all printers, add nothing. Three disks of five stages.</summary>
+    /// <summary>Stages past this many, over all printers, give nothing. Three disks of five stages.</summary>
     [DataField]
     public int MaxStages = 15;
 
-    // CMU: every source of biomass is off until the new ones are decided. TGMC's values were 0.5 for the queen, 5 for
+    // CMU: the disk stages are the only source of biomass; these are off. TGMC's values were 0.5 for the queen, 5 for
     // nesting, 0.05 for each host, 1 for the reactors and 0.75 for each mutation tower.
     /// <summary>Earned by every xeno while its hive has a living queen.</summary>
     [DataField]
@@ -72,6 +69,10 @@ public sealed partial class CMUBiomassComponent : Component
 
     [ViewVariables]
     public List<ProtoId<CMUXenoMutationPrototype>> Mutations = new();
+
+    /// <summary>Disk stages it has been given biomass for, kept on evolving so that none pays twice.</summary>
+    [ViewVariables]
+    public int Stages;
 
     /// <summary>What the mutations cost, refunded on evolving.</summary>
     [ViewVariables]
