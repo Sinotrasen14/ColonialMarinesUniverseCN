@@ -103,7 +103,7 @@ public sealed partial class CMUQueenSwarmSystem
         }
 
         agent.RangedUntil = TimeSpan.Zero;
-        RemComp<NPCMeleeCombatComponent>(member);
+        ClawInPassing(member, agent, sightings);
         if (TryComp(member, out CMUSwarmTraversalComponent? traversal) && traversal.Route != null)
             ClearTraversal(member, traversal);
         if (spot is { } away)
@@ -192,7 +192,7 @@ public sealed partial class CMUQueenSwarmSystem
 
         Wake(member, agent);
         SetSlow(member, agent, false);
-        RemComp<NPCMeleeCombatComponent>(member);
+        ClawInPassing(member, agent, sightings);
         if (!TraverseToAnchor(member, refuge))
             MoveTo(member, new EntityCoordinates(refuge, Vector2.Zero), 1.2f);
         return true;

@@ -83,7 +83,9 @@ public sealed partial class NPCCombatSystem
         }
 
         if (TryComp<NPCSteeringComponent>(uid, out var steering) &&
-            steering.Status == SteeringStatus.NoPath)
+            steering.Status == SteeringStatus.NoPath &&
+            // CMU14: a swarm member that cannot reach its place around the target still claws at who is next to it.
+            (!component.ExternalSteering || distance > _rmcMeleeWeapon.GetUserLightAttackRange(uid, component.Target, weapon)))
         {
             component.Status = CombatStatus.TargetUnreachable;
             return;
@@ -102,6 +104,14 @@ public sealed partial class NPCCombatSystem
 
         if (weapon.NextAttack > curTime || !Enabled)
             return;
+
+        // CMU14: a swing through a wall, a window or a closed door always misses, and still costs the cooldown.
+        if (component.ExternalSteering && !_interaction.InRangeUnobstructed(uid, component.Target,
+                _rmcMeleeWeapon.GetUserLightAttackRange(uid, component.Target, weapon)))
+        {
+            component.Status = CombatStatus.NotInSight;
+            return;
+        }
 
         if (_random.Prob(component.MissChance) &&
             _physicsQuery.TryGetComponent(component.Target, out var targetPhysics) &&

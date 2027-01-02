@@ -26,7 +26,7 @@ public sealed partial class CMUQueenSwarmSystem
             return Loc.GetString("cmu-ai-xeno-doing-melt", ("target", Name(melting)));
         }
 
-        EntityUid? enemy = TryComp(member, out NPCMeleeCombatComponent? melee) ? melee.Target
+        EntityUid? enemy = !agent.ClawsInPassing && TryComp(member, out NPCMeleeCombatComponent? melee) ? melee.Target
             : agent.RangedUntil > _timing.CurTime ? agent.RangedTarget : null;
         if (enemy is { } target && !TerminatingOrDeleted(target))
         {

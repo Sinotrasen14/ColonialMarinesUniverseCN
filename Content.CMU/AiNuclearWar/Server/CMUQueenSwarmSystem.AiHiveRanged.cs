@@ -64,7 +64,8 @@ public sealed partial class CMUQueenSwarmSystem
         HasComp<XenoSpitComponent>(member) && _rmcActions.GetActionsWithEvent<XenoSpitActionEvent>(member).Any();
 
     /// <returns>False to fight up close.</returns>
-    private bool TryKeepDistance(EntityUid member, CMUSwarmAgentComponent agent, EntityUid enemy)
+    private bool TryKeepDistance(EntityUid member, CMUSwarmAgentComponent agent, EntityUid enemy,
+        Dictionary<EntityUid, TimeSpan> sightings)
     {
         agent.RangedTarget = null;
         if (!agent.AttacksAllHumans || !IsRanged(member) || !HasSpitPlasma(member))
@@ -88,7 +89,7 @@ public sealed partial class CMUQueenSwarmSystem
                 return false;
         }
 
-        RemComp<Content.Server.NPC.Components.NPCMeleeCombatComponent>(member);
+        ClawInPassing(member, agent, sightings);
         agent.RangedTarget = enemy;
         agent.RangedUntil = _timing.CurTime + TimeSpan.FromSeconds(1.5);
 

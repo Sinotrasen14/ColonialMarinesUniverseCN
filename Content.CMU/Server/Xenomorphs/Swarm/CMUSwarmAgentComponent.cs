@@ -27,6 +27,8 @@ public sealed partial class CMUSwarmAgentComponent : Component
     /// <summary>CNCMU: who a member that keeps its distance is fighting.</summary>
     public EntityUid? RangedTarget;
     public TimeSpan RangedUntil;
+    /// <summary>CNCMU: it only claws at whoever it passes, while it falls back or keeps its distance.</summary>
+    public bool ClawsInPassing;
     /// <summary>CNCMU: runs from enemies and never attacks.</summary>
     public bool AvoidsCombat;
     public TimeSpan FleeUntil;

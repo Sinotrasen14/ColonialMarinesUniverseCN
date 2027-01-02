@@ -1036,6 +1036,68 @@ public sealed class CMUAiHiveTest : GameTest
     }
 
     [Test]
+    public async Task HurtXenosClawAtWhoIsInTheirWay()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid human = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(12, 3));
+            var swarm = Server.System<CMUQueenSwarmSystem>();
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            var home = SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(1.5f, 0.5f)));
+            var xeno = swarm.SpawnMember(hive, home, "CMXenoDrone")!.Value;
+            swarm.AttackAllHumans(xeno);
+            // So that it stays within reach on its way to heal.
+            Server.System<SharedTransformSystem>().AnchorEntity(xeno);
+
+            Server.System<MobThresholdSystem>().TryGetIncapThreshold(xeno, out var limit);
+            var hurt = new DamageSpecifier { DamageDict = { ["Blunt"] = limit!.Value * 0.6f } };
+            Server.System<DamageableSystem>().TryChangeDamage(xeno, hurt, ignoreResistances: true);
+            swarm.Retreat(xeno, SEntMan.SpawnEntity(null, map.GridCoords.Offset(new Vector2(10.5f, 0.5f))));
+        });
+        await Pair.RunSeconds(5);
+        await Server.WaitAssertion(() =>
+            Assert.That(Server.System<DamageableSystem>().GetTotalDamage(human).Float(), Is.Positive));
+    }
+
+    // Claws do not reach through a window, so swinging at it would only waste the cooldown.
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ClawsOnlyAtWhomItCanHit(bool window)
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid human = default;
+        EntityUid xeno = default;
+        await Server.WaitPost(() =>
+        {
+            LayFloor(map.Grid, map.Tile.Tile, new Vector2i(-3, -3), new Vector2i(3, 3));
+            var hive = SEntMan.SpawnEntity("CMXenoHive", map.GridCoords);
+            human = SEntMan.SpawnEntity("CMMobHuman", map.GridCoords.Offset(new Vector2(1.95f, 0.5f)));
+            xeno = SEntMan.SpawnEntity("CMXenoRunner", map.GridCoords.Offset(new Vector2(0.55f, 0.5f)));
+            Server.System<SharedXenoHiveSystem>().SetHive(xeno, hive);
+            if (window)
+            {
+                var glass = SEntMan.SpawnEntity("RMCWindowCorsatReinforced", map.GridCoords.Offset(new Vector2(1.5f, 0.5f)));
+                Server.System<SharedTransformSystem>().AnchorEntity(glass);
+            }
+
+            SEntMan.EnsureComponent<ActiveNPCComponent>(xeno);
+            var combat = SEntMan.EnsureComponent<NPCMeleeCombatComponent>(xeno);
+            combat.Target = human;
+            combat.ExternalSteering = true;
+        });
+        await Pair.RunTicksSync(5);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.GetComponent<NPCMeleeCombatComponent>(xeno).Status,
+                Is.EqualTo(window ? CombatStatus.NotInSight : CombatStatus.Normal));
+            Assert.That(Server.System<DamageableSystem>().GetTotalDamage(human) > FixedPoint2.Zero, Is.EqualTo(!window));
+        });
+    }
+
+    [Test]
     public async Task BoilersKeepAwayUntilTheyCanBombard()
     {
         var map = await Pair.CreateTestMap();

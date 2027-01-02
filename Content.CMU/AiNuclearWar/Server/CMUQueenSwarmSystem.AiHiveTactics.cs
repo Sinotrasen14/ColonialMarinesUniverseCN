@@ -83,7 +83,7 @@ public sealed partial class CMUQueenSwarmSystem
 
         EntityUid target;
         var escaping = false;
-        if (TryComp(member, out NPCMeleeCombatComponent? combat))
+        if (!agent.ClawsInPassing && TryComp(member, out NPCMeleeCombatComponent? combat))
         {
             target = combat.Target;
         }

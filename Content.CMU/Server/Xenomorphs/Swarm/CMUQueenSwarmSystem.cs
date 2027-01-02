@@ -350,12 +350,17 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
                     controller.AssignedTargets[hostile] = slot + 1;
                     var target = BlockingBarricade(member, hostile) ?? hostile;
                     // CNCMU: ranged castes of the AI hive stay back.
-                    if (target == hostile && TryKeepDistance(member, agent, hostile))
+                    if (target == hostile && TryKeepDistance(member, agent, hostile, sightings))
                         continue;
                     if (target != hostile && TryMeltBarricade(member, agent, target))
                         continue;
+                    // CNCMU: the AI hive breaks what it cannot claw through to an enemy right behind it.
+                    if (target == hostile && TryClearWayTo(member, agent, hostile, sightings))
+                        continue;
                     var melee = EnsureComp<NPCMeleeCombatComponent>(member);
-                    melee.Target = target;
+                    // CNCMU: the AI hive claws at who is in reach while it makes its way to another.
+                    agent.ClawsInPassing = false;
+                    melee.Target = ClawTarget(member, agent, target, sightings);
                     melee.ExternalSteering = true;
                     if (target != hostile)
                         MoveTo(member, new EntityCoordinates(target, Vector2.Zero), 0.6f);
