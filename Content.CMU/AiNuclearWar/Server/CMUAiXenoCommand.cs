@@ -1,6 +1,8 @@
+using System.Globalization;
 using System.Linq;
 using Content.Server.Administration;
 using Content.Shared.Administration;
+using Content.Shared.CMU14.AiNuclearWar;
 using Robust.Shared.Console;
 using Robust.Shared.Prototypes;
 
@@ -15,6 +17,7 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
     private const int MaxCount = 30;
     private const int MaxLimit = 3000;
     private const string Builder = "builder";
+    private static readonly (float Min, float Max) HealthRange = CMUAiHiveSettings.Range(CMUAiHiveSetting.Health);
 
     private static readonly Dictionary<string, EntProtoId> Castes = new()
     {
@@ -65,6 +68,7 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
         3 when args[0] == "limit" => CompletionResult.FromHint(Loc.GetString("cmd-cmu-ai-xeno-hint-traps", ("max", MaxLimit))),
         4 when args[0] == "limit" => CompletionResult.FromHint(Loc.GetString("cmd-cmu-ai-xeno-hint-nodes", ("max", MaxLimit))),
         2 => CompletionResult.FromHint(Loc.GetString("cmd-cmu-ai-xeno-hint-count", ("max", MaxCount))),
+        3 => CompletionResult.FromHint(Loc.GetString("cmd-cmu-ai-xeno-hint-health", ("min", HealthRange.Min), ("max", HealthRange.Max))),
         _ => CompletionResult.Empty,
     };
 
@@ -92,10 +96,12 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
         }
 
         var count = 1;
+        float? health = null;
         var builder = args.Length > 0 && args[0].ToLowerInvariant() == Builder;
         EntProtoId caste = default;
-        if (args.Length is < 1 or > 2 || !builder && !Castes.TryGetValue(args[0].ToLowerInvariant(), out caste) ||
-            args.Length == 2 && !int.TryParse(args[1], out count) || count is < 1 or > MaxCount)
+        if (args.Length is < 1 or > 3 || !builder && !Castes.TryGetValue(args[0].ToLowerInvariant(), out caste) ||
+            args.Length >= 2 && !int.TryParse(args[1], out count) || count is < 1 or > MaxCount ||
+            args.Length == 3 && !TryHealth(args[2], out health))
         {
             shell.WriteError(Help);
             return;
@@ -107,11 +113,22 @@ public sealed partial class CMUAiXenoCommand : LocalizedEntityCommands
             return;
         }
 
-        var spawned = builder ? _hive.SpawnTestBuilders(admin, count) : _hive.SpawnTestXenos(admin, caste, count);
+        var spawned = builder ? _hive.SpawnTestBuilders(admin, count, health) : _hive.SpawnTestXenos(admin, caste, count, health);
         if (spawned == 0)
             shell.WriteError(Loc.GetString("cmd-cmu-ai-xeno-no-hive"));
         else
             shell.WriteLine(Loc.GetString("cmd-cmu-ai-xeno-spawned", ("count", spawned), ("caste", args[0])));
+    }
+
+    private static bool TryHealth(string text, out float? health)
+    {
+        health = null;
+        if (!float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ||
+            !(value >= HealthRange.Min && value <= HealthRange.Max))
+            return false;
+
+        health = value;
+        return true;
     }
 
     /// <summary>Without numbers it only shows the limits.</summary>
