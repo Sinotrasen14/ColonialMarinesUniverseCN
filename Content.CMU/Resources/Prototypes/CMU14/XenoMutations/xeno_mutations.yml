@@ -480,3 +480,140 @@
   components:
   - type: CMUMutationFriendlyFling
     cooldownMultiplier: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationCircularAcid
+  name: cmu-mutation-circular-acid
+  description: cmu-mutation-circular-acid-desc
+  category: Attack
+  cost: 15
+  castes:
+  - CMXenoPraetorian
+  components:
+  - type: CMUMutationCircularAcid
+    range: 3
+
+- type: cmuXenoMutation
+  id: CMUMutationWidePheromones
+  name: cmu-mutation-wide-pheromones
+  description: cmu-mutation-wide-pheromones-desc
+  category: Utility
+  cost: 5
+  castes:
+  - RMCXenoPraetorianValkyrie
+  components:
+  - type: CMUMutationWidePheromones
+    range: 6
+    strengthLoss: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidTrail
+  name: cmu-mutation-acid-trail
+  description: cmu-mutation-acid-trail-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoBoiler
+  components:
+  - type: CMUMutationAcidTrail
+    plasmaCost: 5
+    minPlasma: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationBreathtakingSpin
+  name: cmu-mutation-breathtaking-spin
+  description: cmu-mutation-breathtaking-spin-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoDefender
+  components:
+  - type: CMUMutationBreathtakingSpin
+    damageMultiplier: 1.75
+
+- type: cmuXenoMutation
+  id: CMUMutationHuggerOverflow
+  name: cmu-mutation-hugger-overflow
+  description: cmu-mutation-hugger-overflow-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoCarrier
+  components:
+  - type: CMUMutationHuggerOverflow
+    minParasites: 7
+    cooldown: 5
+
+- type: cmuXenoMutation
+  id: CMUMutationHealingSting
+  name: cmu-mutation-healing-sting
+  description: cmu-mutation-healing-sting-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationHealingSting
+    healMultiplier: 1.75
+
+- type: cmuXenoMutation
+  id: CMUMutationConstantSurge
+  name: cmu-mutation-constant-surge
+  description: cmu-mutation-constant-surge-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationConstantSurge
+    armorPerStack: 1.25
+
+- type: cmuXenoMutation
+  id: CMUMutationComfortingAcid
+  name: cmu-mutation-comforting-acid
+  description: cmu-mutation-comforting-acid-desc
+  category: Survival
+  cost: 15
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationComfortingAcid
+    healPerStack: 1.5
+
+- type: cmuXenoMutation
+  id: CMUMutationAcidicSlasher
+  name: cmu-mutation-acidic-slasher
+  description: cmu-mutation-acidic-slasher-desc
+  category: Attack
+  cost: 15
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationAcidicSlasher
+    damageMultiplier: 0.5
+    delayReduction: 0.1
+    stacks: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationImbuedClaws
+  name: cmu-mutation-imbued-claws
+  description: cmu-mutation-imbued-claws-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationImbuedClaws
+    extraDamage: 0.15
+
+- type: cmuXenoMutation
+  id: CMUMutationToxicBlood
+  name: cmu-mutation-toxic-blood
+  description: cmu-mutation-toxic-blood-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoSentinelToxic
+  components:
+  - type: CMUMutationToxicBlood
+    damagePerStack: 60

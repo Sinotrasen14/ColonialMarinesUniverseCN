@@ -115,6 +115,10 @@ public sealed partial class XenoSprayAcidSystem : EntitySystem
             _actions.StartUseDelay(action.AsNullable());
         }
 
+        // CMU14: mutations
+        if (CMUTrySprayCircle(xeno, GetCoordinates(args.StartCoordinates)))
+            return;
+
         CreateLine(
             xeno,
             GetCoordinates(args.StartCoordinates),

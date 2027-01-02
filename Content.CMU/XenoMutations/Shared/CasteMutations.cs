@@ -1,5 +1,9 @@
 using System.Numerics;
+using Content.Shared.Damage;
+using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.CMU14.XenoMutations;
 
@@ -157,6 +161,137 @@ public sealed partial class CMUMutationZoomiesComponent : Component
 
     [DataField, AutoNetworkedField]
     public int ArmorLoss = 15;
+}
+
+/// <summary>Healing Sting: Drain Sting heals more.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationHealingStingComponent : Component
+{
+    [DataField]
+    public float HealMultiplier = 1.75f;
+}
+
+/// <summary>Constant Surge: every Drain Sting gives a surge, whose armor grows with the target's toxin.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationConstantSurgeComponent : Component
+{
+    [DataField]
+    public float ArmorPerStack = 1.25f;
+}
+
+/// <summary>Comforting Acid: intoxicated enemies next to the xeno heal it.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationComfortingAcidComponent : Component
+{
+    [DataField]
+    public float HealPerStack = 1.5f;
+
+    [DataField]
+    public float Range = 1.5f;
+
+    [DataField]
+    public TimeSpan Interval = TimeSpan.FromSeconds(2);
+
+    public TimeSpan NextHeal;
+}
+
+/// <summary>Acidic Slasher: fast, weak slashes that always intoxicate.</summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class CMUMutationAcidicSlasherComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public float DamageMultiplier = 0.5f;
+
+    /// <summary>Seconds taken off the time between slashes.</summary>
+    [DataField, AutoNetworkedField]
+    public float DelayReduction = 0.1f;
+
+    [DataField]
+    public int Stacks = 2;
+}
+
+/// <summary>Imbued Claws: the drain surge gives melee damage instead of armor, a percent for each point and some more.</summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class CMUMutationImbuedClawsComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public float ExtraDamage = 0.15f;
+}
+
+/// <summary>Toxic Blood: damage taken intoxicates the enemies around.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationToxicBloodComponent : Component
+{
+    [DataField]
+    public FixedPoint2 DamagePerStack = 60;
+
+    [DataField]
+    public float Range = 2;
+
+    public FixedPoint2 Damage;
+}
+
+/// <summary>Circular Acid: Spray Acid covers a circle around the xeno.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationCircularAcidComponent : Component
+{
+    [DataField]
+    public float Range = 3;
+}
+
+/// <summary>Acid Trail: a xeno with enough plasma leaves short-lived acid on the tiles it leaves.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationAcidTrailComponent : Component
+{
+    [DataField]
+    public EntProtoId Acid = "XenoAcidSprayWeak";
+
+    [DataField]
+    public int PlasmaCost = 5;
+
+    /// <summary>Share of its plasma the xeno has to have.</summary>
+    [DataField]
+    public float MinPlasma = 0.5f;
+
+    public EntityCoordinates? LastTile;
+}
+
+/// <summary>Wide Pheromones: weaker pheromones that reach farther.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationWidePheromonesComponent : Component
+{
+    [DataField]
+    public int Range = 6;
+
+    [DataField]
+    public FixedPoint2 StrengthLoss = 0.5;
+}
+
+/// <summary>Breathtaking Spin: Tail Sweep deals more damage, but to stamina, and no longer stuns.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationBreathtakingSpinComponent : Component
+{
+    [DataField]
+    public float DamageMultiplier = 1.75f;
+
+    /// <summary>The sweep's own damage and stun, put back when the mutation goes.</summary>
+    public DamageSpecifier? Damage;
+
+    public TimeSpan Paralyze;
+}
+
+/// <summary>Hugger Overflow: a well-stocked carrier drops a parasite when it is stunned.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationHuggerOverflowComponent : Component
+{
+    [DataField]
+    public int MinParasites = 7;
+
+    /// <summary>One stun can count more than once, and several can follow each other.</summary>
+    [DataField]
+    public TimeSpan Cooldown = TimeSpan.FromSeconds(5);
+
+    public TimeSpan NextDrop;
 }
 
 public enum CMUMutationArmorCondition : byte

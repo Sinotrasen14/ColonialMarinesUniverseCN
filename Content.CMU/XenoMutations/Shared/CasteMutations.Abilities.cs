@@ -1,11 +1,15 @@
 using Content.Shared._RMC14.Damage.ObstacleSlamming;
+using Content.Shared._RMC14.Line;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Xenonids.Hive;
 using Content.Shared.Actions;
 using Content.Shared.CMU14.XenoMutations;
+using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 
 // What the caste mutations change in the abilities. Each ability only lets its own system write its component.
 // ReSharper disable CheckNamespace
@@ -175,6 +179,85 @@ namespace Content.Shared._RMC14.Xenonids.Sweep
         {
             xeno.Comp.KnockBackDistance += distance;
             Dirty(xeno);
+        }
+
+        public void CMUSetDamage(Entity<XenoTailSweepComponent> xeno, DamageSpecifier? damage, TimeSpan paralyze)
+        {
+            xeno.Comp.Damage = damage;
+            xeno.Comp.ParalyzeTime = paralyze;
+            Dirty(xeno);
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Spray
+{
+    public sealed partial class XenoSprayAcidSystem
+    {
+        /// <summary>Sprays a circle instead of a line if the xeno has the mutation. Walls still stop the acid.</summary>
+        private bool CMUTrySprayCircle(Entity<XenoSprayAcidComponent> xeno, EntityCoordinates start)
+        {
+            if (!TryComp(xeno, out CMUMutationCircularAcidComponent? circle))
+                return false;
+
+            const int directions = 24;
+            var tiles = new List<LineTile> { new(_transform.ToMapCoordinates(start.SnapToGrid(EntityManager)), _timing.CurTime) };
+            for (var i = 0; i < directions; i++)
+            {
+                var end = start.Offset(Angle.FromDegrees(360.0 / directions * i).ToVec() * circle.Range);
+                foreach (var tile in _line.DrawLine(start, end, xeno.Comp.Delay, circle.Range, out _))
+                {
+                    if (!tiles.Exists(t => t.Coordinates.Position.EqualsApprox(tile.Coordinates.Position)))
+                        tiles.Add(tile);
+                }
+            }
+
+            var active = EnsureComp<ActiveAcidSprayingComponent>(xeno);
+            active.Blocker = null;
+            active.Acid = xeno.Comp.Acid;
+            active.Spawn = tiles;
+            Dirty(xeno, active);
+            return true;
+        }
+
+        public void CMUSplatter(EntityUid xeno, EntityCoordinates coordinates, EntProtoId acid)
+        {
+            var spawned = Spawn(acid, coordinates);
+            var splatter = EnsureComp<XenoAcidSplatterComponent>(spawned);
+            _hive.SetSameHive(xeno, spawned);
+            splatter.Xeno = xeno;
+            Dirty(spawned, splatter);
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Pheromones
+{
+    public abstract partial class SharedXenoPheromonesSystem
+    {
+        public void CMUChangeAura(Entity<XenoPheromonesComponent> xeno, int range, FixedPoint2 strength)
+        {
+            xeno.Comp.PheromonesRange += range;
+            xeno.Comp.PheromonesMultiplier += strength;
+            Dirty(xeno);
+        }
+    }
+}
+
+namespace Content.Shared._RMC14.Xenonids.Sentinel
+{
+    public sealed partial class XenoSentinelSystem
+    {
+        private bool CMUDrainSurges(Entity<XenoDrainStingComponent> xeno, int stacks)
+        {
+            return stacks >= xeno.Comp.SurgeThreshold || HasComp<CMUMutationConstantSurgeComponent>(xeno);
+        }
+
+        private int CMUSurgeArmor(Entity<XenoDrainStingComponent> xeno, int stacks)
+        {
+            return TryComp(xeno, out CMUMutationConstantSurgeComponent? surge)
+                ? (int) MathF.Round(stacks * surge.ArmorPerStack)
+                : xeno.Comp.SurgeArmor;
         }
     }
 }

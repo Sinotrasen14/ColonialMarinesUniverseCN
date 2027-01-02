@@ -1,7 +1,9 @@
 using Content.Server._RMC14.Atmos;
+using Content.Server._RMC14.Xenonids.Parasite;
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Armor;
 using Content.Shared._RMC14.Slow;
+using Content.Shared._RMC14.Stamina;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Bombard;
@@ -9,8 +11,12 @@ using Content.Shared._RMC14.Xenonids.Fling;
 using Content.Shared._RMC14.Xenonids.Fortify;
 using Content.Shared._RMC14.Xenonids.Hide;
 using Content.Shared._RMC14.Xenonids.Leap;
+using Content.Shared._RMC14.Xenonids.Pheromones;
 using Content.Shared._RMC14.Xenonids.Plasma;
+using Content.Shared._RMC14.Xenonids.Projectile.Parasite;
 using Content.Shared._RMC14.Xenonids.Projectile.Spit.Charge;
+using Content.Shared._RMC14.Xenonids.Sentinel;
+using Content.Shared._RMC14.Xenonids.Spray;
 using Content.Shared._RMC14.Xenonids.Stomp;
 using Content.Shared._RMC14.Xenonids.Sweep;
 using Content.Shared._RMC14.Xenonids.Walker;
@@ -20,8 +26,12 @@ using Content.Shared.Actions;
 using Content.Shared.CMU;
 using Content.Shared.CMU14.XenoMutations;
 using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
+using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Timing;
 
 namespace Content.Server.CMU14.XenoMutations;
@@ -43,17 +53,26 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     [Dependency] private XenoFortifySystem _fortify = default!;
     [Dependency] private XenoHideSystem _hide = default!;
     [Dependency] private XenoLeapSystem _leap = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private XenoParasiteThrowerSystem _parasites = default!;
+    [Dependency] private SharedXenoPheromonesSystem _pheromones = default!;
     [Dependency] private XenoPlasmaSystem _plasma = default!;
     [Dependency] private SharedRMCActionsSystem _rmcActions = default!;
+    [Dependency] private XenoSentinelSystem _sentinel = default!;
     [Dependency] private RMCSlowSystem _slow = default!;
+    [Dependency] private XenoSprayAcidSystem _spray = default!;
+    [Dependency] private RMCStaminaSystem _stamina = default!;
     [Dependency] private XenoStompSystem _stomp = default!;
     [Dependency] private XenoTailSweepSystem _sweep = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private XenoSystem _xeno = default!;
     [Dependency] private XenoZoomSystem _zoom = default!;
+
+    private readonly HashSet<Entity<XenoIntoxicatedComponent>> _intoxicated = new();
+    private readonly HashSet<Entity<MobStateComponent>> _mobs = new();
 
     public override void Initialize()
     {
@@ -95,6 +114,19 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         SubscribeLocalEvent<CMUMutationMobileFortifyComponent, ComponentStartup>((uid, _, _) => SetMobileFortify(uid, true));
         SubscribeLocalEvent<CMUMutationMobileFortifyComponent, ComponentShutdown>((uid, _, _) => SetMobileFortify(uid, false));
 
+        SubscribeLocalEvent<CMUMutationBreathtakingSpinComponent, ComponentStartup>(OnBreathtakingStartup);
+        SubscribeLocalEvent<CMUMutationBreathtakingSpinComponent, ComponentShutdown>(OnBreathtakingShutdown);
+        SubscribeLocalEvent<CMUMutationBreathtakingSpinComponent, CMUTailSweepHitEvent>(OnBreathtakingHit);
+
+        SubscribeLocalEvent<CMUMutationWidePheromonesComponent, ComponentStartup>((uid, comp, _) =>
+            ChangeAura(uid, comp.Range, -comp.StrengthLoss));
+        SubscribeLocalEvent<CMUMutationWidePheromonesComponent, ComponentShutdown>((uid, comp, _) =>
+            ChangeAura(uid, -comp.Range, comp.StrengthLoss));
+
+        SubscribeLocalEvent<CMUMutationAcidicSlasherComponent, MeleeHitEvent>(OnSlasherHit);
+        SubscribeLocalEvent<CMUMutationToxicBloodComponent, DamageChangedEvent>(OnToxicBloodDamaged);
+        SubscribeLocalEvent<CMUMutationHuggerOverflowComponent, StunnedEvent>(OnOverflowStunned);
+
         SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentStartup>(OnArmorStartup);
         SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentShutdown>(OnArmorShutdown);
     }
@@ -114,6 +146,9 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
             _armor.UpdateArmorValue((uid, null));
         }
 
+        UpdateComfort(now);
+        UpdateTrails();
+
         var sneaks = EntityQueryEnumerator<CMUMutationSneakAttackComponent>();
         while (sneaks.MoveNext(out var uid, out var sneak))
         {
@@ -130,6 +165,51 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
             sweat.NextCheck = now + sweat.Interval;
             if (!_mobState.IsDead(uid) && _flammable.IsOnFire(uid) && _plasma.TryRemovePlasma(uid, sweat.PlasmaCost))
                 _flammable.Extinguish(uid);
+        }
+    }
+
+    private void UpdateComfort(TimeSpan now)
+    {
+        var comforts = EntityQueryEnumerator<CMUMutationComfortingAcidComponent>();
+        while (comforts.MoveNext(out var uid, out var comfort))
+        {
+            if (now < comfort.NextHeal)
+                continue;
+
+            comfort.NextHeal = now + comfort.Interval;
+            if (_mobState.IsDead(uid))
+                continue;
+
+            _intoxicated.Clear();
+            _lookup.GetEntitiesInRange(Transform(uid).Coordinates, comfort.Range, _intoxicated);
+            var stacks = 0;
+            foreach (var target in _intoxicated)
+            {
+                if (_xeno.CanGainRewardsFromTarget(uid, target))
+                    stacks += target.Comp.Stacks;
+            }
+
+            if (stacks > 0)
+                _xeno.HealDamage((uid, null), stacks * comfort.HealPerStack);
+        }
+    }
+
+    private void UpdateTrails()
+    {
+        var trails = EntityQueryEnumerator<CMUMutationAcidTrailComponent, XenoPlasmaComponent>();
+        while (trails.MoveNext(out var uid, out var trail, out var plasma))
+        {
+            var tile = _transform.GetMoverCoordinates(uid).SnapToGrid(EntityManager);
+            if (trail.LastTile == tile)
+                continue;
+
+            var left = trail.LastTile;
+            trail.LastTile = tile;
+            if (left is not { } last || !last.IsValid(EntityManager) || _mobState.IsIncapacitated(uid) ||
+                plasma.Plasma < plasma.MaxPlasma * trail.MinPlasma || !_plasma.TryRemovePlasma((uid, plasma), trail.PlasmaCost))
+                continue;
+
+            _spray.CMUSplatter(uid, last, trail.Acid);
         }
     }
 
@@ -263,6 +343,74 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     private void OnPowerSpinHit(Entity<CMUMutationPowerSpinComponent> ent, ref CMUTailSweepHitEvent args)
     {
         _slow.TrySlowdown(args.Target, ent.Comp.Slow);
+    }
+
+    private void OnBreathtakingStartup(Entity<CMUMutationBreathtakingSpinComponent> ent, ref ComponentStartup args)
+    {
+        if (!TryComp(ent, out XenoTailSweepComponent? sweep))
+            return;
+
+        ent.Comp.Damage = sweep.Damage;
+        ent.Comp.Paralyze = sweep.ParalyzeTime;
+        _sweep.CMUSetDamage((ent, sweep), null, TimeSpan.Zero);
+    }
+
+    private void OnBreathtakingShutdown(Entity<CMUMutationBreathtakingSpinComponent> ent, ref ComponentShutdown args)
+    {
+        if (!TerminatingOrDeleted(ent) && TryComp(ent, out XenoTailSweepComponent? sweep))
+            _sweep.CMUSetDamage((ent, sweep), ent.Comp.Damage, ent.Comp.Paralyze);
+    }
+
+    private void OnBreathtakingHit(Entity<CMUMutationBreathtakingSpinComponent> ent, ref CMUTailSweepHitEvent args)
+    {
+        if (ent.Comp.Damage is { } damage)
+            _stamina.DoStaminaDamage(args.Target, damage.GetTotal().Double() * ent.Comp.DamageMultiplier);
+    }
+
+    private void ChangeAura(EntityUid uid, int range, FixedPoint2 strength)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoPheromonesComponent? pheromones))
+            _pheromones.CMUChangeAura((uid, pheromones), range, strength);
+    }
+
+    private void OnSlasherHit(Entity<CMUMutationAcidicSlasherComponent> ent, ref MeleeHitEvent args)
+    {
+        if (!args.IsHit)
+            return;
+
+        foreach (var target in args.HitEntities)
+        {
+            _sentinel.TryAddIntoxicated(ent, target, ent.Comp.Stacks);
+        }
+    }
+
+    private void OnToxicBloodDamaged(Entity<CMUMutationToxicBloodComponent> ent, ref DamageChangedEvent args)
+    {
+        if (!args.DamageIncreased || args.DamageDelta is not { } delta || _mobState.IsDead(ent))
+            return;
+
+        ent.Comp.Damage += FixedPoint2.Max(delta.GetTotal(), 0);
+        var stacks = (int) (ent.Comp.Damage.Float() / ent.Comp.DamagePerStack.Float());
+        if (stacks <= 0)
+            return;
+
+        ent.Comp.Damage -= ent.Comp.DamagePerStack * stacks;
+        _mobs.Clear();
+        _lookup.GetEntitiesInRange(Transform(ent).Coordinates, ent.Comp.Range, _mobs);
+        foreach (var mob in _mobs)
+        {
+            _sentinel.TryAddIntoxicated(ent, mob, stacks);
+        }
+    }
+
+    private void OnOverflowStunned(Entity<CMUMutationHuggerOverflowComponent> ent, ref StunnedEvent args)
+    {
+        if (_timing.CurTime < ent.Comp.NextDrop || _mobState.IsDead(ent) ||
+            !TryComp(ent, out XenoParasiteThrowerComponent? thrower) || thrower.CurParasites < ent.Comp.MinParasites)
+            return;
+
+        ent.Comp.NextDrop = _timing.CurTime + ent.Comp.Cooldown;
+        _parasites.CMUDropParasite((ent, thrower));
     }
 
     private void SetMobileFortify(EntityUid uid, bool mobile)
