@@ -2,11 +2,13 @@ using Content.Server._RMC14.Atmos;
 using Content.Server._RMC14.Xenonids.Parasite;
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Armor;
+using Content.Shared._RMC14.Atmos;
 using Content.Shared._RMC14.Slow;
 using Content.Shared._RMC14.Stamina;
 using Content.Shared._RMC14.Stun;
 using Content.Shared._RMC14.Xenonids;
 using Content.Shared._RMC14.Xenonids.Bombard;
+using Content.Shared._RMC14.Xenonids.Dodge;
 using Content.Shared._RMC14.Xenonids.Fling;
 using Content.Shared._RMC14.Xenonids.Fortify;
 using Content.Shared._RMC14.Xenonids.Hide;
@@ -19,11 +21,14 @@ using Content.Shared._RMC14.Xenonids.Sentinel;
 using Content.Shared._RMC14.Xenonids.Spray;
 using Content.Shared._RMC14.Xenonids.Stomp;
 using Content.Shared._RMC14.Xenonids.Sweep;
+using Content.Shared._RMC14.Xenonids.TailTrip;
 using Content.Shared._RMC14.Xenonids.Walker;
 using Content.Shared._RMC14.Xenonids.Weeds;
 using Content.Shared._RMC14.Xenonids.Zoom;
 using Content.Shared.Actions;
+using Content.Shared.Atmos.Components;
 using Content.Shared.CMU;
+using Content.Shared.CMU14.Threats.Mobs.Xeno.Caste.Warlock;
 using Content.Shared.CMU14.XenoMutations;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
@@ -47,6 +52,7 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
     [Dependency] private XenoBombardSystem _bombard = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private RMCDazedSystem _daze = default!;
+    [Dependency] private XenoDodgeSystem _dodge = default!;
     [Dependency] private DamageEvasionSystem _evasion = default!;
     [Dependency] private RMCFlammableSystem _flammable = default!;
     [Dependency] private XenoFlingSystem _fling = default!;
@@ -91,8 +97,8 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         SubscribeLocalEvent<CMUMutationSneakAttackComponent, ComponentStartup>((_, comp, _) => comp.Since = _timing.CurTime);
         SubscribeLocalEvent<CMUMutationSneakAttackComponent, XenoLeapHitEvent>(OnSneakAttackHit);
 
-        SubscribeLocalEvent<CMUMutationHitAndRunComponent, ComponentStartup>((uid, comp, _) => ScaleChargeSpitDelay(uid, comp.CooldownMultiplier));
-        SubscribeLocalEvent<CMUMutationHitAndRunComponent, ComponentShutdown>((uid, comp, _) => ScaleChargeSpitDelay(uid, 1 / comp.CooldownMultiplier));
+        SubscribeLocalEvent<CMUMutationHitAndRunComponent, ComponentStartup>((uid, comp, _) => ScaleDelay<XenoChargeSpitActionEvent>(uid, comp.CooldownMultiplier));
+        SubscribeLocalEvent<CMUMutationHitAndRunComponent, ComponentShutdown>((uid, comp, _) => ScaleDelay<XenoChargeSpitActionEvent>(uid, 1 / comp.CooldownMultiplier));
 
         SubscribeLocalEvent<CMUMutationHipFireComponent, ComponentStartup>((uid, comp, _) => ScaleBombardDelay(uid, comp.DelayMultiplier));
         SubscribeLocalEvent<CMUMutationHipFireComponent, ComponentShutdown>((uid, comp, _) => ScaleBombardDelay(uid, 1 / comp.DelayMultiplier));
@@ -127,6 +133,18 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         SubscribeLocalEvent<CMUMutationToxicBloodComponent, DamageChangedEvent>(OnToxicBloodDamaged);
         SubscribeLocalEvent<CMUMutationHuggerOverflowComponent, StunnedEvent>(OnOverflowStunned);
 
+        SubscribeLocalEvent<CMUMutationDrainingBlastComponent, ComponentStartup>((uid, comp, _) =>
+            ScaleDelay<CMUXenoPsychicBlastActionEvent>(uid, comp.CooldownMultiplier));
+        SubscribeLocalEvent<CMUMutationDrainingBlastComponent, ComponentShutdown>((uid, comp, _) =>
+            ScaleDelay<CMUXenoPsychicBlastActionEvent>(uid, 1 / comp.CooldownMultiplier));
+
+        SubscribeLocalEvent<CMUMutationEbbAndFlowComponent, ComponentStartup>((uid, comp, _) => ScaleDodgeCost(uid, comp.CostMultiplier));
+        SubscribeLocalEvent<CMUMutationEbbAndFlowComponent, ComponentShutdown>((uid, comp, _) => ScaleDodgeCost(uid, 1 / comp.CostMultiplier));
+
+        SubscribeLocalEvent<CMUMutationFlameDanceComponent, XenoTailTripActionEvent>(OnFlameDanceTrip, after: [typeof(XenoTailTripSystem)]);
+        SubscribeLocalEvent<CMUMutationFireproofComponent, GetIgnitionImmunityEvent>(OnFireproofIgnition);
+        SubscribeLocalEvent<CMUMutationFireproofComponent, RMCGetFireImmunityEvent>(OnFireproofTile);
+
         SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentStartup>(OnArmorStartup);
         SubscribeLocalEvent<CMUMutationConditionalArmorComponent, ComponentShutdown>(OnArmorShutdown);
     }
@@ -148,6 +166,13 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
 
         UpdateComfort(now);
         UpdateTrails();
+
+        var fireproofs = EntityQueryEnumerator<CMUMutationFireproofComponent>();
+        while (fireproofs.MoveNext(out var uid, out var fireproof))
+        {
+            if (now >= fireproof.Until)
+                RemCompDeferred<CMUMutationFireproofComponent>(uid);
+        }
 
         var sneaks = EntityQueryEnumerator<CMUMutationSneakAttackComponent>();
         while (sneaks.MoveNext(out var uid, out var sneak))
@@ -299,12 +324,12 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
         _damageable.TryChangeDamage(target, damage, origin: xeno, tool: xeno);
     }
 
-    private void ScaleChargeSpitDelay(EntityUid uid, float multiplier)
+    private void ScaleDelay<T>(EntityUid uid, float multiplier) where T : BaseActionEvent
     {
         if (TerminatingOrDeleted(uid))
             return;
 
-        foreach (var action in _rmcActions.GetActionsWithEvent<XenoChargeSpitActionEvent>(uid))
+        foreach (var action in _rmcActions.GetActionsWithEvent<T>(uid))
         {
             if (action.Comp.UseDelay is { } delay)
                 _actions.SetUseDelay(action.AsNullable(), delay * multiplier);
@@ -411,6 +436,44 @@ public sealed partial class CMUCasteMutationsSystem : EntitySystem
 
         ent.Comp.NextDrop = _timing.CurTime + ent.Comp.Cooldown;
         _parasites.CMUDropParasite((ent, thrower));
+    }
+
+    private void ScaleDodgeCost(EntityUid uid, float multiplier)
+    {
+        if (!TerminatingOrDeleted(uid) && TryComp(uid, out XenoDodgeComponent? dodge))
+            _dodge.CMUScaleCost((uid, dodge), multiplier);
+    }
+
+    private void OnFlameDanceTrip(Entity<CMUMutationFlameDanceComponent> ent, ref XenoTailTripActionEvent args)
+    {
+        if (!args.Handled || !_flammable.IsOnFire(ent.Owner) || !TryComp(ent, out FlammableComponent? flammable) ||
+            !TryComp(ent, out OnFireComponent? fire))
+            return;
+
+        var stacks = (int) MathF.Ceiling(flammable.FireStacks);
+        var intensity = fire.Intensity;
+        _flammable.Extinguish(ent.Owner);
+        if (stacks <= 0)
+            return;
+
+        _mobs.Clear();
+        _lookup.GetEntitiesInRange(Transform(ent).Coordinates, ent.Comp.Range, _mobs);
+        foreach (var mob in _mobs)
+        {
+            if (!_mobState.IsDead(mob) && _xeno.CanAbilityAttackTarget(ent, mob) && _flammable.CanBeIgnited(mob, ent, intensity))
+                _flammable.Ignite(mob.Owner, intensity, stacks, null);
+        }
+    }
+
+    private void OnFireproofIgnition(Entity<CMUMutationFireproofComponent> ent, ref GetIgnitionImmunityEvent args)
+    {
+        args.Ignite = false;
+    }
+
+    private void OnFireproofTile(Entity<CMUMutationFireproofComponent> ent, ref RMCGetFireImmunityEvent args)
+    {
+        args.Ignite = false;
+        args.Immune = true;
     }
 
     private void SetMobileFortify(EntityUid uid, bool mobile)

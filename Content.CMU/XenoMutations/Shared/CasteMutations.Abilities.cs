@@ -231,6 +231,18 @@ namespace Content.Shared._RMC14.Xenonids.Spray
     }
 }
 
+namespace Content.Shared._RMC14.Xenonids.Dodge
+{
+    public sealed partial class XenoDodgeSystem
+    {
+        public void CMUScaleCost(Entity<XenoDodgeComponent> xeno, float multiplier)
+        {
+            xeno.Comp.PlasmaCost = (int) MathF.Round(xeno.Comp.PlasmaCost * multiplier);
+            Dirty(xeno);
+        }
+    }
+}
+
 namespace Content.Shared._RMC14.Xenonids.Pheromones
 {
     public abstract partial class SharedXenoPheromonesSystem

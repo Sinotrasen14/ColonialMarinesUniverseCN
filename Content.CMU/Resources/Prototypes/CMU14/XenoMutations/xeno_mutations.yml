@@ -617,3 +617,152 @@
   components:
   - type: CMUMutationToxicBlood
     damagePerStack: 60
+
+- type: cmuXenoMutation
+  id: CMUMutationSharedCure
+  name: cmu-mutation-shared-cure
+  description: cmu-mutation-shared-cure-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationSharedCure
+    share: 0.35
+
+- type: cmuXenoMutation
+  id: CMUMutationResistantCure
+  name: cmu-mutation-resistant-cure
+  description: cmu-mutation-resistant-cure-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationResistantCure
+    duration: 50
+
+- type: cmuXenoMutation
+  id: CMUMutationSmashingFling
+  name: cmu-mutation-smashing-fling
+  description: cmu-mutation-smashing-fling-desc
+  category: Attack
+  cost: 15
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationSmashingFling
+    slashMultiplier: 1.25
+    paralyze: 1
+
+- type: cmuXenoMutation
+  id: CMUMutationGravityTide
+  name: cmu-mutation-gravity-tide
+  description: cmu-mutation-gravity-tide-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationGravityTide
+    extraDistance: 3
+    pullTime: 0.5
+
+- type: cmuXenoMutation
+  id: CMUMutationBodyFling
+  name: cmu-mutation-body-fling
+  description: cmu-mutation-body-fling-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationBodyFling
+    slashMultiplier: 1.25
+    paralyze: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationDeflectiveForce
+  name: cmu-mutation-deflective-force
+  description: cmu-mutation-deflective-force-desc
+  category: Utility
+  cost: 15
+  castes:
+  - CMXenoShrike
+  components:
+  - type: CMUMutationDeflectiveForce
+    duration: 0.5
+    refundDamage: 50
+    cooldownMultiplier: 0.4
+
+- type: cmuXenoMutation
+  id: CMUMutationCautiousMind
+  name: cmu-mutation-cautious-mind
+  description: cmu-mutation-cautious-mind-desc
+  category: Survival
+  cost: 10
+  castes:
+  - CMXenoWarlock
+  components:
+  - type: CMUMutationCautiousMind
+
+- type: cmuXenoMutation
+  id: CMUMutationDrainingBlast
+  name: cmu-mutation-draining-blast
+  description: cmu-mutation-draining-blast-desc
+  category: Attack
+  cost: 10
+  castes:
+  - CMXenoWarlock
+  components:
+  - type: CMUMutationDrainingBlast
+    staminaMultiplier: 0.7
+    cooldownMultiplier: 0.9
+
+- type: cmuXenoMutation
+  id: CMUMutationMobileMind
+  name: cmu-mutation-mobile-mind
+  description: cmu-mutation-mobile-mind-desc
+  category: Utility
+  cost: 15
+  castes:
+  - CMXenoWarlock
+  components:
+  - type: CMUMutationMobileMind
+    speedMultiplier: 0.6
+
+- type: cmuXenoMutation
+  id: CMUMutationFlameDance
+  name: cmu-mutation-flame-dance
+  description: cmu-mutation-flame-dance-desc
+  category: Survival
+  cost: 10
+  castes:
+  - RMCXenoPraetorianDancer
+  components:
+  - type: CMUMutationFlameDance
+    range: 2
+
+- type: cmuXenoMutation
+  id: CMUMutationEbbAndFlow
+  name: cmu-mutation-ebb-and-flow
+  description: cmu-mutation-ebb-and-flow-desc
+  category: Utility
+  cost: 10
+  castes:
+  - RMCXenoPraetorianDancer
+  components:
+  - type: CMUMutationEbbAndFlow
+    costMultiplier: 1.75
+
+- type: cmuXenoMutation
+  id: CMUMutationWallBang
+  name: cmu-mutation-wall-bang
+  description: cmu-mutation-wall-bang-desc
+  category: Attack
+  cost: 10
+  castes:
+  - RMCXenoPraetorianOppressor
+  components:
+  - type: CMUMutationWallBang
+    slashMultiplier: 0.75

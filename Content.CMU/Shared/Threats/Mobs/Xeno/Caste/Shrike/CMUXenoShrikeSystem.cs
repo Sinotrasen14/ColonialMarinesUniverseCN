@@ -56,7 +56,7 @@ public sealed partial class CMUXenoShrikeSystem : EntitySystem
 
     private void OnFling(Entity<CMUXenoShrikeComponent> xeno, ref CMUXenoPsychicFlingActionEvent args)
     {
-        if (args.Handled || !_xeno.CanAbilityAttackTarget(xeno, args.Target))
+        if (args.Handled || !_xeno.CanAbilityAttackTarget(xeno, args.Target) && !CMUCanFlingAlly(xeno, args.Target))
             return;
 
         if (TooBig(args.Target))
@@ -75,7 +75,8 @@ public sealed partial class CMUXenoShrikeSystem : EntitySystem
 
         _audio.PlayPvs(xeno.Comp.PsychicSound, xeno);
         _popup.PopupEntity(Loc.GetString("cmu-xeno-shrike-flung"), args.Target, args.Target, PopupType.MediumCaution);
-        Fling(xeno, args.Target, _transform.GetMapCoordinates(xeno), xeno.Comp.FlingParalyze, xeno.Comp.FlingDistance);
+        if (!CMUTryFling(xeno, args.Target))
+            Fling(xeno, args.Target, _transform.GetMapCoordinates(xeno), xeno.Comp.FlingParalyze, xeno.Comp.FlingDistance);
     }
 
     private void OnForce(Entity<CMUXenoShrikeComponent> xeno, ref CMUXenoUnrelentingForceActionEvent args)
@@ -89,7 +90,12 @@ public sealed partial class CMUXenoShrikeSystem : EntitySystem
 
         _audio.PlayPvs(xeno.Comp.ForceSound, xeno);
         _popup.PopupEntity(Loc.GetString("cmu-xeno-shrike-force", ("xeno", xeno)), xeno, PopupType.MediumCaution);
+        if (!CMUStartForce(xeno))
+            DoForce(xeno, xeno.Comp.ForceDistance);
+    }
 
+    private void DoForce(Entity<CMUXenoShrikeComponent> xeno, float distance)
+    {
         var forward = _transform.GetWorldRotation(xeno).ToWorldVec();
         var coords = xeno.Owner.ToCoordinates();
         var range = xeno.Comp.ForceLength + xeno.Comp.ForceHalfWidth;
@@ -104,7 +110,7 @@ public sealed partial class CMUXenoShrikeSystem : EntitySystem
             // Everyone goes the way the Shrike faces, not outwards from it.
             var target = _transform.GetMapCoordinates(mob);
             Fling(xeno, mob, new MapCoordinates(target.Position - forward, target.MapId), xeno.Comp.ForceParalyze,
-                xeno.Comp.ForceDistance);
+                distance);
         }
 
         _items.Clear();
@@ -115,7 +121,7 @@ public sealed partial class CMUXenoShrikeSystem : EntitySystem
             if (HasComp<MobStateComponent>(item) || Transform(item).Anchored || !InForce(xeno, item, forward))
                 continue;
 
-            _throwing.TryThrow(item, forward * xeno.Comp.ForceDistance, xeno.Comp.ThrowSpeed, xeno, pushbackRatio: 0,
+            _throwing.TryThrow(item, forward * distance, xeno.Comp.ThrowSpeed, xeno, pushbackRatio: 0,
                 compensateFriction: true, recoil: false, playSound: false);
         }
 
@@ -160,7 +166,9 @@ public sealed partial class CMUXenoShrikeSystem : EntitySystem
         if (_net.IsClient)
             return;
 
+        var healed = CMUMissingHealth(target, threshold.Value * xeno.Comp.CurePercentage);
         _heal.Heal(target, threshold.Value * xeno.Comp.CurePercentage);
+        CMUAfterCure(xeno, target, healed);
 
         // A xeno still in critical condition stays down.
         if (_mobState.IsAlive(target))

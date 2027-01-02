@@ -1,5 +1,9 @@
+using Content.Shared._RMC14.Entrenching;
+using Content.Shared._RMC14.Xenonids.Dodge;
 using Content.Shared._RMC14.Xenonids.Sentinel;
+using Content.Shared.Climbing.Components;
 using Content.Shared.Weapons.Melee.Events;
+using Robust.Shared.Physics.Events;
 
 namespace Content.Shared.CMU14.XenoMutations;
 
@@ -11,6 +15,14 @@ public sealed partial class CMUCasteMutationEffectsSystem : EntitySystem
         SubscribeLocalEvent<CMUMutationAcidicSlasherComponent, GetMeleeDamageEvent>(OnSlasherGetDamage);
         SubscribeLocalEvent<CMUMutationAcidicSlasherComponent, GetMeleeAttackRateEvent>(OnSlasherGetRate);
         SubscribeLocalEvent<CMUMutationImbuedClawsComponent, GetMeleeDamageEvent>(OnImbuedGetDamage);
+        SubscribeLocalEvent<CMUMutationEbbAndFlowComponent, PreventCollideEvent>(OnEbbPreventCollide);
+    }
+
+    private void OnEbbPreventCollide(Entity<CMUMutationEbbAndFlowComponent> ent, ref PreventCollideEvent args)
+    {
+        if (HasComp<XenoActiveDodgeComponent>(ent) && HasComp<ClimbableComponent>(args.OtherEntity) &&
+            !HasComp<BarricadeComponent>(args.OtherEntity))
+            args.Cancelled = true;
     }
 
     private void OnSlasherGetDamage(Entity<CMUMutationAcidicSlasherComponent> ent, ref GetMeleeDamageEvent args)

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.CMU14.XenoMutations; // CMU14
 using Content.Shared._RMC14.Actions;
 using Content.Shared._RMC14.Pulling;
 using Content.Shared._RMC14.Slow;
@@ -37,6 +38,7 @@ public sealed partial class XenoTailLashSystem : EntitySystem
     [Dependency] private RMCSlowSystem _slow = default!;
     [Dependency] private CMUYautjaSlowSystem _yautjaSlow = default!; // CMU14
     [Dependency] private SharedStunSystem _stun = default!;
+    [Dependency] private CMUMutationFlungSystem _cmuFlung = default!; // CMU14
     [Dependency] private RMCPullingSystem _pulling = default!;
 
     private readonly HashSet<EntityUid> _areaHits = new();
@@ -154,6 +156,7 @@ public sealed partial class XenoTailLashSystem : EntitySystem
 
             var origin = _transform.GetMapCoordinates(xeno);
             _size.KnockBack(ent, origin, xeno.Comp.FlingDistance, xeno.Comp.FlingDistance, 10);
+            _cmuFlung.TryWallBang(xeno, ent); // CMU14: mutations
         }
 
         xeno.Comp.Area = null;

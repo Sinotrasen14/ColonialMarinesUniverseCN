@@ -294,6 +294,133 @@ public sealed partial class CMUMutationHuggerOverflowComponent : Component
     public TimeSpan NextDrop;
 }
 
+/// <summary>Shared Cure: part of what Psychic Cure heals also heals the Shrike.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationSharedCureComponent : Component
+{
+    [DataField]
+    public float Share = 0.35f;
+}
+
+/// <summary>Resistant Cure: Psychic Cure makes its target and the Shrike fireproof for a while.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationResistantCureComponent : Component
+{
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromSeconds(50);
+}
+
+/// <summary>Fireproof for a while, from Resistant Cure.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationFireproofComponent : Component
+{
+    public TimeSpan Until;
+}
+
+/// <summary>Smashing Fling: Psychic Fling hurts, and stuns only on hitting something.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationSmashingFlingComponent : Component
+{
+    [DataField]
+    public float SlashMultiplier = 1.25f;
+
+    [DataField]
+    public TimeSpan Paralyze = TimeSpan.FromSeconds(1);
+}
+
+/// <summary>Body Fling: Psychic Fling can throw hivemates at enemies.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationBodyFlingComponent : Component
+{
+    [DataField]
+    public float SlashMultiplier = 1.25f;
+
+    [DataField]
+    public TimeSpan Paralyze = TimeSpan.FromSeconds(2);
+}
+
+/// <summary>Gravity Tide: Unrelenting Force pulls enemies in before it pushes them away, farther than before.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationGravityTideComponent : Component
+{
+    [DataField]
+    public float ExtraDistance = 3;
+
+    [DataField]
+    public TimeSpan PullTime = TimeSpan.FromSeconds(0.5);
+
+    public TimeSpan? PushAt;
+}
+
+/// <summary>Deflective Force: Unrelenting Force sends projectiles back, and enough of them shorten its cooldown.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationDeflectiveForceComponent : Component
+{
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromSeconds(0.5);
+
+    [DataField]
+    public FixedPoint2 RefundDamage = 50;
+
+    [DataField]
+    public float CooldownMultiplier = 0.4f;
+
+    public TimeSpan Until;
+
+    public FixedPoint2 Damage;
+
+    public bool Refunded;
+}
+
+/// <summary>Cautious Mind: a shield that is disrupted while intact detonates.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationCautiousMindComponent : Component
+{
+}
+
+/// <summary>Draining Blast: Psychic Blast drains stamina, and only knocks down the one it hits directly.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationDrainingBlastComponent : Component
+{
+    [DataField]
+    public float StaminaMultiplier = 0.7f;
+
+    [DataField]
+    public float CooldownMultiplier = 0.9f;
+}
+
+/// <summary>Mobile Mind: the Warlock can walk with its shield up, but not detonate it.</summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class CMUMutationMobileMindComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public float SpeedMultiplier = 0.6f;
+}
+
+/// <summary>Flame Dance: Tail Trip moves the fire on a burning dancer to the enemies around it.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationFlameDanceComponent : Component
+{
+    [DataField]
+    public float Range = 2;
+}
+
+/// <summary>Ebb and Flow: a dodging dancer walks over tables and window frames, but not barricades.</summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class CMUMutationEbbAndFlowComponent : Component
+{
+    [DataField]
+    public float CostMultiplier = 1.75f;
+}
+
+/// <summary>Wall Bang: whoever Dislocate or Tail Lash throws into an obstacle is hurt.</summary>
+[RegisterComponent]
+public sealed partial class CMUMutationWallBangComponent : Component
+{
+    [DataField]
+    public float SlashMultiplier = 0.75f;
+}
+
 public enum CMUMutationArmorCondition : byte
 {
     /// <summary>Tough Rock: after standing still for the delay.</summary>
