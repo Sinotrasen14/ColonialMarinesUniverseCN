@@ -1,6 +1,9 @@
 cmu-mutation-shop-title = 突变
 cmu-mutation-shop-biomass = 生物质：{ $biomass } / { $max }
-cmu-mutation-shop-note = 每个类别只能选一种突变并逐级升级，选定后不能更换；进化时全部退还。每已有一级突变，之后的价格 +{ $step }。
+cmu-mutation-shop-note = 每个类别只能选一种突变并逐级升级，选定后不能更换；进化时全部退还。{ $step ->
+        [0] {""}
+       *[other] 每已有一级突变，之后的价格 +{ $step }。
+    }
 cmu-mutation-price = { $cost } 生物质
 cmu-mutation-complete = 已满级
 cmu-mutation-tier = { $owned }/{ $total } 级
@@ -22,9 +25,7 @@ cmu-mutation-category-Utility = 专精
 cmu-mutation-carapace-1 = 甲壳 I
 cmu-mutation-carapace-1-desc = 护甲 +3。
 cmu-mutation-carapace-2 = 甲壳 II
-cmu-mutation-carapace-2-desc = 护甲 +5，替换甲壳 I。需要甲壳 I。
-cmu-mutation-carapace-3 = 甲壳 III
-cmu-mutation-carapace-3-desc = 护甲 +10，替换甲壳 II。需要甲壳 II。
+cmu-mutation-carapace-2-desc = 护甲 +6，替换甲壳 I。需要甲壳 I。
 cmu-mutation-vampirism = 吸血
 cmu-mutation-vampirism-desc = 每次攻击命中活着的宿主，回复 2% 最大生命，至少 10。
 cmu-mutation-leech = 汲取

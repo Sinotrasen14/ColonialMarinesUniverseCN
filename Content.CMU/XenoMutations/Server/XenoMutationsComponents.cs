@@ -14,13 +14,15 @@ public sealed partial class CMUXenoMutationsRuleComponent : Component
     [DataField]
     public float MaxBiomass = 100;
 
+    // CMU: every source of biomass is off until the new ones are decided. TGMC's values were 0.5 for the queen, 5 for
+    // nesting, 0.05 for each host, 1 for the reactors and 0.75 for each mutation tower.
     /// <summary>Earned by every xeno while its hive has a living queen.</summary>
     [DataField]
-    public float QueenIncome = 0.5f;
+    public float QueenIncome;
 
     /// <summary>Given at once to the xeno that nests a host, each host counted once.</summary>
     [DataField]
-    public float NestBiomass = 5;
+    public float NestBiomass;
 
     /// <summary>The instant nest gain does not take a xeno past this.</summary>
     [DataField]
@@ -28,18 +30,18 @@ public sealed partial class CMUXenoMutationsRuleComponent : Component
 
     /// <summary>Income the whole hive gains for good with each host nested or burst.</summary>
     [DataField]
-    public float HostIncome = 0.05f;
+    public float HostIncome;
 
     [DataField]
     public float MaxHostIncome = 1.5f;
 
     /// <summary>Earned in full when every corruptible reactor is corrupted, and in proportion otherwise.</summary>
     [DataField]
-    public float ReactorIncome = 1;
+    public float ReactorIncome;
 
     /// <summary>Added to a mutation's cost for each one the xeno already has, every tier counted.</summary>
     [DataField]
-    public int CostPerMutation = 3;
+    public int CostPerMutation;
 
     /// <summary>Castes with no biomass, so no mutations either, by xeno role.</summary>
     [DataField]
@@ -119,5 +121,5 @@ public sealed partial class CMUMutationPheromonesComponent : Component
 public sealed partial class CMUMutationTowerComponent : Component
 {
     [DataField]
-    public float Income = 0.75f;
+    public float Income;
 }

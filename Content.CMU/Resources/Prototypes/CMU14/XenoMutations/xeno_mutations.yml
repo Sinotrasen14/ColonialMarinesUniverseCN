@@ -78,7 +78,7 @@
   name: cmu-mutation-carapace-1
   description: cmu-mutation-carapace-1-desc
   category: Survival
-  cost: 5
+  cost: 10
   components:
   - type: CMUMutationCarapace
     armor: 3
@@ -92,25 +92,14 @@
   upgrades: CMUMutationCarapace1
   components:
   - type: CMUMutationCarapace
-    armor: 5
-
-- type: cmuXenoMutation
-  id: CMUMutationCarapace3
-  name: cmu-mutation-carapace-3
-  description: cmu-mutation-carapace-3-desc
-  category: Survival
-  cost: 15
-  upgrades: CMUMutationCarapace2
-  components:
-  - type: CMUMutationCarapace
-    armor: 10
+    armor: 6
 
 - type: cmuXenoMutation
   id: CMUMutationVampirism
   name: cmu-mutation-vampirism
   description: cmu-mutation-vampirism-desc
   category: Survival
-  cost: 15
+  cost: 10
   components:
   - type: CMUMutationVampirism
     healFraction: 0.02
@@ -121,7 +110,7 @@
   name: cmu-mutation-leech
   description: cmu-mutation-leech-desc
   category: Survival
-  cost: 25
+  cost: 10
   upgrades: CMUMutationVampirism
   components:
   - type: CMUMutationVampirism
@@ -158,7 +147,7 @@
   name: cmu-mutation-crush
   description: cmu-mutation-crush-desc
   category: Attack
-  cost: 5
+  cost: 10
   components:
   - type: CMUMutationCrush
     structureDamageBonus: 0.2
@@ -190,7 +179,7 @@
   name: cmu-mutation-ionize-2
   description: cmu-mutation-ionize-2-desc
   category: Utility
-  cost: 20
+  cost: 10
   upgrades: CMUMutationIonize1
   components:
   - type: CMUMutationIonize
@@ -201,7 +190,7 @@
   name: cmu-mutation-pheromones-1
   description: cmu-mutation-pheromones-1-desc
   category: Utility
-  cost: 5
+  cost: 10
   components:
   - type: CMUMutationPheromones
     emitter: CMUMutationPheromoneEmitter1
@@ -222,7 +211,7 @@
   name: cmu-mutation-pheromones-3
   description: cmu-mutation-pheromones-3-desc
   category: Utility
-  cost: 15
+  cost: 10
   upgrades: CMUMutationPheromones2
   components:
   - type: CMUMutationPheromones
@@ -272,7 +261,7 @@
   name: cmu-mutation-head-slam
   description: cmu-mutation-head-slam-desc
   category: Utility
-  cost: 5
+  cost: 10
   castes:
   - CMXenoRunner
   components:
@@ -285,7 +274,7 @@
   name: cmu-mutation-hip-fire
   description: cmu-mutation-hip-fire-desc
   category: Attack
-  cost: 15
+  cost: 10
   castes:
   - RMCXenoBoiler
   components:
@@ -377,7 +366,7 @@
   name: cmu-mutation-slow-and-steady
   description: cmu-mutation-slow-and-steady-desc
   category: Utility
-  cost: 15
+  cost: 10
   castes:
   - CMXenoDefender
   components:
@@ -437,7 +426,7 @@
   name: cmu-mutation-weed-specialist
   description: cmu-mutation-weed-specialist-desc
   category: Utility
-  cost: 5
+  cost: 10
   castes:
   - CMXenoHivelord
   components:
@@ -462,7 +451,7 @@
   name: cmu-mutation-friendly-toss
   description: cmu-mutation-friendly-toss-desc
   category: Utility
-  cost: 5
+  cost: 10
   castes:
   - CMXenoWarrior
   components:
@@ -474,7 +463,7 @@
   name: cmu-mutation-friendly-crest
   description: cmu-mutation-friendly-crest-desc
   category: Utility
-  cost: 5
+  cost: 10
   castes:
   - RMCXenoCrusherCharger
   components:
@@ -486,7 +475,7 @@
   name: cmu-mutation-circular-acid
   description: cmu-mutation-circular-acid-desc
   category: Attack
-  cost: 15
+  cost: 10
   castes:
   - CMXenoPraetorian
   components:
@@ -498,7 +487,7 @@
   name: cmu-mutation-wide-pheromones
   description: cmu-mutation-wide-pheromones-desc
   category: Utility
-  cost: 5
+  cost: 10
   castes:
   - RMCXenoPraetorianValkyrie
   components:
@@ -573,7 +562,7 @@
   name: cmu-mutation-comforting-acid
   description: cmu-mutation-comforting-acid-desc
   category: Survival
-  cost: 15
+  cost: 10
   castes:
   - RMCXenoSentinelToxic
   components:
@@ -585,7 +574,7 @@
   name: cmu-mutation-acidic-slasher
   description: cmu-mutation-acidic-slasher-desc
   category: Attack
-  cost: 15
+  cost: 10
   castes:
   - RMCXenoSentinelToxic
   components:
@@ -647,7 +636,7 @@
   name: cmu-mutation-smashing-fling
   description: cmu-mutation-smashing-fling-desc
   category: Attack
-  cost: 15
+  cost: 10
   castes:
   - CMXenoShrike
   components:
@@ -686,7 +675,7 @@
   name: cmu-mutation-deflective-force
   description: cmu-mutation-deflective-force-desc
   category: Utility
-  cost: 15
+  cost: 10
   castes:
   - CMXenoShrike
   components:
@@ -724,7 +713,7 @@
   name: cmu-mutation-mobile-mind
   description: cmu-mutation-mobile-mind-desc
   category: Utility
-  cost: 15
+  cost: 10
   castes:
   - CMXenoWarlock
   components:
@@ -797,7 +786,7 @@
   name: cmu-mutation-railgun
   description: cmu-mutation-railgun-desc
   category: Utility
-  cost: 15
+  cost: 10
   castes:
   - CMXenoBull
   components:
@@ -833,7 +822,7 @@
   name: cmu-mutation-acid-reserves
   description: cmu-mutation-acid-reserves-desc
   category: Utility
-  cost: 5
+  cost: 10
   castes:
   - RMCXenoRunnerAcider
   components:
@@ -845,7 +834,7 @@
   name: cmu-mutation-wet-spit
   description: cmu-mutation-wet-spit-desc
   category: Utility
-  cost: 5
+  cost: 10
   castes:
   - CMXenoSpitter
   components:
@@ -1029,7 +1018,7 @@
   name: cmu-mutation-onslaught
   description: cmu-mutation-onslaught-desc
   category: Utility
-  cost: 15
+  cost: 10
   castes:
   - CMXenoRavager
   components:
@@ -1041,7 +1030,7 @@
   name: cmu-mutation-super-cut
   description: cmu-mutation-super-cut-desc
   category: Attack
-  cost: 15
+  cost: 10
   castes:
   - CMXenoRavager
   components:
@@ -1053,7 +1042,7 @@
   name: cmu-mutation-rapid-fire
   description: cmu-mutation-rapid-fire-desc
   category: Attack
-  cost: 15
+  cost: 10
   castes:
   - RMCXenoBoiler
   components:
@@ -1066,7 +1055,7 @@
   name: cmu-mutation-gaseous-spray
   description: cmu-mutation-gaseous-spray-desc
   category: Utility
-  cost: 15
+  cost: 10
   castes:
   - RMCXenoBoiler
   components:

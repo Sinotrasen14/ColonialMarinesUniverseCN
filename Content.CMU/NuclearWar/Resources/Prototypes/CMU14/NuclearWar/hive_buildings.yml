@@ -150,7 +150,7 @@
   parent: CMUHiveBuildingBase
   id: CMUHiveMutationTower
   name: 突变之塔
-  description: 一个从地面长出的病态凸起物，渗出加速突变的化学物质。每座塔使蜂巢每只异形的生物质每分钟多 0.75。
+  description: 一个从地面长出的病态凸起物，渗出加速突变的化学物质。
   components:
   - type: CMUHiveBuilding
     cost: 300
@@ -159,7 +159,7 @@
       sprite: /Textures/CMU14/NuclearWar/hive_blips.rsi
       state: tower
   - type: CMUMutationTower
-    income: 0.75
+    income: 0 # was 0.75; off until the new biomass sources are decided, which also hides it from the build list
   - type: Sprite
     sprite: CMU14/NuclearWar/hive_towers_2x2.rsi
     state: mutationtower
