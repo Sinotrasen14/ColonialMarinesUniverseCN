@@ -1,5 +1,6 @@
 ﻿using Content.Shared._RMC14.Xenonids.Charge.CursorCharge;
 using Content.Shared._RMC14.Xenonids.ChargerLunge;
+using Content.Shared._RMC14.Xenonids.Egg; // CNCMU
 using Content.Shared.Actions;
 using Content.Shared.Actions.Components;
 using Content.Shared.Bed.Sleep; // CMU14
@@ -47,6 +48,10 @@ public sealed partial class XenoChargerActionSystem : EntitySystem
 
         // CMU14: charging cannot be started or converted into a lunge while asleep.
         if (HasComp<SleepingComponent>(xeno))
+            return;
+
+        // CNCMU: a mature queen has this charge too, but her ovipositor holds her in place.
+        if (HasComp<XenoAttachedOvipositorComponent>(xeno))
             return;
 
         if (_net.IsClient)

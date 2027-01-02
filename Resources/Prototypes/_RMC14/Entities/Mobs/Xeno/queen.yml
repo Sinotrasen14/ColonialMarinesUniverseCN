@@ -246,12 +246,14 @@
     addComponents:
     - type: XenoScreech
     - type: XenoQueenSpit
+    - type: XenoCharger # CNCMU: the charger crusher's charge
     # CMU14 - Overwrites the immature order, so matured queens order their extra abilities correctly
     - type: RMCActionOrder
       id: CMXenoQueen
     addActions:
     - ActionXenoScreech
     - ActionXenoQueenSpit
+    - ActionXenoCursorCharging # CNCMU
   - type: RMCSize
     size: Immobile
   - type: RMCXenoDamageVisuals

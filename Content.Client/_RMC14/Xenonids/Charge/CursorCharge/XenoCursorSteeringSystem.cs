@@ -29,16 +29,46 @@ public sealed partial class XenoCursorSteeringSystem : EntitySystem
     {
         SubscribeLocalEvent<XenoChargerComponent, LocalPlayerAttachedEvent>(OnAttached);
         SubscribeLocalEvent<XenoChargerComponent, LocalPlayerDetachedEvent>(OnDetached);
+        // CNCMU: a queen gains the charge by maturing, while she is already being played.
+        SubscribeLocalEvent<XenoChargerComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<XenoChargerComponent, ComponentShutdown>(OnShutdown);
     }
+
+    // CNCMU start
+    private void OnStartup(Entity<XenoChargerComponent> ent, ref ComponentStartup args)
+    {
+        if (ent.Owner == _player.LocalEntity)
+            AddOverlay();
+    }
+
+    private void OnShutdown(Entity<XenoChargerComponent> ent, ref ComponentShutdown args)
+    {
+        if (ent.Owner == _player.LocalEntity)
+            RemoveOverlay();
+    }
+    // CNCMU end
 
     private void OnAttached(Entity<XenoChargerComponent> ent, ref LocalPlayerAttachedEvent args)
     {
+        AddOverlay();
+    }
+
+    private void OnDetached(Entity<XenoChargerComponent> ent, ref LocalPlayerDetachedEvent args)
+    {
+        RemoveOverlay();
+    }
+
+    private void AddOverlay()
+    {
+        if (_overlay != null) // CNCMU
+            return;
+
         _lastSentAngle = default;
         _overlay = new XenoCursorSteeringOverlay(EntityManager);
         _overlayManager.AddOverlay(_overlay);
     }
 
-    private void OnDetached(Entity<XenoChargerComponent> ent, ref LocalPlayerDetachedEvent args)
+    private void RemoveOverlay()
     {
         _lastSentAngle = default;
         if (_overlay != null)
